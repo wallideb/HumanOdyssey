@@ -7,8 +7,8 @@
 <script>window.ATLAS_SAME_TAB=true</script>
 <title>Le monde antique</title>
 <meta name="claude:viewport-fit-sides" content="cover">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap">
+
+<link rel="stylesheet" href="../assets/polices/polices.css">
 <style>
 /* Atlas des histoires humaines — kit « L'observatoire » : jetons --ak-*, composants .ak-*. Voir README.md */
 
@@ -266,6 +266,20 @@ html:not(.ak-noveil)::before{content:"";position:fixed;z-index:9999;inset:0;back
  .ak-btn:active,.ak-feature:active{transform:none}
  html:not(.ak-noveil)::before{animation-duration:.25s}
 }
+/* ===== Signaler une erreur : fenêtre commune (atlas-menu.js, atlasSignaler) ===== */
+.ak-sig{position:fixed;inset:0;z-index:1000;display:grid;place-items:center;padding:12px;background:rgba(5,7,13,.55);font-family:var(--ak-f-body)}
+.ak-sig[hidden]{display:none}
+.ak-sig__box{box-sizing:border-box;width:min(520px,100%);max-width:100%;max-height:calc(100dvh - 24px);overflow:auto;padding:0 20px 20px;border-radius:14px;border:1px solid var(--ak-line);background:var(--ak-panel);color:var(--ak-ink);box-shadow:var(--ak-shadow);overflow-wrap:anywhere}
+.ak-sig__head{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 0 8px}
+.ak-sig__head h2{margin:0;font:400 1.35rem/1.2 var(--ak-f-display)}
+.ak-sig .sigobj{margin:2px 0 0;font-size:14.5px;line-height:1.4}
+.ak-sig label{display:block;font-size:13.5px;color:var(--ak-muted);margin:14px 0 5px}
+.ak-sig textarea,.ak-sig input{display:block;width:100%;box-sizing:border-box;font:inherit;font-size:16px;line-height:1.4;padding:9px 11px;border:1px solid var(--ak-line);border-radius:10px;background:transparent;color:var(--ak-ink)}
+.ak-sig textarea{resize:vertical;min-height:110px}
+.ak-sig .sigacts{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:16px}
+.ak-sig a.ak-btn{text-decoration:none}
+.ak-sig #sigst{font-size:13.5px;color:var(--ak-muted)}
+.ak-sig .signote{font-size:12.5px;line-height:1.4;color:var(--ak-muted);margin:12px 0 0}
 
 /* ---- Film « Le monde antique » : scène plein écran, toujours sombre ---- */
 *{box-sizing:border-box}
@@ -406,6 +420,7 @@ html,body{margin:0;height:100%;background:#05070d;overflow:hidden;overscroll-beh
    <button class="ak-btn ak-btn--icon ak-btn--ghost" id="fsBtn" type="button" aria-label="Plein écran" data-ak-tip="Plein écran (F)" data-ak-tip-pos="bottom"><span data-ak-icon="plein-ecran"></span></button>
    <button class="ak-btn ak-btn--icon ak-btn--ghost" id="helpBtn" type="button" aria-label="Aide et raccourcis" data-ak-tip="Aide (?)" data-ak-tip-pos="bottom"><span data-ak-icon="aide"></span></button>
    <button class="ak-btn ak-btn--icon ak-btn--ghost" id="aboutBtn" type="button" aria-label="À propos et sources" data-ak-tip="Sources" data-ak-tip-pos="bottom"><span data-ak-icon="source"></span></button>
+   <button class="ak-btn ak-btn--icon ak-btn--ghost" id="sigBtn" type="button" data-sig="film" aria-label="Signaler une erreur" data-ak-tip="Signaler une erreur" data-ak-tip-pos="bottom"><span data-ak-icon="drapeau"></span></button>
   </div>
  </div>
  <div class="f-legend ak-glass ak-autohide" aria-hidden="true"><div><i class="f-leg-st"></i>État, tracé de frontières</div><div><i class="f-leg-cu"></i>Aire culturelle sans frontière connue</div><div><i class="f-leg-wr"></i>Foyer d'écriture</div></div>
@@ -535,9 +550,9 @@ html,body{margin:0;height:100%;background:#05070d;overflow:hidden;overscroll-beh
  </dialog>
 </div>
 
-<script src="https://cdn.jsdelivr.net/npm/d3-array@3.2.4/dist/d3-array.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/d3-geo@3.1.0/dist/d3-geo.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/topojson-client@3.1.0/dist/topojson-client.min.js"></script>
+<script src="../assets/lib/d3-array.min.js"></script>
+<script src="../assets/lib/d3-geo.min.js"></script>
+<script src="../assets/lib/topojson-client.min.js"></script>
 <script>/* Atlas des histoires humaines — icônes (grille 24, trait 1,75, extrémités rondes).
    akIcon("nom"[, taille]) renvoie une chaîne SVG ; la couleur suit `currentColor`. */
 const AK_ICONS={
@@ -781,6 +796,43 @@ function akIdle(el,delai){
  ["pointermove","pointerdown","keydown","wheel","touchstart"].forEach(x=>el.addEventListener(x,reveil,{passive:true}));
  return{on(){actif=true;reveil()},off(){actif=false;reveil()}};
 }
+
+/* Signaler une erreur — fenêtre commune aux huit pages (décisions du 1er décembre 2026).
+   Tout élément [data-sig] ouvre la fenêtre ; la page décrit l'objet visé en définissant
+   window.atlasSignalCtx = quoi => ({page, objet, lien?}) (renvoyer null pour ne rien ouvrir ; la page y met aussi sa pause).
+   « Envoyer » ouvre ATLAS_SIGNAL.url (jetons {carte} {objet} {lien} {message} {contact} {texte}) ; « Copier » reste toujours proposé.
+   ATLAS_SIGNAL.contact === false retire le champ de contact (tickets publics) ; ATLAS_SIGNAL.note remplace la note par défaut. */
+const atlasSignaler=(()=>{ let M=null,q,ctx=null,retour=null,CT=true;
+ const SIG=()=>(typeof ATLAS_SIGNAL!=="undefined"&&ATLAS_SIGNAL)||{};
+ const texte=()=>["Signalement — Human Odyssey","Page : "+ctx.page,"Objet : "+ctx.objet,"Lien : "+ctx.lien,"","Message : "+q("sigmsg").value.trim()]
+  .concat(CT?["Contact : "+(q("sigct").value.trim()||"non indiqué")]:[]).join("\n");
+ const maj=()=>{ const S=SIG(); if(!ctx||!S.url) return; const v={carte:ctx.page,objet:ctx.objet,lien:ctx.lien,message:q("sigmsg").value.trim(),contact:CT?q("sigct").value.trim():"",texte:texte()};
+  q("sigok").href=S.url.replace(/\{(\w+)\}/g,(m,k)=>encodeURIComponent(v[k]==null?"":v[k])); };
+ const ferme=()=>{ M.hidden=true; if(retour&&document.contains(retour)) retour.focus(); retour=null; };
+ function monte(){ CT=SIG().contact!==false; M=document.createElement("div"); M.className="ak-sig"; M.id="sigmodal"; M.hidden=true;
+  M.innerHTML='<div class="ak-sig__box sigbox" role="dialog" aria-modal="true" aria-labelledby="sigt"><div class="ak-sig__head"><h2 id="sigt">Signaler une erreur</h2><button type="button" class="ak-btn" id="sigx">Fermer</button></div>'
+   +'<p class="sigobj" id="sigobj"></p><label for="sigmsg">Ce qui vous semble faux ou manquant, avec votre source si possible</label><textarea id="sigmsg" rows="5"></textarea>'
+   +(CT?'<label for="sigct">Votre contact, si vous souhaitez une réponse (facultatif)</label><input id="sigct" type="text" autocomplete="email">':'')
+   +'<div class="sigacts"><a class="ak-btn ak-btn--pri" id="sigok" target="_blank" rel="noopener">Envoyer</a><button type="button" class="ak-btn" id="sigcp">Copier le signalement</button><span id="sigst" role="status"></span></div>'
+   +'<p class="signote" id="signote"></p></div>';
+  document.body.appendChild(M); q=i=>M.querySelector("#"+i);
+  q("sigx").onclick=ferme; M.addEventListener("click",e=>{ if(e.target===M) ferme(); });
+  M.addEventListener("keydown",e=>{ e.stopPropagation(); if(e.key==="Escape") ferme(); });
+  M.addEventListener("keyup",e=>e.stopPropagation());
+  q("sigmsg").addEventListener("input",maj); if(CT) q("sigct").addEventListener("input",maj);
+  q("sigcp").onclick=()=>{ const t=texte(), st=q("sigst"), ok=()=>{ st.textContent="Signalement copié."; }, repli=()=>{ const ta=document.createElement("textarea"); ta.value=t; ta.style.cssText="position:fixed;opacity:0"; M.appendChild(ta); ta.select(); let r=false; try{ r=document.execCommand("copy"); }catch(e){} ta.remove(); st.textContent=r?"Signalement copié.":"Copie impossible ici : sélectionnez le texte à la main."; };
+   try{ navigator.clipboard.writeText(t).then(ok,repli); }catch(e){ repli(); } }; }
+ /* la fenêtre prend les couleurs de l'endroit d'où elle est ouverte (scène sombre de l'accueil et du film, thème choisi sur les cartes) */
+ const TOK=["--ak-panel","--ak-ink","--ak-muted","--ak-line","--ak-pri","--ak-pri-2","--ak-on-pri","--ak-chip","--ak-hover","--ak-glass","--ak-glass-2","--ak-shadow","--ak-gold","--ak-gold-ink"];
+ const teinte=el=>{ const cs=getComputedStyle(el&&el.isConnected?el:document.body); TOK.forEach(t=>{ const v=cs.getPropertyValue(t); if(v) M.style.setProperty(t,v.trim()); else M.style.removeProperty(t); });
+  M.style.colorScheme=cs.colorScheme||""; };
+ function ouvre(c,btn){ if(!M) monte(); teinte(btn); const S=SIG(); ctx={page:c.page||document.title,objet:c.objet||"",lien:c.lien||location.href};
+  q("sigobj").textContent=ctx.page+" · "+ctx.objet; q("sigmsg").value=""; q("sigst").textContent=""; q("sigok").hidden=!S.url;
+  q("signote").textContent=S.url&&S.note?S.note:S.url?"« Envoyer » ouvre le message prêt à partir dans un nouvel onglet ; rien n'est transmis tant que vous ne l'avez pas validé là-bas.":"L'adresse de réception des signalements n'est pas encore réglée : copiez le signalement et transmettez-le à l'auteur de l'atlas.";
+  retour=btn; M.hidden=false; maj(); q("sigmsg").focus(); }
+ document.addEventListener("click",e=>{ const b=e.target.closest&&e.target.closest("[data-sig]"); if(!b) return; e.preventDefault(); e.stopPropagation();
+  const c=typeof window.atlasSignalCtx==="function"?window.atlasSignalCtx(b.dataset.sig,b):null; if(c) ouvre(c,b); },true);
+ return ouvre; })();
 </script>
 <script>/*! terre.js — la Terre en haute résolution pour l'Atlas des histoires humaines.
  *  Module sans dépendance : rendu WebGL (un seul appel de dessin : ciel étoilé, atmosphère et Terre),
@@ -1622,6 +1674,9 @@ function doSeek(t){ intro=null; if(mode!=="film"){ started=true; setMode("film")
 function seek(t){ doSeek(t); render(); dirty=false; }
 function play(){ if(mode==="title") return begin(); if(mode==="end") doSeek(0); intro=null; if(!AC) audio(); playing=true; lastT=performance.now(); repos.on(); setPlayUI(); dirty=true; }
 function pause(){ if(intro){ intro=null; } playing=false; repos.off(); setPlayUI(); dirty=true; }
+/* signaler une erreur : drapeau de la barre d'outils (fenêtre commune : atlasSignaler, atlas-menu.js) ; objet = chapitre et année affichés */
+window.atlasSignalCtx=q=>{ if(q!=="film") return null; if(playing||intro) pause(); const txt=e=>[...e.childNodes].map(n=>n.textContent.trim()).filter(Boolean).join(" "), ch=txt($("#era")), an=txt($("#year"));
+ return {page:"Film — Le monde antique",objet:mode==="title"?"écran-titre":"chapitre « "+ch+" »"+(an?", année affichée : "+an:""),lien:location.href}; };
 function toggle(){ playing||intro?pause():play(); }
 function begin(t,auto){ if(auto!==false) audio(); const from=titlePose(), wasTitle=mode==="title"; started=true; if(t!=null) setG(t); setMode("film");
  if(auto===false){ playing=false; setPlayUI(); return; }

@@ -7,8 +7,8 @@
 <script>window.ATLAS_SAME_TAB=true</script>
 <title>Royaumes et empires d'Amérique du Sud</title>
 <meta name="claude:viewport-fit-sides" content="cover">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap">
+
+<link rel="stylesheet" href="../assets/polices/polices.css">
 <style>
 /* Atlas des histoires humaines — kit « L'observatoire » : jetons --ak-*, composants .ak-*. Voir README.md */
 
@@ -266,6 +266,20 @@ html:not(.ak-noveil)::before{content:"";position:fixed;z-index:9999;inset:0;back
  .ak-btn:active,.ak-feature:active{transform:none}
  html:not(.ak-noveil)::before{animation-duration:.25s}
 }
+/* ===== Signaler une erreur : fenêtre commune (atlas-menu.js, atlasSignaler) ===== */
+.ak-sig{position:fixed;inset:0;z-index:1000;display:grid;place-items:center;padding:12px;background:rgba(5,7,13,.55);font-family:var(--ak-f-body)}
+.ak-sig[hidden]{display:none}
+.ak-sig__box{box-sizing:border-box;width:min(520px,100%);max-width:100%;max-height:calc(100dvh - 24px);overflow:auto;padding:0 20px 20px;border-radius:14px;border:1px solid var(--ak-line);background:var(--ak-panel);color:var(--ak-ink);box-shadow:var(--ak-shadow);overflow-wrap:anywhere}
+.ak-sig__head{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 0 8px}
+.ak-sig__head h2{margin:0;font:400 1.35rem/1.2 var(--ak-f-display)}
+.ak-sig .sigobj{margin:2px 0 0;font-size:14.5px;line-height:1.4}
+.ak-sig label{display:block;font-size:13.5px;color:var(--ak-muted);margin:14px 0 5px}
+.ak-sig textarea,.ak-sig input{display:block;width:100%;box-sizing:border-box;font:inherit;font-size:16px;line-height:1.4;padding:9px 11px;border:1px solid var(--ak-line);border-radius:10px;background:transparent;color:var(--ak-ink)}
+.ak-sig textarea{resize:vertical;min-height:110px}
+.ak-sig .sigacts{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:16px}
+.ak-sig a.ak-btn{text-decoration:none}
+.ak-sig #sigst{font-size:13.5px;color:var(--ak-muted)}
+.ak-sig .signote{font-size:12.5px;line-height:1.4;color:var(--ak-muted);margin:12px 0 0}
 
 /* Mise en page : carte plein cadre + fiche latérale (feuille basse sur mobile) + frise chronologique en pied */
 :root{
@@ -1311,18 +1325,7 @@ body.intro .yearbig{font-size:clamp(20px,2.2vw,32px);line-height:1.12;white-spac
 .evacts .sigtel{display:none}
 @media (max-width:820px){ .evcard.evs1 .evin>p:not(.note):not(.open){-webkit-line-clamp:3} .evcard.evs2 .evin>p:not(.note):not(.open){-webkit-line-clamp:2} }
 @media (max-width:820px){ .evnav .sigbtn{display:none} .evcard .evacts .sigtel{display:inline-grid;place-items:center;margin-left:auto;width:40px;min-height:40px;padding:0;border-color:transparent;background:none;box-shadow:none} }
-#sigmodal{z-index:60}
-#sigmodal{padding:12px}
-.sigbox{box-sizing:border-box;width:min(520px,100%);max-width:100%;padding:0 20px 20px;border-radius:14px;border:1px solid var(--ak-line)}
-.sigbox .mhead h2{font-size:1.35rem}
-.sigobj{margin:2px 0 0;font-size:14.5px;line-height:1.4}
-.sigbox label{display:block;font-size:13.5px;color:var(--ak-muted);margin:14px 0 5px}
-.sigbox textarea,.sigbox input{display:block;width:100%;box-sizing:border-box;font:inherit;font-size:16px;line-height:1.4;padding:9px 11px;border:1px solid var(--ak-line);border-radius:10px;background:transparent;color:var(--ak-ink)}
-.sigbox textarea{resize:vertical;min-height:110px}
-.sigacts{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:16px}
-.sigacts a.btn{text-decoration:none;display:inline-flex;align-items:center}
-#sigst{font-size:13.5px;color:var(--ak-muted)}
-.signote{font-size:12.5px;line-height:1.4;color:var(--ak-muted);margin:12px 0 0}
+/* fenêtre de signalement : styles communs dans refonte/ui/atlas-kit.css (.ak-sig) */
 /* « Human Odyssey » sur deux lignes (Human / Odyssey) sur les petits téléphones : laisse la place au choix Essentiel / Complet
    et au bouton de thème (décembre 2026). */
 @media (max-width:440px){ header.top .ak-brand>span{width:min-content;font-size:14px;line-height:1.02} }
@@ -1626,6 +1629,43 @@ function akIdle(el,delai){
  ["pointermove","pointerdown","keydown","wheel","touchstart"].forEach(x=>el.addEventListener(x,reveil,{passive:true}));
  return{on(){actif=true;reveil()},off(){actif=false;reveil()}};
 }
+
+/* Signaler une erreur — fenêtre commune aux huit pages (décisions du 1er décembre 2026).
+   Tout élément [data-sig] ouvre la fenêtre ; la page décrit l'objet visé en définissant
+   window.atlasSignalCtx = quoi => ({page, objet, lien?}) (renvoyer null pour ne rien ouvrir ; la page y met aussi sa pause).
+   « Envoyer » ouvre ATLAS_SIGNAL.url (jetons {carte} {objet} {lien} {message} {contact} {texte}) ; « Copier » reste toujours proposé.
+   ATLAS_SIGNAL.contact === false retire le champ de contact (tickets publics) ; ATLAS_SIGNAL.note remplace la note par défaut. */
+const atlasSignaler=(()=>{ let M=null,q,ctx=null,retour=null,CT=true;
+ const SIG=()=>(typeof ATLAS_SIGNAL!=="undefined"&&ATLAS_SIGNAL)||{};
+ const texte=()=>["Signalement — Human Odyssey","Page : "+ctx.page,"Objet : "+ctx.objet,"Lien : "+ctx.lien,"","Message : "+q("sigmsg").value.trim()]
+  .concat(CT?["Contact : "+(q("sigct").value.trim()||"non indiqué")]:[]).join("\n");
+ const maj=()=>{ const S=SIG(); if(!ctx||!S.url) return; const v={carte:ctx.page,objet:ctx.objet,lien:ctx.lien,message:q("sigmsg").value.trim(),contact:CT?q("sigct").value.trim():"",texte:texte()};
+  q("sigok").href=S.url.replace(/\{(\w+)\}/g,(m,k)=>encodeURIComponent(v[k]==null?"":v[k])); };
+ const ferme=()=>{ M.hidden=true; if(retour&&document.contains(retour)) retour.focus(); retour=null; };
+ function monte(){ CT=SIG().contact!==false; M=document.createElement("div"); M.className="ak-sig"; M.id="sigmodal"; M.hidden=true;
+  M.innerHTML='<div class="ak-sig__box sigbox" role="dialog" aria-modal="true" aria-labelledby="sigt"><div class="ak-sig__head"><h2 id="sigt">Signaler une erreur</h2><button type="button" class="ak-btn" id="sigx">Fermer</button></div>'
+   +'<p class="sigobj" id="sigobj"></p><label for="sigmsg">Ce qui vous semble faux ou manquant, avec votre source si possible</label><textarea id="sigmsg" rows="5"></textarea>'
+   +(CT?'<label for="sigct">Votre contact, si vous souhaitez une réponse (facultatif)</label><input id="sigct" type="text" autocomplete="email">':'')
+   +'<div class="sigacts"><a class="ak-btn ak-btn--pri" id="sigok" target="_blank" rel="noopener">Envoyer</a><button type="button" class="ak-btn" id="sigcp">Copier le signalement</button><span id="sigst" role="status"></span></div>'
+   +'<p class="signote" id="signote"></p></div>';
+  document.body.appendChild(M); q=i=>M.querySelector("#"+i);
+  q("sigx").onclick=ferme; M.addEventListener("click",e=>{ if(e.target===M) ferme(); });
+  M.addEventListener("keydown",e=>{ e.stopPropagation(); if(e.key==="Escape") ferme(); });
+  M.addEventListener("keyup",e=>e.stopPropagation());
+  q("sigmsg").addEventListener("input",maj); if(CT) q("sigct").addEventListener("input",maj);
+  q("sigcp").onclick=()=>{ const t=texte(), st=q("sigst"), ok=()=>{ st.textContent="Signalement copié."; }, repli=()=>{ const ta=document.createElement("textarea"); ta.value=t; ta.style.cssText="position:fixed;opacity:0"; M.appendChild(ta); ta.select(); let r=false; try{ r=document.execCommand("copy"); }catch(e){} ta.remove(); st.textContent=r?"Signalement copié.":"Copie impossible ici : sélectionnez le texte à la main."; };
+   try{ navigator.clipboard.writeText(t).then(ok,repli); }catch(e){ repli(); } }; }
+ /* la fenêtre prend les couleurs de l'endroit d'où elle est ouverte (scène sombre de l'accueil et du film, thème choisi sur les cartes) */
+ const TOK=["--ak-panel","--ak-ink","--ak-muted","--ak-line","--ak-pri","--ak-pri-2","--ak-on-pri","--ak-chip","--ak-hover","--ak-glass","--ak-glass-2","--ak-shadow","--ak-gold","--ak-gold-ink"];
+ const teinte=el=>{ const cs=getComputedStyle(el&&el.isConnected?el:document.body); TOK.forEach(t=>{ const v=cs.getPropertyValue(t); if(v) M.style.setProperty(t,v.trim()); else M.style.removeProperty(t); });
+  M.style.colorScheme=cs.colorScheme||""; };
+ function ouvre(c,btn){ if(!M) monte(); teinte(btn); const S=SIG(); ctx={page:c.page||document.title,objet:c.objet||"",lien:c.lien||location.href};
+  q("sigobj").textContent=ctx.page+" · "+ctx.objet; q("sigmsg").value=""; q("sigst").textContent=""; q("sigok").hidden=!S.url;
+  q("signote").textContent=S.url&&S.note?S.note:S.url?"« Envoyer » ouvre le message prêt à partir dans un nouvel onglet ; rien n'est transmis tant que vous ne l'avez pas validé là-bas.":"L'adresse de réception des signalements n'est pas encore réglée : copiez le signalement et transmettez-le à l'auteur de l'atlas.";
+  retour=btn; M.hidden=false; maj(); q("sigmsg").focus(); }
+ document.addEventListener("click",e=>{ const b=e.target.closest&&e.target.closest("[data-sig]"); if(!b) return; e.preventDefault(); e.stopPropagation();
+  const c=typeof window.atlasSignalCtx==="function"?window.atlasSignalCtx(b.dataset.sig,b):null; if(c) ouvre(c,b); },true);
+ return ouvre; })();
 
 </script>
 <script>
@@ -5501,7 +5541,9 @@ function uxChgShow(a,b,ka,kb){ if(!uxChgReady) return; if(b<a){ CHG.hidden=true;
  const cls={}; d.ap.forEach(([lk])=>cls[lk]="new"); d.ch.forEach(([lk])=>cls[lk]="chg");
  chgG.innerHTML=""; const many=Object.keys(cls).length>8; const drawO=only=>{ chgG.innerHTML=""; for(const o of cur.feats){ const c=cls[o.lk]; if(!c||!o.p||(only?o.lk!==only:many)) continue; const p=document.createElementNS(NS,"path"); p.setAttribute("d",o.p.getAttribute("d")); p.setAttribute("class","chgp "+c); chgG.appendChild(p); } }; setTimeout(()=>drawO(),trans?900:0);
  CHG.querySelectorAll("[data-lk]").forEach(x=>{ x.onmouseenter=()=>drawO(x.dataset.lk); x.onmouseleave=()=>drawO(); });
- clearTimeout(chgT); chgT=setTimeout(()=>{ chgG.innerHTML=""; if(!CHG.matches(":hover")) CHG.hidden=true; },playing?9000:14000);
+ /* disparition automatique ; si le pointeur est sur le panneau à ce moment, on réessaie toutes les 1,5 s (avant : le panneau restait
+    affiché jusqu'à sa fermeture, défaut connu corrigé en décembre 2026) */
+ clearTimeout(chgT); chgT=setTimeout(function fin(){ chgG.innerHTML=""; if(CHG.matches(":hover")&&!matchMedia("(hover:none)").matches){ chgT=setTimeout(fin,1500); return; } CHG.hidden=true; },playing?9000:14000);
 }
 setInterval(()=>{
  const key=snapFor(year); if(key===chgKey){ chgLastY=year; return; }
@@ -5946,38 +5988,21 @@ toastG.addEventListener("click",e=>{ const t=e.target.closest('.toast[data-k^="e
   const lab=$("#labels"); if(lab&&lab.parentNode) lab.parentNode.insertBefore(g,lab); }
 
 /* ---------- signaler une erreur (décision du 01/12/2026) ----------
-   Un drapeau dans chaque carton d'événement et dans l'en-tête de chaque fiche ouvre une fenêtre qui rappelle l'objet visé
-   (carte, événement ou fiche, année, lien direct), reçoit le message et un contact facultatif. « Envoyer » ouvre l'adresse
-   réglée dans ATLAS_SIGNAL (atlas-menu.js) ; « Copier » met le signalement complet dans le presse-papiers.
-   ATLAS_SIGNAL.contact === false retire le champ de contact (tickets publics) ; ATLAS_SIGNAL.note remplace la note par défaut. */
-{ const SIG=(typeof ATLAS_SIGNAL!=="undefined"&&ATLAS_SIGNAL)||{}, M=document.createElement("div"); M.className="modal"; M.id="sigmodal"; M.hidden=true;
-  M.innerHTML=`<div class="mbox sigbox" role="dialog" aria-modal="true" aria-labelledby="sigt"><div class="mhead"><h2 id="sigt">Signaler une erreur</h2><button type="button" class="btn" id="sigx">Fermer</button></div>
-   <p class="sigobj" id="sigobj"></p>
-   <label for="sigmsg">Ce qui vous semble faux ou manquant, avec votre source si possible</label><textarea id="sigmsg" rows="5"></textarea>
-   <label for="sigct" id="sigctl">Votre contact, si vous souhaitez une réponse (facultatif)</label><input id="sigct" type="text" autocomplete="email">
-   <div class="sigacts"><a class="btn pri" id="sigok" target="_blank" rel="noopener">Envoyer</a><button type="button" class="btn" id="sigcp">Copier le signalement</button><span id="sigst" role="status"></span></div>
-   <p class="signote" id="signote"></p></div>`;
-  document.body.appendChild(M);
-  const q=i=>M.querySelector("#"+i), CT=SIG.contact!==false; let ctx=null, retour=null;
-  if(!CT){ q("sigctl").remove(); q("sigct").remove(); }
-  const texte=()=>["Signalement — Human Odyssey","Carte : "+ctx.carte,"Objet : "+ctx.objet,"Lien : "+ctx.lien,"","Message : "+q("sigmsg").value.trim()].concat(CT?["Contact : "+(q("sigct").value.trim()||"non indiqué")]:[]).join("\n");
-  const maj=()=>{ if(!ctx||!SIG.url) return; const v={carte:ctx.carte,objet:ctx.objet,lien:ctx.lien,message:q("sigmsg").value.trim(),contact:CT?q("sigct").value.trim():"",texte:texte()};
-   q("sigok").href=SIG.url.replace(/\{(\w+)\}/g,(m,k)=>encodeURIComponent(v[k]==null?"":v[k])); };
-  const ferme=()=>{ M.hidden=true; if(retour&&document.contains(retour)) retour.focus(); retour=null; };
-  const ouvre=(quoi,btn)=>{ const carte=(typeof CARTE!=="undefined"&&CARTE.nom)||document.title; let objet="";
-   if(quoi==="ev"){ const k=(card.dataset.key||"").split("|"); objet="événement « "+k.slice(1).join("|")+" » ("+k[0]+")"; }
-   else { const h=panel.querySelector(".fhead h2"), d=panel.querySelector(".fhead .dates"); objet="fiche « "+(h?h.textContent.trim():"")+" »"+(d&&d.textContent.trim()?" ("+d.textContent.trim().replace(/\s+/g," ")+")":"")+", année affichée : "+year; }
-   ctx={carte,objet,lien:location.href.split("#")[0]+(typeof uxHash==="function"?"#"+uxHash():"")};
-   if(typeof playing!=="undefined"&&playing&&typeof stop==="function") stop();
-   q("sigobj").textContent=carte+" · "+objet; q("sigmsg").value=""; q("sigst").textContent=""; q("sigok").hidden=!SIG.url;
-   q("signote").textContent=SIG.url&&SIG.note?SIG.note:SIG.url?"« Envoyer » ouvre le message prêt à partir dans un nouvel onglet ; rien n'est transmis tant que vous ne l'avez pas validé là-bas.":"L'adresse de réception des signalements n'est pas encore réglée : copiez le signalement et transmettez-le à l'auteur de l'atlas.";
-   retour=btn; M.hidden=false; maj(); q("sigmsg").focus(); };
-  document.addEventListener("click",e=>{ const b=e.target.closest&&e.target.closest("[data-sig]"); if(b){ e.preventDefault(); e.stopPropagation(); ouvre(b.dataset.sig,b); } },true);
-  q("sigx").onclick=ferme; M.addEventListener("click",e=>{ if(e.target===M) ferme(); });
-  M.addEventListener("keydown",e=>{ e.stopPropagation(); if(e.key==="Escape") ferme(); });
-  q("sigmsg").addEventListener("input",maj); if(CT) q("sigct").addEventListener("input",maj);
-  q("sigcp").onclick=()=>{ const t=texte(), st=q("sigst"), ok=()=>{ st.textContent="Signalement copié."; }, repli=()=>{ const ta=document.createElement("textarea"); ta.value=t; ta.style.cssText="position:fixed;opacity:0"; M.appendChild(ta); ta.select(); let r=false; try{ r=document.execCommand("copy"); }catch(e){} ta.remove(); st.textContent=r?"Signalement copié.":"Copie impossible ici : sélectionnez le texte à la main."; };
-   try{ navigator.clipboard.writeText(t).then(ok,repli); }catch(e){ repli(); } }; }
+   Un drapeau dans chaque carton d'événement (data-sig="ev") et dans l'en-tête de chaque fiche (data-sig="fiche").
+   La fenêtre est commune aux huit pages (atlasSignaler, refonte/ui/atlas-menu.js) ; la carte décrit seulement l'objet visé. */
+window.atlasSignalCtx=quoi=>{ const page=(typeof CARTE!=="undefined"&&CARTE.nom)||document.title; let objet="";
+ if(quoi==="ev"){ const k=(card.dataset.key||"").split("|"); objet="événement « "+k.slice(1).join("|")+" » ("+k[0]+")"; }
+ else if(quoi==="fiche"){ const h=panel.querySelector(".fhead h2"), d=panel.querySelector(".fhead .dates"); objet="fiche « "+(h?h.textContent.trim():"")+" »"+(d&&d.textContent.trim()?" ("+d.textContent.trim().replace(/\s+/g," ")+")":"")+", année affichée : "+year; }
+ else return null;
+ if(typeof playing!=="undefined"&&playing&&typeof stop==="function") stop();
+ return {page,objet,lien:location.href.split("#")[0]+(typeof uxHash==="function"?"#"+uxHash():"")}; };
+
+/* ---------- infobulle de survol : jamais pendant un carton d'événement (défaut connu, corrigé en décembre 2026) ----------
+   La souris restée sur la carte faisait apparaître l'infobulle d'un territoire par-dessus ou à côté du carton affiché. */
+{ const carton=()=>[...document.querySelectorAll(".evcard")].some(c=>!c.hidden&&c.offsetParent);
+  const montre=showTip; showTip=function(e,o){ if(carton()){ hideTip(); return; } montre(e,o); };
+  const obs=new MutationObserver(()=>{ if(carton()) hideTip(); });
+  document.querySelectorAll(".evcard").forEach(c=>obs.observe(c,{attributes:true,attributeFilter:["hidden","class","style"]})); }
 
 })();
 

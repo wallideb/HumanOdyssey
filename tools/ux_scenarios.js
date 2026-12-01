@@ -58,6 +58,19 @@ exports.carte=async({p,etape,clic,carton,existe,sl,reveil,etat,tel,vue,B})=>{
  await fermer();await etape('calques','#lay');await p.keyboard.press('Escape');await sl(300);if(await existe('#layerpop'))await clic('#lay');
  await etape('legende','#m2legb');await p.keyboard.press('Escape');await sl(300);
  await fermer();
+ // deux défauts connus corrigés en décembre 2026 (bureau : le téléphone n'a ni survol ni infobulle)
+ if(!tel){
+  // « Ce qui change » survolé à l'expiration de son délai : il doit disparaître une fois le survol fini. Le survol est simulé
+  // (:hover ne répond pas dans Chromium sans affichage).
+  await etape('ce-qui-change-survole',[async()=>{await p.evaluate(()=>{window.__survol=true;const m=Element.prototype.matches;if(!window.__survolPose){window.__survolPose=1;Element.prototype.matches=function(s){return s===':hover'&&this.classList&&this.classList.contains('uxchg')?window.__survol:m.call(this,s)}}});
+   await p.evaluate(()=>window.__atlas.setYear(Math.min(2000,window.__atlas.playState().year+80)));await sl(17000);await p.evaluate(()=>window.__survol=false);await sl(2500)}],
+   async()=>await p.evaluate(()=>{const e=document.querySelector('.uxchg');return !!e&&!e.hidden})&&'le panneau « Ce qui change » reste affiché après le survol');
+  // infobulle de survol : jamais pendant un carton d'événement
+  await etape('infobulle-pendant-carton',[async()=>{await p.evaluate(()=>{const A=window.__atlas;A.showEv(A.evKeys()[Math.floor(A.evKeys().length/2)])});await sl(900);
+   for(let x=500;x<=1100;x+=50){await p.mouse.move(x,450);await sl(60)}}],
+   async()=>await p.evaluate(()=>{const t=document.querySelector('#tip');return !!t&&!t.hidden&&[...document.querySelectorAll('.evcard')].some(c=>!c.hidden&&c.offsetParent)})&&'infobulle de survol affichée pendant un carton');
+  await fermer();
+ }
  // recherche
  await etape('recherche',[tel?async()=>{const r=await clic('#m2hubb');if(r!==true)return r;return clic('.ak-btn[data-f=recherche]')}:'#q',async()=>{await p.keyboard.type('emp',{delay:60});await sl(700)}],async()=>!(await existe('#sres'))&&'aucun résultat de recherche affiché');
  await etape('recherche-resultat',[async()=>{await p.keyboard.press('Enter');await sl(1500)}],e=>!e.fiche&&!e.carton&&'le résultat choisi n\'ouvre ni fiche ni événement');

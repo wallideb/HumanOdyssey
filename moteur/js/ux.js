@@ -407,7 +407,9 @@ function uxChgShow(a,b,ka,kb){ if(!uxChgReady) return; if(b<a){ CHG.hidden=true;
  const cls={}; d.ap.forEach(([lk])=>cls[lk]="new"); d.ch.forEach(([lk])=>cls[lk]="chg");
  chgG.innerHTML=""; const many=Object.keys(cls).length>8; const drawO=only=>{ chgG.innerHTML=""; for(const o of cur.feats){ const c=cls[o.lk]; if(!c||!o.p||(only?o.lk!==only:many)) continue; const p=document.createElementNS(NS,"path"); p.setAttribute("d",o.p.getAttribute("d")); p.setAttribute("class","chgp "+c); chgG.appendChild(p); } }; setTimeout(()=>drawO(),trans?900:0);
  CHG.querySelectorAll("[data-lk]").forEach(x=>{ x.onmouseenter=()=>drawO(x.dataset.lk); x.onmouseleave=()=>drawO(); });
- clearTimeout(chgT); chgT=setTimeout(()=>{ chgG.innerHTML=""; if(!CHG.matches(":hover")) CHG.hidden=true; },playing?9000:14000);
+ /* disparition automatique ; si le pointeur est sur le panneau à ce moment, on réessaie toutes les 1,5 s (avant : le panneau restait
+    affiché jusqu'à sa fermeture, défaut connu corrigé en décembre 2026) */
+ clearTimeout(chgT); chgT=setTimeout(function fin(){ chgG.innerHTML=""; if(CHG.matches(":hover")&&!matchMedia("(hover:none)").matches){ chgT=setTimeout(fin,1500); return; } CHG.hidden=true; },playing?9000:14000);
 }
 setInterval(()=>{
  const key=snapFor(year); if(key===chgKey){ chgLastY=year; return; }

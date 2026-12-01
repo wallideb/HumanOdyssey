@@ -70,6 +70,7 @@ html,body{margin:0;height:100%;background:#05070d;overflow:hidden}
 .ac-carton .ak-card__date{justify-content:flex-start}
 .ac-carton .ak-sources{margin-top:2px}
 .ac-carton .ak-card__body{padding-bottom:14px}
+.ac-sig{margin-left:auto;color:var(--ak-muted)}.ac-sig:hover{color:var(--ak-ink)}
 .ac-carton__pied{flex:none;padding:12px 18px 14px;border-top:1px solid var(--ak-line)}
 .ac-carton .ak-card__text{font-size:15.5px}
 .ac-carton .ak-card__bar i{transition:width .12s linear}
@@ -217,6 +218,7 @@ html,body{margin:0;height:100%;background:#05070d;overflow:hidden}
   <div class="ak-card__actions ac-carton__pied">
    <button type="button" class="ak-btn ak-btn--pri" id="bContinuer">Continuer</button>
    <button type="button" class="ak-btn" id="bRecentrer" hidden><span data-ak-icon="recadrer" data-ak-size="18"></span>Recentrer la vue</button>
+   <button type="button" class="ak-btn ak-btn--icon ak-btn--ghost ac-sig" data-sig="etape" aria-label="Signaler une erreur dans cette étape" data-ak-tip="Signaler une erreur" data-ak-tip-pos="top"><span data-ak-icon="drapeau" data-ak-size="18"></span></button>
   </div>
   <div class="ak-card__bar"><i id="pbar"></i></div>
  </article>
@@ -452,6 +454,9 @@ function majEtat(){ const enLecture=mode==="film"&&playing&&!libre, fin=mode==="
  $("#bPrec").disabled=cur<=0;
  if(enLecture) repos.on(); else repos.off();
 }
+/* signaler une erreur : drapeau du carton (fenêtre commune : atlasSignaler, atlas-menu.js) ; objet = l'étape du récit affichée */
+window.atlasSignalCtx=q=>{ if(q!=="etape"||cur<0) return null; if(playing) lecture(false); const st=STEPS[cur];
+ return {page:"Accueil — Le peuplement de la Terre",objet:"étape "+(cur+1)+" / "+N+" « "+st.t+" » ("+st.d+")",lien:location.href.split("#")[0]+"#etape="+(cur+1)}; };
 function lecture(v){ if(mode!=="film") return;
  if(cur===FIN){ if(v!==false){ afficher(0); playing=!RM||v===true; sonJouer(); majEtat(); } return; }
  const veut=v===undefined?!(playing&&!libre):v;

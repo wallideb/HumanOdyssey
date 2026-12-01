@@ -215,35 +215,18 @@ toastG.addEventListener("click",e=>{ const t=e.target.closest('.toast[data-k^="e
   const lab=$("#labels"); if(lab&&lab.parentNode) lab.parentNode.insertBefore(g,lab); }
 
 /* ---------- signaler une erreur (décision du 01/12/2026) ----------
-   Un drapeau dans chaque carton d'événement et dans l'en-tête de chaque fiche ouvre une fenêtre qui rappelle l'objet visé
-   (carte, événement ou fiche, année, lien direct), reçoit le message et un contact facultatif. « Envoyer » ouvre l'adresse
-   réglée dans ATLAS_SIGNAL (atlas-menu.js) ; « Copier » met le signalement complet dans le presse-papiers.
-   ATLAS_SIGNAL.contact === false retire le champ de contact (tickets publics) ; ATLAS_SIGNAL.note remplace la note par défaut. */
-{ const SIG=(typeof ATLAS_SIGNAL!=="undefined"&&ATLAS_SIGNAL)||{}, M=document.createElement("div"); M.className="modal"; M.id="sigmodal"; M.hidden=true;
-  M.innerHTML=`<div class="mbox sigbox" role="dialog" aria-modal="true" aria-labelledby="sigt"><div class="mhead"><h2 id="sigt">Signaler une erreur</h2><button type="button" class="btn" id="sigx">Fermer</button></div>
-   <p class="sigobj" id="sigobj"></p>
-   <label for="sigmsg">Ce qui vous semble faux ou manquant, avec votre source si possible</label><textarea id="sigmsg" rows="5"></textarea>
-   <label for="sigct" id="sigctl">Votre contact, si vous souhaitez une réponse (facultatif)</label><input id="sigct" type="text" autocomplete="email">
-   <div class="sigacts"><a class="btn pri" id="sigok" target="_blank" rel="noopener">Envoyer</a><button type="button" class="btn" id="sigcp">Copier le signalement</button><span id="sigst" role="status"></span></div>
-   <p class="signote" id="signote"></p></div>`;
-  document.body.appendChild(M);
-  const q=i=>M.querySelector("#"+i), CT=SIG.contact!==false; let ctx=null, retour=null;
-  if(!CT){ q("sigctl").remove(); q("sigct").remove(); }
-  const texte=()=>["Signalement — Human Odyssey","Carte : "+ctx.carte,"Objet : "+ctx.objet,"Lien : "+ctx.lien,"","Message : "+q("sigmsg").value.trim()].concat(CT?["Contact : "+(q("sigct").value.trim()||"non indiqué")]:[]).join("\n");
-  const maj=()=>{ if(!ctx||!SIG.url) return; const v={carte:ctx.carte,objet:ctx.objet,lien:ctx.lien,message:q("sigmsg").value.trim(),contact:CT?q("sigct").value.trim():"",texte:texte()};
-   q("sigok").href=SIG.url.replace(/\{(\w+)\}/g,(m,k)=>encodeURIComponent(v[k]==null?"":v[k])); };
-  const ferme=()=>{ M.hidden=true; if(retour&&document.contains(retour)) retour.focus(); retour=null; };
-  const ouvre=(quoi,btn)=>{ const carte=(typeof CARTE!=="undefined"&&CARTE.nom)||document.title; let objet="";
-   if(quoi==="ev"){ const k=(card.dataset.key||"").split("|"); objet="événement « "+k.slice(1).join("|")+" » ("+k[0]+")"; }
-   else { const h=panel.querySelector(".fhead h2"), d=panel.querySelector(".fhead .dates"); objet="fiche « "+(h?h.textContent.trim():"")+" »"+(d&&d.textContent.trim()?" ("+d.textContent.trim().replace(/\s+/g," ")+")":"")+", année affichée : "+year; }
-   ctx={carte,objet,lien:location.href.split("#")[0]+(typeof uxHash==="function"?"#"+uxHash():"")};
-   if(typeof playing!=="undefined"&&playing&&typeof stop==="function") stop();
-   q("sigobj").textContent=carte+" · "+objet; q("sigmsg").value=""; q("sigst").textContent=""; q("sigok").hidden=!SIG.url;
-   q("signote").textContent=SIG.url&&SIG.note?SIG.note:SIG.url?"« Envoyer » ouvre le message prêt à partir dans un nouvel onglet ; rien n'est transmis tant que vous ne l'avez pas validé là-bas.":"L'adresse de réception des signalements n'est pas encore réglée : copiez le signalement et transmettez-le à l'auteur de l'atlas.";
-   retour=btn; M.hidden=false; maj(); q("sigmsg").focus(); };
-  document.addEventListener("click",e=>{ const b=e.target.closest&&e.target.closest("[data-sig]"); if(b){ e.preventDefault(); e.stopPropagation(); ouvre(b.dataset.sig,b); } },true);
-  q("sigx").onclick=ferme; M.addEventListener("click",e=>{ if(e.target===M) ferme(); });
-  M.addEventListener("keydown",e=>{ e.stopPropagation(); if(e.key==="Escape") ferme(); });
-  q("sigmsg").addEventListener("input",maj); if(CT) q("sigct").addEventListener("input",maj);
-  q("sigcp").onclick=()=>{ const t=texte(), st=q("sigst"), ok=()=>{ st.textContent="Signalement copié."; }, repli=()=>{ const ta=document.createElement("textarea"); ta.value=t; ta.style.cssText="position:fixed;opacity:0"; M.appendChild(ta); ta.select(); let r=false; try{ r=document.execCommand("copy"); }catch(e){} ta.remove(); st.textContent=r?"Signalement copié.":"Copie impossible ici : sélectionnez le texte à la main."; };
-   try{ navigator.clipboard.writeText(t).then(ok,repli); }catch(e){ repli(); } }; }
+   Un drapeau dans chaque carton d'événement (data-sig="ev") et dans l'en-tête de chaque fiche (data-sig="fiche").
+   La fenêtre est commune aux huit pages (atlasSignaler, refonte/ui/atlas-menu.js) ; la carte décrit seulement l'objet visé. */
+window.atlasSignalCtx=quoi=>{ const page=(typeof CARTE!=="undefined"&&CARTE.nom)||document.title; let objet="";
+ if(quoi==="ev"){ const k=(card.dataset.key||"").split("|"); objet="événement « "+k.slice(1).join("|")+" » ("+k[0]+")"; }
+ else if(quoi==="fiche"){ const h=panel.querySelector(".fhead h2"), d=panel.querySelector(".fhead .dates"); objet="fiche « "+(h?h.textContent.trim():"")+" »"+(d&&d.textContent.trim()?" ("+d.textContent.trim().replace(/\s+/g," ")+")":"")+", année affichée : "+year; }
+ else return null;
+ if(typeof playing!=="undefined"&&playing&&typeof stop==="function") stop();
+ return {page,objet,lien:location.href.split("#")[0]+(typeof uxHash==="function"?"#"+uxHash():"")}; };
+
+/* ---------- infobulle de survol : jamais pendant un carton d'événement (défaut connu, corrigé en décembre 2026) ----------
+   La souris restée sur la carte faisait apparaître l'infobulle d'un territoire par-dessus ou à côté du carton affiché. */
+{ const carton=()=>[...document.querySelectorAll(".evcard")].some(c=>!c.hidden&&c.offsetParent);
+  const montre=showTip; showTip=function(e,o){ if(carton()){ hideTip(); return; } montre(e,o); };
+  const obs=new MutationObserver(()=>{ if(carton()) hideTip(); });
+  document.querySelectorAll(".evcard").forEach(c=>obs.observe(c,{attributes:true,attributeFilter:["hidden","class","style"]})); }

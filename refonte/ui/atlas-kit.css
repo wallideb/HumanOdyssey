@@ -254,3 +254,17 @@ html:not(.ak-noveil)::before{content:"";position:fixed;z-index:9999;inset:0;back
  .ak-btn:active,.ak-feature:active{transform:none}
  html:not(.ak-noveil)::before{animation-duration:.25s}
 }
+/* ===== Signaler une erreur : fenêtre commune (atlas-menu.js, atlasSignaler) ===== */
+.ak-sig{position:fixed;inset:0;z-index:1000;display:grid;place-items:center;padding:12px;background:rgba(5,7,13,.55);font-family:var(--ak-f-body)}
+.ak-sig[hidden]{display:none}
+.ak-sig__box{box-sizing:border-box;width:min(520px,100%);max-width:100%;max-height:calc(100dvh - 24px);overflow:auto;padding:0 20px 20px;border-radius:14px;border:1px solid var(--ak-line);background:var(--ak-panel);color:var(--ak-ink);box-shadow:var(--ak-shadow);overflow-wrap:anywhere}
+.ak-sig__head{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 0 8px}
+.ak-sig__head h2{margin:0;font:400 1.35rem/1.2 var(--ak-f-display)}
+.ak-sig .sigobj{margin:2px 0 0;font-size:14.5px;line-height:1.4}
+.ak-sig label{display:block;font-size:13.5px;color:var(--ak-muted);margin:14px 0 5px}
+.ak-sig textarea,.ak-sig input{display:block;width:100%;box-sizing:border-box;font:inherit;font-size:16px;line-height:1.4;padding:9px 11px;border:1px solid var(--ak-line);border-radius:10px;background:transparent;color:var(--ak-ink)}
+.ak-sig textarea{resize:vertical;min-height:110px}
+.ak-sig .sigacts{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:16px}
+.ak-sig a.ak-btn{text-decoration:none}
+.ak-sig #sigst{font-size:13.5px;color:var(--ak-muted)}
+.ak-sig .signote{font-size:12.5px;line-height:1.4;color:var(--ak-muted);margin:12px 0 0}

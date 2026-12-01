@@ -512,18 +512,7 @@ body.intro .yearbig{font-size:clamp(20px,2.2vw,32px);line-height:1.12;white-spac
 .evacts .sigtel{display:none}
 @media (max-width:820px){ .evcard.evs1 .evin>p:not(.note):not(.open){-webkit-line-clamp:3} .evcard.evs2 .evin>p:not(.note):not(.open){-webkit-line-clamp:2} }
 @media (max-width:820px){ .evnav .sigbtn{display:none} .evcard .evacts .sigtel{display:inline-grid;place-items:center;margin-left:auto;width:40px;min-height:40px;padding:0;border-color:transparent;background:none;box-shadow:none} }
-#sigmodal{z-index:60}
-#sigmodal{padding:12px}
-.sigbox{box-sizing:border-box;width:min(520px,100%);max-width:100%;padding:0 20px 20px;border-radius:14px;border:1px solid var(--ak-line)}
-.sigbox .mhead h2{font-size:1.35rem}
-.sigobj{margin:2px 0 0;font-size:14.5px;line-height:1.4}
-.sigbox label{display:block;font-size:13.5px;color:var(--ak-muted);margin:14px 0 5px}
-.sigbox textarea,.sigbox input{display:block;width:100%;box-sizing:border-box;font:inherit;font-size:16px;line-height:1.4;padding:9px 11px;border:1px solid var(--ak-line);border-radius:10px;background:transparent;color:var(--ak-ink)}
-.sigbox textarea{resize:vertical;min-height:110px}
-.sigacts{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:16px}
-.sigacts a.btn{text-decoration:none;display:inline-flex;align-items:center}
-#sigst{font-size:13.5px;color:var(--ak-muted)}
-.signote{font-size:12.5px;line-height:1.4;color:var(--ak-muted);margin:12px 0 0}
+/* fenêtre de signalement : styles communs dans refonte/ui/atlas-kit.css (.ak-sig) */
 /* « Human Odyssey » sur deux lignes (Human / Odyssey) sur les petits téléphones : laisse la place au choix Essentiel / Complet
    et au bouton de thème (décembre 2026). */
 @media (max-width:440px){ header.top .ak-brand>span{width:min-content;font-size:14px;line-height:1.02} }

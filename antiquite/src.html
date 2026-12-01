@@ -143,6 +143,7 @@ html,body{margin:0;height:100%;background:#05070d;overflow:hidden;overscroll-beh
    <button class="ak-btn ak-btn--icon ak-btn--ghost" id="fsBtn" type="button" aria-label="Plein écran" data-ak-tip="Plein écran (F)" data-ak-tip-pos="bottom"><span data-ak-icon="plein-ecran"></span></button>
    <button class="ak-btn ak-btn--icon ak-btn--ghost" id="helpBtn" type="button" aria-label="Aide et raccourcis" data-ak-tip="Aide (?)" data-ak-tip-pos="bottom"><span data-ak-icon="aide"></span></button>
    <button class="ak-btn ak-btn--icon ak-btn--ghost" id="aboutBtn" type="button" aria-label="À propos et sources" data-ak-tip="Sources" data-ak-tip-pos="bottom"><span data-ak-icon="source"></span></button>
+   <button class="ak-btn ak-btn--icon ak-btn--ghost" id="sigBtn" type="button" data-sig="film" aria-label="Signaler une erreur" data-ak-tip="Signaler une erreur" data-ak-tip-pos="bottom"><span data-ak-icon="drapeau"></span></button>
   </div>
  </div>
  <div class="f-legend ak-glass ak-autohide" aria-hidden="true"><div><i class="f-leg-st"></i>État, tracé de frontières</div><div><i class="f-leg-cu"></i>Aire culturelle sans frontière connue</div><div><i class="f-leg-wr"></i>Foyer d'écriture</div></div>
@@ -494,6 +495,9 @@ function doSeek(t){ intro=null; if(mode!=="film"){ started=true; setMode("film")
 function seek(t){ doSeek(t); render(); dirty=false; }
 function play(){ if(mode==="title") return begin(); if(mode==="end") doSeek(0); intro=null; if(!AC) audio(); playing=true; lastT=performance.now(); repos.on(); setPlayUI(); dirty=true; }
 function pause(){ if(intro){ intro=null; } playing=false; repos.off(); setPlayUI(); dirty=true; }
+/* signaler une erreur : drapeau de la barre d'outils (fenêtre commune : atlasSignaler, atlas-menu.js) ; objet = chapitre et année affichés */
+window.atlasSignalCtx=q=>{ if(q!=="film") return null; if(playing||intro) pause(); const txt=e=>[...e.childNodes].map(n=>n.textContent.trim()).filter(Boolean).join(" "), ch=txt($("#era")), an=txt($("#year"));
+ return {page:"Film — Le monde antique",objet:mode==="title"?"écran-titre":"chapitre « "+ch+" »"+(an?", année affichée : "+an:""),lien:location.href}; };
 function toggle(){ playing||intro?pause():play(); }
 function begin(t,auto){ if(auto!==false) audio(); const from=titlePose(), wasTitle=mode==="title"; started=true; if(t!=null) setG(t); setMode("film");
  if(auto===false){ playing=false; setPlayUI(); return; }

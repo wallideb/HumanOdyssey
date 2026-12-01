@@ -176,3 +176,40 @@ function akIdle(el,delai){
  ["pointermove","pointerdown","keydown","wheel","touchstart"].forEach(x=>el.addEventListener(x,reveil,{passive:true}));
  return{on(){actif=true;reveil()},off(){actif=false;reveil()}};
 }
+
+/* Signaler une erreur — fenêtre commune aux huit pages (décisions du 1er décembre 2026).
+   Tout élément [data-sig] ouvre la fenêtre ; la page décrit l'objet visé en définissant
+   window.atlasSignalCtx = quoi => ({page, objet, lien?}) (renvoyer null pour ne rien ouvrir ; la page y met aussi sa pause).
+   « Envoyer » ouvre ATLAS_SIGNAL.url (jetons {carte} {objet} {lien} {message} {contact} {texte}) ; « Copier » reste toujours proposé.
+   ATLAS_SIGNAL.contact === false retire le champ de contact (tickets publics) ; ATLAS_SIGNAL.note remplace la note par défaut. */
+const atlasSignaler=(()=>{ let M=null,q,ctx=null,retour=null,CT=true;
+ const SIG=()=>(typeof ATLAS_SIGNAL!=="undefined"&&ATLAS_SIGNAL)||{};
+ const texte=()=>["Signalement — Human Odyssey","Page : "+ctx.page,"Objet : "+ctx.objet,"Lien : "+ctx.lien,"","Message : "+q("sigmsg").value.trim()]
+  .concat(CT?["Contact : "+(q("sigct").value.trim()||"non indiqué")]:[]).join("\n");
+ const maj=()=>{ const S=SIG(); if(!ctx||!S.url) return; const v={carte:ctx.page,objet:ctx.objet,lien:ctx.lien,message:q("sigmsg").value.trim(),contact:CT?q("sigct").value.trim():"",texte:texte()};
+  q("sigok").href=S.url.replace(/\{(\w+)\}/g,(m,k)=>encodeURIComponent(v[k]==null?"":v[k])); };
+ const ferme=()=>{ M.hidden=true; if(retour&&document.contains(retour)) retour.focus(); retour=null; };
+ function monte(){ CT=SIG().contact!==false; M=document.createElement("div"); M.className="ak-sig"; M.id="sigmodal"; M.hidden=true;
+  M.innerHTML='<div class="ak-sig__box sigbox" role="dialog" aria-modal="true" aria-labelledby="sigt"><div class="ak-sig__head"><h2 id="sigt">Signaler une erreur</h2><button type="button" class="ak-btn" id="sigx">Fermer</button></div>'
+   +'<p class="sigobj" id="sigobj"></p><label for="sigmsg">Ce qui vous semble faux ou manquant, avec votre source si possible</label><textarea id="sigmsg" rows="5"></textarea>'
+   +(CT?'<label for="sigct">Votre contact, si vous souhaitez une réponse (facultatif)</label><input id="sigct" type="text" autocomplete="email">':'')
+   +'<div class="sigacts"><a class="ak-btn ak-btn--pri" id="sigok" target="_blank" rel="noopener">Envoyer</a><button type="button" class="ak-btn" id="sigcp">Copier le signalement</button><span id="sigst" role="status"></span></div>'
+   +'<p class="signote" id="signote"></p></div>';
+  document.body.appendChild(M); q=i=>M.querySelector("#"+i);
+  q("sigx").onclick=ferme; M.addEventListener("click",e=>{ if(e.target===M) ferme(); });
+  M.addEventListener("keydown",e=>{ e.stopPropagation(); if(e.key==="Escape") ferme(); });
+  M.addEventListener("keyup",e=>e.stopPropagation());
+  q("sigmsg").addEventListener("input",maj); if(CT) q("sigct").addEventListener("input",maj);
+  q("sigcp").onclick=()=>{ const t=texte(), st=q("sigst"), ok=()=>{ st.textContent="Signalement copié."; }, repli=()=>{ const ta=document.createElement("textarea"); ta.value=t; ta.style.cssText="position:fixed;opacity:0"; M.appendChild(ta); ta.select(); let r=false; try{ r=document.execCommand("copy"); }catch(e){} ta.remove(); st.textContent=r?"Signalement copié.":"Copie impossible ici : sélectionnez le texte à la main."; };
+   try{ navigator.clipboard.writeText(t).then(ok,repli); }catch(e){ repli(); } }; }
+ /* la fenêtre prend les couleurs de l'endroit d'où elle est ouverte (scène sombre de l'accueil et du film, thème choisi sur les cartes) */
+ const TOK=["--ak-panel","--ak-ink","--ak-muted","--ak-line","--ak-pri","--ak-pri-2","--ak-on-pri","--ak-chip","--ak-hover","--ak-glass","--ak-glass-2","--ak-shadow","--ak-gold","--ak-gold-ink"];
+ const teinte=el=>{ const cs=getComputedStyle(el&&el.isConnected?el:document.body); TOK.forEach(t=>{ const v=cs.getPropertyValue(t); if(v) M.style.setProperty(t,v.trim()); else M.style.removeProperty(t); });
+  M.style.colorScheme=cs.colorScheme||""; };
+ function ouvre(c,btn){ if(!M) monte(); teinte(btn); const S=SIG(); ctx={page:c.page||document.title,objet:c.objet||"",lien:c.lien||location.href};
+  q("sigobj").textContent=ctx.page+" · "+ctx.objet; q("sigmsg").value=""; q("sigst").textContent=""; q("sigok").hidden=!S.url;
+  q("signote").textContent=S.url&&S.note?S.note:S.url?"« Envoyer » ouvre le message prêt à partir dans un nouvel onglet ; rien n'est transmis tant que vous ne l'avez pas validé là-bas.":"L'adresse de réception des signalements n'est pas encore réglée : copiez le signalement et transmettez-le à l'auteur de l'atlas.";
+  retour=btn; M.hidden=false; maj(); q("sigmsg").focus(); }
+ document.addEventListener("click",e=>{ const b=e.target.closest&&e.target.closest("[data-sig]"); if(!b) return; e.preventDefault(); e.stopPropagation();
+  const c=typeof window.atlasSignalCtx==="function"?window.atlasSignalCtx(b.dataset.sig,b):null; if(c) ouvre(c,b); },true);
+ return ouvre; })();

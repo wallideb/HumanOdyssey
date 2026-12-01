@@ -138,7 +138,8 @@ const BRUIT=/Failed to load resource/;   // ligne réseau du navigateur pour un 
   await s2.pg.click('#bUn'); await s2.pg.waitForTimeout(300); const e2=await s2.etat(); ok('H : reprise à l\'étape 7, en lecture',e2.cur===6&&e2.playing);
   await s2.pg.keyboard.press('End'); await s2.pg.waitForTimeout(200);
   const st=await s2.pg.evaluate(()=>JSON.parse(localStorage.getItem('atlas-progress'))); ok('H : film terminé : reprise effacée, film noté vu',st['accueil.film']===1&&!st['reprise.accueil']);
-  await s2.pg.goto('about:blank'); await s2.pg.goto(require('./outils').PAGE); await s2.pg.waitForFunction(()=>!!window.__accueil); await s2.pg.waitForTimeout(500);
+  // laisser à Chromium le temps d'écrire le localStorage avant de quitter la page (sinon la page rouverte lit parfois l'ancienne valeur)
+  await s2.pg.waitForTimeout(600); await s2.pg.goto('about:blank'); await s2.pg.goto(require('./outils').PAGE); await s2.pg.waitForFunction(()=>!!window.__accueil); await s2.pg.waitForTimeout(500);
   ok('H : au retour, l\'écran-titre propose d\'abord les explorations',/Choisir une exploration/.test(await s2.pg.textContent('#bUn'))&&/Revoir le film/.test(await s2.pg.textContent('#bDeux')));
   await fermer(s2,'H2'); }
 

@@ -40,3 +40,25 @@
   dans le film pour l'instant (non demandé).
 - Pages « À propos », crédits, mentions légales, 404 ; licence ; polices et bibliothèques en local (selon G4).
 - Mettre un bandeau « cette page a déménagé » sur les anciens artefacts claude.ai, si l'utilisateur le souhaite.
+
+## 5. Retours de l'utilisateur après visionnage de `dev` en ligne (1er décembre 2026) — à traiter après les tâches « avant `main` » en cours
+### Accueil « Le peuplement de la Terre »
+- Jugé très bon et immersif : ne rien casser.
+- Ajouter, quand elles existent, des images de sites fossiles ou de traces d'Homo sapiens et de ses prédécesseurs en même temps que les
+  étapes (il y a la place à l'écran).
+- Musique : un peu plus forte, pour réduire l'écart avec le volume du système.
+### Film « Le monde antique »
+- Musique : reprendre celle de l'accueil ; interruption et bruit de tic-tac lors des retours en arrière ; volume normalisé entre les deux pistes.
+- Frise du bas : pouvoir placer le curseur où l'on veut. Aujourd'hui, un déplacement pendant la lecture ramène au début du chapitre.
+- Symboles sur la carte : flèches et pictogrammes de guerre, d'union, de commerce, etc., et pour les chasseurs-cueilleurs, les agriculteurs, etc.
+- Synchronisation : nombreuses désynchronisations signalées (étoile qui scintille sans rien de particulier dans le texte, ou avec
+  retard ; États qui disparaissent alors que la phrase parle encore d'eux, ou l'inverse). Revoir globalement la synchronisation
+  frise / image, jugée trop imprécise.
+- Mettre en surbrillance ou faire clignoter les États dont parle le texte.
+- Quand on bouge le globe, la pause est bien venue ; proposer alors des informations au survol des États, avec image si possible
+  (exemple donné : l'Égypte).
+- Images Wikimedia Commons, comme dans les cartes, quand il y en a.
+### Sources d'images libres à explorer
+- Liste de banques d'images libres de droits ou sous licence de partage tenue par l'INHA :
+  https://www.inha.fr/actualites/la-recherche-dimages-libres-de-droits/ (proposée par l'utilisateur ; non encore consultée).
+

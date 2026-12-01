@@ -1,4 +1,5 @@
-// Signalement d'une erreur : drapeau du carton d'événement et de la fiche, fenêtre, copie, fermeture. Bureau et téléphone.
+// Signalement d'une erreur : drapeau du carton d'événement et de la fiche (six cartes), du carton d'étape (accueil) et de la barre d'outils
+// (film) ; fenêtre commune, lien « Envoyer », copie, fermeture. Bureau et téléphone.
 // Usage : node tools/test_signal.js [dossier des pages (défaut : refonte/vivant)] [cartes séparées par des virgules]
 const {chromium}=require('playwright'),fs=require('fs'),path=require('path');
 const DIR=path.resolve(process.argv[2]||path.join(__dirname,'..','refonte','vivant')), CARTES=(process.argv[3]||'afrique,asie,europe,amnord,amsud,oceanie').split(',');
@@ -46,5 +47,29 @@ for(const [nom,vp] of [['bureau',{width:1440,height:900}],['tel',{width:390,heig
    if(!o.ouvert||!o.objet.includes('fiche « '+o.titre))ko(nom,c,'fenêtre de fiche :',JSON.stringify(o));
    await p.click('#sigx');await p.waitForTimeout(150);if(!await p.evaluate(()=>document.querySelector('#sigmodal').hidden))ko(nom,c,'Fermer ne ferme pas');}
   if(errs.length)ko('ERREURS',nom,c,[...new Set(errs)].slice(0,3).join(' | '));await p.close();}
+ // 3. accueil (drapeau du carton d'étape) et film (drapeau de la barre d'outils) : même fenêtre commune (atlasSignaler)
+ const R0=path.join(__dirname,'..');
+ for(const [pg,f,hash,sel,attendu] of [['accueil',path.join(R0,'accueil','test.html'),'#etape=3','[data-sig="etape"]',/étape 3 \/ \d+ « .+ » \(/],
+                                      ['film',path.join(R0,'antiquite','build','test.html'),'#annee=-323','#sigBtn',/chapitre « .+ », année affichée : /]]){
+  if(!fs.existsSync(f)){ko(nom,pg,'page de test absente',f);continue;}
+  const p=await ctx.newPage();const errs=[];p.on('pageerror',e=>errs.push(String(e).slice(0,140)));n++;
+  await p.goto('file://'+f+hash);await p.waitForTimeout(2500);
+  if(pg==='film')await p.evaluate(()=>{const g=document.querySelector('#go');if(g&&g.offsetParent)g.click()});await p.waitForTimeout(1500);
+  const d=p.locator(sel);if(!await d.count()||!await d.first().isVisible()){ko(nom,pg,'drapeau absent ou caché');await p.close();continue;}
+  const g=await p.evaluate(s=>{const R=e=>e.getBoundingClientRect(),q=R(document.querySelector(s));return {dans:q.left>=0&&q.right<=innerWidth&&q.top>=0&&q.bottom<=innerHeight,t:Math.round(q.width)+'×'+Math.round(q.height)}},sel);
+  if(!g.dans)ko(nom,pg,'drapeau hors écran',JSON.stringify(g));if(nom==='tel'&&parseInt(g.t)<40)ko(nom,pg,'drapeau trop petit pour le doigt',g.t);
+  await d.first().click();await p.waitForTimeout(300);
+  const m=await p.evaluate(()=>{const M=document.querySelector('#sigmodal');if(!M)return null;const bx=M.querySelector('.sigbox').getBoundingClientRect(),a=M.querySelector('#sigok');
+   return {ouvert:!M.hidden,objet:M.querySelector('#sigobj').textContent,foc:document.activeElement&&document.activeElement.id,hors:bx.left<-1||bx.right>innerWidth+1||bx.top<-1||bx.bottom>innerHeight+1,champ:!!M.querySelector('#sigct'),note:M.querySelector('#signote').textContent,ct:ATLAS_SIGNAL.contact,url:ATLAS_SIGNAL.url,vis:!a.hidden,joue:typeof playing!=='undefined'?playing:null}});
+  if(!m||!m.ouvert){ko(nom,pg,'fenêtre non ouverte');await p.close();continue;}
+  if(!attendu.test(m.objet))ko(nom,pg,'objet inattendu :',m.objet);if(m.foc!=='sigmsg')ko(nom,pg,'curseur pas dans le message');if(m.hors)ko(nom,pg,'fenêtre hors écran');
+  if(m.joue)ko(nom,pg,'la lecture continue derrière la fenêtre');
+  if(m.ct===false&&m.champ)ko(nom,pg,'champ « Votre contact » encore présent');if(m.url&&/github\.com/.test(m.url)&&!/compte GitHub/.test(m.note))ko(nom,pg,'note sans mention du compte GitHub');
+  await p.fill('#sigmsg','Date à vérifier.');
+  const h=decodeURIComponent(await p.getAttribute('#sigok','href')||'');if(m.url&&(!h.startsWith(m.url.split('{')[0])||!h.includes('Date à vérifier.')||!h.includes(m.objet.split(' · ').slice(1).join(' · '))))ko(nom,pg,'lien « Envoyer » incomplet :',h.slice(0,160));
+  await p.click('#sigcp');await p.waitForTimeout(300);if(!/copié/.test(await p.textContent('#sigst')))ko(nom,pg,'copie :',await p.textContent('#sigst'));
+  if(nom==='tel')await p.screenshot({path:path.join(DIR,'..','signal-'+pg+'-tel.png')});
+  await p.keyboard.press('Escape');await p.waitForTimeout(150);if(!await p.evaluate(()=>document.querySelector('#sigmodal').hidden))ko(nom,pg,'Échap ne ferme pas la fenêtre');
+  if(errs.length)ko('ERREURS',nom,pg,[...new Set(errs)].slice(0,3).join(' | '));await p.close();}
  await ctx.close();}
 await b.close();console.log(bad?`${bad} défaut(s)`:`TOUT PASSE (${n} drapeaux essayés)`);process.exit(bad?1:0)})();

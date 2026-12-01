@@ -3,6 +3,9 @@
   "private": true,
   "description": "Human Odyssey — Atlas des histoires humaines : cartes interactives, accueil et film",
   "dependencies": {
+    "@fontsource/instrument-sans": "^5.3.0",
+    "@fontsource/jetbrains-mono": "^5.3.0",
+    "@fontsource/young-serif": "^5.3.0",
     "d3-array": "^3.2.4",
     "d3-geo": "^3.1.2",
     "flag-icons": "^7.2.3",

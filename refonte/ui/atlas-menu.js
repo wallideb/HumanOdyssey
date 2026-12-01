@@ -6,8 +6,11 @@
    par le contenu du signalement, encodé : {carte} {objet} {lien} {message} {contact} {texte} (texte = le signalement entier).
    Exemples : "mailto:adresse@exemple.org?subject=Atlas%20:%20{objet}&body={texte}" ;
               "https://github.com/UTILISATEUR/DEPOT/issues/new?title={objet}&body={texte}" ;
-              un formulaire prérempli (un champ par jeton). Vide : seul « Copier le signalement » est proposé. */
-const ATLAS_SIGNAL={url:""};
+              un formulaire prérempli (un champ par jeton). Vide : seul « Copier le signalement » est proposé.
+   `contact` : false retire le champ « Votre contact » (cas des tickets GitHub, publics). `note` : texte affiché sous les boutons.
+   Choix de l'utilisateur (1er décembre 2026) : tickets GitHub du dépôt, pour l'instant. */
+const ATLAS_SIGNAL={url:"https://github.com/wallideb/HumanOdyssey/issues/new?title={objet}&body={texte}",contact:false,
+ note:"« Envoyer » ouvre un ticket GitHub prérempli dans un nouvel onglet. Il faut un compte GitHub (gratuit) pour le valider, et le ticket sera public : n'y mettez pas de coordonnées personnelles. Rien n'est transmis tant que vous ne l'avez pas validé là-bas."};
 const ATLAS_LINKS={
  accueil:"https://claude.ai/artifact/Ng7WKDWzFdJPaTYdemjCSt",
  antiquite:"https://claude.ai/artifact/S4w32NiiWdf2yRN1QdRtZ5",

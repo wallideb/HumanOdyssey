@@ -25,7 +25,12 @@ for(const [nom,vp] of [['bureau',{width:1440,height:900}],['tel',{width:390,heig
    await drap.click();await p.waitForTimeout(250);
    const m=await p.evaluate(()=>{const M=document.querySelector('#sigmodal'),bx=M.querySelector('.sigbox').getBoundingClientRect();return {ouvert:!M.hidden,objet:M.querySelector('#sigobj').textContent,foc:document.activeElement&&document.activeElement.id,hors:bx.left<-1||bx.right>innerWidth+1||bx.top<-1||bx.bottom>innerHeight+1,over:document.documentElement.scrollWidth-innerWidth,envoyer:!M.querySelector('#sigok').hidden,note:M.querySelector('#signote').textContent.length}});
    if(!m.ouvert)ko(nom,c,'fenêtre non ouverte');if(!m.objet.includes(k.split('|').slice(1).join('|')))ko(nom,c,'objet sans le titre de l\'événement :',m.objet);if(m.foc!=='sigmsg')ko(nom,c,'curseur pas dans le message');if(m.hors||m.over>1)ko(nom,c,'fenêtre hors écran');if(!m.note)ko(nom,c,'note absente');
-   await p.fill('#sigmsg','La date me semble fausse.');await p.click('#sigcp');await p.waitForTimeout(300);
+   await p.fill('#sigmsg','La date me semble fausse.');
+   // réglage de la réception (ATLAS_SIGNAL) : sans champ de contact, « Envoyer » doit porter le message, et aucune ligne « Contact »
+   const r=await p.evaluate(()=>{const S=ATLAS_SIGNAL,M=document.querySelector('#sigmodal'),a=M.querySelector('#sigok');return {url:S.url,ct:S.contact,champ:!!M.querySelector('#sigct'),href:a.getAttribute('href')||'',vis:!a.hidden,note:M.querySelector('#signote').textContent}});
+   if(r.url){if(!r.vis)ko(nom,c,'« Envoyer » caché alors que l\'adresse est réglée');const h=decodeURIComponent(r.href);if(!h.startsWith(r.url.split('{')[0])||!h.includes('La date me semble fausse.')||!h.includes(k.split('|').slice(1).join('|')))ko(nom,c,'lien « Envoyer » incomplet :',r.href.slice(0,160));
+    if(r.ct===false){if(r.champ)ko(nom,c,'champ « Votre contact » encore présent');if(/Contact :/.test(h))ko(nom,c,'ligne « Contact » dans le ticket');if(/github\.com/.test(r.url)&&!/compte GitHub/.test(r.note))ko(nom,c,'la note ne dit pas qu\'un compte GitHub est nécessaire');}}
+   await p.click('#sigcp');await p.waitForTimeout(300);
    const st=await p.textContent('#sigst');if(!/copié/.test(st))ko(nom,c,'copie :',st);
    const clip=await p.evaluate(()=>navigator.clipboard.readText().catch(()=>''));if(clip&&!(clip.includes('La date me semble fausse.')&&clip.includes('Lien : ')&&clip.includes('Objet : événement')))ko(nom,c,'texte copié incomplet');
    if(nom==='bureau'&&c===CARTES[0])await p.screenshot({path:path.join(DIR,'..','signal-bureau.png')});if(nom==='tel'&&c===CARTES[0])await p.screenshot({path:path.join(DIR,'..','signal-tel.png')});

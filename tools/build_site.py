@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Assemble le site final (noms GitHub Pages, liens relatifs, navigation dans le même onglet).
 Usage : python3 tools/build_site.py   →  site/  (+ site.zip)
+        ATLAS_NOINDEX=1 python3 tools/build_site.py   →  idem, avec <meta name="robots" content="noindex"> (version dev)
 Chaque page source est un fragment d'artefact ; on ajoute le squelette HTML et on remplace
 les huit URL d'artefact (une occurrence par fichier, dans ATLAS_LINKS) par des chemins relatifs."""
 import os, re, shutil, sys
@@ -18,6 +19,7 @@ PAGES = {  # clé : (source, chemin final, URL d'artefact)
 ASSETS = {'terre_4096.jpg': 'refonte/globe/terre_4096.jpg', 'terre_8192.jpg': 'refonte/globe/terre_8192.jpg',
           'peuplement-musique.mp3': 'antiquite/musique/Peuplement-musique-4min.mp3'}
 S = R + '/site'
+NOINDEX = os.environ.get('ATLAS_NOINDEX') == '1'  # version de travail (dev) : pages exclues des moteurs de recherche
 shutil.rmtree(S, ignore_errors=True)
 os.makedirs(S + '/assets'); bilan = []
 for a, src in ASSETS.items(): shutil.copy(R + '/' + src, S + '/assets/' + a)
@@ -34,7 +36,8 @@ for k, (src, dst, url) in PAGES.items():
     reste = len(re.findall(r'claude\.ai/artifact', h))
     head = ('<!doctype html>\n<html lang="fr">\n<head>\n<meta charset="utf-8">\n'
             '<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">\n'
-            '<script>window.ATLAS_SAME_TAB=true</script>\n')
+            + ('<meta name="robots" content="noindex">\n' if NOINDEX else '')
+            + '<script>window.ATLAS_SAME_TAB=true</script>\n')
     os.makedirs(os.path.dirname(S + '/' + dst), exist_ok=True)
     open(S + '/' + dst, 'w', encoding='utf-8').write(head + h + '\n</html>\n')
     bilan.append(f"{dst:34s} {len(h)//1024:5d} Ko  liens absents: {','.join(manq) or '-'}  URL d'artefact restantes: {reste}")

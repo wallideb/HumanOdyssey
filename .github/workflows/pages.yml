@@ -1,0 +1,100 @@
+# Publication sur GitHub Pages par la branche gh-pages (docs/DECISIONS-2026-12-01.md, section 3).
+#   main → racine du site : https://wallideb.github.io/HumanOdyssey/
+#   dev  → sous-dossier /dev/ : https://wallideb.github.io/HumanOdyssey/dev/ (pages en noindex)
+# Réglage du dépôt : Settings → Pages → Source « Deploy from a branch », branche gh-pages, dossier / (root).
+# Tant que main n'a rien publié, la racine affiche une page d'attente.
+name: Publication (gh-pages)
+
+on:
+  push:
+    branches: [main, dev]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+# Une seule publication à la fois : main et dev écrivent sur la même branche gh-pages.
+concurrency:
+  group: gh-pages
+  cancel-in-progress: false
+
+jobs:
+  publier:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+
+      - name: Dépendances
+        run: |
+          npm ci
+          npm install --no-save playwright
+          npx playwright install --with-deps chromium
+
+      - name: Construction
+        env:
+          ATLAS_NOINDEX: ${{ github.ref_name == 'dev' && '1' || '' }}
+        run: |
+          python3 moteur/build.py toutes --silencieux
+          (cd accueil && python3 build.py)
+          (cd antiquite && python3 film_data.py && python3 build.py)
+          python3 tools/build_site.py
+
+      - name: Empreinte (main seulement, version de référence)
+        if: github.ref_name == 'main'
+        run: cd site && md5sum -c --quiet ../docs/site.md5 || echo "::warning::site/ diffère de docs/site.md5 (normal si les sources ont changé depuis la remise ; mettre l'empreinte à jour)"
+
+      - name: Test du site assemblé
+        run: node tools/test_site.js
+
+      - name: Publication sur gh-pages
+        env:
+          BRANCHE: ${{ github.ref_name }}
+        run: |
+          git config --global user.name "github-actions[bot]"
+          git config --global user.email "41898299+github-actions[bot]@users.noreply.github.com"
+          if git ls-remote --exit-code --heads origin gh-pages >/dev/null; then
+            git clone --depth 1 --branch gh-pages "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" pub
+          else
+            mkdir pub && git -C pub init -b gh-pages && git -C pub remote add origin "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git"
+          fi
+          if [ "$BRANCHE" = main ]; then
+            # racine = site de main ; on garde .git et le dossier dev/
+            find pub -mindepth 1 -maxdepth 1 ! -name .git ! -name dev -exec rm -rf {} +
+            cp -a site/. pub/
+          else
+            rm -rf pub/dev && cp -a site pub/dev
+            if [ ! -f pub/index.html ]; then
+              cat > pub/index.html <<'HTML'
+          <!doctype html>
+          <html lang="fr">
+          <head>
+          <meta charset="utf-8">
+          <meta name="viewport" content="width=device-width, initial-scale=1">
+          <meta name="robots" content="noindex">
+          <title>Human Odyssey — Atlas des histoires humaines</title>
+          <style>body{font-family:system-ui,sans-serif;max-width:36rem;margin:15vh auto;padding:0 1rem;line-height:1.5}</style>
+          </head>
+          <body>
+          <h1>Human Odyssey</h1>
+          <p>Atlas des histoires humaines. La première version publique est en préparation.</p>
+          <p><a href="dev/">Voir la version de travail</a></p>
+          </body>
+          </html>
+          HTML
+            fi
+          fi
+          touch pub/.nojekyll
+          cd pub
+          git add -A
+          if git diff --cached --quiet; then echo "Rien de nouveau à publier."; exit 0; fi
+          git commit -q -m "Publication $BRANCHE ${GITHUB_SHA::7}"
+          git push origin gh-pages

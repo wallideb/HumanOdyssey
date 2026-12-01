@@ -1,6 +1,7 @@
 # Atlas des histoires humaines — instructions pour Claude
 
-Lis ce fichier en entier avant tout travail, puis `docs/MIGRATION.md` (ce qu'il faut faire maintenant) et `docs/A_FAIRE.md` (ce qui reste).
+Lis ce fichier en entier avant tout travail, puis `docs/DECISIONS-2026-12-01.md` (décisions de l'utilisateur et ordre de travail ;
+il l'emporte en cas de contradiction), `docs/MIGRATION.md` et `docs/A_FAIRE.md` (ce qui reste).
 L'historique complet du projet est dans `docs/JOURNAL.md` (à compléter à la fin de chaque séance de travail).
 
 ## Le projet

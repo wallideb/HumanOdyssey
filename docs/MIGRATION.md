@@ -31,6 +31,9 @@ Trois fichiers ont été remis à l'utilisateur :
    Environnement prévu : Linux ou macOS (ou WSL). Sous Windows sans WSL, lancer les `.sh` avec Git Bash et remplacer `python3` par `python`.
 
 ## Étape 2 — publier
+> **Remplacé** par `docs/DECISIONS-2026-12-01.md`, section 3 : branche `gh-pages`, `main` à la racine, `dev` sous `/dev/`
+> (noindex), workflow `.github/workflows/pages.yml`. Les questions G1 à G5 et U12 ci-dessus sont tranchées dans ce même fichier.
+
 - `.github/workflows/pages.yml` : Python 3 + Node, `npm ci`, les quatre constructions, `node tools/test_site.js`, puis
   `actions/upload-pages-artifact` (dossier `site/`) et `actions/deploy-pages`. Réglage du dépôt : « Pages : GitHub Actions ».
 - Variante sans action : pousser le contenu de `site/` sur une branche `gh-pages`. `site/.nojekyll` est déjà présent.

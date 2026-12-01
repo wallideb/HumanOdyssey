@@ -271,3 +271,20 @@ Réponses : D1 garder, D2 garder, D3 autochtone + « indiquer la tutelle des USA
   l'accueil absentes (les constructions de l'accueil et du film les copient désormais depuis `refonte/globe` et `antiquite/musique`).
   Non vérifié depuis le dépôt : régénération de la géométrie (scripts `*.mjs`, demande historical-basemaps) et `antiquite/prep.py`
   (demande Cliopatria) ; l'audit complet des huit pages n'a été lancé que dans le dossier d'origine.
+
+## 1er décembre 2026 — mise en place du dépôt GitHub (wallideb/HumanOdyssey, branche dev)
+- Archive décompressée à la racine (README remplacé, `LICENSE` GPL-3.0 gardé), `LICENCES.md` déplacé dans `docs/`, archives retirées.
+  Décisions de l'utilisateur déposées dans `docs/DECISIONS-2026-12-01.md` (l'emportent sur MIGRATION et A_FAIRE).
+- **Étape 1 de MIGRATION vérifiée dans le dépôt** (Node 22, Python 3.13, Linux) : `npm install` (crée `package-lock.json`, versionné
+  pour `npm ci`), quatre constructions, `site/` identique à `docs/site.md5` (12/12). Tests : site TOUT PASSE, fonctions 12/12 [OK],
+  cartons illustrés 422, accueil 71/71, film 67/67.
+- **Signalement** : `ATLAS_SIGNAL` réglé sur les tickets GitHub du dépôt ; nouvelles clés `contact:false` (retire « Votre contact »,
+  les tickets étant publics) et `note` (dit qu'un compte GitHub est nécessaire) lues par `moteur/js/m2.js`. `tools/test_signal.js`
+  contrôle en plus le lien « Envoyer », l'absence du champ et de la ligne « Contact » : 24 drapeaux, tout passe.
+  Pas encore fait : drapeau sur l'accueil et dans le film (DECISIONS, section 4).
+- **Publication** : `.github/workflows/pages.yml` (push sur main ou dev : constructions, `test_site.js`, puis copie dans `gh-pages`,
+  racine pour main sans toucher à `dev/`, `dev/` pour dev, page d'attente à la racine tant que main n'a rien publié).
+  `ATLAS_NOINDEX=1 python3 tools/build_site.py` ajoute `<meta name="robots" content="noindex">` (version dev). Déploiement simulé en
+  local sur un dépôt nu (dev, main, dev) : les deux versions coexistent. Réglage Pages → branche `gh-pages` à faire par l'utilisateur
+  (API Pages inaccessible depuis la session). Issues activées (vérifié).
+

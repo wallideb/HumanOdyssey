@@ -1,0 +1,691 @@
+[
+ {
+  "id": "soie",
+  "title": "Les routes de la soie",
+  "intro": "Du XIe au XVe siècle, les routes caravanières qui traversent l'Asie centrale passent successivement sous le contrôle de dynasties turques, de l'Empire mongol puis de Tamerlan. L'ouverture de la route maritime vers l'Inde par les Européens, à la fin du XVe siècle, offre une alternative aux itinéraires terrestres.",
+  "steps": [
+   {
+    "y": 1006,
+    "lon": 79.92,
+    "lat": 37.11,
+    "place": "Khotan",
+    "t": "Les Karakhanides conquièrent Khotan",
+    "x": "En 1006, Yusuf Qadir Khan, souverain karakhanide installé à Kachgar, conquiert le royaume de Khotan, qui cesse d'exister comme État indépendant. Cette oasis de la bordure sud du bassin du Tarim se trouvait sur les routes caravanières d'Asie centrale.",
+    "src": [
+     "Wikipédia (EN) : Kara-Khanid Khanate",
+     "https://en.wikipedia.org/wiki/Kara-Khanid_Khanate"
+    ],
+    "mv": [
+     [
+      "Kachgar",
+      75.99,
+      39.47
+     ]
+    ]
+   },
+   {
+    "y": 1220,
+    "lon": 66.96,
+    "lat": 39.65,
+    "place": "Samarcande",
+    "t": "Gengis Khan prend Samarcande",
+    "x": "Au printemps 1220 (il arrive en mars), Gengis Khan assiège Samarcande, ville khorezmienne de Transoxiane. Après cinq jours, la plupart des soldats se rendent ; la citadelle résiste un peu plus longtemps. La campagne fait suite à l'affaire d'Otrar (1218) où des marchands mongols avaient été mis à mort.",
+    "src": [
+     "Wikipédia (EN) : Mongol conquest of Khwarezmia",
+     "https://en.wikipedia.org/wiki/Mongol_conquest_of_Khwarezmia"
+    ],
+    "mv": [
+     [
+      "Mongolie",
+      102.8,
+      47.2
+     ]
+    ]
+   },
+   {
+    "y": 1275,
+    "lon": 116.18,
+    "lat": 42.35,
+    "place": "Shangdu (Mongolie-Intérieure)",
+    "t": "Marco Polo à la cour de Kubilaï Khan",
+    "x": "Parti de Venise en 1271, Marco Polo atteint Shangdu, résidence d'été de Kubilaï Khan, après environ trois ans et demi de voyage par la route de Hormuz puis l'Asie centrale. La date d'arrivée n'est pas connue avec précision : les spécialistes retiennent surtout 1275, parfois 1274, et la fourchette 1271-1275 reste citée.",
+    "src": [
+     "Wikipédia (EN) : Marco Polo",
+     "https://en.wikipedia.org/wiki/Marco_Polo"
+    ],
+    "mv": [
+     [
+      "Ormuz",
+      56.45,
+      27.1
+     ]
+    ]
+   },
+   {
+    "y": 1345,
+    "lon": 118.59,
+    "lat": 24.91,
+    "place": "Quanzhou (Fujian)",
+    "t": "Ibn Battuta en Chine",
+    "x": "Parti de Tanger en 1325, le voyageur Ibn Battuta arrive à Quanzhou, port de la côte du Fujian, en 1345 selon le récit de la Rihla. Certains chercheurs mettent en doute la réalité de son séjour en Chine ou l'originalité de ses descriptions.",
+    "src": [
+     "Wikipédia (EN) : Ibn Battuta",
+     "https://en.wikipedia.org/wiki/Ibn_Battuta"
+    ],
+    "mv": [
+     [
+      "Samudera Pasai",
+      97.2,
+      5.1
+     ]
+    ]
+   },
+   {
+    "y": 1370,
+    "lon": 66.96,
+    "lat": 39.65,
+    "place": "Samarcande",
+    "t": "Samarcande, capitale de Tamerlan",
+    "x": "Tamerlan (Timur) fait de Samarcande sa capitale en 1370 selon certaines sources, au milieu des années 1380 selon d'autres. Il y lance des constructions monumentales, dont la mosquée Bibi-Khanym après sa campagne en Inde de 1398-1399.",
+    "src": [
+     "Wikipédia (EN) : Samarkand",
+     "https://en.wikipedia.org/wiki/Samarkand"
+    ]
+   },
+   {
+    "y": 1372,
+    "lon": 98.21,
+    "lat": 39.8,
+    "place": "Passe de Jiayuguan (Gansu)",
+    "t": "Jiayuguan, porte occidentale de la Chine des Ming",
+    "x": "Le fort de Jiayuguan est bâti vers 1372, au début de la dynastie Ming, à l'extrémité ouest de la Grande Muraille des Ming. Il commande le passage le plus étroit du corridor du Hexi ; sous les Ming, la plupart des marchands et envoyés d'Asie centrale et occidentale entraient en Chine par cette passe.",
+    "src": [
+     "Wikipédia (EN) : Jiayuguan Pass",
+     "https://en.wikipedia.org/wiki/Jiayuguan_Pass"
+    ],
+    "mv": [
+     [
+      "Kachgar",
+      75.99,
+      39.47
+     ]
+    ]
+   },
+   {
+    "y": 1498,
+    "lon": 75.78,
+    "lat": 11.25,
+    "place": "Calicut (Kozhikode)",
+    "t": "Vasco de Gama atteint l'Inde par la mer",
+    "x": "Entre le 18 et le 20 mai 1498, la flotte de Vasco de Gama arrive près de Calicut, sur la côte de Malabar, après avoir contourné l'Afrique. Cette arrivée ouvre une route maritime directe entre l'Europe et l'Asie ; les Portugais déclarent venir chercher « des chrétiens et des épices ». À partir de 1453, la concurrence ottomane pèse sur le contrôle des routes terrestres.",
+    "src": [
+     "Wikipédia (EN) : Vasco da Gama",
+     "https://en.wikipedia.org/wiki/Vasco_da_Gama"
+    ],
+    "mv": [
+     [
+      "Malindi",
+      40.12,
+      -3.22
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "id": "islam",
+  "title": "L'expansion de l'islam après l'an 1000",
+  "intro": "Entre le XIe et le XVe siècle, l'islam progresse par la conquête en Asie du Sud et en Anatolie, puis par la conversion de dynasties mongoles et de cités marchandes en Asie du Sud-Est. Les dates de plusieurs de ces événements restent discutées.",
+  "steps": [
+   {
+    "y": 1026,
+    "lon": 70.37,
+    "lat": 20.9,
+    "place": "Somnath (Veraval, Gujarat)",
+    "t": "Mahmud de Ghazni saccage Somnath",
+    "x": "Le sultan ghaznévide Mahmud de Ghazni, dont les expéditions en Inde commencent vers l'an 1000, attaque le temple de Somnath au Gujarat. L'article donne tantôt 1025, tantôt 1026 ; le tableau récapitulatif date le sac du 8 janvier 1026. Mahmud annexe surtout le Pendjab.",
+    "src": [
+     "Wikipédia (EN) : Mahmud of Ghazni",
+     "https://en.wikipedia.org/wiki/Mahmud_of_Ghazni"
+    ],
+    "mv": [
+     [
+      "Ghazni",
+      68.42,
+      33.55
+     ]
+    ]
+   },
+   {
+    "y": 1071,
+    "lon": 42.54,
+    "lat": 39.14,
+    "place": "Manzikert (Malazgirt, Turquie)",
+    "t": "Les Seldjoukides battent les Byzantins à Manzikert",
+    "x": "Le 26 août 1071, le sultan seldjoukide Alp Arslan bat l'armée de l'empereur byzantin Romain IV Diogène, qui est capturé. La défaite affaiblit l'autorité byzantine en Anatolie et ouvre la voie à une turquisation progressive de la région, même si les historiens actuels nuancent l'idée d'un effondrement immédiat.",
+    "src": [
+     "Wikipédia (EN) : Battle of Manzikert",
+     "https://en.wikipedia.org/wiki/Battle_of_Manzikert"
+    ],
+    "mv": [
+     [
+      "Manzikert",
+      42.54,
+      39.14,
+      "Anatolie",
+      32.5,
+      38.6
+     ]
+    ]
+   },
+   {
+    "y": 1206,
+    "lon": 74.34,
+    "lat": 31.55,
+    "place": "Lahore",
+    "t": "Fondation du sultanat de Delhi",
+    "x": "En 1206, après l'assassinat de Muhammad de Ghor, son ancien esclave Qutb ud-Din Aibak devient le premier sultan de Delhi. Lahore est la capitale de 1206 à 1210, avant Badaun puis Delhi. Certains historiens font remonter le sultanat à 1192.",
+    "src": [
+     "Wikipédia (EN) : Delhi Sultanate",
+     "https://en.wikipedia.org/wiki/Delhi_Sultanate"
+    ],
+    "mv": [
+     [
+      "Ghor",
+      64.9,
+      34.3
+     ],
+     [
+      "Lahore",
+      74.34,
+      31.55,
+      "Delhi",
+      77.21,
+      28.61
+     ]
+    ]
+   },
+   {
+    "y": 1267,
+    "lon": 97.6,
+    "lat": 5.18,
+    "place": "Samudera Pasai (nord de Sumatra)",
+    "t": "Samudera Pasai, royaume musulman du nord de Sumatra",
+    "x": "Le royaume de Samudera Pasai est traditionnellement daté de 1267, par Merah Silu devenu Malik al-Salih après sa conversion. Les sources sont rares et mêlées de légendes ; une tombe royale est datée de 1297 (696 de l'hégire). Ibn Battuta y séjourne en 1345.",
+    "src": [
+     "Wikipédia (EN) : Samudera Pasai Sultanate",
+     "https://en.wikipedia.org/wiki/Samudera_Pasai_Sultanate"
+    ]
+   },
+   {
+    "y": 1295,
+    "lon": 51.5,
+    "lat": 35.9,
+    "place": "Montagnes au nord de Téhéran (Iran)",
+    "t": "Ghazan se convertit à l'islam",
+    "x": "Le 16 juin 1295, l'ilkhan Ghazan se déclare musulman sur le conseil de l'émir Nawruz, et ses troupes suivent son exemple. Britannica situe la conversion dans les montagnes au nord de Téhéran. Elle marque le passage de l'Ilkhanat à l'islam sunnite ; le lieu exact reste approximatif.",
+    "src": [
+     "Britannica : Maḥmūd Ghāzān",
+     "https://www.britannica.com/biography/Mahmud-Ghazan"
+    ]
+   },
+   {
+    "y": 1445,
+    "lon": 102.25,
+    "lat": 2.19,
+    "place": "Malacca (péninsule malaise)",
+    "t": "L'islam s'affermit à Malacca",
+    "x": "Le sultanat de Malacca est fondé vers 1400 par Parameswara. La date de la conversion du souverain est incertaine : les Annales malaises la placent sous Muhammad Shah (1424-1444), et l'islam est jugé solidement établi sous Muzaffar Shah (1445-1459). Depuis Malacca, il se diffuse à Sumatra, dans la péninsule, à Java et aux Philippines.",
+    "src": [
+     "Wikipédia (EN) : Malacca Sultanate",
+     "https://en.wikipedia.org/wiki/Malacca_Sultanate"
+    ],
+    "mv": [
+     [
+      "Malacca",
+      102.25,
+      2.2,
+      "Sumatra",
+      101.5,
+      0.3
+     ],
+     [
+      "Malacca",
+      102.25,
+      2.2,
+      "Java",
+      110.6,
+      -6.9
+     ],
+     [
+      "Malacca",
+      102.25,
+      2.2,
+      "Philippines (Sulu)",
+      121.0,
+      6.0
+     ]
+    ]
+   },
+   {
+    "y": 1478,
+    "lon": 110.64,
+    "lat": -6.89,
+    "place": "Demak (Java central)",
+    "t": "Demak, sultanat de la côte nord de Java",
+    "x": "Situé sur la côte nord de Java, Demak est traditionnellement attribué à Raden Patah, qui aurait fait bâtir la Grande Mosquée. Les sources divergent : règne de Raden Patah daté de 1475 à 1518, indépendance vis-à-vis de Majapahit en 1478, fondation selon un chronogramme en 1481. En 1513, Pati Unus attaque la Malacca portugaise.",
+    "src": [
+     "Wikipédia (EN) : Sultanate of Demak",
+     "https://en.wikipedia.org/wiki/Sultanate_of_Demak"
+    ],
+    "mv": [
+     [
+      "Demak",
+      110.64,
+      -6.89,
+      "Malacca",
+      102.25,
+      1568
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "id": "croisades",
+  "title": "Les croisades au Levant",
+  "intro": "À partir de 1097, les armées de la première croisade fondent en Syrie et en Palestine des États latins. Ceux-ci sont peu à peu repris par les puissances musulmanes, jusqu'à la chute d'Acre en 1291.",
+  "steps": [
+   {
+    "y": 1098,
+    "lon": 36.16,
+    "lat": 36.2,
+    "place": "Antioche (Antakya)",
+    "t": "Prise d'Antioche par les croisés",
+    "x": "Les croisés assiègent Antioche d'octobre 1097 à juin 1098. Bohémond de Tarente entre dans la ville les 2-3 juin 1098 grâce à la complicité d'un garde arménien, puis les croisés repoussent Kerbogha le 28 juin. Bohémond devient le premier prince d'Antioche.",
+    "src": [
+     "Wikipédia (EN) : Siege of Antioch",
+     "https://en.wikipedia.org/wiki/Siege_of_Antioch"
+    ],
+    "mv": [
+     [
+      "Constantinople",
+      28.98,
+      41.01,
+      "Nicée",
+      29.72,
+      40.43
+     ],
+     [
+      "Nicée",
+      29.72,
+      40.43
+     ]
+    ]
+   },
+   {
+    "y": 1099,
+    "lon": 35.23,
+    "lat": 31.78,
+    "place": "Jérusalem",
+    "t": "Les croisés prennent Jérusalem",
+    "x": "Le siège dure du 7 juin au 15 juillet 1099 contre la garnison fatimide d'Iftikhar al-Dawla. Les croisés tuent de nombreux habitants musulmans et juifs ; les estimations modernes vont d'environ 3 000 à 10 000 morts. Baudouin est couronné premier roi de Jérusalem à Noël 1100.",
+    "src": [
+     "Wikipédia (EN) : Siege of Jerusalem (1099)",
+     "https://en.wikipedia.org/wiki/Siege_of_Jerusalem_(1099)"
+    ],
+    "mv": [
+     [
+      "Antioche",
+      36.16,
+      36.2
+     ]
+    ]
+   },
+   {
+    "y": 1144,
+    "lon": 38.79,
+    "lat": 37.16,
+    "place": "Édesse (Urfa)",
+    "t": "Zengi s'empare d'Édesse",
+    "x": "Imad ad-Din Zengi prend Édesse le 24 décembre 1144 après un siège commencé le 28 novembre ; la citadelle se rend le 26 décembre. La nouvelle déclenche la deuxième croisade.",
+    "src": [
+     "Wikipédia (EN) : Siege of Edessa (1144)",
+     "https://en.wikipedia.org/wiki/Siege_of_Edessa_(1144)"
+    ]
+   },
+   {
+    "y": 1187,
+    "lon": 35.45,
+    "lat": 32.8,
+    "place": "Cornes de Hattin (près de Tibériade)",
+    "t": "Saladin écrase les croisés à Hattin",
+    "x": "Les 3-4 juillet 1187, l'armée ayyoubide de Saladin capture ou tue l'essentiel de l'armée du roi Gui de Lusignan. Jérusalem capitule le 2 octobre 1187 après négociation avec Balian d'Ibelin.",
+    "src": [
+     "Wikipédia (EN) : Battle of Hattin",
+     "https://en.wikipedia.org/wiki/Battle_of_Hattin"
+    ],
+    "mv": [
+     [
+      "Golan",
+      35.8,
+      33.0
+     ],
+     [
+      "Séphorie",
+      35.28,
+      32.75
+     ]
+    ]
+   },
+   {
+    "y": 1260,
+    "lon": 35.36,
+    "lat": 32.55,
+    "place": "Aïn Djalout (Galilée)",
+    "t": "Les Mamelouks arrêtent les Mongols",
+    "x": "Le 3 septembre 1260, les Mamelouks de Qutuz et Baybars battent les Mongols de Kitbuqa à Aïn Djalout. Les Francs d'Acre restent neutres et laissent l'armée mamelouke traverser leur territoire. Les Mongols sont chassés de Syrie ; l'Ilkhanat tentera encore, en vain, de la reconquérir jusqu'en 1313.",
+    "src": [
+     "Wikipédia (EN) : Battle of Ain Jalut",
+     "https://en.wikipedia.org/wiki/Battle_of_Ain_Jalut"
+    ],
+    "mv": [
+     [
+      "Le Caire",
+      31.24,
+      30.04
+     ],
+     [
+      "Baalbek",
+      36.2,
+      34.0
+     ]
+    ]
+   },
+   {
+    "y": 1271,
+    "lon": 36.29,
+    "lat": 34.76,
+    "place": "Krak des Chevaliers (Syrie)",
+    "t": "Baybars prend le Krak des Chevaliers",
+    "x": "Confié aux Hospitaliers en 1142, le château est assiégé par Baybars à partir du 3 mars 1271. La garnison se rend le 8 avril 1271, à la suite d'une lettre contrefaite qui la convainc de capituler.",
+    "src": [
+     "Wikipédia (EN) : Krak des Chevaliers",
+     "https://en.wikipedia.org/wiki/Krak_des_Chevaliers"
+    ]
+   },
+   {
+    "y": 1291,
+    "lon": 35.07,
+    "lat": 32.92,
+    "place": "Saint-Jean-d'Acre",
+    "t": "Chute d'Acre",
+    "x": "Le siège mené par le sultan mamelouk al-Ashraf Khalil commence entre le 4 et le 7 avril 1291 et s'achève le 18 mai avec la chute de la ville, dernier grand bastion du royaume de Jérusalem. La dernière tour templière se rend le 28 mai. La présence latine sur le continent prend fin ; le royaume ne survit que de nom à Chypre.",
+    "src": [
+     "Wikipédia (EN) : Siege of Acre (1291)",
+     "https://en.wikipedia.org/wiki/Siege_of_Acre_(1291)"
+    ],
+    "mv": [
+     [
+      "Le Caire",
+      31.24,
+      30.04
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "id": "epices",
+  "title": "Le commerce maritime des épices dans l'océan Indien",
+  "intro": "Du XIe au XVIIe siècle, le contrôle des détroits de Malaisie et des ports de l'Inde passe des royaumes asiatiques aux Portugais puis aux Néerlandais. Les épices, notamment le poivre, la muscade et le macis, structurent ces rivalités.",
+  "steps": [
+   {
+    "y": 1025,
+    "lon": 104.77,
+    "lat": -2.99,
+    "place": "Palembang (Sumatra)",
+    "t": "Les Chola attaquent Srivijaya",
+    "x": "Le roi chola Rajendra lance en 1025 (l'expédition est datée 1025-1026) une attaque navale contre Srivijaya. Palembang est pillée et le roi Sangrama Vijayottunggavarman capturé. Les motifs sont discutés, notamment l'entrave au commerce chola avec la Chine ; le monopole maritime de Srivijaya en sort affaibli.",
+    "src": [
+     "Wikipédia (EN) : Chola invasion of Srivijaya",
+     "https://en.wikipedia.org/wiki/Chola_invasion_of_Srivijaya"
+    ],
+    "mv": [
+     [
+      "Pays chola (Thanjavur)",
+      79.14,
+      10.79
+     ]
+    ]
+   },
+   {
+    "y": 1405,
+    "lon": 121.1,
+    "lat": 31.45,
+    "place": "Liujiagang (Taicang, Chine)",
+    "t": "Premier voyage de Zheng He",
+    "x": "Zheng He commande sept expéditions entre 1405 et 1433. La première part le 11 juillet 1405 avec 317 navires et près de 28 000 hommes, depuis Suzhou ou Liuhe (Taicang).",
+    "src": [
+     "Wikipédia (EN) : Zheng He",
+     "https://en.wikipedia.org/wiki/Zheng_He"
+    ],
+    "mv": [
+     [
+      "Liujiagang",
+      121.1,
+      31.45,
+      "Calicut",
+      75.78,
+      11.25
+     ]
+    ]
+   },
+   {
+    "y": 1498,
+    "lon": 75.78,
+    "lat": 11.25,
+    "place": "Calicut (Kozhikode)",
+    "t": "Vasco de Gama arrive à Calicut",
+    "x": "Le 20 mai 1498, Vasco de Gama atteint la côte de Malabar près de Calicut après avoir contourné l'Afrique. Il y est reçu par le Zamorin, mais le contact n'aboutit à aucun accord concret. Il ouvre pourtant la route maritime vers les épices, principalement le poivre et la cannelle.",
+    "src": [
+     "Wikipédia (EN) : Vasco da Gama",
+     "https://en.wikipedia.org/wiki/Vasco_da_Gama"
+    ],
+    "mv": [
+     [
+      "Malindi",
+      40.12,
+      -3.22
+     ]
+    ]
+   },
+   {
+    "y": 1510,
+    "lon": 73.91,
+    "lat": 15.5,
+    "place": "Goa (Velha Goa)",
+    "t": "Albuquerque s'empare de Goa",
+    "x": "En 1510, Afonso de Albuquerque prend Goa au sultanat de Bijapur avec l'aide du corsaire hindou Timoja. Elle devient le siège du vice-roi gouvernant les possessions portugaises d'Asie ; la capitale du vice-royaume y est transférée de Cochin en 1530.",
+    "src": [
+     "Wikipédia (EN) : Portuguese Goa",
+     "https://en.wikipedia.org/wiki/Portuguese_Goa"
+    ],
+    "mv": [
+     [
+      "Cochin",
+      76.26,
+      9.96
+     ]
+    ]
+   },
+   {
+    "y": 1511,
+    "lon": 102.25,
+    "lat": 2.19,
+    "place": "Malacca",
+    "t": "Les Portugais prennent Malacca",
+    "x": "Après un premier assaut le 25 juillet 1511, interrompu faute de vivres, Albuquerque capture Malacca en août 1511. Le sultan Mahmud Shah se replie ; son fils Alauddin fondera plus tard le sultanat de Johor.",
+    "src": [
+     "Wikipédia (EN) : Malacca Sultanate",
+     "https://en.wikipedia.org/wiki/Malacca_Sultanate"
+    ],
+    "mv": [
+     [
+      "Cochin",
+      76.26,
+      9.96
+     ]
+    ]
+   },
+   {
+    "y": 1619,
+    "lon": 106.82,
+    "lat": -6.13,
+    "place": "Batavia (Jakarta)",
+    "t": "Fondation de Batavia par la VOC",
+    "x": "Jan Pieterszoon Coen revient le 28 mai 1619 et rase Jayakarta deux jours plus tard. Batavia, bâtie sur ses ruines, devient le centre du réseau commercial asiatique de la VOC jusqu'à la dissolution de la compagnie en 1800. Le nom Batavia est officialisé le 18 janvier 1621.",
+    "src": [
+     "Wikipédia (EN) : Batavia, Dutch East Indies",
+     "https://en.wikipedia.org/wiki/Batavia,_Dutch_East_Indies"
+    ]
+   },
+   {
+    "y": 1621,
+    "lon": 129.9,
+    "lat": -4.52,
+    "place": "Banda Neira (îles Banda)",
+    "t": "La VOC conquiert les îles Banda",
+    "x": "Les îles Banda sont alors la seule source de muscade et de macis. En 1621, des soldats de la VOC, sous les ordres du gouverneur général Coen, débarquent à Banda Neira et occupent Lontar ; une quarantaine de chefs sont exécutés. La population passe d'environ 13 000-15 000 habitants à environ 1 000 survivants selon les estimations. La VOC garde le monopole de la muscade pendant près de deux siècles.",
+    "src": [
+     "Wikipédia (EN) : Banda Islands",
+     "https://en.wikipedia.org/wiki/Banda_Islands"
+    ],
+    "mv": [
+     [
+      "Batavia",
+      106.81,
+      -6.13
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "id": "resistances",
+  "title": "Les sociétés d'Asie face aux empires coloniaux",
+  "intro": "Aux XIXe et XXe siècles, princes, lettrés, paysans et peuples autochtones d'Asie répondent à la domination des empires européens, russe et japonais par la guerre, la désobéissance civile ou la construction de nations nouvelles, jusqu'aux indépendances de 1945.",
+  "steps": [
+   {
+    "y": 1825,
+    "lon": 110.36,
+    "lat": -7.8,
+    "place": "Yogyakarta (Java)",
+    "t": "Diponegoro mène la guerre de Java",
+    "x": "De 1825 à 1830, le prince javanais Diponegoro mène la résistance contre les Néerlandais. Capturé à Magelang, il perd une guerre très coûteuse, qui précède l'instauration du système des cultures forcées (1830).",
+    "src": [
+     "Wikipédia : Guerre de Java",
+     "https://fr.wikipedia.org/wiki/Guerre_de_Java"
+    ]
+   },
+   {
+    "y": 1855,
+    "lon": 87.4,
+    "lat": 24.5,
+    "place": "Santal Parganas (Jharkhand)",
+    "t": "Le Hul des Santals",
+    "x": "Le 30 juin 1855, les frères Sidhu et Kanhu Murmu soulèvent des milliers de Santals, peuple adivasi, contre les zamindars, les prêteurs et la Compagnie des Indes orientales. La révolte, réprimée au début de 1856, aurait fait plus de 15 000 morts ; le 30 juin est aujourd'hui commémoré au Jharkhand.",
+    "src": [
+     "Wikipédia (EN) : Santal rebellion",
+     "https://en.wikipedia.org/wiki/Santal_rebellion"
+    ]
+   },
+   {
+    "y": 1857,
+    "lon": 77.7,
+    "lat": 28.98,
+    "place": "Meerut et Delhi",
+    "t": "La révolte de 1857",
+    "x": "Le 10 mai 1857, des cipayes se mutinent à Meerut ; la noblesse, des propriétaires terriens et des paysans les rejoignent, et Bahadur Shah Zafar est proclamé empereur de l'Hindoustan à Delhi. Après la répression, la Couronne britannique prend le contrôle direct de l'Inde (1858). En Inde, la révolte est aussi appelée « première guerre d'indépendance ».",
+    "src": [
+     "Wikipédia : Révolte des cipayes",
+     "https://fr.wikipedia.org/wiki/R%C3%A9volte_des_cipayes"
+    ],
+    "mv": [
+     [
+      "Delhi",
+      77.21,
+      28.61
+     ]
+    ]
+   },
+   {
+    "y": 1885,
+    "lon": 107.58,
+    "lat": 16.46,
+    "place": "Huế (Viêt Nam)",
+    "t": "L'appel Cần Vương",
+    "x": "En juillet 1885, après l'échec d'une attaque contre les troupes françaises à Huế, le régent Tôn Thất Thuyết emmène l'empereur Hàm Nghi dans les montagnes et appelle en son nom à « aider le roi ». Des lettrés lèvent des bandes armées ; Hàm Nghi est capturé en 1888 et exilé en Algérie, Phan Đình Phùng résiste jusqu'en 1896.",
+    "src": [
+     "Wikipédia (EN) : Cần Vương movement",
+     "https://en.wikipedia.org/wiki/C%E1%BA%A7n_V%C6%B0%C6%A1ng_movement"
+    ]
+   },
+   {
+    "y": 1916,
+    "lon": 76.5,
+    "lat": 42.5,
+    "place": "Semirechie (Kirghizstan et Kazakhstan)",
+    "t": "L'Ürkün",
+    "x": "En 1916, la mobilisation des hommes musulmans d'Asie centrale dans des bataillons de travail provoque un soulèvement des Kirghizes et des Kazakhs. La répression tsariste fait, selon les estimations, de quelques dizaines de milliers à plusieurs centaines de milliers de morts, et des centaines de milliers de personnes fuient vers la Chine : l'« exode » (Ürkün).",
+    "src": [
+     "Wikipédia (EN) : Central Asian revolt of 1916",
+     "https://en.wikipedia.org/wiki/Central_Asian_revolt_of_1916"
+    ]
+   },
+   {
+    "y": 1928,
+    "lon": 106.85,
+    "lat": -6.19,
+    "place": "Batavia (Jakarta)",
+    "t": "Une nation, une langue : l'Indonésie",
+    "x": "Le 28 octobre 1928, le deuxième congrès de la jeunesse réunit des représentants de diverses régions des Indes néerlandaises, qui proclament une patrie, une nation et une langue communes : l'Indonésie et l'indonésien.",
+    "src": [
+     "Wikipédia (EN) : Youth Pledge",
+     "https://en.wikipedia.org/wiki/Youth_Pledge"
+    ]
+   },
+   {
+    "y": 1930,
+    "lon": 72.8,
+    "lat": 20.9,
+    "place": "De Sabarmati à Dandi (Gujarat)",
+    "t": "La marche du sel",
+    "x": "Le 12 mars 1930, Gandhi part de l'ashram de Sabarmati pour défier la loi britannique sur le sel ; la campagne de désobéissance civile décidée par le Congrès s'étend ensuite dans le pays.",
+    "src": [
+     "Wikipédia : Marche du sel",
+     "https://fr.wikipedia.org/wiki/Marche_du_sel"
+    ]
+   },
+   {
+    "y": 1945,
+    "lon": 106.83,
+    "lat": -6.2,
+    "place": "Jakarta et Hanoï",
+    "t": "Les indépendances proclamées",
+    "x": "Au lendemain de la capitulation japonaise, Soekarno proclame l'indépendance de l'Indonésie le 17 août 1945 et Hô Chi Minh celle du Viêt Nam le 2 septembre ; suivent des guerres contre le retour des puissances coloniales.",
+    "src": [
+     "Wikipédia : Proclamation d'indépendance de l'Indonésie",
+     "https://fr.wikipedia.org/wiki/Proclamation_d%27ind%C3%A9pendance_de_l%27Indon%C3%A9sie"
+    ],
+    "mv": [
+     [
+      "Hanoï",
+      105.85,
+      21.03
+     ]
+    ]
+   }
+  ]
+ }
+]

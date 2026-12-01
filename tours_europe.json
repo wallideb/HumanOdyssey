@@ -1,0 +1,1018 @@
+[
+ {
+  "id": "mediterranee-medievale",
+  "title": "Méditerranée médiévale : Byzance, Islam et croisades",
+  "intro": "De la bataille de Manzikert (1071) à la prise de Constantinople (1453), cette visite suit les rapports entre Byzance, les royaumes chrétiens d'Ibérie, les États latins et les puissances musulmanes. Les dates et les interprétations débattues sont signalées.",
+  "steps": [
+   {
+    "y": 1071,
+    "lon": 42.54,
+    "lat": 39.14,
+    "place": "Manzikert (Malazgirt), Turquie",
+    "t": "Bataille de Manzikert",
+    "x": "Le 26 août 1071, près de Manzikert, en Arménie byzantine (Malazgirt aujourd'hui, en Turquie), l'armée byzantine est battue. La bataille est souvent présentée comme un tournant de l'implantation turque en Anatolie ; les historiens discutent de sa portée exacte, la conquête de l'Anatolie s'étendant sur plusieurs décennies.",
+    "src": [
+     "Wikipedia EN, Battle of Manzikert",
+     "https://en.wikipedia.org/wiki/Battle_of_Manzikert"
+    ],
+    "mv": [
+     [
+      "Manzikert",
+      42.54,
+      39.14
+     ]
+    ]
+   },
+   {
+    "y": 1085,
+    "lon": -4.02,
+    "lat": 39.86,
+    "place": "Tolède, Espagne",
+    "t": "Alphonse VI entre à Tolède",
+    "x": "Le 25 mai 1085, Alphonse VI entre dans Tolède, après un accord de capitulation finalisé le 6 mai. La prise de la ville, ancienne capitale wisigothique, est une étape majeure de l'expansion des royaumes chrétiens dans le centre de la péninsule Ibérique.",
+    "src": [
+     "Wikipedia EN, Conquest of Toledo",
+     "https://en.wikipedia.org/wiki/Conquest_of_Toledo"
+    ],
+    "mv": [
+     [
+      "Tolède",
+      -4.02,
+      39.86
+     ]
+    ]
+   },
+   {
+    "y": 1096,
+    "lon": 5.07,
+    "lat": 49.79,
+    "place": "Bouillon (Lorraine) vers Constantinople",
+    "t": "Départ de la première croisade",
+    "x": "Les armées des princes quittent l'Europe à partir d'août 1096, la croisade populaire dès le printemps 1096. Les contingents arrivent à Constantinople entre novembre 1096 et avril 1097, puis prennent Antioche en juin 1098. Les motivations de l'expédition et ses conséquences font l'objet de débats historiographiques.",
+    "src": [
+     "Wikipedia EN, First Crusade",
+     "https://en.wikipedia.org/wiki/First_Crusade"
+    ],
+    "mv": [
+     [
+      "Bouillon",
+      5.07,
+      49.79,
+      "Constantinople",
+      28.98,
+      41.01
+     ]
+    ]
+   },
+   {
+    "y": 1204,
+    "lon": 28.98,
+    "lat": 41.01,
+    "place": "Constantinople (Istanbul), Turquie",
+    "t": "Prise de Constantinople par les croisés",
+    "x": "Le 13 avril 1204, les croisés prennent Constantinople et la pillent pendant trois jours. La flotte avait quitté Venise au début d'octobre 1202. L'événement marque durablement les relations entre Byzance et l'Occident latin ; la responsabilité des dirigeants vénitiens et des chefs croisés est discutée par les historiens.",
+    "src": [
+     "Wikipedia EN, Fourth Crusade",
+     "https://en.wikipedia.org/wiki/Fourth_Crusade"
+    ],
+    "mv": [
+     [
+      "Venise",
+      12.34,
+      45.44,
+      "Constantinople",
+      28.98,
+      41.01
+     ]
+    ]
+   },
+   {
+    "y": 1212,
+    "lon": -3.58,
+    "lat": 38.28,
+    "place": "Las Navas de Tolosa, Espagne",
+    "t": "Bataille de Las Navas de Tolosa",
+    "x": "Le 16 juillet 1212, une armée chrétienne conduite par Alphonse VIII de Castille bat les Almohades. Rassemblée à Tolède en mai, elle franchit la sierra par le col du Despeñaperros pour surprendre le camp almohade.",
+    "src": [
+     "Wikipedia EN, Battle of Las Navas de Tolosa",
+     "https://en.wikipedia.org/wiki/Battle_of_Las_Navas_de_Tolosa"
+    ],
+    "mv": [
+     [
+      "Tolède",
+      -4.02,
+      39.86,
+      "Las Navas",
+      -3.58,
+      38.28
+     ]
+    ]
+   },
+   {
+    "y": 1261,
+    "lon": 28.98,
+    "lat": 41.01,
+    "place": "Constantinople (Istanbul), Turquie",
+    "t": "Reprise de Constantinople par les troupes de Michel VIII",
+    "x": "Dans la nuit du 24 au 25 juillet 1261, un détachement commandé par le général Alexios Strategopoulos entre dans la ville par un passage secret et ouvre une porte. Michel VIII Paléologue y entre le 15 août et est couronné à Sainte-Sophie. La reprise met fin à l'Empire latin de Constantinople (1204–1261).",
+    "src": [
+     "Wikipedia EN, Recapture of Constantinople (1261)",
+     "https://en.wikipedia.org/wiki/Recapture_of_Constantinople_(1261)"
+    ],
+    "mv": []
+   },
+   {
+    "y": 1282,
+    "lon": 13.36,
+    "lat": 38.12,
+    "place": "Palerme, Sicile",
+    "t": "Vêpres siciliennes",
+    "x": "Les 30 et 31 mars 1282, autour du lundi de Pâques, un soulèvement éclate à Palerme, près de l'église du Saint-Esprit. L'insurrection se répand dans l'île jusqu'à la fin d'avril. Les historiens discutent des causes et des acteurs du soulèvement.",
+    "src": [
+     "Wikipedia EN, Sicilian Vespers",
+     "https://en.wikipedia.org/wiki/Sicilian_Vespers"
+    ],
+    "mv": [
+     [
+      "Palerme",
+      13.36,
+      38.12
+     ]
+    ]
+   },
+   {
+    "y": 1453,
+    "lon": 28.98,
+    "lat": 41.01,
+    "place": "Constantinople (Istanbul), Turquie",
+    "t": "Prise de Constantinople par les Ottomans",
+    "x": "Le siège commence le 6 avril 1453 et la ville tombe le 29 mai. L'armée de Mehmed II, dont l'artillerie est partie d'Andrinople (Edirne), prend la ville. La chute de la capitale byzantine est fréquemment retenue comme la fin de l'Empire byzantin.",
+    "src": [
+     "Wikipedia EN, Fall of Constantinople",
+     "https://en.wikipedia.org/wiki/Fall_of_Constantinople"
+    ],
+    "mv": [
+     [
+      "Andrinople (Edirne)",
+      26.56,
+      41.68,
+      "Constantinople",
+      1361,
+      41.01
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "id": "reformes-guerres-religion",
+  "title": "Réformes et guerres de religion (1517–1648)",
+  "intro": "De l'affichage des 95 thèses à la paix de Westphalie, cette visite suit la rupture religieuse en Europe et les conflits qui en découlent. Les dates débattues et les bilans sont signalés.",
+  "steps": [
+   {
+    "y": 1517,
+    "lon": 12.65,
+    "lat": 51.86,
+    "place": "Wittenberg, Allemagne",
+    "t": "Les 95 thèses de Luther",
+    "x": "Selon la tradition, Martin Luther affiche ses 95 thèses à la porte de l'église du château de Wittenberg le 31 octobre 1517. Ce récit est discuté : les sources s'accordent mal sur la date et sur l'affichage même des thèses.",
+    "src": [
+     "Wikipedia EN, Ninety-five Theses",
+     "https://en.wikipedia.org/wiki/Ninety-five_Theses"
+    ],
+    "mv": [
+     [
+      "Wittenberg",
+      12.65,
+      51.86
+     ]
+    ]
+   },
+   {
+    "y": 1521,
+    "lon": 8.36,
+    "lat": 49.63,
+    "place": "Worms, Allemagne",
+    "t": "Diète de Worms et édit de Worms",
+    "x": "La diète impériale de Worms se tient de la fin janvier à la fin mai 1521 (ouverture le 27 ou le 28 janvier). L'édit de Worms, daté du 25 mai 1521, est pris contre Luther ; il a été publié juste après la dernière session et antidaté d'environ trois semaines.",
+    "src": [
+     "Wikipedia EN, Diet of Worms",
+     "https://en.wikipedia.org/wiki/Diet_of_Worms"
+    ],
+    "mv": [
+     [
+      "Worms",
+      8.36,
+      49.63
+     ]
+    ]
+   },
+   {
+    "y": 1555,
+    "lon": 10.9,
+    "lat": 48.37,
+    "place": "Augsbourg, Allemagne",
+    "t": "Paix d'Augsbourg",
+    "x": "Signée le 25 septembre 1555 à Augsbourg, la paix reconnaît le luthéranisme dans l'Empire. Le principe cujus regio, ejus religio laisse au prince le choix de la religion de ses sujets, luthérienne ou catholique.",
+    "src": [
+     "Wikipedia EN, Peace of Augsburg",
+     "https://en.wikipedia.org/wiki/Peace_of_Augsburg"
+    ],
+    "mv": [
+     [
+      "Augsbourg",
+      10.9,
+      48.37
+     ]
+    ]
+   },
+   {
+    "y": 1562,
+    "lon": 4.99,
+    "lat": 48.56,
+    "place": "Wassy, France",
+    "t": "Massacre de Wassy",
+    "x": "Le 1er mars 1562, un massacre de protestants a lieu à Wassy. Il est considéré comme le premier grand événement des guerres de Religion françaises, qui s'achèvent par la paix d'Amboise du 19 mars 1563.",
+    "src": [
+     "Wikipedia EN, Massacre of Wassy",
+     "https://en.wikipedia.org/wiki/Massacre_of_Wassy"
+    ],
+    "mv": [
+     [
+      "Wassy",
+      4.99,
+      48.56
+     ]
+    ]
+   },
+   {
+    "y": 1572,
+    "lon": 2.35,
+    "lat": 48.86,
+    "place": "Paris, France",
+    "t": "Massacres de la Saint-Barthélemy",
+    "x": "Dans la nuit du 23 au 24 août 1572, des massacres de protestants éclatent à Paris, puis se répandent dans d'autres villes du royaume. Les estimations modernes du nombre de morts pour l'ensemble de la France varient de 5 000 à 30 000 selon les historiens.",
+    "src": [
+     "Wikipedia EN, Saint Bartholomew's Day massacre",
+     "https://en.wikipedia.org/wiki/Saint_Bartholomew%27s_Day_massacre"
+    ],
+    "mv": [
+     [
+      "Paris",
+      2.35,
+      48.86
+     ]
+    ]
+   },
+   {
+    "y": 1598,
+    "lon": -1.55,
+    "lat": 47.22,
+    "place": "Nantes, France",
+    "t": "Édit de Nantes",
+    "x": "L'édit, signé le 13 avril 1598 à Nantes (promulgation probablement le 30 avril), accorde des droits aux protestants. Louis XIV le révoque en octobre 1685 par l'édit de Fontainebleau.",
+    "src": [
+     "Wikipedia EN, Edict of Nantes",
+     "https://en.wikipedia.org/wiki/Edict_of_Nantes"
+    ],
+    "mv": [
+     [
+      "Nantes",
+      -1.55,
+      47.22
+     ]
+    ]
+   },
+   {
+    "y": 1618,
+    "lon": 14.42,
+    "lat": 50.09,
+    "place": "Prague, Bohême",
+    "t": "Défenestration de Prague",
+    "x": "Le 23 mai 1618, des états protestants de Bohême jettent par une fenêtre du château de Prague des gouverneurs royaux. L'événement conduit à la guerre de Trente Ans ; la bataille de la Montagne-Blanche (8 novembre 1620) en est la première bataille.",
+    "src": [
+     "Wikipedia EN, Defenestration of Prague",
+     "https://en.wikipedia.org/wiki/Defenestration_of_Prague"
+    ],
+    "mv": [
+     [
+      "Prague",
+      14.42,
+      50.09
+     ]
+    ]
+   },
+   {
+    "y": 1648,
+    "lon": 7.63,
+    "lat": 51.96,
+    "place": "Münster et Osnabrück, Allemagne",
+    "t": "Traités de Westphalie",
+    "x": "Les traités sont signés le 24 octobre 1648 à Münster (paix entre l'empereur et la France) et à Osnabrück (paix entre l'empereur et la Suède). Ils mettent fin à la guerre de Trente Ans dans l'Empire.",
+    "src": [
+     "Wikipedia EN, Peace of Westphalia",
+     "https://en.wikipedia.org/wiki/Peace_of_Westphalia"
+    ],
+    "mv": [
+     [
+      "Münster",
+      7.63,
+      51.96,
+      "Osnabrück",
+      8.05,
+      52.28
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "id": "revolutions-napoleon",
+  "title": "Révolutions et Napoléon (1789–1815)",
+  "intro": "De la prise de la Bastille à Waterloo, cette visite suit les révolutions françaises, les campagnes de Napoléon Bonaparte et la recomposition de l'Europe. Les dates et les qualifications débattues sont signalées.",
+  "steps": [
+   {
+    "y": 1789,
+    "lon": 2.37,
+    "lat": 48.85,
+    "place": "Paris, France",
+    "t": "Prise de la Bastille",
+    "x": "Le 14 juillet 1789, la Bastille, prison royale de Paris, est prise. Elle ne contient alors que sept prisonniers. L'événement est retenu comme l'un des temps forts de la Révolution française.",
+    "src": [
+     "Wikipedia EN, Storming of the Bastille",
+     "https://en.wikipedia.org/wiki/Storming_of_the_Bastille"
+    ],
+    "mv": [
+     [
+      "Paris",
+      2.35,
+      48.86
+     ]
+    ]
+   },
+   {
+    "y": 1791,
+    "lon": 5.04,
+    "lat": 49.22,
+    "place": "Varennes-en-Argonne, France",
+    "t": "Fuite de Varennes",
+    "x": "Dans la nuit du 20 au 21 juin 1791, la famille royale tente de quitter Paris. Reconnue à Sainte-Menehould, elle est arrêtée à Varennes-en-Argonne et ramenée sous escorte à Paris.",
+    "src": [
+     "Wikipedia EN, Flight to Varennes",
+     "https://en.wikipedia.org/wiki/Flight_to_Varennes"
+    ],
+    "mv": [
+     [
+      "Paris",
+      2.35,
+      48.86,
+      "Varennes",
+      5.04,
+      49.22
+     ]
+    ]
+   },
+   {
+    "y": 1796,
+    "lon": 9.51,
+    "lat": 45.32,
+    "place": "Lodi, Lombardie",
+    "t": "Bataille de Lodi",
+    "x": "Le 10 mai 1796, l'armée française conduite par Napoléon Bonaparte bat l'arrière-garde autrichienne à Lodi, en Lombardie ; le gros de l'armée autrichienne se retire, et la bataille n'est pas décisive. Elle figure parmi les épisodes de la campagne d'Italie.",
+    "src": [
+     "Wikipedia EN, Battle of Lodi",
+     "https://en.wikipedia.org/wiki/Battle_of_Lodi"
+    ],
+    "mv": [
+     [
+      "Lodi",
+      9.51,
+      45.32
+     ]
+    ]
+   },
+   {
+    "y": 1799,
+    "lon": 2.21,
+    "lat": 48.85,
+    "place": "Saint-Cloud, près de Paris",
+    "t": "Coup d'État du 18 Brumaire",
+    "x": "Le 9 novembre 1799 (18 brumaire an VIII), le Directoire est renversé. Les Conseils sont transférés au château de Saint-Cloud, et un Consulat provisoire est formé avec Napoléon Bonaparte, Sieyès et Ducos.",
+    "src": [
+     "Wikipedia EN, 18 Brumaire",
+     "https://en.wikipedia.org/wiki/18_Brumaire"
+    ],
+    "mv": [
+     [
+      "Saint-Cloud",
+      2.21,
+      48.85
+     ]
+    ]
+   },
+   {
+    "y": 1805,
+    "lon": 16.76,
+    "lat": 49.13,
+    "place": "Austerlitz (Slavkov u Brna), Moravie",
+    "t": "Bataille d'Austerlitz",
+    "x": "Le 2 décembre 1805, près d'Austerlitz, en Moravie, l'armée de Napoléon bat les armées austro-russes. La bataille intervient après la capitulation autrichienne d'Ulm, le 20 octobre 1805.",
+    "src": [
+     "Wikipedia EN, Battle of Austerlitz",
+     "https://en.wikipedia.org/wiki/Battle_of_Austerlitz"
+    ],
+    "mv": [
+     [
+      "Ulm",
+      9.98,
+      48.4,
+      "Austerlitz",
+      16.76,
+      49.13
+     ]
+    ]
+   },
+   {
+    "y": 1806,
+    "lon": 2.35,
+    "lat": 48.86,
+    "place": "Paris, France",
+    "t": "Fondation de la Confédération du Rhin",
+    "x": "Le 12 juillet 1806, la Confédération du Rhin est fondée à Paris. Les envoyés des États concernés sont convoqués au ministère des Relations extérieures et doivent signer sur-le-champ. La confédération est dissoute le 4 novembre 1813.",
+    "src": [
+     "Wikipedia EN, Confederation of the Rhine",
+     "https://en.wikipedia.org/wiki/Confederation_of_the_Rhine"
+    ],
+    "mv": [
+     [
+      "Paris",
+      2.35,
+      48.86
+     ]
+    ]
+   },
+   {
+    "y": 1812,
+    "lon": 37.62,
+    "lat": 55.75,
+    "place": "Moscou, Russie",
+    "t": "Entrée dans Moscou",
+    "x": "La Grande Armée franchit le Niémen (Neman) dans la nuit du 23 au 24 juin 1812 ; Murat entre dans Moscou le 14 septembre, et Napoléon s'y installe ensuite au Kremlin. La retraite de novembre conduit au passage de la Bérézina (fin novembre 1812, du 26 au 28 ou 29), épisode difficile de la campagne.",
+    "src": [
+     "Wikipedia EN, French invasion of Russia",
+     "https://en.wikipedia.org/wiki/French_invasion_of_Russia"
+    ],
+    "mv": [
+     [
+      "Kaunas",
+      23.9,
+      54.9,
+      "Moscou",
+      37.62,
+      55.75
+     ]
+    ]
+   },
+   {
+    "y": 1815,
+    "lon": 4.41,
+    "lat": 50.68,
+    "place": "Waterloo, Belgique",
+    "t": "Bataille de Waterloo",
+    "x": "Le 18 juin 1815, près de Waterloo (à environ 15 km au sud de Bruxelles), l'armée française de Napoléon est battue par les armées de Wellington et de Blücher. La défaite clôt la campagne de 1815.",
+    "src": [
+     "Wikipedia EN, Battle of Waterloo",
+     "https://en.wikipedia.org/wiki/Battle_of_Waterloo"
+    ],
+    "mv": [
+     [
+      "Waterloo",
+      4.41,
+      50.68
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "id": "nations-unifications",
+  "title": "Nations et unifications (1830–1871)",
+  "intro": "De la révolution belge à la proclamation de l'Empire allemand, cette visite suit les révolutions, les guerres et les processus d'unification qui recomposent l'Europe centrale et méridionale au XIXe siècle. Les dates et les interprétations débattues sont signalées.",
+  "steps": [
+   {
+    "y": 1830,
+    "lon": 4.35,
+    "lat": 50.85,
+    "place": "Bruxelles, Belgique",
+    "t": "Révolution belge",
+    "x": "Le 25 août 1830, des émeutes éclatent à Bruxelles. Le 4 octobre, un gouvernement provisoire proclame l'indépendance ; certaines sources datent la déclaration du 27 septembre. Le traité de Londres du 19 avril 1839 reconnaît l'indépendance belge.",
+    "src": [
+     "Wikipedia EN, Belgian Revolution",
+     "https://en.wikipedia.org/wiki/Belgian_Revolution"
+    ],
+    "mv": [
+     [
+      "Bruxelles",
+      4.35,
+      50.85
+     ]
+    ]
+   },
+   {
+    "y": 1848,
+    "lon": 8.69,
+    "lat": 50.11,
+    "place": "Francfort-sur-le-Main, Allemagne",
+    "t": "Assemblée nationale de Francfort",
+    "x": "L'Assemblée nationale allemande se réunit pour la première fois le 18 mai 1848 à l'église Saint-Paul de Francfort. Elle siège jusqu'au 30 mai 1849. Le noyau restant est expulsé le 18 juin 1849 par l'armée du Wurtemberg.",
+    "src": [
+     "Wikipedia EN, Frankfurt Parliament",
+     "https://en.wikipedia.org/wiki/Frankfurt_Parliament"
+    ],
+    "mv": [
+     [
+      "Francfort",
+      8.69,
+      50.11
+     ]
+    ]
+   },
+   {
+    "y": 1859,
+    "lon": 10.57,
+    "lat": 45.37,
+    "place": "Solferino, Lombardie",
+    "t": "Bataille de Solferino",
+    "x": "Le 24 juin 1859, la bataille de Solferino oppose les armées franco-piémontaise et autrichienne. Horrifié par le sort des blessés laissés sur le champ de bataille, Henry Dunant lance une campagne qui conduit aux conventions de Genève et à la fondation de la Croix-Rouge.",
+    "src": [
+     "Wikipedia EN, Battle of Solferino",
+     "https://en.wikipedia.org/wiki/Battle_of_Solferino"
+    ],
+    "mv": [
+     [
+      "Solferino",
+      10.57,
+      45.37
+     ]
+    ]
+   },
+   {
+    "y": 1861,
+    "lon": 7.69,
+    "lat": 45.07,
+    "place": "Turin, Italie",
+    "t": "Proclamation du royaume d'Italie",
+    "x": "Le 17 mars 1861, le Parlement proclame Victor-Emmanuel II roi d'Italie ; le premier Parlement italien siège à Turin. Rome, déclarée capitale en mars 1861 sans appartenir encore au royaume, est prise le 20 septembre 1870 ; la capitale y est transférée en juillet 1871.",
+    "src": [
+     "Wikipedia EN, Italian unification",
+     "https://en.wikipedia.org/wiki/Italian_unification"
+    ],
+    "mv": [
+     [
+      "Turin",
+      7.69,
+      45.07,
+      "Rome",
+      12.5,
+      41.9
+     ]
+    ]
+   },
+   {
+    "y": 1864,
+    "lon": 9.8,
+    "lat": 54.86,
+    "place": "Dybbøl, Danemark",
+    "t": "Bataille de Dybbøl",
+    "x": "Le 18 avril 1864, la bataille de Dybbøl, décisive dans la seconde guerre de Schleswig, oppose les forces danoises aux forces prussiennes. Elle se déroule sur la presqu'île qui fait face à Sønderborg, sur l'île d'Als.",
+    "src": [
+     "Wikipedia EN, Battle of Dybbøl",
+     "https://en.wikipedia.org/wiki/Battle_of_Dybbøl"
+    ],
+    "mv": [
+     [
+      "Dybbøl",
+      9.8,
+      54.86
+     ]
+    ]
+   },
+   {
+    "y": 1866,
+    "lon": 15.75,
+    "lat": 50.27,
+    "place": "Sadová (Königgrätz), Bohême",
+    "t": "Bataille de Sadowa (Königgrätz)",
+    "x": "Le 3 juillet 1866, près de Sadová, la victoire prussienne sur l'armée autrichienne est décisive dans la guerre austro-prussienne.",
+    "src": [
+     "Wikipedia EN, Battle of Königgrätz",
+     "https://en.wikipedia.org/wiki/Battle_of_Königgrätz"
+    ],
+    "mv": [
+     [
+      "Sadová",
+      15.75,
+      50.27
+     ]
+    ]
+   },
+   {
+    "y": 1870,
+    "lon": 4.94,
+    "lat": 49.7,
+    "place": "Sedan, France",
+    "t": "Bataille de Sedan",
+    "x": "Le 1er septembre 1870, l'armée française est battue à Sedan. Napoléon III est fait prisonnier pendant la bataille ; la capitulation de Sedan est signée le 2 septembre.",
+    "src": [
+     "Wikipedia EN, Battle of Sedan",
+     "https://en.wikipedia.org/wiki/Battle_of_Sedan"
+    ],
+    "mv": [
+     [
+      "Sedan",
+      4.94,
+      49.7
+     ]
+    ]
+   },
+   {
+    "y": 1871,
+    "lon": 2.12,
+    "lat": 48.8,
+    "place": "Versailles, France",
+    "t": "Proclamation de l'Empire allemand",
+    "x": "Le 18 janvier 1871, pendant le siège de Paris, Guillaume Ier est proclamé empereur dans la galerie des Glaces du château de Versailles. L'Empire allemand est ainsi fondé.",
+    "src": [
+     "Wikipedia EN, German Empire",
+     "https://en.wikipedia.org/wiki/German_Empire"
+    ],
+    "mv": [
+     [
+      "Versailles",
+      2.12,
+      48.8
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "id": "guerres-mondiales",
+  "title": "Guerres mondiales (1914–1945)",
+  "intro": "De l'attentat de Sarajevo à la bataille de Berlin, cette visite suit les deux guerres mondiales à travers quelques lieux-clés. Les bilans débattus sont donnés avec leur source.",
+  "steps": [
+   {
+    "y": 1914,
+    "lon": 18.43,
+    "lat": 43.86,
+    "place": "Sarajevo, Bosnie-Herzégovine",
+    "t": "Assassinat de l'archiduc François-Ferdinand",
+    "x": "Le 28 juin 1914, près du pont Latin de Sarajevo, alors dans le condominium de Bosnie-Herzégovine sous administration austro-hongroise, l'archiduc François-Ferdinand et son épouse Sophie sont tués par Gavrilo Princip. L'attentat déclenche la crise de juillet 1914.",
+    "src": [
+     "Wikipedia EN, Assassination of Archduke Franz Ferdinand",
+     "https://en.wikipedia.org/wiki/Assassination_of_Archduke_Franz_Ferdinand"
+    ],
+    "mv": [
+     [
+      "Sarajevo",
+      18.43,
+      43.86
+     ]
+    ]
+   },
+   {
+    "y": 1916,
+    "lon": 5.42,
+    "lat": 49.21,
+    "place": "Verdun, France",
+    "t": "Bataille de Verdun",
+    "x": "De février à décembre 1916, la bataille de Verdun oppose les armées française et allemande sur la rive droite de la Meuse. Selon Hannes Heer et Klaus Naumann (2000), les Français subissent 377 231 pertes et les Allemands 337 000 ; l'ensemble, d'environ 714 000, est repris par d'autres historiens.",
+    "src": [
+     "Wikipedia EN, Battle of Verdun",
+     "https://en.wikipedia.org/wiki/Battle_of_Verdun"
+    ],
+    "mv": [
+     [
+      "Verdun",
+      5.42,
+      49.21
+     ]
+    ]
+   },
+   {
+    "y": 1918,
+    "lon": 2.83,
+    "lat": 49.42,
+    "place": "Forêt de Compiègne, France",
+    "t": "Armistice du 11 novembre 1918",
+    "x": "L'armistice est signé le 11 novembre 1918 dans un wagon de chemin de fer, en forêt de Compiègne. Il entre en vigueur à 11 heures, heure de Paris.",
+    "src": [
+     "Wikipedia EN, Armistice of 11 November 1918",
+     "https://en.wikipedia.org/wiki/Armistice_of_11_November_1918"
+    ],
+    "mv": [
+     [
+      "Compiègne",
+      2.83,
+      49.42
+     ]
+    ]
+   },
+   {
+    "y": 1919,
+    "lon": 2.12,
+    "lat": 48.8,
+    "place": "Versailles, France",
+    "t": "Traité de Versailles",
+    "x": "Signé le 28 juin 1919 dans la galerie des Glaces du château de Versailles, le traité entre en vigueur le 10 janvier 1920. Son application et son interprétation restent débattues par les historiens.",
+    "src": [
+     "Wikipedia EN, Treaty of Versailles",
+     "https://en.wikipedia.org/wiki/Treaty_of_Versailles"
+    ],
+    "mv": [
+     [
+      "Versailles",
+      2.12,
+      48.8
+     ]
+    ]
+   },
+   {
+    "y": 1939,
+    "lon": 21.01,
+    "lat": 52.23,
+    "place": "Varsovie, Pologne",
+    "t": "Invasion allemande de la Pologne",
+    "x": "Le 1er septembre 1939, l'Allemagne envahit la Pologne. Le 17 septembre, l'Armée rouge entre à son tour en Pologne orientale ; le 22 septembre, ses troupes entrent à Lwów (Lviv).",
+    "src": [
+     "Wikipedia EN, Invasion of Poland",
+     "https://en.wikipedia.org/wiki/Invasion_of_Poland"
+    ],
+    "mv": [
+     [
+      "Berlin",
+      13.4,
+      52.52,
+      "Varsovie",
+      1443,
+      52.23
+     ]
+    ]
+   },
+   {
+    "y": 1943,
+    "lon": 44.52,
+    "lat": 48.7,
+    "place": "Stalingrad (Volgograd), Russie",
+    "t": "Bataille de Stalingrad",
+    "x": "Les combats commencent à la mi-juillet 1942 aux abords de la ville, l'assaut sur la ville débutant en août (du 19 au 23), et la 6e armée allemande capitule le 2 février 1943. La bataille est souvent citée comme un tournant de la guerre sur le front de l'Est.",
+    "src": [
+     "Wikipedia EN, Battle of Stalingrad",
+     "https://en.wikipedia.org/wiki/Battle_of_Stalingrad"
+    ],
+    "mv": [
+     [
+      "Stalingrad",
+      44.52,
+      48.7
+     ]
+    ]
+   },
+   {
+    "y": 1944,
+    "lon": -0.87,
+    "lat": 49.37,
+    "place": "Côtes de Normandie, France",
+    "t": "Débarquement allié en Normandie",
+    "x": "Le 6 juin 1944, les forces alliées débarquent sur une côte d'environ 80 km, divisée en cinq secteurs (Utah, Omaha, Gold, Juno, Sword). Le débarquement, prévu le 5 juin, est retardé de vingt-quatre heures par la météo.",
+    "src": [
+     "Wikipedia EN, Normandy landings",
+     "https://en.wikipedia.org/wiki/Normandy_landings"
+    ],
+    "mv": [
+     [
+      "Omaha",
+      -0.87,
+      49.37
+     ]
+    ]
+   },
+   {
+    "y": 1945,
+    "lon": 13.4,
+    "lat": 52.52,
+    "place": "Berlin, Allemagne",
+    "t": "Bataille de Berlin",
+    "x": "Du 16 avril au 2 mai 1945, l'Armée rouge attaque Berlin après les combats des hauteurs de Seelow (16–19 avril). La garnison de la ville capitule le 2 mai.",
+    "src": [
+     "Wikipedia EN, Battle of Berlin",
+     "https://en.wikipedia.org/wiki/Battle_of_Berlin"
+    ],
+    "mv": [
+     [
+      "Hauteurs de Seelow",
+      14.4,
+      52.53,
+      "Berlin",
+      13.4,
+      52.52
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "id": "construction-europeenne",
+  "title": "Construction européenne et après 1989",
+  "intro": "De Zurich en 1946 à la guerre en Ukraine, cette visite suit les étapes de la construction européenne, de l'élargissement de l'Union et de la chute du rideau de fer. Les lieux sont ceux des signatures et des événements cités.",
+  "steps": [
+   {
+    "y": 1946,
+    "lon": 8.55,
+    "lat": 47.37,
+    "place": "Zurich, Suisse",
+    "t": "Discours de Churchill à Zurich",
+    "x": "Le 19 septembre 1946, à l'université de Zurich, Winston Churchill appelle à une forme d'« États-Unis d'Europe ». Il place d'abord le Royaume-Uni parmi les soutiens de l'Europe nouvelle, avant de soutenir ensuite une Europe unie qui l'inclurait.",
+    "src": [
+     "Wikipedia EN, United States of Europe",
+     "https://en.wikipedia.org/wiki/United_States_of_Europe"
+    ],
+    "mv": [
+     [
+      "Zurich",
+      8.55,
+      47.37
+     ]
+    ]
+   },
+   {
+    "y": 1951,
+    "lon": 2.35,
+    "lat": 48.86,
+    "place": "Paris, France",
+    "t": "Traité de Paris instituant la CECA",
+    "x": "Le 18 avril 1951, six États (Belgique, France, Italie, Luxembourg, Pays-Bas et Allemagne de l'Ouest) signent à Paris le traité instituant la Communauté européenne du charbon et de l'acier. Il entre en vigueur le 23 juillet 1952.",
+    "src": [
+     "Wikipedia EN, Treaty of Paris (1951)",
+     "https://en.wikipedia.org/wiki/Treaty_of_Paris_(1951)"
+    ],
+    "mv": [
+     [
+      "Paris",
+      2.35,
+      48.86
+     ]
+    ]
+   },
+   {
+    "y": 1957,
+    "lon": 12.48,
+    "lat": 41.89,
+    "place": "Rome, Italie",
+    "t": "Traités de Rome",
+    "x": "Le 25 mars 1957, au palais des Conservateurs, sur le Capitole, sont signés le traité instituant la Communauté économique européenne et le traité Euratom. La CEE entre en vigueur le 1er janvier 1958.",
+    "src": [
+     "Wikipedia EN, Treaty of Rome",
+     "https://en.wikipedia.org/wiki/Treaty_of_Rome"
+    ],
+    "mv": [
+     [
+      "Rome",
+      12.48,
+      41.89
+     ]
+    ]
+   },
+   {
+    "y": 1985,
+    "lon": 6.36,
+    "lat": 49.46,
+    "place": "Schengen, Luxembourg",
+    "t": "Accord de Schengen",
+    "x": "Le 14 juin 1985, cinq États (Belgique, France, Allemagne de l'Ouest, Luxembourg et Pays-Bas) signent l'accord de Schengen à bord du bateau MS Princesse Marie-Astrid, sur la Moselle, près de la ville de Schengen.",
+    "src": [
+     "Wikipedia EN, Schengen Agreement",
+     "https://en.wikipedia.org/wiki/Schengen_Agreement"
+    ],
+    "mv": [
+     [
+      "Schengen",
+      6.36,
+      49.46
+     ]
+    ]
+   },
+   {
+    "y": 1989,
+    "lon": 13.4,
+    "lat": 52.55,
+    "place": "Berlin, Allemagne",
+    "t": "Chute du mur de Berlin",
+    "x": "Le mur, dont la construction commence le 13 août 1961, est ouvert dans la nuit du 9 novembre 1989 : le gouvernement de la RDA annonce que ses citoyens peuvent se rendre à l'Ouest. Le passage de Bornholmer Straße s'ouvre le soir même.",
+    "src": [
+     "Wikipedia EN, Fall of the Berlin Wall",
+     "https://en.wikipedia.org/wiki/Fall_of_the_Berlin_Wall"
+    ],
+    "mv": [
+     [
+      "Bornholmer Straße",
+      13.41,
+      52.56
+     ]
+    ]
+   },
+   {
+    "y": 1992,
+    "lon": 5.69,
+    "lat": 50.85,
+    "place": "Maastricht, Pays-Bas",
+    "t": "Traité de Maastricht",
+    "x": "Signé le 7 février 1992 à Maastricht, le traité institue l'Union européenne ; il entre en vigueur le 1er novembre 1993.",
+    "src": [
+     "Wikipedia EN, Maastricht Treaty",
+     "https://en.wikipedia.org/wiki/Maastricht_Treaty"
+    ],
+    "mv": [
+     [
+      "Maastricht",
+      5.69,
+      50.85
+     ]
+    ]
+   },
+   {
+    "y": 2003,
+    "lon": 23.73,
+    "lat": 37.98,
+    "place": "Athènes, Grèce",
+    "t": "Traité d'adhésion de dix États",
+    "x": "Le traité d'adhésion est signé à Athènes le 16 avril 2003. Dix États (Chypre, Estonie, Hongrie, Lettonie, Lituanie, Malte, Pologne, Slovaquie, Slovénie et République tchèque) rejoignent l'Union européenne le 1er mai 2004.",
+    "src": [
+     "Wikipedia EN, 2004 enlargement of the European Union",
+     "https://en.wikipedia.org/wiki/2004_enlargement_of_the_European_Union"
+    ],
+    "mv": [
+     [
+      "Athènes",
+      23.73,
+      37.98
+     ]
+    ]
+   },
+   {
+    "y": 2007,
+    "lon": -9.21,
+    "lat": 38.7,
+    "place": "Lisbonne, Portugal",
+    "t": "Traité de Lisbonne",
+    "x": "Signé le 13 décembre 2007 au monastère des Hiéronymites, à Lisbonne, le traité entre en vigueur le 1er décembre 2009.",
+    "src": [
+     "Wikipedia EN, Treaty of Lisbon",
+     "https://en.wikipedia.org/wiki/Treaty_of_Lisbon"
+    ],
+    "mv": [
+     [
+      "Lisbonne",
+      -9.21,
+      38.7
+     ]
+    ]
+   },
+   {
+    "y": 2022,
+    "lon": 30.52,
+    "lat": 50.45,
+    "place": "Kyiv (Kiev), Ukraine",
+    "t": "Invasion russe de l'Ukraine",
+    "x": "Le 24 février 2022, la Russie lance une invasion à grande échelle de l'Ukraine, depuis la Biélorussie vers Kyiv et depuis la Crimée et l'oblast de Rostov au sud. Les troupes russes se retirent du front au nord de Kyiv d'ici le 7 avril 2022.",
+    "src": [
+     "Wikipedia EN, Russian invasion of Ukraine",
+     "https://en.wikipedia.org/wiki/Russian_invasion_of_Ukraine"
+    ],
+    "mv": [
+     [
+      "Kyiv",
+      30.52,
+      50.45
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "id": "peuples-sans-etat",
+  "title": "Peuples sans État et minorités d'Europe",
+  "intro": "Des communautés juives de Rhénanie aux Sâmes de Karasjok, cette visite suit l'histoire européenne du point de vue de peuples et de minorités qui n'avaient pas d'État ou en ont été privés : persécutions, expulsions et déportations, mais aussi chartes, organisations et reconnaissances. Les chiffres débattus sont donnés en fourchettes.",
+  "steps": [
+   {"y": 1096, "lon": 8.36, "lat": 49.63, "place": "Worms et Mayence, Allemagne", "t": "Massacres des communautés juives de Rhénanie", "x": "En mai 1096, des bandes de croisés, dont la plus nombreuse est conduite par le comte Emich, attaquent les communautés juives de Spire, de Worms et de Mayence ; au moins 800 personnes sont tuées à Worms et au moins 1 100 à Mayence, selon les estimations.", "src": ["Wikipedia EN, Rhineland massacres", "https://en.wikipedia.org/wiki/Rhineland_massacres"], "mv": [["Worms", 8.36, 49.63]]},
+   {"y": 1264, "lon": 18.09, "lat": 51.76, "place": "Kalisz, Pologne", "t": "Statut de Kalisz", "x": "En 1264, le duc Boleslas le Pieux accorde aux juifs de Grande-Pologne une charte de libertés : liberté de circuler, litiges internes jugés par leurs anciens, protection pénale. Elle est confirmée par Casimir III en 1334, puis par d'autres rois.", "src": ["Wikipedia EN, Statute of Kalisz", "https://en.wikipedia.org/wiki/Statute_of_Kalisz"], "mv": [["Kalisz", 18.09, 51.76]]},
+   {"y": 1609, "lon": -0.38, "lat": 39.47, "place": "Valence, Espagne", "t": "Expulsion des Morisques", "x": "De 1609 à 1614, les Morisques, musulmans convertis au catholicisme et leurs descendants, sont expulsés d'Espagne, d'abord du royaume de Valence ; leur nombre est débattu (275 000 à 300 000 selon Henri Lapeyre, moins selon des travaux récents). La plupart s'installent au Maghreb.", "src": ["Wikipédia FR, Expulsion des Morisques", "https://fr.wikipedia.org/wiki/Expulsion_des_Morisques"], "mv": [["Valence", -0.38, 39.47]]},
+   {"y": 1856, "lon": 26.1, "lat": 44.43, "place": "Bucarest, Roumanie", "t": "Fin de l'esclavage des Roms", "x": "Tenus en esclavage dans les principautés de Moldavie et de Valachie depuis leur fondation, les Roms détenus par des particuliers sont libérés en décembre 1855 en Moldavie, par une loi préparée par Mihail Kogălniceanu, puis en février 1856 en Valachie.", "src": ["Wikipedia EN, Slavery in Romania", "https://en.wikipedia.org/wiki/Slavery_in_Romania"], "mv": [["Bucarest", 26.1, 44.43]]},
+   {"y": 1864, "lon": 39.73, "lat": 43.6, "place": "Côte circassienne de la mer Noire", "t": "Expulsion des Circassiens", "x": "En mai 1864, l'armée russe vient à bout des dernières résistances circassiennes. Un million à un million et demi de Circassiens sont contraints de partir vers l'Empire ottoman ; les estimations du nombre de morts vont d'environ 400 000 à 1,5 million. La Géorgie et l'Ukraine parlent de génocide, ce que la Russie rejette.", "src": ["Wikipedia EN, Circassian genocide", "https://en.wikipedia.org/wiki/Circassian_genocide"], "mv": [["Sotchi", 39.73, 43.6]]},
+   {"y": 1917, "lon": 10.4, "lat": 63.43, "place": "Trondheim, Norvège", "t": "Premier congrès sâme", "x": "Le 6 février 1917, des Sâmes de Norvège et de Suède se réunissent pour la première fois par-delà les frontières ; le 6 février est devenu la journée nationale des Sâmes.", "src": ["Wikipedia EN, Sámi National Day", "https://en.wikipedia.org/wiki/S%C3%A1mi_National_Day"], "mv": [["Trondheim", 10.4, 63.43]]},
+   {"y": 1937, "lon": -2.68, "lat": 43.32, "place": "Guernica (Gernika), Pays basque", "t": "Bombardement de Guernica", "x": "Le 26 avril 1937, des avions allemands et italiens agissant pour le camp nationaliste bombardent Guernica, lieu symbole des libertés traditionnelles basques ; le bilan, longtemps annoncé à 1 654 morts, est aujourd'hui estimé à moins de 300 morts.", "src": ["Wikipédia FR, Bombardement de Guernica", "https://fr.wikipedia.org/wiki/Bombardement_de_Guernica"], "mv": [["Guernica", -2.68, 43.32]]},
+   {"y": 1944, "lon": 34.1, "lat": 44.95, "place": "Crimée", "t": "Déportation des Tatars de Crimée", "x": "Du 18 au 20 mai 1944, les Tatars de Crimée sont déportés en masse, surtout vers l'Ouzbékistan ; la mortalité des premières années d'exil est estimée entre 18 % et 46 % selon les sources. L'interdiction du retour est levée en 1989.", "src": ["Wikipédia FR, Déportation des Tatars de Crimée", "https://fr.wikipedia.org/wiki/D%C3%A9portation_des_Tatars_de_Crim%C3%A9e"], "mv": [["Simferopol", 34.1, 44.95]]},
+   {"y": 1989, "lon": 25.52, "lat": 69.47, "place": "Karasjok (Kárášjohka), Norvège", "t": "Parlement sâme de Norvège", "x": "En 1989, le Parlement sâme de Norvège ouvre sa première session à Karasjok, après la controverse d'Alta née d'un projet de barrage de 1978 ; la Suède et la Finlande se dotent aussi de parlements sâmes.", "src": ["Wikipedia EN, Sámi Parliament of Norway", "https://en.wikipedia.org/wiki/S%C3%A1mi_Parliament_of_Norway"], "mv": [["Karasjok", 25.52, 69.47]]}
+  ]
+ }
+]

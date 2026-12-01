@@ -1,0 +1,6 @@
+const {chromium}=require('playwright');(async()=>{const [f,out]=process.argv.slice(2);const b=await chromium.launch();const p=await b.newPage({viewport:{width:1400,height:900}});const err=[];p.on('pageerror',e=>err.push(e.message));
+await p.goto('file://'+f);await p.waitForTimeout(2500);
+const fs=require('fs'),path=require('path');const ys=eval(fs.readFileSync(path.join(path.dirname(f),'d13_arrows.js'),'utf8')+';ARRIVALS.map(a=>a[0])');const res=[];
+for(const y of ys){await p.evaluate(y=>{const r=document.querySelector('#range');r.value=y+1;r.dispatchEvent(new Event('input',{bubbles:true}));r.dispatchEvent(new Event('change',{bubbles:true}));},y);await p.waitForTimeout(700);
+ const r=await p.evaluate(()=>({y:document.querySelector('#yearbig').firstChild.nodeValue,n:document.querySelectorAll('.arrg > g').length,img:document.querySelectorAll('.arrg image').length}));res.push(y+':'+r.y+'/'+r.n+'/'+r.img);}
+console.log(res.join(' '));await p.evaluate(sy=>{const r=document.querySelector('#range');r.value=sy;r.dispatchEvent(new Event('input',{bubbles:true}))},+(process.env.SY||1500));await p.waitForTimeout(900);await p.screenshot({path:out});console.log('errors',JSON.stringify(err));await b.close();})();

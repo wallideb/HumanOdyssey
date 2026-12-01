@@ -1,0 +1,8 @@
+# Europe — chantier (18/11/2026)
+Périmètre : Islande → Oural (Russie coupée à 62° E), Caucase, Turquie, Chypre ; Afrique du Nord et Proche-Orient en contexte gris (out/context.json). 1000–2026 + résumé avant 1000.
+Projection : azimutale équivalente centrée 15° E, 52° N (proche de l'ETRS89-LAEA de l'UE).
+Fonds : historical-basemaps découpés (out/sAAAA.json) pour 1000, 1100, 1200, 1279, 1300, 1400, 1492, 1500, 1530, 1600, 1650, 1700, 1715, 1783, 1800, 1815, 1878/1880, 1900, 1914, 1920, 1930, 1938, 1945, 1960, 1994, 2000 ; frontières actuelles à partir de 2006.45 (Monténégro), Kosovo rattaché à la Serbie jusqu'au 17/02/2008 (modSpecial).
+Instantanés virtuels à construire (surcharges) : 1648 (Westphalie), 1795 (3e partage de la Pologne), 1812 (Empire napoléonien et États satellites), 1871 (unifications), 1942 (Europe occupée), 1991–1992 (dislocations).
+Erreurs connues des fonds à corriger : 1200 « Buwayhid Emirates » (anachronique), 1650 « Austrian Empire » (= monarchie de Habsbourg), 1700 Bretagne indépendante (rattachée à la France depuis 1532), etc. → revue des frontières anciennes par un vérificateur, comme pour l'Asie.
+Neutralité : liste de référence des événements confrontée à des sources variées (REF_1000_1648.md, REF_1648_2026.md) ; sujets disputés présentés avec les positions et leurs sources.
+Étapes : SCHEMA (fait) → rédaction des entités (6 agents) et des fiches pays (3) → liste de référence → frises (2–3 agents) + ères + repères → lieux, glossaire, résumé, langues, flèches, visites → géographie (geo_eu.mjs, surcharges, NAMEMAP) → tests → vérificateurs indépendants → publication → accueil.

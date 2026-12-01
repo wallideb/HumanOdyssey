@@ -1,0 +1,61 @@
+<title>{{TITRE}}</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap">
+<style>
+/*CSS*/
+</style>
+
+<div class="app">
+<header class="top"><h1>{{H1}}</h1><div class="search"><input id="q" type="search" placeholder="Rechercher un pays, un royaume, un lieu, un mot…" aria-label="Rechercher dans la page" autocomplete="off"><div id="sres" class="sres" hidden></div></div><button class="btn" id="resume">Résumé avant l'an 1000</button><button class="btn" id="srcbtn">Sources</button></header>
+<main class="stage">
+ <div class="mapwrap" id="mapwrap">
+  <svg id="map" role="img" aria-label="{{ARIA_CARTE}}"><defs id="defs"></defs><g id="world"><rect id="sea" x="-4000" y="-4000" width="9000" height="9000" style="fill:url(#seagrad)"/><g id="ocean"></g><path class="base" id="basemask"/><g id="langL"></g><g id="layers"></g><g id="hydro"></g><g id="focus"></g><g id="zones"></g><g id="places"></g><g id="prods"></g><g id="flags"></g><g id="labels"></g><g id="pins"></g></g></svg>
+  <div class="ctrls"><button id="zin" aria-label="Zoomer">+</button><button id="zout" aria-label="Dézoomer">−</button><button id="zreset" aria-label="Recadrer" style="font-size:14px">⤢</button><button id="langbtn" aria-label="Calque des langues" aria-pressed="false" style="font-size:12px">Aa</button><button id="lay" aria-label="Calques" aria-expanded="false" style="font-size:15px">≡</button><button id="info" class="mobinfo" aria-label="Légende et liste">i</button></div>
+  <div class="yearbig" id="yearbig">1000<small id="erab"></small></div>
+  <div class="layerpop" id="layerpop" hidden>
+   <b>Remplissage</b>
+   <label><input type="radio" name="fillmode" value="pol" checked> Frontières et statut politique</label>
+   <label><input type="radio" name="fillmode" value="rel"> Culture et religion</label>
+   <label><input type="radio" name="fillmode" value="lang"> Langues</label>
+   <label id="fmautl" hidden><input type="radio" name="fillmode" value="aut"> <span id="fmautt">Peuples autochtones (terres non cédées)</span></label>
+   <b>Calques</b>
+   <label><input type="checkbox" id="optLabels" checked> Noms</label>
+   <label><input type="checkbox" id="optFlags" checked> Drapeaux et emblèmes</label>
+   <label><input type="checkbox" id="optPlaces" checked> Lieux importants</label>
+   <label><input type="checkbox" id="optProd"> Production et richesse</label>
+   <label><input type="checkbox" id="optPins" checked> Dates et événements</label>
+   <label><input type="checkbox" id="optConf" checked> Conflits</label>
+   <label><input type="checkbox" id="optRivers" checked> Fleuves et lacs</label>
+   <b>Comportement</b>
+   <label><input type="checkbox" id="optFollow" checked> Suivre l'entité sélectionnée</label>
+   <label><input type="checkbox" id="optZoom" checked> Zoomer sur les événements</label>
+   <label><input type="checkbox" id="optMorph" checked> Transitions animées</label>
+  </div>
+  <div class="filmbar" id="filmbar" hidden><span>Histoire : <b id="fbname"></b> · <span id="fbyear"></span></span><button class="btn" id="fbx">Quitter</button></div>
+  <div class="toasts" id="toasts" aria-live="polite"></div>
+  <div class="evcard introcard" id="introcard" hidden></div>
+  <div class="evcard" id="evcard" hidden></div>
+  <div class="evcard flagcard" id="flagcard" hidden></div>
+  <div class="tip" id="tip" hidden></div>
+ </div>
+ <aside class="panel shut" id="panel" aria-live="polite"></aside>
+</main>
+<div class="modal" id="srcmodal" hidden><div class="mbox"><div class="mhead"><h2>Sources</h2><button class="btn" id="srcx">Fermer</button></div><div id="srcbody"></div></div></div>
+<footer class="timebar">
+ <div class="tctrl">
+  <button class="btn navb" id="prevev" aria-label="Événement précédent">⏮</button><button class="play" id="play" aria-label="Lecture"><svg viewBox="0 0 20 20" id="playicon"><path d="M5 3l12 7-12 7z"/></svg></button><button class="btn navb" id="nextev" aria-label="Événement suivant">⏭</button>
+  <select class="btn" id="speed" aria-label="Vitesse"><option value="{{V_LENT}}">Lent</option><option value="{{V_NORMAL}}" selected>Normal</option><option value="{{V_RAPIDE}}">Rapide</option></select>
+  <label class="btn" style="display:inline-flex;gap:5px;align-items:center"><input type="checkbox" id="manual" checked> <span class="mtxt">Attendre à chaque événement</span></label>
+ </div>
+ <div class="track">
+  <div class="ybub" id="ybub">1000</div><div class="eras" id="eras"></div>
+  <div class="ticks" id="ticks"></div>
+  <input type="range" id="range" min="1000" max="2026" step="1" value="1000" aria-label="Année">
+  <div class="scale" id="scale"></div>
+ </div>
+</footer>
+<div class="disc" role="note">Atlas gratuit, fait pour informer : il peut contenir des erreurs. Les textes sont rédigés principalement à partir de Wikipédia (en français et en anglais), parfois complétée par d'autres sources de référence ; quand Wikipédia est la seule source d'un fait, elle a été jugée suffisante. Les faits affichés ont été relus en novembre et décembre 2026 ; cette relecture ne vaut pas validation par des historiens. Les dates anciennes sont approximatives, les dates de tradition sont signalées, et une fourchette est donnée quand les sources divergent ; les frontières sont des reconstructions (historical-basemaps) ; les chiffres sont des estimations datées. Vérifiez toute information de manière indépendante avant de vous en servir (rubrique « Sources » et liens de chaque fiche). Contenus présentés de façon factuelle, sans prise de parti.</div>
+<div id="evlink" hidden></div>
+</div>
+

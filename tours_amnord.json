@@ -1,0 +1,615 @@
+[
+ {
+  "id": "ouest",
+  "title": "La conquête de l'Ouest vue par les nations autochtones",
+  "intro": "De la proclamation royale de 1763 au Dawes Act de 1887 et à Wounded Knee, l'expansion vers l'Ouest nord-américain est ici suivie du point de vue des nations autochtones : traités, déportations, guerres et résistances, aux États-Unis comme au Canada. Les dates et les bilans débattus sont signalés.",
+  "steps": [
+   {
+    "y": 1763,
+    "lon": -0.13,
+    "lat": 51.51,
+    "place": "Londres, Royaume-Uni",
+    "t": "La proclamation royale encadre l'achat des terres autochtones",
+    "x": "Le 7 octobre 1763, le roi George III interdit, au moins temporairement, toute nouvelle colonisation à l'ouest d'une ligne suivant la ligne de partage des eaux des Appalaches, désignée comme réserve indienne. Les achats privés de terres autochtones sont proscrits : les achats futurs doivent être faits par des représentants de la Couronne lors d'une assemblée publique. La ligne était conçue comme provisoire ; elle est déplacée vers l'ouest par les traités de Fort Stanwix et de Hard Labour (1768). La proclamation est reconnue dans la Loi constitutionnelle de 1982 au Canada.",
+    "src": [
+     "Wikipedia EN, Royal Proclamation of 1763",
+     "https://en.wikipedia.org/wiki/Royal_Proclamation_of_1763"
+    ],
+    "mv": [
+     [
+      "Appalaches (limite de 1763)",
+      -79.5,
+      38.5
+     ]
+    ]
+   },
+   {
+    "y": 1830,
+    "lon": -77.04,
+    "lat": 38.9,
+    "place": "Washington, États-Unis",
+    "t": "L'Indian Removal Act",
+    "x": "Signé le 28 mai 1830 par le président Andrew Jackson, l'Indian Removal Act autorise un échange de terres avec les nations vivant dans les États et territoires, et leur déplacement à l'ouest du Mississippi. Il a été adopté de justesse : 28 voix contre 19 au Sénat (24 avril), 101 contre 97 à la Chambre (26 mai). Plus de 60 000 Amérindiens d'au moins 18 nations ont été déplacés sous les présidences de Jackson et de Van Buren, avec de nombreux morts en chemin. Les historiens débattent de la qualification de cette politique (nettoyage ethnique, génocide, colonialisme de peuplement selon les auteurs).",
+    "src": [
+     "Wikipedia EN, Indian Removal Act",
+     "https://en.wikipedia.org/wiki/Indian_Removal_Act"
+    ],
+    "mv": [
+     [
+      "Sud-Est (Cherokees, Choctaws, Creeks, Chickasaws, Séminoles)",
+      -85,
+      33.5,
+      "Territoire indien",
+      -96,
+      35.5
+     ]
+    ]
+   },
+   {
+    "y": 1838,
+    "lon": -84.97,
+    "lat": 35.04,
+    "place": "Red Clay, Tennessee",
+    "t": "La Piste des larmes des Cherokees",
+    "x": "Le traité de New Echota (29 décembre 1835) est signé par une minorité cherokee, le « Treaty Party » d'Elias Boudinot ; le chef principal John Ross ne le signe pas et la majorité des Cherokees s'y oppose. Les expulsions forcées commencent en mai 1838 sous les ordres du général Winfield Scott ; les Cherokees, rassemblés dans des camps, marchent vers l'Ouest durant l'hiver 1838-1839, sur environ 1 600 à 1 750 km, jusqu'au Territoire indien (Oklahoma actuel). Le nombre de morts est estimé à environ 4 000, avec une fourchette de 4 000 à 8 000 pour la déportation cherokee ; pour l'ensemble des nations du Sud-Est, on cite 13 200 à 16 700.",
+    "src": [
+     "Wikipedia EN, Trail of Tears",
+     "https://en.wikipedia.org/wiki/Trail_of_Tears"
+    ],
+    "mv": [
+     [
+      "Red Clay",
+      -84.97,
+      35.04,
+      "Tahlequah (Territoire indien)",
+      -94.97,
+      35.92
+     ]
+    ]
+   },
+   {
+    "y": 1851,
+    "lon": -104.05,
+    "lat": 41.9,
+    "place": "Horse Creek, près de Fort Laramie (Nebraska)",
+    "t": "Le traité de Fort Laramie de 1851",
+    "x": "Signé le 17 septembre 1851 à Horse Creek, à une cinquantaine de kilomètres en aval de Fort Laramie, par huit nations : Cheyennes, Sioux, Arapahos, Crows, Assiniboines, Mandans, Hidatsas et Arikaras. Il garantit le passage des colons sur la piste de l'Oregon et autorise routes et forts en échange de rentes de 50 000 dollars par an ; le Sénat réduit la durée de 50 à 10 ans (article 5 ajouté), ce que toutes les nations acceptent sauf les Crows. Le traité délimite les territoires de chaque nation, dont les Black Hills pour les Lakotas.",
+    "src": [
+     "Wikipedia EN, Fort Laramie Treaty of 1851",
+     "https://en.wikipedia.org/wiki/Fort_Laramie_Treaty_of_1851"
+    ],
+    "mv": []
+   },
+   {
+    "y": 1864,
+    "lon": -104.25,
+    "lat": 34.47,
+    "place": "Bosque Redondo, près de Fort Sumner (Nouveau-Mexique)",
+    "t": "La Longue Marche des Diné (Navajos)",
+    "x": "En janvier 1864, le colonel Kit Carson, sous les ordres du général James Carleton, mène une campagne de terre brûlée (hogans incendiés, bétail tué, champs détruits) contre les Diné (Navajos). Les Diné qui se rendent sont conduits à Fort Canby puis, en une cinquantaine de marches forcées entre août 1864 et fin 1866, à Bosque Redondo (Hwéeldi). Le site, prévu pour environ 5 000 personnes, en a compté jusqu'à 9 022 au printemps 1865. Jusqu'à 3 500 personnes seraient mortes de faim, de maladie ou d'exécutions en quatre ans. Le traité du 1er juin 1868 autorise le retour sur les terres ancestrales.",
+    "src": [
+     "Wikipedia EN, Long Walk of the Navajo",
+     "https://en.wikipedia.org/wiki/Long_Walk_of_the_Navajo"
+    ],
+    "mv": [
+     [
+      "Fort Defiance / Fort Canby",
+      -109.07,
+      35.74,
+      "Bosque Redondo",
+      -104.25,
+      34.47
+     ]
+    ]
+   },
+   {
+    "y": 1864,
+    "lon": -102.52,
+    "lat": 38.54,
+    "place": "Sand Creek, Colorado",
+    "t": "Le massacre de Sand Creek",
+    "x": "Le 29 novembre 1864, environ 675 hommes du 3e régiment de cavalerie du Colorado, sous le colonel John Chivington, attaquent un camp surtout cheyenne du sud, dirigé par le chef Black Kettle, sur Big Sandy Creek. Environ les deux tiers des morts étaient des femmes et des enfants. Les estimations des morts vont de 70 à plus de 600 ; la plupart des sources retiennent environ 150, Alan Brinkley citant 133. Chivington avait revendiqué 500 à 600 guerriers tués.",
+    "src": [
+     "Wikipedia EN, Sand Creek massacre",
+     "https://en.wikipedia.org/wiki/Sand_Creek_massacre"
+    ],
+    "mv": []
+   },
+   {
+    "y": 1868,
+    "lon": -104.55,
+    "lat": 42.21,
+    "place": "Fort Laramie, Wyoming",
+    "t": "Le traité de Fort Laramie de 1868",
+    "x": "Après la guerre de Red Cloud (1866-1868), déclenchée par l'envoi de troupes sur la piste Bozeman, le traité est signé à partir du 29 avril 1868 (dernières signatures, dont celle de Red Cloud, le 6 novembre) et ratifié le 16 février 1869. Il crée la Grande Réserve sioux à l'ouest du Missouri, Black Hills comprises, et prévoit la fermeture des forts de la piste Bozeman. L'article 12 exige l'accord des trois quarts des hommes adultes pour toute cession : en 1876, environ 10 % seulement signent la cession des Black Hills, que le Congrès entérine en 1877. En 1980, la Cour suprême juge la saisie illégale ; les Lakotas refusent l'indemnité et réclament la restitution des terres.",
+    "src": [
+     "Wikipedia EN, Fort Laramie Treaty of 1868",
+     "https://en.wikipedia.org/wiki/Fort_Laramie_Treaty_of_1868"
+    ],
+    "mv": []
+   },
+   {
+    "y": 1870,
+    "lon": -97.14,
+    "lat": 49.89,
+    "place": "Fort Garry (Winnipeg), Manitoba",
+    "t": "La résistance de la Rivière-Rouge et le Manitoba Act",
+    "x": "Les Métis, inquiets pour leurs terres devant l'arrivée d'arpenteurs canadiens (août 1869) et le transfert de la Terre de Rupert au Canada, empêchent le gouverneur désigné William McDougall d'entrer (2 novembre 1869) et prennent Fort Garry. Un gouvernement provisoire est proclamé le 8 décembre 1869, Louis Riel en devenant le président. L'exécution de Thomas Scott (4 mars 1870) provoque une vive controverse en Ontario. Le Manitoba Act (12 mai 1870) crée la province, qui entre dans la Confédération le 15 juillet ; Riel s'enfuit aux États-Unis à l'arrivée de l'expédition Wolseley en août 1870.",
+    "src": [
+     "Wikipedia EN, Red River Rebellion",
+     "https://en.wikipedia.org/wiki/Red_River_Rebellion"
+    ],
+    "mv": []
+   },
+   {
+    "y": 1871,
+    "lon": -96.87,
+    "lat": 50.14,
+    "place": "Lower Fort Garry, Manitoba",
+    "t": "Le traité no 1 et les traités numérotés",
+    "x": "Le traité no 1 est signé le 3 août 1871 à Lower Fort Garry et à Fort Alexander : réserves limitées, compensations financières, outils agricoles et éducation. Onze traités numérotés sont conclus entre 1871 et 1921 ; les sept premiers (1871-1877) ouvrent les Prairies au peuplement européen et accompagnent la construction du chemin de fer Canadien Pacifique, les suivants (1899-1921) répondent surtout à l'exploitation des ressources.",
+    "src": [
+     "Wikipedia EN, Numbered Treaties",
+     "https://en.wikipedia.org/wiki/Numbered_Treaties"
+    ],
+    "mv": []
+   },
+   {
+    "y": 1876,
+    "lon": -107.43,
+    "lat": 45.57,
+    "place": "Little Bighorn, Montana",
+    "t": "La bataille de Little Bighorn",
+    "x": "Les 25 et 26 juin 1876, un grand campement lakota, cheyenne du nord et arapaho (estimations de 1 100 à 2 500 guerriers) anéantit le bataillon d'environ 210 hommes du lieutenant-colonel George Custer (7e de cavalerie) ; le régiment compte environ 270 tués au total. Sitting Bull (Hunkpapa) et Crazy Horse (Oglala) figurent parmi les chefs. La victoire est suivie d'une clause du Congrès coupant les rations des Sioux jusqu'à la cession des Black Hills ; Sitting Bull se réfugie au Canada et Crazy Horse se rend en 1877.",
+    "src": [
+     "Wikipedia EN, Battle of the Little Bighorn",
+     "https://en.wikipedia.org/wiki/Battle_of_the_Little_Bighorn"
+    ],
+    "mv": []
+   },
+   {
+    "y": 1885,
+    "lon": -106.12,
+    "lat": 52.76,
+    "place": "Batoche, Saskatchewan",
+    "t": "Batoche et la résistance du Nord-Ouest",
+    "x": "Du 9 au 12 mai 1885, les forces canadiennes du major-général Frederick Middleton battent les Métis de Gabriel Dumont et de Louis Riel à Batoche, capitale du gouvernement provisoire de la Saskatchewan, ce qui met fin pour l'essentiel à la résistance du Nord-Ouest. Riel se rend le 15 mai et est pendu pour haute trahison à Regina le 16 novembre 1885. Poundmaker se rend fin mai et Big Bear début juillet.",
+    "src": [
+     "Wikipedia EN, Battle of Batoche",
+     "https://en.wikipedia.org/wiki/Battle_of_Batoche"
+    ],
+    "mv": []
+   },
+   {
+    "y": 1887,
+    "lon": -77.04,
+    "lat": 38.9,
+    "place": "Washington, États-Unis",
+    "t": "Le Dawes Act et l'allotissement",
+    "x": "Signé le 8 février 1887 par Grover Cleveland, le Dawes Act divise les terres de réserve en lots individuels : 160 acres par chef de famille, 80 par adulte célibataire, 40 par mineur. Les surplus sont ouverts aux colons. Les terres détenues par les Amérindiens passent d'environ 138 millions d'acres en 1887 à environ 48 millions en 1934 ; selon les sources, 90 à 100 millions d'acres sont perdus. La loi s'applique nation par nation (plusieurs nations en sont d'abord exemptées) ; l'Indian Reorganization Act du 18 juin 1934 met fin à l'allotissement.",
+    "src": [
+     "Wikipedia EN, Dawes Act",
+     "https://en.wikipedia.org/wiki/Dawes_Act"
+    ],
+    "mv": []
+   },
+   {
+    "y": 1890,
+    "lon": -102.36,
+    "lat": 43.14,
+    "place": "Wounded Knee, Dakota du Sud",
+    "t": "Le massacre de Wounded Knee",
+    "x": "Le 29 décembre 1890, près de Wounded Knee Creek (réserve de Pine Ridge), le 7e de cavalerie du colonel James Forsyth, venu désarmer la bande du chef miniconjou Spotted Elk (Big Foot), tue de nombreux Lakotas, parmi lesquels des femmes et des enfants. L'armée avait peu avant été alertée par la Danse des esprits et la mort de Sitting Bull, tué par la police indienne le 15 décembre. Les estimations de morts lakotas vont d'environ 90 à 250-300 selon les sources ; l'armée compte 25 tués et 39 blessés. Dix-neuf médailles d'honneur ont été décernées pour cet épisode et restent controversées.",
+    "src": [
+     "Wikipedia EN, Wounded Knee Massacre",
+     "https://en.wikipedia.org/wiki/Wounded_Knee_Massacre"
+    ],
+    "mv": []
+   }
+  ]
+ },
+ {
+  "id": "mexique",
+  "title": "De Tenochtitlan à la Nouvelle-Espagne",
+  "intro": "De la fondation traditionnelle de Tenochtitlan vers 1325 à la vice-royauté de Nouvelle-Espagne, cette visite suit l'essor de la Triple Alliance, la conquête menée par Hernán Cortés avec ses alliés autochtones, les épidémies et la mise en place du système colonial. Les dates et les chiffres discutés sont signalés.",
+  "steps": [
+   {
+    "y": 1325,
+    "lon": -99.13,
+    "lat": 19.43,
+    "place": "Tenochtitlan (Mexico), lac de Texcoco",
+    "t": "La fondation traditionnelle de Tenochtitlan",
+    "x": "La fondation de Tenochtitlan par les Mexicas est traditionnellement datée de 1325, mais la date exacte est incertaine : le 13 mars 1325 a été retenu en 1925 pour le 600e anniversaire de la ville. Selon la légende, les Mexicas devaient bâtir là où ils verraient un aigle posé sur un cactus, un serpent dans le bec ; l'image figure aujourd'hui sur les armes et le drapeau du Mexique. La ville est construite sur une petite île marécageuse du lac de Texcoco, agrandie par des chinampas. Avant 1521, sa population est estimée à 200 000-400 000 habitants selon le texte (la plupart des estimations universitaires dépassent 200 000).",
+    "src": [
+     "Wikipedia EN, Tenochtitlan",
+     "https://en.wikipedia.org/wiki/Tenochtitlan"
+    ],
+    "mv": []
+   },
+   {
+    "y": 1428,
+    "lon": -99.18,
+    "lat": 19.49,
+    "place": "Azcapotzalco, vallée de Mexico",
+    "t": "La Triple Alliance se forme après la chute d'Azcapotzalco",
+    "x": "Tenochtitlan, Texcoco et Tlacopan (avec Huexotzinco, qui se retire ensuite) combattent les Tépanèques d'Azcapotzalco à partir de 1427 et l'emportent en 1428. Les terres tépanèques sont partagées entre les trois cités, qui se répartissent aussi le tribut ; Tenochtitlan devient le partenaire dominant, Tlacopan le partenaire junior. La date est discutée : 1428 pour le début de la domination, 1430 pour le traité formel selon certaines lectures. Itzcoatl règne vers 1427-1440 et le roi de Texcoco Nezahualcoyotl joue un rôle central.",
+    "src": [
+     "Wikipedia EN, Aztec Triple Alliance",
+     "https://en.wikipedia.org/wiki/Aztec_Triple_Alliance"
+    ],
+    "mv": [
+     [
+      "Texcoco",
+      -98.88,
+      19.51
+     ],
+     [
+      "Tlacopan",
+      -99.19,
+      19.46
+     ]
+    ]
+   },
+   {
+    "y": 1519,
+    "lon": -98.24,
+    "lat": 19.31,
+    "place": "Tlaxcala",
+    "t": "Cortés et l'alliance de Tlaxcala",
+    "x": "Cortés quitte Cuba le 10 février 1519 malgré l'annulation de l'expédition par le gouverneur Velázquez et fonde Villa Rica de la Vera Cruz début juin, après un débarquement le Vendredi saint (22 avril 1519). Après de violents combats, les Tlaxcaltèques font la paix et s'allient aux Espagnols (arrivée à Tlaxcala le 23 septembre 1519). Ils fourniront l'essentiel des forces auxiliaires : plus de 10 000 guerriers accompagnent Cortés lors de la campagne de Texcoco (fin décembre 1520), et la force tlaxcaltèque totale est estimée à au moins 100 000 guerriers pendant le siège.",
+    "src": [
+     "Wikipedia EN, Spanish conquest of the Aztec Empire",
+     "https://en.wikipedia.org/wiki/Spanish_conquest_of_the_Aztec_Empire"
+    ],
+    "mv": [
+     [
+      "Veracruz",
+      -96.13,
+      19.18,
+      "Tlaxcala",
+      -98.24,
+      19.31
+     ]
+    ]
+   },
+   {
+    "y": 1519,
+    "lon": -98.3,
+    "lat": 19.06,
+    "place": "Cholula, Puebla",
+    "t": "Le massacre de Cholula",
+    "x": "Le 18 octobre 1519, les troupes de Cortés et leurs alliés tlaxcaltèques tuent des nobles et de nombreux habitants de Cholula et brûlent la ville. Dans ses lettres, Cortés invoque une action préventive contre une embuscade de 20 000 soldats mexicas ; le renseignement de La Malinche évoquait, lui, un projet de meurtre des Espagnols pendant leur sommeil, et la réalité du complot est débattue. Les bilans varient : environ 3 000 morts selon Cortés, 6 000 selon López de Gómara, jusqu'à 30 000 selon Vázquez de Tapia (jugé peu probable). Sahagún indique que seuls des civils non armés ont été tués.",
+    "src": [
+     "Wikipedia EN, Cholula massacre",
+     "https://en.wikipedia.org/wiki/Cholula_massacre"
+    ],
+    "mv": []
+   },
+   {
+    "y": 1519,
+    "lon": -99.13,
+    "lat": 19.43,
+    "place": "Tenochtitlan",
+    "t": "Moctezuma II reçoit Cortés",
+    "x": "Le 8 novembre 1519, Moctezuma II rencontre Cortés sur la chaussée d'entrée de Tenochtitlan et les deux hommes échangent des présents. Moctezuma règne de 1502 ou 1503 à 1520 (la plupart des historiens retiennent 1502). Les Espagnols le prennent ensuite en otage.",
+    "src": [
+     "Wikipedia EN, Moctezuma II",
+     "https://en.wikipedia.org/wiki/Moctezuma_II"
+    ],
+    "mv": []
+   },
+   {
+    "y": 1520,
+    "lon": -99.19,
+    "lat": 19.46,
+    "place": "Chaussée de Tlacopan (Tacuba)",
+    "t": "La Noche Triste",
+    "x": "En mai 1520, Cortés laisse Pedro de Alvarado à Tenochtitlan ; celui-ci fait massacrer des nobles et des prêtres lors d'une fête au grand temple. Les Mexicas assiègent les Espagnols et élisent Cuitláhuac. La mort de Moctezuma, traditionnellement datée du 29 juin, est débattue : tué par la foule selon les sources espagnoles, par les Espagnols selon les sources autochtones. Les Espagnols fuient de nuit par la chaussée de Tlacopan (nuit du 30 juin au 1er juillet 1520 ; selon la plupart des sources). Les pertes sont très discutées : 154 Espagnols et plus de 2 000 alliés selon Cortés, environ 450 Espagnols selon López de Gómara et 600 selon Bernal Díaz. La bataille d'Otumba, une semaine plus tard, permet aux survivants de gagner Tlaxcala.",
+    "src": [
+     "Wikipedia EN, La Noche Triste",
+     "https://en.wikipedia.org/wiki/La_Noche_Triste"
+    ],
+    "mv": [
+     [
+      "Tenochtitlan",
+      -99.13,
+      19.43,
+      "Tlacopan",
+      -99.19,
+      19.46
+     ]
+    ]
+   },
+   {
+    "y": 1520,
+    "lon": -99.13,
+    "lat": 19.43,
+    "place": "Tenochtitlan",
+    "t": "La variole frappe Tenochtitlan",
+    "x": "L'épidémie éclate à Tenochtitlan fin octobre 1520 et dure environ soixante jours, jusqu'au début de décembre. Elle emporte Cuitláhuac après environ quatre-vingts jours de règne, ainsi que d'autres chefs et nobles, et affaiblit la population au point de provoquer une famine. Les sources espagnoles l'attribuent à un esclave malade de la troupe de Narváez. Les bilans de cette première vague, parfois avancés à plusieurs millions de morts, restent très incertains.",
+    "src": [
+     "Wikipedia EN, Siege of Tenochtitlan",
+     "https://en.wikipedia.org/wiki/Siege_of_Tenochtitlan"
+    ],
+    "mv": []
+   },
+   {
+    "y": 1521,
+    "lon": -99.13,
+    "lat": 19.43,
+    "place": "Tenochtitlan",
+    "t": "La chute de Tenochtitlan",
+    "x": "Le siège commence en mai 1521 (le 22 ou le 26 mai selon les sources) ; Tenochtitlan se rend le 13 août 1521, et Cuauhtémoc, capturé en tentant de fuir en canot, est conduit devant Cortés. Les forces espagnoles comptent 900 à 1 300 fantassins, 86 cavaliers, 16 canons et 13 brigantins, soutenus par des dizaines de milliers de guerriers alliés. Les estimations des morts aztèques vont de 100 000 à 240 000, civils compris. Mexico est ensuite bâtie sur les ruines de la ville. Cuauhtémoc est pendu en 1525 lors d'une expédition vers le Guatemala.",
+    "src": [
+     "Wikipedia EN, Siege of Tenochtitlan",
+     "https://en.wikipedia.org/wiki/Siege_of_Tenochtitlan"
+    ],
+    "mv": [
+     [
+      "Tlaxcala",
+      -98.24,
+      19.31,
+      "Tenochtitlan",
+      -99.13,
+      19.43
+     ]
+    ]
+   },
+   {
+    "y": 1535,
+    "lon": -99.13,
+    "lat": 19.43,
+    "place": "Mexico",
+    "t": "La vice-royauté de Nouvelle-Espagne",
+    "x": "est créée par décret royal le 12 octobre 1535 ; Antonio de Mendoza en est le premier vice-roi (1535-1550). Une Audiencia existait dès 1527 ou 1528. Sa capitale est Mexico, bâtie sur Tenochtitlan. La Couronne revendique la majeure partie de l'Amérique du Nord au sud du Canada, l'Amérique centrale, les Caraïbes et des possessions du Pacifique, sans contrôler effectivement une grande partie de cet espace. Les découvertes d'argent de Zacatecas dans les années 1540 puis de Guanajuato font de l'exploitation minière un pilier de l'économie.",
+    "src": [
+     "Wikipedia EN, Viceroyalty of New Spain",
+     "https://en.wikipedia.org/wiki/Viceroyalty_of_New_Spain"
+    ],
+    "mv": []
+   },
+   {
+    "y": 1540,
+    "lon": -103.12,
+    "lat": 21.41,
+    "place": "Colline du Mixtón, Zacatecas (région de Juchipila)",
+    "t": "La guerre du Mixtón",
+    "x": "En 1540-1541, des peuples du nord-ouest, au premier rang desquels les Caxcanes (chef Tenamaztle), se soulèvent contre les abus des encomenderos ; la guerre ouverte dure de 1541 à 1542. Pedro de Alvarado, repoussé au Mixtón en juin 1541, meurt le 4 juillet. Le vice-roi Mendoza conduit quelques centaines d'Espagnols et des milliers à des dizaines de milliers d'alliés autochtones ; le Mixtón tombe début 1542. Des milliers de captifs auraient été envoyés aux mines ; Tenamaztle mène une guérilla jusqu'en 1550.",
+    "src": [
+     "Wikipedia EN, Mixtón War",
+     "https://en.wikipedia.org/wiki/Mixt%C3%B3n_War"
+    ],
+    "mv": []
+   },
+   {
+    "y": 1545,
+    "lon": -99.13,
+    "lat": 19.43,
+    "place": "Vallée de Mexico et Nouvelle-Espagne",
+    "t": "L'épidémie de cocoliztli",
+    "x": "L'épidémie de 1545-1548 est suivie d'une autre vers 1576-1580 (jusqu'en 1581 selon certains auteurs). Les estimations de morts vont de 5 à 15 millions pour 1545-1548 dans l'ensemble de la Nouvelle-Espagne, dont environ 800 000 dans la vallée de Mexico, et environ 2 millions pour 1576. La cause est débattue : une étude de 2018 sur des dents d'Oaxaca a trouvé Salmonella enterica Paratyphi C, mais d'autres auteurs proposent une fièvre hémorragique virale locale, et les causes ont pu différer d'une épidémie à l'autre. Le missionnaire Motolinía estimait la baisse de la population totale à 60-90 %.",
+    "src": [
+     "Wikipedia EN, Cocoliztli epidemics",
+     "https://en.wikipedia.org/wiki/Cocoliztli_epidemics"
+    ],
+    "mv": []
+   },
+   {
+    "y": 1565,
+    "lon": -99.89,
+    "lat": 16.85,
+    "place": "Acapulco, Guerrero",
+    "t": "Le galion de Manille relie la Nouvelle-Espagne à l'Asie",
+    "x": "La route des galions de Manille fonctionne de 1565 à 1815. En 1565, Andrés de Urdaneta réussit la première traversée retour du Pacifique en remontant vers 38° N pour trouver les vents d'ouest : 129 jours de traversée, arrivée à Acapulco le 8 octobre. Les galions apportent soie, porcelaine, épices et laques d'Asie ; l'argent de Nouvelle-Espagne et du Potosí, mieux payé en Asie, repart en échange. Des convois de mules transportent les marchandises d'Acapulco à Mexico puis à Veracruz.",
+    "src": [
+     "Wikipedia EN, Manila galleon",
+     "https://en.wikipedia.org/wiki/Manila_galleon"
+    ],
+    "mv": [
+     [
+      "Manille (Cavite)",
+      120.9,
+      14.48,
+      "Acapulco",
+      -99.89,
+      16.85
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "id": "caraibes",
+  "title": "Les Caraïbes : sucre, esclavage et révolutions",
+  "intro": "Des cacicazgos taïnos à l'abolition à Cuba en 1886, cette visite suit la colonisation des Antilles, l'essor des plantations sucrières fondées sur la traite transatlantique, la Révolution haïtienne et les abolitions successives. Les chiffres sensibles sont donnés sous forme de fourchettes et les dates débattues sont signalées.",
+  "steps": [
+   {
+    "y": 1492,
+    "lon": -72.3,
+    "lat": 19,
+    "place": "Hispaniola (Quisqueya / Ayiti)",
+    "t": "Les Taïnos et leurs cacicazgos",
+    "x": "Les Taïnos occupent l'archipel des Lucayes (Bahamas), les Grandes Antilles et le nord des Petites Antilles jusqu'à la Guadeloupe. Des caciques dirigent des cacicazgos liés par des alliances familiales et cérémonielles ; la société compte quatre classes (caciques, nitaínos, bohíques, naborias) et vit en villages (yucayeques). La population de contact est très discutée : de 10 000 à 1 000 000 pour Hispaniola selon les estimations, Las Casas étant jugé exagéré par de nombreux chercheurs. En une trentaine d'années, 80 à 90 % de la population aurait disparu, du fait des épidémies, du travail forcé, des violences et de l'encomienda ; l'Hispaniola ne compterait plus qu'environ 60 000 personnes vers 1507-1508. Les chercheurs débattent aussi de la survie des Taïnos : une ascendance amérindienne, souvent par la lignée maternelle, subsiste dans de nombreuses populations caribéennes actuelles.",
+    "src": [
+     "Wikipedia EN, Taíno",
+     "https://en.wikipedia.org/wiki/Ta%C3%ADno"
+    ],
+    "mv": []
+   },
+   {
+    "y": 1492,
+    "lon": -74.5,
+    "lat": 24.1,
+    "place": "Guanahani, archipel des Bahamas (île débattue)",
+    "t": "Colomb touche terre aux Bahamas",
+    "x": "Parti de Palos le 3 août 1492 avec trois navires, Christophe Colomb aperçoit la terre le 12 octobre ; il nomme l'île San Salvador (Guanahani pour ses habitants), dont l'identification exacte reste débattue. Il explore le nord-est de Cuba fin octobre et atteint Hispaniola le 6 décembre ; la Santa María s'échoue le 25 décembre et 39 hommes sont laissés à La Navidad, retrouvés morts au retour en novembre 1493. Colomb emmène une dizaine d'autochtones en Espagne. Lors du second voyage (1493), il gouverne par l'encomienda ; des tributs sont exigés après une guerre contre les Taïnos en 1494-1495.",
+    "src": [
+     "Wikipedia EN, Christopher Columbus",
+     "https://en.wikipedia.org/wiki/Christopher_Columbus"
+    ],
+    "mv": [
+     [
+      "Palos (Espagne)",
+      -6.89,
+      37.21,
+      "Guanahani (Bahamas)",
+      -74.5,
+      24.1
+     ]
+    ]
+   },
+   {
+    "y": 1511,
+    "lon": -69.9,
+    "lat": 18.48,
+    "place": "Santo Domingo, Hispaniola",
+    "t": "Le sermon de Montesinos et les lois de Burgos",
+    "x": "Le 21 décembre 1511, le dominicain Antonio de Montesinos condamne à Santo Domingo l'encomienda et le traitement des Taïnos, déclarant les colons en état de péché grave ; le sermon irrite les colons et le gouverneur Diego Colomb. À la suite de cette controverse, les lois de Burgos sont promulguées le 27 décembre 1512 : elles déclarent les autochtones libres, interdisent leur mise en esclavage, mais légalisent l'encomienda (40 à 150 personnes par encomienda) en réglementant le travail et le logement. Leur application est limitée.",
+    "src": [
+     "Wikipedia EN, Laws of Burgos",
+     "https://en.wikipedia.org/wiki/Laws_of_Burgos"
+    ],
+    "mv": []
+   },
+   {
+    "y": 1642,
+    "lon": -59.55,
+    "lat": 13.1,
+    "place": "Barbade",
+    "t": "La Barbade bascule vers le sucre",
+    "x": "Colonisée par l'Angleterre en 1627 (premiers colons installés près de Holetown), la Barbade vit d'abord du tabac, dont les prix chutent dans les années 1630. La canne y est introduite en 1637 et, vers 1642, le sucre devient l'activité centrale ; la canne venue du Brésil néerlandais en 1640 est aussi citée comme moteur de la transformation. De grandes plantations remplacent les petites exploitations : en 1680, 175 grands planteurs détiennent plus de la moitié des terres arables. En 1684, la Barbade compte 46 502 personnes réduites en esclavage pour 19 568 colons blancs. Un premier code de l'esclavage est adopté en 1661.",
+    "src": [
+     "Wikipedia EN, History of Barbados",
+     "https://en.wikipedia.org/wiki/History_of_Barbados"
+    ],
+    "mv": []
+   },
+   {
+    "y": 1685,
+    "lon": 2.35,
+    "lat": 48.86,
+    "place": "Paris, France",
+    "t": "Le Code noir",
+    "x": "Promulgué en mars 1685 par Louis XIV sous la direction de Colbert (rédigé surtout par le marquis de Seignelay), le Code noir régit l'esclavage dans les colonies françaises des Antilles, puis de Louisiane (1724) et des Mascareignes. Il impose le baptême, interdit l'exercice public d'autres religions et prévoit l'expulsion des Juifs ; les enfants suivent le statut de la mère ; il prescrit des châtiments sévères (fouet, marquage au fer, mort pour fuites répétées) et permet l'affranchissement sous conditions. Les personnes asservies sont des biens susceptibles d'être vendus et hérités. Le texte n'a pas été formellement abrogé lors de l'abolition de 1848 ; l'Assemblée nationale en a voté l'abrogation à l'unanimité le 28 mai 2026.",
+    "src": [
+     "Wikipedia EN, Code Noir",
+     "https://en.wikipedia.org/wiki/Code_Noir"
+    ],
+    "mv": []
+   },
+   {
+    "y": 1780,
+    "lon": -45,
+    "lat": 18,
+    "place": "Traversée atlantique vers les Antilles",
+    "t": "La traite transatlantique à son apogée",
+    "x": "Entre 10 et 12 millions d'Africains réduits en esclavage ont été transportés vers les Amériques (environ 12,75 millions d'embarqués selon d'autres estimations), dont jusqu'à 2 millions morts pendant la traversée (Manning retient environ 1,5 million de morts à bord). Près des trois cinquièmes du volume total de la traite ont lieu au XVIIIe siècle, avec un apogée dans les dernières décennies. Madden estime à 3,8 millions le nombre de personnes conduites dans les îles caribéennes pendant la période coloniale, soit à peu près autant qu'au Brésil de 1500 à 1870. Saint-Domingue détient au milieu du XVIIIe siècle la plus grande population asservie des Caraïbes.",
+    "src": [
+     "Wikipedia EN, Atlantic slave trade",
+     "https://en.wikipedia.org/wiki/Atlantic_slave_trade"
+    ],
+    "mv": [
+     [
+      "Côtes d'Afrique atlantique",
+      -5,
+      5,
+      "Antilles",
+      -65,
+      16
+     ]
+    ]
+   },
+   {
+    "y": 1791,
+    "lon": -72.25,
+    "lat": 19.7,
+    "place": "Nord de Saint-Domingue (région de Bois Caïman)",
+    "t": "Le soulèvement d'août 1791",
+    "x": "Révolte déclenchée dans la nuit du 21 au 22 août 1791 (date discutée) dans le nord de Saint-Domingue ; la cérémonie vaudou de Bois Caïman, associée à Dutty Boukman et Cécile Fatiman, est datée du 14 août selon une partie des sources et vue comme le signal de la révolte. En une dizaine de jours, les insurgés contrôlent la province du Nord. En 1789, la colonie comptait environ 40 000 Blancs, 28 000 libres de couleur et 452 000 personnes réduites en esclavage (chiffres approximatifs).",
+    "src": [
+     "Wikipedia EN, Haitian Revolution",
+     "https://en.wikipedia.org/wiki/Haitian_Revolution"
+    ],
+    "mv": []
+   },
+   {
+    "y": 1793,
+    "lon": -72.2,
+    "lat": 19.76,
+    "place": "Le Cap-Français (Cap-Haïtien)",
+    "t": "L'émancipation de 1793-1794",
+    "x": "Le 29 août 1793, le commissaire Sonthonax abolit l'esclavage dans le Nord ; le 31 octobre, Polverel fait de même dans l'Ouest et le Sud. Le 4 février 1794, la Convention nationale abolit l'esclavage dans toutes les colonies françaises. Le 6 mai 1794, Toussaint Louverture rompt avec les Espagnols et rejoint le camp français. En 1801, il fait adopter une constitution qui le nomme gouverneur à vie. Napoléon rétablira l'esclavage dans les colonies en 1802.",
+    "src": [
+     "Wikipedia EN, Haitian Revolution",
+     "https://en.wikipedia.org/wiki/Haitian_Revolution"
+    ],
+    "mv": []
+   },
+   {
+    "y": 1804,
+    "lon": -72.69,
+    "lat": 19.45,
+    "place": "Gonaïves, Haïti",
+    "t": "L'indépendance d'Haïti",
+    "x": "Une expédition envoyée par Napoléon sous Leclerc arrive au Cap le 2 février 1802 pour rétablir l'esclavage. Toussaint se rend en mai 1802 ; il est déporté en France et meurt en prison dans le Jura. Les insurgés commandés par Dessalines remportent la bataille de Vertières le 18 novembre 1803, dernière grande bataille terrestre. Le 1er janvier 1804, Dessalines proclame à Gonaïves l'indépendance et rebaptise le pays Haïti. Les pertes sont estimées à environ 200 000 morts haïtiens entre 1791 et 1803 et de 57 000 à 75 000 morts français, maladies comprises, les estimations variant et le rôle des maladies étant débattu.",
+    "src": [
+     "Wikipedia EN, Haitian Revolution",
+     "https://en.wikipedia.org/wiki/Haitian_Revolution"
+    ],
+    "mv": []
+   },
+   {
+    "y": 1825,
+    "lon": -72.34,
+    "lat": 18.54,
+    "place": "Port-au-Prince, Haïti",
+    "t": "L'indemnité imposée à Haïti",
+    "x": "Une ordonnance de Charles X de 1825 impose à Haïti le paiement de 150 millions de francs en cinq annuités, pour indemniser les anciens colons, en échange de la reconnaissance de son indépendance ; des navires de guerre français appuient l'exigence. Haïti emprunte pour verser les 30 premiers millions, soit environ six fois ses revenus annuels. En 1838, la dette est ramenée à 90 millions de francs payables en 30 ans. Selon une analyse de 2022, environ 112 millions de francs ont été effectivement versés, le dernier versement lié à la dette intervenant en 1947 (National City Bank) ; d'autres sources retiennent des fins de remboursement plus précoces (1883, 1888, 1922). Les évaluations de sa valeur actuelle varient fortement et ne font pas consensus.",
+    "src": [
+     "Wikipedia EN, Haitian independence debt",
+     "https://en.wikipedia.org/wiki/Haitian_independence_debt"
+    ],
+    "mv": []
+   },
+   {
+    "y": 1834,
+    "lon": -76.79,
+    "lat": 17.97,
+    "place": "Kingston, Jamaïque (Antilles britanniques)",
+    "t": "L'abolition britannique et l'apprentissage",
+    "x": "La loi d'abolition de l'esclavage reçoit la sanction royale le 28 août 1833 et entre en vigueur le 1er août 1834 ; les enfants de moins de six ans sont libérés immédiatement. Les autres deviennent « apprentis » : l'apprentissage des travailleurs « non-praedial » (domestiques) s'achève au plus tard le 1er août 1838, et celui des travailleurs « praedial » (travail de la terre et transformation des produits de plantation), au plus tard le 1er août 1840. 20 millions de livres sont versées aux propriétaires, pas aux personnes asservies ; environ 800 000 personnes sont recensées dans les demandes. La traite avait été interdite dans l'Empire britannique en 1807.",
+    "src": [
+     "Wikipedia EN, Slavery Abolition Act 1833",
+     "https://en.wikipedia.org/wiki/Slavery_Abolition_Act_1833"
+    ],
+    "mv": []
+   },
+   {
+    "y": 1848,
+    "lon": -61.17,
+    "lat": 14.74,
+    "place": "Saint-Pierre, Martinique",
+    "t": "Le décret français d'abolition de 1848",
+    "x": "Le décret du 27 avril 1848, préparé par Victor Schœlcher, abolit l'esclavage dans les colonies françaises : il interdit les châtiments corporels et la vente de personnes et fait des affranchis des citoyens. L'application est inégale : la Martinique proclame l'abolition le 23 mai après un soulèvement, la Guadeloupe le 27 mai, La Réunion en décembre. Près de 250 000 personnes sont libérées d'après les demandes d'indemnisation des propriétaires, indemnisés par une loi de 1849.",
+    "src": [
+     "Wikipedia FR, Abolition de l'esclavage en France",
+     "https://fr.wikipedia.org/wiki/Abolition_de_l%27esclavage_en_France"
+    ],
+    "mv": []
+   },
+   {
+    "y": 1886,
+    "lon": -82.37,
+    "lat": 23.13,
+    "place": "La Havane, Cuba",
+    "t": "L'abolition à Cuba",
+    "x": "Après l'essor sucrier qui suit la Révolution haïtienne, Cuba reçoit massivement des Africains : au moins 496 000 déportés enregistrés (372 449 avant la fin légale de la traite en 1817, au moins 123 775 entre 1821 et 1853), et probablement beaucoup plus au total en raison de la traite clandestine ; la traite vers Cuba se poursuit jusqu'en 1867. L'esclavage est définitivement aboli par décret royal espagnol en octobre 1886.",
+    "src": [
+     "Wikipedia EN, Slavery in Cuba",
+     "https://en.wikipedia.org/wiki/Slavery_in_Cuba"
+    ],
+    "mv": []
+   }
+  ]
+ }
+]

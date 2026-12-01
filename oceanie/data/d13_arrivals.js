@@ -1,0 +1,38 @@
+// Voyages et flèches : routes polynésiennes connues ou supposées (reconstitutions publiées), voyages européens, guerre du Pacifique.
+// [année, idPuissance|idEntité, "sea"|"land"|"war", [lonDépart,latDépart,"libellé départ"(,"up")], [lonArrivée,latArrivée], "titre ≤ 40 car.", "source"]
+// Les points de départ des routes polynésiennes et ceux marqués « route simplifiée » sont schématiques (région, non un port précis).
+const ARRIVALS=[
+[1000,"marquesas","sea",[-145,-12,"Polynésie centrale (route supposée)"],[-155.5,19.6],"Vers Hawaï (route supposée, 940–1130)","e:History of Hawaii"],
+[1000,"tahiti_ch","sea",[-149.5,-17.6,"Tahiti (route supposée)"],[-159.8,-21.2],"Vers les îles Cook (route supposée)","e:Cook Islands"],
+[1200,"mangareva","sea",[-134.9,-23.1,"Mangareva (route supposée)"],[-109.4,-27.1],"Vers Rapa Nui (datation discutée)","e:Polynesian navigation"],
+[1250,"maori","sea",[-160,-20,"Polynésie orientale (route supposée)"],[175,-37.5],"Vers la Nouvelle-Zélande (1250–1300)",["Te Ara : premiers peuplements de la Nouvelle-Zélande","https://teara.govt.nz/en/when-was-new-zealand-first-settled"]],
+[1450,"moriori","sea",[174.5,-41.5,"Nouvelle-Zélande (route supposée)"],[-176.5,-43.9],"Vers les Chatham (route supposée)","e:Moriori"],
+[1521,"spain","sea",[-100,-48,"détroit de Magellan (route simplifiée)"],[144.7,13.4],"Magellan traverse le Pacifique : Guam","e:Ferdinand Magellan"],
+[1568,"spain","sea",[-100,-12,"depuis Callao (route simplifiée)"],[159.8,-8.0],"Mendaña aux îles Salomon","e:Álvaro de Mendaña de Neira"],
+[1595,"spain","sea",[-100,-12,"depuis Callao (route simplifiée)"],[-139.1,-9.8],"Mendaña aux Marquises","e:Álvaro de Mendaña de Neira"],
+[1606,"spain","sea",[-100,-12,"depuis Callao (route simplifiée)"],[167.0,-15.4],"Quirós à Espiritu Santo","e:Pedro Fernandes de Queirós"],
+[1606,"spain","sea",[167.0,-15.4,"Espiritu Santo"],[142.5,-10.6],"Torres franchit le détroit (1606–07)","e:Pedro Fernandes de Queirós"],
+[1606,"netherlands","sea",[108,-6.5,"depuis Bantam (Java)"],[141.7,-12.6],"Janszoon (Duyfken) au cap York","e:Willem Janszoon"],
+[1642,"netherlands","sea",[108,-7,"depuis Batavia"],[147.9,-42.7],"Tasman atteint la Tasmanie","e:Abel Tasman"],
+[1642,"netherlands","sea",[147.9,-42.7,"Tasmanie"],[172.9,-40.7],"Tasman en Nouvelle-Zélande (13 déc.)","e:Abel Tasman"],
+[1643,"netherlands","sea",[172.9,-40.7,"Nouvelle-Zélande"],[-175.2,-21.1],"Tasman à Tonga","e:History of Tonga"],
+[1722,"netherlands","sea",[-100,-33.6,"depuis Juan Fernández (route simplifiée)"],[-109.35,-27.1],"Roggeveen à Rapa Nui (5 avril)","e:Jacob Roggeveen"],
+[1767,"britain","sea",[-100,-48,"détroit de Magellan (route simplifiée)"],[-149.4,-17.5],"Wallis à Tahiti","e:Samuel Wallis"],
+[1768,"france","sea",[-149.5,-17.6,"Tahiti"],[167.5,-15.5],"Bougainville vers l'archipel du Vanuatu","e:History of Vanuatu"],
+[1769,"britain","sea",[-100,-40,"Amérique du Sud (route simplifiée)"],[-149.5,-17.5],"Cook à Tahiti (transit de Vénus)","e:James Cook"],
+[1769,"britain","sea",[-149.5,-17.5,"Tahiti"],[177.0,-38.7],"Cook en Nouvelle-Zélande","e:History of New Zealand"],
+[1774,"britain","sea",[-100,-40,"Pacifique Sud (route simplifiée)"],[-109.4,-27.1],"Cook à Rapa Nui (mars)","e:History of Easter Island"],
+[1774,"britain","sea",[167.5,-16,"Nouvelles-Hébrides"],[165.5,-21.0],"Cook nomme la Nouvelle-Calédonie","e:History of New Caledonia"],
+[1778,"britain","sea",[-150,-5,"Pacifique Sud (route simplifiée)"],[-159.7,21.95],"Cook à Hawaï (janvier)","e:History of Hawaii"],
+[1788,"britain","sea",[108,-38,"depuis l'Angleterre (route simplifiée)"],[151.2,-33.86],"Première flotte à Sydney Cove","e:First Fleet"],
+[1788,"france","sea",[-172.5,-14.3,"Samoa"],[151.2,-34.0],"La Pérouse à Botany Bay","e:Jean-François de Galaup, comte de Lapérouse"],
+[1788,"france","sea",[151.2,-34.0,"Botany Bay"],[166.9,-11.7],"La Pérouse disparaît à Vanikoro","e:Jean-François de Galaup, comte de Lapérouse"],
+[1789,"britain","sea",[-175.07,-19.75,"Tofua"],[123.6,-10.17],"Bligh : canot jusqu'à Timor","e:Mutiny on the Bounty"],
+[1790,"pitcairn","sea",[-149.5,-17.5,"Tahiti (route simplifiée)"],[-130.1,-25.07],"Le Bounty gagne Pitcairn (15 janv.)","e:Mutiny on the Bounty"],
+[1941,"japan","war",[140,31,"Japon (route simplifiée)"],[-157.97,21.36],"Pearl Harbor (7 décembre)","e:Attack on Pearl Harbor"],
+[1942,"japan","war",[152.2,-4.5,"Archipel Bismarck (route simplifiée)"],[147.15,-9.45],"Opération MO, mer de Corail (4–8 mai)","e:Battle of the Coral Sea"],
+[1942,"japan","land",[148.8,-8.7,"Buna et Gona"],[147.4,-9.4],"Kokoda : avance japonaise (juil. 1942)","e:Kokoda Track campaign"],
+[1942,"usa","war",[178,-18,"Pacifique Sud (route simplifiée)"],[160.2,-9.4],"Guadalcanal : débarquement (7 août)","e:Guadalcanal campaign"],
+[1943,"usa","war",[-170,5,"Pacifique central (route simplifiée)"],[173.0,1.43],"Tarawa, île de Betio (20 novembre)","e:Battle of Tarawa"],
+[1976,"hawaii_k","sea",[-156.3,20.8,"Maui (route simplifiée)"],[-149.57,-17.53],"Hōkūleʻa, de Maui à Papeʻete (1976)","e:Hōkūleʻa"]
+];

@@ -1,0 +1,33 @@
+node_modules/
+__pycache__/
+*.pyc
+*.chk.js
+# pages et journaux produits par les constructions et les tests
+/site/
+/asie/asie.html
+/src/afrique.html
+/europe/europe.html
+/amnord/amnord.html
+/amsud/amsud.html
+/oceanie/oceanie.html
+/accueil/Atlas-des-histoires-humaines.html
+/accueil/test.html
+/antiquite/Le-monde-antique.html
+/antiquite/build/test.html
+/antiquite/terre_*.jpg
+/accueil/terre_*.jpg
+/refonte/signal-*.png
+refonte/vivant/
+refonte/audit/
+refonte/captures/
+refonte/work/*.html
+refonte/work/*.log
+saves/
+site.zip
+# sources lourdes, à récupérer seulement pour régénérer la géométrie ou le film (voir docs/MIGRATION.md)
+src/hb/
+*/hb
+*/ne
+!src/ne/
+antiquite/dl/
+refonte/terre/*.tif

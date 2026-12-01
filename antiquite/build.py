@@ -1,0 +1,35 @@
+"""Assemble la page du film : src.html + kit d'interface + module terre.js (texture 2048) + tracés + storyboard
+→ Le-monde-antique.html (fragment d'artefact ; textures fines terre_4096.jpg / terre_8192.jpg en fichiers voisins)
+→ build/test.html (autonome pour les tests : bibliothèques et polices locales)."""
+import json, re, os, glob
+R = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'refonte') + '/'
+rd = lambda f: open(f, encoding='utf-8').read()
+s = rd('src.html')
+img = '{}'
+if os.path.exists('film_images.json'):
+    try: img = json.dumps(json.loads(rd('film_images.json')) or {}, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/')
+    except Exception as e: print('film_images.json ignoré :', e)
+for k, v in [('/*AKCSS*/', rd(R + 'ui/atlas-kit.css')), ('/*AKICONS*/', rd(R + 'ui/atlas-icons.js')), ('/*AKMENU*/', rd(R + 'ui/atlas-menu.js')),
+             ('/*TERRE*/', rd(R + 'globe/terre.js')), ('/*TERRE2048*/', rd(R + 'globe/terre_2048.js')), ('/*IMAGES*/', img),
+             ('/*TOPO*/', rd('build/topo.json')), ('/*META*/', rd('build/meta.json')), ('/*FILM*/', rd('build/film.json')), ('/*ANC*/', rd('build/anc.json'))]:
+    assert s.count(k) == 1, k
+    s = s.replace(k, v)
+open('Le-monde-antique.html', 'w', encoding='utf-8').write(s)
+nm = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'node_modules') + '/'; t = s
+for u, f in [('https://cdn.jsdelivr.net/npm/d3-array@3.2.4/dist/d3-array.min.js', 'd3-array/dist/d3-array.min.js'), ('https://cdn.jsdelivr.net/npm/d3-geo@3.1.0/dist/d3-geo.min.js', 'd3-geo/dist/d3-geo.min.js'), ('https://cdn.jsdelivr.net/npm/topojson-client@3.1.0/dist/topojson-client.min.js', 'topojson-client/dist/topojson-client.min.js')]:
+    t = t.replace('<script src="%s"></script>' % u, '<script>' + rd(nm + f) + '</script>')
+t = re.sub(r'<link[^>]*fonts.googleapis[^>]*>', '', t)
+# polices locales pour les captures (Google Fonts n'est pas joignable d'ici)
+ff = ''
+for fam, pat, w in [('Young Serif', 'young-serif-latin-400-normal', 400), ('Instrument Sans', 'instrument-sans-latin-400-normal', 400), ('Instrument Sans', 'instrument-sans-latin-500-normal', 500), ('Instrument Sans', 'instrument-sans-latin-600-normal', 600), ('JetBrains Mono', 'jetbrains-mono-latin-500-normal', 500)]:
+    g = glob.glob('/tmp/claude-0/-home-claude/*/scratchpad/fonts/*/package/files/' + pat + '.woff2')
+    if g: ff += '@font-face{font-family:"%s";font-weight:%d;src:url("file://%s") format("woff2")}' % (fam, w, g[0])
+open('build/test.html', 'w', encoding='utf-8').write('<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><style>' + ff + '</style></head><body>' + t + '</body></html>')
+print(len(s) // 1024, 'Ko')
+
+# fichiers voisins attendus par la page (textures fines de la Terre) : copiés depuis refonte/globe quand ils manquent
+import shutil
+for _n in ('terre_4096.jpg', 'terre_8192.jpg'):
+    for _d in ('.', 'build'):
+        if os.path.exists(R + 'globe/' + _n) and not os.path.exists(os.path.join(_d, _n)):
+            shutil.copyfile(R + 'globe/' + _n, os.path.join(_d, _n))

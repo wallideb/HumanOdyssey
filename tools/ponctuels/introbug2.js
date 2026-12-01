@@ -1,0 +1,7 @@
+const {chromium}=require('playwright');(async()=>{const S='/tmp/claude-0/-home-claude/a64a3ee2-ec60-54e3-a632-f4b4c57ded7d/scratchpad/';const b=await chromium.launch();const p=await b.newPage({viewport:{width:1400,height:900}});const err=[];p.on('pageerror',e=>err.push(e.message));
+await p.addInitScript(()=>{try{localStorage.setItem('asie-intro-vue','1');localStorage.setItem('ux-aide','1')}catch(e){}});
+await p.goto('file:///home/claude/'+process.argv[2]);await p.waitForTimeout(1500);await p.evaluate(()=>document.querySelector('#resume').click());await p.waitForTimeout(1500);
+const st=()=>p.evaluate(()=>[document.body.className,document.querySelector('#yearbig').firstChild.nodeValue,document.querySelector('#panel h2')?.textContent||'']);
+console.log('intro',await st());
+await p.evaluate(a=>{for(const q of a.split(',')){const e=document.querySelector(q); if(!e) continue; if(e.type==='checkbox'||e.type==='radio'){e.click();} else e.click();}},process.argv[3]||'#lay');await p.waitForTimeout(1500);console.log('clic carte',await st());await p.screenshot({path:S+'ib2.png'});
+await p.evaluate(()=>{const n=document.querySelector('#inext');n&&n.click();});await p.waitForTimeout(1500);await p.evaluate(()=>{const r=document.querySelector('#range');r.value=1500;r.dispatchEvent(new Event('input',{bubbles:true}));});await p.waitForTimeout(800);console.log('suivant',await st(),err);await b.close()})();

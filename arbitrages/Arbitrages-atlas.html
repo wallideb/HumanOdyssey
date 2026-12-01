@@ -1,0 +1,168 @@
+<title>Arbitrages de l'atlas</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* Une colonne de lecture : chaque point est une ligne de registre (référence, question, choix, remarque), pas une carte. */
+:root{--bg:#f1eee4;--panel:#fbfaf6;--ink:#1b2124;--muted:#5a6467;--rule:#d6d3c8;--gold:#b87a05;--gold-bg:#f6e6c4;--ok:#2f6f4e;--err:#b3402c;
+ --f-titre:"Young Serif",Georgia,serif;--f-texte:"Instrument Sans",system-ui,-apple-system,"Segoe UI",sans-serif;--f-mono:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#05070d;--panel:#0b1220;--ink:#f2ead6;--muted:#aaa594;--rule:#232a38;--gold:#ffd36b;--gold-bg:#3a2e12;--ok:#7fc79f;--err:#ee8a76;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#05070d;--panel:#0b1220;--ink:#f2ead6;--muted:#aaa594;--rule:#232a38;--gold:#ffd36b;--gold-bg:#3a2e12;--ok:#7fc79f;--err:#ee8a76;color-scheme:dark}
+body{background:var(--bg);color:var(--ink);font:400 16px/1.55 var(--f-texte)}
+.page{max-width:760px;margin:0 auto;padding-block:28px 80px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1{font:400 clamp(28px,5vw,38px)/1.1 var(--f-titre);margin:0 0 10px;text-wrap:balance}
+.chapo{color:var(--muted);margin:0 0 18px;max-width:62ch}
+.mono{font:500 11.5px/1.3 var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.etat{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);border-bottom:1px solid var(--rule);padding-block:10px;display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
+.jauge{flex:1 1 160px;min-width:0;height:6px;border-radius:3px;background:var(--rule);overflow:hidden}
+.jauge i{display:block;height:100%;width:0;background:var(--gold);transition:width .25s}
+.compte{font:500 13px var(--f-mono);font-variant-numeric:tabular-nums;white-space:nowrap}
+.seg{display:inline-flex;border:1px solid var(--rule);border-radius:999px;overflow:hidden}
+.seg button{border:0;background:none;color:var(--muted);font:500 13px var(--f-texte);padding:6px 12px;cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+.liens{display:flex;flex-wrap:wrap;gap:6px 14px;margin:14px 0 4px}
+.liens a{color:var(--ink);font:500 13.5px var(--f-texte);text-underline-offset:3px}
+.liens a span{color:var(--muted);font-variant-numeric:tabular-nums}
+.avis{border:1px solid var(--rule);border-left:3px solid var(--gold);background:var(--panel);padding:10px 14px;border-radius:6px;margin:14px 0;font-size:14.5px}
+.avis.err{border-left-color:var(--err)}
+section{margin-top:38px}
+h2{font:400 23px/1.2 var(--f-titre);margin:0 0 4px;scroll-margin-top:70px}
+section>p{color:var(--muted);margin:0 0 6px;font-size:14.5px;max-width:62ch}
+.pt{border-top:1px solid var(--rule);padding-block:18px 16px;display:grid;gap:8px;scroll-margin-top:70px}
+.pt header{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+.pt h3{font:600 17px/1.3 var(--f-texte);margin:0;flex:1 1 260px;min-width:0;text-wrap:balance}
+.ref{font:500 12px var(--f-mono);color:var(--gold);letter-spacing:.04em}
+.ctx{margin:0;color:var(--muted);font-size:15px;max-width:66ch}
+.opts{display:grid;gap:6px;margin-top:2px}
+.opt{display:flex;gap:10px;align-items:flex-start;padding:9px 12px;border:1px solid var(--rule);border-radius:8px;background:var(--panel);cursor:pointer;min-width:0}
+.opt:has(input:checked){border-color:var(--gold);background:var(--gold-bg)}
+.opt:has(input:focus-visible){outline:2px solid var(--gold);outline-offset:2px}
+.opt input{margin:4px 0 0;accent-color:var(--gold);flex:none;width:16px;height:16px}
+.opt span{min-width:0}
+.tag{display:inline-block;font:500 10.5px var(--f-mono);letter-spacing:.06em;text-transform:uppercase;border:1px solid currentColor;border-radius:4px;padding:1px 5px;margin-left:6px;color:var(--muted);white-space:nowrap;vertical-align:1px}
+.tag.rec{color:var(--gold)}
+textarea,input[type=text]{width:100%;box-sizing:border-box;font:400 15px/1.45 var(--f-texte);color:var(--ink);background:var(--panel);border:1px solid var(--rule);border-radius:8px;padding:8px 10px;resize:vertical}
+textarea:focus-visible,input[type=text]:focus-visible,button:focus-visible,a:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.pied{display:flex;gap:12px;align-items:center;min-height:20px}
+.sauve{font:500 11.5px var(--f-mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.sauve.ok{color:var(--ok)}.sauve.err{color:var(--err)}
+.efface{border:0;background:none;color:var(--muted);font:500 13px var(--f-texte);text-decoration:underline;text-underline-offset:3px;cursor:pointer;padding:0;margin-left:auto}
+body.restants .pt.fait{display:none}
+.vide{color:var(--muted);font-size:14.5px;padding:10px 0}
+@media (prefers-reduced-motion:reduce){.jauge i{transition:none}}
+</style>
+
+<div class="page">
+ <p class="mono">Atlas des histoires humaines · relecture du 30 novembre 2026</p>
+ <h1>Arbitrages de l'atlas</h1>
+ <p class="chapo">Chaque point attend votre décision. Cochez un choix, ajoutez une remarque si besoin : la réponse s'enregistre toute seule et je la relis directement ici. L'étiquette « en place » indique ce qui est appliqué aujourd'hui ; « conseillé », ce que je ferais.</p>
+ <div id="avis" class="avis" hidden></div>
+ <div class="etat">
+  <span class="compte" id="compte">0 / 0</span>
+  <div class="jauge" aria-hidden="true"><i id="jauge"></i></div>
+  <div class="seg" role="group" aria-label="Filtre"><button type="button" id="fTous" aria-pressed="true">Tous</button><button type="button" id="fRest" aria-pressed="false">Restants</button></div>
+ </div>
+ <nav class="liens" id="liens" aria-label="Rubriques"></nav>
+ <main id="liste"></main>
+</div>
+
+<script>
+/* ---- Les points à arbitrer. k = code relu par Claude ; cur = en place aujourd'hui ; rec = conseillé. ---- */
+const RUBRIQUES=[
+{id:"donnees",t:"Données et textes",p:"Ce que disent les cartes : événements, fiches, vocabulaire.",pts:[
+ {id:"D1",t:"Océanie : 26 événements ajoutés au lieu des 12 prévus",c:"Pour rééquilibrer le point de vue des peuples océaniens, 26 événements ont été écrits et vérifiés avant que le plafond de 12 ne soit fixé. Ils sont tous en place.",o:[["garder","Garder les 26",{cur:1,rec:1}],["reduire","Réduire à 12 : je propose lesquels retirer"]]},
+ {id:"D2",t:"Europe : 30 événements ajoutés au lieu des 12 prévus",c:"Même situation : peuples sans État, minorités, empires coloniaux vus d'Europe. Les 30 sont en place.",o:[["garder","Garder les 30",{cur:1,rec:1}],["reduire","Réduire à 12 : je propose lesquels retirer"]]},
+ {id:"D3",t:"Amérique du Nord : le « Territoire indien » compté côté nations autochtones",c:"Dans « Deux mondes », la part de territoire autochtone inclut le Territoire indien (gouvernements des Cinq nations jusqu'en 1906), bien qu'il soit sous tutelle des États-Unis.",o:[["autochtone","Le compter côté nations autochtones",{cur:1}],["etats","Le compter côté empires et États"],["hors","Le sortir du calcul"]]},
+ {id:"D4",t:"Afrique : les pays actuels comptés côté « Pouvoirs africains »",c:"Dans « Deux mondes », après les indépendances, les États africains actuels comptent du côté africain, face aux « Puissances extérieures ».",o:[["oui","Garder ce classement",{cur:1,rec:1}],["non","Arrêter le calcul aux indépendances"]]},
+ {id:"D5",t:"Océanie : République d'Hawaï et Pitcairn hors du côté autochtone",c:"36 entités sont marquées autochtones. La République d'Hawaï (1894-1898, gouvernement issu du renversement de la reine) et Pitcairn (descendants des mutins du Bounty) ne le sont pas.",o:[["ok","Garder ces deux exclusions",{cur:1,rec:1}],["revoir","À revoir : je précise en remarque"]]},
+ {id:"D6",t:"Europe : une fiche « Juifs d'Europe » sur le modèle de la fiche « Roms » ?",c:"La fiche « Roms » existe sans tracé sur la carte : elle s'ouvre depuis les événements et la recherche. Aucune fiche équivalente n'existe pour les Juifs d'Europe.",o:[["oui","Oui, l'écrire et la sourcer"],["non","Non, en rester là",{cur:1}]]},
+ {id:"D7",t:"Europe : les événements coloniaux placés en métropole",c:"La carte d'Europe ne va pas au-delà de l'Afrique du Nord. Les événements des empires coloniaux y sont donc placés dans la capitale concernée (Bruxelles pour le Congo, par exemple).",o:[["garder","Garder ce placement",{cur:1}],["lien","Garder, et ajouter un lien vers la carte du continent concerné",{rec:1}],["retirer","Les retirer de la carte d'Europe"]]},
+ {id:"D8",t:"Vocabulaire : « tribu », « Reconquista », « joug »",c:"78 corrections faites : « tribu » devient « nation » ou « peuple » ; « Reconquista » ne reste que deux fois entre guillemets (Tolède, Grenade) ; le « joug » de Moscou devient « domination de la Horde d'Or, dite joug tatar ». Quelques cas n'ont pas été touchés (Astrakhan, Petchénègues, une visite guidée).",o:[["etendre","Valider, et appliquer la même règle aux cas restants",{rec:1}],["valider","Valider, sans toucher aux cas restants",{cur:1}],["revenir","Revenir aux termes d'origine"]]},
+ {id:"D9",t:"Coumans : « certaines tribus pourraient être mongoles »",c:"Phrase visible dans la fiche, laissée telle quelle parce qu'elle figure dans vos lignes à relire.",o:[["supprimer","Supprimer la phrase"],["reformuler","La reformuler : je propose un texte sourcé",{rec:1}],["laisser","La laisser",{cur:1}]]},
+ {id:"D10",t:"Europe : « (selon la source) » après un PIB",c:"Mention de travail restée visible dans une fiche pays d'Europe, également dans vos lignes à relire.",o:[["supprimer","Supprimer la mention",{rec:1}],["laisser","La laisser",{cur:1}]]},
+ {id:"D11",t:"Quatre reformulations plus libres que les autres",c:"Coumans : « Confédération de groupes coumans ». Niue : « est considéré comme le premier Européen ». Nauru : « (date non précisée) » supprimé. Cayuse / Yakama : une phrase de note de travail supprimée.",o:[["valider","Valider les quatre",{cur:1}],["revoir","Revoir : j'indique lesquelles en remarque"]]},
+ {id:"D12",t:"Trois textes signalés pour relecture en priorité",c:"Tomás Katari (Amérique du Sud, glossaire) : « quechua » retiré, dates 1777-1781. Visite guidée d'Afrique « Résister, négocier, s'émanciper » : étapes « Kanem » et « Luanda ».",o:[["ok","Relus : rien à changer"],["corriger","À corriger : je précise en remarque"],["attente","Pas encore relus",{cur:1}]]},
+ {id:"D13",t:"Ajouts vérifiés mais non intégrés à cause du plafond",c:"Afrique : Kimpa Vita (1704-1706), abolition de l'esclavage en Tunisie (1846), Téwodros II (1855-1868), fondation de l'ANC (1912). Amérique du Sud : 10 ajouts gardés en note.",o:[["integrer","Les intégrer",{rec:1}],["laisser","Les laisser de côté",{cur:1}]]},
+ {id:"D14",t:"Sujets non traités faute de source lue",c:"Asie : excuses de la présidente Tsai aux peuples autochtones de Taïwan (2016), État du Jharkhand (2000), Orang Asli, peuples de Sibérie (aucun événement propre). Océanie : Kōhanga reo (1982), Bastion Point, Forum des îles du Pacifique, trois lieux.",o:[["chercher","Chercher les sources et les ajouter"],["laisser","Laisser tel quel",{cur:1}]]},
+ {id:"D15",t:"47 rubriques de fiches vides à retirer ou non",c:"Dans 47 rubriques (41 en Océanie, 3 en Amérique du Nord, 3 en Europe), le texte était une note de travail sans fait vérifiable. La correction proposée est de retirer la rubrique ; rien n'a été retiré.",o:[["retirer","Retirer les 47 rubriques",{rec:1}],["garder","Les garder",{cur:1}],["detail","Décider ligne par ligne"]]},
+ {id:"D16",t:"Amérique du Nord : les Caraïbes vues surtout par les puissances coloniales",c:"Le rapport d'équilibre note que la partie Caraïbes reste racontée du point de vue colonial (Taïnos et Kalinagos peu présents après 1500).",o:[["equilibrer","Rééquilibrer : ajouts sourcés"],["laisser","Laisser tel quel",{cur:1}]]},
+ {id:"D17",t:"Vos 489 lignes à relire : sous quelle forme ?",c:"Le fichier A_RELIRE.csv contient 587 lignes, dont 489 marquées « à relire ».",o:[["csv","Je relis le fichier moi-même",{cur:1}],["page","Prépare une page comme celle-ci : avant / après, valider ou refuser",{rec:1}],["bloc","Valider tout en bloc"]]}
+]},
+{id:"interface",t:"Interface",p:"Choix faits pendant la refonte et l'audit, à confirmer.",pts:[
+ {id:"U1",t:"Mode Complet : s'arrêter aussi sur les événements sans tracé",c:"En Complet, la lecture s'arrête sur les événements majeurs et sur ceux dont l'entité est dessinée. Les ajouter tous ferait passer les arrêts de 804 à 1 093 sur les six cartes (Amérique du Nord : de 143 à 248).",o:[["non","Garder le réglage actuel",{cur:1,rec:1}],["oui","S'arrêter sur tous les événements"]]},
+ {id:"U2",t:"Mode ouvert à l'arrivée sur une carte",c:"Les cartes s'ouvrent en Essentiel (40 à 45 événements majeurs, fiches courtes).",o:[["essentiel","Essentiel",{cur:1,rec:1}],["complet","Complet"]]},
+ {id:"U3",t:"Deux mondes : colorer aussi les empires sur la carte",c:"Seuls les territoires autochtones sont colorés ; la couleur ardoise des empires n'apparaît que dans la frise.",o:[["garder","Garder ainsi",{cur:1}],["colorer","Colorer aussi les empires et États en ardoise",{rec:1}]]},
+ {id:"U4",t:"Carton d'événement sur téléphone : texte coupé à quatre lignes",c:"Un texte long prenait près de la moitié de l'écran. Il est coupé à quatre lignes, avec « Lire la suite ».",o:[["coupe","Garder la coupe à quatre lignes",{cur:1,rec:1}],["entier","Toujours afficher le texte entier"]]},
+ {id:"U5",t:"Avertissement « À titre indicatif »",c:"Réduit à une ligne dépliable sous la frise ; repris dans le centre d'exploration et dans les sources.",o:[["ligne","Une ligne sous la frise",{cur:1}],["visible","Plus visible : affiché en entier à la première visite"]]},
+ {id:"U6",t:"Bouton de source sur le carton",c:"Le bouton nomme la source (« Source : Wikipédia ») plutôt que « En savoir plus ».",o:[["source","« Source : Wikipédia »",{cur:1,rec:1}],["savoir","« En savoir plus »"]]},
+ {id:"U7",t:"Tutoriel de première visite",c:"Trois écrans courts après l'introduction : la frise, le centre d'exploration, Essentiel ou Complet.",o:[["garder","Le garder",{cur:1}],["retirer","Le retirer"]]},
+ {id:"U8",t:"Zoom sur téléphone",c:"Zoom au pincement seulement ; les boutons + et − ont été retirés du dock pour gagner de la place.",o:[["pincement","Pincement seulement",{cur:1}],["boutons","Remettre les boutons + et −"]]},
+ {id:"U9",t:"Lecteur détachable",c:"L'ancien lecteur flottant est masqué : la frise flotte déjà sur la carte.",o:[["masque","Le laisser masqué",{cur:1,rec:1}],["retablir","Le rétablir"]]},
+ {id:"U10",t:"Musique de l'accueil",c:"Activée au premier geste, annoncée sur l'écran-titre, avec un bouton son toujours visible.",o:[["active","Activée par défaut",{cur:1}],["coupee","Coupée par défaut"]]},
+ {id:"U11",t:"Bord du cadre géographique sur écran très large",c:"Sur un écran très large, les terres s'arrêtent net au bord du cadre de la carte.",o:[["laisser","Acceptable",{cur:1}],["fondu","À traiter : fondu vers le fond de la page",{rec:1}]]},
+ {id:"U12",t:"Défauts que vous voyez encore",c:"Page, année, appareil : je les ajoute au parcours de test pour qu'ils soient contrôlés à chaque passe.",libre:"Par exemple : Asie, 1453, téléphone : l'étiquette passe sous…"}
+]},
+{id:"reste",t:"Ce qui reste à produire",p:"",pts:[
+ {id:"P1",t:"Images des événements",c:"Aucune image n'est intégrée. La liste des 265 événements majeurs est prête ; la lecture des licences sur Wikimedia Commons passe par votre Chrome, qui doit être ouvert et connecté.",o:[["faire","Les faire : je vous dis quand Chrome est ouvert"],["plustard","Plus tard",{cur:1}],["abandon","Abandonner les images"]]},
+ {id:"P2",t:"Voix off du film",c:"L'installation d'un outil de synthèse vocale a été refusée par un contrôle de sécurité ; je ne la retente pas sans votre accord explicite.",o:[["sans","Pas de voix off",{cur:1}],["autoriser","J'autorise l'installation de la synthèse vocale"],["fournir","Je fournirai mes enregistrements"]]},
+ {id:"P3",t:"Musiques",c:"Le site utilise une seule musique, sur l'accueil.",o:[["garder","Garder la musique actuelle",{cur:1}],["fournir","Je fournirai mes fichiers mp3"]]},
+ {id:"P4",t:"Vérification sur un vrai écran",c:"Le globe n'a jamais été mesuré sur une vraie carte graphique. À regarder sur l'accueil et le film : fluidité, netteté, plein écran, son.",o:[["ok","Vérifié : tout va bien"],["defauts","Vérifié : défauts, précisés en remarque"],["attente","Pas encore vérifié",{cur:1}]]}
+]},
+{id:"publication",t:"Publication sur GitHub Pages",p:"Décisions à prendre avant la migration. Pour la licence, je ne suis pas juriste : je donne les options, le choix vous revient.",pts:[
+ {id:"G1",t:"Nom du dépôt",c:"Il donne l'adresse du site : nom-utilisateur.github.io/nom-du-depot.",libre:"Par exemple : atlas-histoires-humaines"},
+ {id:"G2",t:"Licence",c:"Les textes sont rédigés principalement à partir de Wikipédia, publiée sous CC BY-SA 4.0 ; cette licence peut s'imposer aux textes qui en dérivent.",o:[["mixte","Textes en CC BY-SA 4.0, code en MIT"],["bysa","Tout en CC BY-SA 4.0"],["reserve","Tous droits réservés"],["attente","À décider plus tard",{cur:1}]]},
+ {id:"G3",t:"Nom affiché et contact",c:"Mentions de la page « À propos » : auteur, moyen de signaler une erreur.",libre:"Nom ou pseudonyme, et adresse ou lien pour signaler une erreur"},
+ {id:"G4",t:"Polices et bibliothèques",c:"Les pages chargent leurs polices depuis Google Fonts ; l'accueil et le film chargent aussi trois petites bibliothèques depuis jsDelivr. Les copier dans le site supprime toute requête vers un tiers.",o:[["cdn","Laisser les chargements externes",{cur:1}],["local","Tout copier dans le site",{rec:1}]]},
+ {id:"G5",t:"Adresse du site",c:"",o:[["github","Adresse github.io",{cur:1}],["domaine","Nom de domaine personnel : précisé en remarque"]]}
+]}
+];
+
+/* ---- Rendu ---- */
+const $=s=>document.querySelector(s), E=(tag,cls,txt)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e};
+const etat={}, dom={}, minuteries={}, files={}; let db=null;
+const TOUS=RUBRIQUES.flatMap(r=>r.pts);
+function repondu(id){const s=etat[id]||{}, p=TOUS.find(x=>x.id===id);return p.o?!!s.choix:!!(s.note&&s.note.trim())}
+function bilan(){let n=0;for(const p of TOUS){const f=repondu(p.id);dom[p.id].racine.classList.toggle("fait",f);dom[p.id].efface.hidden=!(etat[p.id]&&(etat[p.id].choix||etat[p.id].note));if(f)n++}
+ $("#compte").textContent=n+" / "+TOUS.length+" répondus";$("#jauge").style.width=(100*n/TOUS.length)+"%";
+ for(const r of RUBRIQUES){const k=r.pts.filter(p=>repondu(p.id)).length;dom["nav-"+r.id].textContent=" "+k+"/"+r.pts.length;dom["vide-"+r.id].hidden=!(document.body.classList.contains("restants")&&k===r.pts.length)}}
+function affiche(id){const s=etat[id]||{}, d=dom[id];for(const r of d.radios)r.checked=r.value===(s.choix||"");if(document.activeElement!==d.note)d.note.value=s.note||""}
+function marque(id,cls,txt){const e=dom[id].sauve;e.className="sauve "+cls;e.textContent=txt}
+function enregistre(id,delai){clearTimeout(minuteries[id]);marque(id,"","…");
+ minuteries[id]=setTimeout(()=>{delete minuteries[id];const s=etat[id]||{}, vide=!s.choix&&!(s.note&&s.note.trim());
+  try{localStorage.setItem("arbitrages-atlas",JSON.stringify(etat))}catch(e){}
+  if(!db){marque(id,"err","non enregistré");return}
+  const ref=db.doc("reponses/"+id), donnees={choix:s.choix||"",note:s.note||"",maj:new Date().toISOString()};
+  files[id]=(files[id]||Promise.resolve()).then(()=>vide?ref.delete():ref.set(donnees)).then(()=>marque(id,"ok",vide?"effacé":"enregistré"),()=>marque(id,"err","échec : réessayez"))},delai)}
+function construit(){const liste=$("#liste"), liens=$("#liens");
+ for(const r of RUBRIQUES){const sec=E("section");const h=E("h2",null,r.t);h.id=r.id;sec.append(h);if(r.p)sec.append(E("p",null,r.p));
+  const a=E("a",null,r.t);a.href="#"+r.id;const sp=E("span");a.append(sp);dom["nav-"+r.id]=sp;liens.append(a);
+  const vide=E("p","vide","Tout est répondu dans cette rubrique.");vide.hidden=true;dom["vide-"+r.id]=vide;sec.append(vide);
+  for(const p of r.pts){const art=E("article","pt");art.id="pt-"+p.id;const hd=E("header");hd.append(E("span","ref",p.id),E("h3",null,p.t));art.append(hd);
+   if(p.c)art.append(E("p","ctx",p.c));const radios=[];
+   if(p.o){const g=E("div","opts");g.setAttribute("role","radiogroup");g.setAttribute("aria-label",p.t);
+    for(const [k,lib,f] of p.o){const l=E("label","opt"), i=E("input");i.type="radio";i.name="c-"+p.id;i.value=k;i.id="c-"+p.id+"-"+k;const s=E("span",null,lib);
+     if(f&&f.cur)s.append(E("span","tag","en place"));if(f&&f.rec)s.append(E("span","tag rec","conseillé"));
+     i.addEventListener("change",()=>{(etat[p.id]=etat[p.id]||{}).choix=k;bilan();enregistre(p.id,150)});radios.push(i);l.append(i,s);g.append(l)}
+    art.append(g)}
+   const note=E("textarea");note.id="n-"+p.id;note.rows=p.o?1:2;note.placeholder=p.libre||"Remarque (facultatif)";note.setAttribute("aria-label",(p.o?"Remarque : ":"Réponse : ")+p.t);
+   note.addEventListener("input",()=>{(etat[p.id]=etat[p.id]||{}).note=note.value;bilan();enregistre(p.id,700)});art.append(note);
+   const pied=E("div","pied"), sauve=E("span","sauve",""), eff=E("button","efface","Effacer ma réponse");eff.type="button";eff.hidden=true;
+   eff.addEventListener("click",()=>{etat[p.id]={};note.value="";affiche(p.id);bilan();enregistre(p.id,0)});pied.append(sauve,eff);art.append(pied);
+   dom[p.id]={racine:art,radios,note,sauve,efface:eff};sec.append(art)}
+  liste.append(sec)}
+ const filtre=r=>{document.body.classList.toggle("restants",r);$("#fTous").setAttribute("aria-pressed",!r);$("#fRest").setAttribute("aria-pressed",r);bilan()};
+ $("#fTous").onclick=()=>filtre(false);$("#fRest").onclick=()=>filtre(true)}
+function avis(txt,err){const a=$("#avis");a.textContent=txt;a.className="avis"+(err?" err":"");a.hidden=!txt}
+
+construit();
+try{const l=JSON.parse(localStorage.getItem("arbitrages-atlas")||"{}");for(const id in l)if(dom[id]){etat[id]=l[id];affiche(id)}}catch(e){}
+bilan();
+(async()=>{let pret=false;const garde=setTimeout(()=>{if(!pret)avis("L'enregistrement ne répond pas. Vos réponses restent dans ce navigateur ; rouvrez la page depuis votre compte pour qu'elles me parviennent.",true)},10000);
+ try{db=window.claude&&window.claude.use?await window.claude.use("db"):null}catch(e){db=null}
+ if(!db){clearTimeout(garde);pret=true;avis("Enregistrement indisponible ici : vos réponses restent dans ce navigateur. Ouvrez la page connecté à votre compte pour qu'elles me parviennent.",true);return}
+ db.collection("reponses").onSnapshot(snap=>{clearTimeout(garde);pret=true;avis("");
+  for(const d of snap.docs){if(!dom[d.id]||minuteries[d.id])continue;const v=d.data()||{};etat[d.id]={choix:typeof v.choix==="string"?v.choix:"",note:typeof v.note==="string"?v.note:""};affiche(d.id)}
+  /* réponses gardées dans ce navigateur mais absentes de la base (saisie hors ligne) : on les envoie */
+  const vus=new Set(snap.docs.map(d=>d.id));for(const id in etat)if(dom[id]&&!vus.has(id)&&(etat[id].choix||etat[id].note)&&!minuteries[id])enregistre(id,0);
+  bilan()},()=>{clearTimeout(garde);pret=true;avis("Lecture des réponses impossible pour l'instant. Vos réponses restent dans ce navigateur.",true)})})();
+</script>

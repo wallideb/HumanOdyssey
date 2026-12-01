@@ -1,0 +1,2 @@
+const {chromium}=require('playwright');(async()=>{const b=await chromium.launch();for(const f of process.argv.slice(2)){const p=await b.newPage();await p.goto('file://'+f);await p.waitForTimeout(1500);
+const r=await p.evaluate(()=>{const h={};for(const e of EVENTS){const c=Math.floor(e[0]/100);h[c]=(h[c]||0)+1}return EVENTS.length+' '+JSON.stringify(h)});console.log(f.split('/').slice(-2).join('/'),r);await p.close()}await b.close()})();

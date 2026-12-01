@@ -1,0 +1,3 @@
+const {chromium}=require('playwright');(async()=>{const S='/tmp/claude-0/-home-claude/a64a3ee2-ec60-54e3-a632-f4b4c57ded7d/scratchpad/';const b=await chromium.launch();const p=await b.newPage({viewport:{width:1400,height:900}});const err=[];p.on('pageerror',e=>err.push(e.message));
+await p.goto('file://'+S+'acc_test.html');await p.waitForTimeout(4000);await p.evaluate(()=>document.querySelector('#replay').click());await p.waitForTimeout(2500);
+console.log(await p.evaluate(()=>[document.querySelector('#crawl').hidden,document.querySelector('#insp').hidden,document.querySelector('#cap').hidden,document.querySelector('#cap .n')?.textContent]),err);await b.close()})();

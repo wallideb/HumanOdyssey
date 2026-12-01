@@ -1,0 +1,24 @@
+/* Définitions courtes des zones visibles du résumé (complètent l'encadré « Sur la carte ») */
+const IDESC=(()=>{ const D={}; const add=(names,t)=>names.split("|").forEach(n=>D[n]=t);
+add("Norte Chico","Société précéramique de la côte du Pérou central (Caral-Supe) : plates-formes monumentales et places circulaires, vers 3500–1800 av. J.-C., dates et antériorité discutées.");
+add("Valdivia","Culture de la presqu'île de Santa Elena (Équateur), vers 3500–1500 av. J.-C. : pêche, maïs, courge, coton, figurines féminines en céramique.");
+add("El Paraiso","Grand site précéramique de la vallée du Chillón (plus de 58 ha), occupé vers 1840–1115 av. J.-C. ; économique ou religieux.");
+add("Chorrera","Culture équatorienne de la fin de la période formative (vers 1300–300 av. J.-C.) : vases siffleurs, échanges de coquillages contre obsidienne.");
+add("Chinchoros","Pêcheurs sédentaires du désert côtier du sud du Pérou et du nord du Chili (vers 7000–1500 av. J.-C.), momification artificielle très ancienne ; site UNESCO en 2021.");
+add("Shellfish gatherers","Peuples du littoral vivant de la collecte de coquillages ; sur la côte brésilienne, ils élèvent des amas coquilliers (sambaquis) dont les plus anciens remontent à environ 4 000 av. J.-C., voire 5 900 av. J.-C. selon un site de Rio.");
+add("Amazon hunter-gatherers","Ensemble de peuples d'Amazonie associant chasse, pêche, cueillette et horticulture ; l'agriculture y est attestée depuis plus de 8 000 av. J.-C.");
+add("Savanna hunter-gatherers","Ensemble générique de sociétés des savanes et du Cerrado.");
+add("Pampas cultures","Peuples chasseurs de guanacos et de nandous de la Pampa, rattachés par certains chercheurs au complexe tehuelche.");
+add("Andean hunter-gatherers","Chasseurs de camélidés sauvages des hautes terres andines, dont proviennent les premiers éleveurs de lamas et d'alpagas (vers 4 000 av. J.-C. selon une source).");
+add("Patagonian shellfish and marine mammal hunters","Peuples de la côte et des canaux de Patagonie et de Terre de Feu, vivant d'otaries et de coquillages ; les Yagans se déplacent en canoë.");
+add("Maize farmers","Zone d'agriculteurs de maïs : le maïs est signalé en Amazonie du sud-ouest vers 4 900 av. J.-C. (phytolithes), avec le manioc comme culture probable des champs de Moxos.");
+add("Manioc farmers","Zone d'agriculteurs de manioc : des phytolithes de manioc vers 8 400 av. J.-C. sont signalés en Amazonie du sud-ouest, des platines de cuisson du manioc amer vers 2000 av. J.-C.");
+add("Caribbean hunter-gatherers","Ortoiroïdes des Antilles : chasseurs-cueilleurs de coquillages sans poterie, présents à Trinité dès au moins 5500 av. J.-C., supplantés par les Saladoïdes.");
+add("Chavin","Culture et centre cérémoniel d'Ancash (vers 900–250 av. J.-C.), premier style artistique largement diffusé des Andes ; Chavín de Huántar est inscrit à l'UNESCO depuis 1985.");
+add("Moche","Culture de la côte nord du Pérou (vers 100–800 apr. J.-C. selon une synthèse), irrigation, huacas d'adobe, tombes de Sipán et poterie à scènes peintes ; unité politique débattue.");
+add("Nazca","Culture de la côte sud du Pérou (vers 100 av. J.-C.–800 apr. J.-C.) : centre cérémoniel de Cahuachi, lignes du désert, puquios et poterie polychrome.");
+add("Tiahuanaco Empire","Tiwanaku : État du sud du lac Titicaca, actif d'environ 600 à 1000, avec champs surélevés et colonies comme Moquegua ; effondrement vers 1000.");
+add("Huari Empire","Empire wari : État né vers 600 dans le bassin d'Ayacucho, de capitale Huari, étendu sur une grande partie du Pérou, fin vers 1100.");
+add("Tupis","Locuteurs tupi-guarani, d'abord installés en Amazonie : migration vers le sud depuis environ 950 av. J.-C., occupation du littoral du sud-est brésilien à partir d'environ 950 apr. J.-C. ; chronologie débattue.");
+add("Chimú Empire","Chimor : royaume de la côte nord du Pérou, de capitale Chan Chan, héritier des Moche, apparu vers 900 (plus tard selon d'autres synthèses) ; soumis par les Incas dans les années 1470.");
+return D; })();

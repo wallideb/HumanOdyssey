@@ -1,0 +1,111 @@
+{
+ "export": "2026-12-01",
+ "note": "10 décisions sur les 489 lignes d'origine (avant la reprise par Wikipédia) et 11 décisions sur les conflits restants (conflits-restants.json), toutes appliquées",
+ "decisions": {
+  "AF-00010": {
+   "choix": "ok",
+   "note": "",
+   "maj": "2026-12-01T13:21:16.100Z"
+  },
+  "AF-00021": {
+   "choix": "corriger",
+   "note": "Le traité du Bardo (aussi appelé traité de Ksar Saïd) a été signé le 12 mai 1881 entre la France et le bey de Tunis, instaurant le protectorat français sur la Tunisie --> wikipedia, dates vérifiables sur wikipedia (suffisant)\nLes autorités égyptiennes, se rendant compte de l'ampleur du soulèvement, rassemblent 4 000 hommes sous le commandement de Youssef Pacha. Celui-ci ne prend pas la précaution de poster des sentinelles la nuit dans son camp. Il est attaqué par les mahdistes à l'aube du 7 juin 1882. Les rebelles, jusqu'alors mal équipés, s'emparent alors d'armes et de munitions, en plus d'autres fournitures militaires[4]. --> wikipedia",
+   "maj": "2026-12-01T13:25:28.312Z"
+  },
+  "AF-00052": {
+   "choix": "ok",
+   "note": " completer le volet printemps arabes reste à sourcer.--> Wikipedia a toutes les infos.....",
+   "maj": "2026-12-01T13:26:17.783Z"
+  },
+  "AF-00067": {
+   "choix": "ok",
+   "note": "",
+   "maj": "2026-12-01T13:28:44.704Z"
+  },
+  "AF-00075": {
+   "choix": "corriger",
+   "note": "donne moi le second lien que je vérifie",
+   "maj": "2026-12-01T13:28:19.315Z"
+  },
+  "AF-00102": {
+   "choix": "ok",
+   "note": "phrase neutre ok, pas de présumé tireur",
+   "maj": "2026-12-01T13:29:53.743Z"
+  },
+  "AF-00114": {
+   "choix": "ok",
+   "note": "",
+   "maj": "2026-12-01T13:30:22.854Z"
+  },
+  "AF-00131": {
+   "choix": "ok",
+   "note": "",
+   "maj": "2026-12-01T13:30:45.329Z"
+  },
+  "AF-00311": {
+   "choix": "ok",
+   "note": "",
+   "maj": "2026-12-01T13:31:04.160Z"
+  },
+  "AF-00329": {
+   "choix": "corriger",
+   "note": "mettre \"entre 1618 et 1727\"",
+   "maj": "2026-12-01T13:31:51.728Z"
+  },
+  "AF-01784": {
+   "choix": "ok",
+   "note": "",
+   "maj": "2026-12-01T15:14:30.141Z"
+  },
+  "AF-02351": {
+   "choix": "ok",
+   "note": "",
+   "maj": "2026-12-01T15:14:56.717Z"
+  },
+  "AF-02555": {
+   "choix": "ok",
+   "note": "",
+   "maj": "2026-12-01T15:14:42.753Z"
+  },
+  "AMN-01781": {
+   "choix": "ok",
+   "note": "",
+   "maj": "2026-12-01T15:16:30.782Z"
+  },
+  "AMN-01993": {
+   "choix": "non",
+   "note": "",
+   "maj": "2026-12-01T15:16:52.966Z"
+  },
+  "AS-02605": {
+   "choix": "ok",
+   "note": "",
+   "maj": "2026-12-01T15:15:14.803Z"
+  },
+  "AS-02910": {
+   "choix": "ok",
+   "note": "",
+   "maj": "2026-12-01T15:16:15.476Z"
+  },
+  "FI-00216": {
+   "choix": "ok",
+   "note": "accorder fiche et textes/encadré",
+   "maj": "2026-12-01T15:17:38.590Z"
+  },
+  "FI-00219": {
+   "choix": "ok",
+   "note": "",
+   "maj": "2026-12-01T15:17:59.205Z"
+  },
+  "FI-00275": {
+   "choix": "ok",
+   "note": "wikipedia fait foi en l'absence d'autre source. Si source documentée historique diffère de Wikipedia -> cette source. Dans le doute : wikipedia",
+   "maj": "2026-12-01T15:19:49.545Z"
+  },
+  "FI-00380": {
+   "choix": "corriger",
+   "note": "garder le tracé, l'arrêter en 439,-> oui, plus simple",
+   "maj": "2026-12-01T15:20:49.244Z"
+  }
+ }
+}

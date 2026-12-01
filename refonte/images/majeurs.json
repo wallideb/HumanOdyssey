@@ -1,0 +1,1884 @@
+{
+ "asie": [
+  {
+   "y": 1005,
+   "t": "Traité de Shanyuan",
+   "src": "w:Traité de Shanyuan",
+   "ref": "song",
+   "s": "w:Traité de Shanyuan"
+  },
+  {
+   "y": 1025,
+   "t": "Raid naval chola contre Srivijaya",
+   "src": "w:Expédition des Chola contre Srivijaya",
+   "ref": "chola",
+   "s": "w:Expédition des Chola contre Srivijaya"
+  },
+  {
+   "y": 1071,
+   "t": "Bataille de Manzikert",
+   "src": "w:Bataille de Manzikert",
+   "ref": "seljuk",
+   "s": "w:Bataille de Manzikert"
+  },
+  {
+   "y": 1099,
+   "t": "Les croisés prennent Jérusalem",
+   "src": "w:Siège de Jérusalem (1099)",
+   "ref": "fatimid",
+   "s": "w:Siège de Jérusalem (1099)"
+  },
+  {
+   "y": 1113,
+   "t": "Angkor Vat",
+   "src": "w:Angkor Vat",
+   "ref": "khmer",
+   "s": "w:Angkor Vat"
+  },
+  {
+   "y": 1185,
+   "t": "Premier shogunat au Japon",
+   "src": "w:Guerre de Genpei",
+   "ref": "kamakura",
+   "s": "w:Guerre de Genpei"
+  },
+  {
+   "y": 1206,
+   "t": "Gengis Khan",
+   "src": "w:Gengis Khan",
+   "ref": "mongol",
+   "s": "w:Gengis Khan"
+  },
+  {
+   "y": 1206,
+   "t": "Naissance du sultanat de Delhi",
+   "src": "w:Sultanat de Delhi",
+   "ref": "delhi",
+   "s": "w:Sultanat de Delhi"
+  },
+  {
+   "y": 1258,
+   "t": "Sac de Bagdad",
+   "src": "w:Siège de Bagdad (1258)",
+   "ref": "mongol",
+   "s": "w:Siège de Bagdad (1258)"
+  },
+  {
+   "y": 1260,
+   "t": "Aïn Djalout",
+   "src": "w:Bataille d'Aïn Djalout",
+   "ref": "mamluk",
+   "s": "w:Bataille d'Aïn Djalout"
+  },
+  {
+   "y": 1271,
+   "t": "Kubilai fonde les Yuan",
+   "src": "w:Dynastie Yuan",
+   "ref": "yuan",
+   "s": "w:Dynastie Yuan"
+  },
+  {
+   "y": 1293,
+   "t": "Fondation de Majapahit",
+   "src": "w:Majapahit",
+   "ref": "majapahit",
+   "s": "w:Majapahit"
+  },
+  {
+   "y": 1336,
+   "t": "Vijayanagar",
+   "src": "w:Empire Vijayanagara",
+   "ref": "vijayanagara",
+   "s": "w:Empire Vijayanagara"
+  },
+  {
+   "y": 1368,
+   "t": "Les Ming chassent les Mongols",
+   "src": "w:Dynastie Ming",
+   "ref": "ming",
+   "s": "w:Dynastie Ming"
+  },
+  {
+   "y": 1370,
+   "t": "Tamerlan",
+   "src": "w:Tamerlan",
+   "ref": "timurid",
+   "s": "w:Tamerlan"
+  },
+  {
+   "y": 1405,
+   "t": "Expéditions de Zheng He",
+   "src": "w:Zheng He",
+   "ref": "ming",
+   "s": "w:Zheng He"
+  },
+  {
+   "y": 1428,
+   "t": "Lê Lợi libère le Viêt Nam",
+   "src": "w:Lê Lợi",
+   "ref": "dai_viet",
+   "s": "w:Lê Lợi"
+  },
+  {
+   "y": 1446,
+   "t": "L'alphabet hangeul",
+   "src": "w:Hangeul",
+   "ref": "joseon",
+   "s": "w:Hangeul"
+  },
+  {
+   "y": 1453,
+   "t": "Prise de Constantinople",
+   "src": "w:Chute de Constantinople",
+   "ref": "ottoman",
+   "s": "w:Chute de Constantinople"
+  },
+  {
+   "y": 1498,
+   "t": "Vasco de Gama à Calicut",
+   "src": "w:Vasco de Gama",
+   "ref": "portugal",
+   "s": "w:Vasco de Gama"
+  },
+  {
+   "y": 1501,
+   "t": "Ismaïl Ier et les Safavides",
+   "src": "w:Ismaïl Ier",
+   "ref": "safavid",
+   "s": "w:Ismaïl Ier"
+  },
+  {
+   "y": 1526,
+   "t": "Panipat : naissance de l'Empire moghol",
+   "src": "w:Première bataille de Panipat",
+   "ref": "mughal",
+   "s": "w:Première bataille de Panipat"
+  },
+  {
+   "y": 1582,
+   "t": "Iermak attaque le khanat de Sibir",
+   "src": "w:Iermak",
+   "ref": "russia",
+   "s": "w:Iermak"
+  },
+  {
+   "y": 1644,
+   "t": "Les Mandchous à Pékin",
+   "src": "w:Transition Ming-Qing",
+   "ref": "qing",
+   "s": "w:Transition Ming-Qing"
+  },
+  {
+   "y": 1752,
+   "t": "Les Qing anéantissent les Dzoungars",
+   "src": "w:Génocide des Dzoungars",
+   "ref": "qing",
+   "s": "w:Génocide des Dzoungars"
+  },
+  {
+   "y": 1757,
+   "t": "Bataille de Plassey",
+   "src": "w:Bataille de Plassey",
+   "ref": "britain",
+   "s": "w:Bataille de Plassey"
+  },
+  {
+   "y": 1825,
+   "t": "Guerre de Java",
+   "src": "w:Guerre de Java",
+   "ref": "netherlands",
+   "s": "w:Guerre de Java"
+  },
+  {
+   "y": 1839,
+   "t": "Première guerre de l'opium",
+   "src": "w:Première guerre de l'opium",
+   "ref": "qing",
+   "s": "w:Première guerre de l'opium"
+  },
+  {
+   "y": 1850,
+   "t": "Révolte des Taiping",
+   "src": "w:Révolte des Taiping",
+   "ref": "qing",
+   "s": "w:Révolte des Taiping"
+  },
+  {
+   "y": 1857,
+   "t": "Révolte de 1857",
+   "src": "w:Révolte des cipayes",
+   "ref": "britain",
+   "s": "w:Révolte des cipayes"
+  },
+  {
+   "y": 1868,
+   "t": "Restauration de Meiji",
+   "src": "w:Restauration de Meiji",
+   "ref": "japan",
+   "s": "w:Restauration de Meiji"
+  },
+  {
+   "y": 1885,
+   "t": "Mouvement Cần Vương",
+   "src": "https://en.wikipedia.org/wiki/C%E1%BA%A7n_V%C6%B0%C6%A1ng_movement|Wikipédia (anglais)",
+   "ref": "nguyen",
+   "s": "e:Cần Vương movement"
+  },
+  {
+   "y": 1898,
+   "t": "Les Philippines américaines",
+   "src": "w:Guerre américano-philippine",
+   "ref": "usa",
+   "s": "w:Guerre américano-philippine"
+  },
+  {
+   "y": 1910,
+   "t": "Annexion de la Corée",
+   "src": "w:Traité d'annexion de la Corée",
+   "ref": "japan",
+   "s": "w:Traité d'annexion de la Corée"
+  },
+  {
+   "y": 1916,
+   "t": "Révolte de 1916 en Asie centrale (Ürkün)",
+   "src": "https://en.wikipedia.org/wiki/Central_Asian_revolt_of_1916|Wikipédia (anglais)",
+   "ref": "russia",
+   "s": "e:Central Asian revolt of 1916"
+  },
+  {
+   "y": 1919,
+   "t": "Mouvements du 1er Mars et du 4 Mai",
+   "src": "w:Mouvement du 4 Mai",
+   "ref": "roc",
+   "s": "w:Mouvement du 4 Mai"
+  },
+  {
+   "y": 1930,
+   "t": "La marche du sel",
+   "src": "w:Marche du sel",
+   "ref": "britain",
+   "s": "w:Marche du sel"
+  },
+  {
+   "y": 1943,
+   "t": "Famine du Bengale",
+   "src": "https://en.wikipedia.org/wiki/Bengal_famine_of_1943|Wikipédia (anglais)",
+   "ref": "britain",
+   "s": "e:Bengal famine of 1943"
+  },
+  {
+   "y": 1945,
+   "t": "Indépendances proclamées",
+   "src": "w:Proclamation d'indépendance de l'Indonésie",
+   "ref": "M:Indonesia",
+   "s": "w:Proclamation d'indépendance de l'Indonésie"
+  },
+  {
+   "y": 1947,
+   "t": "Indépendance et partition de l'Inde",
+   "src": "w:Partition des Indes",
+   "ref": "M:India",
+   "s": "w:Partition des Indes"
+  },
+  {
+   "y": 1948,
+   "t": "Création d'Israël et Nakba",
+   "src": "w:Guerre israélo-arabe de 1948",
+   "ref": "M:Israel",
+   "s": "w:Guerre israélo-arabe de 1948"
+  },
+  {
+   "y": 1949,
+   "t": "République populaire de Chine",
+   "src": "w:République populaire de Chine",
+   "ref": "M:China",
+   "s": "w:République populaire de Chine"
+  },
+  {
+   "y": 1975,
+   "t": "Fin de la guerre du Viêt Nam",
+   "src": "w:Chute de Saïgon",
+   "ref": "M:Vietnam",
+   "s": "w:Chute de Saïgon"
+  },
+  {
+   "y": 1979,
+   "t": "Révolution islamique en Iran",
+   "src": "w:Révolution iranienne",
+   "ref": "M:Iran",
+   "s": "w:Révolution iranienne"
+  },
+  {
+   "y": 1991,
+   "t": "Indépendances post-soviétiques",
+   "src": "w:Dislocation de l'URSS",
+   "ref": "M:Kazakhstan",
+   "s": "w:Dislocation de l'URSS"
+  }
+ ],
+ "afrique": [
+  {
+   "y": 1054,
+   "t": "Prise d'Aoudaghost",
+   "src": "https://fr.wikipedia.org/w/index.php?search=Aoudaghost|Wikipédia",
+   "ref": "almoravid",
+   "s": "w:Aoudaghost"
+  },
+  {
+   "y": 1181,
+   "t": "Églises de Lalibela",
+   "src": "https://fr.wikipedia.org/w/index.php?search=Lalibela|Wikipédia",
+   "ref": "zagwe",
+   "s": "w:Lalibela"
+  },
+  {
+   "y": 1235,
+   "t": "Bataille de Kirina",
+   "src": "https://fr.wikipedia.org/w/index.php?search=Bataille%20de%20Kirina|Wikipédia",
+   "ref": "mali_e",
+   "s": "w:Bataille de Kirina"
+  },
+  {
+   "y": 1250,
+   "t": "Les mamelouks au pouvoir",
+   "src": "https://fr.wikipedia.org/w/index.php?search=Sultanat%20mamelouk%20d'%C3%89gypte|Wikipédia",
+   "ref": "mamluk",
+   "s": "w:Sultanat mamelouk d'Égypte"
+  },
+  {
+   "y": 1300,
+   "t": "Essor du Grand Zimbabwe",
+   "src": "https://fr.wikipedia.org/w/index.php?search=Grand%20Zimbabwe|Wikipédia",
+   "ref": "zimbabwe",
+   "s": "w:Grand Zimbabwe"
+  },
+  {
+   "y": 1324,
+   "t": "Pèlerinage de Mansa Moussa",
+   "src": "https://fr.wikipedia.org/w/index.php?search=Mansa%20Moussa|Wikipédia",
+   "ref": "mali_e",
+   "s": "w:Mansa Moussa"
+  },
+  {
+   "y": 1331,
+   "t": "Ibn Battuta à Kilwa",
+   "src": "https://fr.wikipedia.org/w/index.php?search=Ibn%20Battuta|Wikipédia",
+   "ref": "swahili",
+   "s": "w:Ibn Battuta"
+  },
+  {
+   "y": 1390,
+   "t": "Fondation du Kongo",
+   "src": "https://fr.wikipedia.org/w/index.php?search=Royaume%20du%20Kongo|Wikipédia",
+   "ref": "kongo",
+   "s": "w:Royaume du Kongo"
+  },
+  {
+   "y": 1440,
+   "t": "L'oba Ewuare",
+   "src": "https://fr.wikipedia.org/w/index.php?search=Ewuare|Wikipédia",
+   "ref": "benin",
+   "s": "w:Ewuare"
+  },
+  {
+   "y": 1444,
+   "t": "Début de la traite portugaise",
+   "src": "https://fr.wikipedia.org/w/index.php?search=Traite%20n%C3%A9gri%C3%A8re|Wikipédia",
+   "ref": "portugal",
+   "s": "w:Traite négrière"
+  },
+  {
+   "y": 1468,
+   "t": "Sonni Ali prend Tombouctou",
+   "src": "https://fr.wikipedia.org/w/index.php?search=Sonni%20Ali%20Ber|Wikipédia",
+   "ref": "songhai",
+   "s": "w:Sonni Ali Ber"
+  },
+  {
+   "y": 1505,
+   "t": "Sac de Kilwa et Mombasa",
+   "src": "https://fr.wikipedia.org/w/index.php?search=Francisco%20de%20Almeida|Wikipédia",
+   "ref": "swahili",
+   "s": "w:Francisco de Almeida"
+  },
+  {
+   "y": 1506,
+   "t": "Afonso Ier du Kongo",
+   "src": "https://fr.wikipedia.org/w/index.php?search=Afonso%20Ier%20(roi%20du%20Kongo)|Wikipédia",
+   "ref": "kongo",
+   "s": "w:Afonso Ier (roi du Kongo)"
+  },
+  {
+   "y": 1517,
+   "t": "Les Ottomans conquièrent l'Égypte",
+   "src": "https://fr.wikipedia.org/w/index.php?search=%C3%89gypte%20ottomane|Wikipédia",
+   "ref": "egypt",
+   "s": "w:Égypte ottomane"
+  },
+  {
+   "y": 1529,
+   "t": "Le jihad de Gragn",
+   "src": "https://fr.wikipedia.org/w/index.php?search=Ahmed%20Gragne|Wikipédia",
+   "ref": "adal",
+   "s": "w:Ahmed Gragne"
+  },
+  {
+   "y": 1571,
+   "t": "Idriss Alaoma",
+   "src": "https://fr.wikipedia.org/w/index.php?search=Idriss%20Alaoma|Wikipédia",
+   "ref": "bornu",
+   "s": "w:Idriss Alaoma"
+  },
+  {
+   "y": 1591,
+   "t": "Bataille de Tondibi",
+   "src": "https://fr.wikipedia.org/w/index.php?search=Bataille%20de%20Tondibi|Wikipédia",
+   "ref": "songhai",
+   "s": "w:Bataille de Tondibi"
+  },
+  {
+   "y": 1624,
+   "t": "La reine Nzinga",
+   "src": "https://fr.wikipedia.org/w/index.php?search=Nzinga|Wikipédia",
+   "ref": "ndongo",
+   "s": "w:Nzinga"
+  },
+  {
+   "y": 1652,
+   "t": "Fondation du Cap",
+   "src": "https://fr.wikipedia.org/w/index.php?search=Jan%20van%20Riebeeck|Wikipédia",
+   "ref": "cape",
+   "s": "w:Jan van Riebeeck"
+  },
+  {
+   "y": 1701,
+   "t": "Naissance de l'empire ashanti",
+   "src": null,
+   "ref": "asante",
+   "s": ""
+  },
+  {
+   "y": 1780,
+   "t": "Apogée de la traite atlantique",
+   "src": "https://en.wikipedia.org/wiki/Atlantic_slave_trade|Wikipédia (anglais)",
+   "ref": "dahomey",
+   "s": "e:Atlantic slave trade"
+  },
+  {
+   "y": 1800,
+   "t": "La traite transsaharienne au XIXe siècle",
+   "src": "https://en.wikipedia.org/wiki/Trans-Saharan_slave_trade|Wikipédia (anglais)",
+   "ref": "bornu",
+   "s": "e:Trans-Saharan slave trade"
+  },
+  {
+   "y": 1804,
+   "t": "Jihad d'Ousmane dan Fodio",
+   "src": null,
+   "ref": "sokoto",
+   "s": ""
+  },
+  {
+   "y": 1816,
+   "t": "Chaka, roi des Zoulous",
+   "src": null,
+   "ref": "zulu",
+   "s": ""
+  },
+  {
+   "y": 1830,
+   "t": "Prise d'Alger",
+   "src": null,
+   "ref": "algiers",
+   "s": ""
+  },
+  {
+   "y": 1873,
+   "t": "Fermeture du marché aux esclaves de Zanzibar",
+   "src": "https://en.wikipedia.org/wiki/Zanzibar_slave_trade|Wikipédia (anglais)",
+   "ref": "zanzibar",
+   "s": "e:Zanzibar slave trade"
+  },
+  {
+   "y": 1885,
+   "t": "Conférence de Berlin",
+   "src": "https://fr.wikipedia.org/wiki/Conf%C3%A9rence_de_Berlin|Wikipédia",
+   "ref": "belgium",
+   "s": "w:Conférence de Berlin"
+  },
+  {
+   "y": 1885,
+   "t": "Prise de Khartoum par les mahdistes",
+   "src": "https://en.wikipedia.org/wiki/Siege_of_Khartoum|Wikipédia (anglais)",
+   "ref": "mahdiyya",
+   "s": "e:Siege of Khartoum"
+  },
+  {
+   "y": 1896,
+   "t": "Victoire d'Adoua",
+   "src": null,
+   "ref": "ethiopia",
+   "s": ""
+  },
+  {
+   "y": 1904,
+   "t": "Génocide des Herero et des Nama",
+   "src": "https://en.wikipedia.org/wiki/Herero_and_Nama_genocide|Wikipédia (anglais)",
+   "ref": "germany",
+   "s": "e:Herero and Nama genocide"
+  },
+  {
+   "y": 1905,
+   "t": "Révolte Maji-Maji",
+   "src": "https://en.wikipedia.org/wiki/Maji_Maji_Rebellion|Wikipédia (anglais)",
+   "ref": "M:Tanzania",
+   "s": "e:Maji Maji Rebellion"
+  },
+  {
+   "y": 1908,
+   "t": "Le Congo devient belge",
+   "src": "https://fr.wikipedia.org/wiki/%C3%89tat_ind%C3%A9pendant_du_Congo|Wikipédia",
+   "ref": "belgium",
+   "s": "w:État indépendant du Congo"
+  },
+  {
+   "y": 1945,
+   "t": "Sétif et congrès de Manchester",
+   "src": null,
+   "ref": "france",
+   "s": ""
+  },
+  {
+   "y": 1948,
+   "t": "Apartheid",
+   "src": null,
+   "ref": "M:South Africa",
+   "s": ""
+  },
+  {
+   "y": 1954,
+   "t": "Guerre d'Algérie",
+   "src": null,
+   "ref": "M:Algeria",
+   "s": ""
+  },
+  {
+   "y": 1957,
+   "t": "Indépendance du Ghana",
+   "src": null,
+   "ref": "M:Ghana",
+   "s": ""
+  },
+  {
+   "y": 1960,
+   "t": "« Année de l'Afrique »",
+   "src": null,
+   "ref": "M:Senegal",
+   "s": ""
+  },
+  {
+   "y": 1963,
+   "t": "Création de l'OUA",
+   "src": null,
+   "ref": "M:Ethiopia",
+   "s": ""
+  },
+  {
+   "y": 1994,
+   "t": "Génocide au Rwanda, fin de l'apartheid",
+   "src": null,
+   "ref": "M:Rwanda",
+   "s": ""
+  },
+  {
+   "y": 2011,
+   "t": "Soudan du Sud, printemps arabes",
+   "src": null,
+   "ref": "M:S. Sudan",
+   "s": ""
+  }
+ ],
+ "amsud": [
+  {
+   "y": 1000,
+   "t": "Déclin de Tiwanaku",
+   "src": "e:Tiwanaku",
+   "ref": "tiwanaku",
+   "s": "e:Tiwanaku"
+  },
+  {
+   "y": 1438,
+   "t": "Pachacutec et l'expansion inca",
+   "src": "e:Pachacuti",
+   "ref": "inca",
+   "s": "e:Pachacuti"
+  },
+  {
+   "y": 1450,
+   "t": "Le Qhapaq Ñan, réseau routier inca",
+   "src": "e:Inca road system",
+   "ref": "inca",
+   "s": "e:Inca road system"
+  },
+  {
+   "y": 1470,
+   "t": "Conquête inca de Chimor",
+   "src": "e:Chimor",
+   "ref": "inca",
+   "s": "e:Chimor"
+  },
+  {
+   "y": 1494,
+   "t": "Traité de Tordesillas",
+   "src": "e:Treaty of Tordesillas",
+   "ref": "portugal",
+   "s": "e:Treaty of Tordesillas"
+  },
+  {
+   "y": 1500,
+   "t": "Cabral aborde le Brésil",
+   "src": "e:Pedro Álvares Cabral",
+   "ref": "brazil_pt",
+   "s": "e:Pedro Álvares Cabral"
+  },
+  {
+   "y": 1529,
+   "t": "Guerre civile inca",
+   "src": "e:Inca Civil War",
+   "ref": "inca",
+   "s": "e:Inca Civil War"
+  },
+  {
+   "y": 1532,
+   "t": "Cajamarca : capture d'Atahualpa",
+   "src": "e:Battle of Cajamarca",
+   "ref": "inca",
+   "s": "e:Battle of Cajamarca"
+  },
+  {
+   "y": 1536,
+   "t": "Siège de Cuzco",
+   "src": "e:Manco Inca Yupanqui",
+   "ref": "inca",
+   "s": "e:Manco Inca Yupanqui"
+  },
+  {
+   "y": 1537,
+   "t": "Conquête du territoire muisca",
+   "src": "e:Spanish conquest of the Muisca",
+   "ref": "muisca",
+   "s": "e:Spanish conquest of the Muisca"
+  },
+  {
+   "y": 1545,
+   "t": "Potosí et l'argent du Cerro Rico",
+   "src": "e:Potosí",
+   "ref": "peru_v",
+   "s": "e:Potosí"
+  },
+  {
+   "y": 1553,
+   "t": "Bataille de Tucapel",
+   "src": "e:Battle of Tucapel",
+   "ref": "mapuche",
+   "s": "e:Battle of Tucapel"
+  },
+  {
+   "y": 1554,
+   "t": "Confédération des Tamoios",
+   "src": "e:War of the Tamoio Confederation",
+   "ref": "tupi",
+   "s": "e:War of the Tamoio Confederation"
+  },
+  {
+   "y": 1572,
+   "t": "Chute de Vilcabamba",
+   "src": "e:Neo-Inca State",
+   "ref": "vilcabamba",
+   "s": "e:Neo-Inca State"
+  },
+  {
+   "y": 1598,
+   "t": "Bataille de Curalaba",
+   "src": "e:Battle of Curalaba",
+   "ref": "mapuche",
+   "s": "e:Battle of Curalaba"
+  },
+  {
+   "y": 1641,
+   "t": "Parlement de Quilín",
+   "src": "https://es.wikipedia.org/wiki/Parlamento_de_Quil%C3%ADn_(1641)",
+   "ref": "mapuche",
+   "s": "https://es.wikipedia.org/wiki/Parlamento_de_Quil%C3%ADn_(1641)"
+  },
+  {
+   "y": 1691,
+   "t": "San Basilio de Palenque",
+   "src": "e:San Basilio de Palenque",
+   "ref": "ngranada_v",
+   "s": "e:San Basilio de Palenque"
+  },
+  {
+   "y": 1694,
+   "t": "Destruction de Palmares",
+   "src": "e:Quilombo dos Palmares",
+   "ref": "brazil_pt",
+   "s": "e:Quilombo dos Palmares"
+  },
+  {
+   "y": 1695,
+   "t": "Or du Minas Gerais",
+   "src": "e:Brazilian Gold Rush",
+   "ref": "brazil_pt",
+   "s": "e:Brazilian Gold Rush"
+  },
+  {
+   "y": 1742,
+   "t": "Rébellion de Juan Santos Atahualpa",
+   "src": "e:Juan Santos Atahualpa",
+   "ref": "amazon",
+   "s": "e:Juan Santos Atahualpa"
+  },
+  {
+   "y": 1754,
+   "t": "Guerre guaranie",
+   "src": "e:Guaraní War",
+   "ref": "jesuit",
+   "s": "e:Guaraní War"
+  },
+  {
+   "y": 1762,
+   "t": "Paix des Saramaka",
+   "src": "e:Saramaka",
+   "ref": "guyane_nl",
+   "s": "e:Saramaka"
+  },
+  {
+   "y": 1780,
+   "t": "Révolte de Túpac Amaru II",
+   "src": "e:Túpac Amaru II",
+   "ref": "peru_v",
+   "s": "e:Túpac Amaru II"
+  },
+  {
+   "y": 1781,
+   "t": "Túpac Katari assiège La Paz",
+   "src": "e:Túpac Katari",
+   "ref": "plata_v",
+   "s": "e:Túpac Katari"
+  },
+  {
+   "y": 1810,
+   "t": "Révolution de Mai à Buenos Aires",
+   "src": "e:May Revolution",
+   "ref": "plata_v",
+   "s": "e:May Revolution"
+  },
+  {
+   "y": 1819,
+   "t": "Angostura : naissance de la Grande-Colombie",
+   "src": "e:Gran Colombia",
+   "ref": "gran_colombia",
+   "s": "e:Gran Colombia"
+  },
+  {
+   "y": 1822,
+   "t": "Indépendance du Brésil",
+   "src": "e:Independence of Brazil",
+   "ref": "brazil_emp",
+   "s": "e:Independence of Brazil"
+  },
+  {
+   "y": 1824,
+   "t": "Ayacucho",
+   "src": "e:Battle of Ayacucho",
+   "ref": "peru_v",
+   "s": "e:Battle of Ayacucho"
+  },
+  {
+   "y": 1835,
+   "t": "Révolte de la Cabanagem",
+   "src": "e:Cabanagem",
+   "ref": "brazil_emp",
+   "s": "e:Cabanagem"
+  },
+  {
+   "y": 1861,
+   "t": "Occupation de l'Araucanie",
+   "src": "e:Occupation of Araucanía",
+   "ref": "mapuche",
+   "s": "e:Occupation of Araucanía"
+  },
+  {
+   "y": 1864,
+   "t": "Guerre de la Triple-Alliance",
+   "src": "e:War of the Triple Alliance",
+   "ref": "paraguay_c",
+   "s": "e:War of the Triple Alliance"
+  },
+  {
+   "y": 1878,
+   "t": "Campagne militaire contre les peuples autochtones de Pampa et de Patagonie (« Conquête du désert »)",
+   "src": "e:Conquest of the Desert",
+   "ref": "pampa_pat",
+   "s": "e:Conquest of the Desert"
+  },
+  {
+   "y": 1879,
+   "t": "Guerre du Pacifique",
+   "src": "e:War of the Pacific",
+   "ref": "M:Chile",
+   "s": "e:War of the Pacific"
+  },
+  {
+   "y": 1879,
+   "t": "Le cycle du caoutchouc amazonien",
+   "src": "e:Amazon rubber boom",
+   "ref": "amazon",
+   "s": "e:Amazon rubber boom"
+  },
+  {
+   "y": 1880,
+   "t": "Génocide des Selk'nam",
+   "src": "e:Selk'nam genocide",
+   "ref": "fuegians",
+   "s": "e:Selk'nam genocide"
+  },
+  {
+   "y": 1888,
+   "t": "Abolition de l'esclavage au Brésil",
+   "src": "e:Lei Áurea",
+   "ref": "brazil_emp",
+   "s": "e:Lei Áurea"
+  },
+  {
+   "y": 1903,
+   "t": "Sécession du Panama",
+   "src": "e:Separation of Panama from Colombia",
+   "ref": "M:Panama",
+   "s": "e:Separation of Panama from Colombia"
+  },
+  {
+   "y": 1925,
+   "t": "Révolution guna (révolution dule)",
+   "src": "e:San Blas Rebellion",
+   "ref": "M:Panama",
+   "s": "e:San Blas Rebellion"
+  },
+  {
+   "y": 1932,
+   "t": "Guerre du Chaco",
+   "src": "w:Guerre du Chaco",
+   "ref": "M:Paraguay",
+   "s": "w:Guerre du Chaco"
+  },
+  {
+   "y": 1964,
+   "t": "Coup d'État militaire au Brésil",
+   "src": "e:1964 Brazilian coup d'état",
+   "ref": "M:Brazil",
+   "s": "e:1964 Brazilian coup d'état"
+  },
+  {
+   "y": 1973,
+   "t": "Coup d'État de Pinochet au Chili",
+   "src": "e:1973 Chilean coup d'état",
+   "ref": "M:Chile",
+   "s": "e:1973 Chilean coup d'état"
+  },
+  {
+   "y": 1976,
+   "t": "Dictature militaire en Argentine",
+   "src": "e:National Reorganization Process",
+   "ref": "M:Argentina",
+   "s": "e:National Reorganization Process"
+  },
+  {
+   "y": 1990,
+   "t": "Soulèvement autochtone en Équateur",
+   "src": "e:CONAIE",
+   "ref": "M:Ecuador",
+   "s": "e:CONAIE"
+  },
+  {
+   "y": 2009,
+   "t": "Constitution de l'État plurinational de Bolivie",
+   "src": "e:Constitution of Bolivia",
+   "ref": "M:Bolivia",
+   "s": "e:Constitution of Bolivia"
+  },
+  {
+   "y": 2016,
+   "t": "Accord de paix entre la Colombie et les FARC",
+   "src": "https://cbsnews.com/amp/news/colombia-farc-sign-historic-peace-accord-ending-half-century-conflict",
+   "ref": "M:Colombia",
+   "s": "https://cbsnews.com/amp/news/colombia-farc-sign-historic-peace-accord-ending-half-century-conflict"
+  }
+ ],
+ "oceanie": [
+  {
+   "y": 1000,
+   "t": "Peuplement d'Hawaï",
+   "src": "e:History of Hawaii",
+   "ref": "hawaii_ch",
+   "s": "e:History of Hawaii"
+  },
+  {
+   "y": 1180,
+   "t": "Construction mégalithique de Nan Madol",
+   "src": "e:Nan Madol",
+   "ref": "saudeleur",
+   "s": "e:Nan Madol"
+  },
+  {
+   "y": 1200,
+   "t": "Expansion de la sphère tongienne",
+   "src": "e:Tuʻi Tonga Empire",
+   "ref": "tuitonga",
+   "s": "e:Tuʻi Tonga Empire"
+  },
+  {
+   "y": 1200,
+   "t": "Peuplement de Rapa Nui (datation discutée)",
+   "src": "e:History of Easter Island",
+   "ref": "rapanui",
+   "s": "e:History of Easter Island"
+  },
+  {
+   "y": 1250,
+   "t": "Peuplement de la Nouvelle-Zélande",
+   "src": [
+    "Te Ara : premiers peuplements de la Nouvelle-Zélande",
+    "https://teara.govt.nz/en/when-was-new-zealand-first-settled"
+   ],
+   "ref": "maori",
+   "s": "Te Ara : premiers peuplements de la Nouvelle-Zélande"
+  },
+  {
+   "y": 1521,
+   "t": "Magellan à Guam",
+   "src": "e:Ferdinand Magellan",
+   "ref": "chamorro",
+   "s": "e:Ferdinand Magellan"
+  },
+  {
+   "y": 1628,
+   "t": "Isokelekel renverse les Saudeleur",
+   "src": "e:Nan Madol",
+   "ref": "pohnpei_ch",
+   "s": "e:Nan Madol"
+  },
+  {
+   "y": 1670,
+   "t": "Guerres hispano-chamorro",
+   "src": "e:Guam",
+   "ref": "chamorro",
+   "s": "e:Guam"
+  },
+  {
+   "y": 1720,
+   "t": "Pêcheurs de trépang makassars et Yolngu",
+   "src": "e:Macassan contact with Australia",
+   "ref": "aboriginal",
+   "s": "e:Macassan contact with Australia"
+  },
+  {
+   "y": 1769,
+   "t": "Tupaia, navigateur de Raʻiātea",
+   "src": "e:Tupaia (navigator)",
+   "ref": "tahiti_ch",
+   "s": "e:Tupaia (navigator)"
+  },
+  {
+   "y": 1770,
+   "t": "Cook à Botany Bay",
+   "src": "e:Botany Bay",
+   "ref": "britain",
+   "s": "e:Botany Bay"
+  },
+  {
+   "y": 1788,
+   "t": "Première flotte à Sydney Cove",
+   "src": "e:First Fleet",
+   "ref": "nsw",
+   "s": "e:First Fleet"
+  },
+  {
+   "y": 1792,
+   "t": "Pemulwuy et les raids de Parramatta",
+   "src": "e:Australian frontier wars",
+   "ref": "aboriginal",
+   "s": "e:Australian frontier wars"
+  },
+  {
+   "y": 1795,
+   "t": "Kamehameha unifie le royaume d'Hawaï",
+   "src": "e:Kingdom of Hawaii",
+   "ref": "hawaii_k",
+   "s": "e:Kingdom of Hawaii"
+  },
+  {
+   "y": 1830,
+   "t": "La Ligne noire",
+   "src": "e:Black War",
+   "ref": "palawa",
+   "s": "e:Black War"
+  },
+  {
+   "y": 1835,
+   "t": "Déclaration d'indépendance de la Nouvelle-Zélande",
+   "src": "e:Declaration of the Independence of New Zealand",
+   "ref": "maori",
+   "s": "e:Declaration of the Independence of New Zealand"
+  },
+  {
+   "y": 1840,
+   "t": "Traité de Waitangi",
+   "src": "e:Treaty of Waitangi",
+   "ref": "nz_c",
+   "s": "e:Treaty of Waitangi"
+  },
+  {
+   "y": 1842,
+   "t": "Protectorat français de Tahiti",
+   "src": "e:Kingdom of Tahiti",
+   "ref": "efo",
+   "s": "e:Kingdom of Tahiti"
+  },
+  {
+   "y": 1843,
+   "t": "Reconnaissance internationale du royaume d'Hawaï",
+   "src": "e:Independence Day (Hawaii)",
+   "ref": "hawaii_k",
+   "s": "e:Independence Day (Hawaii)"
+  },
+  {
+   "y": 1845,
+   "t": "Tāufaʻāhau unifie Tonga",
+   "src": "e:History of Tonga",
+   "ref": "tonga_k",
+   "s": "e:History of Tonga"
+  },
+  {
+   "y": 1858,
+   "t": "Mouvement du roi māori",
+   "src": "e:Māori King Movement",
+   "ref": "maori",
+   "s": "e:Māori King Movement"
+  },
+  {
+   "y": 1862,
+   "t": "Raid péruvien à Rapa Nui",
+   "src": "e:History of Easter Island",
+   "ref": "rapanui",
+   "s": "e:History of Easter Island"
+  },
+  {
+   "y": 1863,
+   "t": "Invasion du Waikato",
+   "src": "e:New Zealand Wars",
+   "ref": "maori",
+   "s": "e:New Zealand Wars"
+  },
+  {
+   "y": 1863,
+   "t": "Le recrutement au Queensland",
+   "src": "e:Blackbirding",
+   "ref": "qld_c",
+   "s": "e:Blackbirding"
+  },
+  {
+   "y": 1874,
+   "t": "Cession des Fidji à la Grande-Bretagne",
+   "src": "e:History of Fiji",
+   "ref": "fiji_col",
+   "s": "e:History of Fiji"
+  },
+  {
+   "y": 1878,
+   "t": "Insurrection kanak de 1878",
+   "src": "e:1878 Kanak revolt",
+   "ref": "kanak",
+   "s": "e:1878 Kanak revolt"
+  },
+  {
+   "y": 1879,
+   "t": "Résistance passive de Parihaka",
+   "src": "e:Parihaka",
+   "ref": "maori",
+   "s": "e:Parihaka"
+  },
+  {
+   "y": 1893,
+   "t": "Renversement de la reine Liliʻuokalani",
+   "src": "e:Kingdom of Hawaii",
+   "ref": "hawaii_rep",
+   "s": "e:Kingdom of Hawaii"
+  },
+  {
+   "y": 1898,
+   "t": "Annexion d'Hawaï et prise de Guam",
+   "src": "e:History of Hawaii",
+   "ref": "usa",
+   "s": "e:History of Hawaii"
+  },
+  {
+   "y": 1901,
+   "t": "Fédération australienne",
+   "src": "e:Federation of Australia",
+   "ref": "aus_c",
+   "s": "e:Federation of Australia"
+  },
+  {
+   "y": 1910,
+   "t": "Générations volées",
+   "src": "e:Stolen Generations",
+   "ref": "aboriginal",
+   "s": "e:Stolen Generations"
+  },
+  {
+   "y": 1929,
+   "t": "Samedi noir à Apia (Mau)",
+   "src": "e:Mau movement",
+   "ref": "samoa_ch",
+   "s": "e:Mau movement"
+  },
+  {
+   "y": 1942,
+   "t": "Piste de Kokoda",
+   "src": "e:Kokoda Track campaign",
+   "ref": "british_ng",
+   "s": "e:Kokoda Track campaign"
+  },
+  {
+   "y": 1946,
+   "t": "Opération Crossroads à Bikini",
+   "src": "e:Operation Crossroads",
+   "ref": "marshall_i",
+   "s": "e:Operation Crossroads"
+  },
+  {
+   "y": 1962,
+   "t": "Indépendance des Samoa",
+   "src": "e:History of Samoa",
+   "ref": "M:Samoa",
+   "s": "e:History of Samoa"
+  },
+  {
+   "y": 1962,
+   "t": "Moruroa, site d'essais",
+   "src": "e:Moruroa",
+   "ref": "efo",
+   "s": "e:Moruroa"
+  },
+  {
+   "y": 1966,
+   "t": "Grève de Wave Hill (Gurindji)",
+   "src": "e:Gurindji strike",
+   "ref": "aboriginal",
+   "s": "e:Gurindji strike"
+  },
+  {
+   "y": 1969,
+   "t": "Acte de libre choix en Nouvelle-Guinée occidentale",
+   "src": "e:Act of Free Choice",
+   "ref": "M:Western New Guinea",
+   "s": "e:Act of Free Choice"
+  },
+  {
+   "y": 1975,
+   "t": "Indépendance de la Papouasie-Nouvelle-Guinée",
+   "src": "e:Papua New Guinea",
+   "ref": "M:Papua New Guinea",
+   "s": "e:Papua New Guinea"
+  },
+  {
+   "y": 1976,
+   "t": "Voyage du Hōkūleʻa",
+   "src": "e:Hōkūleʻa",
+   "ref": "hawaii_k",
+   "s": "e:Hōkūleʻa"
+  },
+  {
+   "y": 1988,
+   "t": "Ouvéa et accords de Matignon",
+   "src": "e:Ouvéa cave hostage taking",
+   "ref": "kanak",
+   "s": "e:Ouvéa cave hostage taking"
+  },
+  {
+   "y": 1992,
+   "t": "Arrêt Mabo",
+   "src": "e:Mabo v Queensland (No 2)",
+   "ref": "torres",
+   "s": "e:Mabo v Queensland (No 2)"
+  },
+  {
+   "y": 2008,
+   "t": "Excuses nationales australiennes",
+   "src": "e:Stolen Generations",
+   "ref": "aboriginal",
+   "s": "e:Stolen Generations"
+  },
+  {
+   "y": 2018,
+   "t": "Référendums en Nouvelle-Calédonie",
+   "src": "e:History of New Caledonia",
+   "ref": "M:New Caledonia",
+   "s": "e:History of New Caledonia"
+  },
+  {
+   "y": 2025,
+   "t": "Avis de la Cour internationale de justice sur le climat",
+   "src": "https://www.rnz.co.nz/news/pacific/568334/how-pacific-students-took-their-climate-fight-to-the-world-s-highest-court-and-won",
+   "ref": "M:Vanuatu",
+   "s": "https://www.rnz.co.nz/news/pacific/568334/how-pacific-students-took-their-climate-fight-to-the-world-s-highest-court-and-won"
+  }
+ ],
+ "amnord": [
+  {
+   "y": 1050,
+   "t": "Essor urbain de Cahokia",
+   "src": "e:Cahokia",
+   "ref": "mississippian",
+   "s": "e:Cahokia"
+  },
+  {
+   "y": 1050,
+   "t": "Chaco Canyon, centre des Puebloans ancestraux",
+   "src": "e:Chaco Culture National Historical Park",
+   "ref": "ancestral_pueblo",
+   "s": "e:Chaco Culture National Historical Park"
+  },
+  {
+   "y": 1300,
+   "t": "Les Thulé remplacent les Dorset",
+   "src": "e:Thule people",
+   "ref": "thule",
+   "s": "e:Thule people"
+  },
+  {
+   "y": 1325,
+   "t": "Fondation de Tenochtitlan",
+   "src": "e:Tenochtitlan",
+   "ref": "aztec",
+   "s": "e:Tenochtitlan"
+  },
+  {
+   "y": 1428,
+   "t": "Formation de la Triple Alliance",
+   "src": "e:Aztec Triple Alliance",
+   "ref": "aztec",
+   "s": "e:Aztec Triple Alliance"
+  },
+  {
+   "y": 1450,
+   "t": "Fondation de la Confédération haudenosaunee",
+   "src": "e:Iroquois",
+   "ref": "iroquois",
+   "s": "e:Iroquois"
+  },
+  {
+   "y": 1478,
+   "t": "Les Purépechas repoussent les Mexicas",
+   "src": "e:Aztec Triple Alliance",
+   "ref": "tarascan",
+   "s": "e:Aztec Triple Alliance"
+  },
+  {
+   "y": 1492,
+   "t": "Colomb aborde les Bahamas",
+   "src": "e:Guanahani",
+   "ref": "taino",
+   "s": "e:Guanahani"
+  },
+  {
+   "y": 1519,
+   "t": "Révolte d'Enriquillo",
+   "src": "e:Enriquillo",
+   "ref": "taino",
+   "s": "e:Enriquillo"
+  },
+  {
+   "y": 1521,
+   "t": "Chute de Tenochtitlan",
+   "src": "e:Tenochtitlan",
+   "ref": "aztec",
+   "s": "e:Tenochtitlan"
+  },
+  {
+   "y": 1524,
+   "t": "Conquête des Hautes-Terres du Guatemala",
+   "src": "e:Spanish conquest of Guatemala",
+   "ref": "maya_s",
+   "s": "e:Spanish conquest of Guatemala"
+  },
+  {
+   "y": 1608,
+   "t": "Champlain fonde Québec",
+   "src": "e:Samuel de Champlain",
+   "ref": "new_france",
+   "s": "e:Samuel de Champlain"
+  },
+  {
+   "y": 1607,
+   "t": "Fondation de Jamestown",
+   "src": "e:Jamestown, Virginia",
+   "ref": "thirteen",
+   "s": "e:Jamestown, Virginia"
+  },
+  {
+   "y": 1680,
+   "t": "Révolte des Pueblos",
+   "src": "e:Pueblo Revolt",
+   "ref": "pueblo",
+   "s": "e:Pueblo Revolt"
+  },
+  {
+   "y": 1701,
+   "t": "Grande Paix de Montréal",
+   "src": "e:Great Peace of Montreal",
+   "ref": "new_france",
+   "s": "e:Great Peace of Montreal"
+  },
+  {
+   "y": 1739,
+   "t": "Traités avec les Marrons de Jamaïque",
+   "src": "e:Jamaican Maroons",
+   "ref": "jamaica_br",
+   "s": "e:Jamaican Maroons"
+  },
+  {
+   "y": 1755,
+   "t": "Grand Dérangement des Acadiens",
+   "src": "e:Expulsion of the Acadians",
+   "ref": "nova_scotia",
+   "s": "e:Expulsion of the Acadians"
+  },
+  {
+   "y": 1763,
+   "t": "Guerre de Pontiac",
+   "src": "e:Pontiac's War",
+   "ref": "ojibwe",
+   "s": "e:Pontiac's War"
+  },
+  {
+   "y": 1763,
+   "t": "Proclamation royale",
+   "src": "e:Royal Proclamation of 1763",
+   "ref": "quebec_br",
+   "s": "e:Royal Proclamation of 1763"
+  },
+  {
+   "y": 1776,
+   "t": "Déclaration d'indépendance des États-Unis",
+   "src": "e:United States Declaration of Independence",
+   "ref": "thirteen",
+   "s": "e:United States Declaration of Independence"
+  },
+  {
+   "y": 1786,
+   "t": "Paix entre les Comanches et le Nouveau-Mexique",
+   "src": "e:Spanish peace treaties with the Comanche",
+   "ref": "comanche",
+   "s": "e:Spanish peace treaties with the Comanche"
+  },
+  {
+   "y": 1791,
+   "t": "Insurrection de Saint-Domingue",
+   "src": "e:Haitian Revolution",
+   "ref": "saint_domingue",
+   "s": "e:Haitian Revolution"
+  },
+  {
+   "y": 1804,
+   "t": "Indépendance d'Haïti",
+   "src": "e:Haitian Revolution",
+   "ref": "saint_domingue",
+   "s": "e:Haitian Revolution"
+  },
+  {
+   "y": 1811,
+   "t": "Tippecanoe et la mort de Tecumseh",
+   "src": "e:Tecumseh",
+   "ref": "shawnee",
+   "s": "e:Tecumseh"
+  },
+  {
+   "y": 1821,
+   "t": "Indépendance du Mexique",
+   "src": "e:Mexican War of Independence",
+   "ref": "mexico_emp",
+   "s": "e:Mexican War of Independence"
+  },
+  {
+   "y": 1821,
+   "t": "Syllabaire cherokee de Sequoyah",
+   "src": "e:Cherokee syllabary",
+   "ref": "cherokee",
+   "s": "e:Cherokee syllabary"
+  },
+  {
+   "y": 1838,
+   "t": "La Piste des larmes",
+   "src": "e:Trail of Tears",
+   "ref": "cherokee",
+   "s": "e:Trail of Tears"
+  },
+  {
+   "y": 1847,
+   "t": "Soulèvement maya du Yucatán (« guerre des castes »)",
+   "src": "e:Caste War of Yucatán",
+   "ref": "maya_n",
+   "s": "e:Caste War of Yucatán"
+  },
+  {
+   "y": 1848,
+   "t": "Traité de Guadalupe Hidalgo",
+   "src": "e:Treaty of Guadalupe Hidalgo",
+   "ref": "usa",
+   "s": "e:Treaty of Guadalupe Hidalgo"
+  },
+  {
+   "y": 1861,
+   "t": "Guerre de Sécession",
+   "src": "e:American Civil War",
+   "ref": "csa",
+   "s": "e:American Civil War"
+  },
+  {
+   "y": 1864,
+   "t": "La Longue Marche des Navajos",
+   "src": "e:Long Walk of the Navajo",
+   "ref": "navajo",
+   "s": "e:Long Walk of the Navajo"
+  },
+  {
+   "y": 1867,
+   "t": "Confédération canadienne",
+   "src": "e:Canadian Confederation",
+   "ref": "canada_dom",
+   "s": "e:Canadian Confederation"
+  },
+  {
+   "y": 1868,
+   "t": "Deuxième traité de Fort Laramie",
+   "src": "e:Treaty of Fort Laramie (1868)",
+   "ref": "lakota",
+   "s": "e:Treaty of Fort Laramie (1868)"
+  },
+  {
+   "y": 1876,
+   "t": "Little Bighorn",
+   "src": "e:Battle of the Little Bighorn",
+   "ref": "lakota",
+   "s": "e:Battle of the Little Bighorn"
+  },
+  {
+   "y": 1885,
+   "t": "Résistance du Nord-Ouest",
+   "src": "e:North-West Rebellion",
+   "ref": "metis",
+   "s": "e:North-West Rebellion"
+  },
+  {
+   "y": 1890,
+   "t": "Wounded Knee",
+   "src": "e:Wounded Knee Massacre",
+   "ref": "lakota",
+   "s": "e:Wounded Knee Massacre"
+  },
+  {
+   "y": 1910,
+   "t": "Début de la Révolution mexicaine",
+   "src": "e:Mexican Revolution",
+   "ref": "M:Mexico",
+   "s": "e:Mexican Revolution"
+  },
+  {
+   "y": 1959,
+   "t": "Révolution cubaine",
+   "src": "e:Cuban Revolution",
+   "ref": "M:Cuba",
+   "s": "e:Cuban Revolution"
+  },
+  {
+   "y": 1964,
+   "t": "Civil Rights Act",
+   "src": "e:Civil Rights Act of 1964",
+   "ref": "usa",
+   "s": "e:Civil Rights Act of 1964"
+  },
+  {
+   "y": 1969,
+   "t": "Occupation d'Alcatraz",
+   "src": "e:Occupation of Alcatraz",
+   "ref": "indian_territory",
+   "s": "e:Occupation of Alcatraz"
+  },
+  {
+   "y": 1975,
+   "t": "Convention de la Baie-James et du Nord québécois",
+   "src": "e:James Bay and Northern Quebec Agreement",
+   "ref": "cree",
+   "s": "e:James Bay and Northern Quebec Agreement"
+  },
+  {
+   "y": 1994,
+   "t": "Soulèvement zapatiste",
+   "src": "e:Zapatista Army of National Liberation",
+   "ref": "M:Mexico",
+   "s": "e:Zapatista Army of National Liberation"
+  },
+  {
+   "y": 1999,
+   "t": "Création du Nunavut",
+   "src": "e:Nunavut",
+   "ref": "inuit",
+   "s": "e:Nunavut"
+  },
+  {
+   "y": 2009,
+   "t": "Autonomie élargie du Groenland",
+   "src": "e:Greenlandic self-government",
+   "ref": "greenland_dk",
+   "s": "e:Greenlandic self-government"
+  },
+  {
+   "y": 2015,
+   "t": "Rapport de la Commission de vérité et réconciliation",
+   "src": "e:Truth and Reconciliation Commission of Canada",
+   "ref": "canada_dom",
+   "s": "e:Truth and Reconciliation Commission of Canada"
+  }
+ ],
+ "europe": [
+  {
+   "y": 1000,
+   "t": "Étienne Ier couronné roi de Hongrie",
+   "src": "e:Timeline of Hungarian history",
+   "ref": "hungary",
+   "s": "e:Timeline of Hungarian history"
+  },
+  {
+   "y": 1031,
+   "t": "Fin du califat de Cordoue",
+   "src": [
+    "Wikipedia (ES), Califato de Córdoba",
+    "https://es.wikipedia.org/wiki/Califato_de_C%C3%B3rdoba"
+   ],
+   "ref": "cordoba",
+   "s": "Wikipedia (ES), Califato de Córdoba"
+  },
+  {
+   "y": 1054,
+   "t": "Schisme entre Églises d'Orient et d'Occident",
+   "src": "e:Timeline of the Byzantine Empire",
+   "ref": "byzantium",
+   "s": "e:Timeline of the Byzantine Empire"
+  },
+  {
+   "y": 1066,
+   "t": "Bataille de Hastings et conquête normande de l'Angleterre",
+   "src": "e:Timeline of English history",
+   "ref": "england",
+   "s": "e:Timeline of English history"
+  },
+  {
+   "y": 1096,
+   "t": "Départ de la première croisade",
+   "src": "w:Première croisade",
+   "ref": "papal",
+   "s": "w:Première croisade"
+  },
+  {
+   "y": 1121,
+   "t": "Bataille de Didgori",
+   "src": "e:Battle of Didgori",
+   "ref": "georgia",
+   "s": "e:Battle of Didgori"
+  },
+  {
+   "y": 1204,
+   "t": "Quatrième croisade et Empire latin",
+   "src": "e:Timeline of the Byzantine Empire",
+   "ref": "latin_emp",
+   "s": "e:Timeline of the Byzantine Empire"
+  },
+  {
+   "y": 1215,
+   "t": "Grande Charte (Magna Carta)",
+   "src": "e:Timeline of English history",
+   "ref": "england",
+   "s": "e:Timeline of English history"
+  },
+  {
+   "y": 1313,
+   "t": "Özbeg, khan de la Horde d'Or, et l'islam",
+   "src": "e:Uzbeg Khan",
+   "ref": "golden_horde",
+   "s": "e:Uzbeg Khan"
+  },
+  {
+   "y": 1347,
+   "t": "Peste noire en Europe",
+   "src": "e:Black Death",
+   "ref": "sicily",
+   "s": "e:Black Death"
+  },
+  {
+   "y": 1389,
+   "t": "Bataille de Kosovo",
+   "src": "e:Timeline of Serbian history",
+   "ref": "kosovo",
+   "s": "e:Timeline of Serbian history"
+  },
+  {
+   "y": 1410,
+   "t": "Bataille de Grunwald",
+   "src": "e:Timeline of Polish history",
+   "ref": "teutonic",
+   "s": "e:Timeline of Polish history"
+  },
+  {
+   "y": 1444,
+   "t": "Captifs africains vendus à Lagos",
+   "src": "e:Lagos, Portugal",
+   "ref": "portugal",
+   "s": "e:Lagos, Portugal"
+  },
+  {
+   "y": 1453,
+   "t": "Prise de Constantinople par Mehmed II",
+   "src": "e:Timeline of the Byzantine Empire",
+   "ref": "ottoman",
+   "s": "e:Timeline of the Byzantine Empire"
+  },
+  {
+   "y": 1492,
+   "t": "Reddition de Grenade",
+   "src": "e:Fall of Granada",
+   "ref": "granada",
+   "s": "e:Fall of Granada"
+  },
+  {
+   "y": 1492,
+   "t": "Premier voyage de Christophe Colomb",
+   "src": "w:Christophe Colomb",
+   "ref": "castile",
+   "s": "w:Christophe Colomb"
+  },
+  {
+   "y": 1517,
+   "t": "Les 95 thèses de Luther",
+   "src": "e:Reformation",
+   "ref": "saxony",
+   "s": "e:Reformation"
+  },
+  {
+   "y": 1569,
+   "t": "Union de Lublin",
+   "src": "e:Timeline of Polish history",
+   "ref": "poland_lit",
+   "s": "e:Timeline of Polish history"
+  },
+  {
+   "y": 1609,
+   "t": "Expulsion des Morisques",
+   "src": "w:Expulsion des Morisques",
+   "ref": "spain",
+   "s": "w:Expulsion des Morisques"
+  },
+  {
+   "y": 1618,
+   "t": "Guerre de Trente Ans",
+   "src": "e:Thirty Years' War",
+   "ref": "hre",
+   "s": "e:Thirty Years' War"
+  },
+  {
+   "y": 1648,
+   "t": "Soulèvement cosaque de Khmelnytsky",
+   "src": "e:Timeline of Russian history",
+   "ref": "cossacks",
+   "s": "e:Timeline of Russian history"
+  },
+  {
+   "y": 1683,
+   "t": "Bataille de Vienne",
+   "src": "e:Timeline of the Ottoman Empire",
+   "ref": "ottoman",
+   "s": "e:Timeline of the Ottoman Empire"
+  },
+  {
+   "y": 1783,
+   "t": "Annexion du khanat de Crimée par la Russie",
+   "src": "e:Annexation of Crimea by the Russian Empire",
+   "ref": "crimea",
+   "s": "e:Annexation of Crimea by the Russian Empire"
+  },
+  {
+   "y": 1789,
+   "t": "Prise de la Bastille",
+   "src": [
+    "Larousse - Révolution française",
+    "https://www.larousse.fr/dictionnaires/college/R%C3%A9volution_fran%C3%A7aise/34995"
+   ],
+   "ref": "france",
+   "s": "Larousse - Révolution française"
+  },
+  {
+   "y": 1795,
+   "t": "Troisième partage de la Pologne",
+   "src": "e:Timeline of Polish history",
+   "ref": "poland_lit",
+   "s": "e:Timeline of Polish history"
+  },
+  {
+   "y": 1804,
+   "t": "Premier soulèvement serbe",
+   "src": "e:First Serbian uprising",
+   "ref": "serbia",
+   "s": "e:First Serbian uprising"
+  },
+  {
+   "y": 1833,
+   "t": "Abolition de l'esclavage dans l'Empire britannique",
+   "src": "e:Slavery Abolition Act 1833",
+   "ref": "uk",
+   "s": "e:Slavery Abolition Act 1833"
+  },
+  {
+   "y": 1845,
+   "t": "Grande Famine en Irlande",
+   "src": "w:Grande Famine en Irlande",
+   "ref": "uk",
+   "s": "w:Grande Famine en Irlande"
+  },
+  {
+   "y": 1856,
+   "t": "Fin de l'esclavage des Roms en Moldavie et en Valachie",
+   "src": "e:Slavery in Romania",
+   "ref": "wallachia",
+   "s": "e:Slavery in Romania"
+  },
+  {
+   "y": 1864,
+   "t": "Défaite et expulsion des Circassiens",
+   "src": "e:Circassian genocide",
+   "ref": "caucasus_g",
+   "s": "e:Circassian genocide"
+  },
+  {
+   "y": 1871,
+   "t": "Proclamation de l'Empire allemand",
+   "src": "e:German Empire",
+   "ref": "germany",
+   "s": "e:German Empire"
+  },
+  {
+   "y": 1884,
+   "t": "Conférence de Berlin",
+   "src": "w:Conférence de Berlin",
+   "ref": "germany",
+   "s": "w:Conférence de Berlin"
+  },
+  {
+   "y": 1914,
+   "t": "Entrée en guerre des grandes puissances",
+   "src": "w:Première Guerre mondiale",
+   "ref": "germany",
+   "s": "w:Première Guerre mondiale"
+  },
+  {
+   "y": 1915,
+   "t": "Génocide des Arméniens : arrestations et déportations (1915)",
+   "src": "e:Armenian genocide",
+   "ref": "ottoman",
+   "s": "e:Armenian genocide"
+  },
+  {
+   "y": 1917,
+   "t": "Révolution d'Octobre",
+   "src": "e:Timeline of Russian history",
+   "ref": "russia",
+   "s": "e:Timeline of Russian history"
+  },
+  {
+   "y": 1918,
+   "t": "Restauration de l'indépendance de la Pologne",
+   "src": "e:National Independence Day (Poland)",
+   "ref": "poland",
+   "s": "e:National Independence Day (Poland)"
+  },
+  {
+   "y": 1932,
+   "t": "Holodomor",
+   "src": "e:Holodomor",
+   "ref": "ukraine",
+   "s": "e:Holodomor"
+  },
+  {
+   "y": 1939,
+   "t": "Invasion de la Pologne",
+   "src": "w:Chronologie de la Seconde Guerre mondiale",
+   "ref": "poland",
+   "s": "w:Chronologie de la Seconde Guerre mondiale"
+  },
+  {
+   "y": 1945,
+   "t": "Génocide des juifs d'Europe (Shoah)",
+   "src": "e:The Holocaust",
+   "ref": "poland",
+   "s": "e:The Holocaust"
+  },
+  {
+   "y": 1954,
+   "t": "Guerre d'Algérie",
+   "src": "w:Guerre d'Algérie",
+   "ref": "M:France",
+   "s": "w:Guerre d'Algérie"
+  },
+  {
+   "y": 1957,
+   "t": "Traités de Rome",
+   "src": [
+    "Union européenne - 1945-59",
+    "https://european-union.europa.eu/principles-countries-history/history-eu/1945-59_fr"
+   ],
+   "ref": "M:Italy",
+   "s": "Union européenne - 1945-59"
+  },
+  {
+   "y": 1989,
+   "t": "Chute du mur de Berlin",
+   "src": "e:Berlin Wall",
+   "ref": "gdr",
+   "s": "e:Berlin Wall"
+  },
+  {
+   "y": 1991,
+   "t": "Dissolution de l'URSS",
+   "src": "e:Timeline of Russian history",
+   "ref": "ussr",
+   "s": "e:Timeline of Russian history"
+  },
+  {
+   "y": 1995,
+   "t": "Massacre de Srebrenica",
+   "src": "e:Srebrenica massacre",
+   "ref": "bosnia",
+   "s": "e:Srebrenica massacre"
+  },
+  {
+   "y": 2022,
+   "t": "Attaque à grande échelle de l'Ukraine par la Russie",
+   "src": [
+    "Diplomatie - situation en Ukraine 2014-2022",
+    "https://diplomatie.gouv.fr/en/country-files/ukraine/situation-in-ukraine-what-is/understanding-the-situation-in-ukraine-from-2014-to-24-february-2022"
+   ],
+   "ref": "ukraine",
+   "s": "Diplomatie - situation en Ukraine 2014-2022"
+  }
+ ]
+}

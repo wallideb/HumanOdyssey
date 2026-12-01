@@ -1,0 +1,436 @@
+<title>Atlas des histoires humaines</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Outfit:wght@300;400&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap">
+<style>
+/* Mise en page : scène spatiale (globe) à gauche, colonne de lecture à droite ; empilées sur téléphone.
+   La scène reste toujours « nuit spatiale », quel que soit le thème ; la colonne suit le thème. */
+:root{
+ --bg:#eef1ef; --panel:#f7f5f0; --ink:#1b2124; --muted:#5a6467; --rule:#d6d3c8;
+ --gold:#c98a06; --gold-soft:rgba(227,168,27,.22); --card:rgba(247,245,240,.95); --shadow:0 10px 30px rgba(27,33,36,.16);
+ --space:#04060b; --space-ink:#f2ead6; --route:#ff7a3c; --route-early:#c0adff; --halo:rgba(4,6,11,.78);
+ --f-display:"Young Serif",Georgia,"Times New Roman",serif;
+ --f-body:"Instrument Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+ --f-crawl:"Outfit","Instrument Sans",system-ui,sans-serif;
+ --f-mono:"JetBrains Mono",ui-monospace,Menlo,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+ --bg:#0d1417; --panel:#141c20; --ink:#ece8df; --muted:#9aa4a6; --rule:#2a3438;
+ --gold:#f0bb38; --gold-soft:rgba(240,187,56,.18); --card:rgba(20,28,32,.95); --shadow:0 10px 30px rgba(0,0,0,.45); color-scheme:dark}}
+:root[data-theme="dark"]{
+ --bg:#0d1417; --panel:#141c20; --ink:#ece8df; --muted:#9aa4a6; --rule:#2a3438;
+ --gold:#f0bb38; --gold-soft:rgba(240,187,56,.18); --card:rgba(20,28,32,.95); --shadow:0 10px 30px rgba(0,0,0,.45); color-scheme:dark}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{min-height:100%}
+body{background:var(--bg);color:var(--ink);font:15px/1.55 var(--f-body);
+ padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:18px 28px}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.wrap{max-width:1320px;margin:0 auto;display:grid;gap:18px}
+header{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:6px 18px;border-bottom:1px solid var(--rule);padding-bottom:12px}
+h1{font:400 clamp(26px,3.4vw,40px)/1.1 var(--f-display);margin:0;text-wrap:balance}
+.kicker{font:500 11.5px/1 var(--f-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.layout{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:26px;align-items:start}
+@media (max-width:880px){.layout{grid-template-columns:minmax(0,1fr)}}
+/* ---- scène spatiale ---- */
+.stage{position:relative;width:100%;aspect-ratio:1/1;max-height:min(92vh,800px);margin:0 auto;border-radius:18px;overflow:hidden;background:var(--space);touch-action:none;isolation:isolate}
+.stage canvas,.stage svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+#stars{z-index:0} #earth{z-index:1} #ov{z-index:2;cursor:grab;user-select:none}
+#ov.drag{cursor:grabbing} #ov.hot{cursor:pointer}
+.rt{fill:none;stroke-linecap:round;stroke-linejoin:round}
+.rt.main{stroke:var(--route);stroke-width:3}
+.rt.early{stroke:var(--route-early);stroke-width:2.4;stroke-dasharray:6 5}
+.rt.old{opacity:.4}
+.ah.main{fill:var(--route)} .ah.early{fill:var(--route-early)}
+.mk .dot{fill:#ffd36b;stroke:var(--space);stroke-width:1.5}
+.mk .pulse{fill:none;stroke:#ffd36b;stroke-width:1.5;animation:pulse 2.2s ease-out infinite}
+@keyframes pulse{0%{r:4;opacity:.9}100%{r:22;opacity:0}}
+.lbl{font:600 12.5px var(--f-body);fill:var(--space-ink);paint-order:stroke;stroke:var(--halo);stroke-width:4px;stroke-linejoin:round}
+.dlb{font:500 12px var(--f-mono);fill:var(--route);paint-order:stroke;stroke:var(--halo);stroke-width:4px;stroke-linejoin:round}
+.dlb.early{fill:var(--route-early)}
+.hov{font:400 20px var(--f-display);fill:var(--space-ink);paint-order:stroke;stroke:var(--halo);stroke-width:5px;text-anchor:middle;pointer-events:none}
+.hov2{font:500 11px var(--f-mono);fill:#ffd36b;paint-order:stroke;stroke:var(--halo);stroke-width:4px;text-anchor:middle;letter-spacing:.08em;pointer-events:none}
+.hint{position:absolute;z-index:3;left:14px;top:12px;font:500 11px var(--f-mono);letter-spacing:.08em;color:rgba(242,234,214,.7);pointer-events:none}
+/* défilement d'ouverture façon générique spatial */
+.crawl{position:absolute;inset:0;z-index:4;overflow:hidden;pointer-events:none;
+ -webkit-mask-image:linear-gradient(to bottom,transparent 0%,#000 22%,#000 80%,transparent 100%);mask-image:linear-gradient(to bottom,transparent 0%,#000 22%,#000 80%,transparent 100%)}
+.crawl .tilt{position:absolute;left:12%;right:12%;top:100%;will-change:transform}
+.crawl p{margin:0;color:#f3f5f7;font:300 clamp(18px,2.2vw,25px)/1.7 var(--f-crawl);letter-spacing:.01em;text-shadow:0 1px 12px rgba(0,0,0,.65)}
+.skip{position:absolute;z-index:5;right:14px;top:12px;font:500 11.5px var(--f-mono);letter-spacing:.06em;background:rgba(4,6,11,.6);border:1px solid rgba(242,234,214,.35);color:var(--space-ink);border-radius:999px;padding:6px 12px;cursor:pointer}
+.veil{position:absolute;inset:0;z-index:6;background:radial-gradient(circle at 50% 50%,rgba(4,6,11,0) 0%,var(--space) 70%);opacity:0;pointer-events:none}
+.go{position:absolute;z-index:7;left:50%;top:50%;transform:translate(-50%,-50%);background:var(--card);color:var(--ink);border:1px solid var(--rule);border-radius:14px;box-shadow:var(--shadow);padding:18px 20px;display:grid;gap:10px;text-align:center;max-width:min(90%,380px)}
+.go b{font:400 20px var(--f-display)}
+.go p{margin:0;font-size:13.5px;color:var(--muted)}
+/* préambule dans la colonne */
+.slot{border-left:3px solid var(--gold);padding:2px 0 2px 16px}
+.insp{font:300 16px/1.7 var(--f-crawl);margin:0;color:var(--ink)}
+/* encart du voyage */
+.left{position:relative;min-width:0}
+.cap{position:absolute;left:3%;right:3%;bottom:2.5%;z-index:8;background:var(--card);color:var(--ink);border:1px solid var(--rule);border-radius:12px;box-shadow:var(--shadow);padding:12px 14px 10px;display:grid;gap:6px;max-height:46%;overflow:auto}
+.cap .top{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.cap .n{font:500 11px var(--f-mono);color:var(--muted);letter-spacing:.08em}
+.cap .dt{flex:none;font:500 12px var(--f-mono);color:#fff;background:#b5420f;border-radius:999px;padding:2px 9px}
+.cap .dt.early{background:#6b5b95}
+.cap h3{font:400 18px/1.25 var(--f-display);margin:0}
+.cap p{margin:0;font-size:14px}
+.cap .src{font-size:12px;color:var(--muted)}
+.cap .ctl{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-top:2px}
+.btn{font:600 13px var(--f-body);border:1px solid var(--rule);background:var(--panel);color:var(--ink);border-radius:8px;padding:6px 11px;cursor:pointer;text-decoration:none;display:inline-block}
+.btn.pri{background:var(--ink);color:var(--panel);border-color:var(--ink)}
+.btn:hover{border-color:var(--gold)}
+.bar{height:3px;background:var(--rule);border-radius:3px;overflow:hidden;flex:1 1 60px;min-width:60px}
+.bar i{display:block;height:100%;width:0;background:var(--gold)}
+@media (max-width:880px){.stage{aspect-ratio:auto;height:min(100vw - 32px,78vh);max-height:none}
+ .cap{position:relative;left:auto;right:auto;bottom:auto;max-height:none;margin-top:10px}}
+/* colonne */
+aside{display:grid;gap:22px;min-width:0}
+h2{font:400 20px/1.2 var(--f-display);margin:0 0 10px}
+.cont{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.cc{display:grid;gap:3px;text-decoration:none;border:1px solid var(--rule);background:var(--panel);border-radius:10px;padding:11px 12px;transition:border-color .2s,transform .2s}
+a.cc:hover,a.cc:focus-visible{border-color:var(--gold);transform:translateY(-1px)}
+.cc b{font:400 16.5px/1.2 var(--f-display)}
+.cc span{font-size:12.5px;color:var(--muted)}
+.cc em{font:500 10.5px var(--f-mono);letter-spacing:.08em;text-transform:uppercase;font-style:normal;color:var(--gold)}
+.cc.soon{opacity:.62}
+.cc.soon em{color:var(--muted)}
+.about p{margin:0 0 9px;max-width:68ch}
+.about ul{margin:4px 0 10px;padding-left:18px}
+.about li{margin:2px 0}
+.note{font-size:13px;color:var(--muted)}
+.replay{justify-self:start}
+@media (prefers-reduced-motion:reduce){.mk .pulse{animation:none;opacity:0}a.cc{transition:none}}
+</style>
+
+<div class="wrap">
+ <header>
+  <h1>Atlas des histoires humaines</h1>
+  <span class="kicker">De l'apparition d'Homo sapiens au monde actuel</span>
+ </header>
+ <div class="layout">
+  <div class="left">
+   <div class="stage" id="stage">
+    <canvas id="stars" aria-hidden="true"></canvas>
+    <canvas id="earth" aria-hidden="true"></canvas>
+    <svg id="ov" viewBox="0 0 640 640" role="img" aria-label="Globe terrestre : cliquez sur un continent pour ouvrir sa carte"><g id="routes"></g><g id="marks"></g><g id="labels"></g><g id="hover"></g></svg>
+    <div class="hint" id="hint" hidden>Cliquez sur un continent · faites glisser pour tourner</div>
+    <div class="dim" id="dim" hidden></div>
+    <div class="crawl" id="crawl" hidden><div class="tilt" id="tilt"><p id="crawlTxt"></p></div></div>
+    <button class="skip" id="skip" type="button" hidden>Passer l'introduction</button>
+    <div class="veil" id="veil"></div>
+    <div class="go" id="go" hidden></div>
+   </div>
+   <div class="cap" id="cap" hidden aria-live="polite"></div>
+  </div>
+
+  <aside>
+   <div class="slot" id="slot" aria-label="Préambule"><p class="note" id="wait" hidden>Le préambule défile sur le globe…</p><p class="insp" id="insp"></p></div>
+
+   <section>
+    <h2>Choisir une exploration</h2>
+    <div class="cont" id="cont">
+     <a class="cc" data-k="afrique" href="https://claude.ai/artifact/95mhVs2vJTYZYaRHWXZ1FB" target="_blank" rel="noopener"><em>Disponible</em><b>Afrique</b><span>De l'an 1000 à nos jours, avec un résumé de la préhistoire</span></a>
+     <a class="cc" data-k="asie" href="https://claude.ai/artifact/VJSF7ai2eHr2LXfSnK1739" target="_blank" rel="noopener"><em>Disponible</em><b>Asie</b><span>Empires, califats et routes de la soie, de l'an 1000 à nos jours</span></a>
+     <a class="cc" data-k="amsud" href="https://claude.ai/artifact/Mu3Lo1ydZZ2ZeGQKLF84AK" target="_blank" rel="noopener"><em>Disponible</em><b>Amérique du Sud</b><span>Peuples andins et amazoniens, colonisation, indépendances</span></a>
+     <a class="cc" data-k="amnord" href="https://claude.ai/artifact/DoiAGtp3H3u6Hof9GX22oj" target="_blank" rel="noopener"><em>Disponible</em><b>Amérique du Nord</b><span>Avec le Mexique, l'Amérique centrale et les Caraïbes ; histoire des nations autochtones</span></a>
+     <div class="cc soon" data-k="europe" tabindex="0"><em>En préparation</em><b>Europe</b><span>Royaumes, empires et États modernes</span></div>
+     <a class="cc" data-k="oceanie" href="https://claude.ai/artifact/DpAzkgXb9Zzs41vGkLNpNR" target="_blank" rel="noopener"><em>Disponible</em><b>Océanie</b><span>Carte marine : navigateurs polynésiens, colonisation, indépendances</span></a>
+    </div>
+   </section>
+   <button class="btn replay" id="replay" type="button">Revoir le peuplement de la Terre</button>
+
+   <section class="about">
+    <h2>À propos de cet atlas</h2>
+    <p>Cet « atlas » historique de l'espèce humaine est réalisé à visée informative et indicative, en accès libre. Les cartes présentent des frontières, des dates et des localisations approximatives et simplifiées : elles aident à situer et à comparer, elles ne remplacent pas un ouvrage de référence.</p>
+    <p>Les faits sont rapportés à titre informatif, sans prise de parti. Nous privilégions les faits documentés par au moins deux sources indépendantes ; lorsque les sources divergent, l'écart est signalé dans la fiche concernée.</p>
+    <p><b>Principales sources utilisées</b></p>
+    <ul>
+     <li>Wikipédia, en français et en anglais : première source, consultée article par article et citée dans chaque fiche ;</li>
+     <li>articles scientifiques en accès libre cités par ces pages (revues comme <i>Nature</i>, <i>Science</i>, <i>PNAS</i>) ;</li>
+     <li>ouvrages et encyclopédies en ligne pour les recoupements (Encyclopædia Britannica notamment) ;</li>
+     <li>fonds de carte : <i>historical-basemaps</i> (A. Ourednik) et Natural Earth, corrigés à partir des cartes des articles cités. Le globe de cette page est une vue satellite stylisée : couleurs des grands milieux (déserts, forêts, glaces) approximatives.</li>
+    </ul>
+    <p class="note">Signalez toute erreur : chaque fiche renvoie à ses sources pour vérification.</p>
+   </section>
+  </aside>
+ </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/d3-array@3.2.4/dist/d3-array.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/d3-geo@3.1.0/dist/d3-geo.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/topojson-client@3.1.0/dist/topojson-client.min.js"></script>
+<script>
+/*LAND*/
+</script>
+<script>
+(()=>{
+const $=s=>document.querySelector(s);
+const RM=matchMedia("(prefers-reduced-motion: reduce)").matches;
+const E="https://en.wikipedia.org/wiki/";
+const INSP="Cet atlas vise à mettre en perspective les grandes Histoires qui ont mené l'espèce humaine jusqu'au monde moderne. Le but de cet outil ludique et informatif est de permettre à l'ensemble des utilisateurs de mettre en perspective ces avancées et phases asynchrones des différentes civilisations sur l'ensemble de la planète. La richesse de ces civilisations, constituées de différents peuples, États et cultures, ainsi que leurs interactions, qu'elles soient brutales ou harmonieuses, ont conduit à l'état actuel de notre monde, et nous nous devons de tirer les leçons positives et négatives de cette grande Histoire. L'information mise à disposition ici est forcément incomplète et repose sur la disponibilité des traces, sources et documents fiables. Elle ne reflète que très peu la complémentarité des êtres humains, leurs savoirs et savoir-faire, leurs relations au monde animal et végétal, et ne traite pas les aspects sociaux et sociétaux qui sont partie intégrante de l'évolution humaine. Cet atlas n'est qu'une photo dynamique, qu'il faut compléter par une étude plus approfondie des Humains et de leurs merveilleuses facultés individuelles et collectives. Ce voyage commencera par une courte introduction en Afrique, avant de vous laisser le choix de votre exploration… Bon voyage !";
+
+/* Continents : lien, centre de vue, test d'appartenance (approximatif, par grandes zones lon/lat) */
+const CONT={
+ afrique:{n:"Afrique",url:"https://claude.ai/artifact/95mhVs2vJTYZYaRHWXZ1FB",c:[20,2]},
+ asie:{n:"Asie",url:"https://claude.ai/artifact/VJSF7ai2eHr2LXfSnK1739",c:[90,35]},
+ amsud:{n:"Amérique du Sud",url:"https://claude.ai/artifact/Mu3Lo1ydZZ2ZeGQKLF84AK",c:[-60,-15]},
+ amnord:{n:"Amérique du Nord",url:"https://claude.ai/artifact/DoiAGtp3H3u6Hof9GX22oj",c:[-100,40]},
+ europe:{n:"Europe",c:[15,50]},
+ oceanie:{n:"Océanie",url:"https://claude.ai/artifact/DpAzkgXb9Zzs41vGkLNpNR",c:[160,-15]},
+ antarctique:{n:"Antarctique",c:[0,-80]}
+};
+function contOf(lo,la){
+ if(la<-60) return "antarctique";
+ if(lo>-92&&lo<-30&&la<13.5&&!(lo<-77&&la>7)) return "amsud";
+ if(lo<-25||lo>170&&la>50) return "amnord";
+ if(lo>=110&&la<-10||lo>=150&&la<0) return "oceanie";
+ if(lo>=-20&&lo<=52&&la<=37.5&&!(lo>=34.5&&la>=12.5)&&!(lo>32.6&&la>29.5)) return "afrique";
+ if(la>35.5&&lo>=-25&&lo<=60&&!(lo>26&&la<42)&&!(lo>40&&la<44.5)) return "europe";
+ return "asie";
+}
+
+/* Voyage : apparition de l'humain puis peuplement des continents (dates profondes en « il y a … ans ») */
+const STEPS=[
+ {t:"Les premiers humains",d:"il y a ≈ 2,8 millions d'années",view:[38,8],k:"early",m:[{at:[40.9,11.3],l:"Ledi-Geraru"}],
+  x:"Le plus ancien fossile connu du genre Homo, la mâchoire LD 350-1, a été trouvé dans l'Afar (Éthiopie). Il est daté de 2,75 à 2,8 millions d'années.",s:[["LD 350-1",E+"LD_350-1"]]},
+ {t:"Avant nous, d'autres humains quittent l'Afrique",d:"1,85 – 1,77 million d'années",view:[40,25],k:"early",r:[{p:[[40.9,11.3],[38,22],[44.3,41.3]],k:"early",d:"≈ 1,8 Ma"}],m:[{at:[44.3,41.3],l:"Dmanisi"}],
+  x:"Bien avant Homo sapiens, des humains anciens atteignent le Caucase : les fossiles et outils de Dmanisi (Géorgie) ont entre 1,85 et 1,77 million d'années.",s:[["Hominidés de Dmanisi",E+"Dmanisi_hominins"]]},
+ {t:"Homo sapiens, une espèce née en Afrique",d:"il y a ≈ 315 000 ans",view:[12,15],k:"main",m:[{at:[-8.87,31.85],l:"Jebel Irhoud · ≈ 315 000 ans"},{at:[35.95,5.4],l:"Omo Kibish · ≥ 233 000 ans"}],
+  x:"Les plus anciens fossiles d'Homo sapiens connus viennent de Jebel Irhoud (Maroc), datés d'environ 315 000 ans, et d'Omo Kibish (Éthiopie), au moins 233 000 ans. Notre espèce émerge à l'échelle du continent africain.",s:[["Jebel Irhoud",E+"Jebel_Irhoud"],["Restes d'Omo",E+"Omo_remains"]]},
+ {t:"Premières sorties vers le Levant",d:"il y a ≈ 100 000 – 90 000 ans",view:[36,20],k:"early",r:[{p:[[35.95,5.4],[33,16],[32.5,26],[35.3,32.7]],k:"early",d:"≈ 100 000 ans"}],m:[{at:[35.3,32.7],l:"Qafzeh"}],
+  x:"Des Homo sapiens atteignent le Levant tôt : les outils de Qafzeh (Israël) sont datés d'environ 90 000 à 100 000 ans. Ces premières sorties ont laissé peu de traces dans l'ascendance des populations actuelles.",s:[["Hominidés de Skhul et Qafzeh",E+"Skhul_and_Qafzeh_hominins"],["Origine africaine récente",E+"Recent_African_origin_of_modern_humans"]]},
+ {t:"La grande dispersion hors d'Afrique",d:"il y a ≈ 70 000 – 50 000 ans",view:[55,18],k:"main",r:[{p:[[35.95,5.4],[43.4,12.6],[52,18],[60,24],[75,21]],k:"main",d:"70 000 – 50 000 ans"}],m:[{at:[43.4,12.6],l:"Bab-el-Mandeb"}],
+  x:"L'essentiel de l'ascendance des humains actuels hors d'Afrique provient d'une expansion survenue il y a environ 70 000 à 50 000 ans, le long des côtes de l'Arabie puis vers l'Asie du Sud.",s:[["Origine africaine récente",E+"Recent_African_origin_of_modern_humans"]]},
+ {t:"Traverser la mer jusqu'en Australie",d:"au moins 50 000 ans",view:[115,0],k:"main",r:[{p:[[75,21],[96,14],[106,2],[118,-6],[132.9,-12.5]],k:"main",d:"≥ 50 000 ans"}],m:[{at:[132.9,-12.5],l:"Madjedbebe"}],
+  x:"Par l'Asie du Sud-Est, les humains franchissent des bras de mer jusqu'au continent de Sahul. L'abri de Madjedbebe (Australie) est occupé depuis au moins 50 000 ans, peut-être 65 000 selon une étude de 2017 discutée.",s:[["Madjedbebe",E+"Madjedbebe"]]},
+ {t:"Homo sapiens en Europe",d:"il y a ≈ 46 000 – 45 000 ans",view:[32,40],k:"main",r:[{p:[[35.3,32.7],[34,38.5],[29,41],[25.4,42.9]],k:"main",d:"≈ 45 000 ans"}],m:[{at:[25.4,42.9],l:"Bacho Kiro"}],
+  x:"La grotte de Bacho Kiro (Bulgarie) livre des restes d'Homo sapiens d'environ 46 000 ans, à une époque où vivent encore les Néandertaliens en Europe.",s:[["Grotte de Bacho Kiro",E+"Bacho_Kiro_Cave"]]},
+ {t:"Jusqu'en Asie orientale",d:"il y a 42 000 – 39 000 ans",view:[100,32],k:"main",r:[{p:[[75,21],[88,26],[103,28],[115.9,39.6]],k:"main",d:"42 000 – 39 000 ans"}],m:[{at:[115.9,39.6],l:"Tianyuan"}],
+  x:"L'homme de Tianyuan, découvert près de Pékin, est daté par le radiocarbone de 42 000 à 39 000 ans.",s:[["Homme de Tianyuan",E+"Tianyuan_man"]]},
+ {t:"Au-delà du cercle arctique",d:"il y a ≈ 32 000 ans",view:[125,58],k:"main",r:[{p:[[115.9,39.6],[122,52],[135.4,70.7]],k:"main",d:"≈ 32 000 ans"}],m:[{at:[135.4,70.7],l:"Yana"}],
+  x:"Le site de Yana, en Sibérie arctique, montre que des chasseurs vivent dans le Grand Nord il y a environ 32 000 ans.",s:[["Site de Yana",E+"Yana_Rhinoceros_Horn_Site"]]},
+ {t:"Par la Béringie, vers les Amériques",d:"il y a 23 000 – 21 000 ans",view:[-150,52],k:"main",r:[{p:[[135.4,70.7],[170,66],[-168,65.5],[-150,61],[-130,52],[-112,40],[-106.3,32.8]],k:"main",d:"23 000 – 21 000 ans"}],m:[{at:[-106.3,32.8],l:"White Sands"}],
+  x:"Par la Béringie, qui reliait alors l'Asie et l'Amérique, des humains gagnent le Nouveau Monde. Les empreintes de pas de White Sands (Nouveau-Mexique) sont datées de 21 000 à 23 000 ans.",s:[["Empreintes de White Sands",E+"White_Sands_footprints"],["Peuplement des Amériques",E+"Settlement_of_the_Americas"]]},
+ {t:"Jusqu'au sud de l'Amérique",d:"il y a ≈ 14 500 ans",view:[-85,-5],k:"main",r:[{p:[[-106.3,32.8],[-95,17],[-80,5],[-78,-12],[-72,-28],[-73.2,-41.5]],k:"main",d:"≈ 14 500 ans"}],m:[{at:[-73.2,-41.5],l:"Monte Verde"}],
+  x:"Le site de Monte Verde (Chili), daté d'environ 14 500 ans, est largement accepté comme une preuve de présence humaine au sud du continent avant la culture Clovis.",s:[["Monte Verde",E+"Monte_Verde"]]},
+ {t:"Les navigateurs du Pacifique",d:"1600 – 500 av. J.-C.",view:[162,-10],k:"main",r:[{p:[[150,-4],[160,-9],[167,-15.5],[178,-18]],k:"main",d:"1600 – 500 av. J.-C."}],m:[{at:[178,-18],l:"Fidji"}],
+  x:"Les Austronésiens de la culture Lapita colonisent par la mer la Mélanésie insulaire entre 1600 et 500 av. J.-C., ouvrant la voie au peuplement de la Polynésie.",s:[["Culture Lapita",E+"Lapita_culture"]]},
+ {t:"Madagascar, peuplée tardivement",d:"490 apr. J.-C.",view:[75,-10],k:"main",r:[{p:[[110,-3],[90,-8],[65,-14],[47,-18.5]],k:"main",d:"apports austronésiens"},{p:[[39.3,-6.2],[44,-12],[47,-18.5]],k:"main",d:"apports africains"}],m:[{at:[47,-18.5],l:"Madagascar"}],
+  x:"Madagascar est peuplée par des apports austronésiens et africains. La plus ancienne présence humaine continue attestée sans ambiguïté date de 490 apr. J.-C. ; des traces plus anciennes sont discutées.",s:[["Histoire de Madagascar",E+"History_of_Madagascar"]]},
+ {t:"La dernière grande terre habitable",d:"1320 – 1350 apr. J.-C.",view:[-175,-30],k:"main",r:[{p:[[-159.8,-21.2],[-170,-28],[179,-35],[174.8,-41.3]],k:"main",d:"1320 – 1350 apr. J.-C."}],m:[{at:[174.8,-41.3],l:"Nouvelle-Zélande"}],
+  x:"Des Polynésiens atteignent la Nouvelle-Zélande, où la principale période d'installation commence entre 1320 et 1350 apr. J.-C. : naissance de la culture maorie.",s:[["Histoire de la Nouvelle-Zélande",E+"History_of_New_Zealand"]]},
+ {t:"À vous de choisir",d:"de l'an 1000 à aujourd'hui",view:[20,10],k:"main",end:true,
+  x:"Tous les continents habitables sont peuplés. Les cartes de cet atlas reprennent l'histoire à partir de l'an 1000 : royaumes, empires, échanges et conflits, jusqu'au monde actuel. Cliquez sur un continent du globe ou choisissez-le dans la colonne d'exploration.",s:[]}
+];
+
+/* ---------- globe « vue satellite » stylisée (canvas) ---------- */
+const stage=$("#stage"), cvE=$("#earth"), cvS=$("#stars"), ov=$("#ov");
+const ctx=cvE.getContext("2d"), sctx=cvS.getContext("2d");
+const V=640, R0=262, C=320;
+const proj=d3.geoOrthographic().scale(R0).translate([C,C]).clipAngle(90).precision(.5);
+const path=d3.geoPath(proj), cpath=d3.geoPath(proj,ctx);
+const land=topojson.feature(LAND,LAND.objects.land);
+const grat=d3.geoGraticule10();
+/* grands milieux : [lon, lat, rayon en degrés, couleur] — approximatifs, inspirés des cartes de biomes */
+const BIOME=[
+ [-62,-4,13,"#24481f"],[-52,-10,8,"#2c5224"],[22,0,9,"#24481f"],[12,4,5,"#2b5023"],[110,1,9,"#24481f"],[100,15,6,"#3c5a2a"],[-88,15,5,"#2c5224"],[-6,7,5,"#2f5326"],[48,-18,3,"#37592a"],[145,-6,5,"#26491f"],
+ [-48,-14,9,"#7b8240"],[-60,-22,6,"#8a8a4a"],[28,-14,9,"#7c8040"],[35,-5,7,"#8e8a50"],[5,12,11,"#b39a5c"],[133,-15,6,"#8f7c45"],[78,20,8,"#7a7a3c"],[100,23,5,"#4d6a30"],
+ [5,23,13,"#d9b77c"],[25,22,10,"#ddbb80"],[-8,22,7,"#d5b379"],[47,23,9,"#d6b07b"],[57,31,6,"#c4a275"],[71,27,4,"#cdac7a"],[83,40,6,"#d0b68b"],[105,42,6,"#c8b088"],[62,42,6,"#c4ad7d"],
+ [128,-25,13,"#c27f4a"],[118,-28,6,"#b98a55"],[19,-24,5,"#c9a26e"],[-69,-22,3,"#a88866"],[-112,34,5,"#c49a6c"],[-69,-46,5,"#b4a37a"],
+ [60,48,10,"#a39f68"],[-100,42,7,"#a29c66"],[-62,-34,6,"#8e9a55"],[26,-28,6,"#9a9558"],[90,47,6,"#9c9a6a"],
+ [10,49,8,"#4f6c38"],[-82,38,8,"#46682f"],[115,30,8,"#4e6b33"],[138,37,3,"#3f6230"],[147,-36,4,"#5c6f3a"],[-123,46,4,"#2f4f2b"],[172,-42,3,"#4d6a3a"],
+ [90,60,14,"#2e4a33"],[40,60,10,"#334d34"],[-100,55,13,"#2f4a33"],[-70,52,8,"#324c36"],[130,56,10,"#334b33"],[25,64,6,"#38513a"],
+ [100,71,12,"#8b8f7a"],[-100,68,12,"#868b76"],[160,67,8,"#8c8e7c"],[-150,68,6,"#8b8f7c"],[60,68,6,"#8d917e"],
+ [-41,73,10,"#eef2f4"],[-40,68,6,"#e4ebee"],[0,-85,22,"#f1f4f6"],[90,-78,18,"#eef2f5"],[-90,-78,18,"#eef2f5"],[150,-78,16,"#eef2f5"],[-60,-72,6,"#e8eef1"],[-80,78,8,"#e6ecee"],
+ [85,32,6,"#a59a8a"],[-70,-15,3,"#7f7a5c"],[44,40,4,"#7d7a55"]
+];
+let z=1, rot=[-20,-12], auto=true, tween=null, last=performance.now(), dpr=1, scaleK=1;
+function fit(){ const r=stage.getBoundingClientRect(); dpr=Math.min(2,window.devicePixelRatio||1);
+ for(const c of [cvE,cvS]){ c.width=Math.round(r.width*dpr); c.height=Math.round(r.height*dpr); }
+ const side=Math.min(r.width,r.height); scaleK=side/V;
+ ov.setAttribute("viewBox",`${-(r.width/scaleK-V)/2} ${-(r.height/scaleK-V)/2} ${r.width/scaleK} ${r.height/scaleK}`);
+ drawStars(); }
+let STARS=[];
+function drawStars(){ const w=cvS.width,h=cvS.height; if(!STARS.length){ let s=7; const rnd=()=>(s=(s*16807)%2147483647)/2147483647; for(let i=0;i<520;i++) STARS.push([rnd(),rnd(),rnd()]); }
+ sctx.fillStyle="#04060b"; sctx.fillRect(0,0,w,h);
+ const g=sctx.createRadialGradient(w*.78,h*.18,0,w*.78,h*.18,w*.7); g.addColorStop(0,"rgba(60,70,120,.18)"); g.addColorStop(1,"rgba(0,0,0,0)"); sctx.fillStyle=g; sctx.fillRect(0,0,w,h);
+ for(const [x,y,b] of STARS){ const r=(b>.97?1.6:b>.85?1.1:.7)*dpr; sctx.globalAlpha=.35+b*.6; sctx.fillStyle=b>.93?"#ffe9c4":b>.88?"#cfe0ff":"#ffffff"; sctx.beginPath(); sctx.arc(x*w,y*h,r,0,6.283); sctx.fill(); }
+ sctx.globalAlpha=1; }
+function visible(p){ return d3.geoDistance(p,[-rot[0],-rot[1]])<Math.PI/2-0.02; }
+/* texture équirectangulaire (1 fois) : océan, terres, grands milieux flous, glaces polaires */
+const TW=1024, TH=512; let TEX=null;
+function buildTex(){
+ const c=document.createElement("canvas"); c.width=TW; c.height=TH; const g=c.getContext("2d");
+ const eq=d3.geoEquirectangular().scale(TW/(2*Math.PI)).translate([TW/2,TH/2]).precision(.2), ep=d3.geoPath(eq,g);
+ const X=lo=>(lo+180)/360*TW, Y=la=>(90-la)/180*TH;
+ // calque des milieux (flou), sur un fond de végétation moyenne
+ const b=document.createElement("canvas"); b.width=TW; b.height=TH; const bg=b.getContext("2d");
+ bg.fillStyle="#6f7d44"; bg.fillRect(0,0,TW,TH);
+ bg.filter="blur(9px)";
+ for(const [lo,la,rd,col] of BIOME){ const ry=rd/180*TH, rx=Math.min(TW/2,ry/Math.max(.18,Math.cos(la*Math.PI/180)));
+  bg.fillStyle=col; for(const sh of [-TW,0,TW]){ bg.beginPath(); bg.ellipse(X(lo)+sh,Y(la),rx,ry,0,0,6.283); bg.fill(); } }
+ bg.filter="none";
+ // glaces : Antarctique et Arctique, en bandes de latitude
+ let gr=bg.createLinearGradient(0,Y(-58),0,Y(-68)); gr.addColorStop(0,"rgba(238,242,245,0)"); gr.addColorStop(1,"#eef2f5"); bg.fillStyle=gr; bg.fillRect(0,Y(-58),TW,TH-Y(-58));
+ gr=bg.createLinearGradient(0,Y(77),0,Y(82)); gr.addColorStop(0,"rgba(230,236,238,0)"); gr.addColorStop(1,"#e6ecee"); bg.fillStyle=gr; bg.fillRect(0,0,TW,Y(77));
+ // composition : océan puis terres découpées
+ g.fillStyle="#123f69"; g.fillRect(0,0,TW,TH);
+ gr=g.createLinearGradient(0,0,0,TH); gr.addColorStop(0,"rgba(10,30,50,.35)"); gr.addColorStop(.5,"rgba(30,90,140,.15)"); gr.addColorStop(1,"rgba(10,30,50,.35)"); g.fillStyle=gr; g.fillRect(0,0,TW,TH);
+ g.save(); g.beginPath(); ep(land); g.clip(); g.drawImage(b,0,0); g.restore();
+ g.strokeStyle="rgba(40,60,40,.5)"; g.lineWidth=.6; g.beginPath(); ep(land); g.stroke();
+ TEX=new Uint32Array(g.getImageData(0,0,TW,TH).data.buffer);
+}
+/* rendu par pixel (projection orthographique inverse), à résolution réduite puis agrandi */
+const buf=document.createElement("canvas"), bctx=buf.getContext("2d"); let img=null;
+const LX=-.42, LY=.5, LZ=.76; // direction de la lumière
+function drawEarth(){
+ if(!TEX) buildTex();
+ const r=stage.getBoundingClientRect(), k=scaleK*dpr, ox=(r.width*dpr-V*k)/2, oy=(r.height*dpr-V*k)/2;
+ proj.rotate(rot).scale(R0*z);
+ const Rz=R0*z;
+ // résolution de travail : ≈ 130 000 pixels au plus
+ const f=Math.max(1,Math.sqrt(cvE.width*cvE.height/130000)), bw=Math.ceil(cvE.width/f), bh=Math.ceil(cvE.height/f);
+ if(buf.width!==bw||buf.height!==bh){ buf.width=bw; buf.height=bh; img=bctx.createImageData(bw,bh); }
+ const out=new Uint32Array(img.data.buffer); out.fill(0);
+ const l0=-rot[0]*Math.PI/180, p0=-rot[1]*Math.PI/180, sp=Math.sin(p0), cp=Math.cos(p0);
+ const sx=f/k, cx=(ox/k), cy=(oy/k), inv=1/Rz;
+ // boîte englobante du disque
+ const x0=Math.max(0,Math.floor((cx+C-Rz)*k/f)), x1=Math.min(bw,Math.ceil((cx+C+Rz)*k/f)), y0=Math.max(0,Math.floor((cy+C-Rz)*k/f)), y1=Math.min(bh,Math.ceil((cy+C+Rz)*k/f));
+ for(let j=y0;j<y1;j++){ const vy=(j+.5)*sx-cy, Yn=(C-vy)*inv;
+  for(let i=x0;i<x1;i++){ const vx=(i+.5)*sx-cx, Xn=(vx-C)*inv, q=Xn*Xn+Yn*Yn; if(q>1) continue;
+   const Zn=Math.sqrt(1-q), la=Math.asin(Zn*sp+Yn*cp), lo=l0+Math.atan2(Xn,Zn*cp-Yn*sp);
+   let u=((lo/Math.PI+1)*.5*TW)|0; u=((u%TW)+TW)%TW; let v=((.5-la/Math.PI)*TH)|0; if(v<0)v=0; else if(v>=TH)v=TH-1;
+   const c=TEX[v*TW+u]; let s=.42+.75*Math.max(0,Xn*LX+Yn*LY+Zn*LZ); if(s>1.12)s=1.12;
+   const rr=Math.min(255,(c&255)*s), gg=Math.min(255,((c>>8)&255)*s), bb=Math.min(255,((c>>16)&255)*s);
+   out[j*bw+i]=0xff000000|(bb<<16)|(gg<<8)|rr; } }
+ bctx.putImageData(img,0,0);
+ ctx.setTransform(1,0,0,1,0,0); ctx.clearRect(0,0,cvE.width,cvE.height);
+ ctx.setTransform(k,0,0,k,ox,oy);
+ const at=ctx.createRadialGradient(C,C,Rz*.97,C,C,Rz*1.12); at.addColorStop(0,"rgba(110,170,255,.55)"); at.addColorStop(1,"rgba(110,170,255,0)");
+ ctx.fillStyle=at; ctx.beginPath(); ctx.arc(C,C,Rz*1.12,0,6.283); ctx.fill();
+ ctx.save(); ctx.beginPath(); ctx.arc(C,C,Rz,0,6.283); ctx.clip();
+ ctx.setTransform(1,0,0,1,0,0); ctx.imageSmoothingEnabled=true; ctx.imageSmoothingQuality="high"; ctx.drawImage(buf,0,0,bw*f,bh*f);
+ ctx.setTransform(k,0,0,k,ox,oy);
+ ctx.strokeStyle="rgba(25,35,25,.45)"; ctx.lineWidth=.55/Math.sqrt(z); ctx.beginPath(); cpath(land); ctx.stroke();
+ ctx.strokeStyle="rgba(255,255,255,.06)"; ctx.lineWidth=.5; ctx.beginPath(); cpath(grat); ctx.stroke();
+ const rim=ctx.createRadialGradient(C,C,Rz*.82,C,C,Rz); rim.addColorStop(0,"rgba(120,180,255,0)"); rim.addColorStop(1,"rgba(120,180,255,.22)");
+ ctx.fillStyle=rim; ctx.fillRect(C-Rz,C-Rz,2*Rz,2*Rz);
+ ctx.restore();
+}
+/* routes, repères et étiquettes (SVG au-dessus du canvas) */
+const gR=$("#routes"), gM=$("#marks"), gT=$("#labels"), gH=$("#hover");
+function sample(pts){ const out=[]; for(let i=0;i<pts.length-1;i++){ const f=d3.geoInterpolate(pts[i],pts[i+1]); const n=Math.max(8,Math.round(d3.geoDistance(pts[i],pts[i+1])*120)); for(let j=0;j<n;j++) out.push(f(j/n)); } out.push(pts[pts.length-1]); return out; }
+let shown=[], cur=-1, stepT0=0, hoverK=null, hoverLL=null;
+function drawOverlays(now){
+ let h="", hm="", ht="", hh="";
+ for(const o of shown){ const n=Math.max(2,Math.round(o.smp.length*o.t)); const seg=o.smp.slice(0,n);
+  const d=path({type:"LineString",coordinates:seg}); if(d) h+=`<path class="rt ${o.r.k}${o.old?" old":""}" d="${d}"/>`;
+  const tip=seg[seg.length-1], prev=seg[Math.max(0,seg.length-3)];
+  if(!o.old&&visible(tip)&&o.t>0.02){ const a=proj(tip), b=proj(prev); const dx=a[0]-b[0], dy=a[1]-b[1], L=Math.hypot(dx,dy)||1, ux=dx/L, uy=dy/L, s=11;
+   h+=`<path class="ah ${o.r.k}" d="M${a[0]+ux*3},${a[1]+uy*3}L${a[0]-ux*s-uy*s*.55},${a[1]-uy*s+ux*s*.55}L${a[0]-ux*s+uy*s*.55},${a[1]-uy*s-ux*s*.55}Z"/>`; }
+  if(!o.old&&o.t>.55&&o.r.d){ const mid=o.smp[Math.floor(o.smp.length*.5)]; if(visible(mid)){ const p=proj(mid); ht+=`<text class="dlb ${o.r.k}" style="opacity:${Math.min(1,(o.t-.55)/.2).toFixed(2)}" x="${p[0]+8}" y="${p[1]-8}">${o.r.d}</text>`; } } }
+ const st=STEPS[cur];
+ if(st&&st.m) for(const m of st.m){ if(!visible(m.at)) continue; const p=proj(m.at); const el=now-stepT0-(st.r?1700:400), op=RM?1:Math.max(0,Math.min(1,el/500));
+  hm+=`<g class="mk"><circle class="pulse" cx="${p[0]}" cy="${p[1]}" r="4"/><circle class="dot" cx="${p[0]}" cy="${p[1]}" r="4.5"/></g>`;
+  if(op>0) ht+=`<text class="lbl" style="opacity:${op.toFixed(2)}" x="${p[0]+9}" y="${p[1]+4}">${m.l}</text>`; }
+ if(hoverK&&cur<0&&!opening){ const c=CONT[hoverK]; const p=proj(hoverLL); hh=`<text class="hov" x="${p[0]}" y="${p[1]-14}">${c.n}</text><text class="hov2" x="${p[0]}" y="${p[1]+4}">${c.url?"CLIQUER POUR OUVRIR":"CARTE EN PRÉPARATION"}</text>`; }
+ gR.innerHTML=h; gM.innerHTML=hm; gT.innerHTML=ht; gH.innerHTML=hh;
+}
+const ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
+function flyTo(ll,ms=1500,zTo=1){ const from=rot.slice(), to=[-ll[0],Math.max(-60,Math.min(60,-ll[1]*.85))];
+ let dl=to[0]-from[0]; dl=((dl+540)%360)-180; tween={from,dl,dp:to[1]-from[1],z0:z,dz:zTo-z,t0:performance.now(),ms:RM?1:ms}; }
+let drag=null, playing=false, opening=false;
+const STEPMS=9000;
+function frame(now){
+ const dt=Math.min(64,now-last); last=now;
+ if(tween){ const k=Math.min(1,(now-tween.t0)/tween.ms), e=ease(k); rot=[tween.from[0]+tween.dl*e,tween.from[1]+tween.dp*e]; z=tween.z0+tween.dz*e; if(k>=1){ const cb=tween.cb; tween=null; cb&&cb(); } }
+ else if(auto&&!drag&&!RM) rot[0]+=dt*0.006;
+ for(const o of shown) if(o.t<1&&!o.old){ const el=now-stepT0-700; o.t=RM?1:Math.max(0,Math.min(1,el/1800)); }
+ drawEarth(); drawOverlays(now);
+ if(playing&&cur>=0&&!STEPS[cur].end){ const el=now-stepT0, b=$("#pbar"); if(b) b.style.width=Math.min(100,el/STEPMS*100)+"%"; if(el>STEPMS) go(cur+1); }
+ requestAnimationFrame(frame);
+}
+/* pointeur : glisser pour tourner, survol et clic sur un continent */
+function toSvg(e){ const r=ov.getBoundingClientRect(), vb=ov.viewBox.baseVal; return [vb.x+(e.clientX-r.left)/r.width*vb.width, vb.y+(e.clientY-r.top)/r.height*vb.height]; }
+function pick(e){ const p=toSvg(e); if(Math.hypot(p[0]-C,p[1]-C)>R0*z) return null; const ll=proj.invert(p); if(!ll||!d3.geoContains(land,ll)) return null; return {k:contOf(ll[0],ll[1]),ll}; }
+ov.addEventListener("pointerdown",e=>{ if(opening) return; drag={x:e.clientX,y:e.clientY,r:rot.slice(),moved:0}; tween=null; ov.classList.add("drag"); ov.setPointerCapture(e.pointerId); });
+ov.addEventListener("pointermove",e=>{
+ if(drag){ const k=180/ov.getBoundingClientRect().width*0.9/z; drag.moved=Math.max(drag.moved,Math.hypot(e.clientX-drag.x,e.clientY-drag.y)); rot=[drag.r[0]+(e.clientX-drag.x)*k,Math.max(-70,Math.min(70,drag.r[1]-(e.clientY-drag.y)*k))]; return; }
+ if(cur>=0||opening) return; const h=pick(e); hoverK=h&&h.k; hoverLL=h&&h.ll; ov.classList.toggle("hot",!!h); });
+ov.addEventListener("pointerleave",()=>{ hoverK=null; ov.classList.remove("hot"); });
+ov.addEventListener("pointerup",e=>{ if(!drag) return; const moved=drag.moved; drag=null; ov.classList.remove("drag");
+ if(moved<6&&cur<0&&!opening){ const h=pick(e); if(h) openCont(h.k); } else auto=cur<0; });
+ov.addEventListener("pointercancel",()=>{ drag=null; ov.classList.remove("drag"); });
+
+/* zoom puis ouverture de la carte du continent */
+const veil=$("#veil"), goBox=$("#go");
+function openCont(k){
+ const c=CONT[k]; if(!c) return; opening=true; auto=false; hoverK=null; goBox.hidden=true;
+ const zoomIn=()=>new Promise(res=>{ flyTo(c.c,RM?1:1100,c.url?3.4:1.8); tween.cb=res; if(!RM&&c.url) veil.animate([{opacity:0},{opacity:0,offset:.45},{opacity:1}],{duration:1100,fill:"forwards"}); });
+ zoomIn().then(()=>{
+  if(c.url){ const a=document.createElement("a"); a.href=c.url; a.target="_blank"; a.rel="noopener"; document.body.appendChild(a); a.click(); a.remove(); }
+  goBox.innerHTML=c.url?`<b>${c.n}</b><p>La carte s'ouvre dans un nouvel onglet. Si rien ne s'est ouvert, utilisez ce lien :</p><a class="btn pri" href="${c.url}" target="_blank" rel="noopener">Ouvrir la carte : ${c.n}</a><button class="btn" id="goback" type="button">Revenir au globe</button>`
+   :`<b>${c.n}</b><p>${k==="antarctique"?"Pas de carte prévue pour cette région.":"Cette carte est en préparation."}</p><button class="btn" id="goback" type="button">Revenir au globe</button>`;
+  goBox.hidden=false; goBox.querySelector("#goback").onclick=back; goBox.querySelector("#goback").focus({preventScroll:true});
+ });
+}
+function back(){ goBox.hidden=true; if(!RM) veil.animate([{opacity:getComputedStyle(veil).opacity},{opacity:0}],{duration:700,fill:"forwards"}); else veil.style.opacity=0;
+ flyTo([-rot[0],-rot[1]/.85],RM?1:1000,1); tween.cb=()=>{ opening=false; auto=true; }; }
+
+/* ---------- voyage ---------- */
+const cap=$("#cap");
+function go(i){
+ i=Math.max(0,Math.min(STEPS.length-1,i)); cur=i; stepT0=performance.now(); auto=false; hoverK=null;
+ const st=STEPS[i];
+ shown=[]; for(let j=0;j<=i;j++) for(const r of (STEPS[j].r||[])) shown.push({r,smp:sample(r.p),t:j<i?1:0,old:j<i});
+ flyTo(st.view);
+ cap.hidden=false;
+ cap.innerHTML=`<div class="top"><span class="n">${i+1} / ${STEPS.length}</span><span class="dt ${st.k}">${st.d}</span><span class="bar"><i id="pbar"></i></span></div>
+  <h3>${st.t}</h3><p>${st.x}</p>${st.s.length?`<div class="src">Source${st.s.length>1?"s":""} : ${st.s.map(([l,u])=>`<a href="${u}" target="_blank" rel="noopener">${l}</a>`).join(" · ")}</div>`:""}
+  <div class="ctl">${st.end?`<button class="btn pri" id="cend" type="button">Fermer le voyage</button>`:`<button class="btn" id="cprev" type="button" aria-label="Étape précédente">◀</button><button class="btn" id="cplay" type="button">${playing?"Pause":"Lecture"}</button><button class="btn" id="cnext" type="button" aria-label="Étape suivante">▶</button><button class="btn" id="cend" type="button">Passer le voyage</button>`}</div>`;
+ const b=id=>cap.querySelector(id);
+ if(b("#cprev")) b("#cprev").onclick=()=>go(cur-1);
+ if(b("#cnext")) b("#cnext").onclick=()=>go(cur+1);
+ if(b("#cplay")) b("#cplay").onclick=()=>{ playing=!playing; stepT0=performance.now(); b("#cplay").textContent=playing?"Pause":"Lecture"; };
+ b("#cend").onclick=endTour;
+}
+function startTour(){ playing=!RM; $("#hint").hidden=true; go(0); }
+function endTour(){ playing=false; cur=-1; shown=[]; cap.hidden=true; auto=true; $("#hint").hidden=false; try{ localStorage.setItem("atlas-voyage-vu","1"); }catch(e){} }
+$("#replay").onclick=()=>{ if(!done){ seen=true; land_(); } startTour(); stage.scrollIntoView({behavior:RM?"auto":"smooth",block:"start"}); };
+document.addEventListener("keydown",e=>{ if(cur<0) return; if(e.key==="ArrowRight") go(cur+1); else if(e.key==="ArrowLeft") go(cur-1); else if(e.key==="Escape") endTour(); });
+document.querySelectorAll(".cc").forEach(c=>{ const ct=CONT[c.dataset.k];
+ const on=()=>{ if(cur>=0||opening) return; auto=false; flyTo(ct.c,1100); }, off=()=>{ if(cur<0&&!opening) auto=true; };
+ c.addEventListener("mouseenter",on); c.addEventListener("focus",on); c.addEventListener("mouseleave",off); c.addEventListener("blur",off);
+ if(c.classList.contains("soon")) c.addEventListener("click",()=>{ stage.scrollIntoView({behavior:RM?"auto":"smooth",block:"nearest"}); openCont(c.dataset.k); }); });
+
+/* ---------- ouverture : défilement en perspective devant le globe, puis le texte rejoint la colonne ---------- */
+const insp=$("#insp"), crawl=$("#crawl"), tilt=$("#tilt"), skipB=$("#skip");
+insp.textContent=INSP; $("#crawlTxt").textContent=INSP;
+let seen=false; try{ seen=!!localStorage.getItem("atlas-voyage-vu"); }catch(e){}
+let crawlAnim=null, done=false;
+function land_(){ // fin du défilement : le texte se pose dans la colonne
+ if(done) return; done=true; skipB.hidden=true; if(crawlAnim) crawlAnim.cancel();
+ insp.hidden=false; $("#wait").hidden=true;
+ const a=stage.getBoundingClientRect(), b=insp.getBoundingClientRect();
+ const dm=$("#dim"); if(!RM){ crawl.animate([{opacity:1},{opacity:0}],{duration:600,fill:"forwards"}).onfinish=()=>{ crawl.hidden=true; }; dm.animate([{opacity:1},{opacity:0}],{duration:900,fill:"forwards"}).onfinish=()=>{ dm.hidden=true; };
+  const s=Math.min(1,a.width*.8/b.width);
+  insp.animate([{transform:`translate(${a.left+a.width*.12-b.left}px,${a.top+a.height*.3-b.top}px) scale(${s})`,opacity:0},{opacity:1,offset:.35},{transform:"none",opacity:1}],{duration:1300,easing:"cubic-bezier(.2,.7,.2,1)"});
+ } else { crawl.hidden=true; dm.hidden=true; }
+ $("#hint").hidden=false;
+ if(!seen) setTimeout(startTour,RM?0:1500);
+}
+function intro(){
+ if(RM){ land_(); return; }
+ insp.hidden=true; $("#wait").hidden=false; insp.style.transformOrigin="0 0"; crawl.hidden=false; $("#dim").hidden=false; skipB.hidden=false;
+ const h=stage.getBoundingClientRect().height, th=tilt.offsetHeight, dist=h+th;
+ const dur=dist/24*1000; // ≈ 24 px/s : vitesse de lecture confortable
+ crawlAnim=tilt.animate([{transform:"translateY(0)"},{transform:`translateY(${-dist}px)`}],{duration:dur,easing:"linear",fill:"forwards"});
+ crawlAnim.onfinish=land_;
+}
+skipB.onclick=land_;
+
+window.addEventListener("resize",fit); fit();
+requestAnimationFrame(t=>{ last=t; frame(t); });
+intro();
+})();
+</script>

@@ -1,0 +1,47 @@
+{
+ "cle": "afrique",
+ "dossier": "src",
+ "sortie": "afrique.html",
+ "nom": "Afrique",
+ "titre": "Royaumes et empires d'Afrique",
+ "h1": "Royaumes et empires d'Afrique, de l'an 1000 à aujourd'hui",
+ "aria": "Carte de l'Afrique et de ses entités politiques pour l'année choisie",
+ "vitesses": [
+  3,
+  6,
+  14
+ ],
+ "sous_dossier": "",
+ "fichiers": [
+  "data.js",
+  "data2.js",
+  "data3.js",
+  "data4.js",
+  "data5.js",
+  "intro_data.js",
+  "intro_desc.js",
+  "d13_arrows.js",
+  "d14_maj.js"
+ ],
+ "extraire": [
+  {
+   "fichier": "gloss.js",
+   "noms": [
+    "GLP",
+    "GLX",
+    "PNOW",
+    "NOWN"
+   ]
+  }
+ ],
+ "stubs": {},
+ "tours": "tours_af.json",
+ "geo": {
+  "decoderR": false,
+  "auto": false,
+  "proj": "{\"s\":788.7255607823859,\"t\":[462.16965930087923,507.9492138438089]}"
+ },
+ "adaptateur": "afrique.js",
+ "cfg": {},
+ "_aide": "Configuration de construction de la carte (moteur/build.py). fichiers : données, dans l'ordre de chargement ; stubs : contenu de repli si un fichier manque ; cfg : options du moteur fusionnées dans CFG (voir refonte/ENGINE_NOTES.md)."
+}

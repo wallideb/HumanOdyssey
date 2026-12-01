@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Kit de l'atlas — démonstration</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap">
+<link rel="stylesheet" href="atlas-kit.css">
+<style>
+/* Habillage propre à la démonstration (préfixe d-) : fonds de carte et d'espace, placement des composants. */
+html,body{margin:0}
+body{background:var(--ak-bg)}
+:root,[data-theme="light"]{--d-sea:#c9d8d6;--d-land:#ebe4d3;--d-coast:#b3a88f;--d-grat:rgba(60,90,95,.13)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--d-sea:#0a2138;--d-land:#222a2c;--d-coast:#465052;--d-grat:rgba(242,234,214,.06)}}
+[data-theme="dark"]{--d-sea:#0a2138;--d-land:#222a2c;--d-coast:#465052;--d-grat:rgba(242,234,214,.06)}
+.d-map{position:absolute;inset:0;width:100%;height:100%;background:var(--d-sea)}
+#d-fond .l{fill:var(--d-land);stroke:var(--d-coast);stroke-width:1}
+#d-fond .g{fill:none;stroke:var(--d-grat);stroke-width:1}
+#d-fond .t{stroke:var(--ak-panel);stroke-width:1.2;fill-opacity:.82}
+#d-fond .sel{stroke:var(--ak-gold);stroke-width:3;fill-opacity:.95}
+.d-top{position:absolute;z-index:20;left:12px;top:12px}
+.d-tools{position:absolute;z-index:7;right:12px;top:12px;display:flex;gap:8px;align-items:center}
+.d-clock{position:absolute;z-index:4;left:50%;top:14px;transform:translateX(-50%);white-space:nowrap}
+.d-card{position:absolute;z-index:7;left:78px;top:128px;max-height:calc(100% - 270px)}
+.d-tipA{left:44%;top:63%}
+.d-leg{position:absolute;z-index:4;left:78px;bottom:124px;display:flex;gap:6px;flex-wrap:wrap}
+.d-stage{--ak-side-top:68px;--ak-side-bottom:122px}
+/* Espace */
+.d-space{background:radial-gradient(1px 1px at 12% 22%,#fff8 50%,#0000 51%),radial-gradient(1px 1px at 31% 71%,#fff6 50%,#0000 51%),radial-gradient(1.5px 1.5px at 58% 12%,#fff9 50%,#0000 51%),radial-gradient(1px 1px at 44% 40%,#fff5 50%,#0000 51%),radial-gradient(1px 1px at 8% 84%,#fff7 50%,#0000 51%),radial-gradient(1.5px 1.5px at 92% 8%,#fff6 50%,#0000 51%),radial-gradient(1px 1px at 22% 48%,#fff4 50%,#0000 51%),var(--ak-space)}
+.d-globe{position:absolute;right:-9vh;top:50%;width:112vh;height:112vh;transform:translateY(-50%);border-radius:50%;
+ background:radial-gradient(circle at 30% 34%,#0000 38%,rgba(5,7,13,.5) 62%,rgba(5,7,13,.94) 80%),url(../terre/terre_2048.jpg) 64% 50%/auto 100%;
+ box-shadow:0 0 0 1px rgba(140,190,255,.12),0 0 90px -6px rgba(110,170,255,.3),inset 0 0 70px rgba(5,7,13,.6)}
+.d-title{position:absolute;z-index:3;left:clamp(20px,6vw,96px);top:50%;transform:translateY(-58%);width:min(560px,calc(100% - 40px));display:grid;gap:18px}
+.d-title .ak-lead{color:var(--ak-muted);max-width:30em}
+.d-row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.d-acts{display:flex;flex-wrap:wrap;gap:6px}
+.d-card2{position:absolute;z-index:7;right:28px;top:84px;width:372px}
+/* Planche */
+.d-sheet{display:grid;grid-template-columns:1fr 1fr}
+.d-half{position:relative;padding:40px clamp(16px,3vw,44px) 56px;overflow:hidden;isolation:isolate}
+.d-half>.d-map,.d-half>.d-bg{z-index:-1}
+.d-bg{position:absolute;inset:0;background:url(../terre/terre_2048.jpg) 52% 30%/auto 240%;filter:brightness(.55) saturate(.9)}
+.d-half h2{margin:0 0 4px}
+.d-half>p{margin:0 0 22px;color:var(--ak-muted);max-width:44em}
+.d-box{padding:18px 18px 20px;margin-bottom:14px}
+.d-box>.ak-label{margin-bottom:12px}
+.d-icons{display:grid;grid-template-columns:repeat(auto-fill,minmax(40px,1fr));gap:4px}
+.d-icons span{display:grid;place-items:center;height:40px;border-radius:9px}
+.d-icons span:hover{background:var(--ak-hover)}
+.d-phone{position:relative;height:430px;border-radius:14px;overflow:hidden;border:1px solid var(--ak-line)}
+.d-static{position:static!important;transform:none!important}
+.d-clockbox{display:grid;place-items:center;padding:26px 0 18px;isolation:isolate}
+@media (max-width:1100px){.d-sheet{grid-template-columns:1fr}.d-card2{display:none}}
+@media (max-width:720px){
+ .d-tools .ak-seg{display:none}
+ .d-clock{top:66px}
+ .d-card{left:8px;right:8px;top:auto;bottom:198px;max-height:54%}
+ .d-stage{--ak-dock-bottom:134px}
+ .d-leg,.d-tipA,.d-stage .ak-side{display:none}
+ .d-globe{right:-56vw;top:24%;width:150vw;height:150vw}
+ .d-space::after{content:"";position:absolute;inset:38% 0 0;background:linear-gradient(#0000,var(--ak-space) 34%)}
+ .d-space>.ak-frise,.d-title{z-index:6}
+ .d-title{top:auto;bottom:150px;transform:none;gap:13px}
+ .d-acts{display:none}
+}
+</style>
+</head>
+<body class="ak">
+<!--FOND--><svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="d-fond" viewBox="0 0 1600 1000"><path class="g" d="M-30,-6L-27,-10L-9,-30M-30,400L-13,360L12,309L37,258L64,208L93,158L122,110L153,62L185,15L218,-30M90,1030L93,989L106,882L124,775L146,669L172,562L203,457L239,353L278,250L321,149L368,50L410,-30M375,1030L381,943L391,838L404,732L420,626L438,521L459,415L482,310L508,206L536,104L567,2L578,-30M665,1030L669,868L678,658L690,446L706,235L725,27L731,-30M955,1030L950,867L939,657L925,445L907,234L886,26L879,-30M1244,1030L1238,940L1227,835L1213,729L1197,623L1178,517L1156,412L1132,307L1105,204L1075,101L1043,0L1033,-30M1529,1030L1525,984L1512,877L1494,770L1471,663L1444,557L1412,452L1376,347L1335,245L1291,144L1242,45L1202,-30M1630,361L1626,352L1601,301L1575,250L1548,200L1519,151L1489,103L1457,55L1425,8L1396,-30M1630,-25L1626,-30M-30,952L3,963L48,976L93,989L139,1001L185,1012L232,1022L273,1030M1327,1030L1340,1028L1387,1018L1433,1007L1479,996L1525,984L1570,971L1615,957L1630,952M-30,642L-28,643L13,660L54,676L96,690L138,704L180,717L223,729L267,740L311,750L355,759L400,767L444,775L489,781L535,787L580,792L626,796L672,798L717,800L763,802L809,802L855,801L901,800L947,797L992,794L1038,790L1083,785L1129,779L1174,772L1218,764L1263,756L1307,746L1350,736L1394,724L1437,712L1479,699L1521,684L1563,669L1603,653L1630,642M-30,306L-29,306L3,326L37,344L71,362L106,378L142,394L178,408L215,422L252,435L290,447L328,458L366,468L405,477L445,485L484,493L524,499L564,505L605,510L645,514L686,517L727,519L767,520L808,520L849,519L890,518L930,515L971,512L1011,508L1052,503L1092,497L1132,490L1171,482L1210,474L1249,464L1288,454L1326,442L1363,430L1400,417L1437,403L1473,388L1508,372L1543,355L1577,337L1610,318L1630,306M36,-30L56,-12L79,7L103,26L127,44L153,62L179,78L207,94L234,109L263,123L292,136L321,149L351,160L382,171L413,181L444,190L476,199L508,206L541,213L573,219L606,224L639,229L673,232L706,235L740,237L773,238L807,238L840,237L874,236L907,234L941,231L974,227L1007,222L1040,217L1072,211L1105,204L1137,196L1168,187L1200,177L1230,167L1261,156L1291,144L1320,131L1349,117L1377,103L1404,88L1431,72L1457,55L1483,37L1507,19L1531,0L1553,-20L1564,-30"/><path class="l" d="M754,363L758,377L772,381L783,390L804,394L828,389L829,384L826,371L828,351L816,345L820,332L810,331L813,315L827,320L839,313L828,302L824,292L813,297L812,310L807,298L806,294L810,286L807,279L791,273L785,256L777,251L777,245L790,247L791,233L802,230L814,233L816,215L814,203L801,204L789,200L774,208L762,211L756,222L743,225L728,244L739,262L737,274L752,297L759,307L766,321L772,322L777,327L765,328L762,343L759,349L754,353ZM5,1030L-1,1020L-12,1001L-21,977L-20,971L-15,966L-9,954L-4,940L-7,936L2,917L7,903L1,888L-6,882L-8,872L-12,868L-11,862L-30,863L-30,188L-30,188L-24,184L-14,176L-5,182L-3,194L9,201L19,213L24,216L41,214L56,219L68,216L82,217L105,226L126,236L131,242L147,241L161,247L164,254L173,257L191,256L199,263L194,272L208,270L208,274L197,280L194,288L196,295L188,310L175,315L174,326L181,329L181,340L185,345L199,358L206,358L216,366L232,381L234,400L246,408L264,423L277,438L286,435L296,429L296,413L304,406L317,400L328,401L347,410L350,420L355,422L359,426L374,432L376,439L396,444L410,452L424,461L431,466L444,462L452,458L466,459L476,464L479,474L484,468L495,475L508,478L516,475L522,469L521,468L526,460L532,446L535,442L535,442L543,427L553,415L553,414L554,400L559,393L555,383L562,377L552,378L541,371L528,380L505,378L496,366L480,362L475,369L464,370L452,357L436,353L433,333L425,320L436,307L429,296L449,282L471,287L480,274L506,282L525,273L542,271L565,274L587,291L606,301L623,301L634,304L652,296L655,288L653,275L646,267L639,264L635,258L620,240L606,231L596,218L606,217L620,203L614,194L634,189L634,185L622,187L612,187L602,191L590,191L578,196L576,206L576,207L581,213L595,214L591,220L576,221L556,228L550,223L554,215L541,207L544,204L558,200L557,198L555,195L537,187L538,180L525,179L518,189L504,200L503,205L496,207L493,205L483,226L474,232L466,244L467,255L467,263L477,272L473,276L457,273L450,277L435,284L433,274L435,271L427,268L420,264L402,265L408,278L401,279L393,277L389,265L385,268L385,280L389,291L382,293L387,304L393,311L390,322L378,313L380,324L370,323L371,341L361,339L352,327L351,311L353,298L350,288L347,275L348,270L346,268L347,263L342,255L344,246L350,234L354,229L352,225L350,223L349,216L345,210L335,199L331,190L322,180L317,163L320,163L318,153L321,147L314,141L307,147L306,140L310,134L310,134L313,133L305,126L293,129L289,138L285,142L285,153L292,167L292,184L299,204L309,208L310,213L305,215L314,226L322,235L329,248L329,252L324,258L320,247L310,240L300,249L307,260L302,269L296,268L283,281L276,280L279,274L285,266L290,263L289,250L288,240L284,235L283,226L276,219L274,210L265,205L259,193L253,176L250,162L255,143L250,138L244,128L238,128L226,132L221,131L205,136L185,119L166,115L158,125L153,135L136,141L119,135L114,141L101,146L89,157L87,170L76,174L67,184L56,182L40,190L25,180L14,172L3,174L-6,177L-10,172L-11,163L-8,151L-16,140L-23,141L-28,134L-30,134L-30,127L-30,127L-24,120L-17,109L-21,103L-19,95L-10,84L-2,82L4,75L13,67L18,60L21,52L25,46L34,35L36,25L58,24L68,37L81,47L90,58L99,63L115,75L128,69L152,37L155,12L154,-1L144,-18L152,-30L154,-30L154,-30L167,-25L180,-10L190,-30L191,-30L191,-30L194,-17L225,-15L238,-27L248,-25L258,-23L266,-25L273,-30L361,-30L361,-30L359,-27L371,-26L379,-28L386,-16L388,-8L397,-11L417,-12L432,-13L441,-6L439,-1L449,3L455,-4L471,-5L476,-20L480,-30L505,-30L505,-30L505,-30L513,-28L514,-30L1630,-30L1630,687L1629,683L1620,675L1609,655L1599,632L1588,619L1580,633L1565,653L1555,655L1544,655L1544,629L1535,612L1517,595L1517,588L1507,589L1491,578L1484,570L1480,560L1474,552L1465,544L1450,548L1454,556L1451,568L1444,566L1442,571L1437,570L1430,571L1430,578L1419,582L1400,592L1404,606L1398,620L1377,639L1363,667L1353,682L1338,699L1340,708L1332,714L1318,725L1310,728L1307,743L1314,767L1318,782L1313,802L1317,834L1308,837L1301,853L1308,858L1292,867L1287,881L1280,888L1261,873L1250,849L1240,831L1233,823L1221,807L1214,784L1209,773L1190,750L1178,715L1169,692L1166,669L1160,652L1137,668L1124,667L1099,648L1106,640L1100,633L1078,620L1065,617L1058,604L1044,591L1013,598L986,602L962,606L930,603L911,600L892,598L884,575L875,572L863,576L846,586L825,580L808,566L792,560L781,542L769,517L760,520L750,513L744,521L734,519L737,528L736,532L741,546L747,563L755,567L758,574L769,582L770,590L768,596L770,603L775,608L777,614L780,619L779,605L783,595L788,593L793,599L793,610L790,621L793,628L796,628L796,633L810,630L824,630L835,630L846,617L859,605L869,593L874,587L876,588L875,596L872,599L875,614L883,627L893,633L906,635L916,638L925,648L930,654L936,656L936,660L931,672L928,678L921,684L915,697L907,697L903,701L901,711L904,723L902,726L894,726L883,733L881,743L877,747L866,747L859,752L859,759L851,765L841,763L829,770L820,771L807,776L803,784L803,791L785,799L755,807L739,820L731,821L725,819L714,827L702,830L687,830L682,831L678,836L673,837L670,841L661,840L655,843L642,841L637,830L638,820L636,814L633,800L628,792L632,791L630,782L633,779L632,771L630,763L625,756L624,749L615,741L607,725L603,709L592,695L584,691L574,672L573,659L575,648L567,626L560,618L551,613L547,601L548,597L545,587L541,582L536,567L528,550L521,536L513,535L517,525L519,519L522,511L522,509L516,515L510,529L505,538L500,541L496,534L490,524L483,495L481,497L484,518L491,538L499,570L504,581L508,592L520,615L516,618L515,630L533,650L536,654L540,673L536,676L536,696L540,719L547,725L556,733L564,755L568,773L577,783L601,803L611,815L620,826L626,833L634,839L638,845L638,853L627,857L634,862L640,866L644,874L652,882L661,883L679,879L699,878L716,873L725,872L732,869L743,868L749,868L758,865L767,864L776,857L783,857L784,863L782,873L782,883L778,890L773,910L763,930L751,954L735,980L718,1001L695,1025L688,1030L5,1030ZM1630,874L1609,859L1606,850L1617,847L1630,844L1630,874ZM226,158L238,155L232,171L221,182L217,176L221,163ZM410,374L407,379L386,375L386,372L370,364L375,357L381,365L392,367L403,371L402,374ZM1359,880L1359,900L1352,907L1336,915L1326,902L1319,875L1324,843L1338,851L1348,862ZM266,271L276,273L266,286L266,292L259,301L252,290L246,285L231,268L237,260L251,268ZM211,188L219,185L221,202L208,224L203,221L195,224L192,217L202,195L204,184ZM505,397L506,397L509,393L520,395L535,392L523,398L524,402L524,404L507,408L500,405L498,397Z"/><path class="t" fill="#8f9bb0" d="M1226,82L1222,97L1214,102L1221,120L1218,130L1192,133L1196,168L1191,174L1168,188L1191,217L1183,224L1188,234L1179,234L1170,229L1150,232L1128,237L1124,241L1103,237L1096,243L1097,254L1073,252L1065,256L1064,265L1056,270L1041,286L1037,300L1032,301L1027,293L1009,295L1003,280L997,281L995,262L976,251L953,255L937,259L923,244L911,238L889,226L886,224L853,237L856,306L849,307L839,293L829,288L813,292L807,298L806,294L810,286L807,279L791,273L785,256L777,251L777,245L790,247L791,233L802,230L814,233L816,215L814,203L801,204L789,200L774,208L762,211L755,208L757,199L749,186L740,186L730,173L738,159L735,155L746,135L758,147L760,133L785,113L804,113L831,125L845,133L858,124L877,123L893,131L896,125L913,125L915,116L894,105L904,95L902,90L912,84L902,72L907,66L947,54L952,49L978,38L986,29L1006,29L1014,47L1024,40L1040,43L1042,53L1052,50L1074,26L1072,33L1090,43L1131,81L1134,70L1153,75L1167,65L1175,66L1184,75L1193,75L1202,81L1215,73Z"/><path class="t" fill="#c9a24a" d="M-30,540L-29,541L-30,543L-30,540ZM-30,554L-15,559L-29,603L-30,604L-30,554Z"/><path class="t" fill="#a34a3c" d="M1630,661L1620,654L1614,646L1619,641L1620,621L1610,612L1595,602L1583,589L1588,582L1589,559L1600,553L1606,541L1613,532L1622,535L1627,546L1630,545L1630,661Z"/><path class="t" fill="#c98d5e" d="M1518,405L1522,411L1519,417L1524,428L1512,429L1498,450L1502,461L1500,480L1502,489L1500,508L1487,508L1492,528L1491,535L1495,543L1488,550L1471,524L1467,525L1468,538L1456,532L1458,519L1465,515L1467,497L1457,497L1443,503L1427,505L1422,493L1414,494L1400,491L1398,505L1412,511L1404,522L1403,530L1414,531L1414,544L1424,556L1430,571L1430,578L1419,582L1400,592L1404,606L1398,620L1377,639L1363,667L1353,682L1338,699L1340,708L1332,714L1318,725L1310,728L1307,743L1314,767L1318,782L1313,802L1317,834L1308,837L1301,853L1308,858L1292,867L1287,881L1280,888L1261,873L1250,849L1240,831L1233,823L1221,807L1214,784L1209,773L1190,750L1178,715L1169,692L1166,669L1160,652L1137,668L1124,667L1099,648L1106,640L1100,633L1078,620L1088,606L1125,600L1119,585L1108,577L1105,562L1092,556L1108,533L1127,531L1140,509L1147,488L1158,466L1155,452L1166,439L1152,432L1144,421L1135,405L1141,396L1164,395L1180,389L1191,370L1212,388L1214,403L1223,411L1225,421L1213,421L1223,441L1241,449L1265,456L1258,467L1256,486L1273,489L1290,494L1313,499L1335,495L1347,502L1359,500L1379,498L1392,494L1392,486L1386,475L1385,466L1393,459L1399,473L1400,477L1416,479L1425,473L1438,469L1450,464L1447,452L1439,449L1451,442L1459,422L1472,404L1485,403L1493,391L1504,399L1502,409Z"/><path class="t" fill="#7d9a6b" d="M744,521L735,510L735,500L730,500L733,487L726,472L707,461L697,442L702,428L710,422L709,411L700,404L691,381L684,366L688,360L685,338L695,334L697,341L704,350L714,353L719,353L737,340L743,339L747,344L741,353L750,363L754,363L758,377L772,381L783,390L804,394L828,389L829,384L842,380L852,369L862,369L869,366L879,367L896,375L908,377L927,392L938,392L941,408L937,432L934,446L941,448L935,459L941,473L943,485L956,487L958,499L945,518L954,527L961,538L978,545L980,561L988,563L990,572L967,584L962,606L930,603L911,600L892,598L884,575L875,572L863,576L846,586L825,580L808,566L792,560L781,542L769,517L760,520L750,513Z"/><path class="t sel" fill="#a34a3c" d="M691,381L684,384L679,379L662,375L655,377L638,379L630,378L612,383L600,381L592,377L575,380L571,375L568,386L564,389L559,393L555,383L562,377L552,378L541,371L528,380L505,378L496,366L480,362L475,369L464,370L452,357L436,353L433,333L425,320L436,307L429,296L449,282L471,287L480,274L506,282L525,273L542,271L565,274L587,291L606,301L623,301L634,304L652,296L667,296L680,306L682,313L680,322L690,328L695,334L685,338L688,360L684,366ZM441,252L456,250L467,255L467,263L477,272L473,276L457,273L450,277L435,284L433,274L435,271L439,269L446,259Z"/><path class="t" fill="#8aa58f" d="M-16,140L-13,134L-5,130L0,127L-1,119L10,110L13,97L18,99L24,91L28,90L37,77L45,76L48,65L43,60L39,61L34,56L37,46L31,45L25,46L34,35L36,25L58,24L68,37L81,47L90,58L99,63L115,75L115,85L130,105L136,104L144,119L158,125L153,135L136,141L119,135L114,141L101,146L89,157L87,170L76,174L67,184L56,182L40,190L25,180L14,172L3,174L-6,177L-10,172L-11,163L-8,151Z"/><path class="t" fill="#b7a070" d="M1630,480L1624,486L1630,498L1630,508L1630,508L1626,509L1623,506L1620,498L1611,509L1603,508L1589,507L1588,489L1577,490L1567,474L1553,484L1547,461L1555,439L1549,424L1543,410L1535,408L1526,400L1518,405L1502,409L1504,399L1493,391L1485,403L1472,404L1459,422L1451,442L1439,449L1431,446L1423,449L1411,448L1404,456L1399,473L1393,459L1385,466L1366,470L1348,472L1333,467L1320,467L1312,460L1303,460L1284,452L1270,450L1265,456L1241,449L1223,441L1213,421L1225,421L1223,411L1214,403L1212,388L1191,370L1165,368L1157,355L1144,348L1140,344L1136,334L1134,326L1125,324L1120,327L1113,310L1116,305L1113,301L1124,290L1133,284L1148,283L1150,270L1167,263L1169,255L1187,239L1188,234L1188,234L1183,224L1191,217L1168,188L1191,174L1196,168L1192,133L1218,130L1221,120L1214,102L1222,97L1226,82L1229,78L1238,90L1252,95L1271,95L1286,106L1292,128L1299,134L1315,131L1332,126L1351,130L1359,129L1373,142L1386,149L1398,142L1424,134L1438,123L1450,119L1473,119L1487,111L1495,113L1502,95L1515,78L1530,66L1537,51L1538,36L1540,25L1535,21L1527,17L1523,3L1530,0L1542,-5L1544,-21L1548,-30L1630,-30Z"/><path class="t" fill="#c9a24a" d="M536,654L468,644L402,633L334,618L348,549L363,482L362,466L369,455L368,447L376,439L396,444L410,452L424,461L431,466L444,462L452,458L466,459L476,464L479,474L484,468L495,475L508,478L516,475L521,503L522,509L516,515L510,529L505,538L500,541L496,534L490,524L483,495L481,497L484,518L491,538L499,570L504,581L508,592L520,615L516,618L515,630L533,650Z"/><path class="t" fill="#9a7fa0" d="M720,931L665,984L640,984L622,996L610,995L605,1000L591,999L584,993L566,999L560,1006L547,1004L543,1001L539,1001L533,1000L509,982L496,981L490,974L490,963L481,959L471,938L463,932L460,924L451,914L440,911L447,901L457,902L460,897L461,880L468,861L478,857L480,850L489,837L501,829L510,811L514,796L535,802L542,789L552,798L563,795L568,799L580,801L596,810L600,817L608,823L615,835L621,841L614,849L607,857L608,863L608,868L619,869L623,868L627,872L623,878L629,889L636,898L643,905L704,930Z"/></symbol></svg>
+
+<!-- ============ 1. Scène « carte » (thème de la page : clair ou sombre) ============ -->
+<section class="ak-stage d-stage ak-mode-essentiel" id="carte" aria-label="Démonstration : carte">
+ <svg class="d-map" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#d-fond"/></svg>
+ <div class="d-top" id="menu1"></div>
+ <div class="ak-clock d-clock"><span class="ak-clock__era">Ming, Timourides, empires de la poudre</span><output class="ak-clock__year">1453</output></div>
+ <div class="d-tools">
+  <div class="ak-seg ak-glass" role="radiogroup" aria-label="Niveau de détail" id="seg">
+   <button role="radio" aria-checked="true" data-value="essentiel"><span data-ak-icon="essentiel" data-ak-size="18"></span>Essentiel</button>
+   <button role="radio" aria-checked="false" data-value="complet"><span data-ak-icon="complet" data-ak-size="18"></span>Complet</button>
+  </div>
+  <button class="ak-btn ak-btn--icon ak-glass" id="theme" aria-label="Changer de thème" data-ak-tip="Thème clair ou sombre" data-ak-tip-pos="bottom"><span data-ak-icon="theme"></span></button>
+ </div>
+ <nav class="ak-dock ak-glass" aria-label="Outils de la carte">
+  <button class="ak-btn" aria-label="Centre d'exploration" data-ak-tip="Centre d'exploration" data-ak-tip-pos="right"><span data-ak-icon="globe"></span></button>
+  <button class="ak-btn" aria-label="Visites guidées" data-ak-tip="Visites guidées" data-ak-tip-pos="right"><span data-ak-icon="visite"></span></button>
+  <button class="ak-btn" aria-pressed="true" aria-label="Deux mondes" data-ak-tip="Deux mondes" data-ak-tip-pos="right"><span data-ak-icon="deux-mondes"></span></button>
+  <button class="ak-btn" aria-label="Langues" data-ak-tip="Langues" data-ak-tip-pos="right"><span data-ak-icon="langues"></span></button>
+  <button class="ak-btn" aria-label="Calques" data-ak-tip="Calques" data-ak-tip-pos="right"><span data-ak-icon="calques"></span></button>
+  <hr>
+  <button class="ak-btn" aria-label="Rechercher" data-ak-tip="Rechercher" data-ak-tip-pos="right"><span data-ak-icon="recherche"></span></button>
+ </nav>
+ <article class="ak-card ak-glass ak-glass--strong d-card">
+  <figure class="ak-card__img"><img src="../terre/apercu.jpg" alt="Image de remplacement : la Terre vue de l'espace" loading="lazy" onerror="this.closest('figure').remove()">
+   <figcaption>Image de remplacement : <a href="https://www.naturalearthdata.com/" target="_blank" rel="noopener">Natural Earth</a>, domaine public</figcaption></figure>
+  <div class="ak-card__body ak-scroll">
+   <p class="ak-card__date">29 mai 1453</p>
+   <h3 class="ak-card__title">Prise de Constantinople</h3>
+   <p class="ak-card__text">Après un siège de près de deux mois, l'armée du sultan ottoman Mehmed II prend Constantinople. L'Empire byzantin disparaît ; la ville devient la capitale ottomane.</p>
+   <div class="ak-card__actions"><button class="ak-btn ak-btn--pri" id="continuer">Continuer</button><button class="ak-btn">Voir la fiche</button><button class="ak-btn ak-btn--icon ak-btn--ghost" aria-label="Copier le lien" data-ak-tip="Copier le lien" id="copier"><span data-ak-icon="lien"></span></button></div>
+  </div>
+  <div class="ak-card__bar"><i style="width:38%"></i></div>
+ </article>
+ <div class="ak-tip d-tipA"><b>Sultanat mamelouk</b><span>1250 – 1517, capitale Le Caire</span></div>
+ <div class="d-leg"><span class="ak-chip ak-chip--a ak-glass"><i></i>Pouvoirs locaux</span><span class="ak-chip ak-chip--b ak-glass"><i></i>Empires extérieurs</span><span class="ak-chip ak-chip--x ak-glass"><i></i>Rencontre</span></div>
+ <aside class="ak-side ak-glass ak-glass--strong is-open" aria-label="Fiche">
+  <header class="ak-fiche__head"><span class="ak-fiche__flag" style="--c:#a34a3c"></span>
+   <div><h2 class="ak-fiche__name">Empire ottoman</h2><p class="ak-fiche__dates">vers 1299 – 1922</p></div>
+   <button class="ak-btn ak-btn--icon ak-btn--ghost" aria-label="Fermer la fiche"><span data-ak-icon="fermer"></span></button></header>
+  <div class="ak-side__body ak-scroll">
+   <p class="ak-fiche__lead">Né en Anatolie vers 1299, l'État ottoman s'étend sur les Balkans puis prend Constantinople en 1453. Il disparaît en 1922.</p>
+   <dl class="ak-facts"><div><dt>Capitale</dt><dd>Constantinople à partir de 1453</dd></div><div><dt>Fondateur</dt><dd>Osman I<sup>er</sup></dd></div></dl>
+   <details class="ak-fold" open><summary>En 1453</summary><p>Le sultan Mehmed II règne depuis 1451. La prise de Constantinople met fin à l'Empire byzantin.</p></details>
+   <details class="ak-fold"><summary>Voisins et rivaux</summary><p>Contenu de démonstration.</p></details>
+   <details class="ak-fold"><summary>Langues</summary><p>Contenu de démonstration.</p></details>
+   <div class="ak-sources">Sources : <a href="https://fr.wikipedia.org/wiki/Empire_ottoman" target="_blank" rel="noopener">Empire ottoman</a>, <a href="https://fr.wikipedia.org/wiki/Chute_de_Constantinople" target="_blank" rel="noopener">Chute de Constantinople</a> (Wikipédia)</div>
+  </div>
+ </aside>
+ <div class="ak-frise ak-glass" id="frise1"></div>
+</section>
+
+<!-- ============ 2. Scène « espace » (films et accueil : toujours sombre) ============ -->
+<section class="ak-stage ak-scene d-space" id="espace" aria-label="Démonstration : espace">
+ <div class="d-globe" aria-hidden="true"></div>
+ <div class="d-top" id="menu2"></div>
+ <div class="d-tools">
+  <button class="ak-btn ak-btn--icon ak-glass" aria-label="Couper le son" data-ak-tip="Couper le son" data-ak-tip-pos="bottom"><span data-ak-icon="son"></span></button>
+  <button class="ak-btn ak-btn--icon ak-glass" aria-label="Plein écran" data-ak-tip="Plein écran" data-ak-tip-pos="bottom"><span data-ak-icon="plein-ecran"></span></button>
+ </div>
+ <div class="d-title">
+  <p class="ak-label">Film en huit actes</p>
+  <h1 class="ak-display">Le monde antique</h1>
+  <p class="ak-lead">De l'écriture à 476 : les premières cités, les premiers empires, et ce qu'ils deviennent.</p>
+  <div class="d-row"><button class="ak-btn ak-btn--pri ak-btn--lg"><span data-ak-icon="lecture"></span>Commencer</button><button class="ak-btn ak-btn--lg ak-glass"><span data-ak-icon="reprise"></span>Reprendre à l'acte IV</button></div>
+  <div class="d-acts" id="actes"></div>
+ </div>
+ <article class="ak-card ak-card--turn ak-glass ak-glass--strong d-card2">
+  <div class="ak-card__body">
+   <p class="ak-card__date">Tournant, vers 3300 – 3200 av. J.-C.</p>
+   <h3 class="ak-card__title">Naissance de l'écriture</h3>
+   <p class="ak-card__text">Entre le Tigre et l'Euphrate, des cités grandissent. Pour tenir les comptes du grain, du bétail et des rations, on trace des signes sur l'argile.</p>
+   <div class="ak-card__actions"><button class="ak-btn ak-btn--pri">Continuer</button><button class="ak-btn">En savoir plus</button></div>
+  </div>
+ </article>
+ <div class="ak-frise ak-glass" id="frise2"></div>
+</section>
+
+<!-- ============ 3. Planche des composants, en clair sur carte et en sombre sur espace ============ -->
+<section class="d-sheet" id="planche" aria-label="Planche des composants">
+ <div class="d-half" data-theme="light" id="pl-clair"></div>
+ <div class="d-half ak-scene" id="pl-sombre"></div>
+</section>
+
+<script src="atlas-icons.js"></script>
+<script src="atlas-menu.js"></script>
+<script>
+const $=s=>document.querySelector(s);
+/* Frise : ères réelles de la carte d'Asie, actes réels du film ; graduations de démonstration. */
+const ERES=[[1000,1206,"Royaumes, califats et Song"],[1206,1368,"Empire mongol"],[1368,1600,"Ming, Timourides, empires de la poudre"],[1600,1800,"Qing, Moghols, compagnies européennes"],[1800,1914,"Impérialismes"],[1914,1945,"Guerres et révolutions"],[1945,1991,"Décolonisation et guerre froide"],[1991,2027,"Asie contemporaine"]];
+const ACTES=["Les premières écritures","Les premiers empires","L'âge du bronze et son effondrement","Le fer, l'alphabet et les empires","Perses, Grecs et royaumes combattants","Hellénismes, Maurya et Qin","Quatre empires d'Eurasie","Recompositions"];
+const ROM=["I","II","III","IV","V","VI","VII","VIII"];
+function frise(el,segs,p,ici,bornes,vitesse){
+ let ticks="",x=7;for(let i=0;i<64;i++){x=(x*37+11)%997;const l=(i*1.56+x/997*1.3).toFixed(1);ticks+='<i'+(i%5===2?' class="is-major"':i===33?' class="is-major is-turn"':'')+' style="left:'+l+'%"></i>'}
+ el.innerHTML='<div class="ak-frise__ctl"><button class="ak-btn ak-btn--icon ak-btn--ghost" aria-label="Événement précédent" data-ak-tip="Précédent">'+akIcon("precedent")+'</button>'
+  +'<button class="ak-btn ak-btn--icon ak-btn--pri ak-btn--round" aria-label="Lecture" data-ak-tip="Lecture">'+akIcon("lecture")+'</button>'
+  +'<button class="ak-btn ak-btn--icon ak-btn--ghost" aria-label="Événement suivant" data-ak-tip="Suivant">'+akIcon("suivant")+'</button></div>'
+  +'<div class="ak-frise__track" style="--p:'+p+'%"><div class="ak-frise__segs">'+segs.map((s,i)=>'<button style="flex:'+s[0]+'"'+(i===ici?' class="is-on"':'')+' title="'+s[1]+'">'+s[1]+'</button>').join("")+'</div>'
+  +'<div class="ak-frise__rule">'+ticks+'</div><input class="ak-frise__range" type="range" min="0" max="1000" value="'+p*10+'" aria-label="Position dans la frise">'
+  +'<div class="ak-frise__cursor"></div><div class="ak-frise__peek"></div><div class="ak-frise__years">'+bornes.map(b=>"<span>"+b+"</span>").join("")+'</div></div>'
+  +'<div class="ak-frise__end"><button class="ak-btn ak-btn--ghost ak-frise__speed" aria-label="Vitesse de lecture" data-ak-tip="Vitesse">'+vitesse+'</button></div>';
+ const tr=el.querySelector(".ak-frise__track"),rg=el.querySelector("input"),pk=el.querySelector(".ak-frise__peek");
+ rg.addEventListener("input",()=>tr.style.setProperty("--p",rg.value/10+"%"));
+ rg.addEventListener("pointermove",e=>{const r=tr.getBoundingClientRect(),f=Math.min(1,Math.max(0,(e.clientX-r.left)/r.width));tr.style.setProperty("--h",f*100+"%");pk.textContent=bornes.length>2&&+bornes[0]?Math.round(+bornes[0]+f*(bornes[bornes.length-1]-bornes[0])):Math.round(f*100)+" %";pk.classList.add("is-on")});
+ rg.addEventListener("pointerleave",()=>pk.classList.remove("is-on"));
+}
+frise($("#frise1"),ERES.map(e=>[e[1]-e[0],e[2]]),44.1,2,[1000,1250,1500,1750,2027],"×1");
+frise($("#frise2"),ACTES.map((a,i)=>[1,ROM[i]+". "+a]),38,3,["3400 av. J.-C.","476"],"×1");
+$("#actes").innerHTML=ACTES.map((a,i)=>'<button class="ak-chip'+(i===3?" is-on":"")+'">'+ROM[i]+". "+a+'</button>').join("");
+
+/* Planche : le même gabarit rendu deux fois (clair sur carte, sombre sur espace). */
+function planche(el,sombre){
+ const F=[["visite","Visites guidées","Un parcours commenté, étape par étape.","5 visites",0],["deux-mondes","Deux mondes","Distingue les nations autochtones des empires et États coloniaux.","Actif",1],["langues","Langues","Les familles de langues, année après année.","",0],["avant","Avant l'an 1000","Le résumé de ce qui précède, et le film du monde antique.","",0],["mouvements","Mouvements et flèches","Migrations, routes et campagnes sur la carte.","Actif",1],["pays","Pays d'aujourd'hui","Les frontières actuelles en surimpression.","",0]];
+ const noms=Object.keys(AK_ICONS);
+ el.innerHTML=(sombre?'<div class="d-bg"></div>':'<svg class="d-map" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#d-fond"/></svg>')
+ +'<h2 class="ak-h">'+(sombre?"Sombre, sur fond d'espace":"Clair, sur fond de carte")+'</h2><p>'+(sombre?"Films, accueil et thème sombre des cartes.":"Thème clair des cartes.")+'</p>'
+ +'<div class="ak-glass ak-glass--strong d-box"><p class="ak-label">Boutons, puces, bascules</p>'
+ +'<div class="d-row"><button class="ak-btn ak-btn--pri">Continuer</button><button class="ak-btn">Voir la fiche</button><button class="ak-btn ak-btn--ghost">En savoir plus</button><button class="ak-btn" aria-pressed="true">'+akIcon("calques",18)+'Calques</button><button class="ak-btn" disabled>Indisponible</button>'
+ +'<button class="ak-btn ak-btn--icon" aria-label="Partager" data-ak-tip="Partager">'+akIcon("partager")+'</button><button class="ak-btn ak-btn--icon ak-btn--pri ak-btn--round" aria-label="Lecture">'+akIcon("lecture")+'</button></div>'
+ +'<div class="d-row" style="margin-top:14px"><span class="ak-chip ak-chip--a"><i></i>Nations autochtones</span><span class="ak-chip ak-chip--b"><i></i>Empires et États coloniaux</span><span class="ak-chip ak-chip--x"><i></i>Rencontre</span><button class="ak-chip is-on">Routes de la soie</button><button class="ak-chip">Océan Indien</button></div>'
+ +'<div class="d-row" style="margin-top:14px;gap:22px"><div class="ak-seg" role="radiogroup" aria-label="Niveau de détail"><button role="radio" aria-checked="true" data-value="essentiel">'+akIcon("essentiel",18)+'Essentiel</button><button role="radio" aria-checked="false" data-value="complet">'+akIcon("complet",18)+'Complet</button></div>'
+ +'<label class="ak-switch"><input type="checkbox" checked><i></i>Rivières</label><label class="ak-switch"><input type="checkbox"><i></i>Ressources</label></div></div>'
+ +'<div class="ak-glass ak-glass--strong d-box"><p class="ak-label">Centre d\'exploration</p><div class="ak-features">'+F.map(f=>'<button class="ak-feature"'+(f[4]?' aria-pressed="true"':f[0]==="langues"?' aria-pressed="false"':'')+'><span class="ak-feature__ic">'+akIcon(f[0],22)+'</span><span class="ak-feature__name">'+f[1]+'</span><span class="ak-feature__text">'+f[2]+'</span>'+(f[3]?'<span class="ak-feature__state">'+f[3]+'</span>':'')+'</button>').join("")+'</div></div>'
+ +'<div class="d-row" style="align-items:stretch;gap:14px;margin-bottom:14px"><div class="ak-glass d-box" style="flex:1.4 1 300px;margin:0"><p class="ak-label">Horloge</p><div class="d-clockbox"><div class="ak-clock"><span class="ak-clock__era">'+(sombre?"Acte IV":"Empire mongol")+'</span><output class="ak-clock__year">'+(sombre?'1200<small>av. J.-C.</small>':'1258')+'</output><span class="ak-clock__sub">'+(sombre?"Le fer, l'alphabet et les empires":"Prise de Bagdad")+'</span></div></div></div>'
+ +'<div class="ak-glass ak-glass--strong d-box" style="flex:1 1 250px;margin:0"><p class="ak-label">Infobulle, toast</p><div class="ak-tip d-static" style="margin-bottom:12px"><b>Sultanat de Delhi</b><span>1206 – 1526, capitale Delhi</span></div><div class="ak-toast is-on d-static" style="display:inline-flex">'+akIcon("coche",18)+'<span>Lien copié</span></div></div></div>'
+ +'<div class="ak-glass ak-glass--strong d-box"><p class="ak-label">La suite : liens illustrés</p><div class="ak-next">'+[["asie","Asie","Que devient la Perse ?"],["afrique","Afrique","Et le royaume d'Aksoum ?"]].map(l=>'<a class="ak-link" data-atlas="'+l[0]+'" data-atlas-hash="annee=1000"><span class="ak-link__pic">'+atlasShape(l[0])+'</span><span class="ak-link__name">'+l[1]+'</span><span class="ak-link__text">'+l[2]+'</span><span class="ak-link__state">an 1000 '+akIcon("fleche-suite",16)+'</span></a>').join("")+'</div></div>'
+ +'<div class="ak-glass ak-glass--strong d-box"><p class="ak-label">Icônes ('+noms.length+')</p><div class="d-icons">'+noms.map(n=>'<span data-ak-tip="'+n+'" tabindex="0">'+akIcon(n,22)+'</span>').join("")+'</div></div>'
+ +'<div class="d-phone ak-stage" style="height:430px"><div class="'+(sombre?"d-bg":"d-map")+'" style="position:absolute;inset:0;z-index:0"></div>'
+ +'<section class="ak-sheet ak-glass ak-glass--strong is-open" aria-label="Feuille montante"><button class="ak-sheet__grip" aria-label="Replier la fiche"></button><div class="ak-sheet__body ak-scroll"><header class="ak-fiche__head" style="padding:0 0 10px"><span class="ak-fiche__flag" style="--c:#4f7d6b"></span><div><h2 class="ak-fiche__name">Feuille montante</h2><p class="ak-fiche__dates">Fiche sur téléphone</p></div><button class="ak-btn ak-btn--icon ak-btn--ghost" aria-label="Fermer">'+akIcon("fermer")+'</button></header><p class="ak-fiche__lead">Sous 720 px de large, le panneau latéral devient cette feuille : résumé d\'abord, rubriques repliables ensuite, sources en bas.</p><details class="ak-fold"><summary>Histoire</summary><p>Contenu de démonstration.</p></details><details class="ak-fold"><summary>Sources</summary><p>Contenu de démonstration.</p></details></div></section></div>';
+ el.querySelectorAll(".ak-seg").forEach(s=>akSeg(s));
+}
+planche($("#pl-clair"),false);planche($("#pl-sombre"),true);
+akIcons();
+const menu1=atlasMenu({page:"asie",mount:$("#menu1"),mapHash:()=>"annee=1453"});
+const menu2=atlasMenu({page:"antiquite",mount:$("#menu2"),label:""});
+akSeg($("#seg"),v=>{$("#carte").classList.toggle("ak-mode-essentiel",v==="essentiel");akToast(v==="essentiel"?"Mode Essentiel":"Mode Complet")});
+$("#theme").addEventListener("click",()=>{const r=document.documentElement,d=r.dataset.theme?r.dataset.theme==="dark":matchMedia("(prefers-color-scheme:dark)").matches;r.dataset.theme=d?"light":"dark"});
+$("#copier").addEventListener("click",()=>akToast("Lien copié"));
+$("#continuer").addEventListener("click",()=>akToast("Événement suivant"));
+try{const t=new URLSearchParams(location.search).get("theme");if(t)document.documentElement.dataset.theme=t}catch(e){}
+</script>
+</body>
+</html>

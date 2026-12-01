@@ -1,0 +1,30 @@
+/* ===== M1 : habillage minimal des nouveaux contrôles (à reprendre en M2) ===== */
+.modesw{display:inline-flex;flex:none;border:1px solid var(--rule);border-radius:999px;overflow:hidden;background:var(--panel)}
+.modesw button{appearance:none;border:0;background:transparent;color:var(--ink);font:500 .82rem var(--f-body);padding:0 12px;min-height:40px;cursor:pointer}
+.modesw button[aria-pressed="true"]{background:var(--btn);color:var(--btn-ink)}
+.modesw button:focus-visible,.atlasb:focus-visible,.atl:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+body.mode-essentiel .adv{display:none!important}
+body.mode-essentiel #panel .snav,body.mode-essentiel #panel details.lay,body.mode-essentiel #panel .uxnav,body.mode-essentiel #panel .nvn,body.mode-essentiel #panel .mtl,body.mode-essentiel #panel .facts .fact:nth-child(n+3),body.mode-essentiel #panel .hdet{display:none}
+body.mode-essentiel #panel .ess p,body.mode-essentiel .evcard p{font-size:1.02rem;line-height:1.5}
+body.mode-complet #panel .ess{display:none}
+.ess{margin:.6rem 0}.ess p{margin:0 0 .6rem}
+.atlasmenu{max-width:300px}.atlasmenu b{display:block;margin:.5rem 0 .25rem;font-size:.78rem}.atlasmenu b:first-child{margin-top:0}
+.atl{display:block;padding:9px 10px;min-height:40px;box-sizing:border-box;border-radius:8px;color:var(--ink);text-decoration:none;font-size:.9rem}
+a.atl:hover{background:var(--chip)}.atl.ici{color:var(--muted)}
+.atlasb{flex:none}
+/* images */
+.aimg{margin:0 0 .5rem;position:relative}
+.aimg .aimgl{display:block;background:var(--chip);border-radius:8px;overflow:hidden;height:150px}
+.aimg img{display:block;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .25s}
+.aimg.ok img{opacity:1}
+.aimg figcaption{font-size:12.5px;line-height:1.3;color:var(--muted);margin-top:3px}
+.aimg figcaption a{color:inherit}
+.fimg .aimgl{height:170px}
+@media (max-width:820px){ .evimg .aimgl{height:110px} .modesw button{padding:0 9px;font-size:.78rem} }
+@media (prefers-reduced-motion:reduce){ .aimg img{transition:none} }
+.ifilm{margin:.6rem 0}
+/* cibles tactiles d'au moins 40 px (SPEC §7) */
+.atlasb{min-height:40px}
+@media (max-width:820px){ .ctrls button{width:40px!important;height:40px!important} .play{width:40px!important;height:40px!important} .navb{width:40px!important;height:40px!important} .evcard .btn{min-height:40px} }
+/* téléphone : menu de l'atlas et bascule de mode sur une même ligne, au-dessus du titre */
+@media (max-width:820px){ header.top{grid-template-columns:auto minmax(0,1fr)!important} header.top>*{grid-column:1/-1} header.top .atlasb{grid-column:1;grid-row:1;justify-self:start} header.top .modesw{grid-column:2;grid-row:1;justify-self:end} header.top h1{grid-row:2} }

@@ -1,0 +1,642 @@
+[
+ {
+  "id": "inca",
+  "title": "L'expansion inca et le Qhapaq Ñan",
+  "intro": "Du XVe siècle à 1532, les Incas bâtissent depuis Cuzco un empire qui s'étend de l'Équateur au Chili central, relié par un réseau de routes. Cette visite en suit les étapes, en signalant les dates que les sources discutent.",
+  "steps": [
+   {
+    "y": 1438,
+    "lon": -71.97,
+    "lat": -13.52,
+    "place": "Cuzco, Pérou",
+    "t": "Les Chanka assiègent Cuzco",
+    "x": "Selon la tradition, Cusi Yupanqui (futur Pachacuti) défend Cuzco contre la confédération chanka, que les Incas battent à Ichupampa ; les Chanka auraient quitté leur territoire vers 1430. La date est débattue : 1424-1425 (del Busto), 1438 (Rowe), vers 1430-1440 (Dammert). Depuis les travaux de Duviols (début des années 1980), le consensus universitaire tient l'épisode pour largement mythique.",
+    "src": [
+     "Wikipedia EN, Chanka–Inca War",
+     "https://en.wikipedia.org/wiki/Chanka%E2%80%93Inca_War"
+    ],
+    "mv": [
+     [
+      "Andahuaylas (Chanka)",
+      -73.37,
+      -13.66
+     ]
+    ]
+   },
+   {
+    "y": 1450,
+    "lon": -70.59,
+    "lat": -14.88,
+    "place": "Ayaviri, région du Titicaca",
+    "t": "Pachacuti soumet les Colla et les Lupaca",
+    "x": "Parmi les premières cibles de Pachacuti figurent les chefferies colla et lupaca autour du lac Titicaca : après une bataille à Ayaviri, les Incas capturent le chef colla et occupent Hatunqulla, puis les Lupaca, Pacasa et Azángaro se soumettent. L'étape, sans date précise, est placée dans le règne de Pachacuti (1438-1471, chronologie de Rowe). Rowe situe la limite de l'empire au Desaguadero, Pärssinen jusqu'à Charcas.",
+    "src": [
+     "Wikipedia EN, Pachacuti",
+     "https://en.wikipedia.org/wiki/Pachacuti"
+    ],
+    "mv": [
+     [
+      "Cuzco",
+      -71.97,
+      -13.52
+     ]
+    ]
+   },
+   {
+    "y": 1470,
+    "lon": -79.07,
+    "lat": -8.11,
+    "place": "Chan Chan, côte nord du Pérou",
+    "t": "Conquête du royaume de Chimor",
+    "x": "Vers 1470, sous Topa Inca Yupanqui, les Incas vainquent l'empereur chimú Minchançaman, dont le règne est placé entre 1462 et 1470. Le souverain est emmené à Cuzco et l'or et l'argent de Chimor sont redirigés vers le Qurikancha. Chan Chan, capitale de Chimor, comptait dix grandes enceintes murées (ciudadelas).",
+    "src": [
+     "Wikipedia EN, Chimor",
+     "https://en.wikipedia.org/wiki/Chimor"
+    ],
+    "mv": [
+     [
+      "Chan Chan",
+      -79.07,
+      -8.11,
+      "Cuzco",
+      -71.97,
+      -13.52
+     ]
+    ]
+   },
+   {
+    "y": 1471,
+    "lon": -71.7,
+    "lat": -35.4,
+    "place": "Río Maule, Chili central",
+    "t": "La frontière sud, au Maule",
+    "x": "La tradition place la bataille du Maule entre 1471 et 1493, sous Topa Inca ; l'historien Osvaldo Silva propose 1532, la domination inca étant déjà établie au nord du Chili. Environ 20 000 hommes sous Sinchiruca, venus de la vallée du Maipo, y affrontent une coalition picunche-mapuche de 18 000 à 20 000 : après trois jours de combats, c'est un match nul et l'avancée inca s'arrête vers le Maule. Le lieu exact est inconnu (Cachapoal et Biobío sont aussi cités).",
+    "src": [
+     "Wikipedia EN, Battle of the Maule",
+     "https://en.wikipedia.org/wiki/Battle_of_the_Maule"
+    ],
+    "mv": [
+     [
+      "Vallée du Maipo",
+      -70.7,
+      -33.7
+     ]
+    ]
+   },
+   {
+    "y": 1493,
+    "lon": -79.0,
+    "lat": -2.9,
+    "place": "Tomebamba (Cuenca), Équateur",
+    "t": "Tomebamba, capitale du nord",
+    "x": "Huayna Cápac (règne 1493-1525) fait de Tomebamba, ville du pays cañari, sa capitale du nord, modelée sur Cuzco (date de fondation non précisée), et y fait édifier un palais royal. La ville est en grande partie détruite pendant la guerre civile entre Huáscar et Atahualpa, peu avant l'arrivée des Espagnols en 1532, qui bâtiront Cuenca sur le site.",
+    "src": [
+     "Wikipedia EN, Tomebamba",
+     "https://en.wikipedia.org/wiki/Tomebamba"
+    ]
+   },
+   {
+    "y": 1527,
+    "lon": -78.52,
+    "lat": -0.22,
+    "place": "Quito, Équateur",
+    "t": "Mort de Huayna Cápac",
+    "x": "Huayna Cápac, qui a passé une grande partie de son règne dans le nord et fait de Quito une seconde capitale, meurt en 1527 selon certaines sources (1525 selon d'autres), à Quito ou à Tumipampa selon les récits. Une maladie européenne (variole, rougeole) est évoquée, mais les historiens en débattent ; son héritier Ninan Cuyochi meurt probablement dans la même épidémie. Huáscar et Atahualpa se disputent ensuite l'empire.",
+    "src": [
+     "Wikipedia EN, Huayna Capac",
+     "https://en.wikipedia.org/wiki/Huayna_Capac"
+    ]
+   },
+   {
+    "y": 1532,
+    "lon": -78.52,
+    "lat": -7.16,
+    "place": "Cajamarca, Pérou",
+    "t": "Cajamarca : Atahualpa capturé",
+    "x": "Parti de San Miguel de Piura le 24 septembre 1532 avec environ 200 hommes, Pizarro atteint Cajamarca le 15 novembre. Le 16, il attaque Atahualpa venu avec environ 6 000 partisans désarmés : environ 2 000 Incas sont tués et l'empereur est capturé. Il est exécuté au garrot le 29 août 1533, après avoir fait remplir une pièce d'or.",
+    "src": [
+     "Wikipedia EN, Spanish conquest of the Inca Empire",
+     "https://en.wikipedia.org/wiki/Spanish_conquest_of_the_Inca_Empire"
+    ],
+    "mv": [
+     [
+      "San Miguel de Piura",
+      -80.63,
+      -5.19
+     ]
+    ]
+   },
+   {
+    "y": 2014,
+    "lon": -71.97,
+    "lat": -13.52,
+    "place": "Cuzco, Pérou",
+    "t": "Le Qhapaq Ñan, 40 000 km de routes",
+    "x": "Le réseau routier inca, le Qhapaq Ñan, couvrait environ 40 000 km (estimations de 23 000 à 60 000 km), avec des tambos, relais d'une journée de marche, et des coureurs chasquis. L'axe principal reliait Cuzco à Quito et au-delà ; la branche sud menait au Chili jusqu'au Maipo. Environ 25 % du réseau reste visible ; l'Unesco l'inscrit en 2014 ; le réseau concerne six pays (Colombie, Équateur, Pérou, Bolivie, Chili, Argentine).",
+    "src": [
+     "Wikipedia EN, Inca road system",
+     "https://en.wikipedia.org/wiki/Inca_road_system"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "argent",
+  "title": "L'argent de Potosí et la route des galions",
+  "intro": "À partir de 1545, l'argent du Cerro Rico alimente un circuit qui passe par le mercure de Huancavelica, les ports du Pacifique, l'isthme de Panama et les flottes de l'Atlantique. Cette visite suit ce circuit et sa voie de contournement par Buenos Aires.",
+  "steps": [
+   {
+    "y": 1545,
+    "lon": -65.75,
+    "lat": -19.59,
+    "place": "Potosí, Bolivie",
+    "t": "Potosí et le Cerro Rico",
+    "x": "Potosí naît en 1545, après la découverte du Cerro Rico, que la tradition attribue à Diego Huallpa, prospecteur autochtone ; le 1er avril 1545 est souvent retenu comme date de fondation, sans acte de fondation connu. Le Cerro Rico aurait fourni environ 60 % de l'argent extrait dans le monde dans la seconde moitié du XVIe siècle (estimation). La ville dépasse 200 000 habitants à son apogée et abrite l'atelier monétaire des « pièces de huit ».",
+    "src": [
+     "Wikipedia EN, Potosí",
+     "https://en.wikipedia.org/wiki/Potos%C3%AD"
+    ]
+   },
+   {
+    "y": 1564,
+    "lon": -74.98,
+    "lat": -12.78,
+    "place": "Huancavelica, Pérou",
+    "t": "Le mercure de Santa Bárbara",
+    "x": "Les gisements de mercure de Huancavelica sont signalés en 1564 ou 1566 par un ouvrier autochtone, Nahuincopa, à son maître Jerónimo Luis de Cabrera. La Couronne prend la mine en 1570, et Toledo fonde la ville le 5 août 1572. Le mercure sert à extraire l'argent des minerais du Pérou et de Potosí ; la mine donne plus de 1,4 million de flasques entre 1571 et 1790.",
+    "src": [
+     "Wikipedia EN, Huancavelica",
+     "https://en.wikipedia.org/wiki/Huancavelica"
+    ]
+   },
+   {
+    "y": 1570,
+    "lon": -70.31,
+    "lat": -18.48,
+    "place": "Arica, Chili",
+    "t": "Arica, port d'embarquement de l'argent",
+    "x": "Fondée en 1541, Arica reçoit en 1570 le titre de « Muy Ilustre y Real Ciudad San Marcos de Arica ». Dès 1545, elle est le principal point d'exportation de l'argent de Potosí. La richesse de la ville attire Drake et Cavendish ; un séisme et un tsunami la frappent en novembre 1604.",
+    "src": [
+     "Wikipedia EN, Arica",
+     "https://en.wikipedia.org/wiki/Arica"
+    ],
+    "mv": [
+     [
+      "Potosí",
+      -65.75,
+      -19.59
+     ]
+    ]
+   },
+   {
+    "y": 1573,
+    "lon": -65.75,
+    "lat": -19.59,
+    "place": "Potosí, Bolivie",
+    "t": "La mita de Toledo",
+    "x": "Le vice-roi Francisco de Toledo, arrivé au Pérou en 1569, élargit la mita, travail tournant hérité des Incas. Les premiers mitayos arrivent à Potosí en 1573 : chaque communauté doit fournir un septième de sa main-d'œuvre masculine, sur une zone d'environ 520 000 km². Sous les Incas, le service minier était rare.",
+    "src": [
+     "Wikipedia EN, Mit'a",
+     "https://en.wikipedia.org/wiki/Mit%27a"
+    ]
+   },
+   {
+    "y": 1597,
+    "lon": -79.65,
+    "lat": 9.55,
+    "place": "Portobelo, Panama",
+    "t": "Les foires de Portobelo",
+    "x": "Portobelo, fondée en 1597, remplace Nombre de Dios comme port de l'argent péruvien et devient le principal comptoir des marchandises sud-américaines. La foire, ouverte quarante jours à l'origine, est ensuite réduite à dix ou douze jours, faute de marchandises et d'argent. Des mules y apportent les biens à travers l'isthme ; les marchands espagnols y échangent leurs produits contre l'argent péruvien.",
+    "src": [
+     "Encyclopedia.com, Porto Bello (Portobelo)",
+     "https://encyclopedia.com/humanities/encyclopedias-almanacs-transcripts-and-maps/porto-bello-portobelo"
+    ],
+    "mv": [
+     [
+      "Callao",
+      -77.15,
+      -12.06,
+      "Panama",
+      -79.52,
+      8.98
+     ],
+     [
+      "Panama",
+      -79.52,
+      8.98
+     ]
+    ]
+   },
+   {
+    "y": 1741,
+    "lon": -75.51,
+    "lat": 10.39,
+    "place": "Carthagène des Indes, Colombie",
+    "t": "Carthagène, port de l'argent de Potosí",
+    "x": "Fondée le 1er juin 1533 par Pedro de Heredia, Carthagène sert de port d'expédition de l'argent de Potosí vers l'Espagne ; Drake la rançonne en 1586, ce qui conduit à la commission de Bautista Antonelli pour ses défenses. En 1741, Eslava et Blas de Lezo repoussent la flotte de Vernon pendant la guerre de l'oreille de Jenkins. Au XVIIIe siècle, la Couronne bourbonienne met fin aux convois de la Carrera de Indias.",
+    "src": [
+     "Wikipedia EN, Cartagena, Colombia",
+     "https://en.wikipedia.org/wiki/Cartagena,_Colombia"
+    ]
+   },
+   {
+    "y": 1776,
+    "lon": -58.38,
+    "lat": -34.6,
+    "place": "Buenos Aires, Argentine",
+    "t": "Buenos Aires, l'autre sortie de l'argent",
+    "x": "Buenos Aires est devenue un centre majeur de commerce illégal, l'une des raisons de la création du vice-royaume du Río de la Plata, organisé le 1er août 1776 et officialisé le 27 octobre 1777. L'argent de Potosí allait vers ce port par le Camino Real ; en 1777, Cevallos interdit la sortie d'or et d'argent non monnayés vers l'Espagne autrement que par Buenos Aires. Le règlement de libre-échange de 1778 ouvre le port, d'abord aux seuls navires péninsulaires.",
+    "src": [
+     "Wikipedia EN, Viceroyalty of the Río de la Plata",
+     "https://en.wikipedia.org/wiki/Viceroyalty_of_the_R%C3%ADo_de_la_Plata"
+    ],
+    "mv": [
+     [
+      "Potosí",
+      -65.75,
+      -19.59
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "id": "bresil",
+  "title": "Sucre, or et traite atlantique au Brésil",
+  "intro": "Du sucre du Nord-Est à l'or de Minas Gerais, l'économie coloniale du Brésil repose sur le travail d'Africains réduits en esclavage. Cette visite va des capitaineries de 1534 à la Lei Áurea de 1888.",
+  "steps": [
+   {
+    "y": 1534,
+    "lon": -34.86,
+    "lat": -8.01,
+    "place": "Capitainerie de Pernambouc (Olinda)",
+    "t": "Les capitaineries héréditaires",
+    "x": "Le 24 septembre 1534, Jean III du Portugal commence à concéder des capitaineries héréditaires, à commencer par Pernambouc : quinze capitaineries sont attribuées à douze donataires. La plupart échouent ; seules quatre subsistent après 1549 (São Vicente, Pernambouc, Ilhéus, Porto Seguro). Pernambouc prospère grâce aux plantations de canne à sucre.",
+    "src": [
+     "Wikipedia EN, Captaincies of Brazil",
+     "https://en.wikipedia.org/wiki/Captaincies_of_Brazil"
+    ]
+   },
+   {
+    "y": 1549,
+    "lon": -38.48,
+    "lat": -12.97,
+    "place": "Salvador, Bahia",
+    "t": "Salvador, première capitale",
+    "x": "Salvador est fondée le 29 mars 1549 par Tomé de Sousa, premier gouverneur général du Brésil. Capitale jusqu'en 1763, elle devient un grand port de la traite négrière et un centre de l'industrie sucrière.",
+    "src": [
+     "Wikipedia EN, Salvador, Bahia",
+     "https://en.wikipedia.org/wiki/Salvador,_Bahia"
+    ]
+   },
+   {
+    "y": 1630,
+    "lon": -34.9,
+    "lat": -8.05,
+    "place": "Recife, Pernambouc",
+    "t": "Le Brésil hollandais",
+    "x": "La Compagnie néerlandaise des Indes occidentales prend Olinda le 16 février 1630 et Recife le 3 mars, après un premier épisode à Salvador (1624-1625). Jean-Maurice de Nassau gouverne de 1637 à 1644 et fonde Mauritsstad ; les Portugais reprennent Recife en 1654 (26 ou 28 janvier selon les sources), et le traité de La Haye de 1661 cède la colonie. Le Pernambouc était alors la principale région sucrière du Brésil ; la part du Brésil sur le marché londonien passe d'environ 80 % dans les années 1630 à environ 10 % en 1690.",
+    "src": [
+     "Wikipedia EN, Dutch Brazil",
+     "https://en.wikipedia.org/wiki/Dutch_Brazil"
+    ]
+   },
+   {
+    "y": 1694,
+    "lon": -36.03,
+    "lat": -9.18,
+    "place": "Serra da Barriga, Palmares (Alagoas)",
+    "t": "La chute du quilombo de Palmares",
+    "x": "Palmares est le plus grand regroupement d'esclaves fugitifs du Brésil ; son début est daté de 1605 sans événement fondateur précis, et sa population est discutée (environ 11 000 selon Schwartz, jusqu'à 20 000 ou 30 000 selon d'autres estimations). L'assaut final, entre janvier et début février 1694 après un siège de 42 jours, prend la Cerca do Macaco ; Zumbi, blessé puis trahi, est décapité le 20 novembre 1695.",
+    "src": [
+     "Wikipedia EN, Quilombo dos Palmares",
+     "https://en.wikipedia.org/wiki/Quilombo_dos_Palmares"
+    ]
+   },
+   {
+    "y": 1695,
+    "lon": -43.5,
+    "lat": -20.39,
+    "place": "Ouro Preto (Vila Rica), Minas Gerais",
+    "t": "La ruée vers l'or du Minas Gerais",
+    "x": "En 1695, Manuel Borba Gato trouve de l'or sur le Rio das Velhas, ce qui déclenche la ruée ; Vila Rica, future Ouro Preto, est fondée en 1698 (1711 selon d'autres sources) et devient capitale de Minas de 1720 à 1897. Plus de 400 000 Portugais et 500 000 Africains réduits en esclavage se rendent dans la région, et beaucoup quittent les plantations du Nord-Est. Officiellement, 800 tonnes d'or sont envoyées au Portugal au XVIIIe siècle.",
+    "src": [
+     "Wikipedia EN, Brazilian gold rush",
+     "https://en.wikipedia.org/wiki/Brazilian_gold_rush"
+    ],
+    "mv": [
+     [
+      "Plantations du Nord-Est",
+      -38.5,
+      -12.5
+     ]
+    ]
+   },
+   {
+    "y": 1763,
+    "lon": -43.21,
+    "lat": -22.91,
+    "place": "Rio de Janeiro",
+    "t": "Rio devient capitale",
+    "x": "Le 27 janvier 1763, l'administration de l'Amérique portugaise passe de Salvador à Rio de Janeiro. Rio, plus au sud, est un port mieux placé pour exporter l'or et les pierres précieuses de Minas Gerais, ainsi que le sucre.",
+    "src": [
+     "Wikipedia EN, Rio de Janeiro",
+     "https://en.wikipedia.org/wiki/Rio_de_Janeiro"
+    ],
+    "mv": [
+     [
+      "Minas Gerais (Ouro Preto)",
+      -43.5,
+      -20.39
+     ]
+    ]
+   },
+   {
+    "y": 1850,
+    "lon": -43.21,
+    "lat": -22.91,
+    "place": "Rio de Janeiro",
+    "t": "La loi Eusébio de Queirós",
+    "x": "La loi n° 581 du 4 septembre 1850, signée par Pierre II, vise à mettre fin à la traite vers le Brésil ; elle renforce une loi de 1831 jamais pleinement appliquée. Les importations s'accélèrent avant 1850, après l'Aberdeen Act britannique de 1845. Les navires négriers ont amené 3,6 à 5 millions de personnes entre 1525 et 1851 environ (estimation de la page) ; l'esclavage reste légal jusqu'en 1888.",
+    "src": [
+     "Wikipedia EN, Eusébio de Queirós Law",
+     "https://en.wikipedia.org/wiki/Eus%C3%A9bio_de_Queir%C3%B3s_Law"
+    ]
+   },
+   {
+    "y": 1888,
+    "lon": -43.21,
+    "lat": -22.91,
+    "place": "Rio de Janeiro",
+    "t": "La Lei Áurea",
+    "x": "Le 13 mai 1888, la princesse Isabel, régente pendant que Pierre II est en Europe, signe la loi n° 3 353, dont l'article premier déclare l'esclavage éteint au Brésil. Le texte ne prévoit ni indemnisation des propriétaires ni aide aux affranchis. Le Brésil est le dernier pays des Amériques à abolir l'esclavage.",
+    "src": [
+     "Wikipedia EN, Lei Áurea",
+     "https://en.wikipedia.org/wiki/Lei_%C3%81urea"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "libertadores",
+  "title": "Les campagnes des indépendances",
+  "intro": "De 1810 à 1824, les armées de Bolívar, de Sucre et de San Martín libèrent le nord et l'ouest du continent depuis le Venezuela, le Chili et l'Équateur. Cette visite suit leurs campagnes jusqu'à Ayacucho.",
+  "steps": [
+   {
+    "y": 1810,
+    "lon": -66.91,
+    "lat": 10.51,
+    "place": "Caracas, Venezuela",
+    "t": "Le cabildo de Caracas dépose le capitaine général",
+    "x": "Le 19 avril 1810, le cabildo de Caracas dépose le capitaine général Vicente Emparán et met en place une junte, qui se réclame encore des droits de Ferdinand VII. Le Congrès proclame l'indépendance le 5 juillet 1811, avec Miranda et Bolívar parmi les figures du mouvement ; la Première République tombe en 1812.",
+    "src": [
+     "Wikipedia EN, Venezuelan War of Independence",
+     "https://en.wikipedia.org/wiki/Venezuelan_War_of_Independence"
+    ]
+   },
+   {
+    "y": 1813,
+    "lon": -66.91,
+    "lat": 10.51,
+    "place": "Caracas, Venezuela",
+    "t": "La Campagne admirable",
+    "x": "Bolívar prend Ocaña en janvier 1813 (le 8 ou le 28 selon les sources) puis Cúcuta (28 février), et gagne le Venezuela par San Cristóbal, La Grita, Mérida et Trujillo, où il proclame le décret de guerre à mort (15 juin 1813). Après Los Horcones (22 juillet), le gouvernement royaliste capitule le 4 août et Bolívar entre à Caracas le 6 août 1813, rétablissant la république, qui tombe de nouveau en 1814.",
+    "src": [
+     "Wikipedia EN, Admirable Campaign",
+     "https://en.wikipedia.org/wiki/Admirable_Campaign"
+    ],
+    "mv": [
+     [
+      "Cúcuta",
+      -72.51,
+      7.89
+     ]
+    ]
+   },
+   {
+    "y": 1817,
+    "lon": -70.68,
+    "lat": -33.04,
+    "place": "Vallée de Chacabuco, Chili",
+    "t": "L'armée des Andes franchit la cordillère",
+    "x": "L'armée des Andes de San Martín quitte la région de Mendoza (El Plumerillo) à la mi-janvier 1817 (le 17 ou le 19 janvier selon les sources, les colonnes ne partant pas toutes le même jour) ; la traversée dure environ trois semaines à un mois, à près de 3 000 m d'altitude pour les passages. Environ 4 000 combattants partent, avec quelque 1 400 hommes chargés du transport, du ravitaillement et du soin (3 500 soldats selon d'autres estimations). La colonne principale passe par Los Patos, une colonne secondaire par Uspallata. Dans la vallée de Chacabuco, près de Santiago, un corps royaliste d'environ 1 500 hommes les attend ; les royalistes sont battus le 12 février 1817.",
+    "src": [
+     "Wikipedia EN, Crossing of the Andes",
+     "https://en.wikipedia.org/wiki/Crossing_of_the_Andes"
+    ],
+    "mv": [
+     [
+      "Mendoza (El Plumerillo)",
+      -68.8,
+      -32.9
+     ]
+    ]
+   },
+   {
+    "y": 1819,
+    "lon": -73.4,
+    "lat": 5.45,
+    "place": "Pont de Boyacá, Colombie",
+    "t": "Boyacá, route de Bogotá ouverte",
+    "x": "Après le franchissement du páramo de Pisba début juillet 1819 et la victoire de justesse du Pantano de Vargas (25 juillet), Bolívar occupe Tunja le 4 août. Le 7 août, ses quelque 2 850 hommes battent en deux heures environ 2 670 royalistes près du pont de Boyacá ; plus de 1 600 sont capturés, dont le colonel Barreiro. Le vice-roi Sámano fuit Bogotá le 9 août et Bolívar y entre le 10.",
+    "src": [
+     "Wikipedia EN, Battle of Boyacá",
+     "https://en.wikipedia.org/wiki/Battle_of_Boyac%C3%A1"
+    ],
+    "mv": [
+     [
+      "Páramo de Pisba",
+      -72.5,
+      5.75
+     ]
+    ]
+   },
+   {
+    "y": 1821,
+    "lon": -68.07,
+    "lat": 10.17,
+    "place": "Carabobo, Venezuela",
+    "t": "Carabobo",
+    "x": "Le 24 juin 1821, les patriotes de Bolívar et de Páez, environ 6 500 hommes (6 500 à 8 000 selon les sources) dont des volontaires britanniques et irlandais (de 340 à 350 jusqu'à 1 100–1 200 selon les estimations), battent à Carabobo les 4 000 à 5 000 royalistes de Miguel de la Torre. Les pertes royalistes atteignent 2 908 hommes. La victoire assure l'indépendance du Venezuela et mène à la Grande Colombie ; Puerto Cabello, dernier bastion royaliste, tombe en novembre 1823.",
+    "src": [
+     "Wikipedia EN, Battle of Carabobo",
+     "https://en.wikipedia.org/wiki/Battle_of_Carabobo"
+    ]
+   },
+   {
+    "y": 1822,
+    "lon": -78.53,
+    "lat": -0.18,
+    "place": "Pichincha, près de Quito, Équateur",
+    "t": "Pichincha",
+    "x": "Sucre ouvre la campagne début janvier 1822 et reprend Cuenca sans coup de feu le 21 février, atteint Latacunga début mai puis Sangolquí à la mi-mai. Le 24 mai, à environ 3 500 m sur les pentes du Pichincha, ses 2 971 hommes battent les 1 894 hommes de Melchor Aymerich ; Sucre entre à Quito le 25 mai et y accepte la reddition de toutes les forces espagnoles, Bolívar y entre le 16 juin.",
+    "src": [
+     "Wikipedia EN, Battle of Pichincha",
+     "https://en.wikipedia.org/wiki/Battle_of_Pichincha"
+    ],
+    "mv": [
+     [
+      "Guayaquil",
+      -79.9,
+      -2.19,
+      "Cuenca",
+      -79.0,
+      -2.9
+     ],
+     [
+      "Cuenca",
+      -79.0,
+      -2.9,
+      "Latacunga",
+      -78.62,
+      -0.93
+     ],
+     [
+      "Latacunga",
+      -78.62,
+      -0.93
+     ]
+    ]
+   },
+   {
+    "y": 1822,
+    "lon": -79.9,
+    "lat": -2.19,
+    "place": "Guayaquil, Équateur",
+    "t": "L'entrevue de Guayaquil",
+    "x": "Les 26 et 27 juillet 1822, San Martín et Bolívar se rencontrent à Guayaquil pour discuter de l'avenir du Pérou. Bolívar est favorable aux républiques, San Martín à des monarchies constitutionnelles, avec un prince européen pour le Pérou ; ils ne s'accordent pas. San Martín remet ensuite ses pouvoirs au Congrès péruvien et rentre en Argentine avant de s'installer en France.",
+    "src": [
+     "Wikipedia EN, Guayaquil Conference",
+     "https://en.wikipedia.org/wiki/Guayaquil_Conference"
+    ]
+   },
+   {
+    "y": 1824,
+    "lon": -74.13,
+    "lat": -13.05,
+    "place": "Pampa de la Quinua, près d'Ayacucho, Pérou",
+    "t": "Ayacucho",
+    "x": "Le 9 décembre 1824, Sucre bat l'armée royaliste du vice-roi José de la Serna, blessé et capturé ; les effectifs sont estimés de 5 780 à 8 500 patriotes contre 6 906 à 9 310 royalistes. Canterac négocie la capitulation. La bataille assure l'indépendance du Pérou, mais les combats continuent dans le Haut-Pérou jusqu'en 1825 et les sièges de Chiloé et du Callao jusqu'en 1826.",
+    "src": [
+     "Wikipedia EN, Battle of Ayacucho",
+     "https://en.wikipedia.org/wiki/Battle_of_Ayacucho"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "autochtones",
+  "title": "Résistances et autonomies autochtones et afro-descendantes",
+  "intro": "Du siège de Cuzco en 1536 à la constitution bolivienne de 2009, cette visite suit des peuples autochtones et des communautés afro-descendantes qui combattent, négocient des traités et obtiennent la reconnaissance de leurs terres et de leurs droits.",
+  "steps": [
+   {
+    "y": 1536,
+    "lon": -71.97,
+    "lat": -13.52,
+    "place": "Cuzco, Pérou",
+    "t": "Manco Inca assiège Cuzco",
+    "x": "Installé comme Sapa Inca par Pizarro en 1533, Manco Inca rompt avec les Espagnols et les assiège à Cuzco pendant une dizaine de mois, de mai 1536 à mars-avril 1537, puis résiste à Ollantaytambo. Il se retire ensuite à Vitcos et à Vilcabamba, centre d'un État néo-inca qui dure jusqu'en 1572.",
+    "src": [
+     "Wikipedia EN, Manco Inca Yupanqui",
+     "https://en.wikipedia.org/wiki/Manco_Inca_Yupanqui"
+    ]
+   },
+   {
+    "y": 1641,
+    "lon": -72.5,
+    "lat": -38.4,
+    "place": "Rives du Quillén, Araucanie (Chili)",
+    "t": "Le parlement de Quilín",
+    "x": "En 1641, le gouverneur marquis de Baides et des chefs mapuche, dont Lientur, Butapichún et Lincopichón, conviennent que les Mapuche restent libres, sans esclavage ni encomienda, et que le Biobío marque la frontière. Ces accords, surtout verbaux, ne sont connus que par des documents espagnols ; Philippe IV les ratifie en 1643.",
+    "src": [
+     "Wikipedia ES, Parlamento de Quilín (1641)",
+     "https://es.wikipedia.org/wiki/Parlamento_de_Quil%C3%ADn_(1641)"
+    ]
+   },
+   {
+    "y": 1691,
+    "lon": -75.2,
+    "lat": 10.1,
+    "place": "San Basilio de Palenque, Colombie",
+    "t": "Le palenque de Benkos Biohó",
+    "x": "Vers 1599, des fugitifs de l'esclavage menés par Benkos Biohó gagnent la forêt de la région de Carthagène. Par un décret de 1691, la Couronne garantit la liberté des habitants du palenque s'ils n'accueillent plus de fugitifs ; un accord de 1713 leur reconnaît leurs terres. On y parle encore le créole palenquero.",
+    "src": [
+     "Wikipedia EN, San Basilio de Palenque",
+     "https://en.wikipedia.org/wiki/San_Basilio_de_Palenque"
+    ]
+   },
+   {
+    "y": 1742,
+    "lon": -74.6,
+    "lat": -10.8,
+    "place": "Gran Pajonal, forêt centrale du Pérou",
+    "t": "Juan Santos Atahualpa et les Asháninka",
+    "x": "En 1742, Juan Santos Atahualpa soulève les Asháninka et leurs voisins (Yanesha, Shipibo, Piro…) et chasse missionnaires et Espagnols ; les expéditions espagnoles de 1746 et 1750 échouent. La région reste fermée à la colonisation pendant plus d'un siècle.",
+    "src": [
+     "Wikipedia EN, Juan Santos Atahualpa",
+     "https://en.wikipedia.org/wiki/Juan_Santos_Atahualpa"
+    ]
+   },
+   {
+    "y": 1762,
+    "lon": -55.4,
+    "lat": 4.5,
+    "place": "Fleuve Suriname, Suriname",
+    "t": "Le traité des Saramaka",
+    "x": "En 1762, un siècle avant l'abolition générale de l'esclavage au Suriname, les Saramaka, marrons descendants de fugitifs, obtiennent des Néerlandais un traité qui reconnaît leur liberté et leurs droits territoriaux. En 2007, la Cour interaméricaine des droits de l'homme leur reconnaît des droits collectifs sur ces terres.",
+    "src": [
+     "Wikipedia EN, Saramaka",
+     "https://en.wikipedia.org/wiki/Saramaka"
+    ]
+   },
+   {
+    "y": 1781,
+    "lon": -68.15,
+    "lat": -16.5,
+    "place": "La Paz, Bolivie",
+    "t": "Túpac Katari et Bartolina Sisa assiègent La Paz",
+    "x": "À partir de mars 1781, Túpac Katari et Bartolina Sisa assiègent La Paz avec des dizaines de milliers de combattants aymaras ; après la capture de Katari, Bartolina Sisa poursuit le siège. Tous deux sont exécutés, lui en novembre 1781, elle le 5 septembre 1782, date devenue la Journée internationale des femmes autochtones.",
+    "src": [
+     "Wikipedia EN, Bartolina Sisa",
+     "https://en.wikipedia.org/wiki/Bartolina_Sisa"
+    ]
+   },
+   {
+    "y": 1925,
+    "lon": -78.03,
+    "lat": 9.23,
+    "place": "Ailigandí, Guna Yala (Panama)",
+    "t": "La révolution guna",
+    "x": "Le 22 février 1925, les Guna de San Blas, menés par Nele Kantule et Simral Colman, se soulèvent contre l'assimilation forcée imposée par le Panama, qui interdit notamment les molas. L'accord du 4 mars 1925 garantit le respect de leurs coutumes ; un accord de 1938 reconnaît Guna Yala comme réserve.",
+    "src": [
+     "Wikipedia EN, San Blas Rebellion",
+     "https://en.wikipedia.org/wiki/San_Blas_Rebellion"
+    ]
+   },
+   {
+    "y": 1990,
+    "lon": -78.52,
+    "lat": -0.22,
+    "place": "Quito, Équateur",
+    "t": "Le soulèvement de la CONAIE",
+    "x": "En mai et juin 1990, la Confédération des nationalités indigènes de l'Équateur paralyse le pays pendant une semaine. Sa première revendication est la reconnaissance d'un État plurinational ; les autres portent sur la terre, l'éducation bilingue et la réforme agraire.",
+    "src": [
+     "Wikipedia EN, CONAIE",
+     "https://en.wikipedia.org/wiki/CONAIE"
+    ]
+   },
+   {
+    "y": 2009,
+    "lon": -65.26,
+    "lat": -19.04,
+    "place": "Sucre, Bolivie",
+    "t": "L'État plurinational de Bolivie",
+    "x": "Approuvée par environ 61 % des votants en janvier 2009, la nouvelle constitution fait de la Bolivie un « État plurinational » et déclare officielles 36 langues autochtones aux côtés de l'espagnol.",
+    "src": [
+     "Wikipedia EN, Constitution of Bolivia",
+     "https://en.wikipedia.org/wiki/Constitution_of_Bolivia"
+    ]
+   }
+  ]
+ }
+]

@@ -1,0 +1,166 @@
+{
+ "export": "2026-12-01",
+ "total_points": 38,
+ "reponses": {
+  "D1": {
+   "choix": "garder",
+   "note": "",
+   "maj": "2026-11-30T20:22:46.475Z"
+  },
+  "D10": {
+   "choix": "supprimer",
+   "note": "",
+   "maj": "2026-11-30T20:24:49.746Z"
+  },
+  "D11": {
+   "choix": "valider",
+   "note": "",
+   "maj": "2026-11-30T20:25:03.038Z"
+  },
+  "D12": {
+   "choix": "attente",
+   "note": "",
+   "maj": "2026-11-30T20:25:18.559Z"
+  },
+  "D13": {
+   "choix": "integrer",
+   "note": "",
+   "maj": "2026-11-30T20:25:28.246Z"
+  },
+  "D14": {
+   "choix": "laisser",
+   "note": "a garder en note quelque part pour le futur",
+   "maj": "2026-11-30T20:25:58.384Z"
+  },
+  "D15": {
+   "choix": "retirer",
+   "note": "",
+   "maj": "2026-11-30T20:26:10.656Z"
+  },
+  "D16": {
+   "choix": "equilibrer",
+   "note": "",
+   "maj": "2026-11-30T20:26:18.969Z"
+  },
+  "D17": {
+   "choix": "page",
+   "note": "",
+   "maj": "2026-11-30T20:26:27.809Z"
+  },
+  "D2": {
+   "choix": "garder",
+   "note": "",
+   "maj": "2026-11-30T20:22:54.191Z"
+  },
+  "D3": {
+   "choix": "autochtone",
+   "note": "Mettre une indication de la tutelle des USA",
+   "maj": "2026-11-30T20:23:27.265Z"
+  },
+  "D4": {
+   "choix": "oui",
+   "note": "",
+   "maj": "2026-11-30T20:23:36.197Z"
+  },
+  "D5": {
+   "choix": "ok",
+   "note": "",
+   "maj": "2026-11-30T20:23:49.184Z"
+  },
+  "D6": {
+   "choix": "non",
+   "note": "",
+   "maj": "2026-11-30T20:24:03.200Z"
+  },
+  "D7": {
+   "choix": "lien",
+   "note": "",
+   "maj": "2026-11-30T20:24:15.190Z"
+  },
+  "D8": {
+   "choix": "etendre",
+   "note": "",
+   "maj": "2026-11-30T20:24:35.441Z"
+  },
+  "D9": {
+   "choix": "reformuler",
+   "note": "",
+   "maj": "2026-11-30T20:24:43.226Z"
+  },
+  "P1": {
+   "choix": "faire",
+   "note": "",
+   "maj": "2026-11-30T20:28:34.621Z"
+  },
+  "P2": {
+   "choix": "autoriser",
+   "note": "",
+   "maj": "2026-11-30T20:28:47.885Z"
+  },
+  "P3": {
+   "choix": "garder",
+   "note": "",
+   "maj": "2026-11-30T20:28:54.704Z"
+  },
+  "P4": {
+   "choix": "ok",
+   "note": "",
+   "maj": "2026-11-30T20:29:05.607Z"
+  },
+  "U1": {
+   "choix": "non",
+   "note": "",
+   "maj": "2026-11-30T20:26:45.170Z"
+  },
+  "U10": {
+   "choix": "active",
+   "note": "",
+   "maj": "2026-11-30T20:27:52.871Z"
+  },
+  "U11": {
+   "choix": "fondu",
+   "note": "",
+   "maj": "2026-11-30T20:28:04.879Z"
+  },
+  "U2": {
+   "choix": "essentiel",
+   "note": "",
+   "maj": "2026-11-30T20:26:51.059Z"
+  },
+  "U3": {
+   "choix": "colorer",
+   "note": "",
+   "maj": "2026-11-30T20:27:00.573Z"
+  },
+  "U4": {
+   "choix": "coupe",
+   "note": "",
+   "maj": "2026-11-30T20:27:09.100Z"
+  },
+  "U5": {
+   "choix": "ligne",
+   "note": "",
+   "maj": "2026-11-30T20:27:18.026Z"
+  },
+  "U6": {
+   "choix": "source",
+   "note": "",
+   "maj": "2026-11-30T20:27:26.787Z"
+  },
+  "U7": {
+   "choix": "garder",
+   "note": "",
+   "maj": "2026-11-30T20:27:33.218Z"
+  },
+  "U8": {
+   "choix": "pincement",
+   "note": "",
+   "maj": "2026-11-30T20:27:40.698Z"
+  },
+  "U9": {
+   "choix": "masque",
+   "note": "",
+   "maj": "2026-11-30T20:27:45.844Z"
+  }
+ }
+}

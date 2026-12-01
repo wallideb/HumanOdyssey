@@ -1,0 +1,175 @@
+/* Atlas des histoires humaines — menu de l'atlas, liens internes, progression locale, petits comportements.
+   Sans dépendance. À inclure AVANT les scripts de la page (il nettoie l'adresse au chargement). */
+
+/* Seule occurrence des adresses des pages (SPEC §3) : la construction finale les remplace par des chemins relatifs. */
+/* Signalement d'une erreur (drapeau des cartons et des fiches). `url` : adresse ouverte par « Envoyer », avec des jetons remplacés
+   par le contenu du signalement, encodé : {carte} {objet} {lien} {message} {contact} {texte} (texte = le signalement entier).
+   Exemples : "mailto:adresse@exemple.org?subject=Atlas%20:%20{objet}&body={texte}" ;
+              "https://github.com/UTILISATEUR/DEPOT/issues/new?title={objet}&body={texte}" ;
+              un formulaire prérempli (un champ par jeton). Vide : seul « Copier le signalement » est proposé. */
+const ATLAS_SIGNAL={url:""};
+const ATLAS_LINKS={
+ accueil:"https://claude.ai/artifact/Ng7WKDWzFdJPaTYdemjCSt",
+ antiquite:"https://claude.ai/artifact/S4w32NiiWdf2yRN1QdRtZ5",
+ afrique:"https://claude.ai/artifact/95mhVs2vJTYZYaRHWXZ1FB",
+ asie:"https://claude.ai/artifact/VJSF7ai2eHr2LXfSnK1739",
+ europe:"https://claude.ai/artifact/CCHqnLD3sKnrQtTZcsPNE3",
+ amnord:"https://claude.ai/artifact/DoiAGtp3H3u6Hof9GX22oj",
+ amsud:"https://claude.ai/artifact/Mu3Lo1ydZZ2ZeGQKLF84AK",
+ oceanie:"https://claude.ai/artifact/DpAzkgXb9Zzs41vGkLNpNR"
+};
+/* Vrai = navigation dans le même onglet, avec fondu de sortie (site final). Faux = nouvel onglet (artefacts). */
+var ATLAS_SAME_TAB=window.ATLAS_SAME_TAB===true;
+
+/* clé, nom, phrase (films) — les six cartes sont rangées par ordre alphabétique */
+const ATLAS_PAGES=[
+ ["accueil","Le peuplement de la Terre","Accueil de l'atlas : le film d'ouverture."],
+ ["antiquite","Le monde antique","Film : de l'écriture à 476."],
+ ["afrique","Afrique"],["amnord","Amérique du Nord"],["amsud","Amérique du Sud"],
+ ["asie","Asie"],["europe","Europe"],["oceanie","Océanie"]
+];
+/* Silhouettes très simplifiées (Natural Earth 1:110 m, projection azimutale équivalente, grille 96). */
+const ATLAS_SHAPES={
+ afrique:"M75 55l1 13-7 6 0 5-9 10-9 2-9-20 2-8-6-12 1-6-6-3-16 1-8-9 1-12 15-16 17-1-1 4 9 4 3-3 14 2 0 4-2-1 13 20 3 1 7-2-2 9zM86 65l1 4-7 12-2-4 1-6z",
+ asie:"M61 37l2-4 6 3 2-1-1 9 3 3-2 2-5-5-2 3 4 0-2 3 3 5-3 6-8 4 4 7-4 3-4-4-1 4 5 7-6-6-1-7-2 0-3-6-9 6-3 7-3-13-14-9-2-4 0 6 4 0 2 4-5 3-10 1-1-17 5-7-4-3 1-3 7 4 2-2 4 10 2-4-1-3 3-2-3-1 2-3 7 3 1-3 4 0 9 7 6-1 0-2 6 2zM91 77l0 6-9-4zM68 77l3-1-2 9-5 0-2-4zM58 84l2 3-10-9zM71 41l0-6-2 1-5-3-3 5-3 1-8-2 0 2-6 1-5-5-8-2 6-13 2 2 2-3-2 5 3-5 2 1 5-5 2 3 7 0 13-11 8 19-7-10 0 5-4 4 0 5 3-1 2 4z",
+ europe:"M50 27l-5 6 1 5-4 7-3 1-1-8-5 1 1-7 18-14 2 1-1 4 3 9-2 5-6-1zM36 46l4 3 9-1-1-6 3 1-1-4 4-1 0 4 6 7-1 2 11 3-2 5-3 3-6-1-2 9-7 3 0 7-5-9-8-8-1 3 8 7-2 0-2 4-8-13-8 1-10 9-9-4 3-10 10 3 2-5-2-6 3 2 0-2 13-4 1-5 3-2zM22 45l-1-4 3-6 2 3-2 3 2 9-8 0zM24 19l-3 3-5-2 2-4zM88 37l1 4 2 1-11 4-3 4 0 4 5 2-2 4 3 6-15-3 2-9-11-3 1-2-6-7 2-10-3-11 2-1 7 3-1 3-4-1 4 5-1-3 2 1 2-4-1-4 3 3 3-6 4-1-1-3z",
+ amnord:"M36 18l10 8 5 1 1-5 3 5 0-3 2 1-6 11 8 4 2 4-1-12 6 3 1-3 9 6-8 9 4-4 1 3 3-1-6 5-3 9-1-2 1 3-4 6 1 6-4-5-9 1-3 2-1 6 3 4 8-3-2 6 6 0 1 5 6 0 0 3-6-1-5-5-18-6-8-16 3 10-5-6-4-14 5-9-1-14-3-7-3 0 2-1-7 0-4-2 7 1-1-5 4 0 1-4 2 2 2-3 4 2zM57 21l8 4 0 2-2-1 3 5-7-2 1-4-7-2 1-3zM59 9l4-4 11 7 2 15-5-1-9-10-4 0z",
+ amsud:"M47 63l2 4-8 6 1 2-3 3 2 2-2 7-3 2-4-8 1-6-1 1 1-32-7-4-8-12 2-8 3-4 0-6 7-5 0 4 3-4 10 2 6 6 5 0-1 4 4-2 1 6 19 8 0 5-5 4-4 12-8 3-8 11z",
+ oceanie:"M38 17l10 4 4 6-8-4-5 3zM70 76l6-3-6 6-3 0zM23 60l-8 6-4 0-6-17 8-5 5-9 6 0 3-6 5 1-1 4 7 4 3-10 5 11 9 10-4 16-5 2-6-1-3-5-1 1 0-3-1 3-6-4z"
+};
+function atlasShape(cle,taille){
+ const s=taille||52,o='<svg width="'+s+'" height="'+s+'" viewBox="0 0 96 96" aria-hidden="true" focusable="false">';
+ if(cle==="accueil")return o+'<circle cx="48" cy="48" r="27" fill="currentColor"/><path d="M48 21a27 27 0 0 1 0 54 38 38 0 0 0 0-54z" fill="#0c2f52" opacity=".5"/></svg>';
+ if(cle==="antiquite")return o+'<rect x="25" y="22" width="46" height="52" rx="8" fill="currentColor"/><path d="M35 36l5 3-5 3M46 39h15M35 53h9M49 50l5 3-5 3M59 53h2M35 64l5 0M45 61l5 3-5 3M55 64h6" fill="none" stroke="#0c2f52" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity=".75"/></svg>';
+ return o+'<path d="'+(ATLAS_SHAPES[cle]||"")+'" fill="currentColor" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/></svg>';
+}
+
+/* ---- Progression locale (localStorage sous try/catch ; repli en mémoire) ---- */
+const atlasProgress=(function(){
+ const K="atlas-progress";let mem={};
+ function lire(){try{const s=localStorage.getItem(K);if(s)mem=JSON.parse(s)}catch(e){}
+  if(!mem||typeof mem!=="object")mem={};if(!mem.vu||typeof mem.vu!=="object")mem.vu={};return mem}
+ function ecrire(){try{localStorage.setItem(K,JSON.stringify(mem))}catch(e){}}
+ return{
+  get(cle){const d=lire();return cle===undefined?JSON.parse(JSON.stringify(d)):d[cle]},
+  set(cle,valeur){lire();if(valeur===undefined||valeur===null)delete mem[cle];else mem[cle]=valeur;ecrire();return valeur},
+  visit(page){lire();if(!mem.vu[page]){mem.vu[page]=1;ecrire()}},
+  seen(page){return !!lire().vu[page]}
+ };
+})();
+/* Entre artefacts (origines différentes), les pages vues voyagent dans l'adresse (« vu=asie.europe »), lu puis retiré ici. */
+(function(){try{
+ const h=location.hash.slice(1);if(!/(^|&)vu=/.test(h))return;const reste=[];
+ h.split("&").forEach(p=>{if(p.indexOf("vu=")===0)p.slice(3).split(".").forEach(k=>{if(ATLAS_LINKS[k])atlasProgress.visit(k)});else if(p)reste.push(p)});
+ history.replaceState(null,"",location.pathname+location.search+(reste.length?"#"+reste.join("&"):""));
+}catch(e){}})();
+
+/* ---- Liens internes ---- */
+function atlasHref(cle,hash){
+ let h=hash==null?"":typeof hash==="object"?Object.keys(hash).map(k=>hash[k]===true?k:k+"="+encodeURIComponent(hash[k])).join("&"):String(hash).replace(/^#/,"");
+ if(!window.ATLAS_SAME_TAB){const v=Object.keys(atlasProgress.get("vu")).filter(k=>ATLAS_LINKS[k]);if(v.length)h+=(h?"&":"")+"vu="+v.join(".")}
+ return(ATLAS_LINKS[cle]||"")+(h?"#"+h:"");
+}
+function atlasGo(cle,hash){
+ const u=atlasHref(cle,hash);
+ if(!window.ATLAS_SAME_TAB){window.open(u,"_blank","noopener");return}
+ let memePage=false;try{memePage=new URL(u,location.href).href.split("#")[0]===location.href.split("#")[0]}catch(e){}
+ if(memePage){location.href=u;return}
+ let v=document.querySelector(".ak-veil");
+ if(!v){v=document.createElement("div");v.className="ak-veil";document.body.appendChild(v);v.offsetWidth}
+ v.classList.add("is-on");
+ setTimeout(()=>{location.href=u},matchMedia("(prefers-reduced-motion:reduce)").matches?140:300);
+}
+function atlasLink(a){
+ const k=a.getAttribute("data-atlas");if(!ATLAS_LINKS[k])return;
+ a.href=atlasHref(k,a.getAttribute("data-atlas-hash")||"");
+ if(window.ATLAS_SAME_TAB){a.removeAttribute("target")}else{a.target="_blank";a.rel="noopener"}
+}
+function atlasLinks(racine){(racine||document).querySelectorAll("a[data-atlas]").forEach(atlasLink)}
+(function(){
+ const lien=e=>e.target&&e.target.closest?e.target.closest("a[data-atlas]"):null;
+ ["pointerover","focusin","touchstart","auxclick"].forEach(t=>document.addEventListener(t,e=>{const a=lien(e);if(a)atlasLink(a)},{capture:true,passive:true}));
+ document.addEventListener("click",e=>{const a=lien(e);if(!a)return;atlasLink(a);
+  if(window.ATLAS_SAME_TAB&&e.button===0&&!e.metaKey&&!e.ctrlKey&&!e.shiftKey&&!e.altKey&&!e.defaultPrevented){e.preventDefault();atlasGo(a.getAttribute("data-atlas"),a.getAttribute("data-atlas-hash")||"")}},true);
+ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",()=>atlasLinks());else atlasLinks();
+ window.addEventListener("pageshow",e=>{if(e.persisted){const v=document.querySelector(".ak-veil");if(v)v.classList.remove("is-on")}});
+})();
+
+/* ---- Menu de l'atlas ----
+   atlasMenu({page:"asie", mount:element, label:"Asie", mapHash:()=>"annee=1453"})
+   mapHash (facultatif) : paramètres ajoutés aux liens vers les AUTRES cartes (même année). Renvoie {el,open,close,toggle,refresh}. */
+function atlasMenu(opt){
+ opt=opt||{};const page=opt.page||"",nom=k=>(ATLAS_PAGES.find(p=>p[0]===k)||[])[1]||"";
+ const estCarte=k=>ATLAS_PAGES.findIndex(p=>p[0]===k)>1;
+ const el=document.createElement("div");el.className="ak-menu";
+ const etiquette=opt.label!==undefined?opt.label:estCarte(page)?nom(page):"";
+ const trait=(t,d)=>'<svg class="ak-ic" width="'+t+'" height="'+t+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+d+'"/></svg>',COCHE=trait(14,"M5 12.5l4.5 4.5L19 7.5");
+ el.innerHTML='<button type="button" class="ak-brand ak-glass" aria-haspopup="dialog" aria-expanded="false" aria-label="Menu de l\'atlas'+(etiquette?" — "+etiquette:"")+'">'
+  +'<svg width="26" height="26" viewBox="0 0 26 26" fill="none" aria-hidden="true"><circle cx="13" cy="13.5" r="8.2" stroke="currentColor" stroke-width="1.75"/><path d="M13 5.3c-3.6 2.7-3.6 13.7 0 16.4M4.8 13.5h16.4" stroke="currentColor" stroke-width="1.3" opacity=".5"/><circle cx="21" cy="5" r="2.3" fill="var(--ak-gold)"/></svg>'
+  +'<span>Atlas</span>'+(etiquette?"<small>"+etiquette+"</small>":"")
+  +''+trait(16,"M6 9l6 6 6-6")+'</button>'
+  +'<div class="ak-menu__scrim"></div><div class="ak-menu__panel ak-glass ak-glass--strong ak-scroll" role="dialog" aria-modal="true" aria-label="Menu de l\'atlas" tabindex="-1"></div>';
+ const btn=el.firstChild,panel=el.lastChild;let ouvert=false;
+ function item(p,tuile){
+  const k=p[0],ici=k===page,vu=atlasProgress.seen(k),reprise=!ici&&atlasProgress.get("reprise."+k);
+  let h="";if(!ici){if(estCarte(k)&&estCarte(page)&&opt.mapHash){try{h=opt.mapHash(k)||""}catch(e){}}else if(typeof reprise==="string")h=reprise}
+  const etat=ici?(tuile?"ici":"Vous êtes ici"):reprise&&!tuile?"Reprendre":vu?COCHE+(tuile?'<span class="ak-sr">déjà visitée</span>':"Vu"):"";
+  return'<a class="ak-link'+(tuile?" ak-link--tile":"")+(vu&&!ici?" is-seen":"")+'" data-atlas="'+k+'"'+(h?' data-atlas-hash="'+String(h).replace(/"/g,"&quot;")+'"':"")+(ici?' aria-current="page"':"")+'>'
+   +'<span class="ak-link__pic">'+atlasShape(k,tuile?64:52)+'</span><span class="ak-link__name">'+p[1]+'</span>'
+   +(p[2]&&!tuile?'<span class="ak-link__text">'+p[2]+'</span>':"")+(etat?'<span class="ak-link__state">'+etat+'</span>':"")+'</a>';
+ }
+ function refresh(){
+  panel.innerHTML='<p class="ak-label">Films</p>'+ATLAS_PAGES.slice(0,2).map(p=>item(p,false)).join("")
+   +'<p class="ak-label">Cartes <span>de l\'an 1000 à aujourd\'hui</span></p><div class="ak-menu__grid">'+ATLAS_PAGES.slice(2).map(p=>item(p,true)).join("")+'</div>';
+  atlasLinks(panel);
+ }
+ const cibles=()=>[btn].concat([].slice.call(panel.querySelectorAll("a")));
+ function open(){if(ouvert)return;ouvert=true;refresh();el.classList.add("is-open");btn.setAttribute("aria-expanded","true");
+  const c=panel.querySelector("[aria-current]")||panel.querySelector("a");setTimeout(()=>{if(ouvert&&c)c.focus({preventScroll:true})},60)}
+ function close(rendreFocus){if(!ouvert)return;ouvert=false;el.classList.remove("is-open");btn.setAttribute("aria-expanded","false");if(rendreFocus)btn.focus()}
+ const toggle=()=>ouvert?close(true):open();
+ btn.addEventListener("click",toggle);
+ el.querySelector(".ak-menu__scrim").addEventListener("click",()=>close(false));
+ document.addEventListener("pointerdown",e=>{if(ouvert&&!el.contains(e.target))close(false)});
+ panel.addEventListener("click",e=>{const a=e.target.closest("a");if(!a)return;if(a.hasAttribute("aria-current"))e.preventDefault();close(true)});
+ el.addEventListener("keydown",e=>{
+  if(!ouvert)return;const f=cibles(),i=f.indexOf(document.activeElement);let n=-1;
+  if(e.key==="Escape"){e.preventDefault();e.stopPropagation();close(true);return}
+  if(e.key==="Tab")n=e.shiftKey?(i<=0?f.length-1:i-1):(i>=f.length-1?0:i+1);
+  else if(e.key==="ArrowDown"||e.key==="ArrowRight")n=i>=f.length-1?1:i+1;
+  else if(e.key==="ArrowUp"||e.key==="ArrowLeft")n=i<=1?f.length-1:i-1;
+  else if(e.key==="Home")n=1;else if(e.key==="End")n=f.length-1;
+  if(n>=0){e.preventDefault();f[n].focus()}
+ });
+ if(page)atlasProgress.visit(page);
+ refresh();if(opt.mount)opt.mount.appendChild(el);
+ return{el,open,close,toggle,refresh};
+}
+
+/* ---- Petits comportements partagés ---- */
+/* Message bref en bas de l'écran : akToast("Lien copié") */
+function akToast(texte,duree){
+ let t=akToast.el;
+ if(!t){t=akToast.el=document.createElement("div");t.className="ak-toast";t.setAttribute("role","status");document.body.appendChild(t);t.offsetWidth}
+ t.innerHTML=(typeof akIcon==="function"?akIcon("coche",18):"")+"<span></span>";t.lastChild.textContent=texte;
+ t.classList.add("is-on");clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove("is-on"),duree||2400);return t;
+}
+/* Bascule segmentée : <div class="ak-seg" role="radiogroup"><button role="radio" aria-checked="true" data-value="essentiel">…
+   akSeg(el,valeur=>{…}) gère clic, flèches et aria-checked ; renvoie {set(valeur)}. */
+function akSeg(el,surChangement){
+ const b=[].slice.call(el.querySelectorAll('[role="radio"]'));
+ function set(v,prevenir){b.forEach(x=>{const on=x.dataset.value===v;x.setAttribute("aria-checked",on?"true":"false");x.tabIndex=on?0:-1});if(prevenir&&surChangement)surChangement(v)}
+ b.forEach((x,i)=>{x.type="button";x.tabIndex=x.getAttribute("aria-checked")==="true"?0:-1;
+  x.addEventListener("click",()=>{if(x.getAttribute("aria-checked")!=="true")set(x.dataset.value,true)});
+  x.addEventListener("keydown",e=>{const d=e.key==="ArrowRight"||e.key==="ArrowDown"?1:e.key==="ArrowLeft"||e.key==="ArrowUp"?-1:0;
+   if(d){e.preventDefault();const n=b[(i+d+b.length)%b.length];n.focus();set(n.dataset.value,true)}})});
+ return{set:v=>set(v,false)};
+}
+/* Interface qui s'efface : après `delai` ms sans geste, pose .ak-idle sur `el` (les .ak-autohide se replient).
+   Renvoie {on(),off()} : n'activer que pendant une lecture. */
+function akIdle(el,delai){
+ let t=0,actif=false;const ms=delai||3000;
+ function reveil(){el.classList.remove("ak-idle");clearTimeout(t);if(actif)t=setTimeout(()=>{if(!el.querySelector(":focus-visible"))el.classList.add("ak-idle")},ms)}
+ ["pointermove","pointerdown","keydown","wheel","touchstart"].forEach(x=>el.addEventListener(x,reveil,{passive:true}));
+ return{on(){actif=true;reveil()},off(){actif=false;reveil()}};
+}

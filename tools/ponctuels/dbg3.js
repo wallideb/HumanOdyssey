@@ -1,0 +1,3 @@
+const {chromium}=require('playwright');(async()=>{const b=await chromium.launch();const p=await b.newPage({viewport:{width:1400,height:900}});const err=[];p.on('pageerror',e=>err.push(e.message));
+await p.goto('file:///tmp/claude-0/-home-claude/a64a3ee2-ec60-54e3-a632-f4b4c57ded7d/scratchpad/acc_test.html');await p.waitForTimeout(5000);
+console.log(await p.evaluate(()=>{const c=document.querySelector('#crawl'),t=document.querySelector('#tilt');return [c.hidden,getComputedStyle(c).display,JSON.stringify(c.getBoundingClientRect()),JSON.stringify(t.getBoundingClientRect()),t.getAnimations().map(a=>a.playState+' '+a.currentTime).join(),getComputedStyle(t).transform]}),err);await b.close()})();

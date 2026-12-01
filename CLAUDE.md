@@ -1,0 +1,88 @@
+# Atlas des histoires humaines — instructions pour Claude
+
+Lis ce fichier en entier avant tout travail, puis `docs/MIGRATION.md` (ce qu'il faut faire maintenant) et `docs/A_FAIRE.md` (ce qui reste).
+L'historique complet du projet est dans `docs/JOURNAL.md` (à compléter à la fin de chaque séance de travail).
+
+## Le projet
+Site statique, en français, publié sur GitHub Pages :
+- **accueil** : le peuplement de la Terre (`accueil/`) → `site/index.html` ;
+- **six cartes interactives « Royaumes et empires »**, de l'an 1000 à 2026 : Asie, Afrique, Europe, Amérique du Nord, Amérique du Sud, Océanie → `site/cartes/*.html` ;
+- **film** « Le monde antique, de l'écriture à 476 » (`antiquite/`) → `site/films/antiquite.html`.
+Chaque page est un fichier HTML autonome (données et code intégrés). Seules ressources externes : Google Fonts, trois bibliothèques
+jsDelivr (accueil et film), et les images des événements servies par Wikimedia Commons.
+
+## Règles de travail (demandes permanentes de l'utilisateur)
+1. Répondre en français. Explications complètes et pédagogiques, mais aller au plus efficace ; économiser les jetons.
+2. **Ne rien inventer.** Un fait non vérifié se dit « non vérifié » ; toute source utilisée est citée (dans la réponse, jamais dans les
+   textes narratifs de l'atlas : pas de « selon Wikipédia » dans les cartons ni les fiches).
+   **Règle des sources (utilisateur, 1er décembre 2026)** : Wikipédia fait foi en l'absence d'autre source ; si une source historique
+   documentée diffère de Wikipédia, c'est cette source qui l'emporte ; dans le doute, Wikipédia. Ne soumettre à l'utilisateur que les
+   vrais conflits (fiches qui se contredisent). L'atlas est gratuit et fait pour informer : le risque d'erreur est dit dans
+   l'avertissement de chaque page, il n'a pas à être rappelé ailleurs.
+3. Neutralité et impartialité des textes. Même vocabulaire pour toutes les régions (« peuples », « groupes », pas « tribus »).
+4. Créditer chaque outil, donnée, fond de carte et image utilisés (page de crédits du site : voir `docs/MIGRATION.md`).
+5. **Corriger les défauts constatés au lieu de les lister.** Ne jamais annoncer « c'est bon » sur la foi des seuls tests automatiques :
+   lancer l'audit par clics réels (`tools/ux_tout.sh`) **et regarder les planches de captures** (`tools/planche.py`). Chaque relecture
+   visuelle complète d'une carte a trouvé 2 à 7 défauts que les contrôles automatiques ne voyaient pas.
+6. Après deux essais infructueux sur une même approche, remettre l'approche en question.
+7. Respecter les décisions écrites (arbitrages, `docs/A_FAIRE.md`). En cas de doute sur un choix éditorial, demander.
+8. Sous-agents : peu nombreux, consignes courtes, modèle adapté à la tâche ; faire des sauvegardes intermédiaires (commits).
+9. Ne jamais relancer `tools/ponctuels/apply_patches.py` (un second passage avait corrompu des textes).
+
+## Arborescence
+| Dossier | Contenu |
+|---|---|
+| `moteur/` | **Moteur unique des six cartes** : `build.py`, `gabarit.html`, `cartes/<carte>.json` (configuration), `css/`, `js/` |
+| `asie/`, `src/` (= Afrique), `europe/`, `amnord/`, `amsud/`, `oceanie/` | Données d'une carte : fichiers `d*.js` (dans `data/` pour Europe, Amériques, Océanie), `out/` (géométrie, drapeaux, projection), `x_major.js` (événements majeurs = mode Essentiel), `x_images.js` (images Commons), scripts de géométrie `*.mjs` |
+| `tours_<carte>.json` | Visites guidées |
+| `accueil/`, `antiquite/` | Accueil et film : sources, `build.py`, tests |
+| `refonte/ui/` | Kit d'interface commun (menu de l'atlas, icônes, styles) |
+| `refonte/globe/` | Texture et module de la Terre (accueil, film) |
+| `refonte/tests/`, `tools/` | Tests et outils (voir plus bas) ; `tools/ponctuels/` : scripts de mise au point anciens, non adaptés au dépôt |
+| `relecture/`, `arbitrages/`, `corrections/` | Suivi éditorial : décisions de l'utilisateur, lignes à relire |
+| `site/` | Site assemblé (produit par `tools/build_site.py`, non versionné si le déploiement passe par une action) |
+| `docs/` | Journal, migration, reste à faire, archives |
+
+Les anciens documents citent des chemins `/home/claude/...` : c'est la racine de ce dépôt.
+
+## Construire
+```bash
+npm install                                   # une fois : d3-geo, d3-array, topojson-client, mapshaper, flag-icons…
+python3 moteur/build.py toutes --silencieux   # six cartes → <dossier>/<carte>.html
+(cd accueil && python3 build.py)              # accueil
+(cd antiquite && python3 film_data.py && python3 build.py)   # film
+python3 tools/build_site.py                   # site/ + site.zip ; doit afficher 8 lignes « restantes: 0 »
+```
+`moteur/build.py <carte> --donnees <dossier> --sortie <fichier> --charset` construit une page d'essai ouvrable en `file://`.
+Le moteur charge tout fichier `dNN_*.js` (NN ≥ 14) présent dans le dossier de données : c'est la façon d'ajouter des données.
+La construction est déterministe : `docs/site.md5` donne l'empreinte attendue de chaque fichier de `site/` à l'état livré.
+
+## Tester (Playwright et Chromium doivent être installés)
+```bash
+node tools/test_site.js                        # site assemblé : liens, navigation, erreurs console
+bash refonte/tests/tout.sh rapide              # fonctions des six cartes : 12 lignes [OK] attendues
+node refonte/tests/continuer.js refonte/vivant/<carte>.html --limite=900   # lecture complète avec « Continuer »
+RAPIDE=1 node refonte/tests/pauses.js          # pauses sur tous les événements majeurs (oracle : x_major.js)
+node tools/test_images.js                      # cartons illustrés, bureau + téléphone (VP=1280x720 pour un portable)
+node tools/test_signal.js                      # drapeau de signalement (carton et fiche), images bloquées
+(cd accueil && node tests/parcours.js)         # accueil : 71 contrôles
+(cd antiquite && node tools/test_film.js)      # film : 67 contrôles
+bash tools/ux_tout.sh                          # audit par clics réels, 8 pages × bureau/téléphone, ≈ 40 min, 16 lignes « FIN »
+node tools/ux_bilan.js refonte/audit           # bilan de l'audit
+python3 tools/planche.py refonte/audit <page>-<bureau|tel> 2 1000   # planches de captures à relire à l'œil
+```
+`refonte/tests/tout.sh` reconstruit d'abord les pages d'essai `refonte/vivant/*.html` ; les autres tests les supposent à jour.
+Les tests servent localement les polices, les bibliothèques (depuis `node_modules`) et des images d'essai à la place de Wikimedia.
+Crochet de test dans les cartes : `window.__atlas` (setMode, setYear, start, stop, showEv, pauseKeys, evKeys, playState, curEvent…).
+
+## Points d'attention du moteur
+- Modes **Essentiel** (événements de `x_major.js`, pauses) et **Complet**. Les pauses de lecture portent sur `pauseList()` (`main_tail.js`).
+- Carton d'événement : image en bandeau sur grand écran, en vignette (`evth`) sur téléphone ou quand la place manque ; boutons collés
+  (`evlong`) si le texte défile. Logique dans `moteur/js/m2.js` (`loge`), styles dans `moteur/css/m2.css`.
+- `moteur/js/m2.js` et `moteur/css/m2.css` sont chargés en dernier : c'est là que vont les correctifs d'ergonomie.
+- Les liens entre pages sont dans `ATLAS_LINKS` (`refonte/ui/atlas-menu.js`) : URL d'artefacts claude.ai, remplacées par des chemins
+  relatifs par `tools/build_site.py`.
+- Signalement d'une erreur : drapeau dans chaque carton et chaque fiche (`data-sig`), fenêtre dans `moteur/js/m2.js`. L'adresse de
+  réception se règle dans `ATLAS_SIGNAL` (`refonte/ui/atlas-menu.js`) ; vide, seul « Copier le signalement » est proposé.
+- Images : `x_images.js` = `{"année|titre": {src, page, credit, lic, alt}}`, `src` de la forme
+  `https://commons.wikimedia.org/wiki/Special:FilePath/<fichier>?width=960`. Si l'image ne charge pas, le bloc disparaît.

@@ -1,0 +1,4 @@
+// Avertissement visible d'échelle (carte marine aux îles agrandies)
+(()=>{ const m=document.querySelector("#mapwrap")||document.querySelector(".mapwrap")||document.querySelector("#map")?.parentNode; if(!m||!CFG.scaleNote) return;
+ const d=document.createElement("div"); d.className="scalenote"; d.textContent="⚠ "+CFG.scaleNote; d.title=CFG.method; m.appendChild(d);
+ const st=document.createElement("style"); st.textContent=".scalenote{position:absolute;left:12px;bottom:12px;z-index:6;font:500 11px var(--f-mono,monospace);letter-spacing:.04em;background:var(--panel);color:var(--ink);border:1px solid var(--rule);border-radius:999px;padding:4px 10px;opacity:.92;pointer-events:auto;cursor:help}@media(max-width:820px){.scalenote{bottom:auto;top:8px;left:8px;max-width:58%;font-size:9.5px;padding:3px 8px;line-height:1.3}}body.intro .scalenote{display:none}"; document.head.appendChild(st); })();

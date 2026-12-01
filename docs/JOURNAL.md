@@ -1,0 +1,273 @@
+# CHECKPOINT UX (session quota proche)
+Plan: ux.js partagé (asie/ + src/), inclus avant main_tail.js dans build.py. Lots: L1 recherche(1)+URL(2)+préc/suiv(4); L2 légende(5)+survol(8)+mini-frise(3); puis 9,10,11.
+Après chaque lot: build, zip, publier (Asie VJSF7ai2eHr2LXfSnK1739, Afrique 95mhVs2vJTYZYaRHWXZ1FB), noter ici.
+Backups: /home/claude/bak_pre_ux/ (sources avant UX)
+## Statut
+- [x] L1+L2 PUBLIÉS (Asie v10, Afrique v19, 2026-11-12)  - [ ] 9  - [ ] 10  - [ ] 11
+- 2026-11-12 L1+L2 CODE ÉCRIT: /home/claude/ux.js + ux.css (partagés, injectés par build.py via marqueur /*UX*/ dans main_tail.js; hooks uxFiche/uxHome/uxRestore). Build OK syntaxe. Reste: tests Playwright, captures, zip, publication. (Point 1 recherche existait déjà.)
+- 2026-11-12 L1+L2 TESTÉS OK (Playwright asie+afrique, 0 erreur script). Zips refaits (Royaumes-et-empires-d-*.html). Reste: PUBLIER (Artifact, mêmes url, file_path= .../Royaumes-et-empires-d-Asie.html / -Afrique.html), puis lots 9,10,11.
+- Reprise: lots 9 (frise filtrable par thème), 10 (résumé de période à l'entrée d'une ère: ERAS dans main_head.js ligne 5), 11 (glossaire: GL/PEOPLE gloss.js / d12_gloss.js). Même méthode: code dans ux.js (partagé) + build des 2 projets + test /scratchpad/ux_t.js + publier.
+- L3 (9,10,11) code écrit dans ux.js/ux.css; reste tests+revue+publication
+- L3 (9,10,11) TESTÉ + corrigé (Ceuta PNOWX Afrique). Publication en cours (Asie v11, Afrique v20).
+- 2026-11-12 ÉTAPE A: ERATXT corrigés (Yuan, Okhotsk 1639-40, Ottoman 1922, Ghana/Almoravides contesté, Zimbabwe/Kilwa, Sokoto, 1960=17) + ERAREF liens. Vérifié: en.wiki Ghana_Empire, Year_of_Africa, Ivan_Moskvitin, Sokoto_Caliphate; worldhistory Kilwa.
+- ÉTAPE B: ESLint (no-undef etc.) 0 vraie erreur; corrigé doublons ctrl darfur/wadai/baguirmi (data.js Afrique; Darfour garde la période mahdiste 1884-98). Code mort repéré non supprimé: renderFicheOld, drawLabelsFlags, relBadge, prodChips, itemPred, FIELDS.
+- ÉTAPE C: intégrité données OK (refs événements, NAMEMAP, ctrl, lieux). Afrique: 174/244 événements (anciens, 1700+) sans source propre -> lien de repli Wikipédia vers l'entité (evFbSrc dans src/main_head.js). Non vérifiés un par un.
+- ÉTAPE D: tests OK (ux_t, ux3, integ, lint). Publication Asie v12 / Afrique v21. Backup bak_post_review/.
+## LOT 4 (2026-11-12): 13 aide, 7 comparer, 12 visites guidées
+- Agents sonnet lancés: contenus -> /home/claude/tours_asie.json, tours_af.json (format: [{id,title,intro,steps:[{y,lon,lat,place,t,x,src:[label,url]}]}])
+- Code dans ux.js (suite). Étapes: E1 aide / E2 comparer / E3 visites / publier.
+- E1+E2+E3(moteur) code écrit (ux.js: HELP, uxCmp*, uxTour*; build.py injecte UXTOURS depuis tours_*.json). Reste: tests, contenu agents, publier.
+- E1 (aide) + E2 (comparer) TESTÉS OK sur les 2 cartes. Attente contenus visites (agents) puis test E3 + publication.
+- Contenu visites Asie reçu (4 visites x 7 étapes, sourcées) et intégré.
+- E3 moteur testé sur Asie (carte de visite + tracé). Attente tours_af.json (agent Afrique).
+- LOT 4 TERMINÉ: contenus Afrique intégrés (Malindi 1414 re-sourcé sur en.wiki Malindi; 1807 reformulé). Tests u4.js OK. Publié Asie v13 / Afrique v22. Backup bak_post_L4/. Limites: coordonnées de quelques lieux approximatives (Awdaghust, Koumbi Saleh, Tondibi, Sofala, Kanem); sources surtout Wikipédia EN.
+- LOT 5 en cours: tracés visites refaits (flèches courbes, n° d'étape, noms) + lieux cités forcés (uxForced, layers.js). Reste tests/publier.
+- LOT 5 TERMINÉ: tracés visites (flèches courbes, numéros, noms anti-chevauchement, cadrage étape précédente+courante), lieux cités forcés (uxForced/uxTourNames dans layers.js). Publié Asie v14 / Afrique v23. Backup bak_post_L5/.
+- LOT 6: flèches par étape (champ mv dans tours_*.json = déplacement décrit), plus de liaison entre étapes. Tests en cours.
+- LOT 6 TERMINÉ: flèches = déplacement décrit par l'étape (mv), cumul + vue d'ensemble finale (uxTourAll). Origines vérifiées: en.wiki First_Crusade, Battle_of_Ain_Jalut, Siege_of_Acre_(1291), Battle_of_Hattin, Ming_treasure_voyages, Capture_of_Malacca_(1511), Dutch_conquest_of_the_Banda_Islands. Publié Asie v15 / Afrique v24.
+- LOT 7 en cours: zoom/suivi. main_head.js (2 cartes): clampT (bornes de déplacement), userCam (geste utilisateur annule animations + camBack), correctif pinch->1 doigt. ux.js: uxFollowCam (vue adaptée au territoire suivi). Reste tests.
+- LOT 7 TERMINÉ: zoom/suivi corrigés + revue (lint, intégrité, tous tests OK). Publié Asie v16 / Afrique v25. Backup bak_post_L7/.
+## LOT 8 (2026-11-16): lisibilité petits écrans, cadres redimensionnables, lecteur détachable. Début: captures d'état.
+- LOT 8 code écrit (fin de ux.js + ux.css): .hbtns, .uxsplit (--pw), .uxgrab (--ph mobile), lecteur .compact/.float + .uxgrip, .disc repliable, uxbar icônes sur mobile. Reste tests/captures.
+- LOT 8 TERMINÉ: tests OK (lay.js, lay2.js, u4/u5/u8, integ, ux3, ux_t, lint). Publié Asie v17 / Afrique v26. Backup bak_post_L8/.
+- LOT 8b: Rattacher corrigé (uxDrag ignore les boutons), barre d'outils carte en bas à droite sous les cartes d'événement, lecteur flottant par défaut en haut. Publié Asie v18 / Afrique v27.
+## LOT 9 (2026-11-16): bandeau « Ce qui change » (uxChgShow/uxDiff) + contours pulsés + option calques + grande année masquée sous lecteur flottant. Tests en cours.
+- LOT 9 TERMINÉ: bandeau changements (diff par entité), poignées visibles/élargies au tactile, glisser via écouteurs fenêtre, largeur du lecteur flottant réglable. Publié Asie v19 / Afrique v28.
+- LOT 10: légende unique (retirée du panneau d'accueil, complétée dans la légende carte: puissances + drapeaux UXFLAG), Méthode/sources repliées. Publié Asie v20 / Afrique v29.
+- LOT 10b: bandeau « Ce qui change » corrigé en lecture (ne demandait pas la stabilité/ignorait fast), titre = cartes comparées. Publié Asie v21 / Afrique v30.
+- LOT 11: notifications monde retirées si année < leur date (réapparaissent à la relecture) + bouton œil (.uxeye, ls ux-world). Publié Asie v22 / Afrique v31.
+- LOT 12 (final): œil déplacé dans la barre d'outils de la carte (visible à toutes tailles), Thèmes dans cette barre sur petit écran, lecteur sur une ligne. Revue finale: lint 0 erreur, 12 scripts de test OK. Publié Asie v23 / Afrique v32. Backup bak_final_1116/.
+## AMÉRIQUE DU SUD (2026-11-16) — dossier /home/claude/amsud (copie du moteur Asie)
+Plan: A géo (masque, instantanés hb, intro) / B entités+NAMEMAP / C pays modernes+chronologies / D événements sourcés / E lieux+glossaire / F intro avant 1000 / G ères+visites / H tests+publication.
+- AmSud A (géo) FAIT: geo_mask.mjs, geo_sa.mjs, overrides.mjs (BASE: 1200←1279, 1470←1400, 1550←1530, 1600←1650, 1830←1880 ; corrections Inca 1470/1550, Vilcabamba, côte portugaise, Brésil hollandais NE, Panama colombien, Pampa/Patagonie/Chaco 1830). SNAPS=[1000,1200,1400,1470,1530,1550,1600,1650,1715,1783,1800,1815,1830,1880,1900,1914,1938]+modern. Projection rotate [62,16], 860x1060. SCHEMA.md écrit (ids).
+- AmSud B (entités) : 2 agents sonnet → data/d1_powers.js+d3_colonial.js / data/d2_native.js
+- AmSud: moteur démarre (d0_config CFG, d6_map NAMEMAP/LBL/LKN/LKM/histFlag, flags SA, build.py avec stubs, tools/boot.js). Attente agents B.
+- B1 d2_native.js reçu (18 entités, sources) et intégré.
+- B2 d1_powers.js + d3_colonial.js reçus (6+15), corrigés (ctrl guyane_nl 1975), intégrés. ÉTAPE B FINIE. Étape C (MOD+DETAIL) : 2 agents.
+- Étape C lancée: agents → data/d7_mod_a.js+d8_detail_a.js (nord/Andes, 10 pays) et d7_mod_b.js+d8_detail_b.js (Brésil/cône Sud, 6). Moteur patché: DETAIL ev[8]=source par événement ; modSpecial SA (Guyane, Malouines, Panama) dans d6_map. MOD/DETAIL déclarés dans d0_config.
+- ÉTAPE C FINIE: 16 MOD, 261 événements pays (sources/événement) ; lks remplis ; événement Venezuela 2026 vérifié (USNI) et reformulé.
+- Étape D lancée (2 agents): d7b_events_a.js 1000–1808 + eras_a.json ; d7b_events_b.js 1808–2026 + eras_b.json + d8_global.js
+- D1 d7b_events_a.js (57) + eras_a.json reçus et vérifiés (refs OK).
+- ÉTAPE D FINIE: d7b_events_b.js (60), d8_global.js (31 GLOBAL), eras_a/b fusionnés dans ux.js (ERATXT/ERAREF).
+- Étape E lancée (2 agents): d10_places.js (lieux) / d12_gloss.js (personnes+sites). d10_defs.js écrit (ROLE/PROD/RELC SA).
+- SCHEMA: section F (noms G3) ajoutée. Prochaines: F intro+langues (après E), G visites+tests+publication.
+- E1 d10_places.js (132 lieux, 35 PNOW) reçu, vérifié, intégré.
+- ÉTAPE E FINIE: d12_gloss.js (150 GLP, 48 GLX) intégré ; gloss_engine: Aujourd'hui/Situer masqués si absents. Prochaine: F intro+langues.
+- Étape F lancée (2 agents): d11_intro/d11b_notes/d11c_desc ; d9_lang.js (+ node geo2.mjs).
+- F2 d9_lang.js reçu (20 codes, 28 polygones, 3 diffusions), tupi complété à partir de 1000. Aires schématiques.
+- ÉTAPE F FINIE: intro 11 scènes (Monte Verde 2026 vérifié : étude contestée réelle), langues. Correctifs moteur: srcLinks accepte [libellé,url] et URL brutes ; EV src e: ; libellé source URL. Étape G : visites (agent) → /home/claude/tours_amsud.json
+- ÉTAPE G FINIE: visites (31 étapes). CORRECTIF MAJEUR projection (signe de rotation dans main_head). Instantané 1825 ajouté (+LKS, NAMEMAP par année 1819–1828). Contrôles: lint 0, intégrité OK, 349 fiches/39 événements sans erreur.
+- AMÉRIQUE DU SUD PUBLIÉE v1: https://claude.ai/artifact/Mu3Lo1ydZZ2ZeGQKLF84AK ; zip amsud/amsud-empires.zip ; backup bak_amsud_v1/. Suite prévue: Amérique du Nord (+ Mexique, Amérique centrale, Caraïbes ; thématique amérindienne et conquête de l'Ouest).
+- AmSud v2: dates homogénéisées en av./apr. J.-C. (34 conversions BP→av. J.-C. dans intro, notes, desc, d2_native), convention notée dans la méthode.
+- AmSud v3 en cours: dates (NAMEMAP par année: Inca→1533, Vilcabamba→1572, Brésil hollandais 1630–1654, Wari/Tiwanaku déclin, Aymaras→Inca 1478, Guyanes avant 1616/1643/1650 ; Chimor ; Montevideo ; peru_v ctrl dès 1533) + couche arrivées (data/d13_arrivals.js, arrivals.js, option calques).
+- AmSud v3: agent vérificateur indépendant lancé → out/verif_dates.json (corrections à appliquer ensuite). Couche arrivées faite (21 arrivées, tailles ×1.9, option calques).
+
+## 2026-11-17 — dates vérifiées + flèches partagées + fluidité
+- AmSud v3/v4 : 19 corrections du vérificateur (Atahualpa 26/07/1533, Charcas 1559, Quito 1717/1739, Katari 9/11/1781, Puerto Cabello 1823, Malouines 1774/1776, Curalaba 21-23/12, Bahia 22/01/1808, Cayenne 1604, Vila Rica 1698, Vilcabamba 1537, Wari 500).
+- Module partagé /home/claude/arrows.js (sea=flotte, land=invasion, war=épées) ; données d13_arrows.js : Asie 34, Afrique 31, AmSud 21. CSS dans chaque head.html.
+- Asie : Zanzibar 1856/1861, Dadu 1272, occupation chola 993-1070. Afrique : Nyamwezi all.→brit. 1919, delta du Niger 1885, Ahmad Baba 1594, Mombasa 1728-1729, Grand Zimbabwe.
+- Bug corrigé : déplacer la frise pendant l'intro ramenait à l'an 1000 (3 moteurs).
+- Fluidité : plus de réécriture class/fill/aria-label inchangés à chaque année ; flèches ne redessinent plus à vide.
+- Vérifié via Chrome (Wikipédia API) : sources flèches (2 titres manquants corrigés), Ava 1364 (entité couvre Pinya/Sagaing dès 1297, gardé), Grand Trek 1835-36, Fasilidas → 1634 (exil de Mendes), Le Cap 1806/1814 (déjà juste), Banu Hilal 1052.
+- Doublons supprimés le 17/11 (TnZi…, GuDQ…). Toujours publier Asie et Afrique avec leur url d’origine (VJSF7ai2eHr2LXfSnK1739, 95mhVs2vJTYZYaRHWXZ1FB).
+- Frontières anciennes ASIE (17/11) : contrôle capitales (tools/capcheck.js, tools/pt.js, asie/tools/reg.mjs) → surcharges ajoutées : Liao 1000/1100 (→Jin après 1125), Khorasan seldjoukide 1100 (→Khwarezm après 1157), Azerbaïdjan seldjoukide 1100, Roum 1100/1200, Trébizonde 1204, Cilicie arménienne 1200/1279 (→Mamelouks 1375), Irak abbasside 1200, Khwarezm 1200, Syrie du Nord mamelouke 1279/1400, Mongolie Yuan→Yuan du Nord 1368, Kazan 1400–1552, Odisha 1100–1568, Arakan 1400–1700, Pégou 1400, Cachemire 1492, Goa portugaise 1510+, Marathes 1674–1689 (Ahmadnagar), Byzance→Ottomans en Bithynie après 1337. Nouvelles entités : abbasid, kazan, odisha. Restant : Tabriz 1200 (Ildegizides absents), points côtiers hors polygones (Bombay, Batavia…).
+- Frontières anciennes AFRIQUE (17/11) : Mali 1530, Dahomey 1650–1880, Kuba 1650–1880 (retire Lozi à Nsheng), Bunyoro/Buganda 1600–1715, Rwanda/Burundi 1700–1715 et Burundi 1880, Fouta-Djalon 1715–1880, Macina 1818–1862, Wassoulou 1878–1898, Transvaal/Orange/Lesotho/Swazi 1815–1880 (avec étiquettes Voortrekkers, souveraineté de l'Orange), Choa éthiopien 1880, partage colonial dans l'instantané 1880 (Sud-Ouest africain all. 1884, Kamerun 1884, Togo 1884, Congo fr./Oubangui 1886, Érythrée 1890, Afrique orientale brit. 1895). Restant : points côtiers hors polygones (Tripoli, Alger, Lomé…), Mali après 1600.
+- ux.js : l'encart « Nouvelle ère » de l'ère quittée disparaît dès le changement d'ère.
+
+## 2026-11-17 — Page d'accueil (accueil/)
+- accueil/src.html (+ land.js inséré à /*LAND*/) → Atlas-des-histoires-humaines.html, publiée : https://claude.ai/artifact/Ng7WKDWzFdJPaTYdemjCSt
+- Globe orthographique (d3-geo 3.1.0, topojson-client 3.1.0 via jsDelivr ; world-atlas land-110m intégré), rotation + glisser.
+- Texte d'ouverture mot à mot devant le globe puis glissement (FLIP) vers la colonne ; « Passer ».
+- Voyage 1re visite (localStorage atlas-voyage-vu) : 15 étapes (LD 350-1, Dmanisi, Jebel Irhoud/Omo, Qafzeh, sortie 70–50 ka, Madjedbebe, Bacho Kiro, Tianyuan, Yana, White Sands, Monte Verde, Lapita, Madagascar 490 apr. J.-C., Nouvelle-Zélande 1320–1350, fin) ; dates vérifiées sur Wikipédia EN via Chrome.
+- Liens vers Afrique/Asie/Amérique du Sud ; Amérique du Nord et Europe « en préparation ». À faire : lien retour depuis chaque carte vers l'accueil.
+- Accueil v2 : fond spatial étoilé (canvas), globe « vue satellite » stylisée (canvas : océan en dégradé, ~70 taches de grands milieux en dégradés radiaux découpées sur les terres, atmosphère, ombrage), défilement en perspective façon générique spatial (≈ 30 s, « Passer ») puis le texte rejoint la colonne, clic sur un continent → zoom + voile → ouverture de la carte dans un nouvel onglet (lien de secours affiché), continents sans carte → message « en préparation ». Phrase corrigée « nous nous devons de tirer les leçons… ». Build : accueil/build.py.
+- 17/11 : accueil v3 — défilement à plat (≈ 24 px/s, police Instrument Sans, texte blanc), préambule de la colonne en police sans empattement. ux.js : changer le mode de remplissage (politique/culture/langues) ou cliquer « Aa » pendant le résumé avant l'an 1000 quitte proprement le résumé (avant : carte figée sur l'an 1000). Outils : tools/introbug*.js.
+- 17/11 : accueil v4 — globe rendu par pixel (projection orthographique inverse sur texture équirectangulaire 1024×512 : milieux flous, glaces en bandes de latitude, ombrage), plus d'artefacts aux pôles ; défilement en Outfit 300.
+- 17/11 : Océanie (Australie, îles du Pacifique, Polynésie) ajoutée au programme ; carte « en préparation » sur l'accueil. Projet d'hébergement GitHub Pages évoqué.
+- 17/11 : OCÉANIE v1 publiée https://claude.ai/artifact/DpAzkgXb9Zzs41vGkLNpNR (dossier oceanie/ : geo_oc.mjs Mercator 170°E, îles agrandies jusqu'à ×14, unités géographiques fixes + NAMEMAP par année ; 41 peuples, 21 entités coloniales, 27 fiches pays, 118 événements, 32 voyages, 100 lieux, 116 glossaire, 8 scènes d'intro). Accueil : Océanie branchée.
+- 17/11 : Océanie v2 — corrections du vérificateur (Hawaï 17 janv. 1893, Organic Act 30 avril 1900, Brisbane mai 1825, Guam capitule le 10 déc. 1941, Nauru 26 août 1942 et bascules de carte au mois près, Bismarck 1885, Australes 1889, mousquets 1806–1845, guerre noire, Nouméa 2024, Darwin 236, Perth 1829, Cook ~1000, Hawaï 940–1130, Fidji oct. 1987, Micronésie 1945, Mariannes 1914). Restent mineurs : Première flotte 18–20 janv., Cook à Tahiti 12/13 avril, Palaos 25 mai/1er oct. 1994, Nouvelle-Guinée occidentale 1828/1848/1898.
+
+## 17/11 — Textes des cartes + revue + préparation Amérique du Nord
+- 4 moteurs : SKF()/UPX() — taille des textes constante à l'écran (unités de carte par pixel via getScreenCTM, bornée 0,5–3), redessin au redimensionnement ; noms de mers masqués s'ils chevauchent ; fleuves : boîte tournée ; flèches (arrows.js) : étiquette placée dans la première position libre (sous/dessus/droite/gauche) parmi window.TXTB, sinon infobulle.
+- Bugs trouvés : listes de mers asiatiques copiées par erreur dans l'Amérique du Sud et l'Océanie (corrigé : mers propres à chaque carte) ; récursion SKF corrigée avant publication.
+- Mesure (tools/overlap.js) : 0 chevauchement sur les 4 cartes (bureau 1400×900, téléphone 390×844, zoom ×3), textes 11–15 px.
+- Lint (lint/*.chk.js) : aucune erreur réelle (seuls des faux positifs protégés par typeof) ; code mort signalé : relBadge, prodChips, sect, itemPred, arrSrc, chgStable.
+- amnord/ : moteur copié, masque (36 pays/territoires), fonds 1000–1938 découpés, inventaire des noms (out/names.txt), PLAN.md.
+
+## 18/11 — Amérique du Nord : construction
+- Rédacteurs sonnet stoppés par la limite hebdomadaire (reprise possible le 22/11) ; suite faite avec des agents haiku (fichiers d3b, d3c, d7_mod_c, d8_detail_c, d7b_events_c, eras, d8_global, d11*, d9_lang, d10_defs, d12_gloss) + vérificateurs haiku (verif_a.md, verif_b.md, verif_map.md).
+- Géographie (geo_na.mjs) : azimutale équivalente rotate [96,-44], 1000×1073 ; 1000–1715 = historical-basemaps + overrides (Mississippiens, Puebloans, Hohokams, Norrois, Mésoamérique 1400 depuis s1492) ; zones sans nom → aire culturelle (~id) ; petites nations → AUTO (aire culturelle + règles par nom dans d6_map) ; 1763→ = 105 unités fixes (États US, provinces CA avec Québec/Ontario N/S, Terre-Neuve/Labrador, Mexique/Yucatán/Quintana Roo/Chiapas, Amérique centrale + Mosquitos, Groenland, îles des Caraïbes agrandies ≤×7).
+- d6_map.js : NAMEMAP des unités (dates de cession/organisation, À VÉRIFIER via verif_map.md), LBL, histFlag, modSpecial (occupations US).
+- Moteur : mode « Peuples autochtones » (fillmode=aut, ENT.aut), CFG.labelOnce (une étiquette par entité).
+- Tests : 0 chevauchement (13 années), aucune erreur JS.
+- 18/11 : AMÉRIQUE DU NORD v1 publiée https://claude.ai/artifact/DoiAGtp3H3u6Hof9GX22oj ; accueil v8 (lien actif). CFG.modernFrom=1999.3 (frontières actuelles après Nunavut). Vérifs : verif_a.md (112 évts 1000–1820), verif_b.md (91 évts 1821–2026, 31 corrigés), verif_map.md (bascules, ≈20 corrigées). RESTE À VÉRIFIER (quota WebFetch) : d13_arrivals (40), tours_amnord (3 visites), d8_global, eras_a, fiches d2/d2b/d3*, d8_detail_*, d10_places, d12_gloss, points listés dans les rapports.
+- 18/11 (suite) : AMNORD v2 — bug CFG.ROT [0,0] corrigé en [96,-44] (flèches, lieux, épingles étaient décalés) ; îles des Caraïbes à taille réelle (KMAX=1) + encarts CFG.insets « Antilles » et « Petites Antilles » (cadre cliquable → flyTo, bouton « ← Carte entière », CFG.zoomLabels) ; module en fin de main_tail (dans l'IIFE). Résumé avant 1000 (5 moteurs, tools/patch_intro.py) : tailles constantes à l'écran (iu) + cadrage mobile au-dessus du panneau (introTarget/introCam). Océanie : avertissement d'échelle discret sur mobile. 5 cartes republiées.
+- 18/11 : 2e passe de vérification AMNORD (v3 publiée) : 15 points ouverts confirmés (verif_points.md) ; 37 flèches, 9 corrigées (verif_arr.md) ; 38 étapes de visites + 8 ères + 33 repères, 14 corrections (verif_tours.md). Reste non vérifié sur page : fiches ENT (d2/d2b/d3*) et DETAIL (d8_detail_*) au-delà des sources des rédacteurs, lieux (d10_places), glossaire (d12_gloss).
+- 18/11 : guerre de Sécession ajoutée (3 événements 1861/1863/1865, sources en.wikipedia American Civil War, CSA, 13th Amendment) ; 11 États confédérés → csa (sécession → 9 mai 1865 = 1865.34) ; étiquette d'encart au-dessus du cadre.
+- 18/11 : AUDIT des événements majeurs (audit/check.py + relecture manuelle des 5 frises). Manquants ajoutés via fichiers dédiés : asie/d7c_maj.js, src/d14_maj.js (EVM→EVENTS+EVX), amsud|oceanie|amnord/data/d7b_events_maj.js (câblés dans build.py). Attention : dumpev doit charger en UTF-8 (setContent) sinon faux négatifs.
+- 18/11 : événements majeurs ajoutés (Asie 9, Afrique 14, AmSud 5, Océanie 5, AmNord 30) ; audit = 0 manquant réel ; lieux hors cadre sans épingle (amnord/oceanie/amsud main_head). 5 cartes republiées.
+- 18/11 : résumé NA (fonds par époque, 'none' avant -3000, flèches Béringie/Poverty Point/Hopewell/Teotihuacan→Tikal/Thulé) ; flèches d'arrivées masquées pendant le résumé (arrows.js) ; tailles du résumé = UPX()/k (5 moteurs) ; CFG.maxK ; Océanie : îles à taille réelle (min ~2 px), 5 encarts (Micronésie, Mélanésie, Polynésie occ./or., Hawaï), étiquettes d'encart sans chevauchement. 5 cartes republiées.
+- 18/11 : EUROPE lancée — europe/ (moteur copié d'amnord), masque + 39 fonds découpés, inventaire out/names.txt, SCHEMA.md, PLAN.md ; 2 agents liste de référence (sources variées), 6 agents entités, 3 agents fiches pays (haiku).
+
+## Europe — état au 2026-11-18 (après reprise)
+- Données écrites : d0_config, d1_powers, d2_west, d2b_italy, d3_central, d3b_north, d3c_east, d3d_southeast, d3e_generic, d6_map (NAMEMAP 235 noms, OCC occupations, modSpecial Crimée/N. Chypre), d7_mod_a/b/c, d7b_events_a (118) / b (147), d8_detail_a/b/c, d8_global, eras_a.json, d9_lang, d10_places, d10_defs, d11_intro (+INAME FR), d11b, d11c, d12_gloss, d13_arrivals, ../tours_europe.json.
+- Géo : Crimée séparée (geo_mask), polygones sans nom nommés (geo_eu nameUnnamed), modStatus patché (modSpecial avant MOD).
+- europe.html construit (build.py ignore les fichiers invalides) ; tests sample.js OK sans erreur.
+- En cours : 6 agents de nettoyage des notes de travail (« page EN… ») + vérification des lieux.
+- Reste : insets micro-États ?, vérification indépendante, publication, lien page d'accueil.
+- PUBLIÉ : Europe v1 https://claude.ai/artifact/CCHqnLD3sKnrQtTZcsPNE3 (fichier europe/Royaumes-et-empires-d-Europe.html = copie de europe.html) ; accueil v9 avec lien Europe actif.
+- Nettoyage des notes de travail fait (6 agents) ; lieux vérifiés (51 corrections). Test complet : 148 fiches, 89 événements, 0 erreur.
+- À faire éventuel : champs vides (~1/3 Nord/Est) à compléter ; 1942 sans fond (frontières 1938 + hachures) ; flèches Hanse sur id hre.
+- 18/11 soir : retours utilisateur traités. Mentions de sources retirées des récits (6 cartes, tools/srcclean.py + réécriture agents, sauvegarde bak_pre_srcclean/). NA : petites nations fusionnées par aire (geo_na.mjs), module « Deux mondes » (../twoworlds.js, marqueur /*TW*/ dans amnord/main_tail.js). Intro : introRescale() au zoom (6 moteurs). Europe : 225 événements rééquilibrés (d7b_events_maj.js = ajouts). CFG défini dans Asie/Afrique (bug zoom). EUROPE_URL actif dans les 5 autres cartes. Toutes cartes republiées (Asie v33, Afrique v41, AmSud v11, Océanie v7, AmNord v7, Europe v2).
+- 19/11 : fiches Europe complétées (agents), couleurs voisines corrigées, MCOL (couleur pays actuel = État historique), libellés (Pays-Bas habsbourgeois, Prusse, Riazan, Teutonique, Anatolie 1920 via overrides + split Italie), intro Europe : hl + IDESC + PEOPLES, panneau « Ce qui change » repliable sur mobile (6 head.html), 225 événements Europe réécrits et vérifiés, ères/visites nettoyées. Publiés : Asie v34, Afrique v42, AmSud v12, Océanie v8, AmNord v8, Europe v3.
+- Export des faits : tools/dumpall.js + tools/export_facts.py → export/Atlas-faits-et-sources.csv (15 204 lignes).
+
+## Antiquité (19/11/2026)
+- Décisions utilisateur : Cliopatria oui ; ouverture Mésopotamie + Égypte ensemble ; 12 min ; globe 3D avec zoom qui aplatit en carte ; musique très légère libre de droits ; script voix off.
+- Cliopatria v0.2.1 : antiquite/dl/geo/cliopatria_polities_only_v021.geojson (1 882 tracés, 305 entités ≤476, 178 années de changement, quasi rien hors Proche-Orient/Méditerranée/Inde/Chine) → pas de 5 ans = horloge de morphing ; aires culturelles en halo pour Andes, Afrique de l'Ouest, Pacifique.
+- Musique : antiquite/musique/gen.py (synthèse numpy, 90 s) → essai mp3 envoyé ; version finale prévue en Web Audio dans la page ou mp3 en boucle.
+- Docs : plan https://claude.ai/artifact/8K8Br2aPteDcGr1n3476KT ; script https://claude.ai/artifact/6MPfpYaydZSrgQMD4Sn6ge
+- Musique (19/11) : antiquite/musique/lib.py (synthèse : cordes, flûtes, anche, vièle, sanza, tambours, vent, vagues, eau, oiseaux, grillons, feu, réverb ; master calé RMS -27 dB) ; peuplement.py → Peuplement-musique-boucle-5min.mp3 (5 paysages, boucle à fondu interne) ; regions.py → regions/antiquite-<région>.mp3 (8 boucles de 60 s sur ré, nappe commune) + Antiquite-musique-regions-demo.mp3. Bourdon corrigé (battement 0,2 Hz supprimé). Non intégré aux pages.
+- 19/11 suite : l'utilisateur fournira ses propres mp3 → abandon des musiques régionales et de la boucle 5 min. Peuplement = essai d'origine allongé (antiquite/musique/gen_long.py → Peuplement-musique-4min.mp3), pas encore intégré à la page d'accueil.
+- Dates vérifiées par l'utilisateur (antiquite/sources/*.pdf, 22 réf.) reportées dans le plan (tableau, storyboard, frise) et le script : Akkad 2334–2154, Erlitou 1750–1530 (Xia distinct), Indus = fin de phase urbaine 1900 + harappéen tardif →1300, crise fin bronze 1200–1150 non uniforme, Carthage/Rome dates de tradition, Nok →début ère, Djenné-Djenno dès 250 av., Olmèques 1500–400, Teotihuacan dès 100 av., Ezana 330–350. Convention de saisie : statut A/C/T + système chronologique + source.
+
+## FILM ANTIQUITÉ (19/11) — /home/claude/antiquite — publié v1 https://claude.ai/artifact/S4w32NiiWdf2yRN1QdRtZ5
+- Chaîne : names.py (FR + familles) → prep.py (bornes OVR vérifiées : Akkad, Indus, Shang/Zhou, Han, Olmèques, Carthage, Égypte thinite, Teotihuacan, Lagides −323) → mapshaper interval=3000 → build/topo.json ; tools/anchors.js → build/anc.json ; film_data.py (halos CULT, SPARK écriture, ACTS, 35 PLANS + script en sous-titres) → build/film.json ; build.py → Le-monde-antique.html + build/test.html.
+- Moteur src.html : globe ortho pixel (texture biomes découpée par les côtes vectorielles) → fondu vers équirectangulaire tourné entre z 2.25 et 2.8 ; fondu des tracés par fenêtre d'années ; plans (déplacement 2,2 s, cartons 5 s), sous-titres, frise des actes, glisser/molette en pause, fiche au clic, écran début/fin. Tests : tools/shots.js, sweep.js, fps.js, ui.js (0 erreur, ~30 i/s headless).
+- Accueil v11 : avertissement Antiquité → lien vers le film + bouton « Voir l'Antiquité ». ATTENTION : accueil/src.html est en retard sur Atlas-des-histoires-humaines.html (éditer le fichier construit ; backup bak_accueil_v10.html).
+- Restes : musiques (mp3 de l'utilisateur à venir) ; voix off ; médaillon du foyer précédent non fait ; autres bizarreries Cliopatria possibles à repérer au visionnage.
+- Film v2 (19/11) : relief (MOUNT/PLATEAU + bruit fractal cuits dans la texture 2048×1024) + grain écran soft-light calé sur le sol ; cartons déclenchés quand l'horloge atteint l'année du tournant (turn = [titre, libellé, année, mot-clé facultatif]) ; horloge calée sur les années citées dans le texte (p.kf) ; caméra : points de passage liés à un mot du texte, ou à une année pour les plans « suivi » (Alexandre, Huns) ; retours en arrière visibles (horloge dorée « ⟲ Retour en arrière », bandeau « on remonte à … », +0,6 à 1,6 s) ; Ancien Empire égyptien 2686–2181. Durée 12:44. Outil : tools/sync.js (repères par plan).
+- Film v3 : bandeau sous l'horloge (2 lignes, « On remonte à … »), grain cuit dans la texture du globe (TEX) / texture sans grain TEXc + grain fixe à l'image en carte plane ; bouton Fin min-width.
+- Film v4 : cartons en haut sous l'horloge (compacts sur téléphone), le bandeau s'efface sous un carton ; tintement Web Audio (cloche synthétisée, gamme pentatonique) à chaque étoile d'écriture, bouton Son.
+- Film v5 : tintement une fois par étoile, seulement si visible, volume 0,045 ; +26 aires culturelles (Europe du Nord/centrale, Afrique bantoue, Garamantes, Dʿmt, Amérique du Nord, Andes, Antilles, Amazonie, Australie, Nouvelle-Guinée, Polynésie, Jōmon, Mumun) ; plans ajoutés : nord de l'Europe (−800/−600), Amérique du Nord (Hopewell, Paléo-Inuits), Afrique + bantous ; épilogue 26 s itinérant + 10 s de tour du globe, fondu de l'écran final ; note sur les régions sans sources écrites à l'ouverture. Durée 13:40.
+
+## GITHUB PAGES (19/11) — plan remis : github-pages/PLAN-GITHUB-PAGES.md + Atlas-plan-GitHub-Pages.pdf + atlas-sources.zip (65 Mo, sans node_modules/hb/Cliopatria/png/bak). Noms cibles : index.html, cartes/{afrique,asie,europe,amerique-du-nord,amerique-du-sud,oceanie}.html, films/antiquite.html, a-propos, credits, mentions-legales, 404, donnees/. Licences : historical-basemaps GPL-3.0 (impose GPL aux dérivés), Cliopatria CC BY 4.0, Natural Earth DP, world-atlas ISC, flag-icons MIT, d3/topojson ISC, mapshaper MPL-2.0, polices OFL. Attribution de tout, même non requise (demande utilisateur).
+
+## VÉRIFICATION (23/11) — tools/export_verif.py (réutilise export_facts.py + accueil via tools/dumphome.js + film via build/film.json & meta.json) → export/verification/*.csv + LISEZ-MOI.md (15 730 lignes, ID stables AS/AF/EU/AMN/AMS/OC/PE/FI-xxxxx, colonnes Verdict/Correction/Source à remplir). Retour attendu : mêmes ID.
+
+## AUDIT APPLIQUÉ (28/11) — dossier Bilan de l'utilisateur (/mnt/user-data/uploads/Bilan, 5 625 corrections)
+- Écartés : « détail non confirmé » (1 135, guide : pas une erreur) ; codes de tutelle/contrôle non affichés à l'écran. Encodage : données du site saines (défaut de l'export seulement). Dates AAAA.MM : affichage juste (fmtInd ×100), défaut de l'export seulement.
+- 4 438 lignes → 12 agents (corrections/CONSIGNES.md, lots/, patchs/*.jsonl) → tools/apply_patches.py (chaîne entière, recherche bornée à l'entrée de l'entité, lieux/flèches/années gérés) ; sauvegarde bak_pre_audit/. NE PAS relancer apply deux fois (un 2e passage avait corrompu des textes courts : restauré).
+- Bilan : 3 039 appliquées, 932 gardées, 12 rubriques vidées, ~100 non appliquées → corrections/A_RELIRE.csv (587 lignes avec les « à relire »).
+- Film : bornes OVR de prep.py remplacées (clés = noms Cliopatria ; correspondance Wikipédia→nom), halos/étoiles/cartons corrigés, plan Lapita −1350/−1000 ; accueil : textes + dates des repères.
+- Notes de travail résiduelles nettoyées (selon les passages, hors de la carte, Non estimée…). Avertissement public (guide §7) dans les 6 cartes (div.disc) et le film.
+- Publiés : Asie v35, Afrique v43, AmSud v13, Océanie v9, film v6, accueil v12 ; AmNord et Europe après test.
+- Archive des sources régénérée après l'audit : github-pages/atlas-sources.zip (avec corrections/).
+
+## REFONTE (29/11) — demande : plein écran haute résolution, interface moderne (jeu vidéo / cinéma), films qui donnent envie de fouiller, mise en valeur des fonctions des cartes, équilibre des points de vue, images, modes Essentiel / Complet, bug « Continuer », tests complets, HTML finaux reliés
+- Cadre : refonte/SPEC.md (contrats : x_major.js, x_images.js, liens profonds, ATLAS_LINKS, qui touche à quoi), refonte/DESIGN.md (« L'observatoire »), missions dans refonte/missions/. Sauvegardes : saves/ (v0-avant-refonte.tgz), tools/save.sh <etiquette>. Moteur figé : refonte/snap/ ; tools/test_data.sh <dossier> [rapide].
+- Vague 1 (lancée 29/11) : K kit d'interface (refonte/ui/), G globe WebGL + textures (refonte/globe/), M1 moteur unifié dans /home/claude/moteur/ (bug Continuer, liens profonds, modes, images, Deux mondes partout, tests refonte/tests/) ; 6 agents d'équilibre (opus) sur les données + x_major.js + refonte/equilibre/<carte>.md et -ajouts.csv.
+- Vague 2 (à lancer quand K, G, M1 ont fini) : M2 habillage des cartes (moteur/), F film (antiquite/), H accueil (accueil/, musique Peuplement-musique-4min.mp3) ; puis images (x_images.js, sonnet), tests utilisateurs (sonnet), boucle de corrections ; enfin tools/build_site.py → site/ (noms GitHub Pages, liens relatifs) + republication des 8 artefacts.
+- Images : Wikimedia injoignable depuis le shell → références par URL (thumburl de l'API), crédit obligatoire ; à vérifier : la CSP des artefacts bloque-t-elle les images externes ? (sinon visibles seulement sur GitHub Pages / fichier local).
+- 29/11 soir : équilibre terminé sur les 6 cartes (tests complets OK ; rapports refonte/equilibre/*.md + *-ajouts.csv ; x_major.js partout ; tours_oceanie.json créé ; aut+TWCFG amsud/oceanie/afrique ; TWX amnord/data/d14_extra.js ; fiche roma Europe sans tracé). Kit livré (refonte/ui, README). Restent : M1 moteur et G globe en cours ; puis M2, F, H, images (via Chrome get_page_text sur l'API Commons ; src = Special:FilePath), tests, site. Reste de nettoyage : notes de travail amnord (~20), « tribu/joug/Reconquista » Europe, limites à arbitrer listées dans les rapports.
+- 30/11 : accueil v13 et film v7 refaits et publiés (kit refonte/ui + globe refonte/globe/terre.js ; fichiers voisins terre_4096/8192.jpg, peuplement-musique.mp3 ; accueil se construit par accueil/build.py depuis page.html + donnees.js ; film par film_data.py + build.py). M1 fini de fait (moteur/ ; notes refonte/notes/moteur.md ; cause du bug Continuer : dt négatif après loop.t=performance.now()). M2 (habillage des 6 cartes, données vivantes, sortie finale `python3 moteur/build.py toutes`) lancé 30/11 03:45 UTC. Nettoyage résiduel des textes (sonnet) → refonte/equilibre/nettoyage.csv.
+- Images : Chrome non connecté (utilisateur sur mobile) → en attente. Prêt : refonte/images/majeurs.json (265 événements majeurs → titre Wikipédia), refonte/images/urls1.txt (6 requêtes pageimages à lire par get_page_text dans Chrome), puis extmetadata Commons ; src = https://commons.wikimedia.org/wiki/Special:FilePath/<fichier>?width=960.
+- Site final : tools/build_site.py → site/ + site.zip (à lancer après M2). Arbitrages en attente listés dans la réponse du 30/11.
+
+## 30/11 (suite) — REFONTE TERMINÉE côté cartes, site assemblé
+- M2 (habillage des six cartes) terminé : `moteur/css/m2.css` + `moteur/js/m2.js` (dernier module), relief `moteur/relief/<carte>.json`, notes `refonte/notes/cartes.md`. `python3 moteur/build.py toutes` écrit les pages finales dans asie/ src/ europe/ amnord/ amsud/ oceanie/.
+- Artefacts cartes republiés (mêmes URL) : Asie v36, Afrique v44, Europe v5, Amérique du Nord v10, Amérique du Sud v14, Océanie v10. Accueil v13 et film v7 inchangés.
+- Site final : `python3 tools/build_site.py` → `/home/claude/site/` + `site.zip` (15 Mo, 0 URL d'artefact restante). Test : `node tools/test_site.js` (liens des 8 pages, erreurs console, lien profond #annee, navigation même onglet) → TOUT PASSE. Dans le bac à sable les CDN (polices Google, d3-geo/d3-array/topojson de jsdelivr pour accueil et film) sont remplacés par des copies locales dans le test.
+- Tests cartes : `refonte/tests/tout.sh rapide` (pointe sur refonte/vivant). `tools/test_data.sh` (moteur figé) n'est plus à utiliser.
+- RESTE : images (x_images.js absents ; pipeline prêt dans refonte/images/, nécessite Chrome connecté) ; vérification sur vrai GPU par l'utilisateur ; 16 arbitrages + A_RELIRE en attente de l'utilisateur ; bord du cadre géographique visible sur écran très large ; en mode Deux mondes seuls les territoires autochtones sont colorés sur la carte (comportement d'origine, la couleur ardoise n'apparaît que dans la frise).
+
+## 30/11 (soir) — Correctif lecture / pauses (retour utilisateur : pauses manquées en Essentiel, récit difficile à suivre)
+- CAUSE : `pauseList()` (moteur/js/main_tail.js) ne gardait que les événements `v.rep` (entité tracée sur la carte à cette date) → 86 des 265 événements majeurs sans pause (amsud 31/45, oceanie 18, amnord 15, afrique 11, europe 7, asie 4). Corrigé : pause sur `rep` OU présent dans MAJOR (Essentiel = tous les majeurs ; Complet = rep ∪ majeurs).
+- Aussi corrigé : étiquette d'ère figée sur « Introduction » après l'intro (intro_engine.js, dataset.t) ; tutoriel de première visite qui s'ouvrait pendant la lecture (ux.js) ; introduction non fermée si lecture lancée au clavier (setYear/start ferment l'intro) ; cadrage du lieu au-dessus du carton (showEvent) ; bandeau d'ère masqué pendant un carton sur téléphone (m2.css) ; mention « pas de pause en lecture » remplacée ; départ après déplacement (événements de l'année courante présentés, `lastEv`) ; événements datés d'avant la frise présentés au début (Océanie, 800).
+- Tests : `refonte/tests/pauses.js` (oracle indépendant x_major.js ; RAPIDE=1 pour 12 lectures au lieu de 18), ajouté à `tout.sh` (batterie longue). `tools/pauses_diag.js` : diagnostic statique. Résultat : tout.sh rapide 12/12, continuer 3/3, pauses 12/12.
+- Republié : Asie v37, Afrique v45, Europe v6, Amérique du Nord v11, Amérique du Sud v15, Océanie v11 ; site.zip reconstruit, test_site TOUT PASSE.
+- RESTE (arbitrage) : en Complet, les événements sans tracé et non majeurs n'ont toujours pas de pause (choix d'origine) ; chevauchement possible de l'étiquette de flèche et de l'étiquette de focus (ex. Asie 1453).
+
+## 30/11 (nuit) — AUDIT UX par parcours réel (retour utilisateur : « tu dis ok alors qu'il reste des défauts flagrants »)
+- LEÇON : les anciens tests pilotaient le moteur par `__atlas` et vérifiaient l'absence d'erreur, pas ce qu'on voit. Désormais, avant de dire « ok » : `tools/ux_tout.sh` (≈ 40 min) PUIS relire les planches.
+- Outils : `tools/ux_audit.js <page> <bureau|tel>` (vrais clics sur /home/claude/site, contrôles : boutons recouverts, chevauchements, hors écran, textes tronqués, erreurs ; captures dans refonte/audit/), `tools/ux_scenarios.js` (42 étapes par carte, 15 accueil, 16 film), `tools/ux_bilan.js [dossier] [filtre]` (regroupe ; filtrer `^action|^état|^erreur|^bloc`), `tools/planche.py <dossier> <préfixe> <colonnes> [largeur]` (planches-contact dans refonte/audit/planches/ : 2 colonnes×1000 px bureau, 5 colonnes téléphone), `tools/ux_tout.sh` (8 pages × 2 écrans).
+- Bruit connu du bilan (non des défauts) : « recouvert … sous #ticks » (repères voisins), sous .uxhelp/#m2hub/scrim (fenêtres modales), « cible trop petite » des ères sur téléphone, ères tronquées de la frise.
+- Corrigé (moteur/js + css/m2.css, bloc « Correctifs d'ergonomie ») : panneau qui défilait au survol ; fiche translucide sur téléphone ; écran de fin trop large sur téléphone ; empilement bandeau d'ère/carton/légende/« Ce qui change » ; mention fausse « pas de territoire tracé » ; « Absent de la carte » → « Pas encore tracé… apparaît sur la carte de N » (presByRef) ; voile derrière l'année, ère sur 2 lignes ; ères étroites sans lettre isolée ; clic repère → plus proche du pointeur ; repères Deux mondes cliquables ; étiquettes de flèches gardées dans la zone visible ; légende ouverte en mode Langues ; premier toucher qui réveille l'interface n'ouvre plus de fiche ; fin de visite recadre ; étiquette dorée du focus au-dessus des noms (#focustop) ; zoom automatique jamais sous 30 % de la carte (flyTo exact=false) ; lieu cadré entre horloge et carton ; fermeture de fiche → camHome ; compteur Deux mondes sous l'horloge et masqué pendant un carton (téléphone) ; accueil : #scene overflow:clip, message d'aide sous l'horloge (téléphone).
+- Résultat final : audit 16 parcours sans action impossible ni état inattendu ni erreur ; tout.sh rapide 12/12 ; pauses 12/12 ; continuer OK ; accueil 71 ; film 67 ; test_site passe.
+- Publié : Asie v38, Afrique v46, Europe v7, Amérique du Nord v12, Amérique du Sud v16, Océanie v12, Accueil v14 (film v7 inchangé). site.zip reconstruit.
+- RESTE VU, NON CORRIGÉ : année mêlée aux noms de la carte sur téléphone quand la carte est zoomée (voile insuffisant) ; étiquettes de flèches trop grandes (Océanie, Afrique) ; fiche téléphone : la bande de carte visible ne montre pas le territoire ; film téléphone : étiquette de lieu coupée au bord ; accueil téléphone : aperçu d'étape qui reste affiché après un toucher sur la frise ; planches relues : ~35 sur 131.
+
+## 30/11 (fin) — Les cinq défauts « vus, non corrigés » sont corrigés (l'utilisateur a demandé pourquoi ils ne l'étaient pas : ne plus livrer une liste de défauts à portée de main sans les corriger)
+- Année : cœur opaque derrière les chiffres (m2.css, `.yearbig::before`, rectangle flouté sur téléphone). Flèches : texte 14/12 px au lieu de 20 px (`ut=u*.7`, arrows.js), carton d'événement = obstacle (étiquette omise si aucune place). Fiche téléphone : territoire cadré dans la bande visible (m2.js, fin de fichier). Film : étiquette de foyer d'écriture basculée à gauche si elle dépasse (antiquite/src.html). Accueil : aperçu refermé après un toucher (hover:none).
+- Batteries après correction : audit 16 parcours sans action impossible/état inattendu/erreur ; tout.sh rapide 12/12 ; pauses TOUT PASSE ; continuer OK ; accueil 71 ; film 67 ; test_site passe.
+- Publié : Asie v39, Afrique v47, Europe v8, Amérique du Nord v13, Amérique du Sud v17, Océanie v13, Accueil v15, Film v8. site.zip reconstruit.
+
+## 30/11 → 01/12 — DERNIER PASSAGE INTERFACE + PAGE DES ARBITRAGES
+- Page des arbitrages : https://claude.ai/artifact/FGr3D5TRETM9z9nJsmMAxE ← `arbitrages/Arbitrages-atlas.html` (capacités db + user ; 38 points : D1-D17 données, U1-U12 interface, P1-P4 à produire, G1-G5 publication). RÉPONSES : ArtifactData list, collection `reponses`, doc_id = identifiant du point, champs {choix, note, maj}. Les codes de choix sont dans le tableau RUBRIQUES du fichier. La liste d'origine des 16 arbitrages n'était plus dans l'historique : reconstituée depuis ce journal et refonte/notes/.
+- Méthode qui a marché : audit complet PUIS relecture d'une carte ENTIÈRE par planches (chaque relecture a trouvé 2 à 7 défauts que les contrôles automatiques ne voient pas). Relu en entier : Océanie (bureau + tél), Europe (bureau + tél), accueil et film tél ; étapes clés seulement pour Afrique, Asie, Amériques.
+- Corrigé dans ce passage (moteur) : carton téléphone coupé à 4 lignes + « Lire la suite » ; recherche d'une entité pas encore présente (gotoRef : allait zoomer sans ouvrir de fiche → va à FIRST[ref] et ouvre) ; étiquette dorée du focus ramenée dans l'écran, hors du carton et sous l'horloge (focusClamp) ; focus résiduel effacé pour un événement sans tracé (focusEvent) ; étiquettes de flèches et repères de visite au-dessus des noms (arrTop, trG avant focusTop), plaque de fond, pas d'étiquette si départ hors écran ou si carton ouvert sans place libre ; visite guidée téléphone : carton ≤ 38dvh, bas opaque, lieu cadré dans la bande libre ; grands territoires sur téléphone : la carte glisse vers la bande libre ; titre d'intro sur 2 lignes ; ligne de contexte des résultats de recherche sur 1 ligne ; dates d'en-tête de fiche sur 2 lignes ; panneau remis en haut à la fermeture d'une fiche.
+- Audit : étape « recherche-depuis-1000 » ajoutée (43 étapes par carte avec Deux mondes, 39 sinon).
+- Batteries finales : audit 16/16 parcours sans action impossible/état inattendu/erreur ; tout.sh rapide 12/12 ; pauses TOUT PASSE ; continuer OK (afrique, amsud) ; accueil 71 ; film 67 ; test_site passe.
+- Publié : Asie v40, Afrique v48, Europe v9, Amérique du Nord v14, Amérique du Sud v18, Océanie v14 (accueil v15 et film v8 inchangés). site.zip reconstruit.
+- RESTE CONNU : « Ce qui change » reste affiché en Complet jusqu'à fermeture ; infobulle de survol visible pendant un carton si la souris est sur la carte ; Afrique/Asie/Amériques non relues en entier.
+
+## 01/12 — ARBITRAGES APPLIQUÉS (32 réponses sur 38 lues dans la page des arbitrages, collection `reponses`)
+Réponses : D1 garder, D2 garder, D3 autochtone + « indiquer la tutelle des USA », D4 oui, D5 ok, D6 non, D7 lien, D8 étendre, D9 reformuler, D10 supprimer, D11 valider, D12 attente, D13 intégrer, D14 laisser + « garder en note », D15 retirer, D16 équilibrer, D17 page ; U1 non, U2 essentiel, U3 colorer, U4 coupe, U5 ligne, U6 source, U7 garder, U8 pincement, U9 masque, U10 active, U11 fondu ; P1 faire, P2 autoriser, P3 garder, P4 ok. Sans réponse : U12, G1 à G5.
+- D3 : fiche `indian_territory` renommée « Territoire indien (sous tutelle des États-Unis) », rubrique Société réécrite ; `TWCFG.notes=[[début,fin,texte]]` (amnord/data/d14_extra.js) affiché sous le compteur Deux mondes (moteur/js/twoworlds.js).
+- D7 : `europe/data/d14_liens.js` → `XVERS={"année|titre":carte}` (9 événements) ; bouton « Voir sur la carte d'Afrique… » dans le carton (main_tail.js, XNOM).
+- D8 : 17 remplacements en Asie (tribus → groupes/clans/peuples) ; noms propres gardés (« Cinq Tribus civilisées », « Tribus unies de Nouvelle-Zélande »). D9 : fiche Coumans reformulée et sourcée (en.wikipedia Cumans, lu le 01/12). D10 : mention retirée.
+- D13 : +10 événements amsud (d7b_events_maj.js, relus sur en.wikipedia le 01/12) et +4 afrique (d14_maj.js, faits vérifiés le 29/11). D16 : +6 événements caribéens amnord (Jaragua 1503, Borikén 1511, Hatuey 1512, Saint-Christophe 1626, traité de Saint-Charles 1660, réserve de la Dominique 1903). Journaux : refonte/equilibre/<carte>-ajouts.csv.
+- D14 : refonte/A_FAIRE_PLUS_TARD.md. D15 : les 47 rubriques visées n'existaient plus dans les données (déjà vidées par le nettoyage) ; 39 autres mentions de travail retirées le 01/12 (nettoyage.csv).
+- D17 : page de relecture https://claude.ai/artifact/ET3vrRp1KfkviHPnjWToRN ← relecture/Relecture-atlas.html + relecture.json (489 lignes) ; décisions : ArtifactData list, collection `relecture`, doc_id = ID de ligne, {choix: ok|non|corriger, note}.
+- U3 : fillOf (layers.js) → empires et États en ardoise `--tw-b`. U11 : `#m2fade` (m2.js) fondu aux bords + fond uni hors cadre.
+- P1 : agent en cours (navigateur intégré, API Wikimedia) → <carte>/x_images.js. Les artefacts bloquent les images externes (CSP) : visibles seulement sur le site GitHub Pages. P2 : huggingface.co bloqué par le réseau ; seule route : archive de voix sur github.com/rhasspy/piper (releases) → demander confirmation nom/source/taille avant téléchargement.
+
+## 01/12 (suite) — IMAGES INTÉGRÉES, CARTON ILLUSTRÉ, DEUX DÉFAUTS ANCIENS CORRIGÉS
+- **Images (P1)** : six `x_images.js` (211 événements majeurs sur 265 ; fichiers de travail dans `refonte/images/`). Licences contrôlées à la main
+  sur 12 fichiers via l'API Commons (toutes conformes). Les artefacts claude.ai bloquent les images externes : elles ne s'affichent que sur
+  GitHub Pages ; sans image, le bloc disparaît (imgWire).
+- **Moteur** : `images.js` → `imgFR` (« Public domain » → « Domaine public », « Unknown author/anonymous » → « Auteur inconnu »), `imgCredit`
+  (ligne de crédit `.imgcr` au bas du carton). `m2.js` → `loge()` : classe `evth` (vignette 60 px à droite du titre ; toujours sur téléphone,
+  sur écran large quand la place manque après réduction du bandeau jusqu'à 88 px), classe `evlong` (texte qui défile, boutons collés),
+  le carton ne monte plus sur l'horloge (`max-height` calculé). `m2.css` : bloc « carton illustré en vignette », liens secondaires en texte
+  sur téléphone, ligne de date bornée (`.evty` en ellipse). `main_tail.js` : crochet de test `__atlas.showEv(clé)`.
+- **Défauts anciens trouvés au passage et corrigés** : (1) `isEuro` sans borne ouest → tout événement nord-américain au nord de 44,5° N
+  portait « Voir sur la carte d'Europe » (ex. Convention de la Baie-James) ; borne `lon>-25` ajoutée. (2) Téléphone, Europe : navigation
+  « ‹ 26/45 › » hors du carton sur 2 événements à période + type long.
+- **Tests** : `node tools/test_images.js [cartes]` (422 cartons : bureau 1440×900 + téléphone ; `VP=1280x720` pour un portable) ;
+  `tools/ux_audit.js` et `tools/test_site.js` servent désormais des images locales (paysage `refonte/terre/apercu.jpg`, portrait
+  `refonte/terre/portrait.jpg`) à la place de Wikimedia.
+- **Reste** : P2 voix (attente de la confirmation du téléchargement) ; U12, G1–G5 sans réponse ; page de relecture (489 lignes) non remplie.
+- 01/12 : P2 (voix off) reportée après la migration GitHub, sur décision de l'utilisateur — ne rien télécharger ici. Voir refonte/A_FAIRE_PLUS_TARD.md.
+
+## 01/12 (fin) — RELECTURE PAR WIKIPÉDIA, AVERTISSEMENT, PAQUET GITHUB
+- **Règle de l'utilisateur** : quand Wikipédia est la seule source, elle suffit ; ne lui laisser que les vrais conflits ; atlas gratuit
+  fait pour informer, le risque d'erreur est dit dans l'avertissement (cartes : `moteur/gabarit.html` ; accueil ; film).
+- **Relecture** : 12 agents (sonnet), consignes `refonte/relecture2/CONSIGNES.md`, sorties `refonte/relecture2/sorties/*.jsonl`,
+  application par `tools/appliquer_relecture.py` (relançable sans dommage) → `refonte/relecture2/application.csv`.
+  489 lignes : 201 confirmées, 254 corrigées (229 automatiques dans les données des cartes, 1 relue par moi (Tchécoslovaquie),
+  22 dans le film, Fushun 1901→1905, date de l'Empire russe gardée), 16 sans effet à l'écran, 7 non traitées par les fiches,
+  11 conflits laissés à l'utilisateur (page de relecture, `relecture/relecture.json` ; les 489 d'origine : `relecture-489.json`).
+  Reprises à la main : EU-00378 (Tribur 887 écarté), AMN-01008, OC-01073, AMN-01781 (laissé à l'utilisateur).
+- **Film** : `antiquite/prep.py` bloc `OVR.update` (19 bornes) + `OVR['Kushan Empire']=(30,None)` : l'Empire kouchan n'était plus tracé
+  (ancienne borne 240 après la fin des tracés 43-237). Chaîne relancée : prep.py → mapshaper → anchors.js → film_data.py → build.py ;
+  287 entités, 1686 tracés ; test_film : 67/67.
+- **Moteur** : `build.py` n'affiche plus de fausse alerte « src hors Wikimedia Commons » pour les adresses `Special:FilePath`.
+- **Tests** : `refonte/tests/construire.sh` utilise toujours le jeu d'essai d'images pour les pages `fx` (les 6 tests `--fx` échouaient
+  depuis l'arrivée des vrais `x_images.js`).
+- **Paquet GitHub** : `tools/paquet_github.py` → `depot-atlas/` (+ `depot-atlas-geometrie/`) ; documents du dépôt rédigés dans
+  `depot-docs/` (CLAUDE.md, README.md, docs/MIGRATION.md, docs/A_FAIRE.md). Chemins rendus relatifs dans la copie seulement.
+  Vérification : `npm install`, constructions et `site/` identique au site d'origine (12 fichiers, md5).
+- **Signalement (01/12, demande de l'utilisateur)** : drapeau dans la navigation de chaque carton (`main_tail.js`, `data-sig="ev"`) et dans
+  l'en-tête de chaque fiche (`layers.js`, `data-sig="fiche"`) ; fenêtre « Signaler une erreur » (`m2.js`, fin de fichier ; styles en fin de
+  `m2.css`) : objet, lien direct, message, contact facultatif, « Copier le signalement », et « Envoyer » si `ATLAS_SIGNAL.url` est réglé
+  (`refonte/ui/atlas-menu.js`). Boîte de réception à choisir par l'utilisateur (formulaire prérempli recommandé, tickets GitHub ou courriel).
+  Test : `node tools/test_signal.js [dossier] [cartes]`.
+- **Défaut corrigé** : sur téléphone, le crédit « Image : … » restait affiché seul quand l'image était bloquée (pages claude.ai) : la règle
+  qui coupe le texte du carton à quatre lignes l'emportait sur `.imgcr{display:none}` ; `!important` ajouté, cas couvert par test_signal.js.
+- Tests après relecture (avant le signalement) : fonctions 12/12, site, 422 cartons illustrés, pauses, accueil 71, continuer Europe et
+  Amérique du Sud : tout passe.
+- **Conflits tranchés par l'utilisateur (01/12, page de relecture)** : 9 « garder l'écran » (Guinée équatoriale 1991, Mapungubwe, flèches
+  Madagascar et Goa, Jolo, Antigua, Colchide, Okjeo, Kashi), Saint-Martin → note de tutelle libre (`amnord/data/d7_mod_b.js`, champ 9),
+  Protectorat des Régions de l'Ouest → fin 439 (`antiquite/prep.py`). Fiche Mapungubwe alignée sur le lieu (« vers 1075 – vers 1300 »).
+  Règle des sources notée dans CLAUDE.md du dépôt. Film : 287 entités, 1683 tracés, test_film 67/67.
+- **Audits finaux** : audit par clics réels complet (16 parcours) sans bloc rogné ni erreur ; audit téléphone refait après le déplacement
+  du drapeau ; test_images 422 + 211 (1280×720), test_signal 24, 265 cartons téléphone sans image, pauses, fonctions 12/12.
+- Publiés : Asie v42, Afrique v51, Europe v11, AmNord v17, AmSud v20, Océanie v16, accueil v17, film v11.
+- **Vérification du paquet (01/12, dernière étape)** : `depot-atlas/` assemblé par `tools/paquet_github.py`, `npm install`, les quatre
+  constructions : `site/` identique au site d'origine (12 fichiers, `docs/site.md5`). Tests lancés depuis ce dossier : site, fonctions
+  12/12, signalement 24, cartons illustrés 422, accueil 71, film 67, audit par clics réels d'une carte (Océanie, téléphone) : tout passe.
+  Deux défauts du paquet corrigés à cette occasion : jeux d'essai d'images vidés par l'assemblage ; musique et textures voisines de
+  l'accueil absentes (les constructions de l'accueil et du film les copient désormais depuis `refonte/globe` et `antiquite/musique`).
+  Non vérifié depuis le dépôt : régénération de la géométrie (scripts `*.mjs`, demande historical-basemaps) et `antiquite/prep.py`
+  (demande Cliopatria) ; l'audit complet des huit pages n'a été lancé que dans le dossier d'origine.

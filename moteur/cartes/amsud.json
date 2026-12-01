@@ -1,0 +1,60 @@
+{
+ "cle": "amsud",
+ "dossier": "amsud",
+ "sortie": "amsud.html",
+ "nom": "Amérique du Sud",
+ "titre": "Royaumes et empires d'Amérique du Sud",
+ "h1": "Royaumes et empires d'Amérique du Sud, de l'an 1000 à aujourd'hui",
+ "aria": "Carte de l'Amérique du Sud et de ses entités politiques pour l'année choisie",
+ "vitesses": [
+  6,
+  12,
+  28
+ ],
+ "sous_dossier": "data",
+ "fichiers": [
+  "d0_config.js",
+  "d1_powers.js",
+  "d2_native.js",
+  "d3_colonial.js",
+  "d6_map.js",
+  "d7_mod_a.js",
+  "d7_mod_b.js",
+  "d7b_events_a.js",
+  "d7b_events_maj.js",
+  "d7b_events_b.js",
+  "d8_detail_a.js",
+  "d8_detail_b.js",
+  "d8_global.js",
+  "d9_lang.js",
+  "d10_defs.js",
+  "d10_places.js",
+  "d11_intro.js",
+  "d11b_notes.js",
+  "d11c_desc.js",
+  "d12_gloss.js",
+  "d13_arrivals.js"
+ ],
+ "stubs": {
+  "d7b_events_maj.js": "",
+  "d1_powers.js": "const REFS={},GENSRC=[],POWERS={},HOMEPW=[];",
+  "d2_native.js": "const ENT={};",
+  "d3_colonial.js": "",
+  "d8_global.js": "const GLOBAL=[],GSRC=[],REGION={};",
+  "d9_lang.js": "const LANGS={},OFF=[],LANGPOLY=[],LANGSPREAD=[];",
+  "d10_places.js": "const PLACES=[],PNOW={};",
+  "d11_intro.js": "const ARROW={},INAME={},IFIX={},PEOPLES=[],SCENES=[];",
+  "d11b_notes.js": "const INOTES=[];",
+  "d11c_desc.js": "const IDESC={};",
+  "d12_gloss.js": "const GLP=[],GLX=[];"
+ },
+ "tours": "tours_amsud.json",
+ "geo": {
+  "decoderR": true,
+  "auto": false,
+  "proj": null
+ },
+ "adaptateur": null,
+ "cfg": {},
+ "_aide": "Configuration de construction de la carte (moteur/build.py). fichiers : données, dans l'ordre de chargement ; stubs : contenu de repli si un fichier manque ; cfg : options du moteur fusionnées dans CFG (voir refonte/ENGINE_NOTES.md)."
+}

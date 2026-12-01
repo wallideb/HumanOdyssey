@@ -1,0 +1,43 @@
+// Flèches de l'Europe 1000–2026 : croisades, invasions, expansions, déplacements de populations, campagnes militaires.
+// [année, puissance/entité, "sea"|"land"|"war", [lonDépart,latDépart,"libellé départ"], [lonArrivée,latArrivée], "titre", "source"]
+// Coordonnées : lieux réels, dans la boîte lon −25…62, lat 34…71.6. Dates vérifiées sur les pages citées ; quand une date est débattue, le titre le dit.
+// Entité "hre" utilisée pour la Hanse (Lübeck, ville de l'Empire) : aucun identifiant « hanse » dans SCHEMA.md.
+const ARRIVALS=[
+[1096,"france","land",[5.07,49.79,"Bouillon (Lorraine)"],[28.98,41.01],"Départ de la première croisade ; arrivée à Constantinople (1096–1097)","e:First Crusade"],
+[1098,"france","war",[28.98,41.01,"Constantinople"],[36.2,36.2],"Prise d'Antioche par les croisés (3 juin 1098)","e:Siege of Antioch"],
+[1204,"venice","sea",[12.34,45.44,"depuis Venise"],[28.98,41.01],"Prise de Constantinople par la quatrième croisade (13 avril 1204)","e:Fourth Crusade"],
+[1212,"castile","war",[-4.02,39.86,"Tolède"],[-3.58,38.28],"Bataille de Las Navas de Tolosa (16 juillet 1212)","e:Battle of Las Navas de Tolosa"],
+[1237,"mongol","land",[55,52,"steppes orientales"],[39.74,54.63],"Prise de Riazan par les Mongols (décembre 1237)","e:Mongol invasion of Rus'"],
+[1240,"mongol","war",[39.74,54.63,"Riazan"],[30.52,50.45],"Prise de Kiev par les Mongols (décembre 1240)","e:Mongol invasion of Rus'"],
+[1241,"mongol","war",[24.03,49.84,"Galicie (Lviv, Lwów)"],[20.91,47.98],"Bataille de Mohi, en Hongrie (11 avril 1241)","e:Battle of Mohi"],
+[1242,"mongol","land",[20.91,47.98,"Hongrie (Mohi)"],[46.0,48.0,"Basse Volga"],"Retrait mongol de Hongrie vers la Volga (à partir de mars 1242)","e:Mongol invasion of Europe"],
+[1270,"france","sea",[4.19,43.56,"Aigues-Mortes"],[10.18,36.8,"Tunis (Carthage)"],"Huitième croisade : débarquement près de Tunis (juillet 1270)","e:Eighth Crusade"],
+[1350,"hre","sea",[10.69,53.87,"Lübeck"],[5.33,60.39],"Installation du comptoir hanséatique de Bergen (vers 1350 ; 1360 selon une autre table)","e:Bryggen"],
+[1354,"ottoman","sea",[26.69,40.35,"Anatolie, rive des Dardanelles"],[26.67,40.41],"Prise de Gallipoli, première implantation ottomane en Europe (1354)","e:Gallipoli"],
+[1361,"hre","sea",[10.69,53.87,"Lübeck"],[12.57,55.68],"Guerre hanséatico-danoise (1361–1370)","e:Hanseatic League"],
+[1389,"ottoman","war",[26.56,41.68,"Andrinople (capitale ottomane)"],[21.09,42.72],"Bataille de Kosovo (15 juin 1389, calendrier julien)","e:Battle of Kosovo"],
+[1453,"ottoman","war",[26.56,41.68,"Andrinople (Edirne)"],[28.98,41.01],"Prise de Constantinople par les Ottomans (29 mai 1453)","e:Fall of Constantinople"],
+[1492,"spain","land",[-3.7,40.42,"Espagne"],[-9.14,38.72],"Expulsion des juifs d'Espagne (décret de l'Alhambra, 31 mars 1492) : exils vers le Portugal, l'Afrique du Nord et l'Empire ottoman","e:Alhambra Decree"],
+[1492,"castile","war",[-3.71,37.19,"Santa Fe (camp des armées catholiques)"],[-3.6,37.18],"Capitulation de Grenade (capitulations du 25 novembre 1491 ; chute le 2 janvier 1492)","e:Santa Fe, Granada"],
+[1526,"ottoman","war",[20.46,44.79,"Belgrade"],[18.68,45.99],"Bataille de Mohács (29 août 1526)","e:Battle of Mohács"],
+[1609,"spain","sea",[0.11,38.84,"Dénia (Valence)"],[-0.64,35.7],"Expulsion des morisques vers l'Afrique du Nord (à partir de 1609)","e:Expulsion of the Moriscos"],
+[1683,"ottoman","land",[26.56,41.68,"Andrinople (Edirne)"],[16.37,48.21],"Second siège de Vienne (14 juillet – 11/12 septembre 1683)","e:Battle of Vienna"],
+[1805,"france","land",[1.61,50.73,"Boulogne-sur-Mer"],[9.98,48.4],"Campagne d'Ulm : capitulation autrichienne (20 octobre 1805)","e:Battle of Austerlitz"],
+[1805,"france","war",[9.98,48.4,"Ulm"],[16.76,49.13],"Bataille d'Austerlitz (2 décembre 1805)","e:Battle of Austerlitz"],
+[1806,"france","war",[9.18,48.78,"Bade-Wurtemberg (Stuttgart)"],[11.59,50.93],"Bataille d'Iéna-Auerstedt (14 octobre 1806)","e:Battle of Jena–Auerstedt"],
+[1812,"france","land",[23.9,54.9,"Kaunas (Kowno)"],[37.62,55.75],"Invasion de la Russie : l'avant-garde entre dans Moscou (14 septembre 1812)","e:French invasion of Russia"],
+[1812,"france","land",[37.62,55.75,"Moscou"],[28.35,54.32],"Retraite de Moscou ; passage de la Bérézina (26–29 novembre 1812)","e:Battle of the Berezina"],
+[1923,"greece","sea",[27.14,38.42,"Smyrne (Izmir)"],[23.64,37.94,"Grèce (Le Pirée)"],"Échange obligatoire de populations grecques et turques (convention de Lausanne, 30 janvier 1923)","e:Population exchange between Greece and Turkey"],
+[1939,"germany","land",[13.4,52.52,"Allemagne (Berlin)"],[21.01,52.23],"Invasion allemande de la Pologne (1er septembre 1939)","e:Invasion of Poland"],
+[1939,"ussr_power","land",[27.56,53.9,"Biélorussie (Minsk)"],[24.03,49.84],"Invasion soviétique de la Pologne orientale (17 septembre 1939) ; entrée à Lviv (Lwów) le 22 septembre","e:Invasion of Poland"],
+[1940,"germany","war",[5.72,50,"Ardennes du Luxembourg et du sud de la Belgique"],[4.94,49.7],"Franchissement de la Meuse à Sedan (13 mai 1940)","e:Battle of Sedan (1940)"],
+[1941,"germany","land",[23.69,52.1,"Frontière germano-soviétique (Brest)"],[30.52,50.45],"Opération Barbarossa (22 juin 1941) ; prise de Kiev (19 septembre 1941)","e:Operation Barbarossa"],
+[1944,"usa","sea",[-1.09,50.8,"Angleterre (Portsmouth)"],[-0.87,49.37],"Débarquement allié en Normandie (6 juin 1944)","e:Normandy landings"],
+[1944,"ussr_power","war",[30.2,55.19,"front biélorusse, à hauteur de Vitebsk"],[27.56,53.9],"Opération Bagration (22 juin 1944) ; libération de Minsk (3–4 juillet 1944)","e:Operation Bagration"],
+[1945,"ussr_power","war",[14.4,52.53,"Hauteurs de Seelow (Oder)"],[13.4,52.52],"Bataille de Berlin (16 avril – 2 mai 1945)","e:Battle of Berlin"],
+[1945,"germany","land",[17.03,51.1,"Silésie (Wrocław, Breslau)"],[13.74,51.05],"Expulsions d'Allemands de Silésie et des Sudètes vers l'Allemagne occupée (1945–1946)","e:Expulsion of Germans after World War II"],
+[1961,"germany","land",[28.98,41.01,"Istanbul"],[11.58,48.14],"Accord de recrutement de travailleurs entre l'Allemagne et la Turquie (30 octobre 1961)","e:Turkish immigration to Germany"],
+[1995,"croatia","land",[16.2,44.03,"Krajina (Knin)"],[20.46,44.79],"Opération Tempête (4–7 août 1995) : départ de Serbes de Krajina vers la Serbie","e:Operation Storm"],
+[2022,"russia_fed","land",[30.98,52.44,"Biélorussie (Gomel)"],[30.52,50.45],"Invasion russe de l'Ukraine : offensive vers Kiev (24 février 2022)","e:Russian invasion of Ukraine"],
+[2022,"russia_fed","land",[34.1,44.95,"Crimée (Simferopol)"],[37.54,47.1],"Invasion russe de l'Ukraine : offensive au sud depuis la Crimée (24 février 2022)","e:Russian invasion of Ukraine"]
+];

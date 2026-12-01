@@ -1,0 +1,36 @@
+// repères mondiaux (« Ailleurs dans le monde ») : [année, fin|0, titre, texte 1 phrase, portée]
+const GLOBAL=[
+[1000,0,"Les Nordiques à Terre-Neuve","Les Scandinaves occupent L'Anse aux Meadows vers l'an 1000 (les cernes d'arbres attestent une activité en 1021).","all"],
+[1453,0,"Chute de Constantinople","Le 29 mai 1453, les Ottomans de Mehmed II prennent la ville au terme d'un siège de 53 jours, ce qui met fin à l'Empire byzantin.","all"],
+[1492,0,"Christophe Colomb","Parti de Palos le 3 août 1492, il aborde les Bahamas le 12 octobre ; lors de son troisième voyage, il touche la péninsule de Paria (Venezuela) le 5 août 1498, premier débarquement européen enregistré sur le continent sud-américain.","all"],
+[1494,0,"Traité de Tordesillas","Signé le 7 juin 1494, il partage les terres à découvrir entre la Castille (à l'ouest d'une ligne) et le Portugal (à l'est), ce qui place l'est du Brésil actuel dans la sphère portugaise.","all"],
+[1497,1499,"Vasco de Gama aux Indes","Parti de Lisbonne le 8 juillet 1497, il atteint Calicut entre le 18 et le 20 mai 1498 par la route du cap de Bonne-Espérance.","all"],
+[1519,1522,"Expédition de Magellan","Partie d'Espagne le 20 septembre 1519, la flotte trouve le détroit en octobre 1520, atteint le Pacifique en novembre ; Magellan meurt le 27 avril 1521 et le Victoria, sous Elcano, rentre le 6 septembre 1522.","all"],
+[1580,1640,"Union ibérique","Philippe II d'Espagne devient roi du Portugal (reconnu en 1581) et les deux monarchies restent unies jusqu'à la révolte du 1er décembre 1640.","col:portugal"],
+[1756,1763,"Guerre de Sept Ans","En Amérique du Sud, l'Espagne prend Colonia do Sacramento au Portugal en 1762–1763, mais doit la rendre par le traité de Paris du 10 février 1763.","all"],
+[1776,0,"Indépendance des États-Unis","Le Congrès continental vote l'indépendance le 2 juillet 1776 et adopte le texte de la déclaration le 4 juillet.","all"],
+[1789,1799,"Révolution française","Prise de la Bastille le 14 juillet 1789 ; le coup d'État du 18 brumaire (9 novembre 1799) renverse le Directoire et instaure le Consulat de Bonaparte.","all"],
+[1791,1804,"Révolution haïtienne","L'insurrection d'esclaves de Saint-Domingue, lancée dans la nuit du 21 au 22 août 1791, aboutit à l'indépendance d'Haïti le 1er janvier 1804.","all"],
+[1807,1814,"Invasion napoléonienne de l'Espagne et du Portugal","Junot occupe Lisbonne le 30 novembre 1807 et les Bourbons d'Espagne renoncent à la couronne à Bayonne le 5 mai 1808 en faveur de Napoléon, qui fait ensuite nommer son frère Joseph roi d'Espagne.","all"],
+[1815,0,"Congrès de Vienne","L'acte final est signé le 9 juin 1815, neuf jours avant Waterloo, pour régler la paix européenne après les guerres napoléoniennes.","all"],
+[1823,0,"Doctrine Monroe","Le 2 décembre 1823, le président américain s'oppose à toute nouvelle colonisation européenne dans les Amériques.","all"],
+[1869,0,"Ouverture du canal de Suez","Inauguré le 17 novembre 1869, il raccourcit d'environ 8 900 km le trajet entre la mer d'Arabie et Londres.","all"],
+[1898,0,"Guerre hispano-américaine","La guerre commence entre le 21 et le 25 avril 1898 et s'achève par le protocole de paix du 12 août ; les États-Unis battent l'Espagne et le traité de Paris (10 décembre) lui fait abandonner Cuba et céder Porto Rico, Guam et les Philippines.","all"],
+[1904,0,"Corollaire Roosevelt","En décembre 1904, dans un message de Roosevelt au Congrès (6 décembre), les États-Unis affirment un « pouvoir de police international » en Amérique latine en cas de méfaits chroniques ou d'impuissance flagrante.","all"],
+[1914,1918,"Première Guerre mondiale","Du 28 juillet 1914 à l'armistice du 11 novembre 1918.","all"],
+[1917,0,"Révolution russe","Les bolcheviks prennent le pouvoir à Petrograd le 7 novembre 1917 (25 octobre dans le calendrier julien), après la chute du tsar en février (calendrier julien).","all"],
+[1929,0,"Krach de Wall Street","Les 24 et 29 octobre 1929, la crise boursière ouvre la Grande Dépression ; de 1929 à 1933, la valeur des exportations de toute l'Amérique latine vers les États-Unis passe de 1,2 milliard à 335 millions de dollars.","all"],
+[1939,1945,"Seconde Guerre mondiale","Du 1er septembre 1939 à la reddition du Japon le 2 septembre 1945 ; l'Allemagne capitule le 8 mai 1945.","all"],
+[1945,0,"Création de l'ONU","La Charte est signée à San Francisco le 26 juin 1945 et entre en vigueur le 24 octobre.","all"],
+[1947,0,"Traité interaméricain d'assistance réciproque (TIAR)","Signé à Rio de Janeiro le 2 septembre 1947 et en vigueur le 3 décembre 1948, il traite l'attaque contre un membre comme une attaque contre tous.","all"],
+[1959,0,"Révolution cubaine","Batista quitte Cuba le 1er janvier 1959 et Fidel Castro prend le pouvoir ; l'événement oppose durablement Cuba aux États-Unis et marque la guerre froide en Amérique latine.","all"],
+[1962,0,"Crise des missiles de Cuba","Du 16 au 28 octobre 1962, treize jours de crise nucléaire entre les États-Unis et l'Union soviétique.","all"],
+[1973,0,"Premier choc pétrolier","Les pays exportateurs de pétrole placent leurs excédents en banques, qui prêtent largement à l'Amérique latine : la dette de la région passe d'environ 75 milliards de dollars en 1975 à plus de 315 milliards en 1983.","all"],
+[1989,1991,"Fin de la guerre froide","Le mur de Berlin s'ouvre le 9 novembre 1989 ; l'Union soviétique est formellement dissoute le 26 décembre 1991.","all"],
+[2001,0,"Attentats du 11 septembre","Les attentats d'Al-Qaïda aux États-Unis font près de 3 000 morts et déclenchent la « guerre contre le terrorisme ».","all"],
+[2008,0,"Crise financière mondiale","La faillite de Lehman Brothers, le 15 septembre 2008, déclenche une panique interbancaire ; le commerce mondial recule et les prix des matières premières chutent.","all"],
+[2020,0,"Pandémie de COVID-19","Le premier cas sud-américain est confirmé au Brésil les 25–26 février 2020 ; l'OMS désigne l'Amérique du Sud comme épicentre le 22 mai 2020.","all"],
+[2022,0,"Invasion russe de l'Ukraine","Les perturbations de l'agriculture et du transport maritime ukrainiens aggravent la crise alimentaire mondiale.","all"]
+];
+const GSRC=["L'Anse aux Meadows","Chute de Constantinople","Christophe Colomb","Traité de Tordesillas","Vasco de Gama","Fernand de Magellan","Union ibérique","Guerre de Sept Ans","Déclaration d'indépendance des États-Unis","Révolution française","Révolution haïtienne","Guerre d'indépendance espagnole","Congrès de Vienne","Doctrine Monroe","Canal de Suez","Guerre hispano-américaine","Corollaire Roosevelt","Première Guerre mondiale","Révolution russe","Krach de 1929","Seconde Guerre mondiale","Organisation des Nations unies","Traité interaméricain d'assistance réciproque","Révolution cubaine","Crise des missiles de Cuba","Premier choc pétrolier","Dissolution de l'Union soviétique","Attentats du 11 septembre 2001","Crise financière mondiale de 2007-2008","Pandémie de Covid-19","Invasion de l'Ukraine par la Russie en 2022"];
+const REGION={andes:["Peru","Bolivia","Ecuador"],north:["Colombia","Venezuela","Panama","Trinidad and Tobago"],guianas:["Guyana","Suriname","French Guiana"],brazil:["Brazil"],south:["Argentina","Chile","Uruguay","Paraguay","Falkland Is."]};

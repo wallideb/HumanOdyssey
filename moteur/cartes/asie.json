@@ -1,0 +1,43 @@
+{
+ "cle": "asie",
+ "dossier": "asie",
+ "sortie": "asie.html",
+ "nom": "Asie",
+ "titre": "Royaumes et empires d'Asie",
+ "h1": "Royaumes et empires d'Asie, de l'an 1000 à aujourd'hui",
+ "aria": "Carte de l'Asie et de ses entités politiques pour l'année choisie",
+ "vitesses": [
+  6,
+  12,
+  28
+ ],
+ "sous_dossier": "",
+ "fichiers": [
+  "d1_powers.js",
+  "d2_east.js",
+  "d3_west.js",
+  "d4_south.js",
+  "d5_se.js",
+  "d6_map.js",
+  "d7_mod.js",
+  "d7c_maj.js",
+  "d8_detail.js",
+  "d9_lang.js",
+  "d10_places.js",
+  "d11_intro.js",
+  "d11b_notes.js",
+  "d11c_desc.js",
+  "d12_gloss.js",
+  "d13_arrows.js"
+ ],
+ "stubs": {},
+ "tours": "tours_asie.json",
+ "geo": {
+  "decoderR": true,
+  "auto": false,
+  "proj": null
+ },
+ "adaptateur": "asie.js",
+ "cfg": {},
+ "_aide": "Configuration de construction de la carte (moteur/build.py). fichiers : données, dans l'ordre de chargement ; stubs : contenu de repli si un fichier manque ; cfg : options du moteur fusionnées dans CFG (voir refonte/ENGINE_NOTES.md)."
+}

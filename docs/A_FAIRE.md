@@ -1,0 +1,42 @@
+# Reste à faire (état au 1er décembre 2026)
+
+## 1. Décisions de l'utilisateur à appliquer
+- **Relecture** (`relecture/`) : les 489 lignes (`relecture-489.json`) ont été reprises le 1er décembre avec les fiches Wikipédia
+  (règle de l'utilisateur : quand Wikipédia est la seule source, elle suffit ; ne lui laisser que les vrais conflits). Bilan :
+  455 réglées (201 confirmées, 254 corrigées), 16 sans effet à l'écran, 7 sur un point que les fiches ne traitent pas (texte gardé),
+  et 11 conflits soumis à l'utilisateur, **tous tranchés et appliqués le jour même** (`relecture/conflits-restants.json` pour les
+  énoncés, `relecture/decisions.json` pour ses réponses) : neuf versions de l'écran gardées, Saint-Martin décrit comme île partagée
+  depuis 1648, tracé du Protectorat des Régions de l'Ouest arrêté en 439. **Il ne reste rien à appliquer de cette relecture.**
+  Détail ligne par ligne : `refonte/relecture2/sorties/*.jsonl` (verdict, ancien, nouveau, fiches lues, preuve) et
+  `refonte/relecture2/application.csv`. Les corrections viennent d'agents qui ont lu les fiches ; un échantillon seulement a été
+  relu à la main, et quatre corrections douteuses ont été reprises (champ `reprise`).
+- **Arbitrages** (`arbitrages/`) : 32 réponses sur 38, toutes appliquées (`arbitrages/reponses.json`, détail dans `docs/JOURNAL.md`,
+  sections du 1er décembre). Restent U12 et G1 à G5 : voir `docs/MIGRATION.md`.
+- **Voix off du film** : reportée après la mise en place du dépôt (pas de place pour télécharger une voix auparavant). Piste : Piper
+  avec une voix française, narration générée hors ligne puis branchée dans le film ; à défaut, synthèse vocale du navigateur.
+  Demander l'accord de l'utilisateur avant tout téléchargement.
+
+## 2. Contenus
+- `corrections/A_RELIRE.csv` : 587 lignes de l'audit du 28 novembre non appliquées ou à relire.
+- `refonte/A_FAIRE_PLUS_TARD.md` : sujets non traités, faits retirés faute de source et à rétablir avec source (par exemple la
+  capitale de la Papouasie occidentale, le chemin de l'Australie vers la pleine indépendance).
+- Quatre événements africains ajoutés le 1er décembre (Kimpa Vita 1704, abolition en Tunisie 1846, Tewodros II 1855, ANC 1912)
+  reposent sur la vérification du 29 novembre : à relire.
+- 54 événements majeurs sans image.
+- Film : les bornes de 20 États ont été alignées sur les fiches Wikipédia (`antiquite/prep.py`, bloc `OVR.update`). L'Empire kouchan,
+  qui n'était plus dessiné du tout (borne de début placée après la fin des tracés), est rétabli de 30 à 237. Régénérer les tracés
+  demande Cliopatria (`docs/MIGRATION.md`, étape 6).
+
+## 3. Interface
+- Relecture visuelle complète (planches de captures) faite pour l'Europe et l'Océanie ; **à faire pour l'Afrique, l'Asie, l'Amérique
+  du Nord et l'Amérique du Sud** (environ une heure par carte ; chaque relecture a trouvé des défauts).
+- Défauts connus, non corrigés : le panneau « Ce qui change » reste ouvert en mode Complet tant qu'on ne le ferme pas ; une
+  infobulle de survol peut apparaître pendant qu'un carton est affiché.
+- Jamais testé : tablette, vrai téléphone, vrai processeur graphique.
+- Dernier audit complet par clics réels : voir la fin de `docs/JOURNAL.md`.
+
+## 4. Site
+- Signalements : choisir la boîte de réception et régler `ATLAS_SIGNAL` (voir `docs/MIGRATION.md`, G3). Pas de drapeau sur l'accueil ni
+  dans le film pour l'instant (non demandé).
+- Pages « À propos », crédits, mentions légales, 404 ; licence ; polices et bibliothèques en local (selon G4).
+- Mettre un bandeau « cette page a déménagé » sur les anciens artefacts claude.ai, si l'utilisateur le souhaite.

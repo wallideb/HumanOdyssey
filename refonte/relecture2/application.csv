@@ -1,0 +1,474 @@
+lot;id;etat;fichier;note
+af1;AF-00010;ok;src/data.js;
+af1;AF-00021;ok;src/data.js;"Texte déjà conforme aux fiches. Page fr de Muhammad Ahmad introuvable ; fiche en lue."
+af1;AF-00052;ok;src/data.js;"Fiche fr Soudan du Sud sans la date (supprimée dans le texte lu) ; confirmée par la fiche en."
+af1;AF-00067;appliquée;src/data5.js;1224 retiré (non trouvé).
+af1;AF-00075;appliquée;src/data5.js;"Liens pour vérification : fr Makurie et en Makuria. La fiche en nomme le roi Mashkouda, pas Shekanda ; texte fondé sur la fiche fr."
+af1;AF-00102;ok;src/data5.js;
+af1;AF-00114;appliquée;src/data5.js;1633 (fr, dernier groupe de jésuites quittant le pays) et 1634 (en, exil de Mendes) : fourchette.
+af1;AF-00131;appliquée;src/d14_maj.js;"Fiche fr introuvable ; fiche en lue."
+af1;AF-00311;appliquée;src/data.js;Sikieye et « divers centres » non trouvés, retirés.
+af1;AF-00329;appliquée;src/data.js;Fourchette demandée par l'utilisateur.
+af1;AF-00361;ok;src/data.js;
+af1;AF-00384;appliquée;src/data.js;Modification de la borne d (la ligne Nom porte les dates) : XVe s. et 1897 non confirmés.
+af1;AF-00387;ok;src/data.js;
+af1;AF-00461;appliquée;src/data.js;"Les fiches fr et en divergent ; fourchette. Page fr Empire du Wassoulou muette sur le titre."
+af1;AF-00650;ok;src/data.js;
+af1;AF-00755;ok;src/data.js;"Fiche fr introuvable ; fiche en lue."
+af1;AF-00950;appliquée;src/data.js;"Terme mailo retiré ; fourchette 1888-1895."
+af1;AF-01024;appliquée;src/data.js;"Pas de protectorat britannique ; le protocole de 1894 est anglo-italien. Fiches fr introuvables."
+af1;AF-01312;appliquée;src/data5.js;« Détruite par Soundiata » non trouvé, retiré.
+af1;AF-01329;ok;src/data5.js;"Fiche fr (Tékrour) introuvable ; fiche en lue."
+af1;AF-01339;appliquée;src/data5.js;Fiches fr et en : 1431 contre 1433-1434, d'où la fourchette. « Perd l'est » non trouvé, retiré.
+af1;AF-01368;ok;src/data5.js;
+af1;AF-01413;appliquée;src/data5.js;Culte des ancêtres non décrit, retiré.
+af1;AF-01418;appliquée;src/data5.js;Modification de la borne d (la ligne Nom porte les dates).
+af1;AF-01434;ok;src/data5.js;Ligne Société confirmée. Borne d « vers 1430 – 1760 » discordante avec chu (1884) et la fiche (XVe siècle – 1884) : à traiter séparément. Fiche fr introuvable.
+af1;AF-01455;ok;src/data5.js;
+af1;AF-01477;appliquée;src/data.js;Modification de la borne d de la fiche France (hors métropole).
+af1;AF-01562;appliquée;src/data.js;1529 non confirmé pour Alger.
+af1;AF-01569;ok;src/data5.js;
+af1;AF-01639;ok;src/data3.js;"Texte confirmé ; l'année 1903 du traité n'est donnée par aucune fiche lue (date vide sur la fiche fr, fiche en muette)."
+af1;AF-01640;appliquée;src/data3.js;Sources divergentes : fourchette 1922-1924.
+af1;AF-01651;ok;src/data3.js;
+af1;AF-01686;appliquée;src/data3.js;Fiche fr du Ouaddaï muette sur ces événements.
+af1;AF-01740;appliquée;src/data3.js;"La fiche en n'offre pas de bilan total ; le chiffre de 3 248 vient de la fiche fr."
+af1;AF-01749;ok;src/data3.js;Texte de l'événement : année 1888 dans les données (aucun texte descriptif).
+af1;AF-01777;appliquée;src/data.js;« Transfert des services prévu » non trouvé, retiré.
+af1;AF-01784;conflit;src/data3.js;"Version fr : début des années 1990 ; version en : 1995-1996. L'événement est daté 1991 dans les données."
+af1;AF-01819;ok;src/data3.js;
+af2;AF-01859;ok;src/data3.js;Événement Ghana 1992 (pas celui de la Zambie, 1991).
+af2;AF-01867;ok;src/data3.js;
+af2;AF-02050;ok;src/data3.js;Arlit lui-même est cité par les deux fiches.
+af2;AF-02061;appliquée;src/data3.js;Changement de date d'événement (1836 -> 1835). La glose d'Oyo-Ile dit déjà 1835.
+af2;AF-02065;ok;src/data3.js;"L'année 1903 est confirmée ; jours et mois divergent légèrement mais l'événement n'affiche que l'année."
+af2;AF-02081;appliquée;src/data3.js;Aucune fiche ne donne 1933. data.js (col du Rwanda) dit déjà « 1935 ». Ajout d'une description à l'événement.
+af2;AF-02150;ok;src/data3.js;Les deux fiches donnent 1779-1879.
+af2;AF-02153;appliquée;src/data3.js;"Distinction loi (1833) / effet (1834) ; la fiche anglaise donne 1er août ou 1er décembre 1834 selon le passage."
+af2;AF-02202;ok;src/data3.js;Événement de 1885 confirmé.
+af2;AF-02248;appliquée;src/data3.js;Ajout d'une description pour lever l'ambiguïté 1894 / 1900.
+af2;AF-02306;ok;src/data3.js;Texte à l'écran = version b (appliquée). Fiche française introuvable (url_not_found).
+af2;AF-02313;ok;src/data3.js;"Texte à l'écran = version b. Les pages « Loi Houphouët-Boigny » n'existent pas sous ce titre ; date lue en note de la page Union française."
+af2;AF-02349;ok;src/d13_arrows.js;Départ Brême (8.8, 53.1), date 1884 et arrivée confirmés. Le titre à l'écran reste « L'Allemagne s'installe en Namibie » (proposition tb non traitée ici).
+af2;AF-02351;introuvable;src/d13_arrows.js;"Point de départ (La Réunion) non étayé par Wikipédia ; la fiche française dédiée n'a pas pu être lue (url_not_found). À trancher par l'utilisateur ou retirer l'origine."
+af2;AF-02360;appliquée;src/data5.js;Début affiché 1550 -> 1200 (charnière XIIe/XIIIe siècle). Fin 1724 confirmée (en). La fiche française ne donne aucune date de fondation.
+af2;AF-02363;ok;src/data4.js;La fiche Abéché (en) parle des années 1890 pour la capitale (voir AF-02441). Fiche française Ouara : simple homonymie, sans date.
+af2;AF-02365;appliquée;src/data4.js;Début 1700 -> 1760 (début des années 1760). Fin 1808 confirmée. Fiche française introuvable (url_not_found).
+af2;AF-02371;introuvable;src/data4.js;"Capitale Nsheng et borne 1904 non traitées par Wikipédia ; 1625 est confirmé pour le royaume. Pages Mushenge (fr, en) et Royaume kuba (fr) introuvables."
+af2;AF-02381;ok;src/data4.js;"1870 affiché = borne basse de la fourchette ; 1878 n'apparaît plus."
+af2;AF-02397;appliquée;src/data4.js;"1868 absent des deux fiches (la fiche française ne date pas le traité). Le texte b (« lieu introuvable » dans les gloses) n'est pas appliqué ; seule la date de début est corrigée."
+af2;AF-02406;ok;src/data4.js;Fiche française de Moroni sans date. 1962 non retrouvé.
+af2;AF-02407;ok;src/data4.js;"L'infobox anglaise donne 1638 (fondation) mais il s'agit de l'époque néerlandaise (port utilisé depuis 1606) ; 1736 reste correct."
+af2;AF-02409;appliquée;src/data4.js;"1970 date le barrage, pas la ville ; début ramené à 1000 (borne basse de l'atlas, comme Le Caire ou Alexandrie). Si le marqueur doit représenter le barrage, garder 1970."
+af2;AF-02412;ok;src/data4.js;"La fiche anglaise cite aussi un comptoir portugais en 1555 et la fiche française une fondation portugaise « au XVe siècle » ; 1652 correspond au premier fort."
+af2;AF-02413;appliquée;src/gloss.js;"Dates 1650-1680 et 1482 (START de data5.js) absentes des fiches ; START pourrait être ramené à 1400 si l'on veut afficher le XVe siècle."
+af2;AF-02430;appliquée;src/gloss.js;"Âge d'or aux XVe-XVIe siècles confirmé (en) ; fr : apogée au XVIe siècle."
+af2;AF-02432;appliquée;src/gloss.js;1000-1009 : seule la conversion de Zuwa Kusoy est datée de 1009-1010 (en). START 1000 de data5.js non modifié.
+af2;AF-02434;ok;src/data4.js;"Ligne affichée 1818-1862 ; 1820 absent de la fiche. La page en Dina of Massina est introuvable."
+af2;AF-02441;appliquée;src/gloss.js;Les deux fiches anglaises divergent sur le transfert, d'où la fourchette. La fiche française Abéché ne traite pas du point.
+af2;AF-02492;appliquée;src/data4.js;Début 1929 -> 1931. Les fiches Copperbelt (fr, en) ne contiennent pas de date.
+af2;AF-02496;appliquée;src/data4.js;"1852 non confirmé ; 1850 = début de la décennie."
+af2;AF-02504;ok;src/gloss.js;Texte de la glose confirmé. La borne 1899 de data4.js (début) n'est pas datée par les fiches (cour fixée à Nyanza dans les années 1890). Fiche française Nyanza introuvable.
+af2;AF-02548;appliquée;src/data5.js;"1235, les raids songhaï du XVe siècle et la ligne data5.js (Niani 1235-1600) ne figurent dans aucune fiche ; non modifiés ici."
+af2;AF-02555;conflit;src/data5.js;"Affiché : 1075-1300 (1075 = fr, 1300 = en). Divergence fr/en sur le début (1075 contre vers 1220) ; fin vers 1300 / XIVe siècle compatible."
+af2;AF-02565;appliquée;src/data5.js;"Début « vers 1000 » et « principale source de sel » absents des fiches ; la ligne Teghaza 1000-1585 de data5.js n'est pas modifiée ici (fin 1584-1585 confirmée, début à revoir)."
+af2;AF-02575;appliquée;src/intro_data.js;Reste du texte confirmé. « L'un des plus anciens centres » n'est confirmé par aucune fiche.
+af2;AF-02594;ok;tours_af.json;"La fiche française date l'islamisation majoritaire du règne d'Oumé vers 1085 sans citer Hu ; pas de contradiction."
+af2;AF-02602;appliquée;tours_af.json;Les fiches fr/en divergent sur 1575/1576, 1836/1850 et 1640/1641 : fourchettes. « À partir de 1627 » non étayé (1627 = base portugaise). Le champ y=1576 de l'étape n'est pas modifié.
+amn;AMN-00055;appliquée;amnord/data/d7b_events_a.js;"Britannica ('après 1807') non relue ; Wikipédia donne 1808. Mort de Tecumseh (5 octobre 1813, Moraviantown) confirmée par la fiche anglaise."
+amn;AMN-00120;appliquée;amnord/data/d7b_events_b.js;"La fiche anglaise précise aussi que Martínez Campos a mis près de deux ans à faire accepter le pacte à la plupart des rebelles ; la fiche française ne donne que les années 1868-1878."
+amn;AMN-00151;appliquée;amnord/data/d7b_events_b.js;Année 1999 du rapport retirée (non lue). Début du 13 novembre 1960 et révolte d'officiers confirmés par la fiche anglaise (la fiche française n'indique que 1960).
+amn;AMN-00180;appliquée;amnord/data/d7b_events_b.js;"La fiche mentionne aussi un article du Globe and Mail daté du 30 mai 2026 (aucun reste trouvé en cinq ans, excuses pour l'affirmation initiale) ; non repris dans le texte."
+amn;AMN-00203;appliquée;amnord/data/d7b_events_c.js;"Divergence de portée : la fiche française parle de la seule partie occidentale (rive ouest) cédée à l'Espagne ; formulation neutre retenue. Date du 3 novembre 1762 lue uniquement sur la fiche anglaise"
+amn;AMN-00207;ok;d7b_events_c.js;"Fiche : groupe Kumeyaay (Ipai/Tipai) en infobox ; le texte actuel, qui ne nomme pas le groupe, reste exact."
+amn;AMN-00225;appliquée;amnord/data/d7b_events_c.js;"Les deux fiches se contredisent sur le jour (8 ou 19 décembre) ; l'équivalence julien/grégorien n'est écrite sur aucune : fourchette retenue. Date du 16 juillet absente de la fiche française."
+amn;AMN-00228;appliquée;amnord/data/d7b_events_c.js;Fiche française : sloop Neva et Ermak, dates exactes absentes du texte.
+amn;AMN-00312;appliquée;amnord/data/d2_native.js;Mention 'variétés prises en compte' retirée (non lue).
+amn;AMN-00373;appliquée;amnord/data/d2_native.js;La fourchette 300 000-600 000 venait d'une source non Wikipédia, retirée. La fiche française ne donne pas la répartition par pays.
+amn;AMN-00553;ok;d2b_native.js;Fiche française introuvable (page non lue).
+amn;AMN-01008;appliquée;amnord/data/d3_colonial.js;Les deux fiches divergent sur la date de création (1492 contre 1535) : fourchette. 'Première du Nouveau Monde' absent des fiches, déjà retiré.
+amn;AMN-01132;appliquée;amnord/data/d3b_colonial.js;Les fiches divergent sur toutes les bornes : fourchettes. Arrivée de loyalistes confirmée par les deux.
+amn;AMN-01265;ok;d3c_colonial.js;Seul le Chiapas est resté mexicain.
+amn;AMN-01341;ok;d3c_colonial.js;"L'infobox indique Henri II 'non proclamé' ; le texte de la fiche confirme la proclamation par ses partisans."
+amn;AMN-01508;appliquée;amnord/data/d8_detail_a.js;Chiffres 10 000-20 000 et 950-1350 venaient d'autres sources (UNESCO, Britannica), retirés. UNESCO 1982 confirmé.
+amn;AMN-01517;appliquée;amnord/data/d8_detail_a.js;"Le 23 juin 1865 n'est pas confirmé par les fiches lues (infobox anglaise : 26 mai 1865 ; française : redditions jusqu'à celle du CSS Shenandoah en novembre 1865). Verdict à relire si le jour exact de "
+amn;AMN-01551;appliquée;amnord/data/d8_detail_a.js;'508 soldats et 100 marins' retiré : absent des fiches lues (la fiche Conquête donne 630 hommes, la fiche Cortés environ 500 au départ de Cuba). La fiche Conquête donne le début du siège au 10 mai, la
+amn;AMN-01552;appliquée;amnord/data/d8_detail_a.js;Le décret du 12 octobre n'est pas dans la fiche française, mais ne la contredit pas.
+amn;AMN-01581;appliquée;amnord/data/d8_detail_a.js;Divergences début 14/16 octobre et fin du blocus 31 octobre/20 novembre : fourchettes. Retrait des Jupiter de Turquie : secret (anglaise), 7 avril 1963 (française).
+amn;AMN-01588;appliquée;amnord/data/d7_mod_a.js;"Les fiches se contredisent entre elles ; 83 % = 54,7 + 28,5 (somme calculée). Vodou 2,1 % commun à toutes, avec la précision que beaucoup le pratiquent en plus d'une autre religion (fiche Religion en "
+amn;AMN-01608;appliquée;amnord/data/d7_mod_a.js;Chiffres 72,9 % (2024), 42,6 % et 30 % absents des fiches. La fiche française n'a pas de tableau lisible. Les 80 % et 78,2 % sont des sommes catholiques + protestants.
+amn;AMN-01609;appliquée;amnord/data/d7_mod_a.js;Chiffres 11,7 millions de visiteurs et 11,9 milliards de transferts en 2025 absents des fiches : retirés.
+amn;AMN-01677;appliquée;amnord/data/d8_detail_b.js;"Survivants : 2 026 (fr) ou environ 2 500 (en) ; jour du 12 avril lu uniquement sur la fiche anglaise."
+amn;AMN-01680;appliquée;amnord/data/d8_detail_b.js;Date d'arrivée de la United Fruit au Honduras (1899 ou 1910) non fournie par les fiches lues : retirée. Date de 1905 pour Cuyamel concerne le rachat de Thatcher Brothers. Fiche française de la compagn
+amn;AMN-01759;ok;d8_detail_c.js;Texte actuel compatible avec les deux fiches.
+amn;AMN-01776;appliquée;amnord/data/d8_detail_c.js;1863 n'apparaît dans aucune fiche. Début du rattachement : 1848 (fr) ou 1873-1874 (en).
+amn;AMN-01781;conflit;d7_mod_b.js;Ajout de l'espagnol d'après la fiche anglaise (les vérifications précédentes l'avaient écarté). Fiche française non lue.
+amn;AMN-01926;appliquée;amnord/data/d8_detail_c.js;"La ligne concerne les îles Vierges britanniques (bloc de l'événement dans d8_detail_c.js, ligne 180), non Antigua. La fiche anglaise ne dit pas que les Caraïbes remplacent les Arawaks ; la française o"
+amn;AMN-01938;appliquée;amnord/data/d7_mod_b.js;1718 pour Saint-Jean absent des fiches lues. La fiche française donne Saint-Thomas 1665-1667 puis 1672 mais ne traite ni Saint-Jean ni les autres dates.
+amn;AMN-01993;conflit;;Wikipédia confirme le texte proposé (partage de 1648), mais 'france' est une clé de puissance dans la colonne 'Tutelle avant indépendance' de d7_mod_b.js ('St-Martin'), partagée par de nombreuses autr
+amn;AMN-02019;appliquée;amnord/data/d8_detail_c.js;L'événement concerne Saint-Barthélemy (bloc de d8_detail_c.js, ligne 256). Le jour du vote (6 décembre) n'est pas dans la fiche : retiré. La fiche française n'a plus aucune de ces dates lisibles.
+amn;AMN-02057;appliquée;amnord/data/d8_detail_c.js;"Redware 'vers 600-650' : la fiche anglaise lue ici donne vers 600 ; formulation actuelle conservée (650 relevé lors d'une lecture précédente). La mention 'avant notre ère' de la vérification précédent"
+amn;AMN-02077;ok;d8_detail_c.js;Texte actuel conforme (130 à 150 ans).
+amn;AMN-02080;appliquée;amnord/data/d8_detail_c.js;"Fiche française : 1706-1718, ne donne pas l'arrivée de Rogers. 'Dès les années 1690' repose sur Every en 1696 (anglaise) ; la mention 'dès 1690' d'une vérification précédente n'a pas été retrouvée dan"
+amn;AMN-02152;ok;d8_global.js;Fiche française : jours illisibles dans la page lue (avril 1521, 1522, 1519).
+amn;AMN-02210;appliquée;amnord/data/d13_arrivals.js;"Seule l'étiquette change ; les coordonnées de départ [-75.1,19.9] sont celles de Guantánamo et devraient être déplacées en mer par l'intégrateur (aucune coordonnée dans la fiche). Fiche française : pr"
+amn;AMN-02290;appliquée;amnord/data/d10_places.js;La fiche se contredit sur le nombre d'étapes (quatre / six) : 'plusieurs'. La borne -200 des données (d10_places.js, ligne 88) correspond au IIIe siècle av. J.-C. Fiche française non trouvée.
+amn;AMN-02338;ok;d10_places.js;Fiche française trop courte pour confirmer. Ni la fiche anglaise ni la française ne donnent 982/985 pour Érik le Rouge ni la fin vers 1450 (bornes 985-1450 des données non vérifiées ici).
+amn;AMN-02476;appliquée;tours_amnord.json;'Première vice-royauté espagnole du Nouveau Monde' absent des deux fiches : retiré. Audiencia 1527 (en) ou 1528 (fr).
+amn;AMN-02479;appliquée;tours_amnord.json;"42° N et 123 jours viennent de Britannica, absents de Wikipédia : retirés ; retour au texte d'origine pour cette phrase."
+amn;AMN-02489;appliquée;tours_amnord.json;"1878 vient de la BnF, absent de la fiche ; 1883 (fin attendue) la remplace. Fiche française introuvable (deux adresses essayées). Le reste du texte est conforme."
+ams1;AMS-00016;ok;;
+ams1;AMS-00075;appliquée;amsud/data/d7b_events_b.js;Retrait de « 21 août », « 7 » septembre et « Plaza Mayor », absents des fiches.
+ams1;AMS-00076;ok;;
+ams1;AMS-00107;ok;;Fiches en/es divergent sur le jour de novembre 1984 : la fourchette à l'écran les couvre.
+ams1;AMS-00113;ok;;
+ams1;AMS-00144;appliquée;amsud/data/d2_native.js;Retrait de « repris ensuite par les Incas » et de « l'ampleur de l'État fait débat », absents de la fiche (fr introuvable).
+ams1;AMS-00149;appliquée;amsud/data/d2_native.js;Troc « contre de la viande de lama » retiré, non décrit par les fiches.
+ams1;AMS-00151;appliquée;amsud/data/d2_native.js;« synonyme de mochica » retiré (non lu).
+ams1;AMS-00152;ok;;
+ams1;AMS-00167;appliquée;amsud/data/d2_native.js;Retour à la formulation d'origine, la nuance « probablement » n'étant pas dans les fiches.
+ams1;AMS-00171;ok;;
+ams1;AMS-00173;appliquée;amsud/data/d2_native.js;Retour à la formulation d'origine : « majoritaire/minoritaire » non confirmé.
+ams1;AMS-00186;appliquée;amsud/data/d2_native.js;« vers 1200 » précisé comme date de la chronologie de Rowe (del Busto : 1285).
+ams1;AMS-00243;ok;;
+ams1;AMS-00251;introuvable;;"Fiche fr introuvable ; fiche en lue : rien sur capitale ou organisation politique."
+ams1;AMS-00253;ok;;
+ams1;AMS-00273;ok;;"Texte vidé : le champ ric est déjà vide dans d2_native.js ; aucune fiche consultée."
+ams1;AMS-00302;introuvable;;Fiche fr introuvable (url_not_found).
+ams1;AMS-00448;ok;;
+ams1;AMS-00573;appliquée;amsud/data/d8_detail_a.js;"Rétablit la date du 25 juillet 1567 ; es situe le changement de capitale en 1578, en et fr en 1577."
+ams1;AMS-00603;ok;;
+ams1;AMS-00622;ok;;
+ams1;AMS-00636;appliquée;amsud/data/d8_detail_a.js;"La page Fujimori dit « judiciary dissolved » et « constitution suspended » ; la page dédiée à l'autocoup dit constitution suspendue en grande partie et judiciaire réorganisé : formulation de la page d"
+ams1;AMS-00650;appliquée;amsud/data/d8_detail_a.js;Dates exactes du premier siège (13 ou 15 mars) divergent : remplacées par « de mars à juin ». « début 1782 » remplacé par « en 1782 » (fin non datée précisément).
+ams1;AMS-00654;appliquée;amsud/data/d8_detail_a.js;« entré en vigueur le 10 mars 1904 » retiré : absent de la fiche, qui donne seulement l'approbation brésilienne du 25 février 1904.
+ams1;AMS-00670;ok;;
+ams1;AMS-00672;ok;;
+ams1;AMS-00674;ok;;
+ams1;AMS-00688;ok;;
+ams1;AMS-00695;appliquée;amsud/data/d7_mod_a.js;"Retraits : « 1958–1962 » et « juillet » (1990), non lus ; « dominant jusqu'en 1986 » reformulé selon la fiche."
+ams1;AMS-00696;ok;;
+ams1;AMS-00702;ok;;
+ams1;AMS-00718;appliquée;amsud/data/d7_mod_a.js;Chiffres 2024 (55,5 / 31,0 / 9,5 %) retirés, absents de Wikipédia.
+ams1;AMS-00720;ok;;
+ams1;AMS-00721;appliquée;amsud/data/d7_mod_a.js;Mention du congrès de Vienne (1815) retirée : absente de la fiche en.
+ams1;AMS-00745;appliquée;amsud/data/d7_mod_a.js;
+ams1;AMS-00766;appliquée;amsud/data/d7_mod_a.js;« très largement majoritaire » non confirmé (fr : « première religion pratiquée »).
+ams1;AMS-00782;ok;;
+ams1;AMS-00818;ok;;
+ams1;AMS-00827;ok;;La divergence de la fiche fr (Cisneros président de la junte) est expliquée par la fiche en : Cisneros fut brièvement président de la junte du cabildo, puis écarté.
+ams1;AMS-00841;ok;;
+ams1;AMS-00858;ok;;
+ams1;AMS-00859;ok;;
+ams1;AMS-00860;ok;;
+ams1;AMS-00861;appliquée;amsud/data/d8_detail_b.js;Fiches : 55,99 % (tableau), 56 % (fr), « 55 % » (autre page) : « environ 56 % » retenu.
+ams1;AMS-00866;appliquée;amsud/data/d7_mod_b.js;"La loi 17.378 elle-même parle de langue naturelle des personnes sourdes ; Wikipédia en dit « reconnue comme officielle »."
+ams1;AMS-00867;appliquée;amsud/data/d7_mod_b.js;Les chiffres Latinobarómetro 2024 ne figurent sur aucune fiche : retirés. Année de la constitution : 1918 (Religion in Uruguay) contre 1917 (Uruguay).
+ams1;AMS-00876;appliquée;amsud/data/d8_detail_b.js;Jour du 20 janvier rétabli (confirmé par la fiche en).
+ams2;AMS-00893;ok;;"Le jour exact de l'indépendance (14-15 mai) vient de la fiche anglaise ; la fiche française ne donne que 1811."
+ams2;AMS-00900;ok;;
+ams2;AMS-00904;appliquée;amsud/data/d8_detail_b.js;Le chiffre de 459 de la Commission Vérité et Justice n'est dans aucune des deux fiches : retiré. La fiche anglaise donne 3 000-4 000 tués et 400-500 disparus, la française 4 000-5 000 tués et environ 
+ams2;AMS-00926;ok;;"Chiffres de la fiche anglaise ; la fiche française additionne 258 Britanniques (255 + 3 insulaires)."
+ams2;AMS-00931;ok;;
+ams2;AMS-00932;ok;;
+ams2;AMS-00938;ok;;"La fiche de Colonia mentionne aussi un traité de Fontainebleau (1762) ; le tableau de la même fiche retient le traité de Paris de 1763."
+ams2;AMS-00939;ok;;La fiche française de la Déclaration ne donne pas ces dates.
+ams2;AMS-00945;ok;;"Le raccourcissement de 8 900 km vient de la fiche anglaise ; la fiche française ne le donne pas."
+ams2;AMS-00946;ok;;Texte déjà à l'écran : formulation du lot (b) confirmée.
+ams2;AMS-00948;ok;;La fiche française ne donne pas les jours exacts.
+ams2;AMS-00950;appliquée;amsud/data/d8_global.js;Les chiffres du Pérou (72 %) et du café brésilien ne figurent dans aucune fiche lue (le Great_Depression en lu sur 200 000 caractères sur 233 899) : retirés. Le chiffre régional est celui de la fiche 
+ams2;AMS-00954;ok;;
+ams2;AMS-00955;ok;;
+ams2;AMS-00957;ok;;
+ams2;AMS-00959;ok;;"Panique interbancaire et faillite : fiche Lehman ; commerce et matières premières : fiche Great Recession."
+ams2;AMS-00984;ok;;"Texte inchangé. Bornes de données -1500 / -300 : conformes à la fiche française ; la fiche anglaise donne une construction dès 1200 av. J.-C. et une occupation jusque vers 400-500 av. J.-C. (fourchett"
+ams2;AMS-00985;ok;;"Texte inchangé. Bornes de données 50-700 : non données par la fiche (50-300 pour le trésor) ; la culture moche va d'environ 100 à 800 selon la fiche anglaise. Bornes laissées telles quelles, pas de va"
+ams2;AMS-00989;appliquée;amsud/data/d10_places.js;« Plus de 3 000 ans » absent des deux fiches : retiré. Règne de Pachacuti (1438-1471) lu sur la fiche Machu Picchu en. Donnée de bornes (1200) conservée.
+ams2;AMS-00990;appliquée;amsud/data/d10_places.js;"Aucune fiche ne donne 1440 ni 1438. La donnée de bornes de Sacsayhuamán (1438) n'est pas étayée non plus ; aucune valeur de remplacement établie par la fiche."
+ams2;AMS-00992;appliquée;amsud/data/d10_places.js;Bornes de données (1420, 1532) conservées : 1420 confirmé, 1532 correspond au début de la fourchette d'abandon.
+ams2;AMS-00995;appliquée;amsud/data/d10_places.js;Fiches fr et en divergentes (1450 / 1463-1471), d'où la fourchette. La fiche anglaise dit aussi que la ville est fondée vers 1320 par d'autres groupes : la valeur de données 1465 reste dans la fourche
+ams2;AMS-01008;appliquée;amsud/data/d10_places.js;"La fiche anglaise ne cite pas les Aymaras ; la française les cite (colonisation vers 800)."
+ams2;AMS-01009;appliquée;amsud/data/d10_places.js;Bornes de données 500-1000 conservées (comprises dans la fourchette).
+ams2;AMS-01020;appliquée;amsud/data/d10_places.js;"1531, Belalcázar et le Babahoyo ne figurent dans aucune fiche : retirés. La valeur de données 1531 n'est pas étayée ; les fiches donnent 1534-1538 (1535 sur l'infobox en)."
+ams2;AMS-01045;appliquée;amsud/data/d10_places.js;1784 absent de la fiche : retiré. La fiche française de Port-d'Espagne ne traite pas l'histoire.
+ams2;AMS-01046;ok;;"La chaîne « Cayenne : établissement français en 1643 » n'existe pas telle quelle dans les fichiers de données (seule la valeur 1643 de la ligne de lieu et d13_arrivals.js) ; valeur 1643 confirmée."
+ams2;AMS-01125;ok;;
+ams2;AMS-01128;appliquée;amsud/data/d11_intro.js;Le fait « développement 3000-1800 » concerne le stade du coton préceramique, pas Caral seul : remplacé par la datation d'infobox de la civilisation (3500-1800). La mention de dimensions différentes es
+ams2;AMS-01134;appliquée;amsud/data/d11_intro.js;"Altitude : 3 150 m (en, Chavín culture), 3 177 m (fr), 3 180 m (en, Chavín de Huántar) d'où la fourchette. Fiches en : construction dès 1200 av. J.-C. ; fr : 1500-300. 1840-1115 av. J.-C. est la conve"
+ams2;AMS-01151;ok;;"Le texte à l'écran ne dit plus que la capitale se déplace ; conforme à la fiche."
+ams2;AMS-01155;appliquée;amsud/data/d11b_notes.js;450, enclos carrés ou circulaires, routes et bornes 550 av. J.-C.-950 / 0-1250 absents de la fiche : retirés (fiche française introuvable).
+ams2;AMS-01157;ok;;
+ams2;AMS-01167;appliquée;amsud/data/d11_intro.js;Retirés car absents des fiches lues : champs surélevés de 130 km², colonie de Moquegua (400-1100, cuivre et argent), naissance du wari vers 600 à Ayacucho, quipus les plus anciens (Castillo de Huarmey
+ams2;AMS-01173;appliquée;amsud/data/d11b_notes.js;Fiche en : aucune preuve d'invasion wari. La fiche française ne traite pas la succession. Les équivalences « Sicán = Lambayeque » et l'ordre chronologique ne sont pas dans la fiche : retirés.
+ams2;AMS-01174;appliquée;amsud/data/d11_intro.js;Retirés car absents des fiches lues : 950 av. J.-C. et 950 apr. J.-C. (les fiches donnent « il y a 2 900 ans » et « 1 000 ans »), rameau Tupinambá, étude de 2021 (375 datations, 234 sites), arrivée à 
+ams2;AMS-01192;appliquée;amsud/data/d12_gloss.js;Le chiffre de 2 000-3 000 figure bien sur la fiche.
+ams2;AMS-01258;appliquée;amsud/data/d12_gloss.js;Début de conquête 1536-1537 : la fiche ne donne pas de date de début ni de fin de conquête (1537 pour Chipata). « Premier » alcalde non affirmé. Fiche française non lue.
+ams2;AMS-01285;appliquée;amsud/data/d12_gloss.js;"Origine ethnique non reprise : fiche fr « quechua », fiche en « aymara ». Début : 1777 (fr) / 1778 (en) ; « nuit » et « assassiné » absents de la fiche en."
+ams2;AMS-01325;ok;;"Naissance hors texte : la fiche anglaise donne le 1er mars 1919 (la plupart des sources : 1918) ; pour la proposition de dates : 1918 ou 1919 – 1976."
+ams2;AMS-01355;ok;;"Dates hors texte : la fiche anglaise donne 1903 (acte de naissance) et 1898 (passeport, diplôme), pas 1902 ; proposition : « 1898 ou 1903 – 1948 ». Fonctions (chef libéral, maire de Bogotá) non revéri"
+ams2;AMS-01378;appliquée;amsud/data/d12_gloss.js;"« Sergent » absent de la fiche (engagé à 18 ans, libéré en avril 1984) : retiré ; « guérilla » et « fin 1986 » non repris (la fiche dit « à partir de 1986 »). Naissance 1961 confirmée (7 mars 1961)."
+ams2;AMS-01391;ok;;Marée rose : la fiche dit « fin des années 1990 et début des années 2000 », menée par Chávez élu en 1998. Le chiffre de 7,9 millions est attribué au HCR sans date sur la fiche. Aucune fiche ne place l
+ams2;AMS-01392;appliquée;tours_amsud.json;Seule la fin de phrase (« d'autres auteurs y voient des détails historiques ») est absente de la fiche : retirée. Tout le reste est confirmé.
+ams2;AMS-01393;ok;;Texte conforme. La fiche ne date pas cette campagne : l'année 1450 de l'étape dans la visite guidée n'est pas étayée (1450 n'est que la date de del Busto pour la corégence d'Amaru Yupanqui). Aucune va
+ams2;AMS-01399;appliquée;tours_amsud.json;« Sur proposition de six pays » absent de la fiche (seule la collaboration avec six pays y figure). Fiche française introuvable.
+ams2;AMS-01420;appliquée;tours_amsud.json;« Parti de Guayaquil » et « capitulation signée » absents de la fiche (elle parle de reddition acceptée à Quito le 25 mai) : reformulés. Fiche espagnole non lue.
+as1;AS-00003;appliquée;asie/d7_mod.js;"Seizième non confirmé ; la fiche anglaise date aussi le pillage du 8 janvier 1026, couvert par la fourchette 1024-1026."
+as1;AS-00013;appliquée;asie/d7_mod.js;
+as1;AS-00016;appliquée;asie/d7_mod.js;"Fiche française : Aibak se déclare sultan de Delhi ; fiche anglaise : capitale Lahore 1206-1210, Delhi à partir de 1214. Texte retenu : sans « Delhi » ni « indépendance » (non établis par les fiches)."
+as1;AS-00017;appliquée;asie/d7_mod.js;La liste des villes est confirmée par la fiche anglaise (la fiche française ne cite ni Merv ni Nichapour). Borne finale 1221 dans la ligne de données : à laisser.
+as1;AS-00092;ok;asie/d7_mod.js;
+as1;AS-00100;appliquée;asie/d7_mod.js;Le reste du texte est confirmé. La borne finale 1916 de la ligne de données pourrait passer à 1917 si on suit la fiche anglaise.
+as1;AS-00110;ok;asie/d7_mod.js;
+as1;AS-00138;ok;asie/d7_mod.js;
+as1;AS-00241;ok;asie/d2_east.js;"Le nom est confirmé. La ligne de données donne 1644-1662 (confirmé) ; la mention de 1683 « selon certains historiens » dans le champ chu correspond à Tungning selon la fiche anglaise."
+as1;AS-00313;appliquée;asie/d2_east.js;
+as1;AS-00495;ok;asie/d2_east.js;
+as1;AS-00521;appliquée;asie/d2_east.js;Date 1575 absente des fiches lues.
+as1;AS-00743;appliquée;asie/d3_west.js;La fiche française du traité de Golestan ne donne pas de date.
+as1;AS-00765;appliquée;asie/d3_west.js;La fiche anglaise est elle-même incohérente (le résumé introductif dit émir en 1826), mais l'encadré donne 1834 pour le titre.
+as1;AS-00882;ok;asie/d3_west.js;"Nom confirmé ; la ligne de données dit déjà « 1727 (ou 1744) – 1818 », conforme."
+as1;AS-01142;ok;asie/d4_south.js;"Le nom est correct ; la borne de fin du champ d (1394 – 1479) suit la fiche française, la fiche anglaise donne 1494 : à signaler à l'utilisateur seulement si on veut une fourchette « 1479-1494 »."
+as1;AS-01369;appliquée;asie/d5_se.js;
+as1;AS-01375;ok;asie/d5_se.js;La fiche française n'a pas pu être lue.
+as1;AS-01416;ok;asie/d5_se.js;
+as1;AS-01716;ok;asie/d1_powers.js;
+as1;AS-01722;appliquée;asie/d1_powers.js;
+as1;AS-01728;ok;asie/d1_powers.js;
+as1;AS-01730;appliquée;asie/d1_powers.js;1908 (fiche française selon vérification précédente) non relu : la fiche française n'a pas pu être lue.
+as1;AS-01739;appliquée;asie/d1_powers.js;1517 non retrouvé dans les fiches lues.
+as1;AS-01800;appliquée;asie/d8_detail.js;
+as1;AS-01872;appliquée;asie/d8_detail.js;"Changement de date : borne de fin 1227 remplacée par 1218 ; la fiche française dit 1218 ou 1219. Texte « Bayon, routes, hôpitaux. » inchangé."
+as1;AS-01980;appliquée;asie/d8_detail.js;
+as1;AS-02026;appliquée;asie/d8_detail.js;La fiche française ne donne pas de date de signature.
+as1;AS-02027;ok;asie/d8_detail.js;"Ligne de données : [1891,1892,""p"",""Protestation du tabac"",""""...] ; texte vide inchangé."
+as1;AS-02122;ok;asie/d8_detail.js;"Ligne de données : [1938,0,""e"",""Pétrole de Burgan"",""""...] ; la fiche française n'a pas pu être lue."
+as2;AS-02183;appliquée;asie/d7_mod.js;"1990 reste la date de la révolution ; la république populaire dure jusqu'en 1992."
+as2;AS-02241;appliquée;asie/d7_mod.js;"1975 non confirmé ; incidents isolés jusqu'en 1979 selon la fiche anglaise. Règne 23 juillet 1970 – 2020 confirmé."
+as2;AS-02246;appliquée;asie/d8_detail.js;"Changement de date (1861 vers 1856) dans la donnée chiffrée ; la sentence Canning de 1861 n'est pas confirmée par la fiche."
+as2;AS-02247;ok;;"Fin 1976 confirmée ; incidents isolés jusqu'en 1979 dans l'infobox anglaise."
+as2;AS-02312;appliquée;asie/d7_mod.js;"« Début du XVIe s. » absent ; 1640 pour le Pacifique remplacé par la fourchette de la fiche."
+as2;AS-02367;ok;;Le début est 1231 sur les deux fiches.
+as2;AS-02502;ok;;Texte à l'écran confirmé (indépendance 1971, adhésion en 1972).
+as2;AS-02602;ok;;"Coordonnées 121.1, 31.4 proches de Liuhe/Taicang ; étiquette « depuis la Chine » exacte."
+as2;AS-02605;conflit;;"L'étiquette « depuis Lisbonne » (-9.1, 38.7) contredit la fiche : en 1510 Albuquerque est déjà en Inde (gouverneur depuis 1509, base à Cochin) ; la fiche ne nomme pas le port d'où part l'attaque de Go"
+as2;AS-02606;appliquée;asie/d13_arrows.js;Coordonnées de Cochin (9.967 N, 76.217 E) lues sur la fiche de Kochi.
+as2;AS-02607;ok;;Étiquette « traversée du Pacifique » compatible avec les coordonnées de départ.
+as2;AS-02629;appliquée;asie/d13_arrows.js;"Hawaï retiré (non confirmé) ; étiquette neutre alignée sur les coordonnées en plein Pacifique."
+as2;AS-02654;introuvable;;Pages lues, aucune date 1901 ni autre pour l'exploitation moderne du charbon.
+as2;AS-02660;ok;asie/gloss.js;Texte localisé dans asie/gloss.js (non dans d*.js).
+as2;AS-02698;appliquée;asie/d10_places.js;Changement de date dans une donnée chiffrée (1407 vers 1423).
+as2;AS-02710;ok;;1943 absent de la fiche.
+as2;AS-02717;ok;;"La borne 1000 correspond au début de la carte ; capitale non attestée explicitement entre 999 et 1040."
+as2;AS-02718;ok;;"Borne 1000 = début de la carte ; la fiche ne la qualifie pas de capitale entre 1000 et le XVIe siècle."
+as2;AS-02723;ok;;"1389 confirmé pour le mausolée (R) ; le rôle P date du XVIe-XVIIIe s., la ligne ne peut pas séparer les deux."
+as2;AS-02747;ok;;"Début 1548 non retrouvé ; fin 1597/1598."
+as2;AS-02818;ok;;"Aucune date précise ; 1050 reste un repère du XIe siècle."
+as2;AS-02823;appliquée;asie/d10_places.js;"1577 absent des deux fiches ; 1573 (fr) et 1574 (en)."
+as2;AS-02858;ok;;Fiche fr : seulement XIe-XIIIe siècle.
+as2;AS-02877;ok;;"Ayutthaya fondée en 1351 ; 1006 conventionnel."
+as2;AS-02881;appliquée;asie/gloss.js;« Centre du bouddhisme » non lu sur les fiches : retiré.
+as2;AS-02910;conflit;;"La ligne place Jolo capitale (P) dès 1457 ; la fiche liste Buansa puis Maimbung, mais dit que la prise de Jolo (1876) fit déplacer « la capitale et le centre commercial » à Maimbung. Choix : retirer l"
+as2;AS-03148;appliquée;asie/d12_gloss.js;Statut de capitale non confirmé (Bianjing), remplacé par refuge.
+as2;AS-03305;ok;;
+as2;AS-03496;appliquée;tours_asie.json;« Été ou automne » (source allemande) non lu ici.
+eu1;EU-00027;appliquée;europe/data/d7b_events_a.js;"La fiche fr cite 1317-1326 (siège) et 1326-1366 mais dit « seconde capitale » dans son introduction ; la fiche en dit première capitale officielle. Retour au texte d'origine (1317, Chalkokondyles, 136"
+eu1;EU-00038;appliquée;europe/data/d7b_events_a.js;"La fiche fr ne donne pas de date grégorienne ; elle rapporte (récit romancé) une mort au bout de huit mois. Nouveau suit la fiche en."
+eu1;EU-00126;appliquée;europe/data/d7b_events_b.js;"La fiche fr date le traité du 30 août 1721 en le disant grégorien (sans le 10 septembre) ; la fiche en donne 10 septembre [30 août O.S.], retenue. Phrase sur l'accès à la Baltique retirée (non énoncée"
+eu1;EU-00163;ok;europe/data/d7b_events_b.js;"La fiche fr nomme Ignati Grinevitski (même personne que Hryniewiecki, forme polonaise ; identité non écrite dans les pages lues). Le 10 mars n'apparaît dans aucune des deux fiches."
+eu1;EU-00165;appliquée;europe/data/d7b_events_b.js;"La fiche en est elle-même incohérente sur la date bulgare ; la fiche fr ne donne pas de jour (« octobre 1908 ») ni de montant. « Unilatéralement » retiré (non lu)."
+eu1;EU-00177;appliquée;europe/data/d7b_events_b.js;"Fiche en : 3,5 à 5 millions (travaux récents), d'autres auteurs plus bas ; 3,9 millions = chiffre ukrainien officiel, pas daté de 2015 ; « 28 parlements » absent. Position russe non lue, retirée."
+eu1;EU-00181;appliquée;europe/data/d7b_events_b.js;Les deux fiches donnent 25 700 pour l'ordre (non 27 500) et 21 857 pour les exécutions déclassifiées.
+eu1;EU-00203;appliquée;europe/data/d7b_events_b.js;La fiche fr n'identifie pas les deux premiers morts, donne 28 (AIEA) ou 40 morts du syndrome aigu et 43 à 4 000 à long terme, sans citer 16 000. Texte aligné sur la fiche en.
+eu1;EU-00218;appliquée;europe/data/d7b_events_b.js;"Scores officiels divergents entre fiches (95,5 ; 96,77 ; 97,47) donnés en fourchette. « Réaffirme l'intégrité territoriale » non relu dans les fiches, retiré."
+eu1;EU-00229;appliquée;europe/data/d2_west.js;Les deux fiches diffèrent pour les années 1540 (130 000 ou 140 000) : fourchette. Londres 50 % en 1400 et 83 % en 1540 non repris.
+eu1;EU-00234;appliquée;europe/data/d2_west.js;"La fiche fr ne donne ni Eamont Bridge ni les dates ; elle date le règne sur toute l'Angleterre de la conquête de la Northumbrie en 927. Mention « repère traditionnel » retirée (non lue)."
+eu1;EU-00240;appliquée;europe/data/d2_west.js;"Le 6 janvier de l'ancien texte n'apparaît pas : la fiche des Actes d'Union donne le 16 janvier 1707 (110-69 ; son tableau final indique 106 pour)."
+eu1;EU-00264;appliquée;europe/data/d2_west.js;"Saint Patrick : la fiche en le dit premier primat selon la tradition, sans date ; retiré. La fiche fr ne traite pas ces points."
+eu1;EU-00296;appliquée;europe/data/d2_west.js;"La fourchette « un quart à un tiers » n'est pas retrouvée dans les fiches lues ; retour à un quart."
+eu1;EU-00300;appliquée;europe/data/d2_west.js;Partition : 1921 (en) ou environ 1920 (fr), donnée en fourchette.
+eu1;EU-00313;appliquée;europe/data/d2_west.js;Deux fiches en donnent avril 1923 (État libre) ou 24 mai 1923 (guerre civile) : fourchette.
+eu1;EU-00339;ok;europe/data/d2_west.js;"La fiche fr ne donne pas de chiffres de population ; elle dit seulement que l'agriculture prospère particulièrement en Flandre."
+eu1;EU-00366;appliquée;europe/data/d2_west.js;Aucune fiche ne parle d'exil de Raymond VI.
+eu1;EU-00378;appliquée;europe/data/d2_west.js;"Tribur 887 et Eneko Arista figurent sur la fiche fr ; 905 sur la fiche en seulement."
+eu1;EU-00389;ok;europe/data/d2_west.js;Tamarón non nommé sur la fiche en.
+eu1;EU-00392;ok;europe/data/d2_west.js;"Seul l'intitulé est concerné ; la période affichée (1065-1479) est à rapprocher de 1065-1230 pour le royaume indépendant (fiche en)."
+eu1;EU-00395;appliquée;europe/data/d2_west.js;"Commerce avec l'Afrique, l'Italie et l'Europe du Nord absent des fiches : retiré ; « privilèges » remplacé par « protection »."
+eu1;EU-00400;ok;europe/data/d2_west.js;
+eu1;EU-00407;ok;europe/data/d2_west.js;
+eu1;EU-00409;ok;europe/data/d2_west.js;
+eu1;EU-00412;appliquée;europe/data/d2_west.js;1137 (fr) et 1150 (en) donnés en fourchette.
+eu1;EU-00432;appliquée;europe/data/d2_west.js;Dates 1808-1814, 1873-1874, 1931-1939 et 1975 non relues (fiche History of Spain : invasion de 1808 seulement) : conservées telles quelles. Rastatt : 6 mars (en), pas 7.
+eu1;EU-00442;appliquée;europe/data/d2_west.js;La fiche en lue n'était qu'un bandeau de restructuration, sans chiffres. Les chiffres 935, 400 000 et un million sont retirés.
+eu1;EU-00477;ok;europe/data/d2_west.js;
+eu1;EU-00521;appliquée;europe/data/d2b_italy.js;La fiche fr donne 1095-1099 pour la croisade, pas 1096.
+eu1;EU-00528;appliquée;europe/data/d2b_italy.js;Aucune date (1395) n'est donnée pour le revenu.
+eu1;EU-00535;ok;europe/data/d2b_italy.js;Rastatt non mentionné par la fiche.
+eu1;EU-00621;appliquée;europe/data/d2b_italy.js;Les jours 21 mai 878 et 1er août 902 et le départ de Sousse en juin 827 ne figurent pas sur la fiche lue.
+eu1;EU-00633;appliquée;europe/data/d2b_italy.js;Occupation byzantine de Bénévent (891-894) non retrouvée sur les fiches lues : retirée.
+eu1;EU-00643;appliquée;europe/data/d2b_italy.js;"Les fiches fr lues ne traitent pas ces événements ; 1831 et « cinq mois » non retrouvés, retirés."
+eu1;EU-00696;appliquée;europe/data/d3_central.js;
+eu1;EU-00742;appliquée;europe/data/d3_central.js;Assimilation « au fil du temps » retirée : la fiche ne la mentionne que depuis le recensement de 1900. Pas de chiffre sorabe vers 1805.
+eu1;EU-00745;ok;europe/data/d3_central.js;"La fiche en place l'annexe de la Lusace « l'année suivante » dans son texte (1636) ; l'infobox donne le 15 juin 1635, conservé."
+eu1;EU-00819;ok;europe/data/d3_central.js;Une fiche fr donnerait d'autres chiffres (recensement 2021) : non relue ici.
+eu1;EU-00825;ok;europe/data/d3_central.js;"Intitulé seul ; la période est à revoir sur ces bornes (1384-1482, 1482-1795)."
+eu1;EU-00835;appliquée;europe/data/d3_central.js;"Le mot « conquis » absent de la fiche fr ; remplacé par « saisi » (en). La période du Luxembourg jusqu'en 1581 n'apparaît pas."
+eu1;EU-00881;appliquée;europe/data/d3_central.js;
+eu1;EU-00891;appliquée;europe/data/d3_central.js;"La date de 1436 est attribuée à la fiche fr par une vérification antérieure ; non relue ici."
+eu1;EU-00901;introuvable;;Fiches Tchécoslovaquie (en et fr) non lues : limite horaire de lecture web atteinte. À reprendre.
+eu2;EU-00933;ok;europe/data/d3_central.js;Le texte donne déjà 1454 ou 1466 pour Königsberg.
+eu2;EU-00947;appliquée;europe/data/d3b_north.js;"Restitue la version d'origine ; bois et Norvège absents des pages lues, retirés."
+eu2;EU-00953;ok;europe/data/d3b_north.js;
+eu2;EU-00956;appliquée;europe/data/d3b_north.js;"La fiche fr Oslo donne 1924 pour le retour au nom Oslo, la fiche en 1925 ; 1925 retenu."
+eu2;EU-00968;appliquée;europe/data/d3b_north.js;Charte de 1436 et capitale officielle de 1634 non retrouvées.
+eu2;EU-00976;ok;europe/data/d3b_north.js;Roskilde (Scanie) confirmé par les fiches Roskilde.
+eu2;EU-00990;appliquée;europe/data/d3b_north.js;Restitue la version d'origine, confirmée par la fiche en d'histoire économique.
+eu2;EU-01001;appliquée;europe/data/d3b_north.js;"Restitue la version d'origine (fiche en) ; la fiche fr donne seulement 1550."
+eu2;EU-01006;appliquée;europe/data/d3b_north.js;1551 et 1892 non lus, retirés.
+eu2;EU-01027;ok;europe/data/d3b_north.js;
+eu2;EU-01044;ok;europe/data/d3b_north.js;
+eu2;EU-01045;appliquée;europe/data/d3b_north.js;Restitue la version d'origine, confirmée par la fiche de la République des Deux Nations.
+eu2;EU-01049;appliquée;europe/data/d3b_north.js;Fourchette 1270-1280 car les fiches divergent.
+eu2;EU-01057;ok;europe/data/d3b_north.js;Rubrique vidée à bon droit : le texte d'origine concernait la Lituanie du XXe siècle.
+eu2;EU-01058;ok;europe/data/d3b_north.js;Rubrique vidée à bon droit : le texte d'origine concernait la Lituanie du XXe siècle.
+eu2;EU-01059;ok;europe/data/d3b_north.js;Rubrique vidée à bon droit : le texte d'origine concernait la Lituanie du XXe siècle.
+eu2;EU-01066;appliquée;europe/data/d3b_north.js;Retrait de la période de contrôle « ussr_power » (1940-1941) de la fiche lithuania, dans d3b_north.js. À appliquer avec EU-01067 : les deux correctifs réunis donnent ctrl:[] (valide).
+eu2;EU-01067;appliquée;europe/data/d3b_north.js;Retrait de la période « nazi » (1941-1944) de la fiche lithuania, dans d3b_north.js. À appliquer avec EU-01066.
+eu2;EU-01082;ok;europe/data/d3b_north.js;
+eu2;EU-01084;appliquée;europe/data/d3b_north.js;"Restitue la version d'origine ; un seul passage de la fiche Religion in Estonia donne les deux tiers, la fiche de l'Église luthérienne ne les confirme pas."
+eu2;EU-01085;appliquée;europe/data/d3b_north.js;
+eu2;EU-01086;appliquée;europe/data/d3b_north.js;« Dissous le lendemain par l'entrée des troupes allemandes » non confirmé par les fiches lues, retiré.
+eu2;EU-01089;ok;europe/data/d3b_north.js;
+eu2;EU-01157;ok;europe/data/d3c_east.js;
+eu2;EU-01166;appliquée;europe/data/d3c_east.js;"Restitue la version d'origine ; 1283 et 1328 absents de la fiche lue."
+eu2;EU-01173;ok;europe/data/d3c_east.js;
+eu2;EU-01190;conflit;;Les fiches se contredisent sur la date : 2 novembre grégorien (22 octobre julien) selon la fiche en, 11 octobre julien selon la fiche fr. Le texte à l'écran suit la fiche en.
+eu2;EU-01191;ok;europe/data/d3c_east.js;
+eu2;EU-01192;ok;europe/data/d3c_east.js;La fiche fr donne 22,8 millions pour 1916 : divergence non retenue, la fiche en est précise.
+eu2;EU-01194;ok;europe/data/d3c_east.js;
+eu2;EU-01211;ok;europe/data/d3c_east.js;
+eu2;EU-01218;ok;europe/data/d3c_east.js;
+eu2;EU-01222;appliquée;europe/data/d3c_east.js;"Retirés car non retrouvés : « 3,5 à 7 millions », « 2,6 à 5 millions », la décision de la CEDH sur le contrôle russe du Donbass ; chiffres de l'ONU remplacés par celui lu (16 126 civils tués au 31 mai"
+eu2;EU-01237;appliquée;europe/data/d3c_east.js;"La fiche en ne confirme ni les 88 % d'exportations vers CEI et UE ni -5,9 % ni 28,7 %. La fiche fr de la Moldavie donne d'autres chiffres (croissance 0,3 %, inflation 22 %) : non relue ; la fiche dédi"
+eu2;EU-01254;appliquée;europe/data/d3c_east.js;Retirés car non lus : guerre polono-russe comme conséquence, manifeste du 3 août 1775, « duché autonome ».
+eu2;EU-01261;ok;europe/data/d3c_east.js;
+eu2;EU-01270;ok;europe/data/d3c_east.js;
+eu2;EU-01296;ok;europe/data/d3c_east.js;
+eu2;EU-01317;appliquée;europe/data/d3c_east.js;Restitue la version d'origine : la fiche ne donne ni 1303, ni l'ascendance du tatar de Crimée, ni le début du XXe siècle, et cite des communautés karaïtes et arméniennes (la fiche fr, non relue, menti
+eu2;EU-01321;ok;europe/data/d3c_east.js;"Le texte à l'écran n'est pas celui de l'audit (déjà réécrit). Le sens de « kum » est donné « pâle, jaunâtre » par la fiche en ; « sable » vient de la fiche fr non relue."
+eu2;EU-01342;ok;europe/data/d3c_east.js;
+eu2;EU-01353;ok;europe/data/d3c_east.js;
+eu2;EU-01407;ok;europe/data/d3d_southeast.js;
+eu2;EU-01417;appliquée;europe/data/d3d_southeast.js;Restitue la version d'origine, conforme à la fiche en. Les chiffres de l'office statistique Monstat lus lors d'une vérification précédente (3,27 %, 19,99 %, 2,29 %) diffèrent légèrement : conflit entr
+eu3;EU-01427;appliquée;europe/data/d3d_southeast.js;La fiche fr ne mentionne pas le sel.
+eu3;EU-01432;ok;europe/data/d3d_southeast.js;Fourchette 1862-1866 conforme à la fiche en.
+eu3;EU-01468;ok;europe/data/d3d_southeast.js;
+eu3;EU-01485;ok;europe/data/d3d_southeast.js;Fiche fr : non mentionné.
+eu3;EU-01499;ok;europe/data/d3d_southeast.js;"La fiche fr donne 57 % et le troisième rang ; valeur de la fiche en (datée) retenue."
+eu3;EU-01529;appliquée;europe/data/d3d_southeast.js;Page fr de la reconnaissance internationale illisible.
+eu3;EU-01531;ok;europe/data/d3d_southeast.js;
+eu3;EU-01566;appliquée;europe/data/d3d_southeast.js;"Le corps de la page en donne d'autres valeurs (3,79 % ; 12,84 % en 2024)."
+eu3;EU-01592;appliquée;europe/data/d3d_southeast.js;Patos-Marinza absent des pages lues.
+eu3;EU-01681;appliquée;europe/data/d3e_generic.js;"Reste de la ligne confirmé ; '38 ou 39 États' conservé."
+eu3;EU-01818;ok;europe/data/d1_powers.js;"1533 selon une note antérieure sur la fiche fr, non relue ; fourchette 1533-1534 conservée."
+eu3;EU-01873;appliquée;europe/data/d8_detail_a.js;
+eu3;EU-01897;appliquée;europe/data/d8_detail_a.js;Köppen, 1529/1537, 1708/1709 et 1er janvier 1856 absents des fiches : retirés.
+eu3;EU-01904;ok;europe/data/d7_mod_a.js;"1922.12 correspond à l'État libre ; le traité est de 1921.12."
+eu3;EU-01952;ok;europe/data/d7_mod_a.js;
+eu3;EU-01976;appliquée;europe/data/d7_mod_a.js;Remplace les chiffres de mars 2026, absents de la page.
+eu3;EU-01998;appliquée;europe/data/d7_mod_a.js;"L'enquête TeO2 citée dans la proposition n'est pas sur la page ; fourchette des deux séries adultes."
+eu3;EU-01999;appliquée;europe/data/d7_mod_a.js;"La fiche fr donne d'autres bases (industrie 13,5 % en 2021) ; chiffres Insee 2022 et 2 991 Md€ absents."
+eu3;EU-02014;ok;europe/data/d8_detail_a.js;
+eu3;EU-02029;ok;europe/data/d8_detail_a.js;"La page Andorre en donne aussi 1993 ; fr sans année."
+eu3;EU-02032;ok;europe/data/d7_mod_a.js;Date de tradition dynastique et non indépendance stricte.
+eu3;EU-02079;appliquée;europe/data/d8_detail_a.js;
+eu3;EU-02092;ok;europe/data/d7_mod_a.js;"La fiche fr donne 4 % non daté, 16e rang ; en retenue."
+eu3;EU-02213;ok;europe/data/d7_mod_a.js;"Texte qualitatif conforme ; chiffres disponibles si souhaité."
+eu3;EU-02217;appliquée;europe/data/d8_detail_a.js;"La fiche fr attribue la décision de 1198 à Innocent III ; conversion forcée par le pape non confirmée."
+eu3;EU-02433;appliquée;europe/data/d8_detail_b.js;"La fiche fr se contredit sur Milan (Savoie ou Autriche) ; la fiche en tranche."
+eu3;EU-02465;appliquée;europe/data/d7_mod_b.js;La page ne dit pas que le Latran reste la résidence jusqu'en 1377.
+eu3;EU-02500;appliquée;europe/data/d7_mod_b.js;"Élections de mars 2026 et jour 25 juin non lus ; retirés. Remplacement sur la ligne entière."
+eu3;EU-02503;appliquée;europe/data/d8_detail_b.js;
+eu3;EU-02541;ok;europe/data/d8_detail_c.js;
+eu3;EU-02628;ok;europe/data/d8_detail_c.js;
+eu3;EU-02654;ok;europe/data/d8_detail_c.js;
+eu3;EU-02692;ok;europe/data/d8_detail_c.js;
+eu3;EU-02758;appliquée;europe/data/d7_mod_c.js;Jour 2 août et déclaration du 25 septembre non lus : retirés.
+eu3;EU-02768;appliquée;europe/data/d8_detail_c.js;
+eu3;EU-02805;appliquée;europe/data/d8_detail_c.js;1,8 million absent des pages lues.
+eu3;EU-02838;appliquée;europe/data/d7_mod_c.js;Fin « 1242 » de l'invasion et jour de la révolution des Roses non lus : retirés.
+eu3;EU-02843;appliquée;europe/data/d8_detail_c.js;Le nom de Kay Khusraw II n'est pas sur la page lue : retiré.
+eu3;EU-02899;ok;europe/data/d8_global.js;
+eu3;EU-02906;appliquée;europe/data/d8_global.js;Fiches en et fr divergent : fourchette 3-8 millions.
+eu3;EU-03088;ok;europe/data/d10_places.js;Texte sans date : la date de 963 n'est pas dans la ligne.
+eu3;EU-03204;ok;europe/data/d12_gloss.js;Fiche fr non relue (budget de requêtes épuisé).
+film;FI-00128;ok;antiquite/film_data.py;"Entité film_data.py : « Culture Yamna (éleveurs des steppes) », -3300 à -2600. La page française ne donne pas la date de fin ; l'anglaise donne 3300-2600 (une autre mention : 2500)."
+film;FI-00139;à la main (hors données des cartes);antiquite/film_data.py;"Entité « Paracas » (film_data.py), début -700 porté à -800 (anglais ; français : IXe s.). Fin : -100 (anglais) à IIIe s. apr. J.-C. (français) ; la valeur 100 est conservée, comprise dans cette fourch"
+film;FI-00140;ok;antiquite/film_data.py;Entité « Nazca » (film_data.py), début -100 compris entre les deux fiches. Géoglyphes confirmés.
+film;FI-00144;ok;antiquite/film_data.py;"Entité « Peuples celtes » (film_data.py), -800 à -50 : compatibles (Hallstatt C vers 800 ; conquête de la Gaule achevée en 58-50). La fiche française nuance l'origine atlantique des langues celtiques,"
+film;FI-00149;ok;antiquite/film_data.py;Entité « Âge du bronze nordique » (film_data.py), -1700 à -500 : fin confirmée, début dans la fourchette 2000/1750. Fiche française introuvable (page non lue).
+film;FI-00152;ok;antiquite/film_data.py;Texte à l'écran (version b) : « Agriculteurs de la péninsule coréenne, avec riziculture intensive. » confirmé. Fiche française introuvable (url_not_found).
+film;FI-00170;à la main (hors données des cartes);antiquite/film_data.py;Le 5000 seul n'est pas confirmé comme début : la fiche donne 7000 pour les drainages. Conversion BP en av. J.-C. faite par moi (approximative). Si l'on veut aligner la borne de début du halo (-5000) s
+film;FI-00175;à la main (hors données des cartes);antiquite/film_data.py;"Foyer d'écriture SPARK « Harappa » (-2600) dans film_data.py ; le texte « vers 2800-2600 » de la version b n'est pas dans le fichier. La fiche anglaise précise que le matériau de la phase Ravi est le "
+film;FI-00186;à la main (hors données des cartes);antiquite/prep.py;Entité « Alodia », clé OVR 'Alodia': (400, None) dans prep.py : début à passer de 400 à 350. Le tracé continue après 476 (coupure du film).
+film;FI-00192;à la main (hors données des cartes);antiquite/prep.py;Entité « Anurādhapura » (names.py), pas d'entrée OVR : ajouter 'Anurādhapura': (-437, None). Texte b : « fondée selon la tradition vers 380 » à remplacer par « fondée selon la tradition en 437 av. J.-
+film;FI-00195;à la main (hors données des cartes);antiquite/prep.py;Entité « Athenian Coalition » (names.py : « Athènes et alliés (époque hellénistique) »), lignes -323/-319 et -264/-257, fiche Cliopatria « Peloponnesian War ». Ajouter OVR 'Athenian Coalition': (None,
+film;FI-00196;à la main (hors données des cartes);antiquite/prep.py;"Entité « Atropatene » : OVR 'Atropatene': (-323, None) à changer en (-323, 226). Début -323 confirmé ; fin -165 contredite."
+film;FI-00201;introuvable;antiquite/prep.py;"Entité « Burgundians » : 154 à 409 (rangées Cliopatria). Aucune fiche ne donne 154 ni de période d'État avant 406-413 ; la fiche ne permet pas de proposer une valeur de remplacement. L'entité « Burgun"
+film;FI-00209;ok;antiquite/prep.py;Entité « Caucasian Iberia », -63 à 476. Le texte « 63 av. J.-C. (entrée dans la sphère romaine) » est confirmé (65-63). Pour montrer l'existence plus ancienne : OVR 'Caucasian Iberia': (-302, None) po
+film;FI-00215;ok;antiquite/prep.py;"Entité « Cimmerian Bosporus », OVR (-438, None). Début 438 confirmé ; fin 372 compatible avec la fiche française, la fiche anglaise donne 527 : les deux fiches divergent sur la fin, sans effet sur le "
+film;FI-00216;à la main (hors données des cartes);antiquite/prep.py;"Entité « Colchis » (names.py), pas d'OVR : ajouter 'Colchis': (-330, -93). L'infobox donne 164, contredite par le texte (93) ; la fourchette retient le texte."
+film;FI-00219;conflit;antiquite/prep.py;Entité « Dong-okjeo » (-36 à 153). « Villages sans pouvoir unifié » confirmé (anglais : un chef héréditaire par village). Mais la fin diffère (56 tributaire / début Ve s.) et les bornes -36/153 ne fig
+film;FI-00231;à la main (hors données des cartes);antiquite/prep.py;"Entité « First Sealand Dynasty », OVR (-1720, -1475) : fin confirmée ; début à -1732 (anglais), -1740 selon la fiche française : fourchette 1740-1732."
+film;FI-00246;introuvable;antiquite/prep.py;Entité « Greek Colonies » (-271 à -226, fiche Cliopatria « Greek colonisation »). Aucune fiche lue ne rattache ces bornes à un événement. Rien à proposer.
+film;FI-00260;ok;antiquite/prep.py;Entité « Illyrian Kingdom », OVR (-260, -168) : confirmé. Fiche française non lue.
+film;FI-00275;à la main (hors données des cartes);antiquite/prep.py;"Entité « Janapada of Kāśī », OVR (None, -460) : fin à -600 (page anglaise) ; la rangée Cliopatria commence en -600, d'où nouvelle borne de début -1375 (même fiche) : ajouter (-1375, -600). Fiche franç"
+film;FI-00291;ok;antiquite/prep.py;Entité « Kalinga », début -318 compatible (322), fin -261 confirmée. Le retour d'indépendance vers 224 n'est pas tracé (rangées -225 à -171 coupées par OVR).
+film;FI-00295;à la main (hors données des cartes);antiquite/prep.py;Entité « Kingdom of Adiabene », pas d'OVR : ajouter 'Kingdom of Adiabene': (-164, 379). Fiche française non lue.
+film;FI-00300;ok;antiquite/prep.py;Entité « Kingdom of Cappadocia », OVR (-320, 17) : compatible (331 sur la fiche, 320 selon la source précédente).
+film;FI-00302;à la main (hors données des cartes);antiquite/prep.py;Entité « Kingdom of Gordyene » (-63 à 259), pas d'OVR : début à -189 (ajouter (-189, None)). La fin 259 n'est pas sur la fiche (qui cite 296 pour la cession) : non modifiée. Fiche française non lue.
+film;FI-00338;à la main (hors données des cartes);antiquite/prep.py;Fin à environ 300 (« début du IVe siècle » : valeur arrondie par moi). Texte à écran : « apparaît sur le globe du IIe ou Ier siècle av. J.-C. (date discutée) » et période prolongée jusqu'au début du I
+film;FI-00341;à la main (hors données des cartes);antiquite/prep.py;Entité « Makuria » (-347 à 476), pas d'OVR : ajouter 'Makuria': (400, None) (valeur approximative pour « Ve siècle »). Fiche française non lue.
+film;FI-00345;à la main (hors données des cartes);antiquite/prep.py;"Entité « Mayan City-States », pas d'OVR : début -400 (début du Préclassique récent) ; fin 476 reste la coupure du film (le tracé continue jusqu'en 849). -247 non confirmé."
+film;FI-00348;à la main (hors données des cartes);antiquite/prep.py;Entité « Minaeans », OVR (-650, 100) : début -625 (dernier quart du VIIe s.), fin 100 confirmée. Fiche française non lue.
+film;FI-00356;ok;antiquite/prep.py;Entité « Nanyue », OVR (-203, None) : confirmé.
+film;FI-00361;à la main (hors données des cartes);antiquite/prep.py;Entité « Nobatia » (-347 à 476), pas d'OVR : ajouter 'Nobatia': (400, None).
+film;FI-00366;à la main (hors données des cartes);antiquite/prep.py;Entité « Odrysian Kingdom », OVR (None, -342) : ajouter début -480. Fin -342 compatible (français : 342).
+film;FI-00380;conflit;antiquite/prep.py;Entité « Protectorate of the Western Regions » (117 à 476). La fiche décrit un office discontinu (abandon 107, restauration 123, vide jusqu'en 335) : un tracé continu depuis 117 la contredit sans vale
+film;FI-00382;ok;antiquite/prep.py;"Entité « Pyu City-States », OVR (-200, None) : confirmé ; le tracé continue après 476."
+film;FI-00412;à la main (hors données des cartes);antiquite/prep.py;"Entité « Southern Xiongnu » : ajouter 'Southern Xiongnu': (48, 216) ; la fin est 195 (dissolution effective) ou 216 (réorganisation) selon l'angle. 51-105 non confirmé."
+film;FI-00415;ok;antiquite/prep.py;"Entité « Tabal Kingdom », OVR (None, -713) : fin confirmée ; début -900 compatible avec « début du Ier millénaire »."
+film;FI-00416;introuvable;antiquite/prep.py;Entité « Tamna » (263 à 476). 263 n'apparaît sur aucune fiche.
+film;FI-00418;à la main (hors données des cartes);antiquite/prep.py;"Entité « Teng » (-750 à -451), pas d'OVR : ajouter (None, -414) ; la fiche donne aussi 297 comme fin définitive : fourchette 414-297. Fin 451 non confirmée."
+film;FI-00422;ok;antiquite/prep.py;Entité « Thracian Kingdom », OVR (None, 46) : fin confirmée. Début -87 non retrouvé sur les fiches lues.
+film;FI-00425;à la main (hors données des cartes);antiquite/prep.py;Entité « Tuyuhun », pas d'OVR : ajouter (284, None). Fin 476 est la coupure du film.
+film;FI-00445;à la main (hors données des cartes);antiquite/prep.py;"Entité « White Huns », pas d'OVR : ajouter (440, None) ; texte « vers 440 à 476 ». Fourchette des fiches : 430-450."
+film;FI-00447;à la main (hors données des cartes);antiquite/prep.py;Entité « Wusun », pas d'OVR : ajouter 'Wusun': (-162, 436). Début : fourchette 162-132 av. J.-C. (-162 retenu).
+film;FI-00449;à la main (hors données des cartes);antiquite/prep.py;Entité « Xianbei », pas d'OVR : ajouter (None, 235). Début 60 non mentionné (fiche : 41, 45, 91), laissé inchangé.
+film;FI-00451;ok;antiquite/prep.py;"Entité « Xiongnu » (-208 à 153) : début compatible, fin 153 dans le IIe s. (infobox) ; le groupe du Sud subsiste (entité distincte)."
+film;FI-00453;ok;antiquite/prep.py;Entité « Xu », OVR (None, -512) : confirmé. L'autre Xu (許) n'est pas traité sur cette fiche.
+film;FI-00459;introuvable;antiquite/prep.py;Entité « Yuezhi » (-404 à 42). Aucune borne de remplacement dans la fiche.
+oc;OC-00051;appliquée;oceanie/data/d7b_events_a.js;Le « gouvernement » de B retiré : la page décrit un partage roi/chefs/roturiers (en tiers) puis des terres du gouvernement, de façon peu claire. Page fr illisible (url_not_found).
+oc;OC-00113;ok;oceanie/data/d7b_events_a.js;"Le rapport du Sénat donnait 4 octobre 2018 ; Wikipédia en : 4 novembre 2018. Le texte ne cite pas le jour de 2018."
+oc;OC-00118;appliquée;oceanie/data/d7b_events_a.js;Retirés car non lus : 19 janvier 2026, vote Sénat 24 février, rejet Assemblée 2 avril, élections provinciales au plus tard le 20 décembre 2026, « nouvelle répartition des compétences ». Pages fr (Acco
+oc;OC-00181;ok;oceanie/data/d2_native.js;
+oc;OC-00379;appliquée;oceanie/data/d2_native.js;Retiré : « deux croiseurs légers et quatre destroyers » (la fiche fr compte trois croiseurs légers).
+oc;OC-00752;appliquée;oceanie/data/d3_colonial.js;« Centre d'expérimentation du Pacifique » retiré (nom absent des pages lues). 147 = 193 - 46, par soustraction.
+oc;OC-00857;appliquée;oceanie/data/d3_colonial.js;"Retiré : « transfert daté de 1956 selon d'autres textes » (non lu). La fiche American Samoa est ambiguë sur 1956 (nommé ou élu) ; la fiche Coleman tranche : nommé."
+oc;OC-00869;appliquée;oceanie/data/d1_powers.js;Retiré : « premier parlement le 22 mai 1856 » (non lu). Les pages divergent d'un an pour NSW et SA selon qu'on retient la sanction ou l'entrée en fonction.
+oc;OC-00882;appliquée;oceanie/data/d1_powers.js;"Le « protectorat de 1888 » des Sous-le-Vent n'est pas confirmé : retiré. L'en donne Rimatara/Rūrutu annexées en 1889 ; la fr 1900/1901 (protectorat 1889)."
+oc;OC-00897;ok;oceanie/data/d1_powers.js;
+oc;OC-00925;appliquée;oceanie/data/d1_powers.js;"La fiche Cook Islands place le premier contact (vue de Pukapuka) en 1595 par Mendaña : « premier contact européen enregistré » (B) est donc faux ; « premier à débarquer » (A) est exact. « chez les Cha"
+oc;OC-00971;appliquée;oceanie/data/d1_powers.js;"Retiré : « bannissement de chefs » parmi les motifs des excuses (non confirmé ; la fiche relie le bannissement à la période allemande). « Tué » remplacé par « mortellement blessé » (mort le lendemain)"
+oc;OC-01044;ok;oceanie/data/d8_detail_a.js;
+oc;OC-01073;appliquée;oceanie/data/d7_mod_a.js;Les chiffres du recensement de 2019 (93 %, Église de Mélanésie 32,2 %) de B ne figurent pas sur la fiche : retirés. Texte proche de A, avec fourchettes.
+oc;OC-01169;ok;oceanie/data/d8_detail_a.js;
+oc;OC-01273;ok;oceanie/data/d8_detail_b.js;"Le nombre exact de morts varie entre les pages (11 au total ou 11 autres) ; « plusieurs morts » est compatible. Date : 28 décembre (intro Mau movement), détail daté du 29 par endroits."
+oc;OC-01711;appliquée;oceanie/data/d11_intro.js;La datation « 1500 à 1000 av. J.-C. » du départ de Taïwan (B) ne figure pas sur les fiches lues : retirée.
+oc;OC-01745;appliquée;oceanie/data/d12_gloss.js;Les deux fiches divergent sur l'origine de l'ouverture aux étrangers : fourchette retenue.
+oc;OC-01781;appliquée;oceanie/data/d12_gloss.js;Retour au texte A : les chiffres de B (10 000 ans, drains dès 4 000 ans) ne figurent pas sur la fiche anglaise, mais viennent de la page UNESCO, qui donne un drainage plus récent (4 000 BP) : divergen
+oc;OC-01783;ok;oceanie/data/d12_gloss.js;
+oc;OC-01792;ok;oceanie/data/d12_gloss.js;La fourchette du texte (11 novembre-20 décembre) résume les deux dates citées.
+oc;OC-01793;ok;oceanie/data/d12_gloss.js;
+oc;OC-01794;appliquée;oceanie/data/d12_gloss.js;« Premier Fidjien Speaker » retiré : la fiche lue ne le dit pas.
+oc;OC-01847;appliquée;oceanie/data/d12_gloss.js;« 1966 ou 1968 » ramené à 1968 : 1966 ne figure pas sur la fiche (venait d'une autre source).
+oc;PE-00009;appliquée;accueil/donnees.js;Phrase sur la faible trace dans l'ascendance actuelle retirée : non confirmée par la fiche, qui ne se prononce pas sur l'héritage génétique.

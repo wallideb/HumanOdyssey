@@ -1,0 +1,38 @@
+// repères mondiaux (« Ailleurs dans le monde ») : [année, fin|0, titre, texte 1 phrase, portée]
+const GLOBAL=[
+[1000,0,"Les Nordiques à Terre-Neuve","Les Scandinaves occupent L'Anse aux Meadows vers l'an 1000 ; une activité y est datée de 1021 grâce au pic de radiocarbone de 993, et le site est inscrit à l'UNESCO en 1978.","all"],
+[1066,0,"Bataille d'Hastings","Le 14 octobre 1066, l'armée anglaise du roi Harold Godwinson est battue à Hastings, et le roi tombe au combat.","all"],
+[1206,0,"Temüjin prend le nom de Gengis Khan","En 1206, lors d'un kurultai sur la source de l'Onon, Temüjin adopte le titre de Gengis Khan, fondateur de l'Empire mongol.","all"],
+[1347,1353,"Peste noire en Europe","La peste atteint la Sicile en octobre 1347 ; elle se répand en Europe jusqu'en 1352 ou 1353.","all"],
+[1453,0,"Chute de Constantinople","Le 29 mai 1453, Mehmed II prend la ville au terme d'un siège commencé début avril.","all"],
+[1492,0,"Christophe Colomb","Parti de Palos le 3 août 1492, il touche Guanahani (Bahamas) le 12 octobre ; lors de son troisième voyage, il atteint le continent sud-américain, dans la région de Paria, au début d'août 1498 (entre le 1er et le 5 août).","all"],
+[1494,0,"Traité de Tordesillas","Signé le 7 juin 1494, il déplace la ligne de partage de 270 lieues vers l'ouest à la demande du roi du Portugal Jean II.","all"],
+[1497,1498,"Vasco de Gama aux Indes","Parti de Lisbonne le 8 juillet 1497, il atteint Calicut entre le 18 et le 20 mai 1498.","all"],
+[1517,0,"Quatre-vingt-quinze thèses de Luther","Le 31 octobre 1517, Luther adresse à son évêque ses thèses contre la vente des indulgences ; la diète de Worms se tient en 1521.","all"],
+[1519,1522,"Expédition de Magellan","Parti d'Espagne le 20 septembre 1519, Magellan meurt le 27 avril 1521 ; le Victoria rentre en Espagne le 6 septembre 1522.","all"],
+[1545,0,"Potosí et son argent","La découverte de l'argent du Cerro Rico est datée de 1545 et la Villa Imperial de Potosí est fondée le 1er avril 1545.","all"],
+[1600,0,"Charte de la Compagnie anglaise des Indes orientales","Accordée par Élisabeth Ire le 31 décembre 1600, la charte donne à la compagnie un monopole commercial, levé pour l'Inde en 1813.","all"],
+[1648,0,"Traités de Westphalie","Signés le 24 octobre 1648, ils reconnaissent le principe cujus regio, ejus religio : les princes conservent le droit d'imposer leur religion à leurs sujets.","all"],
+[1776,0,"Déclaration d'indépendance des États-Unis","Adoptée par le Congrès continental le 4 juillet 1776 ; les premières lectures publiques ont lieu le 8 juillet.","all"],
+[1791,1804,"Révolution haïtienne","L'insurrection d'esclaves lancée dans la nuit du 21 au 22 août 1791 aboutit à l'indépendance d'Haïti, proclamée le 1er janvier 1804 après la victoire de Vertières (18 novembre 1803).","all"],
+[1794,0,"Abolition de l'esclavage par la Convention","Le 4 février 1794, la Convention nationale vote l'abolition de l'esclavage dans les colonies françaises.","all"],
+[1815,0,"Acte final du Congrès de Vienne","Signé le 9 juin 1815, neuf jours avant Waterloo, il règle la paix européenne après les guerres napoléoniennes.","all"],
+[1823,0,"Doctrine Monroe","Dans son message du 2 décembre 1823, le président américain affirme que les Amériques ne doivent plus être ouvertes à une nouvelle colonisation européenne.","all"],
+[1869,0,"Ouverture du canal de Suez","Inauguré le 17 novembre 1869, il raccourcit d'environ 8 900 km la distance de la mer d'Arabie à Londres.","all"],
+[1898,1898,"Guerre hispano-américaine","La guerre commence entre le 21 et le 25 avril 1898 et les hostilités s'achèvent avec le protocole de paix du 12 août 1898 ; le traité de Paris, signé le 10 décembre 1898, fait céder à Washington Porto Rico, Guam et les Philippines, et l'Espagne renonce à sa souveraineté sur Cuba.","all"],
+[1914,1918,"Première Guerre mondiale","Du 28 juillet 1914 à l'armistice du 11 novembre 1918 ; le traité de Versailles est signé le 28 juin 1919.","all"],
+[1917,0,"Révolution d'Octobre","Les bolcheviks prennent le pouvoir à Petrograd le 7 novembre 1917 (25 octobre selon le calendrier julien).","all"],
+[1929,0,"Krach de Wall Street","Après le jeudi noir du 24 octobre, le mardi noir du 29 octobre 1929 ouvre une période de chômage de masse.","all"],
+[1939,1945,"Seconde Guerre mondiale","Du 1er septembre 1939 au 2 septembre 1945 ; l'Allemagne capitule à Reims le 7 mai 1945 puis à Berlin dans la nuit du 8 au 9 mai, et le Japon signe sa reddition le 2 septembre 1945.","all"],
+[1945,0,"Charte des Nations unies","Signée à San Francisco le 26 juin 1945, la charte entre en vigueur le 24 octobre 1945.","all"],
+[1959,0,"Révolution cubaine","Batista quitte Cuba le 1er janvier 1959, date du triomphe de la révolution ; Fidel Castro devient Premier ministre le 16 février 1959.","all"],
+[1962,0,"Crise des missiles de Cuba","Du 16 au 28 octobre 1962 (les photographies des missiles sont présentées à Kennedy dès le 15), la crise oppose les États-Unis et l'Union soviétique ; le blocus naval américain est annoncé le 22 octobre.","all"],
+[1973,1974,"Premier choc pétrolier","L'embargo pétrolier annoncé par le roi Fayçal le 19 octobre 1973 fait presque quadrupler le prix du baril ; il est levé en mars 1974.","all"],
+[1989,1991,"Chute du mur de Berlin et fin de l'URSS","Le mur de Berlin s'ouvre le 9 novembre 1989 ; l'Union soviétique est dissoute le 26 décembre 1991, le lendemain de la démission de Gorbatchev.","all"],
+[1994,0,"Entrée en vigueur de l'ALENA","L'accord de libre-échange entre le Canada, le Mexique et les États-Unis entre en vigueur le 1er janvier 1994 ; il avait été signé le 17 décembre 1992.","all"],
+[2001,0,"Attentats du 11 septembre","Les attentats font 2 996 morts, pirates de l'air compris ; le Congrès américain adopte l'AUMF le 14 septembre 2001.","all"],
+[2008,0,"Faillite de Lehman Brothers","Le 15 septembre 2008, Lehman Brothers dépose son bilan (chapitre 11), au cœur de la crise financière de 2008.","all"],
+[2022,0,"Invasion russe de l'Ukraine","Lancée le 24 février 2022, l'invasion à grande échelle suit l'annexion de la Crimée par la Russie en mars 2014.","all"]
+];
+const GSRC=["L'Anse aux Meadows","Bataille d'Hastings","Gengis Khan","Peste noire","Chute de Constantinople","Christophe Colomb","Traité de Tordesillas","Vasco de Gama","Martin Luther","Ferdinand Magellan","Potosí","East India Company","Traités de Westphalie","Déclaration d'indépendance des États-Unis","Révolution haïtienne","Abolition de l'esclavage en France","Congrès de Vienne","Doctrine Monroe","Canal de Suez","Guerre hispano-américaine","Première Guerre mondiale","Révolution d'Octobre","Krach de 1929","Seconde Guerre mondiale","Charte des Nations unies","Révolution cubaine","Crise des missiles de Cuba","Choc pétrolier de 1973","Chute du mur de Berlin","Accord de libre-échange nord-américain","Attentats du 11 septembre 2001","Faillite de Lehman Brothers","Invasion de l'Ukraine par la Russie en 2022"];
+const REGION={canada:["Canada","St. Pierre and Miquelon"],usa:["United States of America"],greenland:["Greenland"],mexico:["Mexico"],central:["Guatemala","Belize","Honduras","El Salvador","Nicaragua","Costa Rica"],caribbean:["Cuba","Haiti","Dominican Rep.","Jamaica","Bahamas","Puerto Rico","Turks and Caicos Is.","Cayman Is.","Bermuda","Antigua and Barb.","St. Kitts and Nevis","Dominica","Saint Lucia","St. Vin. and Gren.","Grenada","Barbados","Montserrat","Anguilla","British Virgin Is.","U.S. Virgin Is.","Aruba","Curaçao","Sint Maarten","St-Martin","St-Barthélemy","Guadeloupe","Martinique"]};

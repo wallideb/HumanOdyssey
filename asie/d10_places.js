@@ -1,0 +1,120 @@
+// Calque « lieux importants » : [nom, lon, lat, rôles, début, fin|0, pays actuel]
+// Rôles : P pouvoir, H port, T comptoir ou concession étrangère, C commerce/caravanes, R centre religieux ou savant, M mines/industrie
+const PLACES=[
+// Chine
+["Kaifeng",114.3,34.8,"PC",1000,1127,"China"],["Lin'an (Hangzhou)",120.15,30.25,"PC",1138,1276,"China"],["Hangzhou",120.15,30.25,"C",1276,0,"China"],["Quanzhou",118.59,24.91,"HC",1000,1500,"China"],
+["Canton (Guangzhou)",113.26,23.13,"HC",1000,0,"China"],["Pékin",116.4,39.9,"P",1153,0,"China"],["Nankin",118.8,32.06,"PC",1356,0,"China"],["Xingqing (Yinchuan)",106.27,38.47,"P",1038,1227,"China"],
+["Shangjing",119.2,43.95,"P",1000,1120,"China"],["Dali",100.16,25.6,"P",1000,1253,"China"],["Shangdu",116.18,42.36,"P",1263,1368,"China"],["Moukden (Shenyang)",123.43,41.8,"P",1625,0,"China"],
+["Jingdezhen",117.2,29.27,"M",1004,0,"China"],["Qufu",116.99,35.6,"R",1000,0,"China"],["Wutai Shan",113.6,39.07,"R",1000,0,"China"],["Ningbo",121.55,29.87,"HC",1000,0,"China"],
+["Shanghai",121.47,31.23,"HTC",1843,0,"China"],["Tianjin",117.2,39.13,"HT",1860,0,"China"],["Xiamen (Amoy)",118.09,24.48,"HT",1842,0,"China"],["Wuhan",114.3,30.59,"CM",1861,0,"China"],
+["Qingdao",120.38,36.07,"HT",1898,0,"China"],["Port-Arthur (Lüshun)",121.26,38.81,"HT",1898,1955,"China"],["Harbin",126.63,45.75,"CM",1898,0,"China"],["Fushun",123.95,41.88,"M",1905,0,"China"],
+["Chongqing",106.55,29.56,"PC",1937,0,"China"],["Shenzhen",114.06,22.54,"CM",1980,0,"China"],["Kachgar",75.99,39.47,"CR",1000,0,"China"],["Tourfan",89.18,42.95,"C",1000,0,"China"],
+["Ürümqi",87.6,43.8,"P", 1884,0,"China"],["Lhassa",91.12,29.65,"PR",1000,0,"China"],["Sakya",88.02,28.9,"R",1073,0,"China"],["Shigatse",88.88,29.27,"R",1447,0,"China"],
+["Macao",113.54,22.19,"TH",1557,0,"China"],["Hong Kong",114.17,22.3,"HT",1841,0,"Hong Kong"],
+// Russie d'Europe et Sibérie
+["Moscou",37.62,55.75,"PRC",1147,0,"Russia"],["Novgorod",31.27,58.52,"PC",1000,0,"Russia"],["Vladimir",40.4,56.13,"PR",1157, 1328,"Russia"],["Bolghar",49.08,54.98,"PC",1000,1361,"Russia"],
+["Saraï",47.9,48.6,"PC",1250, 1395,"Russia"],["Kazan",49.12,55.79,"PC",1438,0,"Russia"],["Astrakhan",48.03,46.35,"HC",1459,0,"Russia"],["Nijni Novgorod",44.0,56.33,"C",1221,0,"Russia"],
+["Arkhangelsk",40.54,64.54,"H",1584,0,"Russia"],["Saint-Pétersbourg",30.31,59.94,"PHC",1703,0,"Russia"],["Iekaterinbourg",60.6,56.84,"M",1723,0,"Russia"],["Novossibirsk",82.92,55.03,"CM",1893,0,"Russia"],
+["Iakoutsk",129.73,62.03,"P",1632,0,"Russia"],["Petropavlovsk-Kamtchatski",158.65,53.02,"H",1740,0,"Russia"],["Mourmansk",33.08,68.97,"H",1916,0,"Russia"],["Norilsk",88.2,69.35,"M",1935,0,"Russia"],
+["Magadan (Kolyma)",150.8,59.56,"M",1929,0,"Russia"],["Smolensk",32.05,54.78,"C",1000,0,"Russia"],
+// Mongolie, Sibérie
+["Karakorum",102.83,47.2,"P",1220,1388,"Mongolia"],["Ourga (Oulan-Bator)",106.9,47.92,"PR",1778,0,"Mongolia"],["Kiakhta",106.45,50.35,"C",1728,0,"Russia"],
+["Tobolsk",68.25,58.2,"P",1587,0,"Russia"],["Tomsk",84.95,56.48,"P",1604,0,"Russia"],["Krasnoïarsk",92.87,56.01,"P",1628,0,"Russia"],["Irkoutsk",104.3,52.29,"PC",1661,0,"Russia"],
+["Nertchinsk",116.6,51.97,"PM",1653,0,"Russia"],["Okhotsk",143.24,59.36,"H",1647,0,"Russia"],["Vladivostok",131.89,43.12,"HP",1860,0,"Russia"],["Khabarovsk",135.07,48.48,"P",1858,0,"Russia"],
+["Novokouznetsk",87.12,53.76,"M",1931,0,"Russia"],
+// Corée, Japon, Taïwan
+["Gaegyeong (Kaesong)",126.56,37.97,"P",1000,1392,"North Korea"],["Hanseong (Séoul)",126.98,37.57,"P",1394,0,"South Korea"],["Pyongyang",125.75,39.02,"P",1000,0,"North Korea"],
+["Busan",129.04,35.1,"H",1423,0,"South Korea"],["Incheon (Chemulpo)",126.62,37.46,"HT",1883,0,"South Korea"],["Heian-kyō (Kyoto)",135.77,35.01,"PR",1000,0,"Japan"],["Kamakura",139.55,35.32,"PR",1185,1333,"Japan"],
+["Nara",135.83,34.68,"R",1000,0,"Japan"],["Ise",136.72,34.46,"R",1000,0,"Japan"],["Hakata (Fukuoka)",130.4,33.6,"HC",1000,0,"Japan"],["Sakai",135.48,34.57,"HC", 1450,0,"Japan"],
+["Osaka",135.5,34.69,"PC",1583,0,"Japan"],["Edo (Tokyo)",139.77,35.68,"P",1603,0,"Japan"],["Nagasaki",129.87,32.75,"HT",1571,0,"Japan"],["Dejima",129.87,32.74,"T",1641,1859,"Japan"],
+["Iwami Ginzan",132.44,35.11,"M",1526,1923,"Japan"],["Yokohama",139.64,35.44,"HT",1859,0,"Japan"],["Yawata",130.8,33.87,"M",1901,0,"Japan"],["Hiroshima",132.45,34.39,"P",1589,0,"Japan"],
+["Tainan",120.2,23.0,"PH",1624,0,"Taiwan"],["Taipei",121.56,25.04,"P", 1886,0,"Taiwan"],
+// Asie centrale
+["Balasagun",75.25,42.75,"P",1000,1218,"Kyrgyzstan"],["Samarcande",66.96,39.65,"PCR",1000,0,"Uzbekistan"],["Boukhara",64.42,39.77,"PCR",1000,0,"Uzbekistan"],["Khiva",60.36,41.38,"P",1619,0,"Uzbekistan"],
+["Ourguentch (Gurganj)",59.15,42.33,"PC",1000,1388,"Turkmenistan"],["Merv",61.83,37.66,"PC",1000,1221,"Turkmenistan"],["Otrar",68.3,42.85,"C",1000,1400,"Kazakhstan"],["Iassy",68.25,43.3,"PR", 1389,0,"Kazakhstan"],
+["Kokand",70.94,40.53,"P", 1740,0,"Uzbekistan"],["Tachkent",69.24,41.3,"PC",1000,0,"Uzbekistan"],["Verny (Almaty)",76.9,43.25,"P",1854,0,"Kazakhstan"],["Semipalatinsk",80.23,50.41,"PM",1718,0,"Kazakhstan"],
+["Karaganda",73.1,49.8,"M",1931,0,"Kazakhstan"],["Baïkonour",63.3,45.6,"M",1955,0,"Kazakhstan"],["Astana",71.43,51.13,"P",1997,0,"Kazakhstan"],["Achgabat",58.38,37.95,"P",1924,0,"Turkmenistan"],
+["Douchanbé",68.78,38.56,"P", 1924,0,"Tajikistan"],["Bichkek",74.6,42.87,"P",1926,0,"Kyrgyzstan"],["Och",72.8,40.53,"C",1000,0,"Kyrgyzstan"],
+// Afghanistan, Iran
+["Ghazni",68.42,33.55,"P",1000, 1151,"Afghanistan"],["Hérat",62.2,34.35,"PCR",1000,0,"Afghanistan"],["Kaboul",69.18,34.53,"P",1504,0,"Afghanistan"],["Kandahar",65.7,31.6,"P",1709,0,"Afghanistan"],
+["Bamiyan",67.83,34.83,"R",1000,1221,"Afghanistan"],["Nichapour",58.8,36.21,"PC",1000,1221,"Iran"],["Rey",51.43,35.59,"P",1000,1220,"Iran"],["Ispahan",51.68,32.66,"PC",1000,0,"Iran"],
+["Tabriz",46.29,38.08,"PC",1000,0,"Iran"],["Maragha",46.24,37.39,"PR",1256, 1265,"Iran"],["Soltaniyeh",48.8,36.43,"P", 1306,1335,"Iran"],["Ardabil",48.29,38.25,"R",1301,0,"Iran"],
+["Qazvin",50.0,36.27,"P",1555,1598,"Iran"],["Chiraz",52.53,29.59,"PC",1000,0,"Iran"],["Machhad",59.6,36.3,"RP",1000,0,"Iran"],["Qom",50.88,34.64,"R",1000,0,"Iran"],
+["Téhéran",51.39,35.69,"P",1786,0,"Iran"],["Ormuz",56.46,27.1,"HC",1300,1622,"Iran"],["Bandar Abbas",56.28,27.18,"H",1622,0,"Iran"],["Masjed Soleyman",49.29,31.94,"M",1908,0,"Iran"],["Abadan",48.3,30.34,"M",1912,0,"Iran"],
+// Proche-Orient, Arabie
+["Bagdad",44.36,33.31,"PCR",1000,0,"Iraq"],["Bassora",47.78,30.51,"HC",1000,0,"Iraq"],["Mossoul",43.13,36.34,"C",1000,0,"Iraq"],["Kerbala",44.02,32.62,"R",1000,0,"Iraq"],["Nadjaf",44.33,32.03,"R",1000,0,"Iraq"],
+["Kirkouk",44.39,35.47,"M",1927,0,"Iraq"],["Damas",36.3,33.5,"PCR",1000,0,"Syria"],["Alep",37.16,36.2,"C",1000,0,"Syria"],["Antioche",36.16,36.2,"PC",1000,0,"Turkey"],["Jérusalem",35.23,31.78,"RP",1000,0,"Israel"],
+["Acre",35.07,32.92,"H",1104,1291,"Israel"],["Tripoli",35.84,34.43,"H",1000,0,"Lebanon"],["Beyrouth",35.5,33.89,"HP",1000,0,"Lebanon"],["Amman",35.93,31.95,"P",1921,0,"Jordan"],
+["La Mecque",39.83,21.42,"R",1000,0,"Saudi Arabia"],["Médine",39.61,24.47,"R",1000,0,"Saudi Arabia"],["Djeddah",39.19,21.49,"HC",1000,0,"Saudi Arabia"],["Dariya",46.57,24.73,"PR",1727,1818,"Saudi Arabia"],
+["Riyad",46.72,24.69,"P",1824,0,"Saudi Arabia"],["Haïl",41.69,27.52,"P",1836,1921,"Saudi Arabia"],["Dammam",50.1,26.43,"M",1938,0,"Saudi Arabia"],["Sanaa",44.2,15.35,"P",1000,0,"Yemen"],
+["Zabid",43.32,14.2,"RP",1000,0,"Yemen"],["Taëz",44.02,13.58,"P",1229,0,"Yemen"],["Moka",43.25,13.32,"HC", 1538,1840,"Yemen"],["Aden",45.03,12.8,"HP",1000,0,"Yemen"],["Mascate",58.59,23.61,"HP",1000,0,"Oman"],
+["Nizwa",57.53,22.93,"PR",1000,0,"Oman"],["Koweït",47.98,29.37,"HP",1752,0,"Kuwait"],["Burgan",47.95,28.97,"M",1938,0,"Kuwait"],["Manama",50.58,26.22,"H",1783,0,"Bahrain"],["Doha",51.53,25.29,"HP", 1847,0,"Qatar"],
+["Dubaï",55.3,25.27,"HC",1833,0,"United Arab Emirates"],["Abou Dabi",54.37,24.47,"PM", 1795,0,"United Arab Emirates"],
+// Anatolie, Caucase, Chypre
+["Constantinople (Istanbul)",28.98,41.01,"PCH",1000,0,"Turkey"],["Nicée (İznik)",29.72,40.43,"P",1077,1097,"Turkey"],["Konya",32.49,37.87,"PR",1097,1308,"Turkey"],["Bursa",29.06,40.19,"P",1326, 1363,"Turkey"],
+["Édirne",26.56,41.68,"P", 1363,1453,"Turkey"],["Trébizonde",39.72,41.0,"PH",1204,0,"Turkey"],["Smyrne (Izmir)",27.14,38.42,"HC",1000,0,"Turkey"],["Ankara",32.85,39.93,"P",1920,0,"Turkey"],
+["Ani",43.57,40.51,"P",1000,1320,"Turkey"],["Sis (Kozan)",35.82,37.45,"P", 1186,1375,"Turkey"],["Tbilissi",44.8,41.7,"P",1122,0,"Georgia"],["Koutaïssi",42.7,42.27,"P",1008,1122,"Georgia"],
+["Erevan",44.51,40.18,"P",1828,0,"Armenia"],["Bakou",49.87,40.41,"HM",1000,0,"Azerbaijan"],["Nicosie",33.36,35.17,"P",1000,0,"Cyprus"],["Famagouste",33.94,35.12,"H",1192,0,"Cyprus"],
+// Asie du Sud
+["Lahore",74.35,31.55,"PC",1000,0,"Pakistan"],["Multan",71.47,30.2,"CR",1000,0,"Pakistan"],["Thatta",67.92,24.75,"PC",1351, 1789,"Pakistan"],["Hyderabad du Sind",68.37,25.39,"P",1768,1843,"Pakistan"],
+["Karachi",67.01,24.86,"HC",1795,0,"Pakistan"],["Peshawar",71.58,34.01,"C",1000,0,"Pakistan"],["Islamabad",73.05,33.68,"P",1967,0,"Pakistan"],["Srinagar",74.8,34.08,"P",1000,0,"India"],
+["Delhi",77.21,28.61,"P",1192,0,"India"],["Agra",78.0,27.18,"P", 1504,1648,"India"],["Fatehpur Sikri",77.66,27.09,"P",1571,1585,"India"],["Kannauj",79.92,27.06,"P",1000,1194,"India"],
+["Ajmer",74.63,26.45,"PR", 1050,0,"India"],["Chittorgarh",74.65,24.88,"P",1000,1568,"India"],["Varanasi",83.0,25.32,"R",1000,0,"India"],["Bodh-Gaya",84.99,24.7,"R",1000,0,"India"],
+["Nalanda",85.44,25.14,"R",1000,1200,"India"],["Amritsar",74.88,31.62,"R",1574,0,"India"],["Lucknow",80.95,26.85,"P",1775,0,"India"],["Gaur",88.14,24.87,"P", 1453, 1565,"India"],
+["Calcutta (Kolkata)",88.36,22.57,"PHT",1690,0,"India"],["Chandernagor",88.37,22.86,"T",1688,1950,"India"],["Puri",85.83,19.81,"R",1000,0,"India"],["Konarak",86.09,19.89,"R",1250,0,"India"],
+["Cuttack",85.88,20.46,"P",1000,0,"India"],["Ahmedabad",72.58,23.02,"PC",1411,0,"India"],["Cambay (Khambhat)",72.62,22.31,"HC",1000,1700,"India"],["Diu",70.98,20.71,"TH",1535,1961,"India"],
+["Surat",72.83,21.17,"HCT",1573,0,"India"],["Bombay (Mumbai)",72.88,19.08,"HTP",1668,0,"India"],["Pune",73.86,18.52,"P", 1728,0,"India"],["Raigad",73.44,18.23,"P",1674,1689,"India"],
+["Devagiri (Daulatabad)",75.21,19.94,"P",1187,1500,"India"],["Bidar",77.52,17.91,"P", 1425,1619,"India"],["Bijapur",75.71,16.83,"P",1490,1686,"India"],["Golconde (Hyderabad)",78.4,17.38,"PM",1518,0,"India"],
+["Vijayanagar (Hampi)",76.47,15.33,"PC",1336,1565,"India"],["Goa",73.83,15.5,"THP",1510,0,"India"],["Calicut",75.78,11.25,"HC",1000,0,"India"],["Cochin (Kochi)",76.27,9.93,"HT",1503,0,"India"],
+["Srirangapatna",76.69,12.42,"P",1610,1799,"India"],["Madras (Chennai)",80.27,13.08,"PHT",1639,0,"India"],["Pondichéry",79.83,11.93,"T",1674,1954,"India"],["Tranquebar",79.86,11.03,"T",1620,1845,"India"],
+["Thanjavur",79.13,10.78,"PR",1000,0,"India"],["Gangaikonda Cholapuram",79.45,11.21,"P",1025,1279,"India"],["Madurai",78.12,9.93,"PR",1000,0,"India"],["Jamshedpur",86.2,22.8,"M",1907,0,"India"],
+["Bangalore (Bengaluru)",77.59,12.97,"CM",1537,0,"India"],["Guwahati",91.75,26.14,"P",1000,0,"India"],["Dacca (Dhaka)",90.41,23.81,"PC",1608,0,"Bangladesh"],["Chittagong",91.83,22.36,"H",1000,0,"Bangladesh"],
+["Polonnaruwa",81.0,7.94,"PR", 1055,1232,"Sri Lanka"],["Kotte",79.9,6.89,"P",1412,1597,"Sri Lanka"],["Kandy",80.63,7.29,"PR",1469,0,"Sri Lanka"],["Colombo",79.86,6.93,"HT", 1518,0,"Sri Lanka"],
+["Galle",80.22,6.03,"HT",1505,0,"Sri Lanka"],["Katmandou",85.32,27.7,"PR",1000,0,"Nepal"],["Punakha",89.86,27.58,"PR",1637,1955,"Bhutan"],["Thimphou",89.64,27.47,"P",1955,0,"Bhutan"],
+["Gangtok",88.61,27.33,"P",1894,0,"India"],
+// Asie du Sud-Est
+["Pagan (Bagan)",94.86,21.17,"PR",1000,1297,"Myanmar"],["Ava",95.98,21.86,"P",1364, 1837,"Myanmar"],["Pégou (Bago)",96.48,17.34,"PH",1369,1635,"Myanmar"],["Mrauk U",93.19,20.6,"PH",1430,1785,"Myanmar"],
+["Mandalay",96.08,21.97,"P",1857,0,"Myanmar"],["Rangoun (Yangon)",96.16,16.8,"HPR",1755,0,"Myanmar"],["Sukhothaï",99.7,17.0,"P",1238,1438,"Thailand"],["Chiang Mai",98.99,18.79,"P",1296,0,"Thailand"],
+["Ayutthaya",100.57,14.35,"PHC",1351,1767,"Thailand"],["Bangkok",100.5,13.75,"PH",1782,0,"Thailand"],["Lopburi",100.65,14.8,"P", 1006, 1388,"Thailand"],["Angkor",103.86,13.44,"PR",1000,1431,"Cambodia"],
+["Phnom Penh",104.92,11.56,"P",1434, 1516,"Cambodia"],["Oudong",104.74,11.83,"P",1618,1866,"Cambodia"],["Luang Prabang",102.14,19.89,"PR",1353,0,"Laos"],["Vientiane",102.6,17.97,"P",1560,0,"Laos"],
+["Thăng Long (Hanoï)",105.85,21.03,"P",1010,0,"Vietnam"],["Huế",107.59,16.46,"P",1687,0,"Vietnam"],["Hội An",108.33,15.88,"HC",1500,1800,"Vietnam"],["Saïgon (Hô Chi Minh-Ville)",106.7,10.78,"PH",1698,0,"Vietnam"],
+["Haïphong",106.68,20.86,"HM",1874,0,"Vietnam"],["Vijaya (Quy Nhơn)",109.1,13.9,"P", 938,1471,"Vietnam"],["Mỹ Sơn",108.12,15.76,"R",1000, 1300,"Vietnam"],
+["Malacca",102.25,2.2,"PHC",1400,0,"Malaysia"],["Penang (George Town)",100.33,5.41,"HT",1786,0,"Malaysia"],["Kuala Lumpur",101.69,3.14,"PM",1857,0,"Malaysia"],["Ipoh",101.08,4.6,"M",1880,0,"Malaysia"],
+["Singapour",103.85,1.29,"HTP",1819,0,"Singapore"],["Palembang",104.75,-2.99,"PH",1000,1300,"Indonesia"],["Samudera Pasai",97.15,5.2,"PH",1267,1521,"Indonesia"],["Banda Aceh",95.32,5.55,"PHR",1496,0,"Indonesia"],
+["Trowulan",112.38,-7.56,"P",1293,1527,"Indonesia"],["Demak",110.64,-6.89,"PR",1475, 1568,"Indonesia"],["Banten",106.15,-6.04,"PH",1527,1813,"Indonesia"],["Batavia (Jakarta)",106.8,-6.13,"PHT",1619,0,"Indonesia"],
+["Yogyakarta",110.36,-7.8,"P",1755,0,"Indonesia"],["Surakarta",110.82,-7.57,"P",1745,0,"Indonesia"],["Makassar",119.42,-5.14,"PH",1600,0,"Indonesia"],["Ternate",127.38,0.79,"PH",1257,0,"Indonesia"],
+["Banda Neira",129.9,-4.53,"HT",1600,0,"Indonesia"],["Bangka",106.1,-2.1,"M",1710,0,"Indonesia"],["Manille",120.98,14.6,"PHT",1571,0,"Philippines"],["Cebu",123.89,10.31,"HP",1565,0,"Philippines"],
+["Jolo",121.0,6.05,"PH", 1457,0,"Philippines"],["Bandar Seri Begawan",114.94,4.89,"PH", 1500,0,"Brunei"],["Dili",125.57,-8.56,"PH",1769,0,"Timor-Leste"]
+];
+const ROLE={P:["Pouvoir","★"],H:["Port","⚓"],T:["Comptoir ou concession étrangère","⚑"],C:["Commerce, caravanes","◆"],R:["Centre religieux ou savant","✦"],M:["Mines, industrie","⛏"]};
+// « Aujourd'hui » : précisions quand le lieu historique n'est plus une ville ou a changé de nom
+const PNOW={"Kaifeng":"Ville du Henan, Chine","Shangjing":"Ruines en Mongolie-Intérieure, Chine","Shangdu":"Ruines (Xanadu) en Mongolie-Intérieure, Chine, patrimoine mondial ; capitale d'été des Yuan",
+ "Karakorum":"Ruines près de Kharkhorin, Mongolie","Saraï":"Ruines près de Selitrennoïe, oblast d'Astrakhan, Russie","Bolghar":"Site de Bolgar, Tatarstan, Russie (patrimoine mondial)","Balasagun":"Ruines (tour de Burana), Kirghizistan","Merv":"Ruines près de Mary, Turkménistan, patrimoine mondial","Otrar":"Ruines au sud du Kazakhstan",
+ "Nichapour":"Ville du Khorassan, Iran","Rey":"Quartier sud de Téhéran, Iran","Maragha":"Ville d'Azerbaïdjan oriental, Iran ; capitale ilkhanide de 1256 à 1265 environ, observatoire actif jusqu'au début du XIVe s.","Soltaniyeh":"Village et mausolée d'Oljeitu, Iran",
+ "Ani":"Ruines à la frontière turco-arménienne, Turquie ; capitale des Bagratides aux Xe–XIe s., puis carrefour caravanier jusque vers 1320.","Dariya":"Quartier d'Ad-Diriyah, Riyad (patrimoine mondial) ; capitale du premier État saoudien, vers le milieu du XVIIIe siècle","Nalanda":"Ruines au Bihar, Inde, patrimoine mondial",
+ "Fatehpur Sikri":"Cité abandonnée près d'Agra, Inde, patrimoine mondial","Gaur":"Ruines au Bengale-Occidental, Inde ; capitale du sultanat du Bengale de 1453 à 1565, conquise par les Moghols en 1575 puis abandonnée à la fin du XVIe s.","Gangaikonda Cholapuram":"Village et temple au Tamil Nadu, Inde",
+ "Polonnaruwa":"Ruines, Sri Lanka, patrimoine mondial ; capitale vers 1055-1070, jusqu'en 1232.","Kotte":"Sri Jayawardenapura Kotte, capitale du Sri Lanka","Angkor":"Site archéologique près de Siem Reap, Cambodge",
+ "Ayutthaya":"Ville et parc historique, Thaïlande","Sukhothaï":"Parc historique, Thaïlande","Trowulan":"Site archéologique à Java oriental, Indonésie","Mỹ Sơn":"Sanctuaire en ruines, Viêt Nam",
+ "Mrauk U":"Ville de l'État d'Arakan, Birmanie","Ava":"Ruines d'Inwa, près de Mandalay, Birmanie","Raigad":"Fort du Maharashtra, Inde","Srirangapatna":"Ville du Karnataka, Inde",
+ "Dejima":"Île artificielle aujourd'hui intégrée à Nagasaki, Japon ; comptoir néerlandais de 1641 à 1859, seul point de contact avec l'Occident jusqu'à la fin de l'époque d'Edo (1868).","Ourguentch (Gurganj)":"Kunya-Urgench, Turkménistan","Samudera Pasai":"Région de Lhokseumawe, Aceh, Indonésie",
+ "Sis (Kozan)":"Kozan, province d'Adana, Turquie","Thatta":"Ville du Sind, Pakistan","Bamiyan":"Vallée de Bamiyan, Afghanistan (centre bouddhique en déclin ; bouddhas détruits en mars 2001)","Vijaya (Quy Nhơn)":"Ruines près de Quy Nhơn, Viêt Nam"};
+const NOWN={"Lin'an (Hangzhou)":"Hangzhou, Zhejiang, Chine","Canton (Guangzhou)":"Guangzhou, Guangdong, Chine","Xingqing (Yinchuan)":"Yinchuan, Ningxia, Chine","Moukden (Shenyang)":"Shenyang, Liaoning, Chine",
+ "Xiamen (Amoy)":"Xiamen, Fujian, Chine","Port-Arthur (Lüshun)":"Lüshunkou, Dalian, Chine","Ourga (Oulan-Bator)":"Oulan-Bator, capitale de la Mongolie","Gaegyeong (Kaesong)":"Kaesong, Corée du Nord",
+ "Hanseong (Séoul)":"Séoul, capitale de la Corée du Sud","Incheon (Chemulpo)":"Incheon, Corée du Sud","Heian-kyō (Kyoto)":"Kyoto, Japon","Hakata (Fukuoka)":"Fukuoka, Japon","Edo (Tokyo)":"Tokyo, capitale du Japon",
+ "Iassy":"Turkestan, Kazakhstan (mausolée de Khoja Ahmed Yasavi)","Verny (Almaty)":"Fort russe fondé en 1854 ; capitale du Kazakhstan jusqu'en 1997.","Constantinople (Istanbul)":"Istanbul, Turquie","Nicée (İznik)":"İznik, Turquie",
+ "Smyrne (Izmir)":"Izmir, Turquie","Hyderabad du Sind":"Hyderabad, Sind, Pakistan","Calcutta (Kolkata)":"Comptoir fondé par la Compagnie anglaise en 1690 ; siège du gouverneur général de l'Inde britannique de 1774 au transfert de la capitale à New Delhi.","Cambay (Khambhat)":"Khambhat, Gujarat, Inde","Bombay (Mumbai)":"Mumbai, Inde",
+ "Devagiri (Daulatabad)":"Daulatabad, Maharashtra, Inde","Golconde (Hyderabad)":"Hyderabad, Télangana, Inde","Vijayanagar (Hampi)":"Hampi, Karnataka, Inde, patrimoine mondial","Cochin (Kochi)":"Kochi, Kerala, Inde",
+ "Madras (Chennai)":"Chennai, Inde","Bangalore (Bengaluru)":"Bengaluru, Inde","Dacca (Dhaka)":"Dacca, capitale du Bangladesh","Pagan (Bagan)":"Bagan, Birmanie, patrimoine mondial","Pégou (Bago)":"Bago, Birmanie",
+ "Rangoun (Yangon)":"Port fondé en 1755 par Alaungpaya sur le site du village môn de Dagon ; capitale de la Birmanie à l'époque coloniale ; pagode Shwedagon antérieure à 1755.","Magadan (Kolyma)":"Magadan, Russie ; camps du Goulag de la Kolyma","Thăng Long (Hanoï)":"Hanoï, capitale du Viêt Nam","Saïgon (Hô Chi Minh-Ville)":"Hô Chi Minh-Ville, Viêt Nam","Penang (George Town)":"George Town, Penang, Malaisie",
+ "Batavia (Jakarta)":"Jakarta, capitale de l'Indonésie","Bangka":"Île de Bangka, Indonésie (mines d'étain)","Sis (Kozan)":"Kozan, Turquie","Ourguentch (Gurganj)":"Kunya-Urgench, Turkménistan"};
+// productions : dérivées par mots-clés des fiches
+const PROD=[["riz","🌾",/\briz\b|rizicult/i],["thé","🍵",/\bthé\b/i],["soie","🧵",/soie|séricicult/i],["porcelaine","🏺",/porcelaine|céramique|céladon/i],["épices","🌶",/épice|poivre|girofle|muscade|cannelle/i],
+ ["coton, textiles","🧶",/coton|textile|mousseline|tissu|châle/i],["chevaux, élevage","🐎",/cheva|élevage|pastoral|yak|renne/i],["pétrole, gaz","🛢",/pétrole|hydrocarbure|\bgaz\b/i],["opium","🌺",/opium/i],
+ ["argent, monnaie","🪙",/\bargent\b|papier-monnaie|monnaie/i],["or","💰",/\bl'or\b|mines? d'or|^or\b|, or\b|\bor \(/i],["mines","⛏",/étain|minerai|cuivre|charbon|uranium|nickel|diamant|jade|métaux|aluminium/i],
+ ["fourrures","🦊",/fourrure|zibeline/i],["café","☕",/café/i],["sucre","🍬",/sucre/i],["caoutchouc, palme","🌳",/caoutchouc|hévéa|palme/i],["perles","🦪",/perle/i],["industrie","🏭",/industri|électronique|automobile|semi-conducteur|robotique|construction navale/i],
+ ["commerce maritime","⚓",/commerce maritime|entrepôt|thalassocratie|port[s ]/i],["caravanes","🐫",/caravan|routes? de la soie/i],["pêche","🐟",/pêche|saumon/i],["dattes","🌴",/datte/i],["finance","🏦",/financ|banque/i],["tourisme","🏖",/tourisme/i]];
+// religion : catégorie dérivée du texte des fiches (ordre d'apparition)
+const RELC=[["islam","Islam","#3f8f6b",/islam|musulman|sunnite|chiite|ibadite|soufi|wahhab|zaydite|ismaélien/i],["bouddh","Bouddhisme","#d2a33a",/bouddh|theravada|mahayana|vajrayana|\bzen\b|chan\b/i],
+ ["hindou","Hindouisme","#d9822b",/hindou|brahman|shiva|vishnou|bhakti|jagannath/i],["chin","Confucianisme et religions chinoises","#b5463c",/confucian|taoïsme|religions? (traditionnelles )?chinoises|religions populaires|culte des ancêtres/i],
+ ["shinto","Shintō","#b0306a",/shint/i],["christ","Christianisme","#4f6fae",/christ|catholi|protestan|orthodox|apostolique|nestorien|calvinis|église/i],["juda","Judaïsme","#5f7f9f",/judaïsme/i],
+ ["trad","Religions locales, chamanisme","#8a7a5a",/chamanis|tengris|animis|religions? (locales|tai|gond)|bön/i],["sikh","Sikhisme","#d0a030",/sikhisme/i],["athe","Athéisme d'État","#9a9a9a",/athée/i]];

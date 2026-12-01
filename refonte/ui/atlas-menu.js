@@ -109,7 +109,7 @@ function atlasMenu(opt){
  const trait=(t,d)=>'<svg class="ak-ic" width="'+t+'" height="'+t+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+d+'"/></svg>',COCHE=trait(14,"M5 12.5l4.5 4.5L19 7.5");
  el.innerHTML='<button type="button" class="ak-brand ak-glass" aria-haspopup="dialog" aria-expanded="false" aria-label="Menu de l\'atlas'+(etiquette?" — "+etiquette:"")+'">'
   +'<svg width="26" height="26" viewBox="0 0 26 26" fill="none" aria-hidden="true"><circle cx="13" cy="13.5" r="8.2" stroke="currentColor" stroke-width="1.75"/><path d="M13 5.3c-3.6 2.7-3.6 13.7 0 16.4M4.8 13.5h16.4" stroke="currentColor" stroke-width="1.3" opacity=".5"/><circle cx="21" cy="5" r="2.3" fill="var(--ak-gold)"/></svg>'
-  +'<span>Atlas</span>'+(etiquette?"<small>"+etiquette+"</small>":"")
+  +'<span>Human Odyssey</span>'+(etiquette?"<small>"+etiquette+"</small>":"")
   +''+trait(16,"M6 9l6 6 6-6")+'</button>'
   +'<div class="ak-menu__scrim"></div><div class="ak-menu__panel ak-glass ak-glass--strong ak-scroll" role="dialog" aria-modal="true" aria-label="Menu de l\'atlas" tabindex="-1"></div>';
  const btn=el.firstChild,panel=el.lastChild;let ouvert=false;

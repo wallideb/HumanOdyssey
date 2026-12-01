@@ -229,7 +229,7 @@ toastG.addEventListener("click",e=>{ const t=e.target.closest('.toast[data-k^="e
   document.body.appendChild(M);
   const q=i=>M.querySelector("#"+i), CT=SIG.contact!==false; let ctx=null, retour=null;
   if(!CT){ q("sigctl").remove(); q("sigct").remove(); }
-  const texte=()=>["Signalement — Atlas des histoires humaines","Carte : "+ctx.carte,"Objet : "+ctx.objet,"Lien : "+ctx.lien,"","Message : "+q("sigmsg").value.trim()].concat(CT?["Contact : "+(q("sigct").value.trim()||"non indiqué")]:[]).join("\n");
+  const texte=()=>["Signalement — Human Odyssey","Carte : "+ctx.carte,"Objet : "+ctx.objet,"Lien : "+ctx.lien,"","Message : "+q("sigmsg").value.trim()].concat(CT?["Contact : "+(q("sigct").value.trim()||"non indiqué")]:[]).join("\n");
   const maj=()=>{ if(!ctx||!SIG.url) return; const v={carte:ctx.carte,objet:ctx.objet,lien:ctx.lien,message:q("sigmsg").value.trim(),contact:CT?q("sigct").value.trim():"",texte:texte()};
    q("sigok").href=SIG.url.replace(/\{(\w+)\}/g,(m,k)=>encodeURIComponent(v[k]==null?"":v[k])); };
   const ferme=()=>{ M.hidden=true; if(retour&&document.contains(retour)) retour.focus(); retour=null; };

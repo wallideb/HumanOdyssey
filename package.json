@@ -1,7 +1,7 @@
 {
   "name": "atlas-des-histoires-humaines",
   "private": true,
-  "description": "Atlas des histoires humaines : cartes interactives, accueil et film",
+  "description": "Human Odyssey — Atlas des histoires humaines : cartes interactives, accueil et film",
   "dependencies": {
     "d3-array": "^3.2.4",
     "d3-geo": "^3.1.2",

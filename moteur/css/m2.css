@@ -319,7 +319,8 @@ body.intro footer.timebar{opacity:.4}
  .stage:has(#panel:not(.shut)) .mapwrap{right:var(--m2-ir)}
  header.top{left:8px;right:8px;top:8px;gap:6px;grid-template-columns:none!important}
  header.top .ak-brand small{display:none}
- header.top .ak-brand{padding-right:8px}
+ header.top .ak-brand{padding-right:8px;gap:6px}
+ header.top .ak-brand>span{font-size:15px} /* « Human Odyssey » : laisse la place au choix Essentiel / Complet */
  header.top .search{display:none;position:absolute;left:0;right:0;top:52px;max-width:none;width:auto;margin:0}
  body.m2-q header.top .search{display:block}
  header.top .search input{background:var(--ak-panel);font-size:16px}
@@ -523,3 +524,6 @@ body.intro .yearbig{font-size:clamp(20px,2.2vw,32px);line-height:1.12;white-spac
 .sigacts a.btn{text-decoration:none;display:inline-flex;align-items:center}
 #sigst{font-size:13.5px;color:var(--ak-muted)}
 .signote{font-size:12.5px;line-height:1.4;color:var(--ak-muted);margin:12px 0 0}
+/* « Human Odyssey » sur deux lignes (Human / Odyssey) sur les petits téléphones : laisse la place au choix Essentiel / Complet
+   et au bouton de thème (décembre 2026). */
+@media (max-width:440px){ header.top .ak-brand>span{width:min-content;font-size:14px;line-height:1.02} }

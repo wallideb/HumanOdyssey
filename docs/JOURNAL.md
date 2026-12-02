@@ -339,3 +339,8 @@ Audit par clics réels (`AUDIT_BASE=https://wallideb.github.io/HumanOdyssey/dev/
   la session est limitée par Wikimedia. Rien n'est supposé. Outil prêt : `python3 tools/controle_licences.py` (sans dépendance),
   à lancer depuis un ordinateur personnel → `refonte/licences/rapport.csv` (verdicts OK, LICENCE, AUTEUR, NON-LIBRE, ABSENT).
   Licences affichées aujourd'hui : domaine public 139, CC BY-SA 3.0 26, CC BY-SA 4.0 21, CC0 6, autres CC BY/BY-SA 19.
+- **Licences des images : contrôle fait** (script lancé par l'utilisateur dans un codespace GitHub, rapport `refonte/licences/rapport.csv`) :
+  211 usages, 198 OK ; aucune licence non libre, aucune licence différente de celle affichée, aucun fichier absent. 13 écarts
+  « AUTEUR », tous des faux positifs de la comparaison automatique (le crédit affiché est juste ; Commons ajoute « Image taken by… »,
+  « Original : … Vector : … », un lien). Trois crédits harmonisés : « Unknown » et « Anonymous » → « Auteur inconnu »,
+  « User:Cculber007 » → « Cculber007 ».

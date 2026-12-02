@@ -41,14 +41,41 @@ for pq, poids in POLICES:
 open(S + '/assets/polices/polices.css', 'w', encoding='utf-8').write(
     '/* Young Serif, Instrument Sans, JetBrains Mono : SIL Open Font License 1.1 (fichiers LICENCE-*.txt), paquets @fontsource. */\n' + ''.join(css))
 libs = set()
-for k, (src, dst, url) in PAGES.items():
-    h = open(R + '/' + src, encoding='utf-8').read()
+# Pages annexes (pages/*.html) : kit d'interface, liste des images et avis de licence insérés ici.
+ANNEXES = [('pages/credits.html', 'credits.html'), ('pages/mentions-legales.html', 'mentions-legales.html')]
+import html as H, json
+def lire(*c): return open(os.path.join(R, *c), encoding='utf-8').read()
+def table_images():
+    cartes = [('Afrique', 'src'), ('Amérique du Nord', 'amnord'), ('Amérique du Sud', 'amsud'), ('Asie', 'asie'), ('Europe', 'europe'), ('Océanie', 'oceanie')]
+    out, total = [], 0
+    for nom, d in cartes:
+        t = lire(d, 'x_images.js'); imgs = json.loads(re.search(r'=\s*(\{.*\})\s*;?\s*$', t, re.S).group(1))
+        lignes = ''.join('<tr><td>%s</td><td>%s</td><td>%s</td><td>%s</td></tr>' % (
+            H.escape(k.split('|')[0]), H.escape('|'.join(k.split('|')[1:])),
+            '<a href="%s">%s</a>' % (H.escape(v.get('page', ''), True), H.escape(v.get('credit') or 'voir la page du fichier')) if v.get('page') else H.escape(v.get('credit', '')),
+            H.escape(v.get('lic', ''))) for k, v in sorted(imgs.items(), key=lambda kv: (int(re.match(r'-?\d+', kv[0]).group()), kv[0])))
+        total += len(imgs)
+        out.append('<details><summary>%s : %d images</summary><table class="pg-t pg-imgs"><thead><tr><th>Année</th><th>Événement</th><th>Auteur (page du fichier)</th><th>Licence</th></tr></thead><tbody>%s</tbody></table></details>' % (nom, len(imgs), lignes))
+    return '<p>%d images au total.</p>\n' % total + '\n'.join(out)
+def avis():
+    L = [('flag-icons (MIT)', NM + '/flag-icons/LICENSE'), ('world-atlas (ISC)', NM + '/world-atlas/LICENSE'),
+         ('d3-geo (ISC)', NM + '/d3-geo/LICENSE'), ('d3-array (ISC)', NM + '/d3-array/LICENSE'), ('topojson-client (ISC)', NM + '/topojson-client/LICENSE')]
+    return '\n'.join('<details><summary>%s</summary><pre>%s</pre></details>' % (n, H.escape(open(f, encoding='utf-8').read().strip())) for n, f in L)
+def annexe(src):
+    h = lire(src)
+    for m, v in (('/*KIT_CSS*/', lire('refonte/ui/atlas-kit.css')), ('/*PAGE_CSS*/', lire('pages/pages.css')), ('/*KIT_ICONS*/', lire('refonte/ui/atlas-icons.js')),
+                 ('/*KIT_MENU*/', lire('refonte/ui/atlas-menu.js')), ('<!--IMAGES-->', table_images()), ('<!--AVIS-->', avis())):
+        h = h.replace(m, v)
+    return h
+SOURCES = [(dst, lire(src)) for k, (src, dst, url) in PAGES.items()] + [(dst, annexe(src)) for src, dst in ANNEXES]
+for dst, h in SOURCES:
     depth = dst.count('/'); up = '../' * depth
     manq = []
     for k2, (_, d2, u2) in PAGES.items():
         n = h.count(u2)
         if n == 0: manq.append(k2)
         h = h.replace(u2, os.path.relpath(S + '/' + d2, os.path.dirname(S + '/' + dst)))
+    h = re.sub(r'"@site/([^"]+)"', lambda m: '"' + up + m.group(1) + '"', h)   # liens vers les pages annexes (ATLAS_LINKS)
     for a in ASSETS:
         h = re.sub(r'(["\'])' + re.escape(a) + r'\1', lambda m: m.group(1) + up + 'assets/' + a + m.group(1), h)
     n_gf = len(GF.findall(h)); h = GF.sub('', h, count=0)
@@ -64,6 +91,8 @@ for k, (src, dst, url) in PAGES.items():
     os.makedirs(os.path.dirname(S + '/' + dst), exist_ok=True)
     open(S + '/' + dst, 'w', encoding='utf-8').write(head + h + '\n</html>\n')
     bilan.append(f"{dst:34s} {len(h)//1024:5d} Ko  liens absents: {','.join(manq) or '-'}  URL d'artefact restantes: {reste}  ressources externes restantes: {externes}")
+for pq in ('flag-icons', 'world-atlas'):   # avis de licence des données copiées dans les pages (drapeaux, contours)
+    shutil.copy(NM + '/' + pq + '/LICENSE', S + '/assets/lib/LICENCE-' + pq + '.txt')
 for pq, f in sorted(libs):   # d3-array, d3-geo, topojson-client (ISC) : version de node_modules (package-lock.json)
     shutil.copy(NM + '/' + pq + '/dist/' + f, S + '/assets/lib/' + f)
     shutil.copy(NM + '/' + pq + '/LICENSE', S + '/assets/lib/LICENCE-' + pq + '.txt')

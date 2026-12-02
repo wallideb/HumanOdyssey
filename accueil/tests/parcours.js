@@ -117,8 +117,8 @@ const BRUIT=/Failed to load resource/;   // ligne réseau du navigateur pour un 
   await pg.click('#seg button[data-value=complet]'); await pg.waitForTimeout(150);
   ok('G : choix « Complet » transmis aux cartes (mode=complet)',/mode=complet/.test(await pg.getAttribute('a.ac-carte[data-k=europe]','href')));
   await pg.click('.ak-brand'); await pg.waitForTimeout(400);
-  const menu=await pg.evaluate(()=>Array.from(document.querySelectorAll('.ak-menu__panel a[data-atlas]')).map(a=>a.dataset.atlas+'='+a.href));
-  ok('G : menu de l\'atlas : huit pages',menu.length===8&&Object.keys(attendu).every(k=>menu.some(m=>m.indexOf(k+'='+attendu[k])===0)),menu.length+' liens');
+  const menu=await pg.evaluate(()=>Array.from(document.querySelectorAll('.ak-menu__panel a[data-atlas]:not(.ak-menu__pied a)')).map(a=>a.dataset.atlas+'='+a.href));
+  ok('G : menu de l\'atlas : huit pages',menu.length===8&&(await pg.evaluate(()=>ATLAS_PAGES.map(p=>p[0]))).every(k=>menu.some(m=>m.indexOf(k+'='+attendu[k])===0)),menu.length+' liens');
   await pg.keyboard.press('Escape'); await pg.waitForTimeout(300);
   await pg.hover('a.ac-carte[data-k=afrique]'); await pg.waitForTimeout(1700); const g=await s.etat();
   await pg.mouse.move(g.cx,g.cy); await pg.waitForTimeout(200); await pg.mouse.down(); await pg.mouse.up(); await pg.waitForTimeout(200);
@@ -133,13 +133,13 @@ const BRUIT=/Failed to load resource/;   // ligne réseau du navigateur pour un 
  { const s=await ouvrir(b,'portable',{hash:'etape=5'}); const e=await s.etat();
   ok('H : #etape=5 ouvre l\'étape 5 sans lecture automatique',e.mode==='film'&&e.cur===4&&!e.playing&&(await s.pg.textContent('#cNum')).indexOf('Étape 5 / 15')===0);
   await s.pg.waitForTimeout(1500); ok('H : musique non lancée par un lien profond',(await s.etat()).son.pause); await fermer(s,'H1');
-  const s2=await ouvrir(b,'portable',{stock:{vu:{},'reprise.accueil':'etape=7'}});
+  // servi en http : la page est quittée puis rouverte (voir servir() dans outils.js)
+  const U=await require('./outils').servir(); const s2=await ouvrir(b,'portable',{stock:{vu:{},'reprise.accueil':'etape=7'},url:U});
   ok('H : reprise proposée sur l\'écran-titre',/Reprendre à l'étape 7/.test(await s2.pg.textContent('#bUn')));
   await s2.pg.click('#bUn'); await s2.pg.waitForTimeout(300); const e2=await s2.etat(); ok('H : reprise à l\'étape 7, en lecture',e2.cur===6&&e2.playing);
   await s2.pg.keyboard.press('End'); await s2.pg.waitForTimeout(200);
   const st=await s2.pg.evaluate(()=>JSON.parse(localStorage.getItem('atlas-progress'))); ok('H : film terminé : reprise effacée, film noté vu',st['accueil.film']===1&&!st['reprise.accueil']);
-  // laisser à Chromium le temps d'écrire le localStorage avant de quitter la page (sinon la page rouverte lit parfois l'ancienne valeur)
-  await s2.pg.waitForTimeout(600); await s2.pg.goto('about:blank'); await s2.pg.goto(require('./outils').PAGE); await s2.pg.waitForFunction(()=>!!window.__accueil); await s2.pg.waitForTimeout(500);
+  await s2.pg.goto('about:blank'); await s2.pg.goto(U); await s2.pg.waitForFunction(()=>!!window.__accueil); await s2.pg.waitForTimeout(500);
   ok('H : au retour, l\'écran-titre propose d\'abord les explorations',/Choisir une exploration/.test(await s2.pg.textContent('#bUn'))&&/Revoir le film/.test(await s2.pg.textContent('#bDeux')));
   await fermer(s2,'H2'); }
 

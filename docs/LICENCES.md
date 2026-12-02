@@ -50,3 +50,15 @@ sources est dans `docs/archives/PLAN-GITHUB-PAGES-2026-11-19.md`, section 7.
 - historical-basemaps : https://github.com/aourednik/historical-basemaps
 - Compatibilité CC BY-SA 4.0 → GPL-3.0 : https://creativecommons.org/2015/10/08/cc-by-sa-4-0-now-one-way-compatible-with-gplv3/ et https://creativecommons.org/compatible-licenses/
 - Liste des licences commentée par la FSF : https://www.gnu.org/licenses/license-list
+
+## État au 1er décembre 2026 (mise en place du dépôt)
+Fait, sur `dev` : `LICENSE` (GPL-3.0) et `LICENSE-TEXTES.md` ; page `credits.html` (source `pages/credits.html`, assemblée par
+`tools/build_site.py`) reliée depuis le pied du menu de l'atlas sur toutes les pages, et depuis le pied de l'accueil ; avis MIT de
+flag-icons et ISC de world-atlas, d3-geo, d3-array, topojson-client (page de crédits et `site/assets/lib/LICENCE-*.txt`) ; textes OFL
+des polices (`site/assets/polices/`) ; Glottolog : CC BY 4.0, vérifié sur https://glottolog.org/meta/cite (« Glottolog 5.4 edited by
+Hammarström, Harald & Forkel, Robert & Haspelmath, Martin & Bank, Sebastian is licensed under a Creative Commons Attribution 4.0
+International License » ; version utilisée par l'atlas non notée) ; tracés de historical-basemaps signalés comme modifiés ; outils de
+construction ; aide de Claude ; musique de l'accueil en CC BY-SA 4.0 (au lieu de « libre de droits »). Page `mentions-legales.html` :
+hébergeur (adresse vérifiée dans la déclaration de confidentialité de GitHub), absence de cookies, stockage local, adresse IP vue par
+GitHub Pages et par Wikimedia Commons pour les images.
+Reste : créditer la musique dans le film quand elle y sera utilisée ; recontrôle des licences des 211 images (DECISIONS, section 4).

@@ -1,0 +1,22 @@
+/* Pages annexes (crédits, mentions légales) : document simple sur les jetons du kit (thème clair ou sombre selon le système). */
+html{background:var(--ak-bg);color:var(--ak-ink)}
+body{margin:0;font:400 16px/1.6 var(--ak-f-body);background:var(--ak-bg);color:var(--ak-ink)}
+.pg-menu{position:sticky;top:0;z-index:20;padding:12px 16px;background:var(--ak-bg);border-bottom:1px solid var(--ak-line)}
+.pg{box-sizing:border-box;max-width:880px;margin:0 auto;padding:28px 16px 64px;overflow-wrap:anywhere}
+.pg h1{margin:.2em 0 .4em;font:400 clamp(30px,5vw,46px)/1.1 var(--ak-f-display)}
+.pg h2{margin:2em 0 .5em;font:400 clamp(21px,3vw,27px)/1.2 var(--ak-f-display);scroll-margin-top:84px}
+.pg a{color:var(--ak-gold-ink);text-underline-offset:3px}
+.pg code{font:500 .88em var(--ak-f-mono)}
+.pg-lead{font-size:17.5px;color:var(--ak-muted)}
+.pg-sommaire{display:flex;flex-wrap:wrap;gap:6px 14px;margin:18px 0 0;padding:12px 0;border-top:1px solid var(--ak-line);border-bottom:1px solid var(--ak-line);font-size:14.5px}
+.pg ul{padding-left:1.2em}.pg li{margin:.35em 0}
+.pg-t{width:100%;border-collapse:collapse;font-size:14.5px;line-height:1.45}
+.pg-t th,.pg-t td{text-align:left;vertical-align:top;padding:8px 10px 8px 0;border-bottom:1px solid var(--ak-line)}
+.pg-t th{font:500 12px var(--ak-f-mono);letter-spacing:.06em;text-transform:uppercase;color:var(--ak-muted)}
+.pg-imgs{max-height:none}
+.pg-imgs td:first-child{white-space:nowrap;color:var(--ak-muted)}
+.pg details{margin:10px 0;border:1px solid var(--ak-line);border-radius:10px;padding:8px 12px}
+.pg summary{cursor:pointer;font-weight:500}
+.pg pre{white-space:pre-wrap;font:500 12.5px/1.5 var(--ak-f-mono);color:var(--ak-muted);margin:8px 0 0}
+.pg-pied{margin-top:3em;padding-top:12px;border-top:1px solid var(--ak-line);font-size:14.5px}
+@media (max-width:600px){.pg-t thead{display:none}.pg-t tr{display:block;padding:8px 0;border-bottom:1px solid var(--ak-line)}.pg-t td{display:block;border:0;padding:2px 0}.pg-imgs td:first-child{white-space:normal}}

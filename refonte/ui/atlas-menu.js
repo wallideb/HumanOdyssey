@@ -19,7 +19,10 @@ const ATLAS_LINKS={
  europe:"https://claude.ai/artifact/CCHqnLD3sKnrQtTZcsPNE3",
  amnord:"https://claude.ai/artifact/DoiAGtp3H3u6Hof9GX22oj",
  amsud:"https://claude.ai/artifact/Mu3Lo1ydZZ2ZeGQKLF84AK",
- oceanie:"https://claude.ai/artifact/DpAzkgXb9Zzs41vGkLNpNR"
+ oceanie:"https://claude.ai/artifact/DpAzkgXb9Zzs41vGkLNpNR",
+ /* pages annexes du site : « @site/ » est remplacé par un chemin relatif par tools/build_site.py */
+ credits:"@site/credits.html",
+ mentions:"@site/mentions-legales.html"
 };
 /* Vrai = navigation dans le même onglet, avec fondu de sortie (site final). Faux = nouvel onglet (artefacts). */
 var ATLAS_SAME_TAB=window.ATLAS_SAME_TAB===true;
@@ -123,7 +126,9 @@ function atlasMenu(opt){
  }
  function refresh(){
   panel.innerHTML='<p class="ak-label">Films</p>'+ATLAS_PAGES.slice(0,2).map(p=>item(p,false)).join("")
-   +'<p class="ak-label">Cartes <span>de l\'an 1000 à aujourd\'hui</span></p><div class="ak-menu__grid">'+ATLAS_PAGES.slice(2).map(p=>item(p,true)).join("")+'</div>';
+   +'<p class="ak-label">Cartes <span>de l\'an 1000 à aujourd\'hui</span></p><div class="ak-menu__grid">'+ATLAS_PAGES.slice(2).map(p=>item(p,true)).join("")+'</div>'
+   +'<div class="ak-menu__pied"><a data-atlas="credits"'+(page==="credits"?' aria-current="page"':'')+'>Crédits et licences</a><a data-atlas="mentions"'+(page==="mentions"?' aria-current="page"':'')+'>Mentions légales</a>'
+   +'<a href="https://github.com/wallideb/HumanOdyssey" target="_blank" rel="noopener">Code source</a></div>';
   atlasLinks(panel);
  }
  const cibles=()=>[btn].concat([].slice.call(panel.querySelectorAll("a")));

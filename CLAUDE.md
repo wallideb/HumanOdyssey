@@ -9,8 +9,9 @@ Site statique, en français, publié sur GitHub Pages :
 - **accueil** : le peuplement de la Terre (`accueil/`) → `site/index.html` ;
 - **six cartes interactives « Royaumes et empires »**, de l'an 1000 à 2026 : Asie, Afrique, Europe, Amérique du Nord, Amérique du Sud, Océanie → `site/cartes/*.html` ;
 - **film** « Le monde antique, de l'écriture à 476 » (`antiquite/`) → `site/films/antiquite.html`.
-Chaque page est un fichier HTML autonome (données et code intégrés). Seules ressources externes : Google Fonts, trois bibliothèques
-jsDelivr (accueil et film), et les images des événements servies par Wikimedia Commons.
+Chaque page est un fichier HTML autonome (données et code intégrés). Dans `site/`, polices et bibliothèques sont copiées dans
+`assets/` par `tools/build_site.py` ; seule ressource externe : les images des événements servies par Wikimedia Commons.
+Pages annexes : `credits.html` et `mentions-legales.html` (source `pages/`).
 
 ## Règles de travail (demandes permanentes de l'utilisateur)
 1. Répondre en français. Explications complètes et pédagogiques, mais aller au plus efficace ; économiser les jetons.
@@ -41,6 +42,7 @@ jsDelivr (accueil et film), et les images des événements servies par Wikimedia
 | `refonte/globe/` | Texture et module de la Terre (accueil, film) |
 | `refonte/tests/`, `tools/` | Tests et outils (voir plus bas) ; `tools/ponctuels/` : scripts de mise au point anciens, non adaptés au dépôt |
 | `relecture/`, `arbitrages/`, `corrections/` | Suivi éditorial : décisions de l'utilisateur, lignes à relire |
+| `pages/` | Pages annexes du site : `credits.html`, `mentions-legales.html` (fragments + `pages.css`, assemblés par `tools/build_site.py`, qui y insère le kit, la liste des images et les avis de licence) |
 | `site/` | Site assemblé (produit par `tools/build_site.py`, non versionné si le déploiement passe par une action) |
 | `docs/` | Journal, migration, reste à faire, archives |
 

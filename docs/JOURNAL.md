@@ -288,3 +288,31 @@ Réponses : D1 garder, D2 garder, D3 autochtone + « indiquer la tutelle des USA
   local sur un dépôt nu (dev, main, dev) : les deux versions coexistent. Réglage Pages → branche `gh-pages` à faire par l'utilisateur
   (API Pages inaccessible depuis la session). Issues activées (vérifié).
 
+
+## 1er décembre 2026 (suite) — tâches « avant main » sur dev
+- **Titre** « Human Odyssey — Atlas des histoires humaines » : `<title>` et titre de l'accueil (sous-titre « Atlas des histoires
+  humaines »), bouton du menu, étiquette du film, en-tête des signalements. Téléphone : nom sur deux lignes sous 440 px (sinon le
+  bouton de thème sortait de l'écran ; mesuré à 360, 390, 414 px).
+- **Polices et bibliothèques en local** (`tools/build_site.py`) : @fontsource (OFL, latin + latin-ext) et d3/topojson depuis
+  node_modules (ISC), textes de licence joints ; aucune requête vers Google Fonts ni jsDelivr (contrôlé en bloquant le réseau).
+- **Signalement** : fenêtre commune aux huit pages dans le kit (`atlasSignaler`, couleurs prises à l'endroit d'où elle s'ouvre) ;
+  drapeau ajouté au carton d'étape de l'accueil et à la barre d'outils du film ; `test_signal.js` : 28 drapeaux.
+- **Deux défauts connus corrigés et reproduits avant/après** (version en ligne contre version locale) : « Ce qui change » restait
+  affiché si le pointeur était dessus à l'expiration (survol simulé : `:hover` ne répond pas dans Chromium sans affichage) ; infobulle
+  de survol pendant un carton (9 positions sur 16 avant, 0 après). Étapes ajoutées à `tools/ux_scenarios.js` (bureau).
+- **Test de l'accueil H** (« au retour, l'écran-titre propose les explorations ») : échec intermittent dû à l'environnement de test,
+  pas à l'accueil. Dans Chromium sans affichage, le localStorage des pages file:// est parfois perdu entre deux documents (le marqueur
+  du test disparaissait et la reprise était re-semée ; 2 retours sur 10 affichaient même « Commencer »). Une première explication
+  (écriture différée, attente de 600 ms) était fausse. Corrigé : l'étape est servie en http (`servir()` dans `accueil/tests/outils.js`),
+  10 réussites sur 10 en http contre 1 à 2 échecs sur 10 en file://.
+- **Menu commun** : pied « Crédits et licences · Mentions légales · Code source ». C'est un `div` : dans les cartes,
+  `header.top p{display:none}` (carte.css, téléphone) masque tous les paragraphes du menu, y compris, déjà avant, les intitulés
+  « Films » et « Cartes ». Tests des cartes et de l'accueil : comptage des liens limité aux huit pages.
+- **Audit Europe bureau** : 84 signalements « texte tronqué » (étiquettes d'ère abrégées) et « recouvert » (repères de frise serrés),
+  identiques sans les polices : non liés à ces changements, à revoir lors de la relecture visuelle.
+- **Crédits et mentions légales** : pages `credits.html` et `mentions-legales.html` (voir `docs/LICENCES.md`, état au 1er décembre),
+  reliées depuis le pied du menu. `LICENSE-TEXTES.md`. Faits vérifiés en ligne : licence de Glottolog, adresse de GitHub, Inc.,
+  journalisation des adresses IP par GitHub Pages.
+- Réseau de l'environnement : ajout de wallideb.github.io, commons/upload.wikimedia.org, glottolog.org, docs.github.com,
+  fr/en.wikipedia.org (accord de l'utilisateur à chaque fois).
+- Retours de l'utilisateur sur l'accueil et le film : `docs/A_FAIRE.md`, section 5.

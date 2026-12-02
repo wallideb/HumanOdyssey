@@ -268,3 +268,7 @@ html:not(.ak-noveil)::before{content:"";position:fixed;z-index:9999;inset:0;back
 .ak-sig a.ak-btn{text-decoration:none}
 .ak-sig #sigst{font-size:13.5px;color:var(--ak-muted)}
 .ak-sig .signote{font-size:12.5px;line-height:1.4;color:var(--ak-muted);margin:12px 0 0}
+/* pied du menu de l'atlas : crédits, mentions légales, code source */
+.ak-menu__pied{display:flex;flex-wrap:wrap;gap:4px 16px;margin:14px 0 0;padding-top:12px;border-top:1px solid var(--ak-line);font-size:13.5px}
+.ak-menu__pied a{color:var(--ak-muted);text-decoration:underline;text-decoration-color:var(--ak-line);text-underline-offset:3px}
+.ak-menu__pied a:hover,.ak-menu__pied a[aria-current]{color:var(--ak-ink)}

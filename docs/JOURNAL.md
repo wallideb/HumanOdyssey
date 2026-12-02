@@ -316,3 +316,21 @@ Réponses : D1 garder, D2 garder, D3 autochtone + « indiquer la tutelle des USA
 - Réseau de l'environnement : ajout de wallideb.github.io, commons/upload.wikimedia.org, glottolog.org, docs.github.com,
   fr/en.wikipedia.org (accord de l'utilisateur à chaque fois).
 - Retours de l'utilisateur sur l'accueil et le film : `docs/A_FAIRE.md`, section 5.
+
+## 2 décembre 2026 — relecture visuelle complète sur la version dev en ligne
+Audit par clics réels (`AUDIT_BASE=https://wallideb.github.io/HumanOdyssey/dev/`), 8 pages × bureau et téléphone, planches regardées.
+- **Afrique** (45 + 43 étapes) : nombres coupés en fin de ligne (« 3 millions – 50 / 000 ans ») → corrigé partout (`atlasInsecables`).
+- **Asie** (41 + 39) : fiche de Jérusalem « Capitale actuelle : Israël » sans la précision « statut contesté » de la fiche du pays →
+  la précision de statut (statut, contesté, revendiqué, contrôlé) est désormais reprise dans les bulles de lieux (`gloss_engine.js`).
+- **Amérique du Nord** (45 + 43) : grande date de l'introduction rognée et coupée sur trois lignes → plus étroite, équilibrée, masquée
+  si elle chevauche le menu ou la recherche ; étiquette d'ère qui passait sous le menu entre 821 et 1180 px → largeur bornée, nom de
+  la carte retiré du bouton de menu à ces largeurs ; étiquette d'événement (« 1838 · La Piste des larmes ») sous « Antilles ⤢
+  agrandir » → les étiquettes de flèches évitent les encadrés (reproduit en ligne : 2 chevauchements, 0 après).
+- **Amérique du Sud** (45 + 43) : étiquette d'ère rognée (même correctif) ; téléphone, « Deux mondes » : repères dessinés sur les
+  étiquettes « Nations autochtones / Empires et États coloniaux » → étiquettes au-dessus (z-index 4).
+- **Europe, Océanie, accueil, film** : déjà relus avant la remise ; rien de nouveau hors les nombres coupés. Reste non corrigé :
+  Océanie, l'étiquette « Hawaï ⤢ agrandir » passe parfois sous la barre de recherche.
+- Signalements automatiques restants, non bloquants à l'œil : étiquettes d'ère abrégées et repères serrés de la frise (attendus).
+- **Images Wikimedia en conditions réelles : non vérifiables depuis la session.** Le navigateur automatisé reçoit une erreur 429
+  « We suspect this request is automated » de Wikimedia (vu en ouvrant l'image comme page), que Chromium bloque ensuite (ORB). Le
+  contrôle en vrai doit être fait par l'utilisateur dans son navigateur.

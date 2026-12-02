@@ -390,7 +390,7 @@ body.intro footer.timebar{opacity:.4}
 body.mode-complet .evcard .evkind{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 /* le résumé d'ère est déjà dans le volet d'accueil : pas de doublon en bandeau quand il est visible */
 @media (min-width:821px){.stage:has(#panel:not(.shut) .eraP) .toast[data-k^="era"]{display:none}}
-body .tw .lab{z-index:3}
+body .tw .lab{z-index:4} /* au-dessus des repères (z 3, placés après dans le DOM) ; pointer-events:none : les repères restent cliquables */
 .m2finp .ak-link{grid-template-columns:52px 1fr}.m2finp .ak-link__state{grid-column:2;justify-self:start}
 .tip{z-index:9}
 /* lecture : le flou est coupé, les verres deviennent pleins pour rester lisibles au-dessus de la carte */

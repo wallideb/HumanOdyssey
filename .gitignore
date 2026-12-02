@@ -18,6 +18,8 @@ __pycache__/
 /accueil/terre_*.jpg
 /accueil/peuplement-musique.mp3
 /antiquite/build/terre_*.jpg
+/antiquite/peuplement-musique.mp3
+/antiquite/build/peuplement-musique.mp3
 /refonte/signal-*.png
 refonte/vivant/
 refonte/audit/

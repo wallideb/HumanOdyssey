@@ -59,5 +59,5 @@ import shutil
 for _src, _dst in (('refonte/globe/terre_4096.jpg', 'terre_4096.jpg'), ('refonte/globe/terre_8192.jpg', 'terre_8192.jpg'),
                    ('antiquite/musique/Peuplement-musique-4min.mp3', 'peuplement-musique.mp3')):
     _a, _b = os.path.join(RACINE, _src), os.path.join(ICI, _dst)
-    if os.path.exists(_a) and not os.path.exists(_b):
+    if os.path.exists(_a) and (not os.path.exists(_b) or os.path.getsize(_a) != os.path.getsize(_b)):
         shutil.copyfile(_a, _b)

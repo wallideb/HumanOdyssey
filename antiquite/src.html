@@ -483,6 +483,22 @@ function chime(){ if(!sndOn||!AC) return; const t=AC.currentTime, f0=[880,987.8,
  for(const [m,a,d] of [[1,1,2.4],[2.76,.32,.9],[5.4,.12,.4]]){ const o=AC.createOscillator(), gn=AC.createGain(); o.type="sine"; o.frequency.value=f0*m;
   gn.gain.setValueAtTime(0,t); gn.gain.linearRampToValueAtTime(a,t+.006); gn.gain.exponentialRampToValueAtTime(.0001,t+d); o.connect(gn); gn.connect(out); o.start(t); o.stop(t+d+.05); }
  const e=AC.createOscillator(), eg=AC.createGain(); e.type="sine"; e.frequency.value=f0*1.5; eg.gain.setValueAtTime(0,t+.12); eg.gain.linearRampToValueAtTime(.35,t+.13); eg.gain.exponentialRampToValueAtTime(.0001,t+1.6); e.connect(eg); eg.connect(out); e.start(t+.12); e.stop(t+1.7); }
+/* ---------- musique (demande de l'utilisateur, décembre 2026) : la même que l'accueil, au même niveau (CONFIG.volume de l'accueil :
+   0,3, fichier normalisé à −18 LUFS). Pendant les retours en arrière, la musique s'interrompt et un tic-tac d'horloge marque la remontée
+   du temps. Coupée avec le bouton son (M), en pause, et quand l'onglet est masqué. ---------- */
+const MUS={src:"peuplement-musique.mp3",vol:.3,a:null,g:0,mort:false,tic:0,cote:0};
+function musInit(){ if(MUS.a||MUS.mort) return; try{ const a=new Audio(); a.preload="auto"; a.loop=true; a.volume=0; a.addEventListener("error",()=>{ MUS.mort=true; MUS.a=null; }); a.src=MUS.src; MUS.a=a; }catch(e){ MUS.mort=true; } }
+function tictac(){ if(!AC) return; const t=AC.currentTime, f=MUS.cote++%2?1650:2200; // « tic » aigu, « tac » plus grave : clic bref filtré
+ const n=AC.createBufferSource(), b=AC.createBuffer(1,Math.floor(AC.sampleRate*.03),AC.sampleRate), d=b.getChannelData(0);
+ for(let i=0;i<d.length;i++) d[i]=(Math.random()*2-1)*Math.exp(-i/(AC.sampleRate*.004)); n.buffer=b;
+ const bp=AC.createBiquadFilter(); bp.type="bandpass"; bp.frequency.value=f; bp.Q.value=6; const gn=AC.createGain(); gn.gain.value=.5;
+ n.connect(bp); bp.connect(gn); gn.connect(AC.destination); n.start(t); }
+function musTick(dt,st){ const actif=sndOn&&playing&&mode==="film"&&!document.hidden, recul=actif&&st&&st.rewind;
+ if(actif) musInit(); const a=MUS.a;
+ if(a){ const cible=actif&&!recul?1:0; MUS.g=clamp(MUS.g+(cible>MUS.g?dt/1.8:-dt/.35),0,1); const v=clamp(MUS.vol*MUS.g,0,1); if(Math.abs(a.volume-v)>.004) a.volume=v;
+  if(cible&&a.paused){ const p=a.play(); if(p&&p.catch) p.catch(()=>{}); } else if(!cible&&MUS.g===0&&!a.paused) a.pause(); }
+ if(recul){ MUS.tic-=dt; if(MUS.tic<=0){ tictac(); MUS.tic=.5; } } else MUS.tic=0; }
+document.addEventListener("visibilitychange",()=>{ if(document.hidden&&MUS.a&&!MUS.a.paused){ MUS.g=0; MUS.a.volume=0; MUS.a.pause(); } });
 const mem={get(k){ try{ return atlasProgress.get(k); }catch(e){ return null; } }, set(k,v){ try{ atlasProgress.set(k,v); }catch(e){} }};
 const mmss=s=>{ s=Math.max(0,Math.floor(s)); return Math.floor(s/60)+":"+String(s%60).padStart(2,"0"); };
 const repos=akIdle(stage,3000);
@@ -557,6 +573,7 @@ function frame(now){
  else if(playing){ advance(dt*speed);
   if(off.dl||off.dp||off.dz!==1){ const k=Math.exp(-dt*5); off.dl*=k; off.dp*=k; off.dz=1+(off.dz-1)*k; if(Math.abs(off.dl)+Math.abs(off.dp)<.02&&Math.abs(off.dz-1)<.002) off={dl:0,dp:0,dz:1}; }
   dirty=true; }
+ try{ musTick(dt,(playing&&mode==="film")?stateAt(g):null); }catch(e){}
  if(!dirty) return; dirty=false; render(); frames++;
 }
 
@@ -683,7 +700,7 @@ addEventListener("hashchange",()=>{ const t=fromHash(); if(t!=null){ pend=t; } }
 if(document.fonts&&document.fonts.ready) document.fonts.ready.then(()=>{ fit(); });
 render(); dirty=false; requestAnimationFrame(frame);
 window.__film={PLANS,TOTAL,ACTSEG,SPARK,LOG,images:FILM_IMAGES,terre,seek,play,pause,begin,toggle,stateAt,timeOfYear,
- state:()=>stateAt(g), g:()=>g, mode:()=>mode, playing:()=>playing, frames:()=>frames,
+ state:()=>stateAt(g), g:()=>g, musique:()=>({charge:!!MUS.a,mort:MUS.mort,joue:!!MUS.a&&!MUS.a.paused,volume:MUS.a?+MUS.a.volume.toFixed(3):0,tics:MUS.cote}), mode:()=>mode, playing:()=>playing, frames:()=>frames,
  locate:n=>{ const V=VIEW, P=V.tflat>=.5?flat:ortho; P.rotate(V.rot).scale(V.Rz).translate([V.cx,V.cy]); for(const [R] of V.act) if(ENTS[R.e].n.includes(n)) return P(anchor(R)); for(const [C] of V.cul) if(C.n.includes(n)) return P(C.ll); return null; },
  advance:d=>{ if(mode==="film"){ advance(d); render(); dirty=false; } }, speed:()=>speed, view:()=>VIEW};
 })();

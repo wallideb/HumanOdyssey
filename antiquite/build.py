@@ -33,3 +33,7 @@ for _n in ('terre_4096.jpg', 'terre_8192.jpg'):
     for _d in ('.', 'build'):
         if os.path.exists(R + 'globe/' + _n) and not os.path.exists(os.path.join(_d, _n)):
             shutil.copyfile(R + 'globe/' + _n, os.path.join(_d, _n))
+# musique (la même que l'accueil) : recopiée quand elle manque ou a changé
+for _d in ('.', 'build'):
+    _a, _b = 'musique/Peuplement-musique-4min.mp3', os.path.join(_d, 'peuplement-musique.mp3')
+    if os.path.exists(_a) and (not os.path.exists(_b) or os.path.getsize(_a) != os.path.getsize(_b)): shutil.copyfile(_a, _b)

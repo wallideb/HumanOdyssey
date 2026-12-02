@@ -1,0 +1,788 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<script>window.ATLAS_SAME_TAB=true</script>
+<title>Crédits et licences — Human Odyssey</title>
+<meta name="description" content="Sources, données, outils, polices, images et licences de Human Odyssey — Atlas des histoires humaines.">
+
+<link rel="stylesheet" href="assets/polices/polices.css">
+<style>
+/* Atlas des histoires humaines — kit « L'observatoire » : jetons --ak-*, composants .ak-*. Voir README.md */
+
+/* Jetons */
+:root,[data-theme="light"]{--ak-space:#05070d;--ak-space-2:#0b1220;--ak-sea:#0c2f52;--ak-red:#d0553f;--ak-tw-a:#b98a5a;--ak-tw-b:#6f8698;--ak-tw-x:#d0553f;--ak-bg:#f1eee4;--ak-panel:#fbfaf6;--ak-ink:#1b2124;--ak-muted:#5a6467;--ak-line:#d6d3c8;--ak-gold:#b87a05;--ak-gold-2:#8f5d00;--ak-gold-ink:#855600;--ak-red-ink:#ad3b27;--ak-pri:#e9b43c;--ak-pri-2:#f2c458;--ak-on-pri:#1d1705;--ak-glass:rgba(251,250,246,.86);--ak-glass-2:rgba(251,250,246,.95);--ak-veil:rgba(241,238,228,.78);--ak-chip:rgba(27,33,36,.06);--ak-hover:rgba(27,33,36,.11);--ak-tip:#1b2124;--ak-shadow:0 1px 2px rgba(46,38,20,.08),0 14px 44px -10px rgba(46,38,20,.28);--ak-f-display:"Young Serif",Georgia,"Times New Roman",serif;--ak-f-body:"Instrument Sans",system-ui,-apple-system,"Segoe UI",sans-serif;--ak-f-mono:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;--ak-ease:cubic-bezier(.2,.8,.2,1);--ak-t:.24s;--ak-r:14px}
+[data-theme="light"]{color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--ak-bg:#05070d;--ak-panel:#0b1220;--ak-ink:#f2ead6;--ak-muted:rgba(242,234,214,.66);--ak-line:rgba(242,234,214,.14);--ak-gold:#ffd36b;--ak-gold-2:#c98a06;--ak-gold-ink:#ffd36b;--ak-red-ink:#ec7c66;--ak-pri:#ffd36b;--ak-pri-2:#ffe08f;--ak-glass:rgba(11,18,32,.62);--ak-glass-2:rgba(11,18,32,.86);--ak-veil:rgba(5,7,13,.62);--ak-chip:rgba(242,234,214,.07);--ak-hover:rgba(242,234,214,.14);--ak-tip:#1d2942;--ak-shadow:inset 0 1px 0 rgba(255,255,255,.05),0 20px 54px -12px rgba(0,0,0,.7);color-scheme:dark}}
+[data-theme="dark"],.ak-scene{--ak-bg:#05070d;--ak-panel:#0b1220;--ak-ink:#f2ead6;--ak-muted:rgba(242,234,214,.66);--ak-line:rgba(242,234,214,.14);--ak-gold:#ffd36b;--ak-gold-2:#c98a06;--ak-gold-ink:#ffd36b;--ak-red-ink:#ec7c66;--ak-pri:#ffd36b;--ak-pri-2:#ffe08f;--ak-glass:rgba(11,18,32,.62);--ak-glass-2:rgba(11,18,32,.86);--ak-veil:rgba(5,7,13,.62);--ak-chip:rgba(242,234,214,.07);--ak-hover:rgba(242,234,214,.14);--ak-tip:#1d2942;--ak-shadow:inset 0 1px 0 rgba(255,255,255,.05),0 20px 54px -12px rgba(0,0,0,.7);color-scheme:dark}
+
+/* Socle et typographie */
+[class*="ak-"],[class*="ak-"]::before,[class*="ak-"]::after{box-sizing:border-box}
+.ak,.ak-scene{font:15px/1.5 var(--ak-f-body);color:var(--ak-ink);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+.ak-scene{background:var(--ak-space)}
+.ak-stage{position:relative;height:100dvh;overflow:hidden;background:var(--ak-bg)}
+.ak-display{margin:0;font:400 clamp(38px,7vw,88px)/1 var(--ak-f-display);letter-spacing:-.012em;text-wrap:balance}
+.ak-h{margin:0;font:400 22px/1.2 var(--ak-f-display);text-wrap:balance}
+.ak-lead{margin:0;font-size:17px;line-height:1.55;text-wrap:pretty}
+.ak-label,.ak-card__date,.ak-facts dt,.ak-clock__era{font:500 12.5px/1.3 var(--ak-f-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--ak-muted)}
+.ak-label{margin:0}
+.ak-label span{margin-left:8px;font:400 13px var(--ak-f-body);letter-spacing:0;text-transform:none}
+.ak-num{font-variant-numeric:tabular-nums lining-nums}
+.ak-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.ak-ic{flex:none;display:block}
+.ak-scroll{overflow:auto;scrollbar-width:thin;scrollbar-color:var(--ak-line) transparent;overscroll-behavior:contain}
+.ak-scroll::-webkit-scrollbar{width:8px;height:8px}
+.ak-scroll::-webkit-scrollbar-thumb{background:var(--ak-line);border-radius:8px;border:2px solid transparent;background-clip:padding-box}
+.ak-scroll::-webkit-scrollbar-thumb:hover{background-color:var(--ak-muted)}
+:is([class*="ak-"],.ak-seg button,.ak-frise__segs button):focus-visible{outline:2px solid var(--ak-gold);outline-offset:2px}
+
+/* Panneau de verre */
+.ak-glass{background:var(--ak-glass);-webkit-backdrop-filter:blur(14px) saturate(1.2);backdrop-filter:blur(14px) saturate(1.2);border:1px solid var(--ak-line);border-radius:var(--ak-r);box-shadow:var(--ak-shadow);color:var(--ak-ink)}
+.ak-glass--strong{background:var(--ak-glass-2)}
+
+/* Bouton */
+.ak-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:40px;margin:0;padding:0 16px;border:1px solid var(--ak-line);border-radius:10px;background:var(--ak-chip);color:var(--ak-ink);font:500 14px/1.2 var(--ak-f-body);text-decoration:none;white-space:nowrap;cursor:pointer;user-select:none;transition:background-color .18s,border-color .18s,color .18s,transform .18s var(--ak-ease)}
+.ak-btn:hover{background:var(--ak-hover)}
+.ak-btn:active{transform:scale(.97)}
+.ak-btn:disabled,.ak-btn[aria-disabled="true"]{opacity:.42;pointer-events:none}
+.ak-btn--pri{background:var(--ak-pri);border-color:transparent;color:var(--ak-on-pri);font-weight:600}
+.ak-btn--pri:hover{background:var(--ak-pri-2)}
+.ak-btn--ghost{background:transparent;border-color:transparent}
+.ak-btn--icon{width:40px;padding:0}
+.ak-btn--round{border-radius:50%}
+.ak-btn--lg{min-height:48px;padding:0 22px;font-size:15.5px;border-radius:12px}
+.ak-btn--lg.ak-btn--icon{width:48px;padding:0}
+.ak-btn[aria-pressed="true"]{border-color:var(--ak-gold);color:var(--ak-gold-ink);background:var(--ak-chip)}
+
+/* Puce */
+.ak-chip{position:relative;display:inline-flex;align-items:center;gap:7px;min-height:30px;margin:0;padding:0 11px;border:1px solid transparent;border-radius:99px;background:var(--ak-chip);color:var(--ak-ink);font:500 13px/1.2 var(--ak-f-body);text-decoration:none;white-space:nowrap}
+.ak-chip>i{width:9px;height:9px;border-radius:50%;background:var(--c,var(--ak-gold));flex:none}
+.ak-chip--a{--c:var(--ak-tw-a)}.ak-chip--b{--c:var(--ak-tw-b)}.ak-chip--x{--c:var(--ak-tw-x)}
+:is(button,a).ak-chip{cursor:pointer;transition:background-color .18s,border-color .18s}
+:is(button,a).ak-chip::before{content:"";position:absolute;inset:-6px -2px}
+:is(button,a).ak-chip:hover{background:var(--ak-hover)}
+.ak-btn.ak-glass,.ak-chip.ak-glass,.ak-seg.ak-glass{background:var(--ak-glass-2)}
+.ak-chip.is-on,.ak-chip[aria-pressed="true"]{border-color:var(--ak-gold);color:var(--ak-gold-ink)}
+
+/* Bascule segmentée (Essentiel / Complet) */
+.ak-seg{position:relative;display:inline-grid;grid-auto-flow:column;grid-auto-columns:1fr;padding:3px;border:1px solid var(--ak-line);border-radius:12px;background:var(--ak-chip)}
+.ak-seg button{position:relative;z-index:1;display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:34px;margin:0;padding:0 14px;border:0;border-radius:9px;background:none;color:var(--ak-muted);font:500 14px/1.2 var(--ak-f-body);white-space:nowrap;cursor:pointer;transition:color .18s,background-color .18s}
+.ak-seg button::after{content:"";position:absolute;inset:-4px 0}
+.ak-seg button:hover{color:var(--ak-ink)}
+.ak-seg button[aria-checked="true"]{color:var(--ak-ink);background:var(--ak-panel);box-shadow:0 1px 3px rgba(0,0,0,.18),0 0 0 1px var(--ak-line)}
+.ak-seg button[aria-checked="true"] .ak-ic{color:var(--ak-gold-ink)}
+
+/* Interrupteur */
+.ak-switch{position:relative;display:flex;align-items:center;gap:11px;min-height:40px;font:400 14.5px/1.3 var(--ak-f-body);color:var(--ak-ink);cursor:pointer}
+.ak-switch input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.ak-switch i{position:relative;flex:none;width:38px;height:22px;border-radius:22px;background:var(--ak-hover);box-shadow:inset 0 0 0 1px var(--ak-line);transition:background-color var(--ak-t)}
+.ak-switch i::after{content:"";position:absolute;left:3px;top:3px;width:16px;height:16px;border-radius:50%;background:var(--ak-muted);transition:transform var(--ak-t) var(--ak-ease),background-color var(--ak-t)}
+.ak-switch input:checked+i{background:var(--ak-pri);box-shadow:none}
+.ak-switch input:checked+i::after{transform:translateX(16px);background:var(--ak-on-pri)}
+.ak-switch input:focus-visible+i{outline:2px solid var(--ak-gold);outline-offset:2px}
+.ak-switch small{margin-left:auto;color:var(--ak-muted);font-size:13px}
+
+/* Carte de fonctionnalité (centre d'exploration) */
+.ak-features{display:grid;grid-template-columns:repeat(auto-fill,minmax(232px,1fr));gap:10px}
+.ak-feature{position:relative;display:grid;grid-template-columns:42px 1fr;gap:3px 13px;align-content:start;width:100%;min-height:92px;margin:0;padding:13px 14px 13px 13px;border:1px solid var(--ak-line);border-radius:var(--ak-r);background:var(--ak-chip);color:var(--ak-ink);font:inherit;text-align:left;text-decoration:none;cursor:pointer;transition:background-color .18s,border-color .18s,transform .18s var(--ak-ease)}
+.ak-feature:hover{background:var(--ak-hover)}
+.ak-feature:active{transform:scale(.985)}
+.ak-feature__ic{grid-row:1/4;display:grid;place-items:center;width:42px;height:42px;border-radius:11px;background:var(--ak-chip);box-shadow:inset 0 0 0 1px var(--ak-line);color:var(--ak-ink);transition:background-color var(--ak-t),color var(--ak-t)}
+.ak-feature__name{font:400 16.5px/1.25 var(--ak-f-display);padding-right:54px}
+.ak-feature__text{font:400 13.5px/1.4 var(--ak-f-body);color:var(--ak-muted)}
+.ak-feature__state{position:absolute;right:13px;top:14px;display:inline-flex;align-items:center;gap:5px;font:500 12.5px/1.3 var(--ak-f-body);color:var(--ak-muted)}
+.ak-feature[aria-pressed="true"]{border-color:var(--ak-gold)}
+.ak-feature[aria-pressed="true"] .ak-feature__ic{background:var(--ak-pri);box-shadow:none;color:var(--ak-on-pri)}
+.ak-feature[aria-pressed="true"] .ak-feature__state{color:var(--ak-gold-ink)}
+.ak-feature[aria-pressed="true"] .ak-feature__state::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--ak-gold)}
+
+/* Carton d'événement */
+.ak-card{position:relative;display:flex;flex-direction:column;width:min(400px,100%);max-height:100%;overflow:hidden}
+.ak-card__img{position:relative;flex:none;margin:0;background:var(--ak-space-2)}
+.ak-card__img img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover}
+.ak-card__img figcaption{padding:6px 18px 0;background:var(--ak-glass-2);font:400 12.5px/1.4 var(--ak-f-body);color:var(--ak-muted)}
+.ak-card__img figcaption a{color:inherit;text-underline-offset:2px}
+.ak-card__body{padding:15px 18px 16px;min-height:0}
+.ak-card__date{display:flex;align-items:center;gap:8px;margin:0 0 5px;color:var(--ak-gold-ink)}
+.ak-card__date::before{content:"";width:7px;height:7px;background:var(--ak-gold);transform:rotate(45deg);flex:none}
+.ak-card__title{margin:0 0 8px;font:400 22px/1.18 var(--ak-f-display);text-wrap:balance}
+.ak-card__text{margin:0 0 14px;font-size:15px;line-height:1.55;text-wrap:pretty}
+.ak-card__actions{display:flex;flex-wrap:wrap;gap:8px}
+.ak-card__bar{flex:none;height:3px;background:var(--ak-line)}
+.ak-card__bar i{display:block;height:100%;width:0;background:var(--ak-gold)}
+.ak-card--turn .ak-card__date{color:var(--ak-red-ink)}
+.ak-card--turn .ak-card__date::before{background:var(--ak-red)}
+.ak-mode-essentiel .ak-card__text,.ak-mode-essentiel .ak-fiche__lead{font-size:16.5px}
+
+/* Panneau latéral et fiche (feuille montante sur téléphone) */
+.ak-side{position:absolute;z-index:8;top:var(--ak-side-top,12px);right:12px;bottom:var(--ak-side-bottom,12px);width:min(400px,calc(100% - 24px));display:flex;flex-direction:column;overflow:hidden;transform:translateX(24px);opacity:0;visibility:hidden;transition:transform .3s var(--ak-ease),opacity .22s,visibility 0s .3s}
+.ak-side.is-open{transform:none;opacity:1;visibility:visible;transition-delay:0s}
+.ak-side__body{flex:1;min-height:0;padding:4px 20px 22px}
+.ak-fiche__head{display:grid;grid-template-columns:auto 1fr auto;gap:13px;align-items:center;padding:14px 10px 12px 20px}
+.ak-fiche__flag{width:38px;height:38px;border-radius:9px;background:var(--c,var(--ak-gold));box-shadow:inset 0 0 0 1px rgba(0,0,0,.14);object-fit:cover}
+.ak-fiche__name{margin:0;font:400 23px/1.15 var(--ak-f-display);text-wrap:balance}
+.ak-fiche__dates{margin:3px 0 0;font:500 12.5px/1.3 var(--ak-f-mono);letter-spacing:.05em;color:var(--ak-muted)}
+.ak-fiche__img{margin:0 0 14px;border-radius:10px;overflow:hidden}
+.ak-fiche__img figcaption{padding:6px 0 0;background:none}
+.ak-fiche__lead{margin:0 0 14px;font-size:15.5px;line-height:1.55;text-wrap:pretty}
+.ak-facts{display:grid;gap:0;margin:0 0 6px}
+.ak-facts>div{display:grid;grid-template-columns:104px 1fr;gap:12px;padding:8px 0;border-top:1px solid var(--ak-line)}
+.ak-facts dt{line-height:1.6}
+.ak-facts dd{margin:0;font-size:14.5px}
+.ak-fold{border-top:1px solid var(--ak-line)}
+.ak-fold summary{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:44px;font:400 16.5px/1.2 var(--ak-f-display);cursor:pointer;list-style:none}
+.ak-fold summary::-webkit-details-marker{display:none}
+.ak-fold summary::after{content:"";width:8px;height:8px;margin-right:4px;border:solid var(--ak-muted);border-width:0 1.75px 1.75px 0;transform:rotate(45deg) translate(-2px,-2px);transition:transform var(--ak-t) var(--ak-ease)}
+.ak-fold[open] summary::after{transform:rotate(-135deg) translate(-2px,-2px)}
+.ak-fold>:not(summary){margin:0 0 14px;font-size:14.5px;line-height:1.55}
+.ak-sources{margin:6px 0 0;padding-top:12px;border-top:1px solid var(--ak-line);font-size:13px;line-height:1.5;color:var(--ak-muted)}
+.ak-sources a{color:inherit;text-underline-offset:2px}
+
+/* Feuille montante */
+.ak-sheet{position:absolute;z-index:9;left:0;right:0;bottom:0;display:flex;flex-direction:column;max-height:min(82%,680px);overflow:hidden;border-radius:18px 18px 0 0;border-bottom:0;padding-bottom:env(safe-area-inset-bottom,0px);transform:translateY(102%);visibility:hidden;transition:transform .32s var(--ak-ease),visibility 0s .32s}
+.ak-sheet.is-open{transform:none;visibility:visible;transition-delay:0s}
+.ak-sheet.is-peek{transform:translateY(calc(100% - var(--ak-peek,96px)));visibility:visible;transition-delay:0s}
+.ak-sheet__grip{flex:none;display:grid;place-items:center;width:100%;height:24px;margin:0;padding:0;border:0;background:none;cursor:grab;touch-action:none}
+.ak-sheet__grip::before{content:"";width:38px;height:4px;border-radius:4px;background:var(--ak-muted);opacity:.55}
+.ak-sheet__grip::after{content:"";position:absolute;left:0;right:0;top:0;height:44px}
+.ak-sheet__body{flex:1;min-height:0;padding:0 18px 18px}
+
+/* Infobulle */
+.ak-tip{position:absolute;z-index:30;max-width:264px;padding:8px 12px 9px;border-radius:10px;background:var(--ak-glass-2);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border:1px solid var(--ak-line);box-shadow:var(--ak-shadow);color:var(--ak-ink);font:400 13.5px/1.4 var(--ak-f-body);pointer-events:none}
+.ak-tip b{display:block;font:400 15.5px/1.25 var(--ak-f-display)}
+.ak-tip span{color:var(--ak-muted)}
+[data-ak-tip]{position:relative}
+[data-ak-tip]::after{content:attr(data-ak-tip);position:absolute;z-index:30;left:50%;bottom:calc(100% + 8px);transform:translate(-50%,3px);padding:6px 10px;border-radius:8px;background:var(--ak-tip);color:#f2ead6;font:500 13px/1.2 var(--ak-f-body);letter-spacing:0;text-transform:none;white-space:nowrap;box-shadow:0 6px 18px -6px rgba(0,0,0,.5);opacity:0;visibility:hidden;pointer-events:none;transition:opacity .16s,transform .18s var(--ak-ease),visibility 0s .18s}
+[data-ak-tip-pos="bottom"]::after{bottom:auto;top:calc(100% + 8px);transform:translate(-50%,-3px)}
+[data-ak-tip-pos="right"]::after{left:calc(100% + 10px);bottom:50%;transform:translate(-3px,50%)}
+@media (hover:hover){[data-ak-tip]:hover::after{opacity:1;visibility:visible;transition-delay:.35s,.35s,.35s}}
+[data-ak-tip]:focus-visible::after{opacity:1;visibility:visible;transition-delay:0s}
+[data-ak-tip]:is(:hover,:focus-visible)::after{transform:translate(-50%,0)}
+[data-ak-tip-pos="right"]:is(:hover,:focus-visible)::after{transform:translate(0,50%)}
+
+/* Horloge */
+.ak-clock{position:relative;display:inline-flex;flex-direction:column;align-items:center;gap:4px;text-align:center;color:var(--ak-ink);pointer-events:none}
+.ak-clock::before{content:"";position:absolute;z-index:-1;inset:-14px -64px -18px;background:radial-gradient(closest-side,var(--ak-veil),transparent);border-radius:50%}
+.ak-clock__year{font:400 clamp(46px,6.4vw,84px)/.92 var(--ak-f-display);letter-spacing:-.01em;white-space:nowrap;font-variant-numeric:tabular-nums lining-nums}
+.ak-clock__year small{font-size:.3em;letter-spacing:.02em;margin-left:.3em;color:var(--ak-muted)}
+.ak-clock__era{color:var(--ak-gold-ink)}
+.ak-clock__sub{font:400 14px/1.3 var(--ak-f-body);color:var(--ak-muted)}
+
+/* Frise */
+.ak-frise{position:absolute;z-index:6;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:6px 16px;align-items:center;padding:9px 16px 9px 10px}
+.ak-frise__ctl,.ak-frise__end{display:flex;align-items:center;gap:2px}
+.ak-frise__speed{min-width:52px;padding:0 8px;font:500 13px/1 var(--ak-f-mono)}
+.ak-frise__track{position:relative;--p:0%;padding-top:2px}
+.ak-frise__segs{display:flex;height:26px}
+.ak-frise__segs button{position:relative;flex:1 1 0;min-width:0;height:100%;margin:0;padding:0 8px;border:0;border-left:1px solid var(--ak-line);border-radius:0;background:none;color:var(--ak-muted);font:500 12.5px/26px var(--ak-f-body);text-align:left;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:pointer;transition:color .18s,background-color .18s}
+.ak-frise__segs button:hover{color:var(--ak-ink);background:var(--ak-chip)}
+.ak-frise__segs button.is-on{color:var(--ak-ink);background:linear-gradient(var(--ak-gold),var(--ak-gold)) 0 0/100% 2px no-repeat var(--ak-chip)}
+.ak-frise__rule{position:relative;height:22px;border-bottom:1px solid var(--ak-muted);cursor:pointer;touch-action:none}
+.ak-frise__rule::after{content:"";position:absolute;left:0;bottom:-1.5px;width:var(--p);height:2px;background:var(--ak-gold)}
+.ak-frise__rule>i{position:absolute;bottom:0;width:1px;height:6px;margin-left:-.5px;background:var(--ak-muted);opacity:.6}
+.ak-frise__rule>i.is-major{width:2px;height:13px;margin-left:-1px;border-radius:1px 1px 0 0;background:var(--ak-gold);opacity:1}
+.ak-frise__rule>i.is-turn{background:var(--ak-red)}
+.ak-frise__range{position:absolute;z-index:2;left:0;right:0;bottom:19px;width:100%;height:24px;margin:0;opacity:0;cursor:pointer}
+.ak-frise__cursor{position:absolute;z-index:1;left:var(--p);top:0;bottom:19px;width:2px;margin-left:-1px;background:var(--ak-ink);pointer-events:none}
+.ak-frise__cursor::before{content:"";position:absolute;left:-4px;top:-3px;width:10px;height:10px;background:var(--ak-gold);border:2px solid var(--ak-ink);transform:rotate(45deg)}
+.ak-frise__range:focus-visible~.ak-frise__cursor{outline:2px solid var(--ak-gold);outline-offset:3px}
+.ak-frise__peek{position:absolute;z-index:3;left:var(--h,50%);bottom:calc(100% + 6px);transform:translateX(-50%);padding:5px 9px;border-radius:8px;background:var(--ak-tip);color:#f2ead6;font:500 13px/1.2 var(--ak-f-mono);white-space:nowrap;pointer-events:none;opacity:0;transition:opacity .16s}
+.ak-frise__peek.is-on{opacity:1}
+.ak-frise__years{display:flex;justify-content:space-between;height:19px;padding-top:5px;font:500 12.5px/1 var(--ak-f-mono);color:var(--ak-muted);font-variant-numeric:tabular-nums}
+@media (pointer:coarse){.ak-frise__segs{height:40px}.ak-frise__segs button{line-height:40px}.ak-frise__rule{height:30px}.ak-frise__range{height:40px}}
+
+/* Dock */
+.ak-dock{position:absolute;z-index:5;left:12px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:2px;padding:5px}
+.ak-dock .ak-btn{width:42px;min-height:42px;padding:0;border-color:transparent;background:transparent}
+.ak-dock .ak-btn:hover{background:var(--ak-hover)}
+.ak-dock .ak-btn[aria-pressed="true"]{color:var(--ak-gold-ink);background:var(--ak-chip)}
+.ak-dock .ak-btn[aria-pressed="true"]::before{content:"";position:absolute;left:-5px;top:11px;bottom:11px;width:3px;border-radius:0 3px 3px 0;background:var(--ak-gold)}
+.ak-dock hr{width:22px;height:1px;margin:4px auto;border:0;background:var(--ak-line)}
+
+/* Toast, voile, interface qui s'efface */
+.ak-toast{position:fixed;z-index:40;left:50%;bottom:calc(112px + env(safe-area-inset-bottom,0px));display:flex;align-items:center;gap:9px;max-width:calc(100% - 32px);padding:10px 16px 10px 13px;border-radius:12px;background:var(--ak-tip);color:#f2ead6;font:500 14px/1.3 var(--ak-f-body);box-shadow:0 14px 34px -10px rgba(0,0,0,.6);transform:translate(-50%,10px);opacity:0;visibility:hidden;transition:transform .26s var(--ak-ease),opacity .2s,visibility 0s .26s}
+.ak-toast.is-on{transform:translate(-50%,0);opacity:1;visibility:visible;transition-delay:0s}
+.ak-toast .ak-ic{color:#ffd36b}
+.ak-veil{position:fixed;z-index:9999;inset:0;background:var(--ak-space);opacity:0;pointer-events:none;transition:opacity .3s ease}
+.ak-veil.is-on{opacity:1;pointer-events:auto}
+html:not(.ak-noveil)::before{content:"";position:fixed;z-index:9999;inset:0;background:#05070d;pointer-events:none;opacity:0;animation:ak-unveil .55s ease .05s backwards}
+@keyframes ak-unveil{from{opacity:1}to{opacity:0}}
+.ak-autohide{transition:opacity .32s ease,visibility 0s}
+.ak-idle .ak-autohide{opacity:0;visibility:hidden;pointer-events:none;transition:opacity .6s ease,visibility 0s .6s}
+
+/* Menu de l'atlas, liens illustrés */
+.ak-menu{position:relative;z-index:20;display:inline-block;font:15px/1.5 var(--ak-f-body);color:var(--ak-ink)}
+.ak-brand{display:inline-flex;align-items:center;gap:9px;height:44px;margin:0;padding:0 12px 0 9px;border-radius:12px;font:400 18px/1 var(--ak-f-display);cursor:pointer;transition:background-color .18s}
+.ak-brand:hover{background:var(--ak-glass-2)}
+.ak-brand small{padding-left:10px;border-left:1px solid var(--ak-line);font:500 14px/1.6 var(--ak-f-body);color:var(--ak-muted)}
+.ak-brand .ak-ic{color:var(--ak-muted);transition:transform var(--ak-t) var(--ak-ease)}
+.ak-menu.is-open .ak-brand .ak-ic{transform:rotate(180deg)}
+.ak-menu__scrim{position:fixed;inset:0;z-index:-1;background:var(--ak-veil);opacity:0;visibility:hidden;transition:opacity .24s,visibility 0s .24s}
+.ak-menu.is-open .ak-menu__scrim{opacity:1;visibility:visible;transition-delay:0s}
+.ak-menu__panel{position:absolute;left:0;top:calc(100% + 8px);width:min(404px,calc(100vw - 24px));max-height:calc(100dvh - 76px);padding:8px;transform-origin:24px 0;transform:translateY(-8px) scale(.975);opacity:0;visibility:hidden;transition:transform .26s var(--ak-ease),opacity .18s,visibility 0s .26s}
+.ak-menu.is-open .ak-menu__panel{transform:none;opacity:1;visibility:visible;transition-delay:0s}
+.ak-menu__panel .ak-label{padding:10px 8px 7px}
+.ak-menu__grid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.ak-link{position:relative;display:grid;grid-template-columns:52px 1fr auto;gap:2px 13px;align-items:center;min-height:64px;padding:6px 12px 6px 6px;border:1px solid transparent;border-radius:11px;color:inherit;text-decoration:none;transition:background-color .18s,border-color .18s}
+.ak-link:hover{background:var(--ak-hover)}
+.ak-link__pic{grid-row:1/3;display:grid;place-items:center;width:52px;height:52px;border-radius:9px;background:var(--ak-sea);color:#f2ead6;overflow:hidden}
+.ak-link__pic svg{display:block}
+.ak-link__name{align-self:end;font:400 16.5px/1.2 var(--ak-f-display)}
+.ak-link__text{grid-column:2;align-self:start;font:400 13px/1.35 var(--ak-f-body);color:var(--ak-muted)}
+.ak-link__state{grid-row:1/3;grid-column:3;display:inline-flex;align-items:center;gap:4px;font:500 12.5px/1.2 var(--ak-f-body);color:var(--ak-muted)}
+.ak-link.is-seen .ak-link__state,.ak-link[aria-current] .ak-link__state{color:var(--ak-gold-ink)}
+.ak-link[aria-current]{background:var(--ak-chip);border-color:var(--ak-gold)}
+.ak-link--tile{grid-template-columns:1fr;justify-items:start;align-content:start;gap:7px;padding:6px 6px 8px}
+.ak-link--tile .ak-link__pic{grid-row:auto;width:100%;height:auto;aspect-ratio:4/3}
+.ak-link--tile .ak-link__pic svg{width:74%;height:auto}
+.ak-link--tile .ak-link__name{padding-left:3px;font-size:15px}
+.ak-link--tile .ak-link__state{position:absolute;right:11px;top:11px;grid-area:auto;padding:3px 7px 3px 5px;border-radius:99px;background:rgba(5,7,13,.72);color:#ffd36b}
+.ak-next{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:10px}
+.ak-next .ak-link{border-color:var(--ak-line);background:var(--ak-chip)}
+.ak-next .ak-link:hover{background:var(--ak-hover);border-color:var(--ak-gold)}
+
+/* Téléphone */
+@media (max-width:720px){.ak-side{top:auto;left:0;right:0;bottom:0;width:auto;max-height:min(82%,680px);border-radius:18px 18px 0 0;border-bottom:0;padding-bottom:env(safe-area-inset-bottom,0px);transform:translateY(102%);opacity:1}
+ .ak-fiche__head{padding-left:18px}.ak-side__body{padding:4px 18px 20px}
+ .ak-card{width:100%}.ak-card__img img{aspect-ratio:21/9}
+ .ak-frise{left:8px;right:8px;bottom:calc(8px + env(safe-area-inset-bottom,0px));grid-template-columns:1fr auto;padding:6px 8px 8px}
+ .ak-frise__track{grid-column:1/-1;grid-row:2;margin:0 6px}
+ .ak-frise__segs{height:5px;gap:2px;margin-bottom:3px}
+ .ak-frise__segs button{padding:0;border:0;border-radius:3px;background:var(--ak-hover);font-size:0;pointer-events:none}
+ .ak-frise__segs button.is-on{background:var(--ak-gold)}
+ .ak-frise__cursor{top:8px}
+ .ak-dock{left:8px;right:8px;top:auto;bottom:var(--ak-dock-bottom,128px);transform:none;flex-direction:row;justify-content:space-between;width:auto}
+ .ak-dock .ak-btn[aria-pressed="true"]::before{left:11px;right:11px;top:auto;bottom:-5px;width:auto;height:3px;border-radius:3px 3px 0 0}
+ .ak-dock hr{display:none}
+ .ak-menu__panel{position:fixed;left:8px;right:8px;top:60px;width:auto;max-height:calc(100dvh - 68px)}
+ .ak-features{grid-template-columns:1fr}
+ .ak-toast{bottom:calc(150px + env(safe-area-inset-bottom,0px))}
+}
+
+/* Mouvement réduit : des fondus, pas de déplacements */
+@media (prefers-reduced-motion:reduce){[class*="ak-"],[class*="ak-"]::before,[class*="ak-"]::after,[data-ak-tip]::after{transition-property:opacity,visibility,background-color,border-color,color!important;transition-duration:.2s!important}
+ .ak-btn:active,.ak-feature:active{transform:none}
+ html:not(.ak-noveil)::before{animation-duration:.25s}
+}
+/* ===== Signaler une erreur : fenêtre commune (atlas-menu.js, atlasSignaler) ===== */
+.ak-sig{position:fixed;inset:0;z-index:1000;display:grid;place-items:center;padding:12px;background:rgba(5,7,13,.55);font-family:var(--ak-f-body)}
+.ak-sig[hidden]{display:none}
+.ak-sig__box{box-sizing:border-box;width:min(520px,100%);max-width:100%;max-height:calc(100dvh - 24px);overflow:auto;padding:0 20px 20px;border-radius:14px;border:1px solid var(--ak-line);background:var(--ak-panel);color:var(--ak-ink);box-shadow:var(--ak-shadow);overflow-wrap:anywhere}
+.ak-sig__head{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 0 8px}
+.ak-sig__head h2{margin:0;font:400 1.35rem/1.2 var(--ak-f-display)}
+.ak-sig .sigobj{margin:2px 0 0;font-size:14.5px;line-height:1.4}
+.ak-sig label{display:block;font-size:13.5px;color:var(--ak-muted);margin:14px 0 5px}
+.ak-sig textarea,.ak-sig input{display:block;width:100%;box-sizing:border-box;font:inherit;font-size:16px;line-height:1.4;padding:9px 11px;border:1px solid var(--ak-line);border-radius:10px;background:transparent;color:var(--ak-ink)}
+.ak-sig textarea{resize:vertical;min-height:110px}
+.ak-sig .sigacts{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:16px}
+.ak-sig a.ak-btn{text-decoration:none}
+.ak-sig #sigst{font-size:13.5px;color:var(--ak-muted)}
+.ak-sig .signote{font-size:12.5px;line-height:1.4;color:var(--ak-muted);margin:12px 0 0}
+/* pied du menu de l'atlas : crédits, mentions légales, code source */
+.ak-menu__pied{display:flex;flex-wrap:wrap;gap:4px 16px;margin:14px 0 0;padding-top:12px;border-top:1px solid var(--ak-line);font-size:13.5px}
+.ak-menu__pied a{color:var(--ak-muted);text-decoration:underline;text-decoration-color:var(--ak-line);text-underline-offset:3px}
+.ak-menu__pied a:hover,.ak-menu__pied a[aria-current]{color:var(--ak-ink)}
+
+/* Pages annexes (crédits, mentions légales) : document simple sur les jetons du kit (thème clair ou sombre selon le système). */
+html{background:var(--ak-bg);color:var(--ak-ink)}
+body{margin:0;font:400 16px/1.6 var(--ak-f-body);background:var(--ak-bg);color:var(--ak-ink)}
+.pg-menu{position:sticky;top:0;z-index:20;padding:12px 16px;background:var(--ak-bg);border-bottom:1px solid var(--ak-line)}
+.pg{box-sizing:border-box;max-width:880px;margin:0 auto;padding:28px 16px 64px;overflow-wrap:anywhere}
+.pg h1{margin:.2em 0 .4em;font:400 clamp(30px,5vw,46px)/1.1 var(--ak-f-display)}
+.pg h2{margin:2em 0 .5em;font:400 clamp(21px,3vw,27px)/1.2 var(--ak-f-display);scroll-margin-top:84px}
+.pg a{color:var(--ak-gold-ink);text-underline-offset:3px}
+.pg code{font:500 .88em var(--ak-f-mono)}
+.pg-lead{font-size:17.5px;color:var(--ak-muted)}
+.pg-sommaire{display:flex;flex-wrap:wrap;gap:6px 14px;margin:18px 0 0;padding:12px 0;border-top:1px solid var(--ak-line);border-bottom:1px solid var(--ak-line);font-size:14.5px}
+.pg ul{padding-left:1.2em}.pg li{margin:.35em 0}
+.pg-t{width:100%;border-collapse:collapse;font-size:14.5px;line-height:1.45}
+.pg-t th,.pg-t td{text-align:left;vertical-align:top;padding:8px 10px 8px 0;border-bottom:1px solid var(--ak-line)}
+.pg-t th{font:500 12px var(--ak-f-mono);letter-spacing:.06em;text-transform:uppercase;color:var(--ak-muted)}
+.pg-imgs{max-height:none}
+.pg-imgs td:first-child{white-space:nowrap;color:var(--ak-muted)}
+.pg details{margin:10px 0;border:1px solid var(--ak-line);border-radius:10px;padding:8px 12px}
+.pg summary{cursor:pointer;font-weight:500}
+.pg pre{white-space:pre-wrap;font:500 12.5px/1.5 var(--ak-f-mono);color:var(--ak-muted);margin:8px 0 0}
+.pg-pied{margin-top:3em;padding-top:12px;border-top:1px solid var(--ak-line);font-size:14.5px}
+@media (max-width:600px){.pg-t thead{display:none}.pg-t tr{display:block;padding:8px 0;border-bottom:1px solid var(--ak-line)}.pg-t td{display:block;border:0;padding:2px 0}.pg-imgs td:first-child{white-space:normal}}
+
+</style>
+<div id="menu" class="pg-menu"></div>
+<main class="pg">
+ <p class="ak-label">Human Odyssey — Atlas des histoires humaines</p>
+ <h1>Crédits et licences</h1>
+ <p class="pg-lead">L'atlas est gratuit et fait pour informer. Il repose sur des données, des outils et des images publiés par d'autres :
+  tous sont cités ici, que leur licence l'exige ou non. Ce texte n'est pas un avis juridique.</p>
+ <nav class="pg-sommaire" aria-label="Sommaire">
+  <a href="#licences">Licences de l'atlas</a><a href="#donnees">Données</a><a href="#textes">Textes et sources</a><a href="#images">Images</a>
+  <a href="#musique">Musique</a><a href="#bibliotheques">Bibliothèques et polices</a><a href="#outils">Outils</a><a href="#avis">Avis de licence</a>
+ </nav>
+
+ <h2 id="licences">Licences de l'atlas</h2>
+ <ul>
+  <li><b>Code, données des cartes et tracés dérivés</b> : <a href="https://www.gnu.org/licenses/gpl-3.0.html">GNU GPL 3.0</a>. Les frontières
+   dérivent de historical-basemaps, publié sous GPL-3.0 : les tracés dérivés restent sous cette licence, et leurs sources sont publiques.</li>
+  <li><b>Textes</b> (récits, fiches, cartons, visites guidées, script du film) : <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.fr">CC BY-SA 4.0</a>.
+   Textes rédigés à partir des articles de Wikipédia liés dans chaque fiche, modifiés. Creative Commons a déclaré CC BY-SA 4.0
+   <a href="https://creativecommons.org/2015/10/08/cc-by-sa-4-0-now-one-way-compatible-with-gplv3/">compatible à sens unique avec la GPL-3.0</a>.</li>
+  <li><b>Musique et autres créations propres</b> : CC BY-SA 4.0.</li>
+  <li><b>Images des événements</b> : hors de ces licences ; chacune reste sous sa propre licence, indiquée sous l'image et dans la liste ci-dessous.</li>
+ </ul>
+ <p>Code source, données et historique : <a href="https://github.com/wallideb/HumanOdyssey">github.com/wallideb/HumanOdyssey</a>
+  (fichiers <code>LICENSE</code> et <code>LICENSE-TEXTES.md</code>).</p>
+
+ <h2 id="donnees">Données géographiques et historiques</h2>
+ <table class="pg-t">
+  <thead><tr><th>Ressource</th><th>Usage dans l'atlas</th><th>Licence</th></tr></thead>
+  <tbody>
+   <tr><td><a href="https://github.com/aourednik/historical-basemaps">historical-basemaps</a>, André Ourednik et contributeurs (état du 2 novembre 2026, commit 4b5039e)</td>
+    <td>Frontières historiques des six cartes. <b>Tracés modifiés</b> : simplifiés, découpés, certaines dénominations corrigées ou masquées lorsqu'elles sont anachroniques.</td><td>GPL-3.0</td></tr>
+   <tr><td><a href="https://github.com/Seshat-Global-History-Databank/cliopatria">Cliopatria</a> v0.2.1, Seshat Global History Databank
+    (données : <a href="https://doi.org/10.5281/zenodo.13363121">doi:10.5281/zenodo.13363121</a> ; article : <a href="https://doi.org/10.1038/s41597-025-04516-9">doi:10.1038/s41597-025-04516-9</a>)</td>
+    <td>Frontières des États du film « Le monde antique ». <b>Tracés simplifiés et bornes de dates modifiées.</b></td><td>CC BY 4.0</td></tr>
+   <tr><td><a href="https://www.naturalearthdata.com/">Natural Earth</a> (Made with Natural Earth)</td>
+    <td>Fonds de carte, côtes, pays, régions, fleuves et lacs ; textures de la Terre de l'accueil et du film (Natural Earth II, 1:50 m, retouchées).</td><td>Domaine public</td></tr>
+   <tr><td><a href="https://github.com/topojson/world-atlas">world-atlas</a> 2.0.2, Mike Bostock (version TopoJSON de Natural Earth)</td>
+    <td>Contours des terres et des pays de l'accueil et du film.</td><td>ISC (avis ci-dessous) ; données Natural Earth</td></tr>
+   <tr><td><a href="https://github.com/lipis/flag-icons">flag-icons</a> 7.6.0, Panayiotis Lipiridis et contributeurs</td>
+    <td>Drapeaux des pays actuels dans les fiches (copiés dans les pages).</td><td>MIT (avis ci-dessous)</td></tr>
+   <tr><td><a href="https://glottolog.org/">Glottolog</a>, édité par Harald Hammarström, Robert Forkel, Martin Haspelmath et Sebastian Bank
+    (version consultée non notée ; version en ligne en décembre 2026 : 5.4)</td>
+    <td>Classification des familles de langues (calque « Langues »).</td><td>CC BY 4.0</td></tr>
+  </tbody>
+ </table>
+
+ <h2 id="textes">Textes et sources</h2>
+ <p>Les textes sont rédigés principalement à partir de Wikipédia, en français et en anglais
+  (<a href="https://creativecommons.org/licenses/by-sa/4.0/deed.fr">CC BY-SA 4.0</a>), parfois complétée par d'autres sources de référence.
+  Chaque fiche et chaque événement donnent le lien de leur source ; la rubrique « Sources » de chaque carte et la fenêtre « Sources »
+  du film en donnent la liste. Les dates du film ont été recoupées avec une synthèse de 22 références, citées dans le film.</p>
+
+ <h2 id="images">Images des événements (Wikimedia Commons)</h2>
+ <p>Images hébergées et servies par <a href="https://commons.wikimedia.org/">Wikimedia Commons</a>, redimensionnées par Commons et
+  parfois recadrées à l'affichage (vignettes). Auteur et licence de chaque fichier, tels que relevés sur sa page Commons :</p>
+ <p>211 images au total.</p>
+<details><summary>Afrique : 23 images</summary><table class="pg-t pg-imgs"><thead><tr><th>Année</th><th>Événement</th><th>Auteur (page du fichier)</th><th>Licence</th></tr></thead><tbody><tr><td>1054</td><td>Prise d&#x27;Aoudaghost</td><td><a href="https://commons.wikimedia.org/wiki/File:Trans-Saharan_routes_early.svg">Aa77zz</a></td><td>CC0</td></tr><tr><td>1181</td><td>Églises de Lalibela</td><td><a href="https://commons.wikimedia.org/wiki/File:Lalibela_Village.jpg">Damien Halleux Radermecker</a></td><td>CC BY-SA 2.0</td></tr><tr><td>1235</td><td>Bataille de Kirina</td><td><a href="https://commons.wikimedia.org/wiki/File:%DF%9E%DF%99%DF%8E%DF%AC%DF%9E%DF%8A%DF%B2%DF%AC%DF%9D%DF%8E%DF%A5%DF%8A%DF%AB_%DF%98%DF%8F%DF%B2%DF%AC%DF%98%DF%8A.jpg">Lancine.kounfantoh.fofana</a></td><td>CC BY-SA 4.0</td></tr><tr><td>1250</td><td>Les mamelouks au pouvoir</td><td><a href="https://commons.wikimedia.org/wiki/File:Mamluk_Sultanate_of_Cairo_1317_AD.jpg">Ro4444</a></td><td>CC BY-SA 4.0</td></tr><tr><td>1300</td><td>Essor du Grand Zimbabwe</td><td><a href="https://commons.wikimedia.org/wiki/File:Great-Zimbabwe.jpg">Jan Derk</a></td><td>Public domain</td></tr><tr><td>1324</td><td>Pèlerinage de Mansa Moussa</td><td><a href="https://commons.wikimedia.org/wiki/File:Kanga_Moussa_Atlas_Catalan.jpg">Cresques Abraham</a></td><td>Public domain</td></tr><tr><td>1331</td><td>Ibn Battuta à Kilwa</td><td><a href="https://commons.wikimedia.org/wiki/File:Bust_of_Ibn_Battuta_at_Ibn_Battuta_museum.jpg">Ideophagous</a></td><td>CC BY-SA 4.0</td></tr><tr><td>1390</td><td>Fondation du Kongo</td><td><a href="https://commons.wikimedia.org/wiki/File:Kingdom_of_Kongo_1600.png">Gabagool</a></td><td>CC BY 3.0</td></tr><tr><td>1440</td><td>L&#x27;oba Ewuare</td><td><a href="https://commons.wikimedia.org/wiki/File:Oba_Ewuare_the_Great%21.jpg">Ebameful</a></td><td>CC BY-SA 4.0</td></tr><tr><td>1444</td><td>Début de la traite portugaise</td><td><a href="https://commons.wikimedia.org/wiki/File:March%C3%A9_aux_esclaves_de_Zanzibar.JPG">Daviet cassien</a></td><td>Public domain</td></tr><tr><td>1505</td><td>Sac de Kilwa et Mombasa</td><td><a href="https://commons.wikimedia.org/wiki/File:Retrato_de_D._Francisco_de_Almeida_%28ap%C3%B3s_1545%29_-_Autor_desconhecido.png">Unknown author</a></td><td>Public domain</td></tr><tr><td>1529</td><td>Le jihad de Gragn</td><td><a href="https://commons.wikimedia.org/wiki/File:Gragne.jpg">Somali government</a></td><td>Public domain</td></tr><tr><td>1591</td><td>Bataille de Tondibi</td><td><a href="https://commons.wikimedia.org/wiki/File:Bataille_de_tondibi.png">Monsieur Fou</a></td><td>CC BY-SA 3.0</td></tr><tr><td>1624</td><td>La reine Nzinga</td><td><a href="https://commons.wikimedia.org/wiki/File:Ann_Zingha.jpg">Achille Devéria</a></td><td>Public domain</td></tr><tr><td>1652</td><td>Fondation du Cap</td><td><a href="https://commons.wikimedia.org/wiki/File:Portret_van_Jan_van_Riebeeck_%281619-77%29._Bevelhebber_van_Kaap_de_Goede_Hoop_en_van_Malacca_en_secretaris_van_de_Hoge_Regering_van_Batavia%2C_SK-A-805.jpg">anonymous</a></td><td>CC0</td></tr><tr><td>1780</td><td>Apogée de la traite atlantique</td><td><a href="https://commons.wikimedia.org/wiki/File:Slave_Auction_Ad.jpg">Unknown author</a></td><td>Public domain</td></tr><tr><td>1800</td><td>La traite transsaharienne au XIXe siècle</td><td><a href="https://commons.wikimedia.org/wiki/File:A_long_line_of_men_are_marching_with_their_hands_thrust_thro_Wellcome_V0041263.jpg">Auteur inconnu</a></td><td>CC BY 4.0</td></tr><tr><td>1873</td><td>Fermeture du marché aux esclaves de Zanzibar</td><td><a href="https://commons.wikimedia.org/wiki/File:Sultanat_de_Zanzibar_v%C3%A8rs_1875.png">Algovia</a></td><td>CC BY-SA 3.0</td></tr><tr><td>1885</td><td>Conférence de Berlin</td><td><a href="https://commons.wikimedia.org/wiki/File:Kongokonferenz.jpg">Adalbert von Roessler</a></td><td>Public domain</td></tr><tr><td>1885</td><td>Prise de Khartoum par les mahdistes</td><td><a href="https://commons.wikimedia.org/wiki/File:General_Gordon%27s_Last_Stand.jpg">George W. Joy</a></td><td>Public domain</td></tr><tr><td>1904</td><td>Génocide des Herero et des Nama</td><td><a href="https://commons.wikimedia.org/wiki/File:Herero_and_Nama_prisoners.jpg">Unknown author</a></td><td>Public domain</td></tr><tr><td>1905</td><td>Révolte Maji-Maji</td><td><a href="https://commons.wikimedia.org/wiki/File:Wilhelm_Kuhnert_Schlacht_bei_Mahenge_2.jpg">Wilhelm Kuhnert</a></td><td>Public domain</td></tr><tr><td>1908</td><td>Le Congo devient belge</td><td><a href="https://commons.wikimedia.org/wiki/File:LocationDemocraticRepublicoftheCongo.svg">Rei-artur</a></td><td>Public domain</td></tr></tbody></table></details>
+<details><summary>Amérique du Nord : 41 images</summary><table class="pg-t pg-imgs"><thead><tr><th>Année</th><th>Événement</th><th>Auteur (page du fichier)</th><th>Licence</th></tr></thead><tbody><tr><td>1050</td><td>Chaco Canyon, centre des Puebloans ancestraux</td><td><a href="https://commons.wikimedia.org/wiki/File:Chaco_Culture_NHP_%288023723138%29.jpg">Greg Willis from Denver, CO, usa</a></td><td>CC BY-SA 2.0</td></tr><tr><td>1050</td><td>Essor urbain de Cahokia</td><td><a href="https://commons.wikimedia.org/wiki/File:Monks_Mound_-_Summer_2024.jpg">Skubasteve834</a></td><td>CC BY 4.0</td></tr><tr><td>1325</td><td>Fondation de Tenochtitlan</td><td><a href="https://commons.wikimedia.org/wiki/File:Vista_completa_de_Tenochtitl%C3%A1n.jpg">thomas kole</a></td><td>CC BY 4.0</td></tr><tr><td>1428</td><td>Formation de la Triple Alliance</td><td><a href="https://commons.wikimedia.org/wiki/File:Aztec_Empire_ME_%28orthographic_projection%29.svg">Keepscases; derivative work: Giggette</a></td><td>CC BY-SA 3.0</td></tr><tr><td>1450</td><td>Fondation de la Confédération haudenosaunee</td><td><a href="https://commons.wikimedia.org/wiki/File:Flag_of_the_Iroquois_Confederacy.svg">Rick Hill, Harold Johnson, and Tim Johnson</a></td><td>Public domain</td></tr><tr><td>1478</td><td>Les Purépechas repoussent les Mexicas</td><td><a href="https://commons.wikimedia.org/wiki/File:Aztec_Empire_ME_%28orthographic_projection%29.svg">Keepscases; derivative work: Giggette</a></td><td>CC BY-SA 3.0</td></tr><tr><td>1492</td><td>Colomb aborde les Bahamas</td><td><a href="https://commons.wikimedia.org/wiki/File:Alain_Manesson_Mallet_-_circa_1685_-_The_Islet_Guanahani_or_San_Salvador_-_Fig_22.jpg">Alain Manesson Mallet</a></td><td>Public domain</td></tr><tr><td>1519</td><td>Révolte d&#x27;Enriquillo</td><td><a href="https://commons.wikimedia.org/wiki/File:Enriquillo-IMG184.JPG">Jos1950</a></td><td>CC BY-SA 4.0</td></tr><tr><td>1521</td><td>Chute de Tenochtitlan</td><td><a href="https://commons.wikimedia.org/wiki/File:Vista_completa_de_Tenochtitl%C3%A1n.jpg">thomas kole</a></td><td>CC BY 4.0</td></tr><tr><td>1524</td><td>Conquête des Hautes-Terres du Guatemala</td><td><a href="https://commons.wikimedia.org/wiki/File:Pedro_de_Alvarado_%28Tom%C3%A1s_Povedano%29.jpg">Tomás Povedano</a></td><td>Public domain</td></tr><tr><td>1607</td><td>Fondation de Jamestown</td><td><a href="https://commons.wikimedia.org/wiki/File:Jamestownzuniga.jpg">Unknown (rediscovered by Alexander Brown)</a></td><td>Public domain</td></tr><tr><td>1608</td><td>Champlain fonde Québec</td><td><a href="https://commons.wikimedia.org/wiki/File:Samchamprifle.jpg">Samuel de Champlain</a></td><td>Public domain</td></tr><tr><td>1701</td><td>Grande Paix de Montréal</td><td><a href="https://commons.wikimedia.org/wiki/File:Grande_Paix_Montreal.jpg">Secrétaire de Callière et autre main (pour les pictogrammes)</a></td><td>Public domain</td></tr><tr><td>1755</td><td>Grand Dérangement des Acadiens</td><td><a href="https://commons.wikimedia.org/wiki/File:A_View_of_the_Plundering_and_Burning_of_the_City_of_Grymross%2C_by_Thomas_Davies%2C_1758.JPG">Thomas Davies</a></td><td>Public domain</td></tr><tr><td>1763</td><td>Guerre de Pontiac</td><td><a href="https://commons.wikimedia.org/wiki/File:Pontiac_conspiracy.jpg">Alfred Bobbett</a></td><td>Public domain</td></tr><tr><td>1763</td><td>Proclamation royale</td><td><a href="https://commons.wikimedia.org/wiki/File:Royal_Proclamation_of_1763.jpg">King George III</a></td><td>Public domain</td></tr><tr><td>1776</td><td>Déclaration d&#x27;indépendance des États-Unis</td><td><a href="https://commons.wikimedia.org/wiki/File:United_States_Declaration_of_Independence.jpg">original: Second Continental Congress; reproduction: William Stone</a></td><td>Public domain</td></tr><tr><td>1786</td><td>Paix entre les Comanches et le Nouveau-Mexique</td><td><a href="https://commons.wikimedia.org/wiki/File:Tarja_del_capit%C3%A1n_comanche_Ecueracapa.jpg">Juan Bautista de Anza</a></td><td>Public domain</td></tr><tr><td>1791</td><td>Insurrection de Saint-Domingue</td><td><a href="https://commons.wikimedia.org/wiki/File:Incendie_de_la_Plaine_du_Cap._Massacre_des_Blancs_par_les_esclaves_noirs_r%C3%A9volt%C3%A9s._France_militaire._Martinet_et_Masson.jpg">Aaron Martinet / Alphonse-Charles Masson</a></td><td>Public domain</td></tr><tr><td>1804</td><td>Indépendance d&#x27;Haïti</td><td><a href="https://commons.wikimedia.org/wiki/File:Incendie_de_la_Plaine_du_Cap._Massacre_des_Blancs_par_les_esclaves_noirs_r%C3%A9volt%C3%A9s._France_militaire._Martinet_et_Masson.jpg">Aaron Martinet / Alphonse-Charles Masson</a></td><td>Public domain</td></tr><tr><td>1811</td><td>Tippecanoe et la mort de Tecumseh</td><td><a href="https://commons.wikimedia.org/wiki/File:Tecumseh02_%28cropped%29.jpg">attributed to Owen Staples (1866–1949), based on the engraving published by Benson John L…</a></td><td>Public domain</td></tr><tr><td>1821</td><td>Indépendance du Mexique</td><td><a href="https://commons.wikimedia.org/wiki/File:Collage_Independencia.jpg">Hpav7</a></td><td>Public domain</td></tr><tr><td>1821</td><td>Syllabaire cherokee de Sequoyah</td><td><a href="https://commons.wikimedia.org/wiki/File:Cherokee_sample.svg">Kaldari</a></td><td>CC0</td></tr><tr><td>1838</td><td>La Piste des larmes</td><td><a href="https://commons.wikimedia.org/wiki/File:TrailofTearsMemorial-3.jpg">User:Cculber007</a></td><td>Public domain</td></tr><tr><td>1847</td><td>Soulèvement maya du Yucatán (« guerre des castes »)</td><td><a href="https://commons.wikimedia.org/wiki/File:Chan_Santa_Cruz_Maya.svg">Mircalla22</a></td><td>CC SA 1.0</td></tr><tr><td>1848</td><td>Traité de Guadalupe Hidalgo</td><td><a href="https://commons.wikimedia.org/wiki/File:TreatyOfGuadalupeHidalgoCover.jpg">Governments of USA and Mexico</a></td><td>Public domain</td></tr><tr><td>1861</td><td>Guerre de Sécession</td><td><a href="https://commons.wikimedia.org/wiki/File:Battle_of_Gettysburg%2C_by_Currier_and_Ives.png">Nathaniel Currier and James Merritt Ives</a></td><td>Public domain</td></tr><tr><td>1864</td><td>La Longue Marche des Navajos</td><td><a href="https://commons.wikimedia.org/wiki/File:Navajo_on_Long_Walk.gif">Government of the United States</a></td><td>Public domain</td></tr><tr><td>1867</td><td>Confédération canadienne</td><td><a href="https://commons.wikimedia.org/wiki/File:Fathers_of_Confederation_LAC_c001855.jpg">Photographer: James Ashfield</a></td><td>Public domain</td></tr><tr><td>1868</td><td>Deuxième traité de Fort Laramie</td><td><a href="https://commons.wikimedia.org/wiki/File:Photograph_of_General_William_T._Sherman_and_Commissioners_in_Council_with_Indian_Chiefs_at_Fort_Laramie%2C_Wyoming%2C_ca._1_-_NARA_-_531079.jpg">Unknown author or not provided</a></td><td>Public domain</td></tr><tr><td>1876</td><td>Little Bighorn</td><td><a href="https://commons.wikimedia.org/wiki/File:Charles_Marion_Russell_-_The_Custer_Fight_%281903%29.jpg">Charles Marion Russell</a></td><td>Public domain</td></tr><tr><td>1885</td><td>Résistance du Nord-Ouest</td><td><a href="https://commons.wikimedia.org/wiki/File:Battle_of_Batoche_Print_by_Seargent_Grundy.jpg">Seargent Grundy</a></td><td>Public domain</td></tr><tr><td>1890</td><td>Wounded Knee</td><td><a href="https://commons.wikimedia.org/wiki/File:Soldiers_at_a_burial_for_the_dead_at_Wounded_Knee%2C_South_Dakota%2C_c._1891.jpg">Northwestern Photo Co.</a></td><td>Public domain</td></tr><tr><td>1910</td><td>Début de la Révolution mexicaine</td><td><a href="https://commons.wikimedia.org/wiki/File:Decena_tr%C3%A1gica.JPG">Osuna</a></td><td>CC BY-SA 3.0</td></tr><tr><td>1959</td><td>Révolution cubaine</td><td><a href="https://commons.wikimedia.org/wiki/File:Fidel_Castro_and_his_men_in_the_Sierra_Maestra.jpg">Unknown author</a></td><td>Public domain</td></tr><tr><td>1964</td><td>Civil Rights Act</td><td><a href="https://commons.wikimedia.org/wiki/File:Great_Seal_of_the_United_States_%28obverse%29.svg">U.S. Government</a></td><td>Public domain</td></tr><tr><td>1969</td><td>Occupation d&#x27;Alcatraz</td><td><a href="https://commons.wikimedia.org/wiki/File:Alcatraz_Island_-_panoramio_%283%29.jpg">Loco Steve</a></td><td>CC BY 3.0</td></tr><tr><td>1975</td><td>Convention de la Baie-James et du Nord québécois</td><td><a href="https://commons.wikimedia.org/wiki/File:Transparentadicon.png">Moxy</a></td><td>CC BY-SA 4.0</td></tr><tr><td>1994</td><td>Soulèvement zapatiste</td><td><a href="https://commons.wikimedia.org/wiki/File:Ej%C3%A9rcito_Zapatista_de_Liberaci%C3%B3n_Nacional%2C_Flag.svg">No machine-readable author provided. Zscout370 assumed (based on copyright claims).</a></td><td>Public domain</td></tr><tr><td>1999</td><td>Création du Nunavut</td><td><a href="https://commons.wikimedia.org/wiki/File:Flag_of_Nunavut.svg">Andrew Qappik (original), Kooma (vector)</a></td><td>Public domain</td></tr><tr><td>2015</td><td>Rapport de la Commission de vérité et réconciliation</td><td><a href="https://commons.wikimedia.org/wiki/File:Transparentadicon.png">Moxy</a></td><td>CC BY-SA 4.0</td></tr></tbody></table></details>
+<details><summary>Amérique du Sud : 40 images</summary><table class="pg-t pg-imgs"><thead><tr><th>Année</th><th>Événement</th><th>Auteur (page du fichier)</th><th>Licence</th></tr></thead><tbody><tr><td>1000</td><td>Déclin de Tiwanaku</td><td><a href="https://commons.wikimedia.org/wiki/File:PUERTA_DEL_SOL_TIWANAKU.jpg">CLAUDIOLD</a></td><td>CC BY-SA 4.0</td></tr><tr><td>1438</td><td>Pachacutec et l&#x27;expansion inca</td><td><a href="https://commons.wikimedia.org/wiki/File:Brooklyn_Museum_-_Pachacuti%2C_Tenth_Inca%2C_1_of_14_Portraits_of_Inca_Kings_%28cropped%29.jpg">Auteur inconnu</a></td><td>Public domain</td></tr><tr><td>1450</td><td>Le Qhapaq Ñan, réseau routier inca</td><td><a href="https://commons.wikimedia.org/wiki/File:Inca_road_system.jpg">Koen Adams</a></td><td>CC BY-SA 4.0</td></tr><tr><td>1470</td><td>Conquête inca de Chimor</td><td><a href="https://commons.wikimedia.org/wiki/File:Photomontage_Chimu_Culture.jpg">Trustsongs</a></td><td>CC BY-SA 3.0</td></tr><tr><td>1494</td><td>Traité de Tordesillas</td><td><a href="https://commons.wikimedia.org/wiki/File:Treaty_of_Tordesillas.jpg">Original: Biblioteca Nacional de Lisboa; Photo: User:Joserebelo</a></td><td>Public domain</td></tr><tr><td>1500</td><td>Cabral aborde le Brésil</td><td><a href="https://commons.wikimedia.org/wiki/File:Pedro_%C3%81lvares_Cabral.jpg">Aurélio de Figueiredo</a></td><td>Public domain</td></tr><tr><td>1529</td><td>Guerre civile inca</td><td><a href="https://commons.wikimedia.org/wiki/File:John_Harris_Valda_-_Huscar_and_Atahualpa_fighting_over_the_Inca_Empire.jpg">John Harris Valda</a></td><td>Public domain</td></tr><tr><td>1532</td><td>Cajamarca : capture d&#x27;Atahualpa</td><td><a href="https://commons.wikimedia.org/wiki/File:La_Captura_de_Atahualpa_-_Juan_Lepiani_1920s.png">Juan Lepiani</a></td><td>Public domain</td></tr><tr><td>1536</td><td>Siège de Cuzco</td><td><a href="https://commons.wikimedia.org/wiki/File:SAHUARAURA_p108_MANCO_INCA.jpg">Auteur inconnu</a></td><td>Public domain</td></tr><tr><td>1537</td><td>Conquête du territoire muisca</td><td><a href="https://commons.wikimedia.org/wiki/File:Don_Gonzalo_Jim%C3%A9nez_de_Quesada.JPG">Coriolano Leudo Obando</a></td><td>Public domain</td></tr><tr><td>1545</td><td>Potosí et l&#x27;argent du Cerro Rico</td><td><a href="https://commons.wikimedia.org/wiki/File:Vista_de_la_Villa_Imperial_de_Potos%C3%AD.jpg">Parallelepiped09</a></td><td>CC BY-SA 4.0</td></tr><tr><td>1553</td><td>Bataille de Tucapel</td><td><a href="https://commons.wikimedia.org/wiki/File:Pedro_de_Valdivia.jpg">Federico de Madrazo y Kuntz</a></td><td>Public domain</td></tr><tr><td>1554</td><td>Confédération des Tamoios</td><td><a href="https://commons.wikimedia.org/wiki/File:Ultimo_tamoio_1883.jpg">Rodolfo Amoedo</a></td><td>Public domain</td></tr><tr><td>1572</td><td>Chute de Vilcabamba</td><td><a href="https://commons.wikimedia.org/wiki/File:Banner_of_the_Inca_Empire.svg">Huhsunqu</a></td><td>CC BY-SA 2.5</td></tr><tr><td>1691</td><td>San Basilio de Palenque</td><td><a href="https://commons.wikimedia.org/wiki/File:Palenque1.jpg">Wehwalt</a></td><td>CC BY-SA 3.0</td></tr><tr><td>1694</td><td>Destruction de Palmares</td><td><a href="https://commons.wikimedia.org/wiki/File:Mapa_da_Capitania_de_Pernambuco%2C_com_representa%C3%A7%C3%A3o_do_Quilombo_dos_Palmares_%281647%29.jpg">Frans Post</a></td><td>Public domain</td></tr><tr><td>1695</td><td>Or du Minas Gerais</td><td><a href="https://commons.wikimedia.org/wiki/File:Rodolfo_Amoedo_-_Ciclo_do_Ouro%2C_Acervo_do_Museu_Paulista_da_USP.jpg">Rodolfo Amoedo</a></td><td>Public domain</td></tr><tr><td>1742</td><td>Rébellion de Juan Santos Atahualpa</td><td><a href="https://commons.wikimedia.org/wiki/File:Pr%C3%B3cer_Santos_Atahualpa_1742.jpg">Fmurillo26</a></td><td>CC BY-SA 4.0</td></tr><tr><td>1754</td><td>Guerre guaranie</td><td><a href="https://commons.wikimedia.org/wiki/File:Reducciones.PNG">Auteur inconnu</a></td><td>CC BY-SA 3.0</td></tr><tr><td>1762</td><td>Paix des Saramaka</td><td><a href="https://commons.wikimedia.org/wiki/File:Saramaka-1910.jpg">Johnston, Harry Hamilton, Sir, 1858-1927</a></td><td>Public domain</td></tr><tr><td>1780</td><td>Révolte de Túpac Amaru II</td><td><a href="https://commons.wikimedia.org/wiki/File:TupacAmaruII.jpg">Unknown author</a></td><td>Public domain</td></tr><tr><td>1781</td><td>Túpac Katari assiège La Paz</td><td><a href="https://commons.wikimedia.org/wiki/File:Tupac_Catari_%28cropped%29.jpg">Anonymous</a></td><td>Public domain</td></tr><tr><td>1810</td><td>Révolution de Mai à Buenos Aires</td><td><a href="https://commons.wikimedia.org/wiki/File:Cabildo_Abierto_-_Pedro_Subercaseaux.jpg">Pedro Subercaseaux</a></td><td>Public domain</td></tr><tr><td>1819</td><td>Angostura : naissance de la Grande-Colombie</td><td><a href="https://commons.wikimedia.org/wiki/File:Flag_of_Gran_Colombia_%281819%E2%80%931820%29.svg">HansenBCN</a></td><td>CC BY-SA 4.0</td></tr><tr><td>1822</td><td>Indépendance du Brésil</td><td><a href="https://commons.wikimedia.org/wiki/File:Pedro_Am%C3%A9rico_-_Independ%C3%AAncia_ou_Morte_-_Google_Art_Project.jpg">Pedro Américo</a></td><td>Public domain</td></tr><tr><td>1824</td><td>Ayacucho</td><td><a href="https://commons.wikimedia.org/wiki/File:Batalla_de_Ayacucho_by_Mart%C3%ADn_Tovar_y_Tovar_%281827_-_1902%29.jpg">Martín Tovar y Tovar</a></td><td>Public domain</td></tr><tr><td>1835</td><td>Révolte de la Cabanagem</td><td><a href="https://commons.wikimedia.org/wiki/File:Cabanagem_Bel%C3%A9m_1835.jpg">Desconhecida</a></td><td>Public domain</td></tr><tr><td>1861</td><td>Occupation de l&#x27;Araucanie</td><td><a href="https://commons.wikimedia.org/wiki/File:Fuerte_de_Pur%C3%A9n_Chile.jpg">Ccpchile</a></td><td>CC BY-SA 3.0</td></tr><tr><td>1864</td><td>Guerre de la Triple-Alliance</td><td><a href="https://commons.wikimedia.org/wiki/File:Escenas_de_la_Guerra_de_la_Triple_Alianza.png">Inkratt</a></td><td>CC BY-SA 3.0</td></tr><tr><td>1878</td><td>Campagne militaire contre les peuples autochtones de Pampa et de Patagonie (« Conquête du désert »)</td><td><a href="https://commons.wikimedia.org/wiki/File:La_conquista_del_desierto.jpg">Juan Manuel Blanes</a></td><td>Public domain</td></tr><tr><td>1879</td><td>Guerre du Pacifique</td><td><a href="https://commons.wikimedia.org/wiki/File:War_of_the_Pacific_LOC_map.png">United States Federal Government</a></td><td>Public domain</td></tr><tr><td>1879</td><td>Le cycle du caoutchouc amazonien</td><td><a href="https://commons.wikimedia.org/wiki/File:Rubber_bales%2C_ready_for_removal%2C_Cachuela_Esperanza%2C_1914.gif">Karl Blattmann</a></td><td>CC BY-SA 4.0</td></tr><tr><td>1880</td><td>Génocide des Selk&#x27;nam</td><td><a href="https://commons.wikimedia.org/wiki/File:Popper_en_caceria.jpg">Unknown author.</a></td><td>Public domain</td></tr><tr><td>1903</td><td>Sécession du Panama</td><td><a href="https://commons.wikimedia.org/wiki/File:AGHRC_%281890%29_-_Carta_XI_-_Divisi%C3%B3n_pol%C3%ADtica_de_Colombia%2C_1824.jpg">Agustín Codazzi, Manuel Maria Paz, Felipe Pérez</a></td><td>Public domain</td></tr><tr><td>1932</td><td>Guerre du Chaco</td><td><a href="https://commons.wikimedia.org/wiki/File:Mapa_de_la_Guerra_del_Chaco_es.svg">Anibalcesar, vector: MacedonianBoy</a></td><td>CC BY-SA 4.0</td></tr><tr><td>1964</td><td>Coup d&#x27;État militaire au Brésil</td><td><a href="https://commons.wikimedia.org/wiki/File:200_anos_do_Senado_Federal_%2853454039803%29.jpg">Agência Senado from Brasilia, Brazil</a></td><td>CC BY 2.0</td></tr><tr><td>1973</td><td>Coup d&#x27;État de Pinochet au Chili</td><td><a href="https://commons.wikimedia.org/wiki/File:Golpe_de_Estado_1973.jpg">Biblioteca del Congreso Nacional de Chile</a></td><td>CC BY 3.0 cl</td></tr><tr><td>1976</td><td>Dictature militaire en Argentine</td><td><a href="https://commons.wikimedia.org/wiki/File:Flag_of_Argentina_%281818%E2%80%931819%2C_1820%E2%80%931829%2C_1861%E2%80%932010%29.svg">Manuel Belgrano</a></td><td>Public domain</td></tr><tr><td>1990</td><td>Soulèvement autochtone en Équateur</td><td><a href="https://commons.wikimedia.org/wiki/File:Bartolo_Ushigua.jpg">The original uploader was Ben2 at French Wikipedia.</a></td><td>Attribution</td></tr><tr><td>2009</td><td>Constitution de l&#x27;État plurinational de Bolivie</td><td><a href="https://commons.wikimedia.org/wiki/File:Escudo_de_Bolivia.svg">See File history, below, for details.</a></td><td>Public domain</td></tr></tbody></table></details>
+<details><summary>Asie : 39 images</summary><table class="pg-t pg-imgs"><thead><tr><th>Année</th><th>Événement</th><th>Auteur (page du fichier)</th><th>Licence</th></tr></thead><tbody><tr><td>1005</td><td>Traité de Shanyuan</td><td><a href="https://commons.wikimedia.org/wiki/File:Liao_and_Song_Dynasties.png">玖巧仔</a></td><td>CC BY-SA 4.0</td></tr><tr><td>1071</td><td>Bataille de Manzikert</td><td><a href="https://commons.wikimedia.org/wiki/File:131_Bataille_de_Malazgirt.jpg">Rohan Master</a></td><td>Public domain</td></tr><tr><td>1099</td><td>Les croisés prennent Jérusalem</td><td><a href="https://commons.wikimedia.org/wiki/File:Si%C3%A8ge_de_J%C3%A9rusalem_%281099%29_-_Fran%C3%A7ais_9083.jpg">Unknown</a></td><td>Public domain</td></tr><tr><td>1113</td><td>Angkor Vat</td><td><a href="https://commons.wikimedia.org/wiki/File:Angkor_wat_2025_reflet.jpg">Ambralina</a></td><td>CC0</td></tr><tr><td>1185</td><td>Premier shogunat au Japon</td><td><a href="https://commons.wikimedia.org/wiki/File:Genpei_kassen.jpg">Motonobu Denkinobu (伝狩野元信)</a></td><td>Public domain</td></tr><tr><td>1206</td><td>Gengis Khan</td><td><a href="https://commons.wikimedia.org/wiki/File:YuanEmperorAlbumGenghisPortrait.jpg">Unknown author</a></td><td>Public domain</td></tr><tr><td>1206</td><td>Naissance du sultanat de Delhi</td><td><a href="https://commons.wikimedia.org/wiki/File:Delhi_History_Map.png">Javierfv1212</a></td><td>CC BY-SA 3.0</td></tr><tr><td>1260</td><td>Aïn Djalout</td><td><a href="https://commons.wikimedia.org/wiki/File:Campaign_of_the_Battle_of_Ain_Jalut_1260.svg">MapMaster</a></td><td>CC BY 3.0</td></tr><tr><td>1271</td><td>Kubilai fonde les Yuan</td><td><a href="https://commons.wikimedia.org/wiki/File:Yuan_Provinces.png">SY</a></td><td>CC BY-SA 4.0</td></tr><tr><td>1293</td><td>Fondation de Majapahit</td><td><a href="https://commons.wikimedia.org/wiki/File:Majapahit_Empire.svg">Gunawan Kartapranata</a></td><td>CC BY-SA 3.0</td></tr><tr><td>1368</td><td>Les Ming chassent les Mongols</td><td><a href="https://commons.wikimedia.org/wiki/File:Map_of_Ming_Chinese_empire_1415_%28cropped%29.jpg">Albert Herrmann &amp; Georg Westermann</a></td><td>Public domain</td></tr><tr><td>1370</td><td>Tamerlan</td><td><a href="https://commons.wikimedia.org/wiki/File:Timur_reconstruction03.png">user:shakko</a></td><td>CC BY-SA 3.0</td></tr><tr><td>1405</td><td>Expéditions de Zheng He</td><td><a href="https://commons.wikimedia.org/wiki/File:Zheng_He.jpg">hassan saeed from Melaka, Malaysia</a></td><td>CC BY-SA 2.0</td></tr><tr><td>1428</td><td>Lê Lợi libère le Viêt Nam</td><td><a href="https://commons.wikimedia.org/wiki/File:Le_Loi_statue.JPG">Nguyễn Thanh Quang</a></td><td>CC BY-SA 3.0</td></tr><tr><td>1446</td><td>L&#x27;alphabet hangeul</td><td><a href="https://commons.wikimedia.org/wiki/File:Hangeul.svg">DarkEvil</a></td><td>Public domain</td></tr><tr><td>1453</td><td>Prise de Constantinople</td><td><a href="https://commons.wikimedia.org/wiki/File:Benjamin-Constant-The_Entry_of_Mahomet_II_into_Constantinople-1876.jpg">Jean-Joseph Benjamin-Constant</a></td><td>Public domain</td></tr><tr><td>1498</td><td>Vasco de Gama à Calicut</td><td><a href="https://commons.wikimedia.org/wiki/File:Vasco_da_Gama_-_1838.png">António Manuel da Fonseca</a></td><td>Public domain</td></tr><tr><td>1501</td><td>Ismaïl Ier et les Safavides</td><td><a href="https://commons.wikimedia.org/wiki/File:Shah_Ismail_I_Safavid%2C_Behzad.jpg">Kamāl ud-Dīn Behzād</a></td><td>Public domain</td></tr><tr><td>1526</td><td>Panipat : naissance de l&#x27;Empire moghol</td><td><a href="https://commons.wikimedia.org/wiki/File:The_battle_of_Panipat_and_the_death_of_Sultan_Ibr%C4%81h%C4%ABm%2C_the_last_of_the_L%C5%8Dd%C4%AB_Sultans_of_Delhi.jpg">Ẓahīr ud-Dīn Muḥammad Bābur (1483-1530)</a></td><td>Public domain</td></tr><tr><td>1644</td><td>Les Mandchous à Pékin</td><td><a href="https://commons.wikimedia.org/wiki/File:Shanhaiguan.gif">Auteur inconnu</a></td><td>Public domain</td></tr><tr><td>1752</td><td>Les Qing anéantissent les Dzoungars</td><td><a href="https://commons.wikimedia.org/wiki/File:Dzungar_Tribe_Genocide.png">A collaboration between Chinese and European painters. The Jesuit missionaries involved i…</a></td><td>Public domain</td></tr><tr><td>1757</td><td>Bataille de Plassey</td><td><a href="https://commons.wikimedia.org/wiki/File:Lord_Clive_meeting_with_Mir_Jafar_after_the_Battle_of_Plassey.jpg">Francis Hayman</a></td><td>Public domain</td></tr><tr><td>1825</td><td>Guerre de Java</td><td><a href="https://commons.wikimedia.org/wiki/File:Aanval_van_de_colonne_Le_Bron_de_Vexela_op_Dipo_Negoro_nabij_Gawok.jpg">J.P. de Veer</a></td><td>Public domain</td></tr><tr><td>1839</td><td>Première guerre de l&#x27;opium</td><td><a href="https://commons.wikimedia.org/wiki/File:Destroying_Chinese_war_junks%2C_by_E._Duncan_%281843%29.jpg">Edward Duncan</a></td><td>Public domain</td></tr><tr><td>1850</td><td>Révolte des Taiping</td><td><a href="https://commons.wikimedia.org/wiki/File:Naval_battle_between_Taiping-Qing_on_Yangtze.jpg">Auteur inconnu</a></td><td>Public domain</td></tr><tr><td>1857</td><td>Révolte de 1857</td><td><a href="https://commons.wikimedia.org/wiki/File:Indian_Rebellion_of_1857.jpg">Unknown author Cambridge University Press; Stanford&#x27;s Geogl. Estabt..</a></td><td>Public domain</td></tr><tr><td>1868</td><td>Restauration de Meiji</td><td><a href="https://commons.wikimedia.org/wiki/File:MeijiJoukyou.jpg">Alfred Roussin</a></td><td>Public domain</td></tr><tr><td>1885</td><td>Mouvement Cần Vương</td><td><a href="https://commons.wikimedia.org/wiki/File:Chieu_Can_Vuong.jpg">Nguyen Dynasty in 19th century</a></td><td>Public domain</td></tr><tr><td>1898</td><td>Les Philippines américaines</td><td><a href="https://commons.wikimedia.org/wiki/File:Manila646_1899.jpg">Perley Fremont Rockett</a></td><td>Public domain</td></tr><tr><td>1910</td><td>Annexion de la Corée</td><td><a href="https://commons.wikimedia.org/wiki/File:General_power_of_attorney_to_Lee_Wan-Yong_signed_and_sealed_by_Sunjong.jpg">Sunjong of Korean Empire</a></td><td>Public domain</td></tr><tr><td>1916</td><td>Révolte de 1916 en Asie centrale (Ürkün)</td><td><a href="https://commons.wikimedia.org/wiki/File:Kyrgyz_fleeing_to_China_after_the_1916_Central_Asian_revolt.jpg">Unknown author</a></td><td>Public domain</td></tr><tr><td>1919</td><td>Mouvements du 1er Mars et du 4 Mai</td><td><a href="https://commons.wikimedia.org/wiki/File:Beijing_students_protesting_the_Treaty_of_Versailles_%28May_4%2C_1919%29.jpg">Unknown author</a></td><td>Public domain</td></tr><tr><td>1943</td><td>Famine du Bengale</td><td><a href="https://commons.wikimedia.org/wiki/File:Dead_or_dying_children_on_a_Calcutta_street_%28the_Statesman_22_August_1943%29.jpg">The Statesman, Calcutta, India</a></td><td>Public domain</td></tr><tr><td>1947</td><td>Indépendance et partition de l&#x27;Inde</td><td><a href="https://commons.wikimedia.org/wiki/File:Partition_of_India_1947_es.svg">Superbenjamin (original); Milenioscuro</a></td><td>CC BY-SA 4.0</td></tr><tr><td>1948</td><td>Création d&#x27;Israël et Nakba</td><td><a href="https://commons.wikimedia.org/wiki/File:Abdul_Qader_April_1948_ii.jpg">Chalil Rissas</a></td><td>Public domain</td></tr><tr><td>1949</td><td>République populaire de Chine</td><td><a href="https://commons.wikimedia.org/wiki/File:CHN_orthographic.svg">Addicted04</a></td><td>CC BY-SA 3.0</td></tr><tr><td>1975</td><td>Fin de la guerre du Viêt Nam</td><td><a href="https://commons.wikimedia.org/wiki/File:CH-53_landing_at_Defense_Attach%C3%A9_Office_compound%2C_Operation_Frequent_Wind.jpg">Dirck Halstead</a></td><td>Public domain</td></tr><tr><td>1979</td><td>Révolution islamique en Iran</td><td><a href="https://commons.wikimedia.org/wiki/File:%D8%A7%D8%B9%D8%AA%D8%B1%D8%A7%D8%B6_%D9%85%D8%B1%D8%AF%D9%85_%D8%A7%D9%86%D9%82%D9%84%D8%A7%D8%A8%DB%8C.JPG">Unknown author</a></td><td>Public domain</td></tr><tr><td>1991</td><td>Indépendances post-soviétiques</td><td><a href="https://commons.wikimedia.org/wiki/File:Grand_Kremlin_Palace_fa%C3%A7ade%2C_1982-2008.jpg">Photos by Steve/Ruth Bosman (1982) and Ed Yourdon (2008); montage by MaGioZal</a></td><td>CC BY-SA 3.0</td></tr></tbody></table></details>
+<details><summary>Europe : 28 images</summary><table class="pg-t pg-imgs"><thead><tr><th>Année</th><th>Événement</th><th>Auteur (page du fichier)</th><th>Licence</th></tr></thead><tbody><tr><td>1000</td><td>Étienne Ier couronné roi de Hongrie</td><td><a href="https://commons.wikimedia.org/wiki/File:Tabula_hungariae.jpg">Lázár deák (Lazarus secretarius)</a></td><td>Public domain</td></tr><tr><td>1096</td><td>Départ de la première croisade</td><td><a href="https://commons.wikimedia.org/wiki/File:Charles_Laplante_-_La_premi%C3%A8re_croisade_%28illustration_pour_Fran%C3%A7ois_Guizot%29.png">Charles Laplante</a></td><td>Public domain</td></tr><tr><td>1313</td><td>Özbeg, khan de la Horde d&#x27;Or, et l&#x27;islam</td><td><a href="https://commons.wikimedia.org/wiki/File:Portrait_of_Khan_Uzbek.jpg">A. Dalorto</a></td><td>CC BY-SA 4.0</td></tr><tr><td>1347</td><td>Peste noire en Europe</td><td><a href="https://commons.wikimedia.org/wiki/File:1346-1353_spread_of_the_Black_Death_in_Europe_map.svg">Flappiefh</a></td><td>CC BY-SA 4.0</td></tr><tr><td>1444</td><td>Captifs africains vendus à Lagos</td><td><a href="https://commons.wikimedia.org/wiki/File:Vista_Centro_Hist%C3%B3rico_de_Lagos_%28cropped%29.jpg">Bextrel</a></td><td>CC BY-SA 4.0</td></tr><tr><td>1492</td><td>Premier voyage de Christophe Colomb</td><td><a href="https://commons.wikimedia.org/wiki/File:Ridolfo_del_Ghirlandaio_-_Ritratto_di_Cristoforo_Colombo_%281520%29.jpg">Ridolfo del Ghirlandaio</a></td><td>Public domain</td></tr><tr><td>1492</td><td>Reddition de Grenade</td><td><a href="https://commons.wikimedia.org/wiki/File:La_Rendici%C3%B3n_de_Granada_-_Pradilla.jpg">Francisco Pradilla y Ortiz</a></td><td>Public domain</td></tr><tr><td>1609</td><td>Expulsion des Morisques</td><td><a href="https://commons.wikimedia.org/wiki/File:Embarco_moriscos_en_el_Grao_de_valencia.jpg">Pere Oromig</a></td><td>Public domain</td></tr><tr><td>1618</td><td>Guerre de Trente Ans</td><td><a href="https://commons.wikimedia.org/wiki/File:Carl_Friedrich_Lessing_-_The_Siege_%28Defense_of_a_Church_Courtyard_During_the_Thirty_Years%E2%80%99_War%29_-_Google_Art_Project.jpg">Karl Friedrich Lessing</a></td><td>Public domain</td></tr><tr><td>1648</td><td>Soulèvement cosaque de Khmelnytsky</td><td><a href="https://commons.wikimedia.org/wiki/File:1730_map_of_the_Russian_Empire_by_Philipp_Johann_Strahlenberg.jpg">Philipp Johann Strahlenberg</a></td><td>Public domain</td></tr><tr><td>1683</td><td>Bataille de Vienne</td><td><a href="https://commons.wikimedia.org/wiki/File:Emp%C3%A8ri_Otoman_-_Expansion_territ%C3%B2riala_de_1307_a_1683.png">Nicolas Eynaud</a></td><td>CC BY-SA 3.0</td></tr><tr><td>1783</td><td>Annexion du khanat de Crimée par la Russie</td><td><a href="https://commons.wikimedia.org/wiki/File:Arrival_of_Catherine_II_in_Feodosiya.png">Ivan Aivazovsky</a></td><td>Public domain</td></tr><tr><td>1804</td><td>Premier soulèvement serbe</td><td><a href="https://commons.wikimedia.org/wiki/File:Osvajanje_Beograda.jpg">Katarina Ivanović</a></td><td>Public domain</td></tr><tr><td>1833</td><td>Abolition de l&#x27;esclavage dans l&#x27;Empire britannique</td><td><a href="https://commons.wikimedia.org/wiki/File:Coat_of_Arms_of_the_United_Kingdom_%281816-1837%29.svg">Sodacan</a></td><td>CC BY-SA 3.0</td></tr><tr><td>1845</td><td>Grande Famine en Irlande</td><td><a href="https://commons.wikimedia.org/wiki/File:Skibbereen_by_James_Mahony%2C_1847.JPG">James Mahony</a></td><td>Public domain</td></tr><tr><td>1864</td><td>Défaite et expulsion des Circassiens</td><td><a href="https://commons.wikimedia.org/wiki/File:Resettlement_of_Circassians_Into_Ottoman_Empire.jpg">Ercwlff</a></td><td>CC BY-SA 3.0</td></tr><tr><td>1871</td><td>Proclamation de l&#x27;Empire allemand</td><td><a href="https://commons.wikimedia.org/wiki/File:Flag_of_Germany_%281867%E2%80%931918%29.svg">Adolf Soetbeer, Otto von Bismarck (original); B1mbo, Madden (vector)</a></td><td>Public domain</td></tr><tr><td>1884</td><td>Conférence de Berlin</td><td><a href="https://commons.wikimedia.org/wiki/File:Kongokonferenz.jpg">Adalbert von Roessler</a></td><td>Public domain</td></tr><tr><td>1914</td><td>Entrée en guerre des grandes puissances</td><td><a href="https://commons.wikimedia.org/wiki/File:Montage_photo_1914-1918.png">Nangniot</a></td><td>CC0</td></tr><tr><td>1915</td><td>Génocide des Arméniens : arrestations et déportations (1915)</td><td><a href="https://commons.wikimedia.org/wiki/File:Column_of_deportees_walking_through_Harput_vilayet_during_the_Armenian_genocide_%28cropped%29.jpg">Unknown author</a></td><td>Public domain</td></tr><tr><td>1917</td><td>Révolution d&#x27;Octobre</td><td><a href="https://commons.wikimedia.org/wiki/File:1730_map_of_the_Russian_Empire_by_Philipp_Johann_Strahlenberg.jpg">Philipp Johann Strahlenberg</a></td><td>Public domain</td></tr><tr><td>1918</td><td>Restauration de l&#x27;indépendance de la Pologne</td><td><a href="https://commons.wikimedia.org/wiki/File:Independence_Day_Warsaw_2013_MG_5572.JPG">Wistula</a></td><td>CC BY-SA 3.0</td></tr><tr><td>1932</td><td>Holodomor</td><td><a href="https://commons.wikimedia.org/wiki/File:HolodomorKharkiv_1933_Wienerberger.jpg">Alexander Wienerberger</a></td><td>Public domain</td></tr><tr><td>1945</td><td>Génocide des juifs d&#x27;Europe (Shoah)</td><td><a href="https://commons.wikimedia.org/wiki/File:Selection_on_the_ramp_at_Auschwitz-Birkenau%2C_1944_%28Auschwitz_Album%29_1b.jpg">Bernhard Walter</a></td><td>Public domain</td></tr><tr><td>1954</td><td>Guerre d&#x27;Algérie</td><td><a href="https://commons.wikimedia.org/wiki/File:Algerian_war_collage_wikipedia.jpg">Madame Grinderche</a></td><td>Public domain</td></tr><tr><td>1989</td><td>Chute du mur de Berlin</td><td><a href="https://commons.wikimedia.org/wiki/File:Berlinermauer.jpg">Noir</a></td><td>CC BY-SA 3.0</td></tr><tr><td>1991</td><td>Dissolution de l&#x27;URSS</td><td><a href="https://commons.wikimedia.org/wiki/File:1730_map_of_the_Russian_Empire_by_Philipp_Johann_Strahlenberg.jpg">Philipp Johann Strahlenberg</a></td><td>Public domain</td></tr><tr><td>1995</td><td>Massacre de Srebrenica</td><td><a href="https://commons.wikimedia.org/wiki/File:Srebrenica_massacre_memorial_gravestones_2009_1.jpg">Michael Büker</a></td><td>CC BY-SA 3.0</td></tr></tbody></table></details>
+<details><summary>Océanie : 40 images</summary><table class="pg-t pg-imgs"><thead><tr><th>Année</th><th>Événement</th><th>Auteur (page du fichier)</th><th>Licence</th></tr></thead><tbody><tr><td>1000</td><td>Peuplement d&#x27;Hawaï</td><td><a href="https://commons.wikimedia.org/wiki/File:Na_mokupuni_o_Hawaii_nei_LOC_98680907.jpg">Kalama, Simona P.; Lahainaluna Seminary</a></td><td>Public domain</td></tr><tr><td>1180</td><td>Construction mégalithique de Nan Madol</td><td><a href="https://commons.wikimedia.org/wiki/File:Nan_madol.jpg">NOAA</a></td><td>Public domain</td></tr><tr><td>1200</td><td>Expansion de la sphère tongienne</td><td><a href="https://commons.wikimedia.org/wiki/File:Flag_of_Tonga_%281862-1866%29.svg">Thommy</a></td><td>Public domain</td></tr><tr><td>1200</td><td>Peuplement de Rapa Nui (datation discutée)</td><td><a href="https://commons.wikimedia.org/wiki/File:Easter_island_and_south_america.jpg">CIA</a></td><td>Public domain</td></tr><tr><td>1521</td><td>Magellan à Guam</td><td><a href="https://commons.wikimedia.org/wiki/File:Ferdinand_Magellan.jpg">Unknown author</a></td><td>Public domain</td></tr><tr><td>1628</td><td>Isokelekel renverse les Saudeleur</td><td><a href="https://commons.wikimedia.org/wiki/File:Nan_madol.jpg">NOAA</a></td><td>Public domain</td></tr><tr><td>1670</td><td>Guerres hispano-chamorro</td><td><a href="https://commons.wikimedia.org/wiki/File:Flag_of_Guam.svg">Xrmap</a></td><td>Public domain</td></tr><tr><td>1720</td><td>Pêcheurs de trépang makassars et Yolngu</td><td><a href="https://commons.wikimedia.org/wiki/File:Macassan_prau.jpg">Auteur inconnu</a></td><td>Public domain</td></tr><tr><td>1770</td><td>Cook à Botany Bay</td><td><a href="https://commons.wikimedia.org/wiki/File:Sydney_from_Botany_Bay_looking_north_%28aerial%29.jpg">Tim Starling</a></td><td>CC BY 2.0</td></tr><tr><td>1788</td><td>Première flotte à Sydney Cove</td><td><a href="https://commons.wikimedia.org/wiki/File:A_view_of_Botany_Bay_A1475003h_%28cropped%29.jpg">Original drawing by R. Cleveley, engraving by T. Medland.</a></td><td>Public domain</td></tr><tr><td>1792</td><td>Pemulwuy et les raids de Parramatta</td><td><a href="https://commons.wikimedia.org/wiki/File:Mounted_police_and_blacks.jpg">W.Walton after Louisa and Godfrey Charles Mundy</a></td><td>Public domain</td></tr><tr><td>1795</td><td>Kamehameha unifie le royaume d&#x27;Hawaï</td><td><a href="https://commons.wikimedia.org/wiki/File:Flag_of_Hawaii.svg">Dbenbenn</a></td><td>Public domain</td></tr><tr><td>1830</td><td>La Ligne noire</td><td><a href="https://commons.wikimedia.org/wiki/File:Aborigines_attacking_Milton_farm.png">Unknown British artist, after John Allen</a></td><td>Public domain</td></tr><tr><td>1835</td><td>Déclaration d&#x27;indépendance de la Nouvelle-Zélande</td><td><a href="https://commons.wikimedia.org/wiki/File:He_Whakaputanga_o_te_Rangatiratanga_o_Nu_Tireni_%28known_as_The_Declaration_of_Independence%29_%28Page_1_of_3%29%2C_1835_%2810430000633%29.jpg">Archives New Zealand from New Zealand</a></td><td>CC BY-SA 2.0</td></tr><tr><td>1840</td><td>Traité de Waitangi</td><td><a href="https://commons.wikimedia.org/wiki/File:Treatyofwaitangi.jpg">William Hobson, James Freeman, and James Busby (English version); Henry Williams and Edwa…</a></td><td>Public domain</td></tr><tr><td>1842</td><td>Protectorat français de Tahiti</td><td><a href="https://commons.wikimedia.org/wiki/File:Flag_of_the_Kingdom_of_Tahiti.svg">Vilallonga</a></td><td>Public domain</td></tr><tr><td>1843</td><td>Reconnaissance internationale du royaume d&#x27;Hawaï</td><td><a href="https://commons.wikimedia.org/wiki/File:La_Kuokoa_o_Hawaii_Nei.jpg">Kingdom of Hawaii</a></td><td>Public domain</td></tr><tr><td>1845</td><td>Tāufaʻāhau unifie Tonga</td><td><a href="https://commons.wikimedia.org/wiki/File:Tonga_group.jpg">Admiralty. Naval Intelligence Division.</a></td><td>Public domain</td></tr><tr><td>1858</td><td>Mouvement du roi māori</td><td><a href="https://commons.wikimedia.org/wiki/File:Kiingitanga_crest_with_motto.svg">Radicuil</a></td><td>CC BY-SA 4.0</td></tr><tr><td>1862</td><td>Raid péruvien à Rapa Nui</td><td><a href="https://commons.wikimedia.org/wiki/File:Easter_island_and_south_america.jpg">CIA</a></td><td>Public domain</td></tr><tr><td>1863</td><td>Invasion du Waikato</td><td><a href="https://commons.wikimedia.org/wiki/File:Auckland-Museum-Tamaki-Paenga-Hira-New-Zealand-Wars-Memorial-Alcove-September-2017.jpg">VPassau</a></td><td>CC0</td></tr><tr><td>1863</td><td>Le recrutement au Queensland</td><td><a href="https://commons.wikimedia.org/wiki/File:Seizure_of_blackbirder_Daphne.jpg">Samuel Calvert (1828-1913) and Oswald Rose Campbell (1820-1887)</a></td><td>Public domain</td></tr><tr><td>1874</td><td>Cession des Fidji à la Grande-Bretagne</td><td><a href="https://commons.wikimedia.org/wiki/File:FIJI_CLUB_DANCE.png">Drawn by Joseph Drayton. Engraved by Rawdon, Wright &amp; Hatch.</a></td><td>Public domain</td></tr><tr><td>1878</td><td>Insurrection kanak de 1878</td><td><a href="https://commons.wikimedia.org/wiki/File:A_long_columm_of_men..._%28Souvenirs_de_la_Nouvelle_Cal%C3%A9donie%2C_1881%29.jpg">Jules Férat</a></td><td>Public domain</td></tr><tr><td>1879</td><td>Résistance passive de Parihaka</td><td><a href="https://commons.wikimedia.org/wiki/File:Parihaka-1.jpg">User:Pixeltransfer</a></td><td>CC BY-SA 3.0</td></tr><tr><td>1893</td><td>Renversement de la reine Liliʻuokalani</td><td><a href="https://commons.wikimedia.org/wiki/File:Flag_of_Hawaii.svg">Dbenbenn</a></td><td>Public domain</td></tr><tr><td>1898</td><td>Annexion d&#x27;Hawaï et prise de Guam</td><td><a href="https://commons.wikimedia.org/wiki/File:Na_mokupuni_o_Hawaii_nei_LOC_98680907.jpg">Kalama, Simona P.; Lahainaluna Seminary</a></td><td>Public domain</td></tr><tr><td>1901</td><td>Fédération australienne</td><td><a href="https://commons.wikimedia.org/wiki/File:Town_Hall%2C_Sydney%2C_Inauguration_of_Australian_Commonwealth.jpg">W. A. Gullick</a></td><td>Public domain</td></tr><tr><td>1910</td><td>Générations volées</td><td><a href="https://commons.wikimedia.org/wiki/File:QVB135lg.jpg">The original uploader was Bjenks at English Wikipedia.</a></td><td>Attribution</td></tr><tr><td>1942</td><td>Piste de Kokoda</td><td><a href="https://commons.wikimedia.org/wiki/File:Australian_39th_Battalion_after_the_Kokoda_Track_campaign_1942_%28AWM_013289%29.jpg">Parer, Damien Peter</a></td><td>Public domain</td></tr><tr><td>1946</td><td>Opération Crossroads à Bikini</td><td><a href="https://commons.wikimedia.org/wiki/File:CrossroadsAble2.gif">USDE</a></td><td>Public domain</td></tr><tr><td>1962</td><td>Indépendance des Samoa</td><td><a href="https://commons.wikimedia.org/wiki/File:Samoa_Cram_Map_1896.jpg">Auteur inconnu</a></td><td>CC BY-SA 3.0</td></tr><tr><td>1962</td><td>Moruroa, site d&#x27;essais</td><td><a href="https://commons.wikimedia.org/wiki/File:Moruroa_atoll.JPG">NASA</a></td><td>Public domain</td></tr><tr><td>1966</td><td>Grève de Wave Hill (Gurindji)</td><td><a href="https://commons.wikimedia.org/wiki/File:Prime_Minister_Gough_Whitlam_pours_soil_into_the_hand_of_traditional_land_owner_Vincent_Lingiari_1975_Mervyn_Bishop.jpg">Mervyn Bishop</a></td><td>Public domain</td></tr><tr><td>1969</td><td>Acte de libre choix en Nouvelle-Guinée occidentale</td><td><a href="https://commons.wikimedia.org/wiki/File:Indonesia_2002_CIA_map.jpg">Central Intelligence Agency, United States of America</a></td><td>Public domain</td></tr><tr><td>1975</td><td>Indépendance de la Papouasie-Nouvelle-Guinée</td><td><a href="https://commons.wikimedia.org/wiki/File:Flag_of_Papua_New_Guinea.svg">Nightstallion</a></td><td>Public domain</td></tr><tr><td>1976</td><td>Voyage du Hōkūleʻa</td><td><a href="https://commons.wikimedia.org/wiki/File:Hokule%27a.jpg">Phil Uhl</a></td><td>CC BY-SA 3.0</td></tr><tr><td>1992</td><td>Arrêt Mabo</td><td><a href="https://commons.wikimedia.org/wiki/File:Coat_of_arms_of_the_Commonwealth_of_Australia.svg">Sodacan</a></td><td>Public domain</td></tr><tr><td>2008</td><td>Excuses nationales australiennes</td><td><a href="https://commons.wikimedia.org/wiki/File:QVB135lg.jpg">The original uploader was Bjenks at English Wikipedia.</a></td><td>Attribution</td></tr><tr><td>2018</td><td>Référendums en Nouvelle-Calédonie</td><td><a href="https://commons.wikimedia.org/wiki/File:New_Caledonia_in_France_%28zoomed%29.svg">TUBS</a></td><td>CC BY-SA 3.0</td></tr></tbody></table></details>
+
+ <h2 id="musique">Musique</h2>
+ <p>Musique de l'accueil composée pour l'atlas par programme (scripts <code>antiquite/musique/gen*.py</code> du dépôt), sans œuvre
+  tierce : CC BY-SA 4.0.</p>
+
+ <h2 id="bibliotheques">Bibliothèques et polices copiées dans le site</h2>
+ <table class="pg-t">
+  <thead><tr><th>Élément</th><th>Usage</th><th>Licence</th></tr></thead>
+  <tbody>
+   <tr><td><a href="https://github.com/d3/d3-geo">d3-geo</a> 3.1.2 et <a href="https://github.com/d3/d3-array">d3-array</a> 3.2.5, Mike Bostock</td><td>Projections et dessin du globe (accueil, film)</td><td>ISC (<a href="assets/lib/LICENCE-d3-geo.txt">texte</a>, <a href="assets/lib/LICENCE-d3-array.txt">texte</a>)</td></tr>
+   <tr><td><a href="https://github.com/topojson/topojson-client">topojson-client</a> 3.1.0, Mike Bostock</td><td>Lecture des contours TopoJSON</td><td>ISC (<a href="assets/lib/LICENCE-topojson-client.txt">texte</a>)</td></tr>
+   <tr><td><a href="https://github.com/noirblancrouge/YoungSerif">Young Serif</a>, The Young Serif Project Authors</td><td>Titres</td><td>SIL OFL 1.1 (<a href="assets/polices/LICENCE-young-serif.txt">texte</a>)</td></tr>
+   <tr><td><a href="https://github.com/Instrument/instrument-sans">Instrument Sans</a>, The Instrument Sans Project Authors</td><td>Texte courant</td><td>SIL OFL 1.1 (<a href="assets/polices/LICENCE-instrument-sans.txt">texte</a>)</td></tr>
+   <tr><td><a href="https://github.com/JetBrains/JetBrainsMono">JetBrains Mono</a>, The JetBrains Mono Project Authors</td><td>Étiquettes et chiffres</td><td>SIL OFL 1.1 (<a href="assets/polices/LICENCE-jetbrains-mono.txt">texte</a>)</td></tr>
+  </tbody>
+ </table>
+ <p>Polices distribuées par le projet <a href="https://fontsource.org/">Fontsource</a>.</p>
+
+ <h2 id="outils">Outils de construction et de test</h2>
+ <ul>
+  <li><a href="https://github.com/mbloch/mapshaper">mapshaper</a> (Matthew Bloch), simplification des tracés : MPL-2.0.</li>
+  <li><a href="https://github.com/svg/svgo">svgo</a>, optimisation des drapeaux : MIT.</li>
+  <li><a href="https://playwright.dev/">Playwright</a> (Microsoft), tests automatiques et captures : Apache-2.0.</li>
+  <li><a href="https://www.python.org/">Python</a> et <a href="https://nodejs.org/">Node.js</a>, scripts de construction.</li>
+  <li>Réalisé avec l'aide de Claude (Anthropic) pour la conception, la rédaction et le code.</li>
+ </ul>
+
+ <h2 id="avis">Avis de licence exigés</h2>
+ <details><summary>flag-icons (MIT)</summary><pre>The MIT License (MIT)
+
+Copyright (c) 2013 Panayiotis Lipiridis
+
+Permission is hereby granted, free of charge, to any person obtaining a copy of
+this software and associated documentation files (the &quot;Software&quot;), to deal in
+the Software without restriction, including without limitation the rights to
+use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies
+of the Software, and to permit persons to whom the Software is furnished to do
+so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED &quot;AS IS&quot;, WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.</pre></details>
+<details><summary>world-atlas (ISC)</summary><pre>Copyright 2013-2019 Michael Bostock
+
+Permission to use, copy, modify, and/or distribute this software for any purpose
+with or without fee is hereby granted, provided that the above copyright notice
+and this permission notice appear in all copies.
+
+THE SOFTWARE IS PROVIDED &quot;AS IS&quot; AND THE AUTHOR DISCLAIMS ALL WARRANTIES WITH
+REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF MERCHANTABILITY AND
+FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR ANY SPECIAL, DIRECT,
+INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES WHATSOEVER RESULTING FROM LOSS
+OF USE, DATA OR PROFITS, WHETHER IN AN ACTION OF CONTRACT, NEGLIGENCE OR OTHER
+TORTIOUS ACTION, ARISING OUT OF OR IN CONNECTION WITH THE USE OR PERFORMANCE OF
+THIS SOFTWARE.</pre></details>
+<details><summary>d3-geo (ISC)</summary><pre>Copyright 2010-2026 Mike Bostock
+
+Permission to use, copy, modify, and/or distribute this software for any purpose
+with or without fee is hereby granted, provided that the above copyright notice
+and this permission notice appear in all copies.
+
+THE SOFTWARE IS PROVIDED &quot;AS IS&quot; AND THE AUTHOR DISCLAIMS ALL WARRANTIES WITH
+REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF MERCHANTABILITY AND
+FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR ANY SPECIAL, DIRECT,
+INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES WHATSOEVER RESULTING FROM LOSS
+OF USE, DATA OR PROFITS, WHETHER IN AN ACTION OF CONTRACT, NEGLIGENCE OR OTHER
+TORTIOUS ACTION, ARISING OUT OF OR IN CONNECTION WITH THE USE OR PERFORMANCE OF
+THIS SOFTWARE.
+
+This license applies to GeographicLib, versions 1.12 and later.
+
+Copyright 2008-2012 Charles Karney
+
+Permission is hereby granted, free of charge, to any person obtaining a copy of
+this software and associated documentation files (the &quot;Software&quot;), to deal in
+the Software without restriction, including without limitation the rights to
+use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of
+the Software, and to permit persons to whom the Software is furnished to do so,
+subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED &quot;AS IS&quot;, WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS
+FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.  IN NO EVENT SHALL THE AUTHORS OR
+COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER
+IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN
+CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.</pre></details>
+<details><summary>d3-array (ISC)</summary><pre>Copyright 2010-2026 Mike Bostock
+
+Permission to use, copy, modify, and/or distribute this software for any purpose
+with or without fee is hereby granted, provided that the above copyright notice
+and this permission notice appear in all copies.
+
+THE SOFTWARE IS PROVIDED &quot;AS IS&quot; AND THE AUTHOR DISCLAIMS ALL WARRANTIES WITH
+REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF MERCHANTABILITY AND
+FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR ANY SPECIAL, DIRECT,
+INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES WHATSOEVER RESULTING FROM LOSS
+OF USE, DATA OR PROFITS, WHETHER IN AN ACTION OF CONTRACT, NEGLIGENCE OR OTHER
+TORTIOUS ACTION, ARISING OUT OF OR IN CONNECTION WITH THE USE OR PERFORMANCE OF
+THIS SOFTWARE.</pre></details>
+<details><summary>topojson-client (ISC)</summary><pre>Copyright 2012-2019 Michael Bostock
+
+Permission to use, copy, modify, and/or distribute this software for any purpose
+with or without fee is hereby granted, provided that the above copyright notice
+and this permission notice appear in all copies.
+
+THE SOFTWARE IS PROVIDED &quot;AS IS&quot; AND THE AUTHOR DISCLAIMS ALL WARRANTIES WITH
+REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF MERCHANTABILITY AND
+FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR ANY SPECIAL, DIRECT,
+INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES WHATSOEVER RESULTING FROM LOSS
+OF USE, DATA OR PROFITS, WHETHER IN AN ACTION OF CONTRACT, NEGLIGENCE OR OTHER
+TORTIOUS ACTION, ARISING OUT OF OR IN CONNECTION WITH THE USE OR PERFORMANCE OF
+THIS SOFTWARE.</pre></details>
+
+ <p class="pg-pied"><a href="mentions-legales.html">Mentions légales</a> · <a href="https://github.com/wallideb/HumanOdyssey">Code source</a></p>
+</main>
+<script>
+/* Atlas des histoires humaines — icônes (grille 24, trait 1,75, extrémités rondes).
+   akIcon("nom"[, taille]) renvoie une chaîne SVG ; la couleur suit `currentColor`. */
+const AK_ICONS={
+"menu":'<path d="M4 7h16M4 12h16M4 17h10"/>',
+"accueil":'<path d="M4 11l8-7 8 7M6 9.5V20h12V9.5M10 20v-5.5h4V20"/>',
+"film":'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M7.5 5v14M16.5 5v14M3 9.7h4.5M3 14.3h4.5M16.5 9.7H21M16.5 14.3H21"/>',
+"globe":'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a13 13 0 0 1 0 18 13 13 0 0 1 0-18"/>',
+"carte":'<path d="M3 6.5l6-2.5 6 2.5 6-2.5v13.5l-6 2.5-6-2.5-6 2.5zM9 4v13.5M15 6.5V20"/>',
+"lecture":'<path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/>',
+"pause":'<path d="M8.5 6v12M15.5 6v12" stroke-width="3"/>',
+"precedent":'<path d="M6.5 6v12M18 6.5v11L9.5 12z"/>',
+"suivant":'<path d="M17.5 6v12M6 6.5v11l8.5-5.5z"/>',
+"vitesse":'<path d="M5 17a8.5 8.5 0 1 1 14 0M12 13.5l4-5"/><circle cx="12" cy="13.5" r="1.2"/>',
+"recherche":'<circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/>',
+"calques":'<path d="M12 4l9 4.5-9 4.5-9-4.5zM3.5 12.5l8.5 4.2 8.5-4.2M3.5 16.3l8.5 4.2 8.5-4.2"/>',
+"langues":'<path d="M4 5.5h16V16h-8.5L7 20v-4H4zM8 9.3h8M8 12.5h5"/>',
+"deux-mondes":'<circle cx="9" cy="12" r="6"/><circle cx="15" cy="12" r="6"/>',
+"visite":'<circle cx="12" cy="12" r="9"/><path d="M15.7 8.3l-2.2 5.2-5.2 2.2 2.2-5.2z"/>',
+"essentiel":'<path d="M5 9h14M5 15h8"/>',
+"complet":'<path d="M5 6h14M5 10h14M5 14h14M5 18h8"/>',
+"image":'<rect x="3.5" y="5" width="17" height="14" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="M4 17.5l5-4.5 3.5 3 3-2.5 5 4"/>',
+"source":'<path d="M12 6.5c-2-1.3-4.7-1.7-8-1.5v13c3.3-.2 6 .2 8 1.5 2-1.3 4.7-1.7 8-1.5V5c-3.3-.2-6 .2-8 1.5zM12 6.5v13"/>',
+"lien":'<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/>',
+"partager":'<path d="M12 15V4M8 7.5l4-4 4 4M7 11H5v9h14v-9h-2"/>',
+"copier":'<rect x="8.5" y="8.5" width="11" height="11" rx="2"/><path d="M15.5 8.5V6A1.5 1.5 0 0 0 14 4.5H6A1.5 1.5 0 0 0 4.5 6v8A1.5 1.5 0 0 0 6 15.5h2.5"/>',
+"externe":'<path d="M13.5 4.5h6v6M19.5 4.5L11 13M17 14.5v5H4.5V7h5"/>',
+"fermer":'<path d="M6 6l12 12M18 6L6 18"/>',
+"coche":'<path d="M5 12.5l4.5 4.5L19 7.5"/>',
+"plein-ecran":'<path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/>',
+"reduire":'<path d="M9 4v5H4M20 9h-5V4M15 20v-5h5M4 15h5v5"/>',
+"son":'<path d="M4 10v4h3.5l4.5 4V6l-4.5 4zM15.5 9a4 4 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/>',
+"son-coupe":'<path d="M4 10v4h3.5l4.5 4V6l-4.5 4zM16 9.5l5 5M21 9.5l-5 5"/>',
+"plus":'<path d="M12 5v14M5 12h14"/>',
+"moins":'<path d="M5 12h14"/>',
+"recadrer":'<circle cx="12" cy="12" r="3.5"/><path d="M12 3v4M12 17v4M3 12h4M17 12h4"/>',
+"info":'<circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.01"/>',
+"aide":'<circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.7 2.2c-.8.5-1.2 1-1.2 1.8M12 17v.01"/>',
+"chevron-haut":'<path d="M6 15l6-6 6 6"/>',
+"chevron-bas":'<path d="M6 9l6 6 6-6"/>',
+"chevron-gauche":'<path d="M15 6l-6 6 6 6"/>',
+"chevron-droite":'<path d="M9 6l6 6-6 6"/>',
+"fleche-suite":'<path d="M4 12h15M13 6l6 6-6 6"/>',
+"lieu":'<path d="M12 21s-6.5-6-6.5-11a6.5 6.5 0 0 1 13 0c0 5-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/>',
+"drapeau":'<path d="M6 21V4M6 5h11.5l-2.5 4 2.5 4H6"/>',
+"reprise":'<path d="M4.5 12a7.5 7.5 0 1 0 2.3-5.4M4.5 4v4h4M10.5 9.5v5l4-2.5z"/>',
+"mouvements":'<path d="M4 18c1.5-7 6.5-10.5 14-10M14.5 4l4 4-4.5 3.5"/>',
+"pays":'<path d="M5 6.5l7-2.5 7 3v9l-6 4-8-3z" stroke-dasharray="2.6 2.8"/>',
+"avant":'<path d="M7 4h10M7 20h10M8.5 4v3c0 2.5 3.5 3.2 3.5 5s-3.5 2.5-3.5 5v3M15.5 4v3c0 2.5-3.5 3.2-3.5 5s3.5 2.5 3.5 5v3"/>',
+"etiquette":'<path d="M4.5 4.5H12l8 8-7.5 7.5-8-8z"/><circle cx="8.7" cy="8.7" r="1.2"/>',
+"riviere":'<path d="M3 9c3-3 6 3 9 0s6 3 9 0M3 15c3-3 6 3 9 0s6 3 9 0"/>',
+"ressource":'<path d="M7 4.5h10l4 5.5-9 10L3 10zM3 10h18M9.5 10l2.5 10 2.5-10"/>',
+"reglages":'<path d="M4 7h9.5M18.5 7H20M4 17h1.5M10.5 17H20"/><circle cx="16" cy="7" r="2.3"/><circle cx="8" cy="17" r="2.3"/>',
+"theme":'<circle cx="12" cy="12" r="8.5"/><path d="M12 3.5v17a8.5 8.5 0 0 0 0-17z" fill="currentColor"/>',
+"temps":'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/>'
+};
+function akIcon(nom,taille){
+ const k=String(nom).toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/[\s_]+/g,"-");
+ const s=taille||20;
+ return '<svg class="ak-ic" width="'+s+'" height="'+s+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">'+(AK_ICONS[k]||AK_ICONS.info)+'</svg>';
+}
+/* Remplit tout élément portant data-ak-icon="nom" (pratique dans du balisage statique). */
+function akIcons(racine){
+ (racine||document).querySelectorAll("[data-ak-icon]").forEach(e=>{if(!e.firstChild)e.innerHTML=akIcon(e.dataset.akIcon,+e.dataset.akSize||0)});
+}
+
+/* Atlas des histoires humaines — menu de l'atlas, liens internes, progression locale, petits comportements.
+   Sans dépendance. À inclure AVANT les scripts de la page (il nettoie l'adresse au chargement). */
+
+/* Seule occurrence des adresses des pages (SPEC §3) : la construction finale les remplace par des chemins relatifs. */
+/* Signalement d'une erreur (drapeau des cartons et des fiches). `url` : adresse ouverte par « Envoyer », avec des jetons remplacés
+   par le contenu du signalement, encodé : {carte} {objet} {lien} {message} {contact} {texte} (texte = le signalement entier).
+   Exemples : "mailto:adresse@exemple.org?subject=Atlas%20:%20{objet}&body={texte}" ;
+              "https://github.com/UTILISATEUR/DEPOT/issues/new?title={objet}&body={texte}" ;
+              un formulaire prérempli (un champ par jeton). Vide : seul « Copier le signalement » est proposé.
+   `contact` : false retire le champ « Votre contact » (cas des tickets GitHub, publics). `note` : texte affiché sous les boutons.
+   Choix de l'utilisateur (1er décembre 2026) : tickets GitHub du dépôt, pour l'instant. */
+const ATLAS_SIGNAL={url:"https://github.com/wallideb/HumanOdyssey/issues/new?title={objet}&body={texte}",contact:false,
+ note:"« Envoyer » ouvre un ticket GitHub prérempli dans un nouvel onglet. Il faut un compte GitHub (gratuit) pour le valider, et le ticket sera public : n'y mettez pas de coordonnées personnelles. Rien n'est transmis tant que vous ne l'avez pas validé là-bas."};
+const ATLAS_LINKS={
+ accueil:"index.html",
+ antiquite:"films/antiquite.html",
+ afrique:"cartes/afrique.html",
+ asie:"cartes/asie.html",
+ europe:"cartes/europe.html",
+ amnord:"cartes/amerique-du-nord.html",
+ amsud:"cartes/amerique-du-sud.html",
+ oceanie:"cartes/oceanie.html",
+ /* pages annexes du site : « @site/ » est remplacé par un chemin relatif par tools/build_site.py */
+ credits:"credits.html",
+ mentions:"mentions-legales.html"
+};
+/* Vrai = navigation dans le même onglet, avec fondu de sortie (site final). Faux = nouvel onglet (artefacts). */
+var ATLAS_SAME_TAB=window.ATLAS_SAME_TAB===true;
+
+/* clé, nom, phrase (films) — les six cartes sont rangées par ordre alphabétique */
+const ATLAS_PAGES=[
+ ["accueil","Le peuplement de la Terre","Accueil de l'atlas : le film d'ouverture."],
+ ["antiquite","Le monde antique","Film : de l'écriture à 476."],
+ ["afrique","Afrique"],["amnord","Amérique du Nord"],["amsud","Amérique du Sud"],
+ ["asie","Asie"],["europe","Europe"],["oceanie","Océanie"]
+];
+/* Silhouettes très simplifiées (Natural Earth 1:110 m, projection azimutale équivalente, grille 96). */
+const ATLAS_SHAPES={
+ afrique:"M75 55l1 13-7 6 0 5-9 10-9 2-9-20 2-8-6-12 1-6-6-3-16 1-8-9 1-12 15-16 17-1-1 4 9 4 3-3 14 2 0 4-2-1 13 20 3 1 7-2-2 9zM86 65l1 4-7 12-2-4 1-6z",
+ asie:"M61 37l2-4 6 3 2-1-1 9 3 3-2 2-5-5-2 3 4 0-2 3 3 5-3 6-8 4 4 7-4 3-4-4-1 4 5 7-6-6-1-7-2 0-3-6-9 6-3 7-3-13-14-9-2-4 0 6 4 0 2 4-5 3-10 1-1-17 5-7-4-3 1-3 7 4 2-2 4 10 2-4-1-3 3-2-3-1 2-3 7 3 1-3 4 0 9 7 6-1 0-2 6 2zM91 77l0 6-9-4zM68 77l3-1-2 9-5 0-2-4zM58 84l2 3-10-9zM71 41l0-6-2 1-5-3-3 5-3 1-8-2 0 2-6 1-5-5-8-2 6-13 2 2 2-3-2 5 3-5 2 1 5-5 2 3 7 0 13-11 8 19-7-10 0 5-4 4 0 5 3-1 2 4z",
+ europe:"M50 27l-5 6 1 5-4 7-3 1-1-8-5 1 1-7 18-14 2 1-1 4 3 9-2 5-6-1zM36 46l4 3 9-1-1-6 3 1-1-4 4-1 0 4 6 7-1 2 11 3-2 5-3 3-6-1-2 9-7 3 0 7-5-9-8-8-1 3 8 7-2 0-2 4-8-13-8 1-10 9-9-4 3-10 10 3 2-5-2-6 3 2 0-2 13-4 1-5 3-2zM22 45l-1-4 3-6 2 3-2 3 2 9-8 0zM24 19l-3 3-5-2 2-4zM88 37l1 4 2 1-11 4-3 4 0 4 5 2-2 4 3 6-15-3 2-9-11-3 1-2-6-7 2-10-3-11 2-1 7 3-1 3-4-1 4 5-1-3 2 1 2-4-1-4 3 3 3-6 4-1-1-3z",
+ amnord:"M36 18l10 8 5 1 1-5 3 5 0-3 2 1-6 11 8 4 2 4-1-12 6 3 1-3 9 6-8 9 4-4 1 3 3-1-6 5-3 9-1-2 1 3-4 6 1 6-4-5-9 1-3 2-1 6 3 4 8-3-2 6 6 0 1 5 6 0 0 3-6-1-5-5-18-6-8-16 3 10-5-6-4-14 5-9-1-14-3-7-3 0 2-1-7 0-4-2 7 1-1-5 4 0 1-4 2 2 2-3 4 2zM57 21l8 4 0 2-2-1 3 5-7-2 1-4-7-2 1-3zM59 9l4-4 11 7 2 15-5-1-9-10-4 0z",
+ amsud:"M47 63l2 4-8 6 1 2-3 3 2 2-2 7-3 2-4-8 1-6-1 1 1-32-7-4-8-12 2-8 3-4 0-6 7-5 0 4 3-4 10 2 6 6 5 0-1 4 4-2 1 6 19 8 0 5-5 4-4 12-8 3-8 11z",
+ oceanie:"M38 17l10 4 4 6-8-4-5 3zM70 76l6-3-6 6-3 0zM23 60l-8 6-4 0-6-17 8-5 5-9 6 0 3-6 5 1-1 4 7 4 3-10 5 11 9 10-4 16-5 2-6-1-3-5-1 1 0-3-1 3-6-4z"
+};
+function atlasShape(cle,taille){
+ const s=taille||52,o='<svg width="'+s+'" height="'+s+'" viewBox="0 0 96 96" aria-hidden="true" focusable="false">';
+ if(cle==="accueil")return o+'<circle cx="48" cy="48" r="27" fill="currentColor"/><path d="M48 21a27 27 0 0 1 0 54 38 38 0 0 0 0-54z" fill="#0c2f52" opacity=".5"/></svg>';
+ if(cle==="antiquite")return o+'<rect x="25" y="22" width="46" height="52" rx="8" fill="currentColor"/><path d="M35 36l5 3-5 3M46 39h15M35 53h9M49 50l5 3-5 3M59 53h2M35 64l5 0M45 61l5 3-5 3M55 64h6" fill="none" stroke="#0c2f52" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity=".75"/></svg>';
+ return o+'<path d="'+(ATLAS_SHAPES[cle]||"")+'" fill="currentColor" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/></svg>';
+}
+
+/* ---- Progression locale (localStorage sous try/catch ; repli en mémoire) ---- */
+const atlasProgress=(function(){
+ const K="atlas-progress";let mem={};
+ function lire(){try{const s=localStorage.getItem(K);if(s)mem=JSON.parse(s)}catch(e){}
+  if(!mem||typeof mem!=="object")mem={};if(!mem.vu||typeof mem.vu!=="object")mem.vu={};return mem}
+ function ecrire(){try{localStorage.setItem(K,JSON.stringify(mem))}catch(e){}}
+ return{
+  get(cle){const d=lire();return cle===undefined?JSON.parse(JSON.stringify(d)):d[cle]},
+  set(cle,valeur){lire();if(valeur===undefined||valeur===null)delete mem[cle];else mem[cle]=valeur;ecrire();return valeur},
+  visit(page){lire();if(!mem.vu[page]){mem.vu[page]=1;ecrire()}},
+  seen(page){return !!lire().vu[page]}
+ };
+})();
+/* Entre artefacts (origines différentes), les pages vues voyagent dans l'adresse (« vu=asie.europe »), lu puis retiré ici. */
+(function(){try{
+ const h=location.hash.slice(1);if(!/(^|&)vu=/.test(h))return;const reste=[];
+ h.split("&").forEach(p=>{if(p.indexOf("vu=")===0)p.slice(3).split(".").forEach(k=>{if(ATLAS_LINKS[k])atlasProgress.visit(k)});else if(p)reste.push(p)});
+ history.replaceState(null,"",location.pathname+location.search+(reste.length?"#"+reste.join("&"):""));
+}catch(e){}})();
+
+/* ---- Liens internes ---- */
+function atlasHref(cle,hash){
+ let h=hash==null?"":typeof hash==="object"?Object.keys(hash).map(k=>hash[k]===true?k:k+"="+encodeURIComponent(hash[k])).join("&"):String(hash).replace(/^#/,"");
+ if(!window.ATLAS_SAME_TAB){const v=Object.keys(atlasProgress.get("vu")).filter(k=>ATLAS_LINKS[k]);if(v.length)h+=(h?"&":"")+"vu="+v.join(".")}
+ return(ATLAS_LINKS[cle]||"")+(h?"#"+h:"");
+}
+function atlasGo(cle,hash){
+ const u=atlasHref(cle,hash);
+ if(!window.ATLAS_SAME_TAB){window.open(u,"_blank","noopener");return}
+ let memePage=false;try{memePage=new URL(u,location.href).href.split("#")[0]===location.href.split("#")[0]}catch(e){}
+ if(memePage){location.href=u;return}
+ let v=document.querySelector(".ak-veil");
+ if(!v){v=document.createElement("div");v.className="ak-veil";document.body.appendChild(v);v.offsetWidth}
+ v.classList.add("is-on");
+ setTimeout(()=>{location.href=u},matchMedia("(prefers-reduced-motion:reduce)").matches?140:300);
+}
+function atlasLink(a){
+ const k=a.getAttribute("data-atlas");if(!ATLAS_LINKS[k])return;
+ a.href=atlasHref(k,a.getAttribute("data-atlas-hash")||"");
+ if(window.ATLAS_SAME_TAB){a.removeAttribute("target")}else{a.target="_blank";a.rel="noopener"}
+}
+function atlasLinks(racine){(racine||document).querySelectorAll("a[data-atlas]").forEach(atlasLink)}
+(function(){
+ const lien=e=>e.target&&e.target.closest?e.target.closest("a[data-atlas]"):null;
+ ["pointerover","focusin","touchstart","auxclick"].forEach(t=>document.addEventListener(t,e=>{const a=lien(e);if(a)atlasLink(a)},{capture:true,passive:true}));
+ document.addEventListener("click",e=>{const a=lien(e);if(!a)return;atlasLink(a);
+  if(window.ATLAS_SAME_TAB&&e.button===0&&!e.metaKey&&!e.ctrlKey&&!e.shiftKey&&!e.altKey&&!e.defaultPrevented){e.preventDefault();atlasGo(a.getAttribute("data-atlas"),a.getAttribute("data-atlas-hash")||"")}},true);
+ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",()=>atlasLinks());else atlasLinks();
+ window.addEventListener("pageshow",e=>{if(e.persisted){const v=document.querySelector(".ak-veil");if(v)v.classList.remove("is-on")}});
+})();
+
+/* ---- Menu de l'atlas ----
+   atlasMenu({page:"asie", mount:element, label:"Asie", mapHash:()=>"annee=1453"})
+   mapHash (facultatif) : paramètres ajoutés aux liens vers les AUTRES cartes (même année). Renvoie {el,open,close,toggle,refresh}. */
+function atlasMenu(opt){
+ opt=opt||{};const page=opt.page||"",nom=k=>(ATLAS_PAGES.find(p=>p[0]===k)||[])[1]||"";
+ const estCarte=k=>ATLAS_PAGES.findIndex(p=>p[0]===k)>1;
+ const el=document.createElement("div");el.className="ak-menu";
+ const etiquette=opt.label!==undefined?opt.label:estCarte(page)?nom(page):"";
+ const trait=(t,d)=>'<svg class="ak-ic" width="'+t+'" height="'+t+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+d+'"/></svg>',COCHE=trait(14,"M5 12.5l4.5 4.5L19 7.5");
+ el.innerHTML='<button type="button" class="ak-brand ak-glass" aria-haspopup="dialog" aria-expanded="false" aria-label="Menu de l\'atlas'+(etiquette?" — "+etiquette:"")+'">'
+  +'<svg width="26" height="26" viewBox="0 0 26 26" fill="none" aria-hidden="true"><circle cx="13" cy="13.5" r="8.2" stroke="currentColor" stroke-width="1.75"/><path d="M13 5.3c-3.6 2.7-3.6 13.7 0 16.4M4.8 13.5h16.4" stroke="currentColor" stroke-width="1.3" opacity=".5"/><circle cx="21" cy="5" r="2.3" fill="var(--ak-gold)"/></svg>'
+  +'<span>Human Odyssey</span>'+(etiquette?"<small>"+etiquette+"</small>":"")
+  +''+trait(16,"M6 9l6 6 6-6")+'</button>'
+  +'<div class="ak-menu__scrim"></div><div class="ak-menu__panel ak-glass ak-glass--strong ak-scroll" role="dialog" aria-modal="true" aria-label="Menu de l\'atlas" tabindex="-1"></div>';
+ const btn=el.firstChild,panel=el.lastChild;let ouvert=false;
+ function item(p,tuile){
+  const k=p[0],ici=k===page,vu=atlasProgress.seen(k),reprise=!ici&&atlasProgress.get("reprise."+k);
+  let h="";if(!ici){if(estCarte(k)&&estCarte(page)&&opt.mapHash){try{h=opt.mapHash(k)||""}catch(e){}}else if(typeof reprise==="string")h=reprise}
+  const etat=ici?(tuile?"ici":"Vous êtes ici"):reprise&&!tuile?"Reprendre":vu?COCHE+(tuile?'<span class="ak-sr">déjà visitée</span>':"Vu"):"";
+  return'<a class="ak-link'+(tuile?" ak-link--tile":"")+(vu&&!ici?" is-seen":"")+'" data-atlas="'+k+'"'+(h?' data-atlas-hash="'+String(h).replace(/"/g,"&quot;")+'"':"")+(ici?' aria-current="page"':"")+'>'
+   +'<span class="ak-link__pic">'+atlasShape(k,tuile?64:52)+'</span><span class="ak-link__name">'+p[1]+'</span>'
+   +(p[2]&&!tuile?'<span class="ak-link__text">'+p[2]+'</span>':"")+(etat?'<span class="ak-link__state">'+etat+'</span>':"")+'</a>';
+ }
+ function refresh(){
+  panel.innerHTML='<p class="ak-label">Films</p>'+ATLAS_PAGES.slice(0,2).map(p=>item(p,false)).join("")
+   +'<p class="ak-label">Cartes <span>de l\'an 1000 à aujourd\'hui</span></p><div class="ak-menu__grid">'+ATLAS_PAGES.slice(2).map(p=>item(p,true)).join("")+'</div>'
+   +'<div class="ak-menu__pied"><a data-atlas="credits"'+(page==="credits"?' aria-current="page"':'')+'>Crédits et licences</a><a data-atlas="mentions"'+(page==="mentions"?' aria-current="page"':'')+'>Mentions légales</a>'
+   +'<a href="https://github.com/wallideb/HumanOdyssey" target="_blank" rel="noopener">Code source</a></div>';
+  atlasLinks(panel);
+ }
+ const cibles=()=>[btn].concat([].slice.call(panel.querySelectorAll("a")));
+ function open(){if(ouvert)return;ouvert=true;refresh();el.classList.add("is-open");btn.setAttribute("aria-expanded","true");
+  const c=panel.querySelector("[aria-current]")||panel.querySelector("a");setTimeout(()=>{if(ouvert&&c)c.focus({preventScroll:true})},60)}
+ function close(rendreFocus){if(!ouvert)return;ouvert=false;el.classList.remove("is-open");btn.setAttribute("aria-expanded","false");if(rendreFocus)btn.focus()}
+ const toggle=()=>ouvert?close(true):open();
+ btn.addEventListener("click",toggle);
+ el.querySelector(".ak-menu__scrim").addEventListener("click",()=>close(false));
+ document.addEventListener("pointerdown",e=>{if(ouvert&&!el.contains(e.target))close(false)});
+ panel.addEventListener("click",e=>{const a=e.target.closest("a");if(!a)return;if(a.hasAttribute("aria-current"))e.preventDefault();close(true)});
+ el.addEventListener("keydown",e=>{
+  if(!ouvert)return;const f=cibles(),i=f.indexOf(document.activeElement);let n=-1;
+  if(e.key==="Escape"){e.preventDefault();e.stopPropagation();close(true);return}
+  if(e.key==="Tab")n=e.shiftKey?(i<=0?f.length-1:i-1):(i>=f.length-1?0:i+1);
+  else if(e.key==="ArrowDown"||e.key==="ArrowRight")n=i>=f.length-1?1:i+1;
+  else if(e.key==="ArrowUp"||e.key==="ArrowLeft")n=i<=1?f.length-1:i-1;
+  else if(e.key==="Home")n=1;else if(e.key==="End")n=f.length-1;
+  if(n>=0){e.preventDefault();f[n].focus()}
+ });
+ if(page)atlasProgress.visit(page);
+ refresh();if(opt.mount)opt.mount.appendChild(el);
+ return{el,open,close,toggle,refresh};
+}
+
+/* ---- Petits comportements partagés ---- */
+/* Message bref en bas de l'écran : akToast("Lien copié") */
+function akToast(texte,duree){
+ let t=akToast.el;
+ if(!t){t=akToast.el=document.createElement("div");t.className="ak-toast";t.setAttribute("role","status");document.body.appendChild(t);t.offsetWidth}
+ t.innerHTML=(typeof akIcon==="function"?akIcon("coche",18):"")+"<span></span>";t.lastChild.textContent=texte;
+ t.classList.add("is-on");clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove("is-on"),duree||2400);return t;
+}
+/* Bascule segmentée : <div class="ak-seg" role="radiogroup"><button role="radio" aria-checked="true" data-value="essentiel">…
+   akSeg(el,valeur=>{…}) gère clic, flèches et aria-checked ; renvoie {set(valeur)}. */
+function akSeg(el,surChangement){
+ const b=[].slice.call(el.querySelectorAll('[role="radio"]'));
+ function set(v,prevenir){b.forEach(x=>{const on=x.dataset.value===v;x.setAttribute("aria-checked",on?"true":"false");x.tabIndex=on?0:-1});if(prevenir&&surChangement)surChangement(v)}
+ b.forEach((x,i)=>{x.type="button";x.tabIndex=x.getAttribute("aria-checked")==="true"?0:-1;
+  x.addEventListener("click",()=>{if(x.getAttribute("aria-checked")!=="true")set(x.dataset.value,true)});
+  x.addEventListener("keydown",e=>{const d=e.key==="ArrowRight"||e.key==="ArrowDown"?1:e.key==="ArrowLeft"||e.key==="ArrowUp"?-1:0;
+   if(d){e.preventDefault();const n=b[(i+d+b.length)%b.length];n.focus();set(n.dataset.value,true)}})});
+ return{set:v=>set(v,false)};
+}
+/* Interface qui s'efface : après `delai` ms sans geste, pose .ak-idle sur `el` (les .ak-autohide se replient).
+   Renvoie {on(),off()} : n'activer que pendant une lecture. */
+function akIdle(el,delai){
+ let t=0,actif=false;const ms=delai||3000;
+ function reveil(){el.classList.remove("ak-idle");clearTimeout(t);if(actif)t=setTimeout(()=>{if(!el.querySelector(":focus-visible"))el.classList.add("ak-idle")},ms)}
+ ["pointermove","pointerdown","keydown","wheel","touchstart"].forEach(x=>el.addEventListener(x,reveil,{passive:true}));
+ return{on(){actif=true;reveil()},off(){actif=false;reveil()}};
+}
+
+/* Signaler une erreur — fenêtre commune aux huit pages (décisions du 1er décembre 2026).
+   Tout élément [data-sig] ouvre la fenêtre ; la page décrit l'objet visé en définissant
+   window.atlasSignalCtx = quoi => ({page, objet, lien?}) (renvoyer null pour ne rien ouvrir ; la page y met aussi sa pause).
+   « Envoyer » ouvre ATLAS_SIGNAL.url (jetons {carte} {objet} {lien} {message} {contact} {texte}) ; « Copier » reste toujours proposé.
+   ATLAS_SIGNAL.contact === false retire le champ de contact (tickets publics) ; ATLAS_SIGNAL.note remplace la note par défaut. */
+const atlasSignaler=(()=>{ let M=null,q,ctx=null,retour=null,CT=true;
+ const SIG=()=>(typeof ATLAS_SIGNAL!=="undefined"&&ATLAS_SIGNAL)||{};
+ const texte=()=>["Signalement — Human Odyssey","Page : "+ctx.page,"Objet : "+ctx.objet,"Lien : "+ctx.lien,"","Message : "+q("sigmsg").value.trim()]
+  .concat(CT?["Contact : "+(q("sigct").value.trim()||"non indiqué")]:[]).join("\n");
+ const maj=()=>{ const S=SIG(); if(!ctx||!S.url) return; const v={carte:ctx.page,objet:ctx.objet,lien:ctx.lien,message:q("sigmsg").value.trim(),contact:CT?q("sigct").value.trim():"",texte:texte()};
+  q("sigok").href=S.url.replace(/\{(\w+)\}/g,(m,k)=>encodeURIComponent(v[k]==null?"":v[k])); };
+ const ferme=()=>{ M.hidden=true; if(retour&&document.contains(retour)) retour.focus(); retour=null; };
+ function monte(){ CT=SIG().contact!==false; M=document.createElement("div"); M.className="ak-sig"; M.id="sigmodal"; M.hidden=true;
+  M.innerHTML='<div class="ak-sig__box sigbox" role="dialog" aria-modal="true" aria-labelledby="sigt"><div class="ak-sig__head"><h2 id="sigt">Signaler une erreur</h2><button type="button" class="ak-btn" id="sigx">Fermer</button></div>'
+   +'<p class="sigobj" id="sigobj"></p><label for="sigmsg">Ce qui vous semble faux ou manquant, avec votre source si possible</label><textarea id="sigmsg" rows="5"></textarea>'
+   +(CT?'<label for="sigct">Votre contact, si vous souhaitez une réponse (facultatif)</label><input id="sigct" type="text" autocomplete="email">':'')
+   +'<div class="sigacts"><a class="ak-btn ak-btn--pri" id="sigok" target="_blank" rel="noopener">Envoyer</a><button type="button" class="ak-btn" id="sigcp">Copier le signalement</button><span id="sigst" role="status"></span></div>'
+   +'<p class="signote" id="signote"></p></div>';
+  document.body.appendChild(M); q=i=>M.querySelector("#"+i);
+  q("sigx").onclick=ferme; M.addEventListener("click",e=>{ if(e.target===M) ferme(); });
+  M.addEventListener("keydown",e=>{ e.stopPropagation(); if(e.key==="Escape") ferme(); });
+  M.addEventListener("keyup",e=>e.stopPropagation());
+  q("sigmsg").addEventListener("input",maj); if(CT) q("sigct").addEventListener("input",maj);
+  q("sigcp").onclick=()=>{ const t=texte(), st=q("sigst"), ok=()=>{ st.textContent="Signalement copié."; }, repli=()=>{ const ta=document.createElement("textarea"); ta.value=t; ta.style.cssText="position:fixed;opacity:0"; M.appendChild(ta); ta.select(); let r=false; try{ r=document.execCommand("copy"); }catch(e){} ta.remove(); st.textContent=r?"Signalement copié.":"Copie impossible ici : sélectionnez le texte à la main."; };
+   try{ navigator.clipboard.writeText(t).then(ok,repli); }catch(e){ repli(); } }; }
+ /* la fenêtre prend les couleurs de l'endroit d'où elle est ouverte (scène sombre de l'accueil et du film, thème choisi sur les cartes) */
+ const TOK=["--ak-panel","--ak-ink","--ak-muted","--ak-line","--ak-pri","--ak-pri-2","--ak-on-pri","--ak-chip","--ak-hover","--ak-glass","--ak-glass-2","--ak-shadow","--ak-gold","--ak-gold-ink"];
+ const teinte=el=>{ const cs=getComputedStyle(el&&el.isConnected?el:document.body); TOK.forEach(t=>{ const v=cs.getPropertyValue(t); if(v) M.style.setProperty(t,v.trim()); else M.style.removeProperty(t); });
+  M.style.colorScheme=cs.colorScheme||""; };
+ function ouvre(c,btn){ if(!M) monte(); teinte(btn); const S=SIG(); ctx={page:c.page||document.title,objet:c.objet||"",lien:c.lien||location.href};
+  q("sigobj").textContent=ctx.page+" · "+ctx.objet; q("sigmsg").value=""; q("sigst").textContent=""; q("sigok").hidden=!S.url;
+  q("signote").textContent=S.url&&S.note?S.note:S.url?"« Envoyer » ouvre le message prêt à partir dans un nouvel onglet ; rien n'est transmis tant que vous ne l'avez pas validé là-bas.":"L'adresse de réception des signalements n'est pas encore réglée : copiez le signalement et transmettez-le à l'auteur de l'atlas.";
+  retour=btn; M.hidden=false; maj(); q("sigmsg").focus(); }
+ document.addEventListener("click",e=>{ const b=e.target.closest&&e.target.closest("[data-sig]"); if(!b) return; e.preventDefault(); e.stopPropagation();
+  const c=typeof window.atlasSignalCtx==="function"?window.atlasSignalCtx(b.dataset.sig,b):null; if(c) ouvre(c,b); },true);
+ return ouvre; })();
+
+try{ atlasMenu({page:"credits",mount:document.getElementById("menu"),label:"Crédits"}); }catch(e){}
+</script>
+
+</html>

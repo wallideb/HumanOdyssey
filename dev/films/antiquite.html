@@ -280,6 +280,10 @@ html:not(.ak-noveil)::before{content:"";position:fixed;z-index:9999;inset:0;back
 .ak-sig a.ak-btn{text-decoration:none}
 .ak-sig #sigst{font-size:13.5px;color:var(--ak-muted)}
 .ak-sig .signote{font-size:12.5px;line-height:1.4;color:var(--ak-muted);margin:12px 0 0}
+/* pied du menu de l'atlas : crédits, mentions légales, code source */
+.ak-menu__pied{display:flex;flex-wrap:wrap;gap:4px 16px;margin:14px 0 0;padding-top:12px;border-top:1px solid var(--ak-line);font-size:13.5px}
+.ak-menu__pied a{color:var(--ak-muted);text-decoration:underline;text-decoration-color:var(--ak-line);text-underline-offset:3px}
+.ak-menu__pied a:hover,.ak-menu__pied a[aria-current]{color:var(--ak-ink)}
 
 /* ---- Film « Le monde antique » : scène plein écran, toujours sombre ---- */
 *{box-sizing:border-box}
@@ -639,7 +643,10 @@ const ATLAS_LINKS={
  europe:"../cartes/europe.html",
  amnord:"../cartes/amerique-du-nord.html",
  amsud:"../cartes/amerique-du-sud.html",
- oceanie:"../cartes/oceanie.html"
+ oceanie:"../cartes/oceanie.html",
+ /* pages annexes du site : « @site/ » est remplacé par un chemin relatif par tools/build_site.py */
+ credits:"../credits.html",
+ mentions:"../mentions-legales.html"
 };
 /* Vrai = navigation dans le même onglet, avec fondu de sortie (site final). Faux = nouvel onglet (artefacts). */
 var ATLAS_SAME_TAB=window.ATLAS_SAME_TAB===true;
@@ -743,7 +750,9 @@ function atlasMenu(opt){
  }
  function refresh(){
   panel.innerHTML='<p class="ak-label">Films</p>'+ATLAS_PAGES.slice(0,2).map(p=>item(p,false)).join("")
-   +'<p class="ak-label">Cartes <span>de l\'an 1000 à aujourd\'hui</span></p><div class="ak-menu__grid">'+ATLAS_PAGES.slice(2).map(p=>item(p,true)).join("")+'</div>';
+   +'<p class="ak-label">Cartes <span>de l\'an 1000 à aujourd\'hui</span></p><div class="ak-menu__grid">'+ATLAS_PAGES.slice(2).map(p=>item(p,true)).join("")+'</div>'
+   +'<div class="ak-menu__pied"><a data-atlas="credits"'+(page==="credits"?' aria-current="page"':'')+'>Crédits et licences</a><a data-atlas="mentions"'+(page==="mentions"?' aria-current="page"':'')+'>Mentions légales</a>'
+   +'<a href="https://github.com/wallideb/HumanOdyssey" target="_blank" rel="noopener">Code source</a></div>';
   atlasLinks(panel);
  }
  const cibles=()=>[btn].concat([].slice.call(panel.querySelectorAll("a")));

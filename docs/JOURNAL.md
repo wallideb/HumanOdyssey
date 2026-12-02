@@ -344,3 +344,11 @@ Audit par clics réels (`AUDIT_BASE=https://wallideb.github.io/HumanOdyssey/dev/
   « AUTEUR », tous des faux positifs de la comparaison automatique (le crédit affiché est juste ; Commons ajoute « Image taken by… »,
   « Original : … Vector : … », un lien). Trois crédits harmonisés : « Unknown » et « Anonymous » → « Auteur inconnu »,
   « User:Cculber007 » → « Cculber007 ».
+- **Film antique (suite, 2 décembre)** : horloge calée sur l'apparition de la phrase qui cite l'année ; symboles guerre / union /
+  commerce selon la phrase (phrase précédente qui s'estompe en 4 s), routes entre villes citées, modes de vie des aires
+  culturelles (chasse, agriculture, élevage, d'après leur description) affichés ~6 s ; légende ; 34 villes (coordonnées Wikipédia,
+  `tools/lieux_film.py`, lancé par l'utilisateur dans un codespace).
+- **Films « Avant l'an 1000 » des six cartes** : 45 lieux cités et non placés ajoutés comme repères (`tools/lieux_intros.py` →
+  `<données>/d14_intro_lieux.js`, coordonnées Wikipédia ; non placés faute de coordonnées : Cooper's Ferry, Nenumbo ; Nalanda déjà
+  placée dans une scène voisine) ; durée maximale d'une scène 60 → 110 s (les longues scènes changeaient avant la fin de la lecture) ;
+  Asie, prologue « Avant notre ère » : plus de carte d'États de l'an 1 sous un texte sur l'Indus, les Shang et Ashoka (`vide:true`).

@@ -3578,7 +3578,7 @@ const IFIX={"1":{"Plain-Pottery culture":null},"200":{"Suren Kingdom":"Empire ko
  "800":{"Hindu states":"Royaumes hindous"},"900":{"Tibetan Empire":"Tibet (fragmenté après 842)","Uyghurs":"Royaumes ouïghours (après 840)","Tang Empire":"Empire Tang (fin en 907)","Yamato":"Japon (Heian)"}};
 const PEOPLES=["Saami","Sámi","Sami","Samis","Arctic marine mammal hunters","Slavonic tribes","Mordvinians","Mari","Karelians","Veps","Plain-Pottery culture","Paleo-Siberian hunter-gatherers","Finno-Ugric taiga hunter-gatherers","Ainu","Papuans","Tungus","Malay","Bashkirs","Permians"];
 const SCENES=[
-{d:"Avant notre ère",snap:"1",t:"Prologue : les grandes civilisations",x:"La civilisation de l'Indus (phase mature vers 2600–1900 av. J.-C., ou vers 2500–1700 selon les auteurs) et les premières dynasties chinoises (Shang, vers 1600–1046 av. J.-C.) fondent des traditions urbaines et, pour la Chine, écrites : l'écriture de l'Indus reste indéchiffrée. L'Empire perse achéménide (550–330 av. J.-C.) unit l'Asie occidentale jusqu'à l'Indus, avant la conquête d'Alexandre (334–323 av. J.-C.). En Inde, l'empire maurya d'Ashoka (vers 268–232 av. J.-C.) diffuse le bouddhisme ; en Chine, le premier empereur Qin unifie le pays en 221 av. J.-C.",
+{d:"Avant notre ère",snap:"1",vide:true,t:"Prologue : les grandes civilisations",x:"La civilisation de l'Indus (phase mature vers 2600–1900 av. J.-C., ou vers 2500–1700 selon les auteurs) et les premières dynasties chinoises (Shang, vers 1600–1046 av. J.-C.) fondent des traditions urbaines et, pour la Chine, écrites : l'écriture de l'Indus reste indéchiffrée. L'Empire perse achéménide (550–330 av. J.-C.) unit l'Asie occidentale jusqu'à l'Indus, avant la conquête d'Alexandre (334–323 av. J.-C.). En Inde, l'empire maurya d'Ashoka (vers 268–232 av. J.-C.) diffuse le bouddhisme ; en Chine, le premier empereur Qin unifie le pays en 221 av. J.-C.",
  ar:[["conq",[[26,40],[30,40.5],[36,37],[44,33],[52,30],[60,34],[69,34.5],[73,32]]]],pins:[["Mohenjo-daro",68.14,27.33],["Anyang",114.35,36.1],["Persépolis",52.89,29.93],["Pataliputra",85.14,25.6]],hl:["Han","Parthian Empire"],
  src:["w:Civilisation de la vallée de l'Indus","w:Dynastie Shang","w:Empire achéménide","w:Empire maurya","w:Dynastie Qin"]},
 {d:"Vers l'an 1",snap:"1",t:"Han, Parthes et routes de la soie",x:"L'empire Han (206 av. J.-C. – 220 apr. J.-C.) repousse les nomades xiongnu et étend son contrôle jusqu'au bassin du Tarim après les missions de Zhang Qian (139–126 av. J.-C.). La soie chinoise traverse l'empire parthe vers le monde romain ; par la mer, la mousson porte navires et marchands entre la mer Rouge et l'Inde.",
@@ -4165,6 +4165,10 @@ const ARRIVALS=[
 [1944,"usa","sea",[178,8,"traversée du Pacifique"],[125.0,11.0],"Retour américain à Leyte","e:Battle of Leyte"],
 [1950,"usa","sea",[132,33,"depuis le Japon et Pusan"],[126.63,37.47],"Débarquement d'Incheon (guerre de Corée)","e:Battle of Inchon"],
 ];
+
+/* Lieux cités dans le film « Avant l'an 1000 » et ajoutés comme repères (tools/lieux_intros.py ;
+   coordonnées : Wikipédia anglaise). */
+var INTRO_PLUS={"6": [["Qadisiyya", 44.5, 31.583], ["Nahavand", 48.373, 34.193]], "10": [["Chang'an", 108.858, 34.308]]};
 
 // Parcours « Essentiel » : événements majeurs (année + titre exacts de EVENTS)
 const MAJOR=[[1005,"Traité de Shanyuan"],[1025,"Raid naval chola contre Srivijaya"],[1071,"Bataille de Manzikert"],[1099,"Les croisés prennent Jérusalem"],[1113,"Angkor Vat"],[1185,"Premier shogunat au Japon"],[1206,"Gengis Khan"],[1206,"Naissance du sultanat de Delhi"],[1258,"Sac de Bagdad"],[1260,"Aïn Djalout"],[1271,"Kubilai fonde les Yuan"],[1293,"Fondation de Majapahit"],[1336,"Vijayanagar"],[1368,"Les Ming chassent les Mongols"],[1370,"Tamerlan"],[1405,"Expéditions de Zheng He"],[1428,"Lê Lợi libère le Viêt Nam"],[1446,"L'alphabet hangeul"],[1453,"Prise de Constantinople"],[1498,"Vasco de Gama à Calicut"],[1501,"Ismaïl Ier et les Safavides"],[1526,"Panipat : naissance de l'Empire moghol"],[1582,"Iermak attaque le khanat de Sibir"],[1644,"Les Mandchous à Pékin"],[1752,"Les Qing anéantissent les Dzoungars"],[1757,"Bataille de Plassey"],[1825,"Guerre de Java"],[1839,"Première guerre de l'opium"],[1850,"Révolte des Taiping"],[1857,"Révolte de 1857"],[1868,"Restauration de Meiji"],[1885,"Mouvement Cần Vương"],[1898,"Les Philippines américaines"],[1910,"Annexion de la Corée"],[1916,"Révolte de 1916 en Asie centrale (Ürkün)"],[1919,"Mouvements du 1er Mars et du 4 Mai"],[1930,"La marche du sel"],[1943,"Famine du Bengale"],[1945,"Indépendances proclamées"],[1947,"Indépendance et partition de l'Inde"],[1948,"Création d'Israël et Nakba"],[1949,"République populaire de Chine"],[1975,"Fin de la guerre du Viêt Nam"],[1979,"Révolution islamique en Iran"],[1991,"Indépendances post-soviétiques"]];
@@ -4836,7 +4840,7 @@ let intro=null;
 function smooth(pts){ const p=pts.map(([lo,la])=>project(lo,la)); if(p.length<3) return "M"+p.map(q=>q.join(",")).join("L");
  let d=`M${p[0][0].toFixed(1)},${p[0][1].toFixed(1)}`; for(let i=0;i<p.length-1;i++){ const a=p[i-1]||p[i],b=p[i],c=p[i+1],e=p[i+2]||c; const c1=[b[0]+(c[0]-a[0])/6,b[1]+(c[1]-a[1])/6], c2=[c[0]-(e[0]-b[0])/6,c[1]-(e[1]-b[1])/6]; d+=`C${c1[0].toFixed(1)},${c1[1].toFixed(1)} ${c2[0].toFixed(1)},${c2[1].toFixed(1)} ${c[0].toFixed(1)},${c[1].toFixed(1)}`; } return d; }
 function drawIntroMap(S,prevSnap){
- const sk=1, iu=(typeof UPX==="function"?UPX():1)/((intro&&intro.k)||1); let h=""; const feats=(S.blank&&CFG.introBlankEmpty)?[]:G3[S.snap];
+ const sk=1, iu=(typeof UPX==="function"?UPX():1)/((intro&&intro.k)||1); let h=""; const feats=((S.blank&&CFG.introBlankEmpty)||S.vide)?[]:G3[S.snap]; /* vide : scène sans carte d'États adaptée à sa date */
  for(const f of [...feats].sort((a,b)=>b.a-a.a)){ const ppl=PEOPLES.includes(f.n), on=S.hl.includes(f.n);
   h+=`<path d="${f.d}" class="ifeat${ppl?" ppl":""}${on?" on":""}" style="fill:${PAL[hash(f.n)%PAL.length]}"><title>${iname(f.n,S.snap)}</title></path>`; }
  const g=document.createElementNS(NS,"g"); g.innerHTML=h; g.style.opacity=prevSnap===S.snap?1:0; g.style.transition="opacity .7s";
@@ -4844,7 +4848,9 @@ function drawIntroMap(S,prevSnap){
  // flèches, lieux, noms (placement sans chevauchement)
  let t=""; const boxes=[]; const hit=b=>boxes.some(q=>b.x0<q.x1&&b.x1>q.x0&&b.y0<q.y1&&b.y1>q.y0);
  S.ar.forEach(([ty,pts],i)=>{ const A=ARROW[ty]; t+=`<path class="iarrow${A[2]?" dashed":""}" d="${smooth(pts)}" style="stroke:${A[1]};stroke-width:${(3.2*iu).toFixed(2)}px;${A[2]?`stroke-dasharray:${A[2]}`:""};animation-delay:${.3+i*.35}s" marker-end="url(#ah-${ty})" pathLength="100"/>`; });
- for(const [n,lo,la] of S.pins){ const [x,y]=project(lo,la); boxes.push({x0:x-5*iu,x1:x+5*iu,y0:y-5*iu,y1:y+5*iu});
+ /* repères ajoutés : lieux cités dans le texte (dNN_intro_lieux.js, INTRO_PLUS) */
+ const plus=(typeof INTRO_PLUS!=="undefined"&&INTRO_PLUS[SCENES.indexOf(S)])||[];
+ for(const [n,lo,la] of S.pins.concat(plus.filter(q=>!S.pins.some(p=>p[0]===q[0])))){ const [x,y]=project(lo,la); boxes.push({x0:x-5*iu,x1:x+5*iu,y0:y-5*iu,y1:y+5*iu});
   const w=n.length*5.6*iu, o=8*iu; let pos=[x+o,y+4*iu,"start"]; if(hit({x0:x+o,x1:x+o+w,y0:y-6*iu,y1:y+5*iu})) pos=[x-o,y+4*iu,"end"]; boxes.push(pos[2]==="start"?{x0:x+o,x1:x+o+w,y0:y-6*iu,y1:y+5*iu}:{x0:x-o-w,x1:x-o,y0:y-6*iu,y1:y+5*iu});
   t+=`<circle class="ipin" cx="${x}" cy="${y}" r="${4*iu}" style="stroke-width:${1.4*iu}px"/><text class="ipn" x="${pos[0]}" y="${pos[1]}" style="text-anchor:${pos[2]};font-size:${11*iu}px;stroke-width:${3*iu}px">${n}</text>`; }
  const fix=IFIX[S.snap]||{};
@@ -4857,13 +4863,14 @@ function drawIntroMap(S,prevSnap){
 function introCard(){
  const S=SCENES[intro.i], used=[...new Set(S.ar.map(a=>a[0]))];
  panel.classList.remove("shut"); panel.scrollTop=0; panel.innerHTML=`<div class="introp"><div class="iplayer"><div class="row"><button class="btn" id="iprev" aria-label="Scène précédente">‹</button><button class="btn" id="ipause">${intro.paused?"▶ Reprendre":"⏸ Pause"}</button><button class="btn" id="inext" aria-label="Scène suivante">›</button><button class="btn pri" id="iskip">${intro.i===SCENES.length-1?"Commencer en l'an 1000 →":"Passer l'introduction →"}</button></div><div class="bar"><i id="ibar"></i></div></div><div class="ey">AVANT L'AN 1000 · ${intro.i+1}/${SCENES.length}</div><div class="idate">${S.d}</div><h3>${S.t}</h3><p>${S.x}</p>${S.k&&S.k.length?`<div class="ion"><div class="ionh">Sur la carte</div><dl>${S.k.map(([a,b,n])=>{ const f=n&&G3[S.snap].find(q=>q.n===n); return `<dt>${f?`<i style="background:${PAL[hash(n)%PAL.length]}${PEOPLES.includes(n)?";opacity:.45;border-style:dashed":""}"></i>`:""}${a}</dt><dd>${b}</dd>`; }).join("")}</dl></div>`:""}${(()=>{ if(S.blank) return ""; const cov=new Set((S.k||[]).map(q=>q[2]).filter(Boolean)), fix=IFIX[S.snap]||{}, seen=new Set(), L=[];
-  for(const f of [...G3[S.snap]].sort((a,b)=>b.a-a.a)){ if(f.a<45000||cov.has(f.n)) continue; const n=f.n in fix?fix[f.n]:iname(f.n,S.snap); if(!n||seen.has(n)) continue; seen.add(n);
+  for(const f of [...(S.vide?[]:G3[S.snap])].sort((a,b)=>b.a-a.a)){ if(f.a<45000||cov.has(f.n)) continue; const n=f.n in fix?fix[f.n]:iname(f.n,S.snap); if(!n||seen.has(n)) continue; seen.add(n);
    L.push(`<dt><i style="background:${PAL[hash(f.n)%PAL.length]}${PEOPLES.includes(f.n)?";opacity:.45;border-style:dashed":""}"></i>${n}</dt>${typeof IDESC!=="undefined"&&IDESC[f.n]?`<dd>${IDESC[f.n]}</dd>`:""}`); }
   return L.length?`<details class="ion iall" open><summary class="ionh">Autres zones visibles (${L.length})</summary><dl>${L.join("")}</dl></details>`:""; })()}${used.length?`<div class="ileg">${used.map(u=>`<span><i style="background:${ARROW[u][1]}"></i>${ARROW[u][0]}</span>`).join("")}</div>`:""}<p class="ifilm">${atlasA("antiquite","▶ Voir le film « Le monde antique »","","btn")}</p><details class="isrc"><summary>Sources</summary><ul class="src">${srcLinks(S.src)}</ul></details><p class="note">Frontières indicatives (jeu historical-basemaps), certaines dénominations corrigées ou masquées lorsqu'elles sont anachroniques. Flèches schématiques.</p></div>`;
  $("#iprev").onclick=()=>introGo(Math.max(0,intro.i-1)); $("#inext").onclick=()=>introGo(intro.i+1); $("#iskip").onclick=introEnd;
  $("#ipause").onclick=()=>{ intro.paused=!intro.paused; introGo(intro.i,true); };
 }
-const IDUR=11000; const idur=S=>Math.min(60000,Math.max(IDUR,(S.x.length+(S.k||[]).reduce((n,q)=>n+q[0].length+q[1].length,0))*55));
+/* plafond porté de 60 à 110 s (décembre 2026) : les longues scènes (Amérique du Sud, Océanie) changeaient avant la fin de la lecture */
+const IDUR=11000; const idur=S=>Math.min(110000,Math.max(IDUR,(S.x.length+(S.k||[]).reduce((n,q)=>n+q[0].length+q[1].length,0))*55));
 
 /* cadrage mobile : la scène (flèches + lieux) est centrée dans la partie visible au-dessus du panneau */
 function introTarget(S){

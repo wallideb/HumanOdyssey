@@ -4740,6 +4740,10 @@ const TWX=["1830|Indian Removal Act","1831|Worcester v. Georgia","1832|Guerre de
    reste compté du côté des nations autochtones, avec l'indication de la tutelle des États-Unis). */
 const TWCFG={notes:[[1834,1907,"Le Territoire indien, sous tutelle des États-Unis, est compté du côté des nations autochtones."]]};
 
+/* Lieux cités dans le film « Avant l'an 1000 » et ajoutés comme repères (tools/lieux_intros.py ;
+   coordonnées : Wikipédia anglaise). */
+var INTRO_PLUS={"3": [["Paisley Caves", -120.551, 42.761]], "5": [["Jaketown", -90.487, 33.237]], "6": [["Grave Creek (Moundsville)", -80.733, 39.917]], "7": [["Newark Earthworks", -82.43, 40.042], ["Crystal River", -82.629, 28.909]], "8": [["Tres Zapotes", -95.433, 18.467]], "9": [["Tikal", -89.624, 17.222]], "10": [["Toniná", -92.01, 16.901], ["Teotihuacan", -98.844, 19.692]], "12": [["Hvalsey", -45.782, 60.829]]};
+
 // Parcours « Essentiel » : événements majeurs (année + titre exacts des données). Mission E, novembre 2026.
 const MAJOR=[[1050,"Essor urbain de Cahokia"],[1050,"Chaco Canyon, centre des Puebloans ancestraux"],[1300,"Les Thulé remplacent les Dorset"],[1325,"Fondation de Tenochtitlan"],[1428,"Formation de la Triple Alliance"],[1450,"Fondation de la Confédération haudenosaunee"],[1478,"Les Purépechas repoussent les Mexicas"],[1492,"Colomb aborde les Bahamas"],[1519,"Révolte d'Enriquillo"],[1521,"Chute de Tenochtitlan"],[1524,"Conquête des Hautes-Terres du Guatemala"],[1608,"Champlain fonde Québec"],[1607,"Fondation de Jamestown"],[1680,"Révolte des Pueblos"],[1701,"Grande Paix de Montréal"],[1739,"Traités avec les Marrons de Jamaïque"],[1755,"Grand Dérangement des Acadiens"],[1763,"Guerre de Pontiac"],[1763,"Proclamation royale"],[1776,"Déclaration d'indépendance des États-Unis"],[1786,"Paix entre les Comanches et le Nouveau-Mexique"],[1791,"Insurrection de Saint-Domingue"],[1804,"Indépendance d'Haïti"],[1811,"Tippecanoe et la mort de Tecumseh"],[1821,"Indépendance du Mexique"],[1821,"Syllabaire cherokee de Sequoyah"],[1838,"La Piste des larmes"],[1847,"Soulèvement maya du Yucatán (« guerre des castes »)"],[1848,"Traité de Guadalupe Hidalgo"],[1861,"Guerre de Sécession"],[1864,"La Longue Marche des Navajos"],[1867,"Confédération canadienne"],[1868,"Deuxième traité de Fort Laramie"],[1876,"Little Bighorn"],[1885,"Résistance du Nord-Ouest"],[1890,"Wounded Knee"],[1910,"Début de la Révolution mexicaine"],[1959,"Révolution cubaine"],[1964,"Civil Rights Act"],[1969,"Occupation d'Alcatraz"],[1975,"Convention de la Baie-James et du Nord québécois"],[1994,"Soulèvement zapatiste"],[1999,"Création du Nunavut"],[2009,"Autonomie élargie du Groenland"],[2015,"Rapport de la Commission de vérité et réconciliation"]];
 
@@ -5401,7 +5405,7 @@ let intro=null;
 function smooth(pts){ const p=pts.map(([lo,la])=>project(lo,la)); if(p.length<3) return "M"+p.map(q=>q.join(",")).join("L");
  let d=`M${p[0][0].toFixed(1)},${p[0][1].toFixed(1)}`; for(let i=0;i<p.length-1;i++){ const a=p[i-1]||p[i],b=p[i],c=p[i+1],e=p[i+2]||c; const c1=[b[0]+(c[0]-a[0])/6,b[1]+(c[1]-a[1])/6], c2=[c[0]-(e[0]-b[0])/6,c[1]-(e[1]-b[1])/6]; d+=`C${c1[0].toFixed(1)},${c1[1].toFixed(1)} ${c2[0].toFixed(1)},${c2[1].toFixed(1)} ${c[0].toFixed(1)},${c[1].toFixed(1)}`; } return d; }
 function drawIntroMap(S,prevSnap){
- const sk=1, iu=(typeof UPX==="function"?UPX():1)/((intro&&intro.k)||1); let h=""; const feats=(S.blank&&CFG.introBlankEmpty)?[]:G3[S.snap];
+ const sk=1, iu=(typeof UPX==="function"?UPX():1)/((intro&&intro.k)||1); let h=""; const feats=((S.blank&&CFG.introBlankEmpty)||S.vide)?[]:G3[S.snap]; /* vide : scène sans carte d'États adaptée à sa date */
  for(const f of [...feats].sort((a,b)=>b.a-a.a)){ const ppl=PEOPLES.includes(f.n), on=S.hl.includes(f.n);
   h+=`<path d="${f.d}" class="ifeat${ppl?" ppl":""}${on?" on":""}" style="fill:${PAL[hash(f.n)%PAL.length]}"><title>${iname(f.n,S.snap)}</title></path>`; }
  const g=document.createElementNS(NS,"g"); g.innerHTML=h; g.style.opacity=prevSnap===S.snap?1:0; g.style.transition="opacity .7s";
@@ -5409,7 +5413,9 @@ function drawIntroMap(S,prevSnap){
  // flèches, lieux, noms (placement sans chevauchement)
  let t=""; const boxes=[]; const hit=b=>boxes.some(q=>b.x0<q.x1&&b.x1>q.x0&&b.y0<q.y1&&b.y1>q.y0);
  S.ar.forEach(([ty,pts],i)=>{ const A=ARROW[ty]; t+=`<path class="iarrow${A[2]?" dashed":""}" d="${smooth(pts)}" style="stroke:${A[1]};stroke-width:${(3.2*iu).toFixed(2)}px;${A[2]?`stroke-dasharray:${A[2]}`:""};animation-delay:${.3+i*.35}s" marker-end="url(#ah-${ty})" pathLength="100"/>`; });
- for(const [n,lo,la] of S.pins){ const [x,y]=project(lo,la); boxes.push({x0:x-5*iu,x1:x+5*iu,y0:y-5*iu,y1:y+5*iu});
+ /* repères ajoutés : lieux cités dans le texte (dNN_intro_lieux.js, INTRO_PLUS) */
+ const plus=(typeof INTRO_PLUS!=="undefined"&&INTRO_PLUS[SCENES.indexOf(S)])||[];
+ for(const [n,lo,la] of S.pins.concat(plus.filter(q=>!S.pins.some(p=>p[0]===q[0])))){ const [x,y]=project(lo,la); boxes.push({x0:x-5*iu,x1:x+5*iu,y0:y-5*iu,y1:y+5*iu});
   const w=n.length*5.6*iu, o=8*iu; let pos=[x+o,y+4*iu,"start"]; if(hit({x0:x+o,x1:x+o+w,y0:y-6*iu,y1:y+5*iu})) pos=[x-o,y+4*iu,"end"]; boxes.push(pos[2]==="start"?{x0:x+o,x1:x+o+w,y0:y-6*iu,y1:y+5*iu}:{x0:x-o-w,x1:x-o,y0:y-6*iu,y1:y+5*iu});
   t+=`<circle class="ipin" cx="${x}" cy="${y}" r="${4*iu}" style="stroke-width:${1.4*iu}px"/><text class="ipn" x="${pos[0]}" y="${pos[1]}" style="text-anchor:${pos[2]};font-size:${11*iu}px;stroke-width:${3*iu}px">${n}</text>`; }
  const fix=IFIX[S.snap]||{};
@@ -5422,13 +5428,14 @@ function drawIntroMap(S,prevSnap){
 function introCard(){
  const S=SCENES[intro.i], used=[...new Set(S.ar.map(a=>a[0]))];
  panel.classList.remove("shut"); panel.scrollTop=0; panel.innerHTML=`<div class="introp"><div class="iplayer"><div class="row"><button class="btn" id="iprev" aria-label="Scène précédente">‹</button><button class="btn" id="ipause">${intro.paused?"▶ Reprendre":"⏸ Pause"}</button><button class="btn" id="inext" aria-label="Scène suivante">›</button><button class="btn pri" id="iskip">${intro.i===SCENES.length-1?"Commencer en l'an 1000 →":"Passer l'introduction →"}</button></div><div class="bar"><i id="ibar"></i></div></div><div class="ey">AVANT L'AN 1000 · ${intro.i+1}/${SCENES.length}</div><div class="idate">${S.d}</div><h3>${S.t}</h3><p>${S.x}</p>${S.k&&S.k.length?`<div class="ion"><div class="ionh">Sur la carte</div><dl>${S.k.map(([a,b,n])=>{ const f=n&&G3[S.snap].find(q=>q.n===n); return `<dt>${f?`<i style="background:${PAL[hash(n)%PAL.length]}${PEOPLES.includes(n)?";opacity:.45;border-style:dashed":""}"></i>`:""}${a}</dt><dd>${b}</dd>`; }).join("")}</dl></div>`:""}${(()=>{ if(S.blank) return ""; const cov=new Set((S.k||[]).map(q=>q[2]).filter(Boolean)), fix=IFIX[S.snap]||{}, seen=new Set(), L=[];
-  for(const f of [...G3[S.snap]].sort((a,b)=>b.a-a.a)){ if(f.a<45000||cov.has(f.n)) continue; const n=f.n in fix?fix[f.n]:iname(f.n,S.snap); if(!n||seen.has(n)) continue; seen.add(n);
+  for(const f of [...(S.vide?[]:G3[S.snap])].sort((a,b)=>b.a-a.a)){ if(f.a<45000||cov.has(f.n)) continue; const n=f.n in fix?fix[f.n]:iname(f.n,S.snap); if(!n||seen.has(n)) continue; seen.add(n);
    L.push(`<dt><i style="background:${PAL[hash(f.n)%PAL.length]}${PEOPLES.includes(f.n)?";opacity:.45;border-style:dashed":""}"></i>${n}</dt>${typeof IDESC!=="undefined"&&IDESC[f.n]?`<dd>${IDESC[f.n]}</dd>`:""}`); }
   return L.length?`<details class="ion iall" open><summary class="ionh">Autres zones visibles (${L.length})</summary><dl>${L.join("")}</dl></details>`:""; })()}${used.length?`<div class="ileg">${used.map(u=>`<span><i style="background:${ARROW[u][1]}"></i>${ARROW[u][0]}</span>`).join("")}</div>`:""}<p class="ifilm">${atlasA("antiquite","▶ Voir le film « Le monde antique »","","btn")}</p><details class="isrc"><summary>Sources</summary><ul class="src">${srcLinks(S.src)}</ul></details><p class="note">Frontières indicatives (jeu historical-basemaps), certaines dénominations corrigées ou masquées lorsqu'elles sont anachroniques. Flèches schématiques.</p></div>`;
  $("#iprev").onclick=()=>introGo(Math.max(0,intro.i-1)); $("#inext").onclick=()=>introGo(intro.i+1); $("#iskip").onclick=introEnd;
  $("#ipause").onclick=()=>{ intro.paused=!intro.paused; introGo(intro.i,true); };
 }
-const IDUR=11000; const idur=S=>Math.min(60000,Math.max(IDUR,(S.x.length+(S.k||[]).reduce((n,q)=>n+q[0].length+q[1].length,0))*55));
+/* plafond porté de 60 à 110 s (décembre 2026) : les longues scènes (Amérique du Sud, Océanie) changeaient avant la fin de la lecture */
+const IDUR=11000; const idur=S=>Math.min(110000,Math.max(IDUR,(S.x.length+(S.k||[]).reduce((n,q)=>n+q[0].length+q[1].length,0))*55));
 
 /* cadrage mobile : la scène (flèches + lieux) est centrée dans la partie visible au-dessus du panneau */
 function introTarget(S){

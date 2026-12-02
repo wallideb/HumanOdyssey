@@ -1730,18 +1730,24 @@ function draw(st){
   ctx.globalAlpha=clamp((a-.4)/.4,0,1); ctx.lineWidth=3.5; ctx.strokeStyle="rgba(5,7,13,.82)"; ctx.strokeText(C.n,p[0],y); ctx.fillStyle="#ffe2aa"; ctx.fillText(C.n,p[0],y); }
  ctx.globalAlpha=1;
  // modes de vie des aires culturelles (d'après leur description) : petit pictogramme sous le nom
- for(const [C,a] of cul){ if(a<.4) continue; const M=MODES[CULT.indexOf(C)]; if(!M.length) continue; const q=vis(C.ll); if(!q) continue;
-  M.forEach((n,j)=>glyphe(n,q[0]+(j-(M.length-1)/2)*20,q[1]+17,7.5,clamp((a-.4)/.4,0,1)*.9)); }
+ { const MNc=mentions(st.sub); for(const [C,a] of cul){ if(a<.4) continue; const ci=CULT.indexOf(C), M=MODES[ci]; if(!M.length) continue; const q=vis(C.ll); if(!q) continue;
+  // temporaire : ~6 s après l'apparition de l'aire (temps du film), ou tant que la phrase la cite
+  if(C.vu==null||st.g<C.vu-1) C.vu=st.g; const age=st.g-C.vu, cite=MNc&&MNc.c.has(ci); const f=cite?1:age<6?1-smooth(4.5,6,age):0; if(f<=.02) continue;
+  M.forEach((n,j)=>glyphe(n,q[0]+(j-(M.length-1)/2)*20,q[1]+17,7.5,clamp((a-.4)/.4,0,1)*.9*f)); } }
  { const MN=mentions(st.sub); if(MN){ const pu=RM?1:.5+.5*Math.sin(performance.now()/260);
    for(const {R,y:yy} of ghosts){ const q=vis(anchor(R)); if(!q) continue; if(MN.l.some(L=>ENTS[R.e].n.startsWith(L.n))) continue; const E=ENTS[R.e], tx=E.n+" ("+(yy<year?"jusqu'en ":"à partir de ")+fmtYear(yy,1)+")";
     ctx.font=`italic 600 13px "Instrument Sans",system-ui,sans-serif`; const tw=ctx.measureText(tx).width; if(!free(q[0]-tw/2-3,q[1]-9,tw+6,18)) continue; boxes.push([q[0]-tw/2-3,q[1]-9,tw+6,18]);
     ctx.lineWidth=3.5; ctx.strokeStyle="rgba(5,7,13,.85)"; ctx.strokeText(tx,q[0],q[1]); ctx.fillStyle="#ffd36b"; ctx.fillText(tx,q[0],q[1]); }
    // thèmes de la phrase : symbole sur le premier lieu cité ; routes de commerce entre villes citées
-   const ts=sansAcc(st.sub||""), th=THEMES.filter(([n,re])=>re.test(ts)).map(([n])=>n);
-   if(th.length){ let ll2=MN.l.length?MN.l[0].ll:null;
-    if(!ll2) for(const ei of MN.e){ const R=act.find(([R])=>R.e===ei); if(R){ ll2=anchor(R[0]); break; } }
-    if(!ll2) for(const ci of MN.c){ ll2=CULT[ci].ll; break; }
-    if(ll2){ const q=vis(ll2); if(q) th.forEach((n,j)=>glyphe(n,q[0]+(j-(th.length-1)/2)*26,q[1]-24,11,RM?1:.75+.25*pu)); }
+   // phrase en cours (pleine) et phrase précédente du même plan (s'estompe en 4 s) : les événements adjacents restent un moment visibles
+   const lst=[[st.sub,1]]; if(st.p&&!st.moving){ const S=st.p.subs; let j=-1; for(let k=0;k<S.length;k++) if(S[k].s===st.sub) j=k;
+    if(j>0){ const age=(st.t-st.p.move)-(st.p.turn&&st.t-st.p.move>=st.p.tc+st.p.card?st.p.card:0)-S[j].t; lst.push([S[j-1].s,clamp(1-age/4,0,1)*.6]); } }
+   for(const [sub2,fa] of lst){ if(fa<=.02||!sub2) continue; const M2=mentions(sub2), ts=sansAcc(sub2), th=THEMES.filter(([n,re])=>re.test(ts)).map(([n])=>n); if(!th.length) continue;
+    let ll2=M2.l.length?M2.l[0].ll:null;
+    if(!ll2) for(const ei of M2.e){ const R=act.find(([R])=>R.e===ei); if(R){ ll2=anchor(R[0]); break; } }
+    if(!ll2) for(const ci of M2.c){ ll2=CULT[ci].ll; break; }
+    if(ll2){ const q=vis(ll2); if(q) th.forEach((n,j)=>glyphe(n,q[0]+(j-(th.length-1)/2)*26,q[1]-24,11,(RM?1:.75+.25*pu)*fa)); } }
+   { const ts=sansAcc(st.sub||""), th=THEMES.filter(([n,re])=>re.test(ts)).map(([n])=>n);
     if(th.includes("commerce")&&MN.l.length>1){ ctx.save(); ctx.setLineDash([4,5]); ctx.strokeStyle=`rgba(255,211,107,${.8*pu})`; ctx.lineWidth=1.8;
      for(let j=1;j<MN.l.length;j++){ const ip=d3.geoInterpolate(MN.l[j-1].ll,MN.l[j].ll); ctx.beginPath(); let on=false; for(let k=0;k<=24;k++){ const q=vis(ip(k/24)); if(!q){ on=false; continue; } on?ctx.lineTo(q[0],q[1]):ctx.moveTo(q[0],q[1]); on=true; } ctx.stroke(); }
      ctx.restore(); } }

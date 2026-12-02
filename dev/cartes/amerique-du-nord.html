@@ -6995,7 +6995,10 @@ window.__atlas={modKeys:()=>Object.keys(MOD).filter(k=>DETAIL[k]),get mode(){ret
   const PL=[]; if(!inIntro) CFG.insets.forEach((I,i)=>{ if(k>=I.k*.8||k<(I.minK||1)) return; const u=UPX()/k, b=I.box, tw=(I.n.length+10)*6.6+16, W=tw*u, Hh=19*u, TB=window.TXTB||[];
    const C=[[b.x+b.w-W,b.y-Hh-3*u],[b.x+b.w+3*u,b.y],[b.x,b.y-Hh-3*u],[b.x+b.w-W-4*u,b.y+4*u],[b.x+b.w-W-4*u,b.y+b.h-Hh-4*u]];
    for(let t=0;t<=1.0001;t+=.25){ C.push([b.x+(b.w-W)*t,b.y-Hh-3*u],[b.x+(b.w-W)*t,b.y+b.h+3*u]); }
-   const free=([x,y])=>!TB.some(q=>x<q.x1&&x+W>q.x0&&y<q.y1&&y+Hh>q.y0)&&!PL.some(q=>x<q[0]+W&&x+W>q[0]&&y<q[1]+Hh&&y+Hh>q[1]); const P=C.find(free); if(P) PL.push(P); const [px,py]=P||[NaN,NaN];
+   /* écran : l'étiquette ne doit pas passer sous la recherche, les boutons du haut ou le panneau (relecture de décembre 2026, Hawaï) */
+   const M=g.getScreenCTM(), UI=[...document.querySelectorAll("header.top .search, .modesw, #m2theme, .ak-brand, #panel:not(.shut), .uxchg:not([hidden])")].filter(e=>e.offsetParent).map(e=>e.getBoundingClientRect());
+   const ecran=([x,y])=>{ if(!M) return true; const a=M.a*x+M.c*y+M.e, b=M.b*x+M.d*y+M.f, w=W*M.a, h=Hh*M.d; return !UI.some(q=>a<q.right&&a+w>q.left&&b<q.bottom&&b+h>q.top); };
+   const free=([x,y])=>!TB.some(q=>x<q.x1&&x+W>q.x0&&y<q.y1&&y+Hh>q.y0)&&!PL.some(q=>x<q[0]+W&&x+W>q[0]&&y<q[1]+Hh&&y+Hh>q[1])&&ecran([x,y]); const P=C.find(free); if(P) PL.push(P); const [px,py]=P||[NaN,NaN];
    h+=`<g class="ins" data-i="${i}" role="button" tabindex="0" aria-label="Agrandir : ${I.n}"><rect class="fr" x="${b.x}" y="${b.y}" width="${b.w}" height="${b.h}" rx="${6*u}" style="stroke-width:${1.4*u}px;stroke-dasharray:${6*u} ${4*u}"/>`+
       (isNaN(px)?`<title>${I.n} — agrandir</title>`:`<g transform="translate(${px},${py}) scale(${u})"><rect class="pl" width="${tw}" height="19" rx="9.5"/><text x="11" y="13.5">${I.n} ⤢ agrandir</text></g>`)+`</g>`; });
   g.innerHTML=h;

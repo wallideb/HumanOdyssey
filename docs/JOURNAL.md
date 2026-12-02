@@ -334,3 +334,8 @@ Audit par clics réels (`AUDIT_BASE=https://wallideb.github.io/HumanOdyssey/dev/
 - **Images Wikimedia en conditions réelles : non vérifiables depuis la session.** Le navigateur automatisé reçoit une erreur 429
   « We suspect this request is automated » de Wikimedia (vu en ouvrant l'image comme page), que Chromium bloque ensuite (ORB). Le
   contrôle en vrai doit être fait par l'utilisateur dans son navigateur.
+- **Contrôle des licences des 211 images (199 fichiers)** : impossible depuis la session. L'API répond 429 « Too Many Requests » sur
+  commons.wikimedia.org (deux essais, à deux minutes d'intervalle) et sur en.wikipedia.org (dépôt partagé) : l'adresse de sortie de
+  la session est limitée par Wikimedia. Rien n'est supposé. Outil prêt : `python3 tools/controle_licences.py` (sans dépendance),
+  à lancer depuis un ordinateur personnel → `refonte/licences/rapport.csv` (verdicts OK, LICENCE, AUTEUR, NON-LIBRE, ABSENT).
+  Licences affichées aujourd'hui : domaine public 139, CC BY-SA 3.0 26, CC BY-SA 4.0 21, CC0 6, autres CC BY/BY-SA 19.

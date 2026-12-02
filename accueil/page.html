@@ -67,6 +67,9 @@ html,body{margin:0;height:100%;background:#05070d;overflow:hidden}
 /* carton d'étape */
 .ac-carton{position:absolute;z-index:7;right:max(28px,env(safe-area-inset-right,0px));top:50%;transform:translateY(-50%);width:400px;max-height:calc(100% - 210px)}
 .ac-carton .ak-card__body{overflow-y:auto;user-select:text}
+.ac-carton{display:flex;flex-direction:column}.ac-img img{aspect-ratio:16/9;object-fit:contain;background:#05070d}.ac-img figcaption{padding:5px 18px 0}
+@media (max-height:760px){.ac-img img{aspect-ratio:21/9}}
+@media (max-width:700px){.ac-img img{aspect-ratio:auto;height:96px;object-fit:cover}.ac-img figcaption{padding:3px 14px 0;font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}}
 .ac-carton .ak-card__date{justify-content:flex-start}
 .ac-carton .ak-sources{margin-top:2px}
 .ac-carton .ak-card__body{padding-bottom:14px}
@@ -327,6 +330,7 @@ const CONFIG=Object.assign({
 },window.ATLAS_ACCUEIL||{});
 
 /*DONNEES*/
+const IMAGES_ETAPES=/*IMAGES_ETAPES*/;
 
 /* Cartes du choix des explorations : ordre alphabétique (celui du menu de l'atlas) ; vue = [longitude, latitude, cadrage] de la vignette */
 const FILM_ANTIQUE={k:"antiquite",n:"Le monde antique",per:"De l'écriture à 476",vue:[38,31,1.25],
@@ -431,7 +435,12 @@ function afficher(i){
  carton(i); majFrise(); majEtat(); memoriser(); adresse(); force=true;
  return true;
 }
-function carton(i){ const st=STEPS[i];
+/* image de l'étape (Wikimedia Commons, choisie par l'utilisateur : refonte/images/choix.json → accueil/images.json), en tête du carton ;
+   si elle ne charge pas, le bloc disparaît */
+function imageEtape(st){ const art=$("#carton"), old=art.querySelector("figure.ak-card__img"); if(old) old.remove(); const im=IMAGES_ETAPES[st.t]; if(!im||!im.src) return;
+ const f=document.createElement("figure"), img=document.createElement("img"); f.className="ak-card__img ac-img"; img.alt=im.alt||""; img.decoding="async"; img.onerror=()=>f.remove(); img.src=im.src; f.appendChild(img);
+ const fc=document.createElement("figcaption"), a=document.createElement("a"); a.href=im.page; a.target="_blank"; a.rel="noopener"; a.textContent=im.credit||"Wikimedia Commons"; fc.append(a,", "+(im.lic||"")); f.appendChild(fc); art.prepend(f); }
+function carton(i){ const st=STEPS[i]; imageEtape(st);
  hDate.textContent=st.d;
  cNum.innerHTML="Étape "+(i+1)+" / "+N+'<span class="ak-sr"> : '+esc(st.d)+"</span>";
  cTitre.textContent=st.t; cTexte.innerHTML=st.x; atlasLinks(cTexte);

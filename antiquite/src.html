@@ -626,9 +626,9 @@ function bannerAt(st){ const p=st.p; if(st.t>=4.2||st.card) return null; const p
  return null; }
 /* images des tournants : préchargées à l'entrée du plan */
 const PRE=new Map();
-function preload(p){ if(!p||!p.turn) return; const im=FILM_IMAGES[p.turn[0]]; if(!im||!im.src||PRE.has(p.turn[0])) return; const i=new Image(); i.decoding="async"; i.src=im.src; PRE.set(p.turn[0],i); }
+function preload(p){ if(!p||!p.turn) return; const im=FILM_IMAGES[p.turn[0]]; if(!im||!im.src||PRE.has(im.src)) return; const i=new Image(); i.decoding="async"; i.src=im.src; PRE.set(im.src,i); } // clé : l'adresse de l'image (une image changée n'hérite pas d'un échec)
 function fillCard(p){ $("#cardT").textContent=p.turn[0]; $("#cardD").textContent=p.turn[1]; const old=cardEl.querySelector("figure"); if(old) old.remove();
- const im=FILM_IMAGES[p.turn[0]], pre=PRE.get(p.turn[0]); if(!im||!im.src||(pre&&pre.complete&&!pre.naturalWidth)) return;
+ const im=FILM_IMAGES[p.turn[0]], pre=im&&PRE.get(im.src); if(!im||!im.src||(pre&&pre.complete&&!pre.naturalWidth)) return;
  const fig=el("figure","ak-card__img"), img=el("img"); img.alt=im.alt||""; img.onerror=()=>fig.remove(); img.src=im.src; fig.appendChild(img);
  const fc=el("figcaption"); if(im.page){ const a=el("a",null,im.credit||"Wikimedia Commons"); a.href=im.page; a.target="_blank"; a.rel="noopener"; fc.appendChild(a); } else fc.append(im.credit||"");
  if(im.lic) fc.append(", "+im.lic); fig.appendChild(fc); cardEl.prepend(fig); }

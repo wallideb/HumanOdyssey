@@ -105,9 +105,10 @@ const check=(nom,cond,detail)=>{ if(cond){ ok++; console.log('ok   '+nom); } els
  check('« Reprendre » : lecture, et la caméra revient d\'elle-même',d2[0]&&Math.abs(d2[1])<.6,d2);
  // images des cartons
  r=await p.evaluate(async()=>{ __film.pause(); const P=__film.PLANS[16], t=P.t0+P.move+P.tc+1, q=()=>!!document.querySelector('#card figure img');
+  const vraie=__film.images[P.turn[0]]; delete __film.images[P.turn[0]]; // le tournant peut avoir une vraie image : retirée le temps du contrôle
   __film.seek(0); __film.seek(t); const sans=q();
   __film.images[P.turn[0]]={src:'../../refonte/terre/apercu.jpg',page:'https://commons.wikimedia.org/wiki/File:X.jpg',credit:'Essai',lic:'domaine public',alt:'essai'}; __film.seek(0); __film.seek(t); await new Promise(r=>setTimeout(r,400)); const avec=q()&&/Essai, domaine public/.test(document.querySelector('#card figcaption').textContent);
-  __film.images[P.turn[0]]={src:'file:///nulle-part/absent.jpg',credit:'x',lic:'y'}; __film.seek(0); __film.seek(t); await new Promise(r=>setTimeout(r,400)); const cassee=q(); delete __film.images[P.turn[0]]; return {sans,avec,cassee}; });
+  __film.images[P.turn[0]]={src:'file:///nulle-part/absent.jpg',credit:'x',lic:'y'}; __film.seek(0); __film.seek(t); await new Promise(r=>setTimeout(r,400)); const cassee=q(); delete __film.images[P.turn[0]]; if(vraie) __film.images[P.turn[0]]=vraie; return {sans,avec,cassee}; });
  check('carton : pas de bloc image sans donnée, bloc avec crédit quand elle existe, bloc retiré si l\'image ne charge pas',!r.sans&&r.avec&&!r.cassee,r);
  errs.splice(0,errs.length,...errs.filter(e=>!/absent\.jpg|ERR_FILE_NOT_FOUND/.test(e)));
  // fin

@@ -56,6 +56,12 @@ def table_images():
             H.escape(v.get('lic', ''))) for k, v in sorted(imgs.items(), key=lambda kv: (int(re.match(r'-?\d+', kv[0]).group()), kv[0])))
         total += len(imgs)
         out.append('<details><summary>%s : %d images</summary><table class="pg-t pg-imgs"><thead><tr><th>Année</th><th>Événement</th><th>Auteur (page du fichier)</th><th>Licence</th></tr></thead><tbody>%s</tbody></table></details>' % (nom, len(imgs), lignes))
+    # film « Le monde antique » (cartons des tournants) et accueil (étapes) : choix de l'utilisateur, refonte/images/choix.json
+    for nom, f, lbl in (('Film « Le monde antique »', 'antiquite/film_images.json', 'Tournant'), ('Accueil « Le peuplement de la Terre »', 'accueil/images.json', 'Étape')):
+        if not os.path.exists(os.path.join(R, f)): continue
+        imgs = json.loads(lire(f)); total += len(imgs)
+        lignes = ''.join('<tr><td>%s</td><td>%s</td><td>%s</td></tr>' % (H.escape(k), '<a href="%s">%s</a>' % (H.escape(v.get('page', ''), True), H.escape(v.get('credit') or 'voir la page du fichier')), H.escape(v.get('lic', ''))) for k, v in imgs.items())
+        out.append('<details><summary>%s : %d images</summary><table class="pg-t pg-imgs"><thead><tr><th>%s</th><th>Auteur (page du fichier)</th><th>Licence</th></tr></thead><tbody>%s</tbody></table></details>' % (nom, len(imgs), lbl, lignes))
     return '<p>%d images au total.</p>\n' % total + '\n'.join(out)
 def avis():
     L = [('flag-icons (MIT)', NM + '/flag-icons/LICENSE'), ('world-atlas (ISC)', NM + '/world-atlas/LICENSE'),

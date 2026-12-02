@@ -24,6 +24,7 @@ MORCEAUX = {
     '/*TERRE*/': lire(RACINE, 'refonte/globe/terre.js'),
     '/*TERRE_2048*/': lire(RACINE, 'refonte/globe/terre_2048.js'),
     '/*DONNEES*/': lire(ICI, 'donnees.js'),
+    '/*IMAGES_ETAPES*/': (lire(ICI, 'images.json') if os.path.exists(os.path.join(ICI, 'images.json')) else '{}').replace('</', '<\\/'),
 }
 for cle, txt in MORCEAUX.items():
     assert page.count(cle) == 1, cle

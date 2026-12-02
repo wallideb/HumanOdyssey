@@ -1,6 +1,7 @@
 const ROOT=require('path').resolve(__dirname,'..');
 // Audit UX par parcours réel (vrais clics, pas d'accès interne au moteur) sur le site assemblé site.
 // node tools/ux_audit.js <page> <bureau|tel|moyen> [dossier de sortie]   ex. : node tools/ux_audit.js cartes/asie.html bureau
+// AUDIT_BASE=https://wallideb.github.io/HumanOdyssey/dev/ node tools/ux_audit.js … : même parcours sur le site en ligne (vraies images)
 // À chaque étape : contrôles automatiques (boutons recouverts, blocs qui se chevauchent, éléments rognés, textes tronqués
 // ou trop petits, débordement, erreurs) + capture. Sortie : <sortie>/<page>-<vue>-NN-<étape>.png et <page>-<vue>.json
 const {chromium}=require('playwright'),http=require('http'),fs=require('fs'),path=require('path');
@@ -53,9 +54,11 @@ const etat=p=>p.evaluate(()=>{const q=s=>document.querySelector(s),c=q('#evcard'
 
 (async()=>{
  const srv=http.createServer((q,s)=>{let f=path.join(R,decodeURIComponent(q.url.split('?')[0]));if(f.endsWith('/'))f+='index.html';fs.readFile(f,(e,d)=>{if(e){s.writeHead(404);s.end();return}s.writeHead(200,{'content-type':T[path.extname(f)]||'application/octet-stream'});s.end(d)})});
- await new Promise(r=>srv.listen(0,r));const B='http://127.0.0.1:'+srv.address().port+'/';
+ await new Promise(r=>srv.listen(0,r));
+ // AUDIT_BASE=https://…/dev/ : audit du site en ligne, avec les vraies images de Wikimedia Commons (relecture « en conditions réelles »)
+ const EN_LIGNE=!!process.env.AUDIT_BASE, B=EN_LIGNE?process.env.AUDIT_BASE.replace(/\/?$/,'/'):'http://127.0.0.1:'+srv.address().port+'/';
  const b=await chromium.launch(),ctx=await b.newContext({viewport:VP,isMobile:tel,hasTouch:tel,deviceScaleFactor:1});
- await ctx.route(/(commons|upload)\.wikimedia\.org/,r=>{const u=r.request().url();let h=0;for(const c of u)h=(h*31+c.charCodeAt(0))>>>0;r.fulfill({status:200,contentType:'image/jpeg',body:fs.readFileSync(ROOT+'/refonte/terre/'+(h%3?'apercu':'portrait')+'.jpg')})});
+ if(!EN_LIGNE) await ctx.route(/(commons|upload)\.wikimedia\.org/,r=>{const u=r.request().url();let h=0;for(const c of u)h=(h*31+c.charCodeAt(0))>>>0;r.fulfill({status:200,contentType:'image/jpeg',body:fs.readFileSync(ROOT+'/refonte/terre/'+(h%3?'apercu':'portrait')+'.jpg')})});
  await ctx.route(/fonts\.(googleapis|gstatic)\.com/,r=>r.fulfill({status:200,contentType:'text/css',body:''}));
  await ctx.route(/cdn\.jsdelivr\.net\/npm\//,r=>{const m=r.request().url().match(/npm\/([a-z0-9-]+)@[^/]+\/(.*)$/);r.fulfill({status:200,contentType:'application/javascript',body:fs.readFileSync(ROOT+'/node_modules/'+m[1]+'/'+m[2])})});
  const p=await ctx.newPage(),J=[];let n=0,errs=[];

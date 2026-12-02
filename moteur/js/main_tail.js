@@ -358,6 +358,8 @@ window.__atlas={modKeys:()=>Object.keys(MOD).filter(k=>DETAIL[k]),get mode(){ret
    h+=`<g class="ins" data-i="${i}" role="button" tabindex="0" aria-label="Agrandir : ${I.n}"><rect class="fr" x="${b.x}" y="${b.y}" width="${b.w}" height="${b.h}" rx="${6*u}" style="stroke-width:${1.4*u}px;stroke-dasharray:${6*u} ${4*u}"/>`+
       (isNaN(px)?`<title>${I.n} — agrandir</title>`:`<g transform="translate(${px},${py}) scale(${u})"><rect class="pl" width="${tw}" height="19" rx="9.5"/><text x="11" y="13.5">${I.n} ⤢ agrandir</text></g>`)+`</g>`; });
   g.innerHTML=h;
+  /* boîtes des étiquettes « … agrandir » : les étiquettes de flèches et d'événements (arrows.js) les évitent (relecture de décembre 2026) */
+  window.INSB=[...g.querySelectorAll(".ins > g")].map(e=>{ const r=e.getBBox(), m=e.getAttribute("transform").match(/translate\(([-\d.e]+),([-\d.e]+)\) scale\(([-\d.e]+)\)/); if(!m) return null; const x=+m[1],y=+m[2],s=+m[3]; return {x0:x,y0:y,x1:x+r.width*s,y1:y+r.height*s}; }).filter(Boolean);
   if(active&&k<active.k*.6){ active=null; } back.classList.toggle("on",!!active&&!inIntro); }
  function enter(I){ active=I; userCam(); flyTo(I.box,1000,0,true); back.classList.add("on"); }
  g.addEventListener("click",e=>{ const t=e.target.closest(".ins"); if(!t) return; e.stopPropagation(); enter(CFG.insets[+t.dataset.i]); });

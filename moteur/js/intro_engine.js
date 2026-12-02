@@ -53,7 +53,7 @@ function introGo(i,keep){
  if(!intro) return; if(i>=SCENES.length){ introEnd(); return; }
  const prev=intro.i>=0?SCENES[intro.i].snap:null; intro.i=i; cancelAnimationFrame(intro.raf);
  const T=keep?null:introTarget(SCENES[i]); intro.k=T?T.nk:(intro.k||1); if(!keep) drawIntroMap(SCENES[i],prev); introCard(); introCam(T);
- $("#yearbig").firstChild.nodeValue=SCENES[i].d; $("#erab").textContent="Introduction · avant la carte principale"; $("#erab").dataset.t=""; /* sinon l'étiquette d'ère restait « Introduction » après la sortie */
+ $("#yearbig").firstChild.nodeValue=SCENES[i].d.replace(/(\d) (?=\d{3}(?!\d))/g,"$1\u00a0"); if(typeof ybPlace==="function") ybPlace(); $("#erab").textContent="Introduction · avant la carte principale"; $("#erab").dataset.t=""; /* sinon l'étiquette d'ère restait « Introduction » après la sortie */
  const t0=performance.now(); const tick=t=>{ if(!intro||intro.paused) return; const u=(t-t0)/idur(SCENES[intro.i]), b=$("#ibar"); if(b) b.style.width=Math.min(100,u*100)+"%"; if(u>=1){ introGo(intro.i+1); return; } intro.raf=requestAnimationFrame(tick); };
  if(!intro.paused) intro.raf=requestAnimationFrame(tick);
 }

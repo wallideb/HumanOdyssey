@@ -666,6 +666,7 @@ scene.addEventListener("click",e=>{ if(!e.detail) return; const b=e.target.close
 /* ---------- démarrage ---------- */
 akIcons(scene);
 atlasMenu({page:"accueil",mount:$("#menu"),label:""});
+try{ atlasInsecables(["#carton","#preambule","#explorer","#ouverture"]); }catch(e){}
 const phrases=INSP.replace(" L'information mise à disposition","\n L'information mise à disposition").replace(" Ce voyage commencera","\n Ce voyage commencera").split("\n");
 $("#prTexte").innerHTML=phrases.map(p=>"<p>"+esc(p.trim())+"</p>").join("");
 $("#oPhrase").textContent=INSP.slice(0,INSP.indexOf(". ")+1);

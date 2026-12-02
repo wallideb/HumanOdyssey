@@ -659,6 +659,7 @@ cv.addEventListener("wheel",e=>{ if(mode!=="film") return; e.preventDefault(); i
 
 /* ---------- démarrage : menu, préférences, liens profonds, reprise ---------- */
 try{ akIcons(stage); }catch(e){}
+try{ atlasInsecables(["#card","#fiche","#subs","#banner","#about","#help","#chap","#start","#end"]); }catch(e){}
 let menu=null; try{ menu=atlasMenu({page:"antiquite",mount:$("#menu"),label:innerWidth>720?"Le monde antique":""}); menu.el.addEventListener("click",e=>{ if(e.target.closest(".ak-brand")&&(playing||intro)) pause(); }); }catch(e){}
 setSnd(mem.get("antiquite.son")!==0,true); setSubs(mem.get("antiquite.st")!==0); setSpeed(1); setPlayUI();
 if(!(document.fullscreenEnabled||document.webkitFullscreenEnabled)) $("#fsBtn").hidden=true;

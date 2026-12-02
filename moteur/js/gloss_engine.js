@@ -4,7 +4,8 @@ GLP.forEach((p,i)=>p[0].forEach(a=>{ if(!GIDX.has(a)) GIDX.set(a,{kind:"p",i}); 
 GLX.forEach((p,i)=>p[0].forEach(a=>{ if(!GIDX.has(a)) GIDX.set(a,{kind:"x",i}); }));
 const CAPOF={}; PL.forEach((p,i)=>{ const base=p.n.replace(/\s*\(.*\)$/,""); const L=[];
  for(const id in ENT){ const e=ENT[id]; if(e.cap&&new RegExp("(^|[^\\p{L}])"+base.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")+"(?![\\p{L}])","u").test(e.cap)&&e.n&&!L.includes(e.n)) L.push(e.n); }
- const C=[]; for(const k2 in MOD){ if(MOD[k2][3]&&MOD[k2][3].split(/[,;(]/)[0].trim()===base) C.push(MOD[k2][0]); }
+ /* la précision de statut de la capitale (ex. « Jérusalem (statut contesté) », « Sanaa (contrôlée par les Houthis) ») est gardée : neutralité */
+ const C=[]; for(const k2 in MOD){ const c=MOD[k2][3]; if(c&&c.split(/[,;(]/)[0].trim()===base){ const q=((c.split(/[,;]/)[0].match(/\(([^)]+)\)/)||[])[1]||"").match(/statut|contest|revendiqu|contrôl/)?(c.split(/[,;]/)[0].match(/\(([^)]+)\)/)||[])[1]:null; C.push(MOD[k2][0]+(q?" ("+q+")":"")); } }
  CAPOF[i]={L,C}; });
 PL.forEach((p,i)=>{ const base=p.n.replace(/\s*\(.*\)$/,""), alt=(p.n.match(/\(([^)]+)\)/)||[])[1]; [base,alt].forEach(a=>{ if(a&&a.length>3&&!GIDX.has(a)) GIDX.set(a,{kind:"pl",i}); }); });
 const GRX=new RegExp("(^|[^\\p{L}])("+[...GIDX.keys()].sort((a,b)=>b.length-a.length).map(s=>s.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")).join("|")+")(?![\\p{L}])","gu");
@@ -25,7 +26,8 @@ function gContent(key){
  if(kind==="p"){ const p=GLP[i]; return `<b>${p[0][0]}</b>${p[1]?`<span class="gd">${p[1]}</span>`:""}<p>${p[2]}</p><a href="https://fr.wikipedia.org/w/index.php?search=${encodeURIComponent(p[0][0])}" target="_blank" rel="noopener">Wikipédia</a>`; }
  if(kind==="x"){ const p=GLX[i]; return `<b>${p[0][0]}</b>${p[4]?`<span class="gd">Aujourd'hui : ${p[4]}</span>`:""}<p>${p[3]}</p>${(p[1]||p[2])?`<button class="btn" data-fly="${p[1]},${p[2]}">Situer sur la carte</button>`:""}`; }
  const p=PL[i], roles=p.roles.split("").map(c=>ROLE[c][0].toLowerCase()).join(", "), base=p.n.replace(/\s*\(.*\)$/,""), alt=(p.n.match(/\(([^)]+)\)/)||[])[1];
- const now=NOWN[p.n]||(alt?`${alt}, ${MOD[p.k][0]}`:(PNOW[base]||`${base}, ${MOD[p.k][0]}`)); const cof=CAPOF[i]||{L:[],C:[]};
+ const qk=MOD[p.k]&&MOD[p.k][3]&&MOD[p.k][3].split(/[,;(]/)[0].trim()===base?(((MOD[p.k][3].split(/[,;]/)[0].match(/\(([^)]+)\)/)||[])[1]||"").match(/statut|contest|revendiqu|contrôl/)||[])[0]&&(MOD[p.k][3].split(/[,;]/)[0].match(/\(([^)]+)\)/)||[])[1]:null;
+ const now=NOWN[p.n]||(alt?`${alt}, ${MOD[p.k][0]}`:(PNOW[base]||`${base}, ${MOD[p.k][0]}${qk?" ("+qk+")":""}`)); const cof=CAPOF[i]||{L:[],C:[]};
  const lon=null; return `<b>${base}</b><span class="gd">Aujourd'hui : ${now}</span><p>Rôle : ${roles}${p.y0>Y0?` ; depuis ${p.y0}`:""}${p.y1<Y1?` ; jusqu'en ${p.y1}`:""}${CFG.roleNote?p.roles.split("").map(c=>CFG.roleNote[c]||"").join(""):""}.</p>${cof.L.length?`<p class="gc">Centre de pouvoir de : ${cof.L.join(" ; ")}</p>`:""}${cof.C.length?`<p class="gc">Capitale actuelle : ${cof.C.join(", ")}</p>`:""}<button class="btn" data-flyp="${i}">Situer sur la carte</button>`;
 }
 function gShow(sp,pin){

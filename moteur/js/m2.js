@@ -230,3 +230,22 @@ window.atlasSignalCtx=quoi=>{ const page=(typeof CARTE!=="undefined"&&CARTE.nom)
   const montre=showTip; showTip=function(e,o){ if(carton()){ hideTip(); return; } montre(e,o); };
   const obs=new MutationObserver(()=>{ if(carton()) hideTip(); });
   document.querySelectorAll(".evcard").forEach(c=>obs.observe(c,{attributes:true,attributeFilter:["hidden","class","style"]})); }
+
+/* ---------- nombres insécables dans les textes (relecture visuelle de décembre 2026 : « 50 / 000 ans » coupé en fin de ligne) ---------- */
+try{ atlasInsecables(["#panel","#introcard","#evcard","#flagcard","#toasts","#srcbody","#tip"]); }catch(e){}
+
+/* ---------- introduction : la grande date ne doit chevaucher ni le menu ni la recherche (relecture de décembre 2026) ---------- */
+/* étiquette d'ère (au-dessus de l'année) : largeur limitée à l'espace libre entre le menu et la recherche, centrée sur l'année */
+function eraFit(){ const yb=$("#yearbig"), sm=yb&&yb.querySelector("small"); if(!sm) return; sm.style.maxWidth="";
+ const a=yb.getBoundingClientRect(); if(!a.width) return; const cx=(a.left+a.right)/2; let place=Infinity;
+ const g=document.querySelector(".ak-brand"), r=document.querySelector("header.top .search"), m=document.querySelector(".modesw");
+ if(g&&g.offsetParent){ const q=g.getBoundingClientRect(); if(q.right<cx) place=Math.min(place,cx-q.right-10); }
+ for(const e of [r,m]) if(e&&e.offsetParent){ const q=e.getBoundingClientRect(); if(q.left>cx&&q.bottom>a.top-4) { place=Math.min(place,q.left-cx-10); break; } }
+ if(place<Infinity&&sm.getBoundingClientRect().width>2*place) sm.style.maxWidth=Math.max(80,Math.floor(2*place))+"px"; }
+{ const sm=document.querySelector("#yearbig small"); if(sm) new MutationObserver(()=>requestAnimationFrame(eraFit)).observe(sm,{childList:true,subtree:true,characterData:true}); }
+function ybPlace(){ eraFit(); const yb=$("#yearbig"); if(!yb) return; yb.classList.remove("yb-cache"); if(!document.body.classList.contains("intro")) return;
+ requestAnimationFrame(()=>{ const a=yb.getBoundingClientRect(); if(!a.width) return;
+  const touche=e=>{ if(!e||!e.offsetParent) return false; const q=e.getBoundingClientRect(); return !(q.right<=a.left||q.left>=a.right||q.bottom<=a.top||q.top>=a.bottom); };
+  if(touche(document.querySelector(".ak-brand"))||touche(document.querySelector("header.top .search"))||touche(document.querySelector(".modesw"))) yb.classList.add("yb-cache"); }); }
+addEventListener("resize",()=>{ clearTimeout(ybPlace.t); ybPlace.t=setTimeout(ybPlace,150); });
+if(document.fonts&&document.fonts.ready) document.fonts.ready.then(ybPlace); ybPlace();

@@ -85,7 +85,10 @@ Crochet de test dans les cartes : `window.__atlas` (setMode, setYear, start, sto
 - `moteur/js/m2.js` et `moteur/css/m2.css` sont chargés en dernier : c'est là que vont les correctifs d'ergonomie.
 - Les liens entre pages sont dans `ATLAS_LINKS` (`refonte/ui/atlas-menu.js`) : URL d'artefacts claude.ai, remplacées par des chemins
   relatifs par `tools/build_site.py`.
-- Signalement d'une erreur : drapeau dans chaque carton et chaque fiche (`data-sig`), fenêtre dans `moteur/js/m2.js`. L'adresse de
-  réception se règle dans `ATLAS_SIGNAL` (`refonte/ui/atlas-menu.js`) ; vide, seul « Copier le signalement » est proposé.
+- Signalement d'une erreur : drapeau (`data-sig`) dans chaque carton et chaque fiche des cartes, dans le carton d'étape de l'accueil
+  et dans la barre d'outils du film. Fenêtre commune dans le kit (`atlasSignaler`, `refonte/ui/atlas-menu.js` ; styles `.ak-sig` dans
+  `atlas-kit.css`) ; chaque page décrit l'objet visé par `window.atlasSignalCtx` (cartes : `moteur/js/m2.js`). Réception réglée dans
+  `ATLAS_SIGNAL` : tickets GitHub du dépôt, sans champ de contact (`contact:false`).
+- Audit en ligne : `AUDIT_BASE=https://wallideb.github.io/HumanOdyssey/dev/ node tools/ux_audit.js <page> <vue>` (vraies images).
 - Images : `x_images.js` = `{"année|titre": {src, page, credit, lic, alt}}`, `src` de la forme
   `https://commons.wikimedia.org/wiki/Special:FilePath/<fichier>?width=960`. Si l'image ne charge pas, le bloc disparaît.

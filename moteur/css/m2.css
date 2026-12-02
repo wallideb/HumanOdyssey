@@ -516,3 +516,12 @@ body.intro .yearbig{font-size:clamp(20px,2.2vw,32px);line-height:1.12;white-spac
 /* « Human Odyssey » sur deux lignes (Human / Odyssey) sur les petits téléphones : laisse la place au choix Essentiel / Complet
    et au bouton de thème (décembre 2026). */
 @media (max-width:440px){ header.top .ak-brand>span{width:min-content;font-size:14px;line-height:1.02} }
+/* introduction : dates longues (« Il y a environ 24 000 – 13 000 ans ») — tenir entre le menu et la recherche, sur deux lignes
+   équilibrées au besoin (relecture de décembre 2026 : texte rogné à gauche, nombres coupés) */
+body.intro .yearbig{font-size:clamp(26px,2.7vw,42px);max-width:min(360px,30vw);text-align:center;text-wrap:balance;line-height:1.02}
+/* si elle chevauche quand même le menu ou la recherche (fenêtre étroite), elle est masquée : le carton d'introduction donne la même date */
+body.intro .yearbig.yb-cache{visibility:hidden}
+
+/* écrans moyens (821–1180 px) : sans le nom de la carte dans le bouton du menu, l'année et l'étiquette d'ère tiennent entre le
+   menu et la recherche (« Human Odyssey » est plus long que l'ancien « Atlas » ; la carte reste nommée dans le panneau) */
+@media (min-width:821px) and (max-width:1180px){ header.top .ak-brand small{display:none} }

@@ -1207,7 +1207,7 @@ body.intro footer.timebar{opacity:.4}
 body.mode-complet .evcard .evkind{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 /* le résumé d'ère est déjà dans le volet d'accueil : pas de doublon en bandeau quand il est visible */
 @media (min-width:821px){.stage:has(#panel:not(.shut) .eraP) .toast[data-k^="era"]{display:none}}
-body .tw .lab{z-index:3}
+body .tw .lab{z-index:4} /* au-dessus des repères (z 3, placés après dans le DOM) ; pointer-events:none : les repères restent cliquables */
 .m2finp .ak-link{grid-template-columns:52px 1fr}.m2finp .ak-link__state{grid-column:2;justify-self:start}
 .tip{z-index:9}
 /* lecture : le flou est coupé, les verres deviennent pleins pour rester lisibles au-dessus de la carte */
@@ -1333,6 +1333,15 @@ body.intro .yearbig{font-size:clamp(20px,2.2vw,32px);line-height:1.12;white-spac
 /* « Human Odyssey » sur deux lignes (Human / Odyssey) sur les petits téléphones : laisse la place au choix Essentiel / Complet
    et au bouton de thème (décembre 2026). */
 @media (max-width:440px){ header.top .ak-brand>span{width:min-content;font-size:14px;line-height:1.02} }
+/* introduction : dates longues (« Il y a environ 24 000 – 13 000 ans ») — tenir entre le menu et la recherche, sur deux lignes
+   équilibrées au besoin (relecture de décembre 2026 : texte rogné à gauche, nombres coupés) */
+body.intro .yearbig{font-size:clamp(26px,2.7vw,42px);max-width:min(360px,30vw);text-align:center;text-wrap:balance;line-height:1.02}
+/* si elle chevauche quand même le menu ou la recherche (fenêtre étroite), elle est masquée : le carton d'introduction donne la même date */
+body.intro .yearbig.yb-cache{visibility:hidden}
+
+/* écrans moyens (821–1180 px) : sans le nom de la carte dans le bouton du menu, l'année et l'étiquette d'ère tiennent entre le
+   menu et la recherche (« Human Odyssey » est plus long que l'ancien « Atlas » ; la carte reste nommée dans le panneau) */
+@media (min-width:821px) and (max-width:1180px){ header.top .ak-brand small{display:none} }
 
 </style>
 
@@ -1675,6 +1684,18 @@ const atlasSignaler=(()=>{ let M=null,q,ctx=null,retour=null,CT=true;
  document.addEventListener("click",e=>{ const b=e.target.closest&&e.target.closest("[data-sig]"); if(!b) return; e.preventDefault(); e.stopPropagation();
   const c=typeof window.atlasSignalCtx==="function"?window.atlasSignalCtx(b.dataset.sig,b):null; if(c) ouvre(c,b); },true);
  return ouvre; })();
+
+/* Nombres : pas de retour à la ligne entre les groupes de chiffres (« 315 000 ans » ne doit pas devenir « 315 / 000 ans »).
+   atlasInsecables(["#panel", …]) remplace, dans ces zones de texte et à chaque changement de leur contenu, l'espace entre
+   groupes de trois chiffres par une espace insécable. Zones de texte seulement : la carte (SVG) n'est pas surveillée. */
+function atlasInsecables(selecteurs){
+ const T=/\d \d{3}(?!\d)/, G=/(\d) (?=\d{3}(?!\d))/g;
+ const fix=n=>{ if(n.nodeType===3){ if(T.test(n.data)) n.data=n.data.replace(G,"$1 "); return; }
+  if(n.nodeType===1&&!/^(SCRIPT|STYLE|TEXTAREA|INPUT|svg)$/i.test(n.tagName)) n.childNodes.forEach(fix); };
+ const obs=new MutationObserver(ms=>{ for(const m of ms){ if(m.type==="characterData") fix(m.target); else m.addedNodes.forEach(fix); } });
+ const monte=()=>[].concat(selecteurs).forEach(s=>document.querySelectorAll(s).forEach(z=>{ fix(z); obs.observe(z,{childList:true,subtree:true,characterData:true}); }));
+ if(document.readyState==="loading") document.addEventListener("DOMContentLoaded",monte); else monte();
+ return obs; }
 
 </script>
 <script>
@@ -4001,7 +4022,8 @@ GLP.forEach((p,i)=>p[0].forEach(a=>{ if(!GIDX.has(a)) GIDX.set(a,{kind:"p",i}); 
 GLX.forEach((p,i)=>p[0].forEach(a=>{ if(!GIDX.has(a)) GIDX.set(a,{kind:"x",i}); }));
 const CAPOF={}; PL.forEach((p,i)=>{ const base=p.n.replace(/\s*\(.*\)$/,""); const L=[];
  for(const id in ENT){ const e=ENT[id]; if(e.cap&&new RegExp("(^|[^\\p{L}])"+base.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")+"(?![\\p{L}])","u").test(e.cap)&&e.n&&!L.includes(e.n)) L.push(e.n); }
- const C=[]; for(const k2 in MOD){ if(MOD[k2][3]&&MOD[k2][3].split(/[,;(]/)[0].trim()===base) C.push(MOD[k2][0]); }
+ /* la précision de statut de la capitale (ex. « Jérusalem (statut contesté) », « Sanaa (contrôlée par les Houthis) ») est gardée : neutralité */
+ const C=[]; for(const k2 in MOD){ const c=MOD[k2][3]; if(c&&c.split(/[,;(]/)[0].trim()===base){ const q=((c.split(/[,;]/)[0].match(/\(([^)]+)\)/)||[])[1]||"").match(/statut|contest|revendiqu|contrôl/)?(c.split(/[,;]/)[0].match(/\(([^)]+)\)/)||[])[1]:null; C.push(MOD[k2][0]+(q?" ("+q+")":"")); } }
  CAPOF[i]={L,C}; });
 PL.forEach((p,i)=>{ const base=p.n.replace(/\s*\(.*\)$/,""), alt=(p.n.match(/\(([^)]+)\)/)||[])[1]; [base,alt].forEach(a=>{ if(a&&a.length>3&&!GIDX.has(a)) GIDX.set(a,{kind:"pl",i}); }); });
 const GRX=new RegExp("(^|[^\\p{L}])("+[...GIDX.keys()].sort((a,b)=>b.length-a.length).map(s=>s.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")).join("|")+")(?![\\p{L}])","gu");
@@ -4022,7 +4044,8 @@ function gContent(key){
  if(kind==="p"){ const p=GLP[i]; return `<b>${p[0][0]}</b>${p[1]?`<span class="gd">${p[1]}</span>`:""}<p>${p[2]}</p><a href="https://fr.wikipedia.org/w/index.php?search=${encodeURIComponent(p[0][0])}" target="_blank" rel="noopener">Wikipédia</a>`; }
  if(kind==="x"){ const p=GLX[i]; return `<b>${p[0][0]}</b>${p[4]?`<span class="gd">Aujourd'hui : ${p[4]}</span>`:""}<p>${p[3]}</p>${(p[1]||p[2])?`<button class="btn" data-fly="${p[1]},${p[2]}">Situer sur la carte</button>`:""}`; }
  const p=PL[i], roles=p.roles.split("").map(c=>ROLE[c][0].toLowerCase()).join(", "), base=p.n.replace(/\s*\(.*\)$/,""), alt=(p.n.match(/\(([^)]+)\)/)||[])[1];
- const now=NOWN[p.n]||(alt?`${alt}, ${MOD[p.k][0]}`:(PNOW[base]||`${base}, ${MOD[p.k][0]}`)); const cof=CAPOF[i]||{L:[],C:[]};
+ const qk=MOD[p.k]&&MOD[p.k][3]&&MOD[p.k][3].split(/[,;(]/)[0].trim()===base?(((MOD[p.k][3].split(/[,;]/)[0].match(/\(([^)]+)\)/)||[])[1]||"").match(/statut|contest|revendiqu|contrôl/)||[])[0]&&(MOD[p.k][3].split(/[,;]/)[0].match(/\(([^)]+)\)/)||[])[1]:null;
+ const now=NOWN[p.n]||(alt?`${alt}, ${MOD[p.k][0]}`:(PNOW[base]||`${base}, ${MOD[p.k][0]}${qk?" ("+qk+")":""}`)); const cof=CAPOF[i]||{L:[],C:[]};
  const lon=null; return `<b>${base}</b><span class="gd">Aujourd'hui : ${now}</span><p>Rôle : ${roles}${p.y0>Y0?` ; depuis ${p.y0}`:""}${p.y1<Y1?` ; jusqu'en ${p.y1}`:""}${CFG.roleNote?p.roles.split("").map(c=>CFG.roleNote[c]||"").join(""):""}.</p>${cof.L.length?`<p class="gc">Centre de pouvoir de : ${cof.L.join(" ; ")}</p>`:""}${cof.C.length?`<p class="gc">Capitale actuelle : ${cof.C.join(", ")}</p>`:""}<button class="btn" data-flyp="${i}">Situer sur la carte</button>`;
 }
 function gShow(sp,pin){
@@ -4100,7 +4123,7 @@ function introGo(i,keep){
  if(!intro) return; if(i>=SCENES.length){ introEnd(); return; }
  const prev=intro.i>=0?SCENES[intro.i].snap:null; intro.i=i; cancelAnimationFrame(intro.raf);
  const T=keep?null:introTarget(SCENES[i]); intro.k=T?T.nk:(intro.k||1); if(!keep) drawIntroMap(SCENES[i],prev); introCard(); introCam(T);
- $("#yearbig").firstChild.nodeValue=SCENES[i].d; $("#erab").textContent="Introduction · avant la carte principale"; $("#erab").dataset.t=""; /* sinon l'étiquette d'ère restait « Introduction » après la sortie */
+ $("#yearbig").firstChild.nodeValue=SCENES[i].d.replace(/(\d) (?=\d{3}(?!\d))/g,"$1\u00a0"); if(typeof ybPlace==="function") ybPlace(); $("#erab").textContent="Introduction · avant la carte principale"; $("#erab").dataset.t=""; /* sinon l'étiquette d'ère restait « Introduction » après la sortie */
  const t0=performance.now(); const tick=t=>{ if(!intro||intro.paused) return; const u=(t-t0)/idur(SCENES[intro.i]), b=$("#ibar"); if(b) b.style.width=Math.min(100,u*100)+"%"; if(u>=1){ introGo(intro.i+1); return; } intro.raf=requestAnimationFrame(tick); };
  if(!intro.paused) intro.raf=requestAnimationFrame(tick);
 }
@@ -4465,7 +4488,7 @@ const SHIP="M-9,2 L9,2 L6,6 L-6,6 Z M-0.6,2 L-0.6,-12 L0.6,-12 L0.6,2 Z M1,-11 Q
 function arrSrc(s){ return s.startsWith("w:")?"https://fr.wikipedia.org/w/index.php?search="+encodeURIComponent(s.slice(2)):s.startsWith("e:")?"https://en.wikipedia.org/w/index.php?search="+encodeURIComponent(s.slice(2)):s; }
 function drawArrivals(force){
  const on=(!$("#optArr")||opt("optArr"))&&!film&&!(typeof intro!=="undefined"&&intro)&&!(typeof uxTour!=="undefined"&&uxTour), act=on?ARRS.filter(a=>year>=a[0]&&year<a[0]+(a[7]||ARR_SPAN)):[];
- const sig=act.length?act.map(a=>a[0]+a[5]).join("|")+"@"+k.toFixed(2)+"@"+Math.round(tx/30)+"@"+Math.round(ty/30)+"@"+(card.hidden?0:1)+"@"+year+"@"+(window.TXTB||[]).length:""; if(sig===arrSig&&!force) return; arrSig=sig;
+ const sig=act.length?act.map(a=>a[0]+a[5]).join("|")+"@"+k.toFixed(2)+"@"+Math.round(tx/30)+"@"+Math.round(ty/30)+"@"+(card.hidden?0:1)+"@"+year+"@"+(window.TXTB||[]).length+"@"+(window.INSB||[]).map(q=>Math.round(q.x0)).join(","):""; if(sig===arrSig&&!force) return; arrSig=sig;
  const u=1.9/(k/(typeof UPX==="function"?UPX():1)), f=n=>n.toFixed(1); let h="", ht="", abox=[];
  let vis=null; try{ const w=$("#mapwrap").getBoundingClientRect(), m=arrG.getScreenCTM().inverse(), P=(x,y)=>{ const q=svg.createSVGPoint(); q.x=x; q.y=y; return q.matrixTransform(m); }, A=P(w.left+8,w.top+8), Bq=P(w.right-8,w.bottom-8); vis={x0:A.x,y0:A.y,x1:Bq.x,y1:Bq.y};
   /* le carton d'événement est un obstacle : aucune étiquette de flèche ne se glisse dessous */
@@ -4482,7 +4505,7 @@ function drawArrivals(force){
   const up=a[3][3]==="up", t1=`${a[0]} · ${a[5]}`, ut=u*.7 /* texte : 14 px et 12 px à l'écran (il faisait 20 px, presque deux fois les noms de la carte) */, f1=10.5*ut, f2=9*ut, wl=Math.max(t1.length*f1,String(a[3][2]).length*f2)*.57, hh=f1+f2+6*ut;
   const below=sy+(a[2]==="sea"?16:13)*u, above=sy-(a[2]==="sea"?44:20)*u;
   const cand=(up?[[0,above],[0,below]]:[[0,below],[0,above]]).concat([[wl/2+14*u,sy+4*u],[-wl/2-14*u,sy+4*u]]);
-  const free=b=>!(window.TXTB||[]).concat(abox).some(q=>b.x0<q.x1&&b.x1>q.x0&&b.y0<q.y1&&b.y1>q.y0);
+  const free=b=>!(window.TXTB||[]).concat(window.INSB||[],abox).some(q=>b.x0<q.x1&&b.x1>q.x0&&b.y0<q.y1&&b.y1>q.y0);
   const dans=b=>!vis||(b.x0>=vis.x0&&b.x1<=vis.x1&&b.y0>=vis.y0&&b.y1<=vis.y1);
   /* départ de la flèche hors de l'écran : pas d'étiquette (elle se retrouvait collée au bord, loin de sa flèche) */
   const depart=!vis||(sx>=vis.x0&&sx<=vis.x1&&sy>=vis.y0&&sy<=vis.y1);
@@ -5678,6 +5701,8 @@ window.__atlas={modKeys:()=>Object.keys(MOD).filter(k=>DETAIL[k]),get mode(){ret
    h+=`<g class="ins" data-i="${i}" role="button" tabindex="0" aria-label="Agrandir : ${I.n}"><rect class="fr" x="${b.x}" y="${b.y}" width="${b.w}" height="${b.h}" rx="${6*u}" style="stroke-width:${1.4*u}px;stroke-dasharray:${6*u} ${4*u}"/>`+
       (isNaN(px)?`<title>${I.n} — agrandir</title>`:`<g transform="translate(${px},${py}) scale(${u})"><rect class="pl" width="${tw}" height="19" rx="9.5"/><text x="11" y="13.5">${I.n} ⤢ agrandir</text></g>`)+`</g>`; });
   g.innerHTML=h;
+  /* boîtes des étiquettes « … agrandir » : les étiquettes de flèches et d'événements (arrows.js) les évitent (relecture de décembre 2026) */
+  window.INSB=[...g.querySelectorAll(".ins > g")].map(e=>{ const r=e.getBBox(), m=e.getAttribute("transform").match(/translate\(([-\d.e]+),([-\d.e]+)\) scale\(([-\d.e]+)\)/); if(!m) return null; const x=+m[1],y=+m[2],s=+m[3]; return {x0:x,y0:y,x1:x+r.width*s,y1:y+r.height*s}; }).filter(Boolean);
   if(active&&k<active.k*.6){ active=null; } back.classList.toggle("on",!!active&&!inIntro); }
  function enter(I){ active=I; userCam(); flyTo(I.box,1000,0,true); back.classList.add("on"); }
  g.addEventListener("click",e=>{ const t=e.target.closest(".ins"); if(!t) return; e.stopPropagation(); enter(CFG.insets[+t.dataset.i]); });
@@ -6012,6 +6037,25 @@ window.atlasSignalCtx=quoi=>{ const page=(typeof CARTE!=="undefined"&&CARTE.nom)
   const montre=showTip; showTip=function(e,o){ if(carton()){ hideTip(); return; } montre(e,o); };
   const obs=new MutationObserver(()=>{ if(carton()) hideTip(); });
   document.querySelectorAll(".evcard").forEach(c=>obs.observe(c,{attributes:true,attributeFilter:["hidden","class","style"]})); }
+
+/* ---------- nombres insécables dans les textes (relecture visuelle de décembre 2026 : « 50 / 000 ans » coupé en fin de ligne) ---------- */
+try{ atlasInsecables(["#panel","#introcard","#evcard","#flagcard","#toasts","#srcbody","#tip"]); }catch(e){}
+
+/* ---------- introduction : la grande date ne doit chevaucher ni le menu ni la recherche (relecture de décembre 2026) ---------- */
+/* étiquette d'ère (au-dessus de l'année) : largeur limitée à l'espace libre entre le menu et la recherche, centrée sur l'année */
+function eraFit(){ const yb=$("#yearbig"), sm=yb&&yb.querySelector("small"); if(!sm) return; sm.style.maxWidth="";
+ const a=yb.getBoundingClientRect(); if(!a.width) return; const cx=(a.left+a.right)/2; let place=Infinity;
+ const g=document.querySelector(".ak-brand"), r=document.querySelector("header.top .search"), m=document.querySelector(".modesw");
+ if(g&&g.offsetParent){ const q=g.getBoundingClientRect(); if(q.right<cx) place=Math.min(place,cx-q.right-10); }
+ for(const e of [r,m]) if(e&&e.offsetParent){ const q=e.getBoundingClientRect(); if(q.left>cx&&q.bottom>a.top-4) { place=Math.min(place,q.left-cx-10); break; } }
+ if(place<Infinity&&sm.getBoundingClientRect().width>2*place) sm.style.maxWidth=Math.max(80,Math.floor(2*place))+"px"; }
+{ const sm=document.querySelector("#yearbig small"); if(sm) new MutationObserver(()=>requestAnimationFrame(eraFit)).observe(sm,{childList:true,subtree:true,characterData:true}); }
+function ybPlace(){ eraFit(); const yb=$("#yearbig"); if(!yb) return; yb.classList.remove("yb-cache"); if(!document.body.classList.contains("intro")) return;
+ requestAnimationFrame(()=>{ const a=yb.getBoundingClientRect(); if(!a.width) return;
+  const touche=e=>{ if(!e||!e.offsetParent) return false; const q=e.getBoundingClientRect(); return !(q.right<=a.left||q.left>=a.right||q.bottom<=a.top||q.top>=a.bottom); };
+  if(touche(document.querySelector(".ak-brand"))||touche(document.querySelector("header.top .search"))||touche(document.querySelector(".modesw"))) yb.classList.add("yb-cache"); }); }
+addEventListener("resize",()=>{ clearTimeout(ybPlace.t); ybPlace.t=setTimeout(ybPlace,150); });
+if(document.fonts&&document.fonts.ready) document.fonts.ready.then(ybPlace); ybPlace();
 
 })();
 

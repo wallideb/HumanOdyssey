@@ -632,6 +632,18 @@ const atlasSignaler=(()=>{ let M=null,q,ctx=null,retour=null,CT=true;
   const c=typeof window.atlasSignalCtx==="function"?window.atlasSignalCtx(b.dataset.sig,b):null; if(c) ouvre(c,b); },true);
  return ouvre; })();
 
+/* Nombres : pas de retour à la ligne entre les groupes de chiffres (« 315 000 ans » ne doit pas devenir « 315 / 000 ans »).
+   atlasInsecables(["#panel", …]) remplace, dans ces zones de texte et à chaque changement de leur contenu, l'espace entre
+   groupes de trois chiffres par une espace insécable. Zones de texte seulement : la carte (SVG) n'est pas surveillée. */
+function atlasInsecables(selecteurs){
+ const T=/\d \d{3}(?!\d)/, G=/(\d) (?=\d{3}(?!\d))/g;
+ const fix=n=>{ if(n.nodeType===3){ if(T.test(n.data)) n.data=n.data.replace(G,"$1 "); return; }
+  if(n.nodeType===1&&!/^(SCRIPT|STYLE|TEXTAREA|INPUT|svg)$/i.test(n.tagName)) n.childNodes.forEach(fix); };
+ const obs=new MutationObserver(ms=>{ for(const m of ms){ if(m.type==="characterData") fix(m.target); else m.addedNodes.forEach(fix); } });
+ const monte=()=>[].concat(selecteurs).forEach(s=>document.querySelectorAll(s).forEach(z=>{ fix(z); obs.observe(z,{childList:true,subtree:true,characterData:true}); }));
+ if(document.readyState==="loading") document.addEventListener("DOMContentLoaded",monte); else monte();
+ return obs; }
+
 try{ atlasMenu({page:"mentions",mount:document.getElementById("menu"),label:"Mentions légales"}); }catch(e){}
 </script>
 

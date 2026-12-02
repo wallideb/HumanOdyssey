@@ -842,6 +842,18 @@ const atlasSignaler=(()=>{ let M=null,q,ctx=null,retour=null,CT=true;
  document.addEventListener("click",e=>{ const b=e.target.closest&&e.target.closest("[data-sig]"); if(!b) return; e.preventDefault(); e.stopPropagation();
   const c=typeof window.atlasSignalCtx==="function"?window.atlasSignalCtx(b.dataset.sig,b):null; if(c) ouvre(c,b); },true);
  return ouvre; })();
+
+/* Nombres : pas de retour à la ligne entre les groupes de chiffres (« 315 000 ans » ne doit pas devenir « 315 / 000 ans »).
+   atlasInsecables(["#panel", …]) remplace, dans ces zones de texte et à chaque changement de leur contenu, l'espace entre
+   groupes de trois chiffres par une espace insécable. Zones de texte seulement : la carte (SVG) n'est pas surveillée. */
+function atlasInsecables(selecteurs){
+ const T=/\d \d{3}(?!\d)/, G=/(\d) (?=\d{3}(?!\d))/g;
+ const fix=n=>{ if(n.nodeType===3){ if(T.test(n.data)) n.data=n.data.replace(G,"$1 "); return; }
+  if(n.nodeType===1&&!/^(SCRIPT|STYLE|TEXTAREA|INPUT|svg)$/i.test(n.tagName)) n.childNodes.forEach(fix); };
+ const obs=new MutationObserver(ms=>{ for(const m of ms){ if(m.type==="characterData") fix(m.target); else m.addedNodes.forEach(fix); } });
+ const monte=()=>[].concat(selecteurs).forEach(s=>document.querySelectorAll(s).forEach(z=>{ fix(z); obs.observe(z,{childList:true,subtree:true,characterData:true}); }));
+ if(document.readyState==="loading") document.addEventListener("DOMContentLoaded",monte); else monte();
+ return obs; }
 </script>
 <script>/*! terre.js — la Terre en haute résolution pour l'Atlas des histoires humaines.
  *  Module sans dépendance : rendu WebGL (un seul appel de dessin : ciel étoilé, atmosphère et Terre),
@@ -1847,6 +1859,7 @@ cv.addEventListener("wheel",e=>{ if(mode!=="film") return; e.preventDefault(); i
 
 /* ---------- démarrage : menu, préférences, liens profonds, reprise ---------- */
 try{ akIcons(stage); }catch(e){}
+try{ atlasInsecables(["#card","#fiche","#subs","#banner","#about","#help","#chap","#start","#end"]); }catch(e){}
 let menu=null; try{ menu=atlasMenu({page:"antiquite",mount:$("#menu"),label:innerWidth>720?"Le monde antique":""}); menu.el.addEventListener("click",e=>{ if(e.target.closest(".ak-brand")&&(playing||intro)) pause(); }); }catch(e){}
 setSnd(mem.get("antiquite.son")!==0,true); setSubs(mem.get("antiquite.st")!==0); setSpeed(1); setPlayUI();
 if(!(document.fullscreenEnabled||document.webkitFullscreenEnabled)) $("#fsBtn").hidden=true;

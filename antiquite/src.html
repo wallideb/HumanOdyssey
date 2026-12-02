@@ -565,7 +565,14 @@ const SEGB=[]; let scrub=false;
 suite.addEventListener("click",()=>{ if(playing) pause(); });
 $("#tmB").textContent=mmss(TOTAL); $("#durT").textContent="Environ "+Math.floor(TOTAL/60)+" minutes"; range.max=Math.floor(TOTAL);
 for(const s of ACTSEG){ const b=el("button"); b.type="button"; b.style.flex=String(s.t1-s.t0); if(s.num) b.appendChild(el("b",null,s.num)); b.append(s.name);
- b.title=(s.num?"Acte "+s.num+" · ":"")+s.name+" ("+s.yrs+")"; b.setAttribute("aria-label",b.title); b.onclick=()=>{ doSeek(s.t0+.001); play(); }; $("#segs").appendChild(b); SEGB.push(b); }
+ b.title=(s.num?"Acte "+s.num+" · ":"")+s.name+" ("+s.yrs+")"; b.setAttribute("aria-label",b.title); b.onclick=e=>{ if(e.detail===0){ doSeek(s.t0+.001); play(); } }; $("#segs").appendChild(b); SEGB.push(b); }
+/* bande des actes : on y glisse comme sur la frise, et un clic mène à l'endroit cliqué (avant : un clic ramenait au début de l'acte,
+   un glissé ne faisait rien ; demande de l'utilisateur, décembre 2026). Au clavier, Entrée sur un acte mène toujours à son début. */
+{ const segs=$("#segs"); let sg=null; const pos=e=>{ const r=rule.getBoundingClientRect(); return clamp((e.clientX-r.left)/r.width,0,1); };
+  segs.addEventListener("pointerdown",e=>{ if(e.button) return; e.preventDefault(); sg={id:e.pointerId}; scrub=true; try{ segs.setPointerCapture(e.pointerId); }catch(x){} const f=pos(e); pend=f*TOTAL; peekAt(f); });
+  segs.addEventListener("pointermove",e=>{ if(!sg||e.pointerId!==sg.id) return; const f=pos(e); pend=f*TOTAL; peekAt(f); });
+  const fin=e=>{ if(!sg||e.pointerId!==sg.id) return; sg=null; scrub=false; peek.classList.remove("is-on"); };
+  segs.addEventListener("pointerup",fin); segs.addEventListener("pointercancel",fin); }
 for(const p of PLANS){ if(p.i){ const i=el("i"); i.style.left=(p.t0/TOTAL*100).toFixed(3)+"%"; rule.appendChild(i); }
  if(p.turn){ const i=el("i","is-major is-turn"); i.style.left=((p.t0+p.move+p.tc)/TOTAL*100).toFixed(3)+"%"; rule.appendChild(i); } }
 function peekAt(f){ const st=stateAt(f*TOTAL), p=st.p; peek.textContent=fmtYear(st.year,1)+" · "+(st.card&&p.turn?p.turn[0]:p.i===PLANS.length-1?"Dans le monde":cap(p.where));

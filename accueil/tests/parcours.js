@@ -4,6 +4,8 @@
 const {chromium,ouvrir}=require('./outils');
 const res=[]; let echecs=0;
 const ok=(nom,cond,detail)=>{ res.push((cond?'  ok    ':'  ÉCHEC ')+nom+(detail!==undefined?' — '+detail:'')); if(!cond) echecs++; };
+/* nombre d'étapes du film d'accueil (24 depuis le 3 décembre 2026) et indices des étapes visées par les contrôles */
+const NB=24, I_ASIE=11;
 const suite=n=>Array.from({length:n},(_,i)=>i).join(',');
 const BRUIT=/Failed to load resource/;   // ligne réseau du navigateur pour un fichier absent (test de la musique manquante)
 
@@ -45,14 +47,14 @@ const BRUIT=/Failed to load resource/;   // ligne réseau du navigateur pour un 
   await pg.evaluate(()=>window.__accueil.vitesse(30));
   await pg.waitForFunction(()=>window.__accueil.etat().cur===window.__accueil.STEPS.length-1,null,{timeout:60000}); await pg.waitForTimeout(800);
   const e5=await s.etat(), j=await pg.evaluate(()=>window.__accueil.journal.join(','));
-  ok('B : lecture automatique jusqu\'au bout, dans l\'ordre, sans répétition',j===suite(15),j);
-  ok('B : la lecture s\'arrête à la dernière étape',!e5.playing&&e5.cur===14);
+  ok('B : lecture automatique jusqu\'au bout, dans l\'ordre, sans répétition',j===suite(NB),j);
+  ok('B : la lecture s\'arrête à la dernière étape',!e5.playing&&e5.cur===NB-1);
   /* C. clics « Continuer » pendant l'avance automatique */
   await pg.evaluate(()=>{ window.__accueil.journal.length=0; document.querySelector('#bLecture').click(); });   // « revoir depuis le début »
-  await pg.evaluate(()=>new Promise(r=>{ const c=document.querySelector('#bContinuer'); const id=setInterval(()=>{ if(window.__accueil.etat().cur>=13){ clearInterval(id); r(); } else c.click(); },70); }));
-  await pg.waitForFunction(()=>window.__accueil.etat().cur===14,null,{timeout:30000});
+  await pg.evaluate(()=>new Promise(r=>{ const c=document.querySelector('#bContinuer'); const id=setInterval(()=>{ if(window.__accueil.etat().cur>=window.__accueil.STEPS.length-2){ clearInterval(id); r(); } else c.click(); },70); }));
+  await pg.waitForFunction(()=>window.__accueil.etat().cur===window.__accueil.STEPS.length-1,null,{timeout:30000});
   const jc=await pg.evaluate(()=>window.__accueil.journal.join(','));
-  ok('C : clics répétés pendant l\'avance automatique : ordre strict, aucune étape répétée ni sautée',jc===suite(15),jc);
+  ok('C : clics répétés pendant l\'avance automatique : ordre strict, aucune étape répétée ni sautée',jc===suite(NB),jc);
   await fermer(s,'B-C'); }
 
  /* D. défauts d'avant refonte : extrémités, relance différée */
@@ -62,17 +64,17 @@ const BRUIT=/Failed to load resource/;   // ligne réseau du navigateur pour un 
   const j=await pg.evaluate(()=>window.__accueil.journal.join(',')), e=await s.etat();
   ok('D : ← à la première étape ne réaffiche rien ; Passer puis Revoir puis → : pas de retour différé à l\'étape 1',j==='0,0,1'&&e.cur===1,j);
   await pg.keyboard.press('End'); await pg.waitForTimeout(300); const n=await pg.evaluate(()=>window.__accueil.journal.length);
-  await pg.evaluate(()=>window.__accueil.aller(14)); ok('D : demander l\'étape déjà affichée ne la réaffiche pas',(await pg.evaluate(()=>window.__accueil.journal.length))===n);
+  await pg.evaluate(n=>window.__accueil.aller(n),NB-1); ok('D : demander l\'étape déjà affichée ne la réaffiche pas',(await pg.evaluate(()=>window.__accueil.journal.length))===n);
   /* E. sauts, aperçu, clavier */
-  await pg.mouse.move(640,680); const bb=await pg.locator('#etapes button').nth(7).boundingBox();
+  await pg.mouse.move(640,680); const bb=await pg.locator('#etapes button').nth(I_ASIE).boundingBox();
   await pg.mouse.move(bb.x+bb.width/2,bb.y+bb.height/2); await pg.waitForTimeout(250);
   const ap=await pg.evaluate(()=>{ const a=document.querySelector('#apercu'); return a.classList.contains('is-on')?a.textContent:''; });
-  ok('E : aperçu de l\'étape au survol de la frise',/Étape 8/.test(ap)&&/Asie orientale/.test(ap),ap);
+  ok('E : aperçu de l\'étape au survol de la frise',new RegExp('Étape '+(I_ASIE+1)+' ').test(ap)&&/Asie orientale/.test(ap),ap);
   await pg.mouse.down(); await pg.mouse.up(); await pg.waitForTimeout(200);
-  ok('E : clic sur la frise = saut à l\'étape 8',(await s.etat()).cur===7);
-  ok('E : adresse tenue à jour (#etape=8)',(await pg.evaluate(()=>location.hash))==='#etape=8');
+  ok('E : clic sur la frise = saut à l\'étape de l\'Asie orientale',(await s.etat()).cur===I_ASIE);
+  ok('E : adresse tenue à jour (#etape=n)',(await pg.evaluate(()=>location.hash))==='#etape='+(I_ASIE+1));
   await pg.keyboard.press('ArrowRight'); await pg.waitForTimeout(120); const c1=(await s.etat()).cur; await pg.keyboard.press('ArrowLeft'); await pg.keyboard.press('Home'); await pg.waitForTimeout(120);
-  ok('E : → ← Début',c1===8&&(await s.etat()).cur===0);
+  ok('E : → ← Début',c1===I_ASIE+1&&(await s.etat()).cur===0);
   await pg.locator('#etapes button').nth(4).focus(); await pg.keyboard.press('Enter'); await pg.waitForTimeout(150);
   ok('E : frise au clavier (Entrée sur l\'étape 5)',(await s.etat()).cur===4);
   await pg.evaluate(()=>document.activeElement.blur()); const v0=(await s.etat()).son.veut; await pg.keyboard.press('m'); const v1=(await s.etat()).son.veut; await pg.keyboard.press('M');
@@ -131,7 +133,7 @@ const BRUIT=/Failed to load resource/;   // ligne réseau du navigateur pour un 
 
  /* H. liens profonds, reprise, film déjà vu */
  { const s=await ouvrir(b,'portable',{hash:'etape=5'}); const e=await s.etat();
-  ok('H : #etape=5 ouvre l\'étape 5 sans lecture automatique',e.mode==='film'&&e.cur===4&&!e.playing&&(await s.pg.textContent('#cNum')).indexOf('Étape 5 / 15')===0);
+  ok('H : #etape=5 ouvre l\'étape 5 sans lecture automatique',e.mode==='film'&&e.cur===4&&!e.playing&&(await s.pg.textContent('#cNum')).indexOf('Étape 5 / '+NB)===0);
   await s.pg.waitForTimeout(1500); ok('H : musique non lancée par un lien profond',(await s.etat()).son.pause); await fermer(s,'H1');
   // servi en http : la page est quittée puis rouverte (voir servir() dans outils.js)
   const U=await require('./outils').servir(); const s2=await ouvrir(b,'portable',{stock:{vu:{},'reprise.accueil':'etape=7'},url:U});
@@ -153,7 +155,7 @@ const BRUIT=/Failed to load resource/;   // ligne réseau du navigateur pour un 
      croise:[croise(c,f)&&'carton/frise',croise(h,m)&&'horloge/menu',croise(h,p)&&'horloge/passer',croise(h,c)&&'horloge/carton'].filter(Boolean),
      defileX:document.documentElement.scrollWidth>W+1||document.body.scrollWidth>W+1, defile:cc.scrollHeight>cc.clientHeight+1, petit:Array.from(document.querySelectorAll('#carton *,#frise *,.ac-horloge *')).some(e=>e.childNodes.length&&e.firstChild.nodeType===3&&e.firstChild.textContent.trim()&&parseFloat(getComputedStyle(e).fontSize)<12.5)}; });
    if(r.hors.length||r.croise.length||r.defileX||r.petit) pb.push('étape '+(i+1)+' : '+JSON.stringify(r)); if(r.defile) defile++; }
-  ok('I '+vue+' : film, 15 étapes : rien hors écran, aucun chevauchement, pas de défilement horizontal, textes ≥ 12,5 px',pb.length===0,pb.slice(0,3).join(' ; ')||('carton à faire défiler : '+defile+' étape(s)'));
+  ok('I '+vue+' : film, '+NB+' étapes : rien hors écran, aucun chevauchement, pas de défilement horizontal, textes ≥ 12,5 px',pb.length===0,pb.slice(0,3).join(' ; ')||('carton à faire défiler : '+defile+' étape(s)'));
   await pg.mouse.move(200,300); await pg.evaluate(()=>document.querySelector('#bPasser').click()); await pg.waitForTimeout(1200);
   const x=await pg.evaluate(()=>{ const W=innerWidth, ex=document.querySelector('#explorer'); return {dx:ex.scrollWidth>ex.clientWidth+1||document.documentElement.scrollWidth>W+1, hors:Array.from(document.querySelectorAll('.ac-carte,.ac-modes,.ac-haut>button:not([hidden])')).filter(e=>{ const r=e.getBoundingClientRect(); return r.width&&(r.left<-1||r.right>W+1); }).length,
    coupe:Array.from(document.querySelectorAll('.ac-carte__nom,.ac-carte__txt,.ac-carte__per,#bFilm')).filter(e=>e.offsetWidth&&e.scrollWidth>e.clientWidth+1).map(e=>e.className||e.id).join(' '), bas:(()=>{ ex.scrollTop=1e6; const r=document.querySelector('.ac-note').getBoundingClientRect(); return r.bottom<=innerHeight+1; })()}; });
@@ -166,14 +168,14 @@ const BRUIT=/Failed to load resource/;   // ligne réseau du navigateur pour un 
   ok('I téléphone : cibles tactiles ≥ 40 px (écran-titre et barre haute)',cibles===0,cibles+' trop petite(s)');
   await pg.tap('#bUn'); await pg.waitForTimeout(700);
   const bb=await pg.locator('#etapes').boundingBox(); await pg.touchscreen.tap(bb.x+bb.width*0.62,bb.y+bb.height/2); await pg.waitForTimeout(250);
-  const e=await s.etat(); ok('I téléphone : toucher la frise saute à l\'étape visée',e.cur>=8&&e.cur<=10,'étape '+(e.cur+1));
+  const e=await s.etat(); ok('I téléphone : toucher la frise saute à l\'étape visée',e.cur>=Math.floor(NB*.62)-2&&e.cur<=Math.floor(NB*.62)+1,'étape '+(e.cur+1));
   await fermer(s,'I titre'); }
 
  /* J. mouvement réduit */
  { const s=await ouvrir(b,'portable',{rm:true}), {pg}=s; await pg.click('#bUn'); await pg.waitForTimeout(400); const e=await s.etat();
   ok('J : mouvement réduit : pas d\'avance automatique, tracés posés d\'emblée',e.cur===0&&!e.playing);
-  for(let i=0;i<14;i++){ await pg.waitForTimeout(380); await pg.click('#bContinuer'); } await pg.waitForTimeout(200);
-  ok('J : « Continuer » jusqu\'au bout',(await pg.evaluate(()=>window.__accueil.journal.join(',')))===suite(15));
+  for(let i=0;i<NB-1;i++){ await pg.waitForTimeout(380); await pg.click('#bContinuer'); } await pg.waitForTimeout(200);
+  ok('J : « Continuer » jusqu\'au bout',(await pg.evaluate(()=>window.__accueil.journal.join(',')))===suite(NB));
   await fermer(s,'J'); }
 
  /* K. images par seconde (ici : rendu 2D de repli de terre.js, Chromium sans tête et sans processeur graphique) */

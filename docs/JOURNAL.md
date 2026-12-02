@@ -352,3 +352,10 @@ Audit par clics réels (`AUDIT_BASE=https://wallideb.github.io/HumanOdyssey/dev/
   `<données>/d14_intro_lieux.js`, coordonnées Wikipédia ; non placés faute de coordonnées : Cooper's Ferry, Nenumbo ; Nalanda déjà
   placée dans une scène voisine) ; durée maximale d'une scène 60 → 110 s (les longues scènes changeaient avant la fin de la lecture) ;
   Asie, prologue « Avant notre ère » : plus de carte d'États de l'an 1 sous un texte sur l'Indus, les Shang et Ashoka (`vide:true`).
+- **Images choisies par l'utilisateur** (page à cases à cocher, choix relus en base) : 24 tournants du film et 13 étapes de l'accueil,
+  `antiquite/film_images.json` et `accueil/images.json` (clé = titre de l'étape), crédits mis à jour (248 images).
+- **Accueil : 9 étapes ajoutées à la demande de l'utilisateur (15 → 24)** : premiers outils (Lomekwi), feu (Wonderwerk), signes et
+  parures (Blombos), rencontres avec Néandertaliens et Dénisoviens, chien, agriculture, bétail (taurin, zébu), chat (Shillourokambos),
+  cheval (Botai, Volga–Don). Faits et coordonnées relus sur Wikipédia (articles cités dans chaque étape). Non écrit faute de source lue :
+  le rôle du cheval jusqu'à l'automobile. Tests de l'accueil adaptés (NB=24). Images des nouvelles étapes : `tools/images_candidats.py
+  --nouveaux`, à lancer dans un codespace.

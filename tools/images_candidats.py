@@ -60,6 +60,16 @@ SUJETS = {
  'accueil:11': ['Lapita culture', 'Lapita pottery'],
  'accueil:12': ['History of Madagascar', 'Austronesian peoples'],
  'accueil:13': ['Wairau Bar', 'History of New Zealand'],
+ # accueil : étapes ajoutées le 3 décembre 2026 (clé = titre de l'étape) ; à lancer avec --nouveaux
+ "accueil:Les premiers outils de pierre": ['Lomekwi', 'Oldowan'],
+ "accueil:La maîtrise du feu": ['Wonderwerk Cave', 'Control of fire by early humans'],
+ "accueil:Des signes et des parures": ['Blombos Cave', 'Behavioral modernity'],
+ "accueil:Rencontres avec d'autres humains": ['Neanderthal', 'Denisovan', 'Interbreeding between archaic and modern humans'],
+ "accueil:Le chien, compagnon avant l'agriculture": ['Domestication of the dog', 'Bonn–Oberkassel dog'],
+ "accueil:L'agriculture": ['Neolithic Revolution', 'Göbekli Tepe', 'Fertile Crescent'],
+ "accueil:Le bétail": ['Aurochs', 'Domestication of cattle', 'Cattle'],
+ "accueil:Le chat, gardien des greniers": ['Shillourokambos', 'Domestication of the cat', 'African wildcat'],
+ "accueil:Le cheval": ['Botai culture', 'Domestication of the horse', 'Przewalski\'s horse'],
 }
 LIBRE = re.compile(r'cc[ -]?by|cc[ -]?sa|cc0|public domain|^pd|gfdl|free art|copyrighted free use|attribution', re.I)
 NONLIBRE = re.compile(r'\b(nc|nd)\b|non-?commercial|no ?deriv|fair use', re.I)
@@ -105,8 +115,10 @@ def infos_commons(noms):
 
 
 def main():
+    nouveaux = '--nouveaux' in sys.argv   # seulement les étapes ajoutées (clé non numérique) ; fichiers suffixés -nouveaux
     C = {}
     for cle, articles in SUJETS.items():
+        if nouveaux and not (cle.startswith('accueil:') and not cle[8:].isdigit()): continue
         cands = []
         for a in articles:
             noms, t = fichiers_article(a); I = infos_commons(noms)
@@ -116,8 +128,9 @@ def main():
             time.sleep(.5)
         C[cle] = cands[:PAR_SUJET]; print(f'{cle[:60]:60s} {len(C[cle])} candidat(s)')
     d = os.path.join(R, 'refonte', 'images'); os.makedirs(d, exist_ok=True)
-    json.dump(C, open(os.path.join(d, 'candidats.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
-    choix = os.path.join(d, 'choix.json')
+    suf = '-nouveaux' if nouveaux else ''
+    json.dump(C, open(os.path.join(d, 'candidats' + suf + '.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+    choix = os.path.join(d, 'choix' + suf + '.json')
     if not os.path.exists(choix): json.dump({k: (1 if v else None) for k, v in C.items()}, open(choix, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
     md = ['# Images candidates (film « Le monde antique » et accueil)', '',
           'Licences libres de Wikimedia Commons seulement. Pour chaque sujet, le choix par défaut est le candidat 1 : indiquez dans',
@@ -128,8 +141,8 @@ def main():
         md.append('| ' + ' | '.join(f'{i + 1}' for i in range(len(cands))) + ' |'); md.append('|' + '---|' * len(cands))
         md.append('| ' + ' | '.join(f'<img src="{c["vignette"]}" width="220">' for c in cands) + ' |')
         md.append('| ' + ' | '.join(f'[{html.escape(c["fichier"][:40])}]({c["page"]})<br>{html.escape(c["credit"][:60])}<br>**{c["lic"]}** · {c["taille"]}' for c in cands) + ' |'); md.append('')
-    open(os.path.join(d, 'candidats.md'), 'w', encoding='utf-8').write('\n'.join(md))
-    print('→ refonte/images/candidats.md, candidats.json, choix.json')
+    open(os.path.join(d, 'candidats' + suf + '.md'), 'w', encoding='utf-8').write('\n'.join(md))
+    print(f'→ refonte/images/candidats{suf}.md, candidats{suf}.json, choix{suf}.json')
 
 
 if __name__ == '__main__':

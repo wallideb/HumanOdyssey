@@ -47,7 +47,14 @@
 - Ajouter, quand elles existent, des images de sites fossiles ou de traces d'Homo sapiens et de ses prédécesseurs en même temps que les
   étapes (il y a la place à l'écran).
 - Musique : un peu plus forte, pour réduire l'écart avec le volume du système.
-### Film « Le monde antique »
+### Film « Le monde antique » — état au 2 décembre 2026
+Fait : frise et bande des actes glissables partout ; musique de l'accueil (normalisée à −18 LUFS), coupée et remplacée par un tic-tac
+pendant les retours en arrière ; États cités par le sous-titre en surbrillance, État absent esquissé avec sa date ; villes citées
+placées sur la carte (antiquite/lieux.json, 10 villes ; compléter avec `python3 tools/lieux_film.py` depuis un codespace) ; étincelles
+calées sur la phrase qui les cite ; bulle d'information au survol en pause.
+Reste : symboles et flèches (guerre, union, commerce, chasseurs-cueilleurs, agriculteurs) ; images Commons (film et accueil) ;
+reprise fine de l'horloge quand une phrase cite une date hors du plan (ex. « Carthage, fondée en 814 » dit à 960 av. J.-C.).
+### Film « Le monde antique » (demandes initiales)
 - Musique : reprendre celle de l'accueil ; interruption et bruit de tic-tac lors des retours en arrière ; volume normalisé entre les deux pistes.
 - Frise du bas : pouvoir placer le curseur où l'on veut. Aujourd'hui, un déplacement pendant la lecture ramène au début du chapitre.
 - Symboles sur la carte : flèches et pictogrammes de guerre, d'union, de commerce, etc., et pour les chasseurs-cueilleurs, les agriculteurs, etc.

@@ -4,49 +4,169 @@
 36.359,
 "https://en.wikipedia.org/wiki/Nineveh"
 ],
-"Abydos": [
-31.919,
-26.185,
-"https://en.wikipedia.org/wiki/Abydos%2C_Egypt"
+"Babylone": [
+44.421,
+32.542,
+"https://en.wikipedia.org/wiki/Babylon"
 ],
-"Carthage": [
-10.323,
-36.853,
-"https://en.wikipedia.org/wiki/Carthage"
+"Uruk": [
+45.637,
+31.324,
+"https://en.wikipedia.org/wiki/Uruk"
 ],
-"Constantinople": [
-28.98,
-41.013,
-"https://en.wikipedia.org/wiki/Constantinople"
+"Ur": [
+46.105,
+30.962,
+"https://en.wikipedia.org/wiki/Ur"
 ],
-"Harappa": [
-72.864,
-30.629,
-"https://en.wikipedia.org/wiki/Harappa"
+"Assur": [
+43.263,
+35.457,
+"https://en.wikipedia.org/wiki/Assur"
 ],
-"Rome": [
-12.483,
-41.893,
-"https://en.wikipedia.org/wiki/Rome"
+"Lagash": [
+46.407,
+31.411,
+"https://en.wikipedia.org/wiki/Lagash"
 ],
-"Alexandrie": [
-29.892,
-31.198,
-"https://en.wikipedia.org/wiki/Alexandria"
+"Kish": [
+44.605,
+32.54,
+"https://en.wikipedia.org/wiki/Kish_%28Sumer%29"
 ],
-"Athènes": [
-23.728,
-37.984,
-"https://en.wikipedia.org/wiki/Athens"
+"Suse": [
+48.258,
+32.191,
+"https://en.wikipedia.org/wiki/Susa"
+],
+"Persépolis": [
+52.89,
+29.935,
+"https://en.wikipedia.org/wiki/Persepolis"
+],
+"Hattusa": [
+34.615,
+40.02,
+"https://en.wikipedia.org/wiki/Hattusa"
+],
+"Byblos": [
+35.652,
+34.124,
+"https://en.wikipedia.org/wiki/Byblos"
+],
+"Tyr": [
+35.196,
+33.271,
+"https://en.wikipedia.org/wiki/Tyre%2C_Lebanon"
 ],
 "Jérusalem": [
 35.226,
 31.779,
 "https://en.wikipedia.org/wiki/Jerusalem"
 ],
-"Tyr": [
-35.196,
-33.271,
-"https://en.wikipedia.org/wiki/Tyre%2C_Lebanon"
+"Abydos": [
+31.919,
+26.185,
+"https://en.wikipedia.org/wiki/Abydos%2C_Egypt"
+],
+"Memphis": [
+31.255,
+29.849,
+"https://en.wikipedia.org/wiki/Memphis%2C_Egypt"
+],
+"Thèbes": [
+32.61,
+25.721,
+"https://en.wikipedia.org/wiki/Thebes%2C_Egypt"
+],
+"Alexandrie": [
+29.892,
+31.198,
+"https://en.wikipedia.org/wiki/Alexandria"
+],
+"Méroé": [
+33.726,
+16.933,
+"https://en.wikipedia.org/wiki/Mero%C3%AB"
+],
+"Aksoum": [
+38.728,
+14.121,
+"https://en.wikipedia.org/wiki/Axum"
+],
+"Carthage": [
+10.323,
+36.853,
+"https://en.wikipedia.org/wiki/Carthage"
+],
+"Rome": [
+12.483,
+41.893,
+"https://en.wikipedia.org/wiki/Rome"
+],
+"Athènes": [
+23.728,
+37.984,
+"https://en.wikipedia.org/wiki/Athens"
+],
+"Corinthe": [
+22.88,
+37.905,
+"https://en.wikipedia.org/wiki/Ancient_Corinth"
+],
+"Mycènes": [
+22.758,
+37.73,
+"https://en.wikipedia.org/wiki/Mycenae"
+],
+"Cnossos": [
+25.163,
+35.298,
+"https://en.wikipedia.org/wiki/Knossos"
+],
+"Thessalonique": [
+22.936,
+40.64,
+"https://en.wikipedia.org/wiki/Thessaloniki"
+],
+"Constantinople": [
+28.98,
+41.013,
+"https://en.wikipedia.org/wiki/Constantinople"
+],
+"Mohenjo-daro": [
+68.139,
+27.329,
+"https://en.wikipedia.org/wiki/Mohenjo-daro"
+],
+"Harappa": [
+72.864,
+30.629,
+"https://en.wikipedia.org/wiki/Harappa"
+],
+"Pataliputra": [
+85.128,
+25.613,
+"https://en.wikipedia.org/wiki/Pataliputra"
+],
+"Anyang": [
+114.319,
+36.123,
+"https://en.wikipedia.org/wiki/Yinxu"
+],
+"Xianyang": [
+108.709,
+34.33,
+"https://en.wikipedia.org/wiki/Xianyang"
+],
+"Chang'an": [
+108.858,
+34.308,
+"https://en.wikipedia.org/wiki/Chang%27an"
+],
+"Teotihuacan": [
+-98.844,
+19.692,
+"https://en.wikipedia.org/wiki/Teotihuacan"
 ]
 }

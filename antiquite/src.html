@@ -331,8 +331,12 @@ for(const p of PLANS){
  p.subs=ss.map(s=>{ const o={s:s.trim(),t:tt(acc/tot)}; acc+=s.length; return o; });
  // horloge calée sur le texte : chaque année citée (« en 323 », « vers 2004 ») est atteinte quand la phrase la prononce
  const dir=Math.sign(p.y1-p.y0), sg=p.y1<=0?-1:p.y0>0?1:0; const kf=[[0,p.y0]];
- if(dir&&sg){ const re=/\b(\d{2,4})\b/g; let mm; while((mm=re.exec(p.text))){ const y=sg*+mm[1], tw=Math.max(.2,tt(mm.index/p.text.length)+.3);
-   const last=kf[kf.length-1]; if((y-last[1])*dir>0&&(p.y1-y)*dir>=0&&tw>last[0]+.3) kf.push([tw,y]); } }
+ /* l'année citée est atteinte quand sa phrase s'affiche (+ une fraction si elle est loin dans la phrase) : le spectateur lit la phrase
+    entière dès son apparition (avant : à la position du nombre dans le texte complet, d'où des retards ; relecture de décembre 2026) */
+ if(dir&&sg){ p.subs.forEach((u,j)=>{ const fin=j+1<p.subs.length?p.subs[j+1].t:p.main, re=/\b(\d{2,4})\b/g; let mm;
+   while((mm=re.exec(u.s))){ const y=sg*+mm[1], tw=Math.min(fin-.2,Math.max(.2,u.t+.5+Math.min(1.2,(fin-u.t)*.4)*(mm.index/Math.max(1,u.s.length))));
+    const last=kf[kf.length-1]; if((y-last[1])*dir>=0&&(p.y1-y)*dir>=0&&tw>last[0]+.3){ kf.push([tw,y]); // même année répétée : l'horloge reste dessus pendant la phrase
+     if(y===last[1]||u.t+.5>=tw-.01){ const tf=Math.min(fin-.3,tw+Math.max(1.5,(fin-u.t)*.6)); if(tf>tw+.3) kf.push([tf,y]); } } } }); }
  if(p.turn&&p.turn[3]&&dir){ const at=p.text.indexOf(p.turn[3]); if(at>=0){ const tw=tt(at/p.text.length)+.3, yt=p.turn[2]; let k=1; while(k<kf.length&&kf[k][0]<tw) k++;
    const pv=kf[k-1], nx=kf[k]; if((yt-pv[1])*dir>0&&(!nx||(nx[1]-yt)*dir>0)) kf.splice(k,0,[tw,yt]); } }
  if(kf[kf.length-1][1]!==p.y1||kf.length===1) kf.push([p.main,p.y1]); else kf[kf.length-1][0]=Math.max(kf[kf.length-1][0],Math.min(p.main,kf[kf.length-1][0]));

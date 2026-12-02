@@ -18,6 +18,9 @@ html,body{margin:0;height:100%;background:#05070d;overflow:hidden;overscroll-beh
 .f-top{position:absolute;z-index:20;top:max(12px,env(safe-area-inset-top,0px));left:max(12px,env(safe-area-inset-left,0px));right:max(12px,env(safe-area-inset-right,0px));display:flex;justify-content:space-between;align-items:flex-start;gap:8px;pointer-events:none}
 .f-top>*{pointer-events:auto}
 .f-tools{display:flex;gap:2px;padding:2px;border-radius:12px}
+.f-bulle{position:absolute;z-index:7;max-width:300px;padding:10px 12px;border-radius:12px;background:var(--ak-glass-2);border:1px solid var(--ak-line);box-shadow:var(--ak-shadow);color:var(--ak-ink);font:400 13.5px/1.4 var(--ak-f-body);pointer-events:none;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.f-bulle b{display:block;font:400 16px/1.2 var(--ak-f-display)}.f-bulle__d{display:block;margin:2px 0 4px;font:500 11.5px var(--ak-f-mono);color:var(--ak-gold-ink)}.f-bulle p{margin:0;color:var(--ak-muted)}
+.f-bulle figure{margin:-10px -12px 8px;border-radius:12px 12px 0 0;overflow:hidden}.f-bulle img{display:block;width:100%;max-height:150px;object-fit:cover}.f-bulle figcaption{padding:3px 8px;font-size:10.5px;color:var(--ak-muted)}
 .f-legend{position:absolute;z-index:3;right:max(12px,env(safe-area-inset-right,0px));top:68px;display:grid;gap:6px;padding:10px 13px;font-size:12.5px;line-height:1.25;pointer-events:none}
 .f-legend i,.f-leglist i{display:inline-block;width:14px;height:10px;border-radius:2px;margin-right:8px;vertical-align:-1px}
 .f-leg-st{background:rgba(201,79,79,.6);border:1px solid #e07a6a}
@@ -733,7 +736,24 @@ cv.addEventListener("pointermove",e=>{ if(!pts.has(e.pointerId)) return; pts.set
 function up(e){ if(!pts.has(e.pointerId)) return; pts.delete(e.pointerId); if(pts.size<2) pinch=null; cv.classList.remove("drag");
  if(drag&&!drag.moved&&e.type==="pointerup"&&pts.size===0){ const hit=pick(e); if(hit) openFiche(hit); else if(fiche.classList.contains("is-open")) closeFiche(); else if(!(drag.touch&&wasIdle)) toggle(); }
  if(pts.size===0) drag=null; else if(drag){ const a=[...pts.values()][0]; drag={x:a[0],y:a[1],moved:true,dl:off.dl,dp:off.dp,touch:true}; } }
-cv.addEventListener("pointerup",up); cv.addEventListener("pointercancel",up);
+cv.addEventListener("pointerup",up);
+/* survol en pause (demande de l'utilisateur, décembre 2026) : nom, dates et résumé de l'État ou de l'aire culturelle sous le pointeur,
+   avec une image quand FILM_IMAGES en propose une pour ce nom ; un clic ouvre la fiche complète. Souris seulement (pas au toucher). */
+const bulle=el("div","f-bulle"); bulle.hidden=true; bulle.setAttribute("role","tooltip"); stage.appendChild(bulle); let bulleK=null;
+function bulleCache(){ bulle.hidden=true; bulleK=null; }
+cv.addEventListener("pointermove",e=>{ if(e.pointerType!=="mouse"||playing||intro||mode!=="film"||pts.size||fiche.classList.contains("is-open")){ bulleCache(); return; }
+ const hit=pick(e); if(!hit){ bulleCache(); cv.style.cursor=""; return; } cv.style.cursor="pointer";
+ const k=hit.R?"R"+hit.R.e+"-"+hit.R.a:"C"+hit.C.n;
+ if(k!==bulleK){ bulleK=k; bulle.textContent=""; let nom,dt,tx;
+  if(hit.R){ const E=ENTS[hit.R.e]; nom=E.n; let a=1e9,z=-1e9; for(const R of ROWS) if(R.e===hit.R.e){ a=Math.min(a,R.a); z=Math.max(z,R.b); }
+   dt="Sur la carte du film : "+(a<0&&z<0?nf(-a)+" – "+fmtYear(z,1):fmtYear(a,1)+" – "+fmtYear(z,1)); tx="État aux frontières tracées (reconstruction Cliopatria). Cliquez pour la fiche."; }
+  else { const C=hit.C; nom=C.n; dt=(C.a<0&&C.b<0?"vers "+nf(-C.a)+" – "+nf(-C.b)+" av. J.-C.":"vers "+fmtYear(C.a,1)+" – "+(C.b>=476?"après 476":fmtYear(C.b,1))); tx=C.t; }
+  const im=FILM_IMAGES[nom]; if(im&&im.src){ const f=el("figure"), i=el("img"); i.alt=im.alt||""; i.onerror=()=>f.remove(); i.src=im.src; f.append(i); if(im.credit) f.append(el("figcaption",null,im.credit+(im.lic?", "+im.lic:""))); bulle.append(f); }
+  bulle.append(el("b",null,nom),el("span","f-bulle__d",dt),el("p",null,tx)); }
+ bulle.hidden=false; const r=stage.getBoundingClientRect(), bw=bulle.offsetWidth, bh=bulle.offsetHeight;
+ let x=e.clientX-r.left+16, y=e.clientY-r.top+16; if(x+bw>r.width-8) x=e.clientX-r.left-bw-16; if(y+bh>r.height-8) y=e.clientY-r.top-bh-16;
+ bulle.style.left=Math.max(8,x)+"px"; bulle.style.top=Math.max(8,y)+"px"; });
+cv.addEventListener("pointerleave",bulleCache); cv.addEventListener("pointerdown",bulleCache); cv.addEventListener("pointercancel",up);
 cv.addEventListener("wheel",e=>{ if(mode!=="film") return; e.preventDefault(); if(playing||intro) pause(); off.dz=clamp(off.dz*Math.exp(-e.deltaY*.0015),.35,6); dirty=true; },{passive:false});
 
 /* ---------- démarrage : menu, préférences, liens profonds, reprise ---------- */

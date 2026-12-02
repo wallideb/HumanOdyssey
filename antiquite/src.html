@@ -285,6 +285,7 @@ html,body{margin:0;height:100%;background:#05070d;overflow:hidden;overscroll-beh
 const FILM_TEXTURES={4096:"terre_4096.jpg",8192:"terre_8192.jpg"};
 /* Images des tournants (film_images.json, SPEC §5) : clé = titre exact du tournant. Vide : aucun bloc image. */
 const FILM_IMAGES=/*IMAGES*/;
+const LIEUX=/*LIEUX*/; // villes citées : {nom:[lon,lat,source]} (antiquite/lieux.json)
 const TOPO=/*TOPO*/, META=/*META*/, FILM=/*FILM*/, ANC=/*ANC*/;
 (function(){
 "use strict";
@@ -384,6 +385,39 @@ const DT=.1, YS=new Float32Array(Math.ceil(TOTAL/DT)+1);
 for(let k=0;k<YS.length;k++) YS[k]=stateAt(k*DT).year;
 function timeOfYear(y){ if(y<=YS[0]) return 0; for(let k=1;k<YS.length;k++) if(YS[k-1]<y&&YS[k]>=y) return k*DT; return null; }
 for(const S of SPARK) S.g=timeOfYear(S.y); // étincelle d'écriture : instant du film où elle s'allume (null : avant le début)
+/* ---------- ce que dit le sous-titre (demandes de l'utilisateur, décembre 2026) ----------
+   À chaque phrase affichée : les États cités clignotent (contour doré), les aires culturelles citées s'éclairent, les villes citées
+   apparaissent (antiquite/lieux.json, coordonnées tirées de Wikipédia). Un État cité mais absent de la carte à cette date est
+   esquissé en pointillés avec la date de son tracé le plus proche, pour ne pas laisser la phrase parler dans le vide. */
+const sansAcc=t=>t.normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase();
+const ALIAS=[ // mot du texte (expression régulière, sans accents) → États de Cliopatria (noms exacts) ; filtrés ensuite par la date
+ [/\bperses?\b|\bdarius\b|\bcyrus\b|\bcambyse\b|empire perse/,["Empire perse achéménide"]],[/sassanides?/,["Empire sassanide"]],[/\bparthes?\b/,["Empire parthe"]],
+ [/\brome\b|\bromains?\b|\bromaine\b|theodose|constantin\b|arcadius|honorius|romulus/,["République romaine","Empire romain","Empire romain d'Occident","Empire romain d'Orient","Rome (royauté)"]],
+ [/constantinople|byzantin/,["Empire romain d'Orient"]],[/carthage|hannibal/,["Carthage"]],
+ [/egypte|egyptien|pharaon|cleopatre/,["Égypte thinite","Ancien Empire égyptien","Moyen Empire égyptien","Nouvel Empire égyptien","Basse-Égypte","Haute-Égypte","XXIIe dynastie","XXIIIe dynastie","Égypte saïte (XXVIe dyn.)","XXXe dynastie","Royaume lagide","Égypte sous l'Assyrie"]],
+ [/assyrie|assyrien/,["Assyrie","Empire néo-assyrien"]],[/babylon|hammurabi|nabuchodonosor/,["Babylonie","Empire néo-babylonien"]],[/\bakkad|sargon/,["Empire d'Akkad"]],
+ [/hittites?|mursili/,["Hittites","États néo-hittites"]],[/mitanni/,["Mitanni"]],[/\belam\b|elamite/,["Élam"]],[/\bmedes?\b/,["Royaume mède"]],[/sumer/,["Cités-États sumériennes"]],
+ [/\bhan\b/,["Empire Han"]],[/\bqin\b/,["Qin","Empire Qin"]],[/\bshang\b|anyang/,["Shang"]],[/\bzhou\b/,["Zhou","Domaine royal des Zhou"]],[/\bwei\b/,["Wei (Cao Wei)"]],[/shu han/,["Shu Han"]],[/\bwu\b/,["Wu oriental"]],
+ [/maurya|ashoka|chandragupta/,["Empire maurya"]],[/gupta/,["Empire gupta"]],[/kouchans?/,["Empire kouchan"]],[/kalinga/,["Kalinga"]],[/magadha/,["Magadha"]],
+ [/\bkoush|meroe/,["Royaume de Koush"]],[/aksoum|ezana/,["Royaume d'Aksoum"]],[/macedoine|alexandre/,["Macédoine, puis empire d'Alexandre"]],
+ [/\bhuns?\b/,["Empire hunnique","Huns"]],[/wisigoths?/,["Royaume wisigoth","Wisigoths"]],[/\bgoths?\b/,["Goths","Goths (Gothie)"]],[/xiongnu/,["Xiongnu"]],
+ [/myceniens?/,["Grèce mycénienne"]],[/\bcrete\b|minoen/,["Crète minoenne"]],[/\bindus\b|harappa|mohenjo/,["Civilisation de l'Indus"]],[/teotihuacan/,["Teotihuacan"]],
+ [/\bmayas?\b/,["Cités mayas"]],[/olmeques/,["Olmèques"]],[/etrusques/,["Étrusques"]],[/hyksos/,["Hyksos","XVe dynastie (Hyksos)"]],[/\bgrecs?\b|grecques?/,["Cités grecques","Colonies grecques"]],
+ [/pheniciens?|phenicie/,["Cités phéniciennes","Comptoirs phéniciens"]],[/seleucides?/,["Empire séleucide"]],[/lagides?|ptolemee/,["Royaume lagide"]]];
+const ENTIX=new Map(ENTS.map((E,i)=>[E.n,i]));
+const MOTCULT=CULT.map(C=>sansAcc(C.n).split(/[\s(),'’]+/).filter(w=>w.length>=4&&!/^(culture|phase|peuples?|periode|debuts|ancienne|tardif|archipel|civilisation|age|bronze|expansion|villages|centre|ceramique)$/.test(w)));
+const LIEUXL=Object.entries(LIEUX).map(([n,v])=>({n,ll:[v[0],v[1]],src:v[2],re:new RegExp("(^|[^\\p{L}])"+n.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")+"(?![\\p{L}])","u")}));
+const MENT=new Map();
+function mentions(sub){ if(!sub) return null; let m=MENT.get(sub); if(m) return m; const t=sansAcc(sub);
+ const e=new Set(), gr=[]; for(const [re,ns] of ALIAS) if(re.test(t)){ const G=[]; for(const n of ns){ const i=ENTIX.get(n); if(i!=null){ e.add(i); G.push(i); } } if(G.length) gr.push(G); }
+ const c=new Set(); CULT.forEach((C,i)=>{ if(MOTCULT[i].some(w=>new RegExp("\\b"+w+"\\b").test(t))) c.add(i); });
+ const l=LIEUXL.filter(L=>L.re.test(sub)); m={e,c,l,gr}; MENT.set(sub,m); return m; }
+/* étincelles : allumées quand la phrase qui les cite est prononcée (avant : à la première date atteinte, parfois pendant un autre plan) */
+const CLESPARK={"Suse":/\belam\b/,"Crète (Phaïstos, Cnossos)":/\bcrete\b/,"Byblos":/alphabet/,"Monte Albán":/zapoteque|monte alban|oaxaca/,"Empire maurya":/ashoka|maurya/};
+const tGlob=(p,x)=>p.t0+p.move+x+(p.turn&&x>=p.tc?p.card:0);
+for(const S of SPARK){ const re=CLESPARK[S.n]||new RegExp("\\b"+sansAcc(S.n.split(" (")[0])+"\\b"); let best=null;
+ for(const p of PLANS){ if(Math.abs(((p.y0+p.y1)/2)-S.y)>900) continue; for(const u of p.subs) if(re.test(sansAcc(u.s))){ const gt=tGlob(p,u.t)+.4; if(best==null||Math.abs(gt-S.g)<Math.abs(best-S.g)) best=gt; break; } }
+ if(best!=null){ S.g0=S.g; S.g=best; S.y=Math.min(S.y,stateAt(best).year); } }
 /* la suite : cartes de l'atlas (accroches tirées de la narration), rappel discret en fin d'acte */
 const MAPS={asie:"Asie",afrique:"Afrique",europe:"Europe",amnord:"Amérique du Nord",amsud:"Amérique du Sud",oceanie:"Océanie"};
 const DE={asie:"d'Asie",afrique:"d'Afrique",europe:"d'Europe",amnord:"d'Amérique du Nord",amsud:"d'Amérique du Sud",oceanie:"d'Océanie"};
@@ -414,6 +448,7 @@ function fit(){ const r=stage.getBoundingClientRect(); dpr=Math.min(2,devicePixe
  try{ terre.resize(); }catch(e){} dirty=true; }
 let VIEW={ll:[45,32],z:4,year:-3400,yps:0};
 function rowAlpha(R,y,w){ return smooth(R.a-w,R.a+w*.2,y)*(1-smooth(R.b+1-w*.2,R.b+1+w,y)); }
+let GHOST=[];
 function draw(st){
  const {ll,z,year,yps}=st, rot=[-ll[0],-ll[1]], Rz=R0*z, tflat=smooth(2.25,2.8,z), cx=st.cx==null?W/2:st.cx, cy=st.cy==null?H/2:st.cy;
  terre.render({lon:ll[0],lat:ll[1],z,cx,cy});
@@ -438,9 +473,20 @@ function draw(st){
   for(const [R,a0] of act){ const E=ENTS[R.e]; let a=a0; if(focus<9){ const d=d3.geoDistance(anchor(R),c0); if(d>focus) a*=.42; }
    const [r,g,b]=E.col; ctx.beginPath(); path(R.f); ctx.fillStyle=`rgba(${r},${g},${b},${.5*a})`; ctx.fill();
    ctx.strokeStyle=`rgba(${Math.min(255,r+70)},${Math.min(255,g+70)},${Math.min(255,b+70)},${.9*a})`; ctx.lineWidth=1.1; ctx.stroke(); }
+  // cités par le sous-titre : contour doré qui pulse (États), halo ravivé (aires culturelles), esquisse pointillée (État absent à cette date)
+  const MN=mentions(st.sub);
+  if(MN&&(MN.e.size||MN.c.size)){ const pu=RM?1:.62+.38*Math.sin(performance.now()/260);
+   for(const [R,a] of act){ if(!MN.e.has(R.e)) continue; ctx.beginPath(); path(R.f); ctx.fillStyle=`rgba(255,211,107,${.16*a*pu})`; ctx.fill();
+    ctx.strokeStyle=`rgba(255,211,107,${.95*a*pu})`; ctx.lineWidth=2.6; ctx.stroke(); }
+   for(const [C,a] of cul){ if(!MN.c.has(CULT.indexOf(C))) continue; const q=P(C.ll); if(!q) continue; if(mode===0&&d3.geoDistance(C.ll,c0)>1.4) continue;
+    const rr=Math.max(10,Rz*C.km/6371)*.78; ctx.strokeStyle=`rgba(255,211,107,${.9*a*pu})`; ctx.lineWidth=2.4; ctx.beginPath(); ctx.arc(q[0],q[1],rr,0,6.283); ctx.stroke(); }
+   for(const G of MN.gr){ if(act.some(([R])=>G.includes(R.e))) continue; let best=null,bd=1e9; for(const R of ROWS){ if(!G.includes(R.e)||!R.f) continue; const dd=year<R.a?R.a-year:year>R.b?year-R.b:0; if(dd<bd){ bd=dd; best=R; } }
+    if(!best||bd>250) continue; ctx.setLineDash([5,5]); ctx.beginPath(); path(best.f); ctx.strokeStyle=`rgba(255,211,107,${.75*pu})`; ctx.lineWidth=1.6; ctx.stroke(); ctx.setLineDash([]);
+    GHOST.push({R:best,y:year<best.a?best.a:best.b}); } }
   ctx.restore();
  }
  VIEW={ll,z,year,yps,rot,Rz,tflat,act,cul,cx,cy};
+ const ghosts=GHOST.splice(0);
  if(st.bare) return;
  // étiquettes et étincelles, dans la projection dominante
  const P=tflat>=.5?flat:ortho; P.rotate(rot).scale(Rz).translate([cx,cy]);
@@ -458,6 +504,15 @@ function draw(st){
   const tw=ctx.measureText(C.n).width; const y=p[1]; if(!free(p[0]-tw/2-3,y-fs/2-2,tw+6,fs+4)) continue; boxes.push([p[0]-tw/2-3,y-fs/2-2,tw+6,fs+4]);
   ctx.globalAlpha=clamp((a-.4)/.4,0,1); ctx.lineWidth=3.5; ctx.strokeStyle="rgba(5,7,13,.82)"; ctx.strokeText(C.n,p[0],y); ctx.fillStyle="#ffe2aa"; ctx.fillText(C.n,p[0],y); }
  ctx.globalAlpha=1;
+ { const MN=mentions(st.sub); if(MN){ const pu=RM?1:.5+.5*Math.sin(performance.now()/260);
+   for(const {R,y:yy} of ghosts){ const q=vis(anchor(R)); if(!q) continue; const E=ENTS[R.e], tx=E.n+" ("+(yy<year?"jusqu'en ":"à partir de ")+fmtYear(yy,1)+")";
+    ctx.font=`italic 600 13px "Instrument Sans",system-ui,sans-serif`; const tw=ctx.measureText(tx).width; if(!free(q[0]-tw/2-3,q[1]-9,tw+6,18)) continue; boxes.push([q[0]-tw/2-3,q[1]-9,tw+6,18]);
+    ctx.lineWidth=3.5; ctx.strokeStyle="rgba(5,7,13,.85)"; ctx.strokeText(tx,q[0],q[1]); ctx.fillStyle="#ffd36b"; ctx.fillText(tx,q[0],q[1]); }
+   for(const L of MN.l){ const q=vis(L.ll); if(!q) continue;
+    if(!RM){ ctx.strokeStyle=`rgba(255,211,107,${.7*pu})`; ctx.lineWidth=1.6; ctx.beginPath(); ctx.arc(q[0],q[1],7+5*(1-pu),0,6.283); ctx.stroke(); }
+    ctx.fillStyle="#ffd36b"; ctx.strokeStyle="rgba(5,7,13,.9)"; ctx.lineWidth=2; ctx.beginPath(); ctx.arc(q[0],q[1],4.2,0,6.283); ctx.fill(); ctx.stroke();
+    ctx.font=`700 14px "Instrument Sans",system-ui,sans-serif`; ctx.textAlign="left"; const tw=ctx.measureText(L.n).width; let lx=q[0]+10; if(lx+tw>W-6) { ctx.textAlign="right"; lx=q[0]-10; }
+    ctx.lineWidth=4; ctx.strokeStyle="rgba(5,7,13,.88)"; ctx.strokeText(L.n,lx,q[1]); ctx.fillStyle="#fff3cf"; ctx.fillText(L.n,lx,q[1]); ctx.textAlign="center"; } } }
  // foyers d'écriture : l'âge de l'étincelle est compté en temps du film (figé en pause, exact après un saut)
  for(const S of SPARK){ if(year<S.y) continue; const p=vis(S.ll); if(!p) continue;
   const age=S.g==null?99:st.g-S.g;

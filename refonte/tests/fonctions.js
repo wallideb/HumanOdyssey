@@ -61,8 +61,15 @@ const INTRO=()=>{ try{ for(const k of ['asie','afrique','amsud','amnord','europe
  const M=await E(pg,()=>[...document.querySelectorAll('#atlasmenu a[data-atlas]:not([aria-current]):not(.ak-menu__pied a)')].map(a=>a.dataset.atlas+'→'+a.getAttribute('href')+'|'+a.target+'|'+a.rel));
  ok('menu de l\'atlas : accueil, film et cinq autres cartes à la même année',M.length===7&&M.filter(x=>/#annee=1500/.test(x)).length===5&&M.every(x=>/\|_blank\|noopener/.test(x))&&M.some(x=>x.startsWith('accueil→'))&&M.some(x=>x.startsWith('antiquite→')),M.join(' ; '));
  await E(pg,()=>{ document.querySelector('#atlasb').click(); document.querySelector('#resume').click(); }); await pg.waitForTimeout(700);
- ok('résumé d\'avant l\'an 1000 → lien vers le film',await E(pg,()=>!!document.querySelector('#panel a[data-atlas="antiquite"]')));
- await E(pg,()=>document.querySelector('#iskip').click()); await pg.waitForTimeout(300);
+ ok('film d\'avant l\'an 1000 : carton à droite et frise des scènes',await E(pg,()=>!document.querySelector('#icarton').hidden&&!document.querySelector('#ifrise').hidden&&document.querySelectorAll('#ifScenes button').length>3));
+ await E(pg,()=>{ const b=document.querySelectorAll('#ifScenes button'); b[b.length-1].click(); }); await pg.waitForTimeout(500);
+ ok('film d\'avant l\'an 1000 : dernière scène → lien vers le film antique',await E(pg,()=>!!document.querySelector('#icPlus a[data-atlas="antiquite"]')));
+ await E(pg,()=>document.querySelector('#ifScenes button').click()); await pg.waitForTimeout(400);
+ ok('film d\'avant l\'an 1000 : retour à la scène 1 par la frise',await E(pg,()=>/^Scène 1 \//.test(document.querySelector('#icNum').textContent)));
+ await E(pg,()=>window.__atlas.setMode('essentiel')); await pg.waitForTimeout(300);
+ ok('film d\'avant l\'an 1000 : changement de mode sans casser le film',await E(pg,()=>document.body.classList.contains('intro')&&!document.querySelector('#icarton').hidden&&!document.querySelector('#icPlus .ion')));
+ await E(pg,()=>window.__atlas.setMode('complet')); await pg.waitForTimeout(200);
+ await E(pg,()=>document.querySelector('#icPasser').click()); await pg.waitForTimeout(300);
  const urls=[...new Set(html.match(/https:\/\/claude\.ai\/artifact\/[A-Za-z0-9]+/g)||[])]; const multi=urls.filter(u=>html.split(u).length-1!==1);
  ok('URL de l\'atlas : huit, une seule occurrence de chacune (objet ATLAS_LINKS)',urls.length===8&&!multi.length,urls.length+' URL, répétées : '+multi);
  // ---------- 4. recherche ----------

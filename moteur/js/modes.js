@@ -22,7 +22,7 @@ function setMode(m){
   $("#optProd").checked=false; if(cmp) uxCmpClose(); CHG.hidden=true; chgG.innerHTML=""; THP.hidden=true;
   toastG.querySelectorAll(".toast").forEach(t=>{ if(!(t.dataset.k||"").startsWith("era")) t.remove(); }); }
  /* pendant l'introduction « Avant l'an 1000 », le panneau et la carte restent ceux du film : la carte principale est redessinée à sa fin */
- if(modeReady&&document.body.classList.contains("intro")){ drawTicks(); return; }
+ if(modeReady&&document.body.classList.contains("intro")){ drawTicks(); if(typeof intro!=="undefined"&&intro&&typeof introCard==="function") introCard(); return; }
  if(modeReady){ drawTicks(); drawOverlays(true); renderNow(); if(!card.hidden&&curEvent) placeCard(card,curEvent); }
 }
 MSW.addEventListener("click",e=>{ const b=e.target.closest("button[data-mode]"); if(b&&b.dataset.mode!==MODE) setMode(b.dataset.mode); });

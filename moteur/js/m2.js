@@ -220,6 +220,7 @@ toastG.addEventListener("click",e=>{ const t=e.target.closest('.toast[data-k^="e
    La fenêtre est commune aux huit pages (atlasSignaler, refonte/ui/atlas-menu.js) ; la carte décrit seulement l'objet visé. */
 window.atlasSignalCtx=quoi=>{ const page=(typeof CARTE!=="undefined"&&CARTE.nom)||document.title; let objet="";
  if(quoi==="ev"){ const k=(card.dataset.key||"").split("|"); objet="événement « "+k.slice(1).join("|")+" » ("+k[0]+")"; }
+ else if(quoi==="intro"&&typeof intro!=="undefined"&&intro){ const S=SCENES[intro.i]; objet="film « Avant l'an 1000 », scène "+(intro.i+1)+" / "+SCENES.length+" « "+S.t+" » ("+S.d+")"; }
  else if(quoi==="fiche"){ const h=panel.querySelector(".fhead h2"), d=panel.querySelector(".fhead .dates"); objet="fiche « "+(h?h.textContent.trim():"")+" »"+(d&&d.textContent.trim()?" ("+d.textContent.trim().replace(/\s+/g," ")+")":"")+", année affichée : "+year; }
  else return null;
  if(typeof playing!=="undefined"&&playing&&typeof stop==="function") stop();
@@ -248,7 +249,7 @@ function eraFit(){ const yb=$("#yearbig"), sm=yb&&yb.querySelector("small"); if(
    deux lignes seulement en dernier recours, sans couper « av. J.-C. » (relecture du 3 décembre 2026) */
 function ybFit(yb){ yb.style.fontSize=""; yb.style.whiteSpace=""; yb.style.maxWidth=""; if(!document.body.classList.contains("intro")) return;
  const w=document.createTreeWalker(yb,NodeFilter.SHOW_TEXT); let n; while((n=w.nextNode())){ if(n.parentNode.closest("small")) continue; const t=n.nodeValue.replace(/J\.-C\./g,"J.\u2011C.").replace(/\b(av|apr)\. /g,"$1.\u00a0").replace(/ (–|-) /g,"\u00a0$1 "); if(t!==n.nodeValue) n.nodeValue=t; }
- yb.style.whiteSpace="nowrap"; yb.style.maxWidth="none"; const a=yb.getBoundingClientRect(); if(!a.width) return; const cx=(a.left+a.right)/2; let place=(innerWidth/2)-12;
+ yb.style.whiteSpace="nowrap"; yb.style.maxWidth="none"; const a=yb.getBoundingClientRect(); if(!a.width) return; const cx=(a.left+a.right)/2; let place=innerWidth>820?(innerWidth-470)/2-12:(innerWidth/2)-12; /* film : la date tient dans la carte laissée libre par le carton */
  for(const e of [document.querySelector(".ak-brand"),document.querySelector("header.top .search"),document.querySelector(".modesw")]){ if(!e||!e.offsetParent) continue; const q=e.getBoundingClientRect(); if(q.bottom<=a.top||q.top>=a.bottom) continue; place=Math.min(place,q.right<cx?cx-q.right-14:q.left>cx?q.left-cx-14:place); }
  const dispo=2*place, fs=parseFloat(getComputedStyle(yb).fontSize), lg=Math.max(...[...yb.childNodes].filter(c=>!(c.tagName==="SMALL")).map(c=>{ const r=document.createRange(); r.selectNodeContents(c); return r.getBoundingClientRect().width; }),1);
  if(lg>dispo){ const nf=fs*dispo/lg; if(nf>=20) yb.style.fontSize=nf.toFixed(1)+"px"; else { yb.style.fontSize="20px"; yb.style.whiteSpace="normal"; yb.style.maxWidth=Math.floor(dispo)+"px"; } } }

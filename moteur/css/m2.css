@@ -4,7 +4,7 @@
 :root{
  --ink:var(--ak-ink); --muted:var(--ak-muted); --panel:var(--ak-panel); --rule:var(--ak-line); --gold:var(--ak-gold); --chip:var(--ak-chip);
  --btn:var(--ak-pri); --btn-ink:var(--ak-on-pri); --f-display:var(--ak-f-display); --f-body:var(--ak-f-body); --f-mono:var(--ak-f-mono);
- --sea:#c5d6d6; --sea2:#a3bfc3; --land:#ebe5d6; --land-line:#bdb29b; --halo:rgba(251,250,246,.88); --hatchbg:#f1ece0;
+ --sea:#dce9f2; --sea2:#eef4f8; --sealine:#1f5f8f; --land:#ebe5d6; --land-line:#bdb29b; --halo:rgba(251,250,246,.88); --hatchbg:#f1ece0;
  --m2-it:66px; --m2-il:70px; --m2-ir:12px; --m2-ib:150px; --m2-fb:132px; --m2-blur:blur(14px) saturate(1.2);
  --m2-solid:color-mix(in srgb,var(--ak-panel) 94%,transparent); --m2-veil:color-mix(in srgb,var(--sea) 86%,transparent); --m2-relief-o:.62;
 }
@@ -528,3 +528,7 @@ body.intro .yearbig.yb-cache{visibility:hidden}
 
 /* introduction « Avant l'an 1000 » : pas de cadres « agrandir » des encarts sur la carte du film (relecture du 3 décembre 2026) */
 body.intro #insetsG{display:none}
+
+/* halo côtier élargi réservé au mode clair (3/12/2026) */
+:root[data-theme="dark"] .wline.wx{display:none}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .wline.wx{display:none}}

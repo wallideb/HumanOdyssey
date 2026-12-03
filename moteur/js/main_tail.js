@@ -44,7 +44,8 @@ const pad=(b,f)=>{ const w=b.w??b.width, h=b.h??b.height; return {x:b.x-w*(f-1)/
  /* halo côtier : contour allégé (points espacés d'au moins 4 px, îlots écartés), 3 traits */
  const mlS=ml.split("M").filter(Boolean).map(r=>{ const p=r.replace(/Z/g,"").split("L").map(s=>s.split(",").map(Number)); if(p.length<10) return ""; const o=[p[0]]; let l=p[0];
   for(const q of p) if(Math.hypot(q[0]-l[0],q[1]-l[1])>=4){ o.push(q); l=q; } return o.length>3?"M"+o.map(q=>q.join(",")).join("L")+"Z":""; }).join("");
- [[27,.13],[14,.2],[5,.34]].forEach(([w,o])=>h+=`<path d="${mlS}" class="wline" style="stroke-width:${w};opacity:${o}"/>`);
+ /* 3/12/2026 : halo élargi (bleu soutenu au ras des côtes, qui s'éclaircit vers le large) ; les deux traits larges (wx) sont masqués en mode sombre */
+ [[70,.07],[44,.1],[26,.14],[13,.2],[5,.34]].forEach(([w,o])=>h+=`<path d="${mlS}" class="wline${w>30?" wx":""}" style="stroke-width:${w};opacity:${o}"/>`);
  h+=`<path d="${G2.grat}" class="grat"/>`;
  const og=document.createElementNS("http://www.w3.org/2000/svg","g"); og.id="olbls"; og.innerHTML=G2.ocean.map(o=>`<text class="olbl" transform="translate(${o.x},${o.y}) rotate(${o.a})">${o.n}</text>`).join(""); world.insertBefore(og,world.firstChild);
  h+=`<path d="${ml}" class="landshadow"/>`;

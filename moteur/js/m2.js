@@ -203,10 +203,11 @@ toastG.addEventListener("click",e=>{ const t=e.target.closest('.toast[data-k^="e
   addEventListener("resize",()=>requestAnimationFrame(loge)); }
 /* ---------- fondu au bord du cadre géographique (décision du 30/11/2026) ----------
    Sur écran large, la carte s'arrêtait net au bord du cadre : quatre bandes en dégradé, de la couleur de la mer vers la transparence,
-   posées sous les noms, fondent les terres dans le fond de la page. */
+   posées sous les noms, fondent les terres dans le fond de la page.
+   3/12/2026 : bande réduite de moitié (7 % → 3,5 %) et plus transparente, les pays des bords paraissaient flous. */
 { const g=document.createElementNS(NS,"g"); g.id="m2fade"; g.setAttribute("pointer-events","none"); g.setAttribute("aria-hidden","true");
-  const W=GEO.W, H=GEO.H, b=Math.round(Math.min(W,H)*.07), st=(o)=>`<stop offset="${o[0]}" style="stop-color:var(--sea);stop-opacity:${o[1]}"/>`;
-  const gr=(id,x1,y1,x2,y2)=>`<linearGradient id="${id}" x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}">${st([0,1])}${st([.35,.75])}${st([1,0])}</linearGradient>`;
+  const W=GEO.W, H=GEO.H, b=Math.round(Math.min(W,H)*.035), st=(o)=>`<stop offset="${o[0]}" style="stop-color:var(--sea);stop-opacity:${o[1]}"/>`;
+  const gr=(id,x1,y1,x2,y2)=>`<linearGradient id="${id}" x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}">${st([0,1])}${st([.4,.45])}${st([1,0])}</linearGradient>`;
   g.innerHTML=`<defs>${gr("m2fl",0,0,1,0)}${gr("m2fr",1,0,0,0)}${gr("m2ft",0,0,0,1)}${gr("m2fb",0,1,0,0)}</defs>`+
    `<rect x="-2" y="-2" width="${b+2}" height="${H+4}" fill="url(#m2fl)"/><rect x="${W-b}" y="-2" width="${b+2}" height="${H+4}" fill="url(#m2fr)"/>`+
    `<rect x="-2" y="-2" width="${W+4}" height="${b+2}" fill="url(#m2ft)"/><rect x="-2" y="${H-b}" width="${W+4}" height="${b+2}" fill="url(#m2fb)"/>`+

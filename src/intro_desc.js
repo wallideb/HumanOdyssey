@@ -38,7 +38,7 @@ const IDESC={
 "Ghana":"Empire soninké du Wagadou, enrichi par le commerce de l'or.",
 "Kanem":"Royaume du nord-est du lac Tchad.",
 "Aghlabid Emirate":"Émirs de Kairouan (800–909), autonomes sous le califat abbasside.",
-"Idrisid Caliphate":"Dynastie fondatrice de Fès (789–974), premier État musulman du Maroc.",
+"Idrisid Caliphate":"Dynastie fondatrice de Fès (789–974).",
 "Abbasid Caliphate":"Califat de Bagdad, qui gouverne l'Égypte par des gouverneurs puis des dynasties autonomes (Toulounides, Ikhchidides).",
 "Mandes":"Peuples de langues mandé (Soninké, Malinké) du haut Niger et du Sénégal.",
 "Madagascar":"Île peuplée depuis le milieu du Ier millénaire ; aucun royaume cartographié à cette date.",

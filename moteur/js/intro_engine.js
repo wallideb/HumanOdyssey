@@ -1,3 +1,8 @@
+/* Corrections propres à une scène (dNN_intro_corr.js : INTRO_CORR[index] = {fix:{nom brut: nom affiché | null}, desc:{nom brut: légende}}) :
+   plusieurs scènes partagent le même fond de carte, une zone peut donc y être renommée, masquée ou recommentée scène par scène. */
+function icorr(S){ return (typeof INTRO_CORR!=="undefined"&&INTRO_CORR[SCENES.indexOf(S)])||{}; }
+function ifixS(S){ return Object.assign({},IFIX[S.snap]||{},icorr(S).fix||{}); }
+function idescS(S,n){ const c=icorr(S).desc; return (c&&n in c)?c[n]:(typeof IDESC!=="undefined"&&IDESC[n])||""; }
 function iname(n,snap){ if(INAME[n]) return INAME[n]; if(CFG.introRawNames) return n; const y=+snap, id=idOf(n,y), l=lblOf(n,y); return l||(id?shortName(id):n); }
 const introG=document.createElementNS(NS,"g"); introG.id="introL"; world.insertBefore(introG,langG);
 const introTop=document.createElementNS(NS,"g"); introTop.id="introTop"; pinsG.after(introTop);
@@ -16,10 +21,15 @@ function drawIntroMap(S,prevSnap){
  S.ar.forEach(([ty,pts],i)=>{ const A=ARROW[ty]; t+=`<path class="iarrow${A[2]?" dashed":""}" d="${smooth(pts)}" style="stroke:${A[1]};stroke-width:${(3.2*iu).toFixed(2)}px;${A[2]?`stroke-dasharray:${A[2]}`:""};animation-delay:${.3+i*.35}s" marker-end="url(#ah-${ty})" pathLength="100"/>`; });
  /* repères ajoutés : lieux cités dans le texte (dNN_intro_lieux.js, INTRO_PLUS) */
  const plus=(typeof INTRO_PLUS!=="undefined"&&INTRO_PLUS[SCENES.indexOf(S)])||[];
- for(const [n,lo,la] of S.pins.concat(plus.filter(q=>!S.pins.some(p=>p[0]===q[0])))){ const [x,y]=project(lo,la); boxes.push({x0:x-5*iu,x1:x+5*iu,y0:y-5*iu,y1:y+5*iu});
-  const w=n.length*5.6*iu, o=8*iu; let pos=[x+o,y+4*iu,"start"]; if(hit({x0:x+o,x1:x+o+w,y0:y-6*iu,y1:y+5*iu})) pos=[x-o,y+4*iu,"end"]; boxes.push(pos[2]==="start"?{x0:x+o,x1:x+o+w,y0:y-6*iu,y1:y+5*iu}:{x0:x-o-w,x1:x-o,y0:y-6*iu,y1:y+5*iu});
+ /* points d'abord (tous), puis noms : à droite, à gauche, au-dessus ou au-dessous ; à défaut, la place la moins encombrée */
+ const PINS=S.pins.concat(plus.filter(q=>!S.pins.some(p=>p[0]===q[0]))).map(([n,lo,la])=>{ const [x,y]=project(lo,la); boxes.push({x0:x-5*iu,x1:x+5*iu,y0:y-5*iu,y1:y+5*iu}); return [n,x,y]; });
+ const gene=b=>boxes.reduce((a,q)=>a+Math.max(0,Math.min(b.x1,q.x1)-Math.max(b.x0,q.x0))*Math.max(0,Math.min(b.y1,q.y1)-Math.max(b.y0,q.y0)),0);
+ for(const [n,x,y] of PINS){ const w=n.length*5.6*iu, o=8*iu, h=11*iu;
+  const C=[[x+o,y+4*iu,"start"],[x-o,y+4*iu,"end"],[x+o*.6,y-o,"start"],[x+o*.6,y+o+h*.7,"start"],[x-o*.6,y-o,"end"],[x-o*.6,y+o+h*.7,"end"]].map(c=>({c,b:c[2]==="start"?{x0:c[0],x1:c[0]+w,y0:c[1]-10*iu,y1:c[1]+1*iu}:{x0:c[0]-w,x1:c[0],y0:c[1]-10*iu,y1:c[1]+1*iu}}));
+  let best=C.find(k=>!hit(k.b)); if(!best){ best=C[0]; let g0=gene(C[0].b); for(const k of C){ const g=gene(k.b); if(g<g0){ g0=g; best=k; } } }
+  boxes.push(best.b); const pos=best.c;
   t+=`<circle class="ipin" cx="${x}" cy="${y}" r="${4*iu}" style="stroke-width:${1.4*iu}px"/><text class="ipn" x="${pos[0]}" y="${pos[1]}" style="text-anchor:${pos[2]};font-size:${11*iu}px;stroke-width:${3*iu}px">${n}</text>`; }
- const fix=IFIX[S.snap]||{};
+ const fix=ifixS(S);
  for(const f of [...feats].sort((a,b)=>(S.hl.includes(b.n)-S.hl.includes(a.n))||b.a-a.a)){ let n=f.n in fix?fix[f.n]:iname(f.n,S.snap); if(!n||f.a<45000) continue; const ppl=PEOPLES.includes(f.n);
   const fs=(S.hl.includes(f.n)?12.5:10.5)*iu, w=n.length*fs*.56, [x,y]=f.c; let b=null;
   for(const dy of [0,14*iu,-14*iu,28*iu]){ const c={x0:x-w/2,x1:x+w/2,y0:y+dy-fs,y1:y+dy+3}; if(!hit(c)){ b=c; b.y=y+dy; break; } } if(!b) continue; boxes.push(b);
@@ -28,9 +38,9 @@ function drawIntroMap(S,prevSnap){
 }
 function introCard(){
  const S=SCENES[intro.i], used=[...new Set(S.ar.map(a=>a[0]))];
- panel.classList.remove("shut"); panel.scrollTop=0; panel.innerHTML=`<div class="introp"><div class="iplayer"><div class="row"><button class="btn" id="iprev" aria-label="Scène précédente">‹</button><button class="btn" id="ipause">${intro.paused?"▶ Reprendre":"⏸ Pause"}</button><button class="btn" id="inext" aria-label="Scène suivante">›</button><button class="btn pri" id="iskip">${intro.i===SCENES.length-1?"Commencer en l'an 1000 →":"Passer l'introduction →"}</button></div><div class="bar"><i id="ibar"></i></div></div><div class="ey">AVANT L'AN 1000 · ${intro.i+1}/${SCENES.length}</div><div class="idate">${S.d}</div><h3>${S.t}</h3><p>${S.x}</p>${S.k&&S.k.length?`<div class="ion"><div class="ionh">Sur la carte</div><dl>${S.k.map(([a,b,n])=>{ const f=n&&G3[S.snap].find(q=>q.n===n); return `<dt>${f?`<i style="background:${PAL[hash(n)%PAL.length]}${PEOPLES.includes(n)?";opacity:.45;border-style:dashed":""}"></i>`:""}${a}</dt><dd>${b}</dd>`; }).join("")}</dl></div>`:""}${(()=>{ if(S.blank) return ""; const cov=new Set((S.k||[]).map(q=>q[2]).filter(Boolean)), fix=IFIX[S.snap]||{}, seen=new Set(), L=[];
+ panel.classList.remove("shut"); panel.scrollTop=0; panel.innerHTML=`<div class="introp"><div class="iplayer"><div class="row"><button class="btn" id="iprev" aria-label="Scène précédente">‹</button><button class="btn" id="ipause">${intro.paused?"▶ Reprendre":"⏸ Pause"}</button><button class="btn" id="inext" aria-label="Scène suivante">›</button><button class="btn pri" id="iskip">${intro.i===SCENES.length-1?"Commencer en l'an 1000 →":"Passer l'introduction →"}</button></div><div class="bar"><i id="ibar"></i></div></div><div class="ey">AVANT L'AN 1000 · ${intro.i+1}/${SCENES.length}</div><div class="idate">${S.d}</div><h3>${S.t}</h3><p>${S.x}</p>${S.k&&S.k.length?`<div class="ion"><div class="ionh">Sur la carte</div><dl>${S.k.map(([a,b,n])=>{ const f=n&&G3[S.snap].find(q=>q.n===n); return `<dt>${f?`<i style="background:${PAL[hash(n)%PAL.length]}${PEOPLES.includes(n)?";opacity:.45;border-style:dashed":""}"></i>`:""}${a}</dt><dd>${b}</dd>`; }).join("")}</dl></div>`:""}${(()=>{ if(S.blank) return ""; const cov=new Set((S.k||[]).map(q=>q[2]).filter(Boolean)), fix=ifixS(S), seen=new Set(), L=[];
   for(const f of [...(S.vide?[]:G3[S.snap])].sort((a,b)=>b.a-a.a)){ if(f.a<45000||cov.has(f.n)) continue; const n=f.n in fix?fix[f.n]:iname(f.n,S.snap); if(!n||seen.has(n)) continue; seen.add(n);
-   L.push(`<dt><i style="background:${PAL[hash(f.n)%PAL.length]}${PEOPLES.includes(f.n)?";opacity:.45;border-style:dashed":""}"></i>${n}</dt>${typeof IDESC!=="undefined"&&IDESC[f.n]?`<dd>${IDESC[f.n]}</dd>`:""}`); }
+   L.push(`<dt><i style="background:${PAL[hash(f.n)%PAL.length]}${PEOPLES.includes(f.n)?";opacity:.45;border-style:dashed":""}"></i>${n}</dt>${idescS(S,f.n)?`<dd>${idescS(S,f.n)}</dd>`:""}`); }
   return L.length?`<details class="ion iall" open><summary class="ionh">Autres zones visibles (${L.length})</summary><dl>${L.join("")}</dl></details>`:""; })()}${used.length?`<div class="ileg">${used.map(u=>`<span><i style="background:${ARROW[u][1]}"></i>${ARROW[u][0]}</span>`).join("")}</div>`:""}<p class="ifilm">${atlasA("antiquite","▶ Voir le film « Le monde antique »","","btn")}</p><details class="isrc"><summary>Sources</summary><ul class="src">${srcLinks(S.src)}</ul></details><p class="note">Frontières indicatives (jeu historical-basemaps), certaines dénominations corrigées ou masquées lorsqu'elles sont anachroniques. Flèches schématiques.</p></div>`;
  $("#iprev").onclick=()=>introGo(Math.max(0,intro.i-1)); $("#inext").onclick=()=>introGo(intro.i+1); $("#iskip").onclick=introEnd;
  $("#ipause").onclick=()=>{ intro.paused=!intro.paused; introGo(intro.i,true); };

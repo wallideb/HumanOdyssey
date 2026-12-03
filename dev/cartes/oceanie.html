@@ -161,6 +161,10 @@
 [data-ak-tip]:focus-visible::after{opacity:1;visibility:visible;transition-delay:0s}
 [data-ak-tip]:is(:hover,:focus-visible)::after{transform:translate(-50%,0)}
 [data-ak-tip-pos="right"]:is(:hover,:focus-visible)::after{transform:translate(0,50%)}
+/* bulle alignée sur le bord droit du bouton (bouton collé au bord droit d'un carton ou de l'écran : la bulle centrée serait coupée) */
+[data-ak-tip-pos="top-end"]::after,[data-ak-tip-pos="bottom-end"]::after{left:auto;right:0;transform:translate(0,3px)}
+[data-ak-tip-pos="bottom-end"]::after{bottom:auto;top:calc(100% + 8px);transform:translate(0,-3px)}
+[data-ak-tip-pos$="-end"]:is(:hover,:focus-visible)::after{transform:none}
 
 /* Horloge */
 .ak-clock{position:relative;display:inline-flex;flex-direction:column;align-items:center;gap:4px;text-align:center;color:var(--ak-ink);pointer-events:none}
@@ -821,7 +825,7 @@ a.atl:hover{background:var(--chip)}.atl.ici{color:var(--muted)}
 :root{
  --ink:var(--ak-ink); --muted:var(--ak-muted); --panel:var(--ak-panel); --rule:var(--ak-line); --gold:var(--ak-gold); --chip:var(--ak-chip);
  --btn:var(--ak-pri); --btn-ink:var(--ak-on-pri); --f-display:var(--ak-f-display); --f-body:var(--ak-f-body); --f-mono:var(--ak-f-mono);
- --sea:#c5d6d6; --sea2:#a3bfc3; --land:#ebe5d6; --land-line:#bdb29b; --halo:rgba(251,250,246,.88); --hatchbg:#f1ece0;
+ --sea:#dce9f2; --sea2:#eef4f8; --sealine:#1f5f8f; --land:#ebe5d6; --land-line:#bdb29b; --halo:rgba(251,250,246,.88); --hatchbg:#f1ece0;
  --m2-it:66px; --m2-il:70px; --m2-ir:12px; --m2-ib:150px; --m2-fb:132px; --m2-blur:blur(14px) saturate(1.2);
  --m2-solid:color-mix(in srgb,var(--ak-panel) 94%,transparent); --m2-veil:color-mix(in srgb,var(--sea) 86%,transparent); --m2-relief-o:.62;
 }
@@ -1343,6 +1347,13 @@ body.intro .yearbig.yb-cache{visibility:hidden}
    menu et la recherche (« Human Odyssey » est plus long que l'ancien « Atlas » ; la carte reste nommée dans le panneau) */
 @media (min-width:821px) and (max-width:1180px){ header.top .ak-brand small{display:none} }
 
+/* introduction « Avant l'an 1000 » : pas de cadres « agrandir » des encarts sur la carte du film (relecture du 3 décembre 2026) */
+body.intro #insetsG{display:none}
+
+/* halo côtier élargi réservé au mode clair (3/12/2026) */
+:root[data-theme="dark"] .wline.wx{display:none}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .wline.wx{display:none}}
+
 </style>
 
 <div class="app">
@@ -1547,6 +1558,8 @@ function atlasGo(cle,hash){
  if(!window.ATLAS_SAME_TAB){window.open(u,"_blank","noopener");return}
  let memePage=false;try{memePage=new URL(u,location.href).href.split("#")[0]===location.href.split("#")[0]}catch(e){}
  if(memePage){location.href=u;return}
+ /* une page peut mettre en scène le départ (accueil : plongée vers le continent) ; elle appelle partir() à la fin */
+ if(typeof window.atlasPlongee==="function"&&window.atlasPlongee(cle,()=>{location.href=u}))return;
  let v=document.querySelector(".ak-veil");
  if(!v){v=document.createElement("div");v.className="ak-veil";document.body.appendChild(v);v.offsetWidth}
  v.classList.add("is-on");
@@ -3585,16 +3598,16 @@ const SCENES=[
  pins:[["Madjedbebe",132.883,-12.5]],hl:[],
  src:["e:Prehistory of Australia","e:Madjedbebe"]},
 {d:"Il y a 40 000 – 6 000 ans",snap:"1000",blank:true,t:"La montée des mers : Tasmanie et détroit de Torres",
- x:"La Tasmanie est occupée il y a au moins 40 000 ans ; le franchissement du pont terrestre remonte à environ 35 000 ans, et la grotte de Warreen, dans le sud-ouest, est datée d'environ 34 000 ans. Elle est coupée du continent par la montée des mers qui forme le détroit de Bass il y a environ 14 000 ans ; les dates proposées pour la séparation divergent (de 14 000 à 6000 av. J.-C. environ), à prendre comme un ordre de grandeur. Les Aborigènes de Tasmanie restent isolés jusqu'au contact européen de la fin du XVIIIe siècle ; leur nombre avant le contact est estimé entre 3 000 et 15 000, les études génétiques suggérant des chiffres plus élevés. Entre la Nouvelle-Guinée et l'Australie, l'isthme du détroit de Torres est inondé il y a environ 8 000 ans, et des milliers d'îles se forment entre 8 000 et 6 000 ans. Les Insulaires du détroit de Torres, marins mélanésiens, vivent notamment sur Mer (Murray), où l'on parle le meriam mir.",
+ x:"Des humains gagnent la Tasmanie, alors reliée au continent, il y a environ 40 000 ans (entre 42 000 et 39 000 ans) ; la grotte de Warreen, dans le sud-ouest, est datée d'environ 40 000 ans. La montée des mers, qui forme le détroit de Bass, l'isole ensuite du continent il y a environ 14 000 à 12 000 ans ; le détroit achève de s'élargir vers 8 000 ans. Les Aborigènes de Tasmanie (Palawa) restent isolés jusqu'au contact européen de la fin du XVIIIe siècle ; leur nombre avant le contact est estimé entre 3 000 et 15 000, les études génétiques suggérant des chiffres plus élevés. Entre la Nouvelle-Guinée et l'Australie, l'isthme du détroit de Torres est inondé il y a environ 8 000 ans, et des milliers d'îles se forment entre 8 000 et 6 000 ans. Les Insulaires du détroit de Torres, marins mélanésiens, vivent notamment sur Mer (Murray), où l'on parle le meriam mir.",
  ar:[["mig",[[145.5,-38.4],[146.5,-40.2],[146.8,-41.6]]]],
  pins:[["Tasmanie (repère : Hobart)",147.325,-42.88056],["Détroit de Torres (repère : île Thursday)",142.2205,-10.585]],hl:[],
  src:["e:Prehistory of Australia","e:Aboriginal Tasmanians","e:Torres Strait Islanders"]},
 {d:"Il y a environ 9 000 – 6 400 ans",snap:"1000",blank:true,t:"Nouvelle-Guinée : drainage des marais, plantes cultivées et langues papoues",
- x:"Dans les hautes terres de Papouasie-Nouvelle-Guinée, le marais de Kuk (vallée de la Wahgi, inscrit à l'UNESCO en 2008) conserve des traces d'aménagement agricole remontant possiblement à 10 000 ans ; les fossés de drainage creusés avec des outils en bois sont attestés d'environ 4 000 ans à nos jours, et des fossés plus anciens datent d'environ 9 000 ans ; la culture de la banane et de la canne à sucre y est estimée entre 6 900 et 6 400 ans, le taro étant la plante indigène cultivée. La Nouvelle-Guinée compte environ 800 langues dites papoues (862 dans un recensement de 2018) : le terme est « un groupement strictement géographique » qui désigne les langues non austronésiennes de la région et n'implique pas de parenté. La Trans–Nouvelle-Guinée est la plus grande famille proposée ; les classifications divergent : Ross (2005) retient 23 familles, Glottolog 4.0 (2019) en compte 70 plus 55 langues isolées. Les langues austronésiennes sont parlées sur les côtes et les îles voisines.",
+ x:"Dans les hautes terres de Papouasie-Nouvelle-Guinée, le marais de Kuk (vallée de la Wahgi, inscrit à l'UNESCO en 2008) conserve des fossés de drainage creusés à partir d'environ 9 000 ans ; la culture de la banane et de la canne à sucre y est estimée entre 6 900 et 6 400 ans, le taro étant la plante indigène cultivée. La Nouvelle-Guinée compte environ 800 langues dites papoues (862 dans un recensement de 2018) : le terme, strictement géographique, désigne les langues non austronésiennes de la région et n'implique pas de parenté. La Trans–Nouvelle-Guinée est la plus grande famille proposée ; les classifications divergent : Ross (2005) retient 23 familles, Glottolog 4.0 (2019) en compte 70 plus 55 langues isolées. Les langues austronésiennes sont parlées sur les côtes et les îles voisines.",
  ar:[],pins:[["Kuk (marais)",144.33,-5.7825]],hl:[],
  src:["e:Kuk Swamp","e:Papuan languages"]},
 {d:"Vers 3000 – 1000 av. J.-C.",snap:"1000",blank:true,t:"Les Austronésiens atteignent les Mariannes, Palaos et Yap",
- x:"Les locuteurs austronésiens partent de Taïwan pendant l'expansion d'environ 3000 à 1500 av. J.-C. ; ils atteignent les Batanes vers 2200 av. J.-C. Les Mariannes sont colonisées vers 1500 av. J.-C. ou avant (entre 1500 et 1400 av. J.-C. selon une autre fiche), à partir des Philippines : leurs habitants sont les premiers à atteindre l'Océanie lointaine. La poterie de la période dite pré-latte rappelle celle des Philippines du nord et du centre, et les squelettes pré-latte de Guam ne montrent pas d'ascendance australo-mélanésienne. Palaos et Yap sont peuplées par des voyages distincts au plus tard vers 1000 av. J.-C. L'origine des colons des Mariannes et des premiers Lapita (Philippines directement, ou Mariannes puis Bismarck) est débattue.",
+ x:"Les locuteurs austronésiens partent de Taïwan pendant l'expansion d'environ 3000 à 1500 av. J.-C. ; ils atteignent les Batanes vers 2200 av. J.-C. Les Mariannes sont colonisées vers 1500 av. J.-C. ou avant (entre 1500 et 1400 av. J.-C. selon une autre estimation), à partir des Philippines : leurs habitants sont les premiers à atteindre l'Océanie lointaine. La poterie de la période dite pré-latte rappelle celle des Philippines du nord et du centre, et les squelettes pré-latte de Guam ne montrent pas d'ascendance australo-mélanésienne. Palaos et Yap sont peuplées par des voyages distincts au plus tard vers 1000 av. J.-C. L'origine des colons des Mariannes et des premiers Lapita (Philippines directement, ou Mariannes puis Bismarck) est débattue.",
  ar:[["hyp",[[121.5,18.5],[130,15],[144.75,13.48]]],["hyp",[[122,14],[128,10],[134.48,7.34]]],["hyp",[[128,10],[133,9.7],[138.12,9.5]]]],
  pins:[["Mariannes (repère : Hagåtña)",144.75,13.47917],["Palaos (repère : Koror)",134.47722,7.34222],["Yap",138.117,9.5]],hl:[],
  src:["e:Austronesian peoples","e:History of the Mariana Islands","e:Lapita culture"]},
@@ -3614,7 +3627,7 @@ const SCENES=[
  pins:[["Carolines (repère : Chuuk)",151.735,7.415],["Mariannes (repère : Hagåtña)",144.75,13.47917],["Nan Madol",158.33222,6.84194]],hl:[],
  src:["e:History of the Mariana Islands","e:Nan Madol","e:Chuuk Lagoon"]},
 {d:"Vers 700 – 1200 apr. J.-C. (chronologie débattue)",snap:"1000",blank:true,t:"Le peuplement de la Polynésie orientale",
- x:"Les dates du peuplement de la Polynésie orientale sont disputées. Une chronologie plus ancienne fait reprendre la migration vers l'est vers 700 apr. J.-C. (îles Cook, Polynésie française dont les îles de la Société, Marquises), atteint Hawaï vers 900, Rapa Nui vers 1000 et la Nouvelle-Zélande vers 1200. Une étude au radiocarbone à haute précision (Wilmshurst et al., 2011) conclut à une colonisation récente et rapide (dates calibrées) : îles de la Société en 1025–1120 apr. J.-C., soit environ quatre siècles plus tard qu'on ne le supposait, puis une seule dispersion majeure vers la Nouvelle-Zélande, Hawaï et Rapa Nui en 1190–1290. Le marae de Taputapuātea (Raiatea), inscrit à l'UNESCO, témoigne de mille ans de civilisation mā'ohi ; les marae de cette période datent surtout du XIVe au XVIIIe siècle. Les routes ci-contre sont supposées ; la suite de l'histoire se lit sur la carte principale, à partir de l'an 1000.",
+ x:"Les dates du peuplement de la Polynésie orientale sont disputées. Une chronologie plus ancienne fait reprendre la migration vers l'est vers 700 apr. J.-C. (îles Cook, Polynésie française dont les îles de la Société, Marquises), atteint Hawaï vers 900, Rapa Nui vers 1000 et la Nouvelle-Zélande vers 1200. Une étude au radiocarbone à haute précision (Wilmshurst et al., 2011) conclut à une colonisation récente et rapide (dates calibrées) : îles de la Société en 1025–1120 apr. J.-C., soit environ quatre siècles plus tard qu'on ne le supposait, puis une seule dispersion majeure vers la Nouvelle-Zélande, Hawaï et Rapa Nui en 1190–1290. Le marae de Taputapuātea (Raiatea), inscrit à l'UNESCO, témoigne de mille ans de civilisation māʻohi ; les marae de cette période datent surtout du XIVe au XVIIIe siècle. Les routes ci-contre sont supposées ; la suite de l'histoire se lit sur la carte principale, à partir de l'an 1000.",
  ar:[["hyp",[[-175.2,-21.1],[-165,-19],[-151.36,-16.84]]],["hyp",[[-151.36,-16.84],[-153.5,-3],[-155.93,19.48]]],["hyp",[[-151.36,-16.84],[-130,-22],[-109.4,-27.13]]],["hyp",[[-151.36,-16.84],[-176,-30],[174.77,-36.85]]]],
  pins:[["Taputapuātea (Raiatea)",-151.3592,-16.8361],["Hawaï (repère : Kealakekua)",-155.927,19.476],["Rapa Nui (repère : Hanga Roa)",-109.417,-27.133],["Nouvelle-Zélande (repère : Auckland)",174.7653,-36.8492]],hl:[],
  src:["e:Polynesians","e:Austronesian peoples",["Université d'Hawaï — East Polynesia colonized faster and more recently than previously thought","https://www.hawaii.edu/news/article.php?aId=4097"],"e:Polynesian navigation"]}
@@ -3627,7 +3640,7 @@ const INOTES=[
  ["Madjedbebe","Abri sous roche de la Terre d'Arnhem (12°30′ S, 132°53′ E) : occupation estimée à environ 65 000 ans (2017), datation contestée ; au moins 48 000 ans, minimum largement admis."],
  ["Flèches vertes en pointillés","Deux routes supposées vers le Sahul, l'une par Timor, l'autre par Sulawesi et la Nouvelle-Guinée ; tracées de manière schématique, la route réelle est débattue."]],
 /* 1 Tasmanie, Torres */ [
- ["Tasmanie (repère : Hobart)","Occupée il y a environ 40 000 ans ; isolée par la montée des mers il y a environ 14 000 ans. Le repère moderne est la ville de Hobart."],
+ ["Tasmanie (repère : Hobart)","Occupée il y a environ 40 000 ans ; isolée par la montée des mers il y a environ 14 000 à 12 000 ans. Le repère moderne est la ville de Hobart."],
  ["Détroit de Torres (repère : île Thursday)","Isthme inondé il y a environ 8 000 ans ; des milliers d'îles se forment entre 8 000 et 6 000 ans. Le repère est l'île Thursday."],
  ["Flèche verte","Passage schématique du continent vers la Tasmanie à l'époque du pont terrestre."]],
 /* 2 Nouvelle-Guinée */ [
@@ -3849,7 +3862,21 @@ const ARRIVALS=[
 
 /* Lieux cités dans le film « Avant l'an 1000 » et ajoutés comme repères (tools/lieux_intros.py ;
    coordonnées : Wikipédia anglaise). */
-var INTRO_PLUS={"0": [["Mungo", 143.083, -33.75], ["Timor", 124.933, -9.233], ["Sulawesi", 121, -2]], "4": [["Teouma", 168.386, -17.786]], "6": [["Pohnpei", 158.225, 6.9]]};
+/* Ajouts du 3 décembre 2026 (relecture) — coordonnées de la Wikipédia anglaise : Bass Strait, Batanes, Reef Islands, Mulifanua. */
+var INTRO_PLUS={"0": [["Mungo", 143.083, -33.75], ["Timor", 124.933, -9.233], ["Sulawesi", 121, -2]], "1": [["Détroit de Bass", 146.0, -40.0]], "3": [["Batanes", 121.9, 20.58]], "4": [["Teouma", 168.386, -17.786], ["Îles Reef (Nenumbo)", 166.167, -10.25]], "5": [["Mulifanua", -171.983, -13.833]], "6": [["Pohnpei", 158.225, 6.9]]};
+
+/* Corrections propres à certaines scènes du film « Avant l'an 1000 » (relecture du 3 décembre 2026 ; index à partir de 0).
+   Toutes les scènes utilisent le fond de l'an 1000 : on masque les îles pas encore peuplées à la date de la scène, et l'on remplace
+   les noms de chefferies ou de dynasties postérieures (Tuʻi Tonga, Chefferies fidjiennes, Kanak, Chamorros) par des noms géographiques. */
+const INTRO_CORR={
+ 0:{fix:{"Vanuatu": null, "Nouvelle-Calédonie": null, "Fidji": null, "Tonga": null, "Samoa occidentales": null, "Samoa orientales": null, "Wallis-et-Futuna": null, "Tuvalu": null, "Nauru": null, "Îles Marshall": null, "Palaos": null, "Guam": null, "Mariannes du Nord": null, "Îles Cook": null, "Niue": null, "Pitcairn": null, "Norfolk": null, "Phoenix et Line": null, "Kosrae": null, "Pohnpei": null, "Yap": null, "Tuamotu-Gambier": null, "Société (Tahiti)": null, "Marquises": null, "Nouvelle-Zélande (île du Sud)": null, "Chatham": null, "Nouvelle-Zélande (île du Nord)": null, "Hawaï": null, "Rapa Nui": null, "Îles Salomon": null, "Bougainville": null, "Archipel Bismarck": null}}, // 65 000–50 000 ans : Océanie proche (Bismarck) peuplée vers 40 000–30 000 ans (https://en.wikipedia.org/wiki/Bismarck_Archipelago), Océanie lointaine bien plus tard
+ 1:{fix:{"Vanuatu": null, "Nouvelle-Calédonie": null, "Fidji": null, "Tonga": null, "Samoa occidentales": null, "Samoa orientales": null, "Wallis-et-Futuna": null, "Tuvalu": null, "Nauru": null, "Îles Marshall": null, "Palaos": null, "Guam": null, "Mariannes du Nord": null, "Îles Cook": null, "Niue": null, "Pitcairn": null, "Norfolk": null, "Phoenix et Line": null, "Kosrae": null, "Pohnpei": null, "Yap": null, "Tuamotu-Gambier": null, "Société (Tahiti)": null, "Marquises": null, "Nouvelle-Zélande (île du Sud)": null, "Chatham": null, "Nouvelle-Zélande (île du Nord)": null, "Hawaï": null, "Rapa Nui": null}}, // 40 000–6 000 ans : Océanie lointaine encore inhabitée (Mariannes vers 1500 av. J.-C. : https://en.wikipedia.org/wiki/History_of_the_Northern_Mariana_Islands)
+ 2:{fix:{"Vanuatu": null, "Nouvelle-Calédonie": null, "Fidji": null, "Tonga": null, "Samoa occidentales": null, "Samoa orientales": null, "Wallis-et-Futuna": null, "Tuvalu": null, "Nauru": null, "Îles Marshall": null, "Palaos": null, "Guam": null, "Mariannes du Nord": null, "Îles Cook": null, "Niue": null, "Pitcairn": null, "Norfolk": null, "Phoenix et Line": null, "Kosrae": null, "Pohnpei": null, "Yap": null, "Tuamotu-Gambier": null, "Société (Tahiti)": null, "Marquises": null, "Nouvelle-Zélande (île du Sud)": null, "Chatham": null, "Nouvelle-Zélande (île du Nord)": null, "Hawaï": null, "Rapa Nui": null}}, // 9 000–6 400 ans : idem
+ 3:{fix:{"Vanuatu": null, "Nouvelle-Calédonie": null, "Fidji": null, "Tonga": null, "Samoa occidentales": null, "Samoa orientales": null, "Wallis-et-Futuna": null, "Tuvalu": null, "Nauru": null, "Îles Marshall": null, "Îles Cook": null, "Niue": null, "Pitcairn": null, "Norfolk": null, "Phoenix et Line": null, "Kosrae": null, "Pohnpei": null, "Tuamotu-Gambier": null, "Société (Tahiti)": null, "Marquises": null, "Nouvelle-Zélande (île du Sud)": null, "Chatham": null, "Nouvelle-Zélande (île du Nord)": null, "Hawaï": null, "Rapa Nui": null, "Guam": "Mariannes", "Mariannes du Nord": "Mariannes"}}, // 3000–1000 av. J.-C. : Mariannes, Palaos et Yap seulement (texte de la scène)
+ 4:{fix:{"Wallis-et-Futuna": null, "Tuvalu": null, "Nauru": null, "Îles Marshall": null, "Îles Cook": null, "Niue": null, "Pitcairn": null, "Norfolk": null, "Phoenix et Line": null, "Kosrae": null, "Pohnpei": null, "Tuamotu-Gambier": null, "Société (Tahiti)": null, "Marquises": null, "Nouvelle-Zélande (île du Sud)": null, "Chatham": null, "Nouvelle-Zélande (île du Nord)": null, "Hawaï": null, "Rapa Nui": null, "Guam": "Mariannes", "Mariannes du Nord": "Mariannes", "Nouvelle-Calédonie": "Nouvelle-Calédonie", "Fidji": "Fidji", "Tonga": "Tonga", "Samoa occidentales": "Samoa", "Samoa orientales": "Samoa"}}, // Lapita, 1600–500 av. J.-C. : Vanuatu, Nouvelle-Calédonie, puis Fidji, Tonga, Samoa (https://en.wikipedia.org/wiki/Lapita_culture) ; Tuʻi Tonga fondée vers 950 apr. J.-C.
+ 5:{fix:{"Wallis-et-Futuna": null, "Tuvalu": null, "Nauru": null, "Îles Marshall": null, "Îles Cook": null, "Niue": null, "Pitcairn": null, "Norfolk": null, "Phoenix et Line": null, "Kosrae": null, "Pohnpei": null, "Tuamotu-Gambier": null, "Société (Tahiti)": null, "Marquises": null, "Nouvelle-Zélande (île du Sud)": null, "Chatham": null, "Nouvelle-Zélande (île du Nord)": null, "Hawaï": null, "Rapa Nui": null, "Guam": "Mariannes", "Mariannes du Nord": "Mariannes", "Nouvelle-Calédonie": "Nouvelle-Calédonie", "Fidji": "Fidji", "Tonga": "Tonga", "Samoa occidentales": "Samoa", "Samoa orientales": "Samoa"}}, // Fidji, Tonga, Samoa vers 1000–800 av. J.-C. : idem
+ 6:{fix:{"Nouvelle-Zélande (île du Sud)": null, "Nouvelle-Zélande (île du Nord)": null, "Chatham": null}}  // Ier millénaire–an 1000 : Nouvelle-Zélande et Chatham peuplées après l'an 1000 dans les deux chronologies (scène suivante)
+};
 
 // Parcours « Essentiel » : événements majeurs (année + titre exacts des données)
 const MAJOR=[
@@ -4171,7 +4198,7 @@ function focusClamp(){ const g=focusTop.querySelector("g"); if(!g) return; const
  /* jamais sous l'horloge : l'étiquette descend juste en dessous */
  try{ const y=$("#yearbig").getBoundingClientRect(), l=r.left-d, rt=r.right-d; if(y.width&&r.top<y.bottom+4&&r.bottom>y.top-4&&rt>y.left-12&&l<y.right+12){ const dy=y.bottom+8-r.top; rc.setAttribute("y",-20+dy/u); tx.setAttribute("y",-7+dy/u); } }catch(e){} }
 function clearFocus(){ focusG.innerHTML=""; focusTop.innerHTML=""; layers.classList.remove("dim"); }
-function focusPred(pred,label,showBox=true){
+function focusPred(pred,label,showBox=false){ /* cadre pointillé et onglet retirés (demande du 3 décembre 2026) : contour et mise en surbrillance suffisent */
  clearFocus(); const hit=cur.feats.filter(o=>o.r&&o.r.ref&&pred(o)); if(!hit.length) return 0;
  layers.classList.add("dim");
  let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;
@@ -4301,7 +4328,7 @@ function drawOverlays(force){
  const kb=k.toFixed(2)+"/"+UPX().toFixed(2), st=cur.feats.map(o=>o.r?(o.r.ref||"")+(o.r.by||""):"").join("|");
  const flags=["optLabels","optFlags","optPlaces","optProd","optPins","optConf","optRivers"].map(id=>+opt(id)).join("")+modeOf();
  const pa=placesAt(year).map(p=>p.id).join()+"/"+conflictsAt(year).map(c=>c.t).join();
- if(dirty("text",[cur.key,kb,st,flags,pa,(CFG.sigYears||[]).map(t=>+(year>=t)).join(""),sel?sel.lk:"",film?film.keys.join():""].join(";"))) drawText();
+ if(dirty("text",[cur.key,kb,st,flags,pa,(CFG.sigYears||[]).map(t=>+(year>=t)).join(""),sel?sel.lk:"",film?film.keys.join():"",/* lieux cités par l'événement : sans eux, un simple recentrage ne les faisait pas apparaître */typeof uxForced==="function"?[...uxForced()].join("|"):""].join(";"))) drawText();
  drawPinsSig(); drawZonesSig(); drawHydroSig(kb); drawLangSig();
 }
 /* placement des textes sans chevauchement : symboles de lieux, puis noms de territoires (+ drapeau, + langue),
@@ -4319,7 +4346,7 @@ function drawText(){
  if(opt("optPlaces")){
   /* densité selon le zoom : capitales seules en vue d'ensemble, puis ports et centres religieux, puis tout */
   const zt=k<1.5?0:k<2.6?1:2, keep=r=>zt===2||r.includes("P")||(zt===1&&/[HR]/.test(r));
-  const pl=placesAt(year).map(p=>({p,roles:roleAt(p.roles)})).filter(x=>x.roles&&(keep(x.roles)||FS.has(x.p.n))).sort((a,b)=>(FS.has(b.p.n)-FS.has(a.p.n))||ORD.indexOf(a.roles[0])-ORD.indexOf(b.roles[0]));
+  const pl=placesAt(year).map(p=>({p,roles:roleAt(p.roles)})).filter(x=>x.roles&&(keep(x.roles)||FS.has(x.p.n))).sort((a,b)=>(uxFtit.has(b.p.n)-uxFtit.has(a.p.n))||(FS.has(b.p.n)-FS.has(a.p.n))||ORD.indexOf(a.roles[0])-ORD.indexOf(b.roles[0]));
   for(const x of pl){ const [px,py]=x.p.at; if(sym.some(s=>Math.hypot(s.x-px,s.y-py)<rr*2.2)) continue; sym.push({x:px,y:py,p:x.p,roles:x.roles}); boxes.push({x0:px-rr,x1:px+rr,y0:py-rr,y1:py+rr}); }
  }
  // 2. territoires
@@ -4513,6 +4540,11 @@ const gObs=new MutationObserver(ms=>{ const roots=new Set(); for(const m of ms){
 function obsAll(){ ["#panel","#evcard","#flagcard","#toasts"].forEach(s=>{ const el=$(s); if(el) gObs.observe(el,{childList:true,subtree:true}); }); }
 obsAll();
 
+/* Corrections propres à une scène (dNN_intro_corr.js : INTRO_CORR[index] = {fix:{nom brut: nom affiché | null}, desc:{nom brut: légende}}) :
+   plusieurs scènes partagent le même fond de carte, une zone peut donc y être renommée, masquée ou recommentée scène par scène. */
+function icorr(S){ return (typeof INTRO_CORR!=="undefined"&&INTRO_CORR[SCENES.indexOf(S)])||{}; }
+function ifixS(S){ return Object.assign({},IFIX[S.snap]||{},icorr(S).fix||{}); }
+function idescS(S,n){ const c=icorr(S).desc; return (c&&n in c)?c[n]:(typeof IDESC!=="undefined"&&IDESC[n])||""; }
 function iname(n,snap){ if(INAME[n]) return INAME[n]; if(CFG.introRawNames) return n; const y=+snap, id=idOf(n,y), l=lblOf(n,y); return l||(id?shortName(id):n); }
 const introG=document.createElementNS(NS,"g"); introG.id="introL"; world.insertBefore(introG,langG);
 const introTop=document.createElementNS(NS,"g"); introTop.id="introTop"; pinsG.after(introTop);
@@ -4531,21 +4563,26 @@ function drawIntroMap(S,prevSnap){
  S.ar.forEach(([ty,pts],i)=>{ const A=ARROW[ty]; t+=`<path class="iarrow${A[2]?" dashed":""}" d="${smooth(pts)}" style="stroke:${A[1]};stroke-width:${(3.2*iu).toFixed(2)}px;${A[2]?`stroke-dasharray:${A[2]}`:""};animation-delay:${.3+i*.35}s" marker-end="url(#ah-${ty})" pathLength="100"/>`; });
  /* repères ajoutés : lieux cités dans le texte (dNN_intro_lieux.js, INTRO_PLUS) */
  const plus=(typeof INTRO_PLUS!=="undefined"&&INTRO_PLUS[SCENES.indexOf(S)])||[];
- for(const [n,lo,la] of S.pins.concat(plus.filter(q=>!S.pins.some(p=>p[0]===q[0])))){ const [x,y]=project(lo,la); boxes.push({x0:x-5*iu,x1:x+5*iu,y0:y-5*iu,y1:y+5*iu});
-  const w=n.length*5.6*iu, o=8*iu; let pos=[x+o,y+4*iu,"start"]; if(hit({x0:x+o,x1:x+o+w,y0:y-6*iu,y1:y+5*iu})) pos=[x-o,y+4*iu,"end"]; boxes.push(pos[2]==="start"?{x0:x+o,x1:x+o+w,y0:y-6*iu,y1:y+5*iu}:{x0:x-o-w,x1:x-o,y0:y-6*iu,y1:y+5*iu});
+ /* points d'abord (tous), puis noms : à droite, à gauche, au-dessus ou au-dessous ; à défaut, la place la moins encombrée */
+ const PINS=S.pins.concat(plus.filter(q=>!S.pins.some(p=>p[0]===q[0]))).map(([n,lo,la])=>{ const [x,y]=project(lo,la); boxes.push({x0:x-5*iu,x1:x+5*iu,y0:y-5*iu,y1:y+5*iu}); return [n,x,y]; });
+ const gene=b=>boxes.reduce((a,q)=>a+Math.max(0,Math.min(b.x1,q.x1)-Math.max(b.x0,q.x0))*Math.max(0,Math.min(b.y1,q.y1)-Math.max(b.y0,q.y0)),0);
+ for(const [n,x,y] of PINS){ const w=n.length*5.6*iu, o=8*iu, h=11*iu;
+  const C=[[x+o,y+4*iu,"start"],[x-o,y+4*iu,"end"],[x+o*.6,y-o,"start"],[x+o*.6,y+o+h*.7,"start"],[x-o*.6,y-o,"end"],[x-o*.6,y+o+h*.7,"end"]].map(c=>({c,b:c[2]==="start"?{x0:c[0],x1:c[0]+w,y0:c[1]-10*iu,y1:c[1]+1*iu}:{x0:c[0]-w,x1:c[0],y0:c[1]-10*iu,y1:c[1]+1*iu}}));
+  let best=C.find(k=>!hit(k.b)); if(!best){ best=C[0]; let g0=gene(C[0].b); for(const k of C){ const g=gene(k.b); if(g<g0){ g0=g; best=k; } } }
+  boxes.push(best.b); const pos=best.c;
   t+=`<circle class="ipin" cx="${x}" cy="${y}" r="${4*iu}" style="stroke-width:${1.4*iu}px"/><text class="ipn" x="${pos[0]}" y="${pos[1]}" style="text-anchor:${pos[2]};font-size:${11*iu}px;stroke-width:${3*iu}px">${n}</text>`; }
- const fix=IFIX[S.snap]||{};
+ const fix=ifixS(S);
  for(const f of [...feats].sort((a,b)=>(S.hl.includes(b.n)-S.hl.includes(a.n))||b.a-a.a)){ let n=f.n in fix?fix[f.n]:iname(f.n,S.snap); if(!n||f.a<45000) continue; const ppl=PEOPLES.includes(f.n);
   const fs=(S.hl.includes(f.n)?12.5:10.5)*iu, w=n.length*fs*.56, [x,y]=f.c; let b=null;
-  for(const dy of [0,14*iu,-14*iu,28*iu]){ const c={x0:x-w/2,x1:x+w/2,y0:y+dy-fs,y1:y+dy+3}; if(!hit(c)){ b=c; b.y=y+dy; break; } } if(!b) continue; boxes.push(b);
-  t+=`<text class="ilbl${ppl?" ppl":""}${S.hl.includes(f.n)?" on":""}" x="${x}" y="${b.y}" style="font-size:${fs}px">${n}</text>`; }
+  for(const [dx,dy] of [[0,0],[0,14*iu],[0,-14*iu],[0,28*iu],[0,-28*iu],[w*.6,0],[-w*.6,0],[w*.6,14*iu],[-w*.6,14*iu],[w*.6,-14*iu],[-w*.6,-14*iu]]){ const c={x0:x+dx-w/2,x1:x+dx+w/2,y0:y+dy-fs,y1:y+dy+3}; if(!hit(c)){ b=c; b.y=y+dy; b.x=x+dx; break; } } if(!b) continue; boxes.push(b);
+  t+=`<text class="ilbl${ppl?" ppl":""}${S.hl.includes(f.n)?" on":""}" x="${b.x}" y="${b.y}" style="font-size:${fs}px">${n}</text>`; }
  introTop.innerHTML=t;
 }
 function introCard(){
  const S=SCENES[intro.i], used=[...new Set(S.ar.map(a=>a[0]))];
- panel.classList.remove("shut"); panel.scrollTop=0; panel.innerHTML=`<div class="introp"><div class="iplayer"><div class="row"><button class="btn" id="iprev" aria-label="Scène précédente">‹</button><button class="btn" id="ipause">${intro.paused?"▶ Reprendre":"⏸ Pause"}</button><button class="btn" id="inext" aria-label="Scène suivante">›</button><button class="btn pri" id="iskip">${intro.i===SCENES.length-1?"Commencer en l'an 1000 →":"Passer l'introduction →"}</button></div><div class="bar"><i id="ibar"></i></div></div><div class="ey">AVANT L'AN 1000 · ${intro.i+1}/${SCENES.length}</div><div class="idate">${S.d}</div><h3>${S.t}</h3><p>${S.x}</p>${S.k&&S.k.length?`<div class="ion"><div class="ionh">Sur la carte</div><dl>${S.k.map(([a,b,n])=>{ const f=n&&G3[S.snap].find(q=>q.n===n); return `<dt>${f?`<i style="background:${PAL[hash(n)%PAL.length]}${PEOPLES.includes(n)?";opacity:.45;border-style:dashed":""}"></i>`:""}${a}</dt><dd>${b}</dd>`; }).join("")}</dl></div>`:""}${(()=>{ if(S.blank) return ""; const cov=new Set((S.k||[]).map(q=>q[2]).filter(Boolean)), fix=IFIX[S.snap]||{}, seen=new Set(), L=[];
+ panel.classList.remove("shut"); panel.scrollTop=0; panel.innerHTML=`<div class="introp"><div class="iplayer"><div class="row"><button class="btn" id="iprev" aria-label="Scène précédente">‹</button><button class="btn" id="ipause">${intro.paused?"▶ Reprendre":"⏸ Pause"}</button><button class="btn" id="inext" aria-label="Scène suivante">›</button><button class="btn pri" id="iskip">${intro.i===SCENES.length-1?"Commencer en l'an 1000 →":"Passer l'introduction →"}</button></div><div class="bar"><i id="ibar"></i></div></div><div class="ey">AVANT L'AN 1000 · ${intro.i+1}/${SCENES.length}</div><div class="idate">${S.d}</div><h3>${S.t}</h3><p>${S.x}</p>${S.k&&S.k.length?`<div class="ion"><div class="ionh">Sur la carte</div><dl>${S.k.map(([a,b,n])=>{ const f=n&&G3[S.snap].find(q=>q.n===n); return `<dt>${f?`<i style="background:${PAL[hash(n)%PAL.length]}${PEOPLES.includes(n)?";opacity:.45;border-style:dashed":""}"></i>`:""}${a}</dt><dd>${b}</dd>`; }).join("")}</dl></div>`:""}${(()=>{ if(S.blank) return ""; const cov=new Set((S.k||[]).map(q=>q[2]).filter(Boolean)), fix=ifixS(S), seen=new Set(), L=[];
   for(const f of [...(S.vide?[]:G3[S.snap])].sort((a,b)=>b.a-a.a)){ if(f.a<45000||cov.has(f.n)) continue; const n=f.n in fix?fix[f.n]:iname(f.n,S.snap); if(!n||seen.has(n)) continue; seen.add(n);
-   L.push(`<dt><i style="background:${PAL[hash(f.n)%PAL.length]}${PEOPLES.includes(f.n)?";opacity:.45;border-style:dashed":""}"></i>${n}</dt>${typeof IDESC!=="undefined"&&IDESC[f.n]?`<dd>${IDESC[f.n]}</dd>`:""}`); }
+   L.push(`<dt><i style="background:${PAL[hash(f.n)%PAL.length]}${PEOPLES.includes(f.n)?";opacity:.45;border-style:dashed":""}"></i>${n}</dt>${idescS(S,f.n)?`<dd>${idescS(S,f.n)}</dd>`:""}`); }
   return L.length?`<details class="ion iall" open><summary class="ionh">Autres zones visibles (${L.length})</summary><dl>${L.join("")}</dl></details>`:""; })()}${used.length?`<div class="ileg">${used.map(u=>`<span><i style="background:${ARROW[u][1]}"></i>${ARROW[u][0]}</span>`).join("")}</div>`:""}<p class="ifilm">${atlasA("antiquite","▶ Voir le film « Le monde antique »","","btn")}</p><details class="isrc"><summary>Sources</summary><ul class="src">${srcLinks(S.src)}</ul></details><p class="note">Frontières indicatives (jeu historical-basemaps), certaines dénominations corrigées ou masquées lorsqu'elles sont anachroniques. Flèches schématiques.</p></div>`;
  $("#iprev").onclick=()=>introGo(Math.max(0,intro.i-1)); $("#inext").onclick=()=>introGo(intro.i+1); $("#iskip").onclick=introEnd;
  $("#ipause").onclick=()=>{ intro.paused=!intro.paused; introGo(intro.i,true); };
@@ -4582,7 +4619,7 @@ function introStart(){
 function introEnd(){
  if(!intro) return; cancelAnimationFrame(intro.raf); cancelAnimationFrame(intro.craf); if(k!==1){ k=1;tx=0;ty=0;applyT(); } intro=null; introG.innerHTML=""; introTop.innerHTML=""; document.body.classList.remove("intro"); SIG.panel=null; if(innerWidth<=820) panel.classList.add("shut");
  try{ localStorage.setItem(CFG.key+"-intro-vue","1"); }catch(e){}
- year=Y0; prevYear=Y0; drawOverlays(true); setYear(Y0);
+ year=Y0; prevYear=Y0; drawOverlays(true); setYear(Y0); if(typeof ybPlace==="function") ybPlace(); /* rend à la grande date sa taille normale */
 }
 $("#resume").onclick=introStart;
 document.addEventListener("keydown",e=>{ if(!intro) return; if(e.key==="ArrowRight"){ e.stopImmediatePropagation(); introGo(intro.i+1); } else if(e.key==="ArrowLeft"){ e.stopImmediatePropagation(); introGo(Math.max(0,intro.i-1)); } else if(e.key==="Escape") introEnd(); },true);
@@ -4639,7 +4676,8 @@ const pad=(b,f)=>{ const w=b.w??b.width, h=b.h??b.height; return {x:b.x-w*(f-1)/
  /* halo côtier : contour allégé (points espacés d'au moins 4 px, îlots écartés), 3 traits */
  const mlS=ml.split("M").filter(Boolean).map(r=>{ const p=r.replace(/Z/g,"").split("L").map(s=>s.split(",").map(Number)); if(p.length<10) return ""; const o=[p[0]]; let l=p[0];
   for(const q of p) if(Math.hypot(q[0]-l[0],q[1]-l[1])>=4){ o.push(q); l=q; } return o.length>3?"M"+o.map(q=>q.join(",")).join("L")+"Z":""; }).join("");
- [[27,.13],[14,.2],[5,.34]].forEach(([w,o])=>h+=`<path d="${mlS}" class="wline" style="stroke-width:${w};opacity:${o}"/>`);
+ /* 3/12/2026 : halo élargi (bleu soutenu au ras des côtes, qui s'éclaircit vers le large) ; les deux traits larges (wx) sont masqués en mode sombre */
+ [[70,.07],[44,.1],[26,.14],[13,.2],[5,.34]].forEach(([w,o])=>h+=`<path d="${mlS}" class="wline${w>30?" wx":""}" style="stroke-width:${w};opacity:${o}"/>`);
  h+=`<path d="${G2.grat}" class="grat"/>`;
  const og=document.createElementNS("http://www.w3.org/2000/svg","g"); og.id="olbls"; og.innerHTML=G2.ocean.map(o=>`<text class="olbl" transform="translate(${o.x},${o.y}) rotate(${o.a})">${o.n}</text>`).join(""); world.insertBefore(og,world.firstChild);
  h+=`<path d="${ml}" class="landshadow"/>`;
@@ -4735,6 +4773,21 @@ function showEvent(v,auto){
  if($("#evx")) $("#evx").onclick=hideEvent;
  if($("#evgo")) $("#evgo").onclick=()=>{ const ce=curEvent; hideEvent(); waiting=null; loop.t=null; if(!playing) start(ce); };
  if(!film&&opt("optZoom")){ const hits=cur.feats.filter(o=>o.r&&o.r.ref&&evPred(v)(o)).map(o=>o.p); let b=bboxOf(hits);
+  /* cartes à configuration evCentre : pas de zoom sur le territoire ou la ville, la carte se centre sur le lieu de l'événement
+     (ou le centre du territoire) dans la zone libre, à l'échelle courante */
+  if(CFG.evCentre){ const c=v.at||(b&&[b.x+b.w/2,b.y+b.h/2]); if(!c) return; const ev0=v;
+   /* le lieu doit être dans la zone libre (entre l'année et le carton, hors des bords) : sinon la carte glisse juste assez pour l'y amener.
+      Calcul différé : le carton n'a sa taille et sa place définitives qu'après sa mise en page. */
+   setTimeout(()=>{ if(curEvent!==ev0) return;
+    const wr=$("#mapwrap").getBoundingClientRect(), vb=svg.parentNode.getBoundingClientRect(), s0=Math.min(vb.width/GEO.W,vb.height/GEO.H); if(!s0) return;
+    const cr=card.hidden?null:card.getBoundingClientRect(), top=Math.max(wr.top,$("#yearbig").getBoundingClientRect().bottom)+40;
+    const bot=(cr&&cr.width&&cr.top>top+80?cr.top:wr.bottom)-40, x0=wr.left+60, x1=wr.right-60;
+    /* position à l'écran calculée depuis la caméra (k, tx, ty) et non depuis le SVG, qui peut être en plein vol */
+    const a=s0*k, sx=vb.left+(vb.width-GEO.W*s0)/2+s0*tx+c[0]*a, sy=vb.top+(vb.height-GEO.H*s0)/2+s0*ty+c[1]*a;
+    const dx=sx<x0?x0-sx+40:sx>x1?x1-sx-40:0, dy=sy<top?top-sy+30:sy>bot?bot-sy-30:0;
+    if(!dx&&!dy) return; if(!camBack) camBack={k,tx,ty};
+    const kk=Math.max(1,k), w=GEO.W/(kk*1.15), h=GEO.H/(kk*1.15), cx=(GEO.W/2-tx)/k-dx/a, cy=(GEO.H/2-ty)/k-dy/a;
+    flyTo({x:cx-w/2,y:cy-h/2,w,h},800,0,true); },150); return; }
   if(!b&&v.at) b={x:v.at[0]-60,y:v.at[1]-60,w:120,h:120};
   if(b&&b.w<GEO.W*.4&&b.h<GEO.H*.4){ if(!camBack) camBack={k,tx,ty};
    /* le carton occupe le bas de la carte : on cadre le lieu dans la partie restée libre au-dessus, pour qu'il ne soit pas caché */
@@ -5334,9 +5387,12 @@ function uxTourDraw(){ if(!uxTour) return; const t=TOURS[uxTour.ti], i=uxTour.i,
 /* lieux cités dans l'événement ou l'étape en cours : toujours affichés, quel que soit le zoom */
 var uxFtxt="", uxFset=new Set(), uxFdrawn="", uxTNk="", uxTNs=new Set();
 function uxTourNames(){ try{ if(!uxTour) return new Set(); const key=uxTour.ti+"_"+uxTour.i+(uxTour.all?"a":""); if(key===uxTNk) return uxTNs; uxTNk=key; uxTNs=new Set(); const nn=x=>norm(x.split(/\s*[\/(,]/)[0]).o.trim(); const N=new Set(); TOURS[uxTour.ti].steps.slice(0,uxTour.i+1).forEach(q=>{ N.add(nn(q.place)); (q.mv||[]).forEach(m=>{ N.add(nn(m[0])); if(m[3]) N.add(nn(m[3])); }); }); for(const p of PL) if(N.has(nn(p.n))) uxTNs.add(p.n); return uxTNs; }catch(e){ return new Set(); } }
+var uxFtit=new Set();
 function uxForced(){ try{ let t=""; if(curEvent) t+=curEvent.t+" "+curEvent.x; if(uxTour){ const q=TOURS[uxTour.ti].steps[uxTour.i]; t+=" "+q.t+" "+q.x; }
   if(t===uxFtxt) return uxFset; uxFtxt=t; uxFset=new Set(); if(!t) return uxFset; const T=" "+norm(t).o.replace(/[^a-z0-9]+/g," ")+" ";
-  for(const p of PL){ const n=norm(p.n.split(/\s*[\/(]/)[0]).o.replace(/[^a-z0-9]+/g," ").trim(); if(n.length>2&&T.includes(" "+n+" ")) uxFset.add(p.n); }
+  /* uxFtit : lieux nommés dans le titre de l'événement, prioritaires quand deux lieux cités se chevauchent */
+  const TT=" "+norm(curEvent?curEvent.t:"").o.replace(/[^a-z0-9]+/g," ")+" "; uxFtit=new Set();
+  for(const p of PL){ const n=norm(p.n.split(/\s*[\/(]/)[0]).o.replace(/[^a-z0-9]+/g," ").trim(); if(n.length>2&&T.includes(" "+n+" ")){ uxFset.add(p.n); if(TT.includes(" "+n+" ")) uxFtit.add(p.n); } }
   return uxFset; }catch(e){ return new Set(); } }
 setInterval(()=>{ if(uxTour&&Math.abs(k-trK)>.01*k) uxTourDraw(); const sig=[...uxForced()].join("|")+"#"+(uxTour?uxTour.ti+"_"+uxTour.i+(uxTour.all?"a":""):""); if(sig!==uxFdrawn){ uxFdrawn=sig; if(!trans) drawOverlays(); } },400);
 /* ===== suivi : la vue s'adapte au territoire suivi ===== */
@@ -5490,6 +5546,8 @@ function setMode(m){
   const fm=document.querySelector('input[name="fillmode"]:checked'); if(modeReady&&fm&&(fm.value==="rel"||fm.value==="lang")){ const p=document.querySelector('input[name="fillmode"][value="pol"]'); p.checked=true; if(p.onchange) p.onchange(); }
   $("#optProd").checked=false; if(cmp) uxCmpClose(); CHG.hidden=true; chgG.innerHTML=""; THP.hidden=true;
   toastG.querySelectorAll(".toast").forEach(t=>{ if(!(t.dataset.k||"").startsWith("era")) t.remove(); }); }
+ /* pendant l'introduction « Avant l'an 1000 », le panneau et la carte restent ceux du film : la carte principale est redessinée à sa fin */
+ if(modeReady&&document.body.classList.contains("intro")){ drawTicks(); return; }
  if(modeReady){ drawTicks(); drawOverlays(true); renderNow(); if(!card.hidden&&curEvent) placeCard(card,curEvent); }
 }
 MSW.addEventListener("click",e=>{ const b=e.target.closest("button[data-mode]"); if(b&&b.dataset.mode!==MODE) setMode(b.dataset.mode); });
@@ -5868,10 +5926,11 @@ toastG.addEventListener("click",e=>{ const t=e.target.closest('.toast[data-k^="e
   addEventListener("resize",()=>requestAnimationFrame(loge)); }
 /* ---------- fondu au bord du cadre géographique (décision du 30/11/2026) ----------
    Sur écran large, la carte s'arrêtait net au bord du cadre : quatre bandes en dégradé, de la couleur de la mer vers la transparence,
-   posées sous les noms, fondent les terres dans le fond de la page. */
+   posées sous les noms, fondent les terres dans le fond de la page.
+   3/12/2026 : bande réduite de moitié (7 % → 3,5 %) et plus transparente, les pays des bords paraissaient flous. */
 { const g=document.createElementNS(NS,"g"); g.id="m2fade"; g.setAttribute("pointer-events","none"); g.setAttribute("aria-hidden","true");
-  const W=GEO.W, H=GEO.H, b=Math.round(Math.min(W,H)*.07), st=(o)=>`<stop offset="${o[0]}" style="stop-color:var(--sea);stop-opacity:${o[1]}"/>`;
-  const gr=(id,x1,y1,x2,y2)=>`<linearGradient id="${id}" x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}">${st([0,1])}${st([.35,.75])}${st([1,0])}</linearGradient>`;
+  const W=GEO.W, H=GEO.H, b=Math.round(Math.min(W,H)*.035), st=(o)=>`<stop offset="${o[0]}" style="stop-color:var(--sea);stop-opacity:${o[1]}"/>`;
+  const gr=(id,x1,y1,x2,y2)=>`<linearGradient id="${id}" x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}">${st([0,1])}${st([.4,.45])}${st([1,0])}</linearGradient>`;
   g.innerHTML=`<defs>${gr("m2fl",0,0,1,0)}${gr("m2fr",1,0,0,0)}${gr("m2ft",0,0,0,1)}${gr("m2fb",0,1,0,0)}</defs>`+
    `<rect x="-2" y="-2" width="${b+2}" height="${H+4}" fill="url(#m2fl)"/><rect x="${W-b}" y="-2" width="${b+2}" height="${H+4}" fill="url(#m2fr)"/>`+
    `<rect x="-2" y="-2" width="${W+4}" height="${b+2}" fill="url(#m2ft)"/><rect x="-2" y="${H-b}" width="${W+4}" height="${b+2}" fill="url(#m2fb)"/>`+
@@ -5908,7 +5967,15 @@ function eraFit(){ const yb=$("#yearbig"), sm=yb&&yb.querySelector("small"); if(
  for(const e of [r,m]) if(e&&e.offsetParent){ const q=e.getBoundingClientRect(); if(q.left>cx&&q.bottom>a.top-4) { place=Math.min(place,q.left-cx-10); break; } }
  if(place<Infinity&&sm.getBoundingClientRect().width>2*place) sm.style.maxWidth=Math.max(80,Math.floor(2*place))+"px"; }
 { const sm=document.querySelector("#yearbig small"); if(sm) new MutationObserver(()=>requestAnimationFrame(eraFit)).observe(sm,{childList:true,subtree:true,characterData:true}); }
-function ybPlace(){ eraFit(); const yb=$("#yearbig"); if(!yb) return; yb.classList.remove("yb-cache"); if(!document.body.classList.contains("intro")) return;
+/* introduction : la date tient sur une ligne, réduite si besoin à l'espace libre entre le menu et la recherche (éléments à la même hauteur) ;
+   deux lignes seulement en dernier recours, sans couper « av. J.-C. » (relecture du 3 décembre 2026) */
+function ybFit(yb){ yb.style.fontSize=""; yb.style.whiteSpace=""; yb.style.maxWidth=""; if(!document.body.classList.contains("intro")) return;
+ const w=document.createTreeWalker(yb,NodeFilter.SHOW_TEXT); let n; while((n=w.nextNode())){ if(n.parentNode.closest("small")) continue; const t=n.nodeValue.replace(/J\.-C\./g,"J.\u2011C.").replace(/\b(av|apr)\. /g,"$1.\u00a0").replace(/ (–|-) /g,"\u00a0$1 "); if(t!==n.nodeValue) n.nodeValue=t; }
+ yb.style.whiteSpace="nowrap"; yb.style.maxWidth="none"; const a=yb.getBoundingClientRect(); if(!a.width) return; const cx=(a.left+a.right)/2; let place=(innerWidth/2)-12;
+ for(const e of [document.querySelector(".ak-brand"),document.querySelector("header.top .search"),document.querySelector(".modesw")]){ if(!e||!e.offsetParent) continue; const q=e.getBoundingClientRect(); if(q.bottom<=a.top||q.top>=a.bottom) continue; place=Math.min(place,q.right<cx?cx-q.right-14:q.left>cx?q.left-cx-14:place); }
+ const dispo=2*place, fs=parseFloat(getComputedStyle(yb).fontSize), lg=Math.max(...[...yb.childNodes].filter(c=>!(c.tagName==="SMALL")).map(c=>{ const r=document.createRange(); r.selectNodeContents(c); return r.getBoundingClientRect().width; }),1);
+ if(lg>dispo){ const nf=fs*dispo/lg; if(nf>=20) yb.style.fontSize=nf.toFixed(1)+"px"; else { yb.style.fontSize="20px"; yb.style.whiteSpace="normal"; yb.style.maxWidth=Math.floor(dispo)+"px"; } } }
+function ybPlace(){ eraFit(); const yb=$("#yearbig"); if(!yb) return; yb.classList.remove("yb-cache"); if(!document.body.classList.contains("intro")){ ybFit(yb); return; } ybFit(yb);
  requestAnimationFrame(()=>{ const a=yb.getBoundingClientRect(); if(!a.width) return;
   const touche=e=>{ if(!e||!e.offsetParent) return false; const q=e.getBoundingClientRect(); return !(q.right<=a.left||q.left>=a.right||q.bottom<=a.top||q.top>=a.bottom); };
   if(touche(document.querySelector(".ak-brand"))||touche(document.querySelector("header.top .search"))||touche(document.querySelector(".modesw"))) yb.classList.add("yb-cache"); }); }

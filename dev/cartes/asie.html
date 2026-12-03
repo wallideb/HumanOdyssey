@@ -161,6 +161,10 @@
 [data-ak-tip]:focus-visible::after{opacity:1;visibility:visible;transition-delay:0s}
 [data-ak-tip]:is(:hover,:focus-visible)::after{transform:translate(-50%,0)}
 [data-ak-tip-pos="right"]:is(:hover,:focus-visible)::after{transform:translate(0,50%)}
+/* bulle alignée sur le bord droit du bouton (bouton collé au bord droit d'un carton ou de l'écran : la bulle centrée serait coupée) */
+[data-ak-tip-pos="top-end"]::after,[data-ak-tip-pos="bottom-end"]::after{left:auto;right:0;transform:translate(0,3px)}
+[data-ak-tip-pos="bottom-end"]::after{bottom:auto;top:calc(100% + 8px);transform:translate(0,-3px)}
+[data-ak-tip-pos$="-end"]:is(:hover,:focus-visible)::after{transform:none}
 
 /* Horloge */
 .ak-clock{position:relative;display:inline-flex;flex-direction:column;align-items:center;gap:4px;text-align:center;color:var(--ak-ink);pointer-events:none}
@@ -821,7 +825,7 @@ a.atl:hover{background:var(--chip)}.atl.ici{color:var(--muted)}
 :root{
  --ink:var(--ak-ink); --muted:var(--ak-muted); --panel:var(--ak-panel); --rule:var(--ak-line); --gold:var(--ak-gold); --chip:var(--ak-chip);
  --btn:var(--ak-pri); --btn-ink:var(--ak-on-pri); --f-display:var(--ak-f-display); --f-body:var(--ak-f-body); --f-mono:var(--ak-f-mono);
- --sea:#c5d6d6; --sea2:#a3bfc3; --land:#ebe5d6; --land-line:#bdb29b; --halo:rgba(251,250,246,.88); --hatchbg:#f1ece0;
+ --sea:#dce9f2; --sea2:#eef4f8; --sealine:#1f5f8f; --land:#ebe5d6; --land-line:#bdb29b; --halo:rgba(251,250,246,.88); --hatchbg:#f1ece0;
  --m2-it:66px; --m2-il:70px; --m2-ir:12px; --m2-ib:150px; --m2-fb:132px; --m2-blur:blur(14px) saturate(1.2);
  --m2-solid:color-mix(in srgb,var(--ak-panel) 94%,transparent); --m2-veil:color-mix(in srgb,var(--sea) 86%,transparent); --m2-relief-o:.62;
 }
@@ -1343,6 +1347,13 @@ body.intro .yearbig.yb-cache{visibility:hidden}
    menu et la recherche (« Human Odyssey » est plus long que l'ancien « Atlas » ; la carte reste nommée dans le panneau) */
 @media (min-width:821px) and (max-width:1180px){ header.top .ak-brand small{display:none} }
 
+/* introduction « Avant l'an 1000 » : pas de cadres « agrandir » des encarts sur la carte du film (relecture du 3 décembre 2026) */
+body.intro #insetsG{display:none}
+
+/* halo côtier élargi réservé au mode clair (3/12/2026) */
+:root[data-theme="dark"] .wline.wx{display:none}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .wline.wx{display:none}}
+
 </style>
 
 <div class="app">
@@ -1547,6 +1558,8 @@ function atlasGo(cle,hash){
  if(!window.ATLAS_SAME_TAB){window.open(u,"_blank","noopener");return}
  let memePage=false;try{memePage=new URL(u,location.href).href.split("#")[0]===location.href.split("#")[0]}catch(e){}
  if(memePage){location.href=u;return}
+ /* une page peut mettre en scène le départ (accueil : plongée vers le continent) ; elle appelle partir() à la fin */
+ if(typeof window.atlasPlongee==="function"&&window.atlasPlongee(cle,()=>{location.href=u}))return;
  let v=document.querySelector(".ak-veil");
  if(!v){v=document.createElement("div");v.className="ak-veil";document.body.appendChild(v);v.offsetWidth}
  v.classList.add("is-on");
@@ -2879,7 +2892,7 @@ const DETAIL={
 [1024,0,"e","Premier papier-monnaie d'État","Les Song émettent des billets (jiaozi) au Sichuan.",104.07,30.67],
 [1088,0,"e","Shen Kuo décrit la boussole","Ses « Notes du ruisseau des rêves » mentionnent l'aiguille aimantée.",119.45,32.2],
 [1130,1200,"p","Zhu Xi et le néoconfucianisme","Sa synthèse devient l'orthodoxie des examens jusqu'en 1905.",118.0,27.7],
-[1215,0,"q","Les Mongols prennent Zhongdu (Pékin)","",116.4,39.9,150],
+[1215,0,"q","Les Mongols prennent Zhongdu (Pékin)","Zhongdu, capitale des Jin, tombe le 1er juin 1215 devant les troupes de Gengis Khan, menées par des généraux khitans ralliés.",116.4,39.9,150],
 [1253,0,"q","Kubilai conquiert le royaume de Dali","Le Yunnan entre durablement dans l'espace chinois.",100.2,25.6],
 [1275,1292,"e","Marco Polo en Chine","Le Vénitien décrit la cour de Kubilai et les villes du Sud.",120.15,30.25],
 [1351,1368,"c","Révolte des Turbans rouges","Rébellion millénariste contre les Yuan.",117.0,33.0,400],
@@ -2894,7 +2907,7 @@ const DETAIL={
 [1856,1877,"c","Révoltes musulmanes","Au Yunnan (Panthay) et dans le Nord-Ouest (Dungan).",103.8,36.0,600],
 [1861,1895,"e","Mouvement d'auto-renforcement","Arsenaux, chantiers navals, premières usines.",121.47,31.23],
 [1898,0,"p","Réforme des Cent Jours","Tentative de réforme écrasée par l'impératrice douairière Cixi.",116.4,39.9],
-[1905,0,"p","Fin des examens impériaux","",116.4,39.9],
+[1905,0,"p","Fin des examens impériaux","Un décret impérial du 2 septembre 1905 supprime les examens, à la demande de réformateurs de la cour après la révolte des Boxers.",116.4,39.9],
 [1916,1928,"c","Ère des seigneurs de la guerre","Après la mort de Yuan Shikai, la Chine se fragmente.",114.0,35.0,700],
 [1921,0,"f","Fondation du Parti communiste chinois","À Shanghai.",121.47,31.23],
 [1926,1928,"q","Expédition du Nord","Tchang Kaï-chek unifie le pays sous le Kuomintang.",114.3,30.59,500],
@@ -2902,39 +2915,39 @@ const DETAIL={
 [1946,1949,"c","Guerre civile","Victoire des communistes sur les nationalistes.",117.0,34.0,800],
 [1958,1962,"e","Grand Bond en avant","Collectivisation forcée et famine (de 20 à 30 millions de morts selon certaines estimations).",113.6,34.75],
 [2001,0,"e","Entrée dans l'OMC","La Chine devient « l'atelier du monde ».",116.4,39.9],
-[2008,0,"p","Jeux olympiques de Pékin","",116.4,39.9],
+[2008,0,"p","Jeux olympiques de Pékin","Les Jeux se tiennent du 8 au 24 août 2008 à Pékin et dans six autres villes chinoises ; 11 028 athlètes de 204 pays y participent.",116.4,39.9],
 [2017,2022,"p","Répression au Xinjiang","Internement d'Ouïghours et d'autres musulmans dans des camps (jusqu'à 1,8 million de personnes selon des estimations de 2020). Pékin parle de centres de formation professionnelle destinés à la lutte contre l'extrémisme ; en août 2022, le Haut-Commissariat des Nations unies aux droits de l'homme estime que ces détentions arbitraires peuvent constituer des crimes contre l'humanité, conclusions que la Chine rejette.",87.6,43.8]]},
 "Taiwan":{lks:["taiwan","taiwan_ab","tungning"],w:"Histoire de Taïwan",ev:[
 [1624,0,"f","Fort Zeelandia","La VOC s'installe à Tainan ; les Espagnols au nord (1626–1642).",120.16,23.0],
 [1662,0,"q","Royaume des Zheng","Koxinga chasse les Néerlandais du sud de l'île en 1662 ; ils quittent Keelung en 1668.",120.2,23.0],
-[1683,0,"q","Annexion par les Qing","",120.2,23.0],
+[1683,0,"q","Annexion par les Qing","En juin 1683, une force qing commandée par Shi Lang débarque aux Pescadores ; les Zheng, dirigés par Zheng Keshuang, se rendent aux Qing.",120.2,23.0],
 [1885,0,"p","Province chinoise","Taïwan devient une province à part entière de l'empire Qing (décision de 1885, province constituée en 1887).",121.56,25.04],
 [1895,0,"q","Colonie japonaise","Traité de Shimonoseki ; résistance de la république de Formose.",121.56,25.04],
 [1930,0,"c","Révolte de Wushe","Soulèvement autochtone seediq écrasé par le Japon.",121.15,24.03,40],
 [1947,0,"c","Incident du 28 février","Répression sanglante par le Kuomintang.",121.56,25.04,80],
 [1949,0,"p","Repli du gouvernement nationaliste","Loi martiale jusqu'en 1987.",121.56,25.04],
-[1996,0,"p","Première élection présidentielle directe","",121.56,25.04]]},
+[1996,0,"p","Première élection présidentielle directe","Le 23 mars 1996, Lee Teng-hui est réélu avec 54 % des voix lors de la première élection présidentielle au suffrage universel direct de Taïwan.",121.56,25.04]]},
 "Japan":{lks:["japan","ainu"],w:"Histoire du Japon",ev:[
 [1008,0,"p","Le Dit du Genji","Roman de Murasaki Shikibu, sommet de la culture de cour de Heian.",135.77,35.01],
 [1180,1185,"c","Guerre de Genpei","Les Minamoto l'emportent sur les Taira (Dan-no-ura, 1185).",130.96,33.96,300],
 [1274,0,"c","Première invasion mongole","Débarquement à Hakata, repoussé.",130.4,33.6,60],
 [1333,1336,"p","Restauration de Kenmu","L'empereur Go-Daigo renverse Kamakura, puis Ashikaga Takauji le chasse.",135.77,35.01],
-[1404,0,"e","Commerce officiel avec les Ming","",135.77,35.01],
+[1404,0,"e","Commerce officiel avec les Ming","En 1401, Yoshimitsu accepte une relation tributaire avec les Ming ; en 1402 ou 1404, il reçoit le titre de « roi du Japon » et conclut un accord commercial sino-japonais qui dure plus d'un siècle.",135.77,35.01],
 [1549,0,"p","François Xavier à Kagoshima","Début des missions chrétiennes.",130.55,31.6],
 [1575,0,"c","Bataille de Nagashino","Les arquebusiers d'Oda Nobunaga brisent la cavalerie Takeda.",137.6,34.92,40],
 [1600,0,"c","Bataille de Sekigahara","Victoire de Tokugawa Ieyasu.",136.46,35.37,40],
 [1637,1638,"c","Révolte de Shimabara","Révolte paysanne et chrétienne écrasée.",130.25,32.62,40],
-[1669,0,"c","Révolte aïnoue de Shakushain","",142.4,42.5,150],
+[1669,0,"c","Révolte aïnoue de Shakushain","Contre le monopole commercial du clan Matsumae, le chef aïnou Shakushain soulève Hokkaido en 1669 ; vaincu à la fin de l'année, il est tué.",142.4,42.5,150],
 [1868,1869,"c","Guerre de Boshin","Les partisans de l'empereur battent le shogunat.",140.1,37.5,400],
 [1872,0,"e","Premier chemin de fer","Tokyo–Yokohama.",139.77,35.68],
-[1889,0,"p","Constitution de Meiji","",139.77,35.68],
+[1889,0,"p","Constitution de Meiji","L'empereur Meiji promulgue la Constitution le 11 février 1889 ; elle entre en vigueur le 29 novembre 1890 et fait de l'empereur le chef de l'État.",139.77,35.68],
 [1923,0,"p","Séisme du Kantō","Plus de 100 000 morts à Tokyo et Yokohama.",139.6,35.4],
 [1964,0,"e","Jeux olympiques de Tokyo et Shinkansen","Symboles du « miracle économique ».",139.77,35.68],
 [1990,2000,"e","Éclatement de la bulle","Une « décennie perdue » de stagnation.",139.77,35.68],
 [2011,0,"p","Séisme, tsunami et accident de Fukushima","Environ 18 000 morts et disparus.",141.03,37.42]]},
 "South Korea":{lks:["korea","goryeo","joseon","korean_emp","chosen"],w:"Histoire de la Corée",ev:[
 [993,1019,"c","Guerres contre les Khitan","Goryeo résiste aux Liao (victoire de Gwiju, 1019).",125.3,40.0,200],
-[1170,1270,"p","Régime militaire de Goryeo","",126.56,37.97],
+[1170,1270,"p","Régime militaire de Goryeo","Un coup d'État militaire le 11 octobre 1170 ouvre un siècle de pouvoir militaire, dont la dictature de la famille Choe (1196-1258) ; le régime s'achève en 1270.",126.56,37.97],
 [1231,1259,"c","Invasions mongoles","La cour se réfugie sur l'île de Ganghwa.",126.49,37.75,300],
 [1251,0,"e","Tripitaka Koreana","Achèvement des 81 000 planches gravées du canon bouddhique.",128.1,35.8],
 [1377,0,"e","Le Jikji","Plus ancien livre conservé imprimé en caractères métalliques mobiles.",127.49,36.64],
@@ -2945,12 +2958,12 @@ const DETAIL={
 [1945,0,"p","Libération et division","Le 38e parallèle sépare les zones soviétique et américaine.",126.98,37.57],
 [1980,0,"c","Soulèvement de Gwangju","Réprimé par l'armée.",126.85,35.16,30],
 [1987,0,"p","Démocratisation","Élection présidentielle directe.",126.98,37.57],
-[1988,0,"e","Jeux olympiques de Séoul","",126.98,37.57]]},
+[1988,0,"e","Jeux olympiques de Séoul","Les Jeux se tiennent à Séoul du 17 septembre au 2 octobre 1988 ; 159 nations y participent.",126.98,37.57]]},
 "North Korea":{lks:["korea_n"],w:"Histoire de la Corée du Nord",ev:[
 [1948,0,"f","République populaire démocratique de Corée","Kim Il-sung au pouvoir.",125.75,39.02],
 [1994,0,"p","Mort de Kim Il-sung","Kim Jong-il lui succède ; famine meurtrière (1994–1998).",125.75,39.02],
-[2006,0,"p","Premier essai nucléaire","",129.08,41.28],
-[2011,0,"p","Kim Jong-un au pouvoir","",125.75,39.02]]},
+[2006,0,"p","Premier essai nucléaire","Le 9 octobre 2006, la Corée du Nord réalise son premier essai nucléaire souterrain près de Punggye-ri ; le 14 octobre, l'ONU adopte la résolution 1718.",129.08,41.28],
+[2011,0,"p","Kim Jong-un au pouvoir","Kim Jong-il meurt le 17 décembre 2011 ; le 30 décembre, Kim Jong-un est nommé commandant suprême de l'armée populaire et reprend ses autres fonctions.",125.75,39.02]]},
 "Mongolia":{lks:["mongolia","mongols_t","mongolia_n","oirat"],w:"Histoire de la Mongolie",ev:[
 [1235,0,"f","Karakorum, capitale","Ögedei fait bâtir la capitale impériale.",102.83,47.2],
 [1578,0,"p","Le titre de dalaï-lama","Altan Khan se convertit au bouddhisme tibétain, qui se répand chez les Mongols ; le titre de dalaï-lama est conféré à Sonam Gyatso.",111.0,40.8],
@@ -2959,7 +2972,7 @@ const DETAIL={
 [1921,0,"c","Révolution mongole","Avec l'Armée rouge, Sükhbaatar chasse les troupes chinoises et russes blanches.",106.9,47.92,200],
 [1937,1939,"c","Grandes purges","Des dizaines de milliers de victimes, dont de nombreux moines.",106.9,47.92,300],
 [1939,0,"c","Bataille de Khalkhin Gol","Les Soviétiques et les Mongols battent l'armée japonaise.",118.6,47.7,60],
-[1990,0,"p","Révolution démocratique","",106.9,47.92]]},
+[1990,0,"p","Révolution démocratique","De décembre 1989 à mars 1990, des manifestations aboutissent à la démission du Politburo le 9 mars et à la fin du parti unique ; élections pluralistes en juillet 1990.",106.9,47.92]]},
 "India":{lks:["raj","mughal","maratha","delhi","rajputs","chola","chalukya","pala","sena","pratihara","vijayanagara","deccan_s","sikh"],w:"Histoire de l'Inde",ev:[
 [1010,0,"f","Temple de Brihadishvara","Achevé à Thanjavur sous le roi chola Rajaraja Ier.",79.13,10.78],
 [1193,0,"c","Destruction de Nalanda","L'université bouddhiste est détruite lors des conquêtes turco-afghanes (attribution à Bakhtiyar Khalji débattue).",85.44,25.14,50],
@@ -2968,7 +2981,7 @@ const DETAIL={
 [1510,0,"q","Goa portugaise","Afonso de Albuquerque prend Goa.",73.83,15.5],
 [1576,0,"c","Bataille de Haldighati","Rana Pratap de Mewar face à l'armée d'Akbar.",73.69,24.89,40],
 [1600,0,"f","Charte de la Compagnie des Indes","Comptoirs à Surat (entre 1608 et 1619), Madras (1639), Bombay (1668), Calcutta (1690).",72.83,21.17],
-[1632,1653,"e","Construction du Taj Mahal","",78.04,27.17],
+[1632,1653,"e","Construction du Taj Mahal","Shah Jahan fait bâtir le mausolée de son épouse Mumtaz Mahal, morte en 1631 : travaux commencés en 1632, mausolée achevé en 1648, ensemble vers 1653.",78.04,27.17],
 [1674,0,"f","Couronnement de Shivaji","Naissance du royaume marathe.",73.44,18.23],
 [1761,0,"c","Troisième bataille de Panipat","Victoire afghane sur les Marathes.",76.97,29.39,40],
 [1770,0,"p","Famine du Bengale","Des millions de morts sous l'administration de la Compagnie.",88.36,22.57],
@@ -2977,353 +2990,353 @@ const DETAIL={
 [1905,0,"p","Partition du Bengale","Annulée en 1911 face à la protestation nationaliste.",88.36,22.57],
 [1919,0,"c","Massacre d'Amritsar","Les troupes britanniques tirent sur une foule désarmée.",74.88,31.62,10],
 [1943,0,"p","Famine du Bengale","Entre 2 et 3 millions de morts selon les estimations (fourchette de 0,8 à 3,8 millions).",88.36,22.57],
-[1948,0,"p","Assassinat de Gandhi","",77.21,28.61],
+[1948,0,"p","Assassinat de Gandhi","Le 30 janvier 1948, Gandhi est abattu à bout portant à Birla House, à New Delhi, par Nathuram Godse, nationaliste hindou.",77.21,28.61],
 [1961,0,"q","Annexion de Goa","Fin de l'Inde portugaise.",73.83,15.5],
 [1962,0,"c","Guerre sino-indienne","Défaite indienne dans l'Himalaya.",92.5,27.6,200],
-[1991,0,"e","Libéralisation économique","",77.21,28.61]]},
+[1991,0,"e","Libéralisation économique","Après une crise de la balance des paiements, le gouvernement de Narasimha Rao, avec Manmohan Singh aux Finances, supprime la plupart des licences industrielles et ouvre l'économie.",77.21,28.61]]},
 "Pakistan":{lks:["pakistan","sindh","soomra","durrani","ghaznavid","ghurid"],w:"Histoire du Pakistan",ev:[
 [1186,0,"q","Les Ghurides prennent Lahore","Fin des Ghaznévides (1186-1187).",74.35,31.55],
-[1799,0,"q","Ranjit Singh à Lahore","",74.35,31.55],
-[1843,0,"q","Conquête britannique du Sind","",68.37,25.39],
+[1799,0,"q","Ranjit Singh à Lahore","En 1799, Ranjit Singh prend Lahore au triumvirat sikh qui la gouvernait depuis 1765 ; c'est sa première grande conquête.",74.35,31.55],
+[1843,0,"q","Conquête britannique du Sind","Le 17 février 1843, Charles James Napier bat l'armée talpur à Miani ; avec Hyderabad le 24 mars, c'est la première possession territoriale britannique dans l'actuel Pakistan.",68.37,25.39],
 [1940,0,"p","Résolution de Lahore","La Ligue musulmane réclame des États pour les musulmans.",74.35,31.55],
-[1947,1948,"c","Première guerre du Cachemire","",74.8,34.08,200],
-[1958,0,"p","Coup d'État d'Ayub Khan","",73.05,33.68],
+[1947,1949,"c","Première guerre du Cachemire","La guerre commence le 22 octobre 1947 avec l'entrée de combattants venus du Pakistan au Cachemire ; le cessez-le-feu de l'ONU entre en vigueur le 1er janvier 1949.",74.8,34.08,200],
+[1958,0,"p","Coup d'État d'Ayub Khan","Le 27 octobre 1958, le général Ayub Khan évince le président Iskander Mirza, qui avait proclamé la loi martiale le 7 octobre ; Mirza part en exil à Londres.",73.05,33.68],
 [1977,1988,"p","Dictature de Zia ul-Haq","Islamisation des lois.",73.05,33.68],
-[1998,0,"p","Essais nucléaires","",64.0,28.8],
-[2007,0,"p","Assassinat de Benazir Bhutto","",73.05,33.6]]},
+[1998,0,"p","Essais nucléaires","Le 28 mai 1998, le Pakistan effectue six essais nucléaires (Chagai-I), suivis d'un autre essai le 30 mai (Chagai-II).",64.0,28.8],
+[2007,0,"p","Assassinat de Benazir Bhutto","Le 27 décembre 2007, Benazir Bhutto est tuée à Rawalpindi après un meeting, lors d'une attaque par tirs et attentat-suicide.",73.05,33.6]]},
 "Bangladesh":{lks:["bangladesh","bengal_s","pala","sena"],w:"Histoire du Bangladesh",ev:[
-[1204,0,"q","Conquête de Bakhtiyar Khalji","",88.37,23.4],
-[1352,0,"f","Sultanat du Bengale","",88.14,25.13],
-[1576,0,"q","Conquête moghole","",87.83,25.04],
-[1757,0,"q","Plassey","",88.25,23.8],
+[1204,0,"q","Conquête de Bakhtiyar Khalji","Vers 1204, Muhammad Bakhtiyar Khalji conquiert le Bengale presque sans résistance : le roi Lakshmana Sena fuit vers l'est et Khalji installe son pouvoir à Gaur (Lakhnauti).",88.37,23.4],
+[1352,0,"f","Sultanat du Bengale","En 1352, Shamsuddin Ilyas Shah l'emporte sur deux rivaux bengalis et fonde la dynastie des Ilyas Shahi, qui unit les deltas du Gange, du Brahmapoutre et de la Meghna.",88.14,25.13],
+[1576,0,"q","Conquête moghole","Le 10 juillet 1576, les Moghols battent les Karrani afghans à Rajmahal ; Daud Khan Karrani est capturé et exécuté, et le Bengale revient aux Moghols.",87.83,25.04],
+[1757,0,"q","Plassey","Le 23 juin 1757, Robert Clive et la Compagnie des Indes orientales battent le nabab Siraj ud-Daulah, trahi par Mir Jafar ; la Compagnie contrôle de fait le Bengale.",88.25,23.8],
 [1952,0,"p","Mouvement pour la langue bengalie","Les manifestations du 21 février fondent l'identité nationale.",90.41,23.73],
 [1970,0,"p","Cyclone de Bhola","Des centaines de milliers de morts.",90.65,22.69],
 [1971,0,"c","Guerre de libération","Massacres de l'armée pakistanaise ; intervention indienne.",90.41,23.81,250],
-[2024,0,"p","Chute de Sheikh Hasina","",90.41,23.81]]},
+[2024,0,"p","Chute de Sheikh Hasina","Sheikh Hasina démissionne le 5 août 2024 et s'enfuit en Inde, après quinze ans de pouvoir ; un gouvernement intérimaire dirigé par Muhammad Yunus est ensuite formé.",90.41,23.81]]},
 "Sri Lanka":{lks:["ceylon","lanka","kandy"],w:"Histoire du Sri Lanka",ev:[
 [993,1070,"q","Occupation chola","Rajaraja Ier prend Anuradhapura en 993 ; la conquête de l'île est achevée sous Rajendra Ier en 1017 ; Vijayabahu Ier chasse les Chola en 1070.",81.0,7.94],
 [1153,1186,"p","Parakramabahu Ier","Apogée de Polonnaruwa.",81.0,7.94],
-[1505,0,"f","Arrivée des Portugais","",79.86,6.93],
-[1658,0,"q","Les Néerlandais chassent les Portugais","",79.86,6.93],
-[1796,0,"q","Les Britanniques prennent les côtes","",79.86,6.93],
-[1815,0,"q","Fin du royaume de Kandy","",80.63,7.29],
+[1505,0,"f","Arrivée des Portugais","La présence portugaise à Ceylan commence en 1505 ; les Portugais cherchent d'abord à contrôler le commerce plutôt que le territoire.",79.86,6.93],
+[1658,0,"q","Les Néerlandais chassent les Portugais","En 1656 les Néerlandais prennent Colombo aux Portugais ; en 1658 ils chassent les dernières forces portugaises de Ceylan.",79.86,6.93],
+[1796,0,"q","Les Britanniques prennent les côtes","Le 14 février 1796, les forces néerlandaises de Ceylan se rendent aux Britanniques presque sans combat.",79.86,6.93],
+[1815,0,"q","Fin du royaume de Kandy","Le 2 mars 1815, les Britanniques et la noblesse kandyenne concluent la convention de Kandy ; le dernier roi, Sri Vikrama Rajasinha, avait été capturé le 18 février.",80.63,7.29],
 [1983,2009,"c","Guerre civile","Contre les Tigres de libération de l'Eelam tamoul.",80.4,9.3,150],
-[2022,0,"p","Crise économique et chute du président","",79.86,6.93]]},
+[2022,0,"p","Crise économique et chute du président","Au terme d'une crise économique, des manifestants occupent la résidence présidentielle ; Gotabaya Rajapaksa démissionne le 14 juillet 2022 après s'être exilé.",79.86,6.93]]},
 "Nepal":{lks:["nepal"],w:"Histoire du Népal",ev:[
-[1768,0,"q","Unification par Prithvi Narayan Shah","",85.32,27.7],
-[1814,1816,"c","Guerre anglo-népalaise","",84.5,27.8,200],
+[1768,0,"q","Unification par Prithvi Narayan Shah","Le 25 septembre 1768, pendant la fête d'Indra Jatra, Prithvi Narayan Shah entre sans résistance dans Katmandou, après la défaite de l'expédition de la Compagnie des Indes.",85.32,27.7],
+[1814,1816,"c","Guerre anglo-népalaise","La guerre dure du 1er novembre 1814 au 4 mars 1816 ; par le traité de Sugauli, le Népal garde son indépendance mais cède des territoires à l'ouest et à l'est.",84.5,27.8,200],
 [1846,0,"p","Régime des Rana","Massacre de Kot ; les Premiers ministres Rana dominent jusqu'en 1951.",85.32,27.7],
-[1951,0,"p","Fin du régime Rana","",85.32,27.7],
-[1996,2006,"c","Insurrection maoïste","",82.5,28.4,300],
-[2008,0,"p","République fédérale","",85.32,27.7],
+[1951,0,"p","Fin du régime Rana","Le 18 février 1951, la révolution met fin au régime des Rana, qui gouvernaient le Népal depuis 1846 ; le pouvoir revient au roi Tribhuvan, sous une nouvelle constitution.",85.32,27.7],
+[1996,2006,"c","Insurrection maoïste","Commencée le 13 février 1996, la guerre civile prend fin le 21 novembre 2006 avec l'accord de paix global entre le gouvernement, l'Alliance des sept partis et les maoïstes.",82.5,28.4,300],
+[2008,0,"p","République fédérale","Le 28 mai 2008, le Népal abolit la monarchie et devient une république fédérale démocratique.",85.32,27.7],
 [2015,0,"p","Séisme de Gorkha","Près de 9 000 morts.",84.7,28.2]]},
 "Bhutan":{lks:["bhutan"],w:"Histoire du Bhoutan",ev:[
-[1616,0,"f","Arrivée du Zhabdrung","",89.86,27.58],
+[1616,0,"f","Arrivée du Zhabdrung","En 1616, menacé d'arrestation, le Zhabdrung Ngawang Namgyal quitte le Tibet, entre en Bhoutan par Gasa et fonde le monastère de Cheri, dans le haut de la vallée de Thimphou.",89.86,27.58],
 [1865,0,"c","Guerre du Duar","Perte des plaines au profit des Britanniques.",89.6,26.8,100],
-[1907,0,"f","Monarchie Wangchuck","",89.64,27.47],
-[2008,0,"p","Monarchie constitutionnelle","",89.64,27.47]]},
+[1907,0,"f","Monarchie Wangchuck","Le 17 décembre 1907, Ugyen Wangchuck est élu à l'unanimité par les représentants, les officiels et le clergé, puis intronisé premier roi héréditaire à Punakha Dzong.",89.64,27.47],
+[2008,0,"p","Monarchie constitutionnelle","La Constitution est promulguée le 18 juillet 2008, après près de sept ans de rédaction ; elle fait du Bhoutan une démocratie dont le monarque est chef de l'État.",89.64,27.47]]},
 "Siachen Glacier":{lks:["siachen"],w:"Conflit du Siachen",ev:[[1984,0,"q","Opération Meghdoot","L'armée indienne occupe le glacier.",77.1,35.4,40]]},
 "Afghanistan":{lks:["afghan","durrani","ghaznavid","ghurid"],w:"Histoire de l'Afghanistan",ev:[
-[1221,0,"q","Les Mongols ravagent Hérat et Bamiyan","",62.2,34.35,200],
-[1504,0,"q","Babur prend Kaboul","",69.18,34.53],
+[1221,0,"q","Les Mongols ravagent Hérat et Bamiyan","En 1221, les armées mongoles ravagent le Khorassan : Balkh tombe au début de l'année, puis Merv fin février et Nichapour en avril.",62.2,34.35,200],
+[1504,0,"q","Babur prend Kaboul","En octobre 1504, Babur franchit l'Hindou Kouch enneigé et prend Kaboul aux chefs arghounides, qui se retirent à Kandahar.",69.18,34.53],
 [1709,0,"c","Révolte de Mirwais Hotak à Kandahar","Contre les Safavides.",65.7,31.6,80],
-[1747,0,"f","Empire durrani","",65.7,31.6],
+[1747,0,"f","Empire durrani","À la mort de Nader Shah en juin 1747, Ahmad Shah Durrani prend Kandahar et Ghazni ; une loya jirga l'y choisit pour chef et fonde la dynastie durrani.",65.7,31.6],
 [1839,1842,"c","Première guerre anglo-afghane","Désastre de la retraite britannique de Kaboul.",69.18,34.53,200],
-[1893,0,"p","Ligne Durand","",70.5,33.0],
+[1893,0,"p","Ligne Durand","Le 12 novembre 1893, Mortimer Durand et l'émir Abdur Rahman Khan signent l'accord qui fixe la limite des sphères d'influence britannique et afghane.",70.5,33.0],
 [1919,0,"i","Indépendance","Troisième guerre anglo-afghane.",69.18,34.53],
-[1996,0,"q","Les talibans prennent Kaboul","",69.18,34.53],
-[2001,0,"p","Destruction des bouddhas de Bamiyan","",67.83,34.83],
-[2021,0,"q","Retour des talibans","",69.18,34.53]]},
+[1996,0,"q","Les talibans prennent Kaboul","En 1996, les talibans s'emparent de Kaboul et y établissent un gouvernement imposant une interprétation stricte de la charia ; l'Émirat islamique d'Afghanistan dure jusqu'en 2001.",69.18,34.53],
+[2001,0,"p","Destruction des bouddhas de Bamiyan","Après l'ordre du mollah Omar du 26 février 2001, les talibans commencent le 2 mars la destruction des deux bouddhas de Bamiyan.",67.83,34.83],
+[2021,0,"q","Retour des talibans","Le 15 août 2021, les talibans prennent Kaboul ; le président Ashraf Ghani quitte l'Afghanistan le même jour.",69.18,34.53]]},
 "Iran":{lks:["iran","buyid","seljuk","khwarazm","ilkhanate","jalayirid","timurid","aq_qoyunlu","safavid","afsharid","zand","qajar","pahlavi"],w:"Histoire de l'Iran",ev:[
 [1010,0,"p","Le Livre des rois","Ferdowsi achève le Shahnameh.",59.6,36.3],
 [1220,1221,"c","Invasion mongole du Khorassan","Destruction de Nichapour et Merv.",58.8,36.2,300],
-[1501,0,"f","État safavide","",46.29,38.08],
+[1501,0,"f","État safavide","Ismaïl Ier fonde l'État safavide le 22 décembre 1501, avec Tabriz pour première capitale, et fait du chiisme duodécimain la religion officielle.",46.29,38.08],
 [1598,0,"f","Ispahan, capitale","Place Naqsh-e Jahan.",51.68,32.66],
-[1722,0,"q","Prise d'Ispahan par les Afghans","",51.68,32.66],
+[1722,0,"q","Prise d'Ispahan par les Afghans","Du 8 mars au 23 octobre 1722, les Afghans de Mahmud Hotak assiègent Ispahan ; le shah Soltan Hossein capitule et abdique en sa faveur.",51.68,32.66],
 [1813,1828,"q","Pertes du Caucase","Traités de Golestan (1813) et de Turkmantchaï (1828).",45.0,40.0],
-[1891,1892,"p","Protestation du tabac","",51.39,35.69],
-[1908,0,"e","Pétrole à Masjed Soleyman","",49.29,31.94],
+[1891,1892,"p","Protestation du tabac","Accordé à Talbot en mars 1890, le monopole du tabac suscite un boycott après la fatwa de décembre 1891 ; le shah annule la concession en janvier 1892.",51.39,35.69],
+[1908,0,"e","Pétrole à Masjed Soleyman","Le 26 mai 1908, le pétrole jaillit à Masjed Soleyman lors de forages dirigés par George Reynolds, dans la concession de William Knox D'Arcy.",49.29,31.94],
 [1941,0,"q","Invasion anglo-soviétique","Reza Shah abdique.",51.39,35.69],
 [1953,0,"p","Renversement de Mossadegh","Coup d'État soutenu par les services secrets américains et britanniques (opération Ajax).",51.39,35.69],
 [2022,0,"p","« Femme, vie, liberté »","Mouvement après la mort de Mahsa Amini.",51.39,35.69]]},
 "Iraq":{lks:["iraq"],w:"Histoire de l'Irak",ev:[
-[1258,0,"q","Sac de Bagdad","",44.36,33.31,60],
-[1401,0,"q","Tamerlan détruit Bagdad","",44.36,33.31],
+[1258,0,"q","Sac de Bagdad","Hulagu assiège Bagdad de la fin de janvier au 10 février 1258 ; le calife al-Musta'sim se rend, est exécuté le 20 février et le califat abbasside prend fin.",44.36,33.31,60],
+[1401,0,"q","Tamerlan détruit Bagdad","En juin 1401, Tamerlan prend Bagdad ; environ 20 000 habitants sont massacrés après la capture de la ville.",44.36,33.31],
 [1534,0,"q","Conquête ottomane","Soliman le Magnifique prend Bagdad.",44.36,33.31],
-[1917,0,"q","Les Britanniques prennent Bagdad","",44.36,33.31],
+[1917,0,"q","Les Britanniques prennent Bagdad","Du 8 au 11 mars 1917, les troupes britanniques du général Maude prennent Bagdad et font environ 9 000 prisonniers ottomans.",44.36,33.31],
 [1920,0,"c","Révolte irakienne","Contre le mandat britannique.",44.3,32.0,200],
 [1932,0,"i","Indépendance","Royaume hachémite.",44.36,33.31],
-[1958,0,"p","Révolution républicaine","",44.36,33.31],
+[1958,0,"p","Révolution républicaine","Le 14 juillet 1958, des Officiers libres menés par Abdul Karim Qasim et Abdul Salam Arif renversent la monarchie hachémite, tuent Fayçal II et proclament la république.",44.36,33.31],
 [1988,0,"c","Campagne d'Anfal","Massacre de Kurdes (Halabja).",45.99,35.18,80],
 [2014,2017,"c","État islamique","Prise puis reprise de Mossoul.",43.13,36.34,150]]},
 "Syria":{lks:["syria"],w:"Histoire de la Syrie",ev:[
-[1098,0,"q","Prise d'Antioche par les croisés","",36.16,36.2],
-[1260,0,"q","Les Mongols à Damas","",36.3,33.5],
-[1401,0,"q","Tamerlan prend Damas","",36.3,33.5],
+[1098,0,"q","Prise d'Antioche par les croisés","Après un siège commencé le 20 octobre 1097, les croisés prennent Antioche le 3 juin 1098, grâce à un garde arménien, Firouz, qui les laisse entrer ; Bohémond mène l'assaut.",36.16,36.2],
+[1260,0,"q","Les Mongols à Damas","Après le sac de Bagdad en 1258, l'armée mongole de Kitbuqa tient Damas ; le 3 septembre 1260, les Mamelouks la battent à Aïn Djalout.",36.3,33.5],
+[1401,0,"q","Tamerlan prend Damas","Après la bataille d'Alep, Tamerlan assiège Damas à l'hiver 1400-1401 ; la ville, prise au début de 1401, est pillée et incendiée.",36.3,33.5],
 [1516,0,"c","Marj Dabiq","Victoire ottomane sur les Mamelouks.",37.2,36.5,40],
 [1920,0,"c","Bataille de Maysaloun","Fin du royaume arabe de Fayçal.",36.07,33.6,30],
-[1925,1927,"c","Grande révolte syrienne","",36.5,32.7,150],
-[1946,0,"i","Indépendance","",36.3,33.5],
-[1970,0,"p","Hafez al-Assad au pouvoir","",36.3,33.5],
-[1982,0,"c","Massacre de Hama","",36.75,35.13,30]]},
+[1925,1927,"c","Grande révolte syrienne","La révolte commence en 1925 dans le Djebel druze, puis gagne toute la Syrie ; menée notamment par Sultan al-Atrash, elle est vaincue par les Français en 1927.",36.5,32.7,150],
+[1946,0,"i","Indépendance","Le 17 avril 1946, les dernières troupes françaises évacuent la Syrie, ce qui met fin au mandat français.",36.3,33.5],
+[1970,0,"p","Hafez al-Assad au pouvoir","Après la clôture du congrès national le 12 novembre 1970, les fidèles d'Assad arrêtent les dirigeants du gouvernement Jadid ; il est plébiscité président le 12 mars 1971.",36.3,33.5],
+[1982,0,"c","Massacre de Hama","Du 2 au 28 février 1982, l'armée syrienne assiège Hama pour écraser un soulèvement islamiste ; les estimations de morts vont de 10 000 à 40 000.",36.75,35.13,30]]},
 "Lebanon":{lks:["lebanon"],w:"Histoire du Liban",ev:[
-[1109,0,"q","Prise de Tripoli par les croisés","",35.84,34.43],
+[1109,0,"q","Prise de Tripoli par les croisés","Le 12 juillet 1109, un assaut chrétien commun, avec l'armée de Bertrand de Toulouse et une grande flotte génoise, prend Tripoli ; Bertrand en devient le premier comte.",35.84,34.43],
 [1860,0,"c","Guerre du Mont-Liban","Massacres et intervention française.",35.6,33.8,60],
 [1920,0,"f","Grand Liban","Créé par la France.",35.5,33.89],
 [1943,0,"i","Indépendance","Pacte national.",35.5,33.89],
-[1975,1990,"c","Guerre civile","",35.5,33.89,80],
-[2006,0,"c","Guerre Israël-Hezbollah","",35.4,33.3,60],
-[2020,0,"p","Explosion du port de Beyrouth","",35.52,33.9]]},
+[1975,1990,"c","Guerre civile","La guerre civile commence le 13 avril 1975 et s'achève le 13 octobre 1990, après l'accord de Taëf de 1989 ; elle fait environ 120 000 morts.",35.5,33.89,80],
+[2006,0,"c","Guerre Israël-Hezbollah","Le 12 juillet 2006, une embuscade du Hezbollah contre une patrouille israélienne déclenche la guerre ; un cessez-le-feu de l'ONU entre en vigueur le 14 août.",35.4,33.3,60],
+[2020,0,"p","Explosion du port de Beyrouth","Le 4 août 2020, un incendie dans un entrepôt du port enflamme environ 2 750 tonnes de nitrate d'ammonium : l'explosion tue au moins 218 personnes.",35.52,33.9]]},
 "Israel":{lks:["palestine_m"],w:"Histoire d'Israël",ev:[
 [1291,0,"q","Chute d'Acre","Fin des États croisés.",35.07,32.92],
 [1917,0,"p","Déclaration Balfour","Le Royaume-Uni soutient un « foyer national juif ».",35.21,31.77],
-[1936,1939,"c","Grande révolte arabe","",35.2,32.0,100],
+[1936,1939,"c","Grande révolte arabe","Du 19 avril 1936 au 26 août 1939, une révolte arabe agite la Palestine mandataire ; les Britanniques la répriment, puis publient le Livre blanc de 1939.",35.2,32.0,100],
 [1967,0,"c","Guerre des Six Jours","Occupation de la Cisjordanie, de Gaza, du Golan et du Sinaï.",35.21,31.77,150],
-[1973,0,"c","Guerre du Kippour","",35.8,33.0,150],
-[1993,0,"p","Accords d'Oslo","",35.21,31.77],
-[1995,0,"p","Assassinat d'Yitzhak Rabin","",34.78,32.08]]},
+[1973,0,"c","Guerre du Kippour","Le 6 octobre 1973, l'Égypte et la Syrie attaquent par surprise Israël ; un second cessez-le-feu met fin à la guerre le 25 octobre.",35.8,33.0,150],
+[1993,0,"p","Accords d'Oslo","Le 13 septembre 1993 à Washington, Israël et l'OLP signent la déclaration de principes d'Oslo, qui prévoit cinq ans d'autonomie palestinienne intérimaire.",35.21,31.77],
+[1995,0,"p","Assassinat d'Yitzhak Rabin","Le 4 novembre 1995, Yitzhak Rabin est abattu à Tel-Aviv, place des Rois d'Israël, par Yigal Amir, étudiant d'extrême droite opposé aux accords d'Oslo.",34.78,32.08]]},
 "Palestine":{lks:["palestine_t"],w:"Histoire de la Palestine",ev:[
-[1948,0,"c","Nakba","",35.0,31.9,80],
-[1987,1993,"c","Première intifada","",34.45,31.5,60],
-[1994,0,"f","Autorité palestinienne","",35.2,31.9],
-[2000,2005,"c","Seconde intifada","",35.2,31.9,60],
-[2007,0,"p","Le Hamas prend Gaza","",34.45,31.5]]},
+[1948,0,"c","Nakba","Du 31 décembre 1947 au 20 juillet 1949, pendant la guerre de 1948, plus de 700 000 Arabes de Palestine, environ la moitié de leur population, sont expulsés ou fuient.",35.0,31.9,80],
+[1987,1993,"c","Première intifada","Le soulèvement commence en décembre 1987 après la mort de quatre ouvriers palestiniens renversés par un camion israélien ; il dure jusqu'à la conférence de Madrid de 1991, ou 1993 selon certaines datations.",34.45,31.5,60],
+[1994,0,"f","Autorité palestinienne","L'Autorité palestinienne est créée le 4 mai 1994 par l'accord Gaza-Jéricho entre l'OLP et Israël, après les accords d'Oslo ; Yasser Arafat la dirige de juillet 1994 à 2004.",35.2,31.9],
+[2000,2005,"c","Seconde intifada","Le soulèvement commence fin septembre 2000, après la visite d'Ariel Sharon sur l'esplanade des Mosquées, et s'achève avec le sommet de Charm el-Cheikh de 2005.",35.2,31.9,60],
+[2007,0,"p","Le Hamas prend Gaza","Les combats entre Hamas et Fatah débutent le 7 juin 2007 ; le 15 juin, le Hamas a pris le contrôle de la bande de Gaza ; au moins 161 personnes sont tuées.",34.45,31.5]]},
 "Jordan":{lks:["jordan"],w:"Histoire de la Jordanie",ev:[
 [1921,0,"f","Émirat de Transjordanie","Abdallah, fils du chérif Hussein.",35.93,31.95],
-[1946,0,"i","Indépendance","",35.93,31.95],
+[1946,0,"i","Indépendance","Le 25 mai 1946, la Transjordanie devient le Royaume hachémite de Jordanie, indépendant de la Grande-Bretagne ; Abdallah en est le premier roi.",35.93,31.95],
 [1970,0,"c","Septembre noir","Affrontements avec les organisations palestiniennes.",35.93,31.95,60],
-[1994,0,"p","Paix avec Israël","",35.93,31.95]]},
+[1994,0,"p","Paix avec Israël","Le 26 octobre 1994, Yitzhak Rabin et le Premier ministre jordanien Abdelsalam Majali signent le traité de paix à la frontière d'Arabah.",35.93,31.95]]},
 "Turkey":{lks:["ottoman","byzantine","rum","beyliks","trebizond"],w:"Histoire de la Turquie",ev:[
 [1176,0,"c","Bataille de Myriokephalon","Les Seldjoukides battent Byzance.",30.8,38.1,40],
 [1243,0,"c","Köse Dağ","Les Mongols soumettent le sultanat de Roum.",38.6,40.1,40],
 [1326,0,"q","Prise de Bursa","Première capitale ottomane.",29.06,40.19],
-[1461,0,"q","Prise de Trébizonde","",39.72,41.0],
-[1520,1566,"p","Soliman le Magnifique","",28.98,41.01],
+[1461,0,"q","Prise de Trébizonde","Le 15 août 1461, Mehmed II prend Trébizonde, dont l'empereur David Comnène accepte de se rendre ; David est exécuté à Constantinople avec ses fils.",39.72,41.0],
+[1520,1566,"p","Soliman le Magnifique","Sultan de 1520 à 1566, Soliman prend Belgrade (1521) et Rhodes (1522), brise la Hongrie à Mohács (1526), échoue devant Vienne (1529) et meurt pendant le siège de Szigetvár.",28.98,41.01],
 [1839,0,"p","Tanzimat","Édit de Gülhane.",28.98,41.01],
-[1876,0,"p","Première constitution ottomane","",28.98,41.01],
-[1908,0,"p","Révolution jeune-turque","",28.98,41.01],
-[1915,0,"c","Bataille des Dardanelles","",26.3,40.15,40],
-[1919,1922,"c","Guerre d'indépendance turque","",32.0,39.0,400],
+[1876,0,"p","Première constitution ottomane","Promulguée le 23 décembre 1876 sous Abdülhamid II, avec Midhat Pacha pour inspirateur, la première constitution ottomane est suspendue en février 1878.",28.98,41.01],
+[1908,0,"p","Révolution jeune-turque","En juillet 1908, des officiers du Comité Union et Progrès forcent Abdülhamid II à rétablir la constitution de 1876 ; le décret du 24 juillet rappelle le Parlement.",28.98,41.01],
+[1915,0,"c","Bataille des Dardanelles","Le 25 avril 1915, les Alliés débarquent à Anzac Cove et au cap Helles ; la campagne tourne à la victoire ottomane et ils se retirent en janvier 1916.",26.3,40.15,40],
+[1919,1922,"c","Guerre d'indépendance turque","Commencée en 1919 avec le débarquement grec à Smyrne, la guerre voit les nationalistes vaincre à İnönü et à Sakarya, puis expulser les forces grecques par la grande offensive de 1922.",32.0,39.0,400],
 [1923,0,"p","Échange de populations gréco-turc","Environ 1,5 million de personnes déplacées selon les estimations.",27.14,38.42],
-[1928,0,"p","Alphabet latin","",32.85,39.93],
-[1974,0,"q","Intervention à Chypre","",33.36,35.17],
-[2016,0,"p","Tentative de coup d'État","",32.85,39.93],
+[1928,0,"p","Alphabet latin","La loi n° 1353 du 1er novembre 1928 adopte l'alphabet latin ; Atatürk, qui l'avait annoncé en juillet, réduit la transition prévue de cinq ans à trois mois.",32.85,39.93],
+[1974,0,"q","Intervention à Chypre","Le 20 juillet 1974, cinq jours après le coup d'État contre Makarios, la Turquie envahit Chypre ; une seconde offensive du 14 au 16 août lui fait occuper 36 à 37 % de l'île.",33.36,35.17],
+[2016,0,"p","Tentative de coup d'État","Dans la nuit du 15 au 16 juillet 2016, une tentative de coup d'État échoue face aux loyalistes ; plus de 300 personnes sont tuées.",32.85,39.93],
 [2023,0,"p","Séisme du 6 février","Plus de 50 000 morts en Turquie.",37.2,37.6]]},
 "Cyprus":{lks:["cyprus"],w:"Histoire de Chypre",ev:[
-[1191,0,"q","Richard Cœur de Lion prend l'île","",33.36,35.17],
+[1191,0,"q","Richard Cœur de Lion prend l'île","Le 1er mai 1191, la flotte de Richard atteint Limassol ; après le refus d'Isaac Comnène de libérer les prisonniers, Richard prend le port et l'île est soumise le 1er juin.",33.36,35.17],
 [1571,0,"q","Conquête ottomane","Siège de Famagouste.",33.94,35.12],
-[1878,0,"p","Administration britannique","",33.36,35.17],
-[1955,1959,"c","Lutte de l'EOKA","",33.0,35.0,80],
-[1960,0,"i","Indépendance","",33.36,35.17],
-[1974,0,"c","Coup d'État et intervention turque","",33.36,35.17,80]]},
+[1878,0,"p","Administration britannique","En 1878, la convention de Chypre place l'île sous protectorat britannique, tout en la laissant nominalement ottomane ; Londres l'annexe formellement le 5 novembre 1914.",33.36,35.17],
+[1955,1959,"c","Lutte de l'EOKA","L'EOKA lance son insurrection contre les Britanniques le 1er avril 1955 ; la lutte s'achève en 1959 avec les accords de Londres et de Zurich.",33.0,35.0,80],
+[1960,0,"i","Indépendance","Le 16 août 1960, Chypre devient indépendante, après les accords de Zurich et de Londres ; Mgr Makarios III en est le premier président.",33.36,35.17],
+[1974,0,"c","Coup d'État et intervention turque","Le 15 juillet 1974, la garde nationale chypriote, soutenue par la junte grecque, renverse Makarios ; le 20 juillet, la Turquie envahit l'île.",33.36,35.17,80]]},
 "N. Cyprus":{lks:["ncyprus"],w:"République turque de Chypre du Nord",ev:[[1983,0,"f","Proclamation de la RTCN","Reconnue par la seule Turquie.",33.36,35.19]]},
 "Georgia":{lks:["georgia"],w:"Histoire de la Géorgie",ev:[
 [1121,0,"c","Bataille de Didgori","David IV le Bâtisseur bat les Seldjoukides et reprend Tbilissi (1122).",44.5,41.75,40],
-[1386,1403,"q","Invasions de Tamerlan","",44.8,41.7,200],
+[1386,1403,"q","Invasions de Tamerlan","De 1386 à 1403, Tamerlan mène plusieurs campagnes contre le royaume de Géorgie ; les destructions frappent durement l'économie et la population, mais le royaume survit.",44.8,41.7,200],
 [1783,0,"p","Traité de Gueorguievsk","Protectorat russe.",44.8,41.7],
-[1801,0,"q","Annexion russe","",44.8,41.7],
-[1918,1921,"i","République démocratique","",44.8,41.7],
-[1921,0,"q","Invasion soviétique","",44.8,41.7],
-[1991,0,"i","Indépendance","",44.8,41.7],
-[2003,0,"p","Révolution des Roses","",44.8,41.7],
-[2008,0,"c","Guerre russo-géorgienne","",43.97,42.23,60]]},
+[1801,0,"q","Annexion russe","Le manifeste d'incorporation signé par Paul Ier le 22 décembre 1800 est confirmé par un décret du 8 janvier 1801, puis par Alexandre Ier le 12 septembre 1801.",44.8,41.7],
+[1918,1921,"i","République démocratique","La République démocratique de Géorgie est proclamée le 26 mai 1918 ; menée par les sociaux-démocrates, elle est reconnue par la plupart des grandes puissances européennes.",44.8,41.7],
+[1921,0,"q","Invasion soviétique","Du 12 février au 17 mars 1921, l'Armée rouge envahit la Géorgie, renverse le gouvernement menchevik et établit la république socialiste soviétique de Géorgie.",44.8,41.7],
+[1991,0,"i","Indépendance","La Géorgie déclare son indépendance le 9 avril 1991 ; elle est confirmée le 26 décembre 1991.",44.8,41.7],
+[2003,0,"p","Révolution des Roses","Du 3 au 23 novembre 2003, des manifestations menées par Mikheïl Saakachvili contestent les législatives ; Edouard Chevardnadze démissionne le 23 novembre.",44.8,41.7],
+[2008,0,"c","Guerre russo-géorgienne","Du 1er au 16 août 2008, la guerre oppose la Géorgie et la Russie ; l'armée russe entre en Géorgie le 8 août et occupe l'Abkhazie et l'Ossétie du Sud.",43.97,42.23,60]]},
 "Armenia":{lks:["armenia"],w:"Histoire de l'Arménie",ev:[
-[1064,0,"q","Les Seldjoukides prennent Ani","",43.57,40.51],
-[1375,0,"q","Chute de la Cilicie arménienne","",35.8,37.1],
+[1064,0,"q","Les Seldjoukides prennent Ani","En 1064, une grande armée seldjoukide menée par Alp Arslan assiège Ani pendant 25 jours, prend la ville et massacre une partie de sa population.",43.57,40.51],
+[1375,0,"q","Chute de la Cilicie arménienne","En 1375, les Mamelouks prennent Sis puis la forteresse de Gaban, ce qui met fin au royaume arménien de Cilicie ; le dernier roi, Léon V, meurt en exil à Paris en 1393.",35.8,37.1],
 [1828,0,"q","Erevan russe","Traité de Turkmantchaï.",44.51,40.18],
-[1918,0,"i","Première république","",44.51,40.18],
+[1918,0,"i","Première république","La République d'Arménie est proclamée le 28 mai 1918 ; assaillie par l'invasion ottomane, la guerre aux frontières et la famine, elle prend fin le 2 décembre 1920.",44.51,40.18],
 [1988,0,"p","Séisme de Spitak","Entre 25 000 et 50 000 morts selon les estimations (bilan officiel : 25 000).",44.27,40.83],
-[1988,1994,"c","Guerre du Haut-Karabakh","",46.75,39.82,80],
-[2023,0,"p","Exode du Haut-Karabakh","",46.75,39.82]]},
+[1988,1994,"c","Guerre du Haut-Karabakh","Commencée en février 1988, la guerre prend fin par un cessez-le-feu négocié par la Russie le 12 mai 1994 ; les forces arméniennes contrôlent alors le Haut-Karabagh et ses environs.",46.75,39.82,80],
+[2023,0,"p","Exode du Haut-Karabakh","Après l'offensive azerbaïdjanaise des 19-20 septembre 2023, quelque 100 000 Arméniens quittent le Haut-Karabagh par le corridor de Latchine ; les institutions sont dissoutes au 1er janvier 2024.",46.75,39.82]]},
 "Azerbaijan":{lks:["azerbaijan"],w:"Histoire de l'Azerbaïdjan",ev:[
-[1501,0,"f","Les Safavides, venus d'Ardabil","",48.29,38.25],
-[1813,0,"q","Nord annexé par la Russie","",49.87,40.41],
-[1873,1914,"e","Boom pétrolier de Bakou","",49.87,40.41],
-[1918,0,"i","République démocratique","",49.87,40.41],
+[1501,0,"f","Les Safavides, venus d'Ardabil","Né à Ardabil en 1487, Ismaïl hérite de la direction de l'ordre safavide, bat le Chirvanchah en 1500, prend Tabriz et est couronné chah en 1501.",48.29,38.25],
+[1813,0,"q","Nord annexé par la Russie","Le traité de Golestan, signé le 24 octobre 1813, met fin à la guerre russo-persane : l'Iran cède à la Russie le Daghestan, la Géorgie orientale et la majeure partie de l'actuel Azerbaïdjan.",49.87,40.41],
+[1873,1914,"e","Boom pétrolier de Bakou","En 1873, l'offre de terres gratuites attire les frères Nobel à Bakou ; dès les années 1890, la ville fournit 95 % du pétrole de l'Empire russe, environ la moitié de la production mondiale.",49.87,40.41],
+[1918,0,"i","République démocratique","La République démocratique d'Azerbaïdjan est proclamée le 28 mai 1918 à Tiflis ; les forces soviétiques l'occupent le 28 avril 1920.",49.87,40.41],
 [1990,0,"c","Janvier noir","Intervention soviétique à Bakou.",49.87,40.41,20],
-[2020,0,"c","Guerre du Haut-Karabakh","",46.75,39.82,80]]},
+[2020,0,"c","Guerre du Haut-Karabakh","Du 27 septembre au 10 novembre 2020, la guerre de 44 jours s'achève par la victoire de l'Azerbaïdjan et un cessez-le-feu signé avec l'Arménie et la Russie.",46.75,39.82,80]]},
 "Saudi Arabia":{lks:["saudi","hejaz"],w:"Histoire de l'Arabie saoudite",ev:[
-[1517,0,"p","Le Hedjaz sous suzeraineté ottomane","",39.83,21.42],
+[1517,0,"p","Le Hedjaz sous suzeraineté ottomane","Après la victoire de Selim Ier sur les Mamelouks en 1517, l'émir de La Mecque se soumet en envoyant son fils en Égypte avec la clé de la ville ; le sultan prend le titre de serviteur des deux saintes mosquées.",39.83,21.42],
 [1744,0,"f","Pacte de Dariya","Alliance d'Ibn Saoud et d'Ibn Abd al-Wahhab.",46.57,24.73],
 [1818,0,"q","Destruction de Dariya","Par l'armée égyptienne.",46.57,24.73],
-[1902,0,"q","Ibn Saoud reprend Riyad","",46.72,24.69],
-[1924,1925,"q","Conquête du Hedjaz","",39.83,21.42],
+[1902,0,"q","Ibn Saoud reprend Riyad","Le 15 janvier 1902, Ibn Saoud prend la ville fortifiée de Riyad aux Rachidides du Djebel Chammar, après des années d'exil au Koweït.",46.72,24.69],
+[1924,1925,"q","Conquête du Hedjaz","La guerre entre Ibn Saoud et le royaume du Hedjaz commence en août 1924 ; elle s'achève en décembre 1925 par la reddition de Djeddah, et le Hedjaz est annexé.",39.83,21.42],
 [1938,0,"e","Découverte du pétrole","Puits de Dammam.",50.1,26.3],
-[1979,0,"c","Prise de la Grande Mosquée de La Mecque","",39.83,21.42,10],
-[2017,0,"p","Mohammed ben Salmane prince héritier","",46.72,24.69]]},
+[1979,0,"c","Prise de la Grande Mosquée de La Mecque","Du 20 novembre au 4 décembre 1979, Juhayman al-Otaybi et jusqu'à 600 militants occupent la Grande Mosquée de La Mecque ; les forces saoudiennes la reprennent après deux semaines.",39.83,21.42,10],
+[2017,0,"p","Mohammed ben Salmane prince héritier","Le 21 juin 2017, le roi Salmane écarte Mohammed ben Nayef et nomme son fils Mohammed ben Salmane prince héritier.",46.72,24.69]]},
 "Yemen":{lks:["yemen","hadramaut","mahra"],w:"Histoire du Yémen",ev:[
-[1229,0,"f","Dynastie rassoulide","",44.02,13.58],
-[1538,0,"q","Première conquête ottomane","",44.2,15.35],
+[1229,0,"f","Dynastie rassoulide","La dynastie est fondée en 1229 par al-Mansur Omar Ier, fils d'un chef militaire ayyoubide ; elle dure environ 225 ans, jusqu'en 1454, avec Zabid pour capitale.",44.02,13.58],
+[1538,0,"q","Première conquête ottomane","En 1538, Hadım Süleyman Pacha s'empare d'Aden pour les Ottomans et tue son souverain, étendant leur autorité sur le sud du Yémen.",44.2,15.35],
 [1635,0,"i","Les imams chassent les Ottomans","",44.2,15.35],
-[1839,0,"q","Aden britannique","",45.03,12.8],
-[1962,1970,"c","Guerre civile au Nord","",44.2,15.35,200],
-[1967,0,"i","Indépendance du Sud","",45.03,12.8],
-[1990,0,"f","Unification","",44.2,15.35],
+[1839,0,"q","Aden britannique","Le 18 janvier 1839, la Compagnie des Indes orientales débarque des fusiliers marins à Aden pour y établir un port de ravitaillement et lutter contre la piraterie.",45.03,12.8],
+[1962,1970,"c","Guerre civile au Nord","Du 26 septembre 1962 au 1er décembre 1970, royalistes soutenus par l'Arabie saoudite et républicains soutenus par l'Égypte s'affrontent ; les républicains l'emportent.",44.2,15.35,200],
+[1967,0,"i","Indépendance du Sud","Dans la nuit du 29 au 30 novembre 1967, après le retrait britannique, naît la République populaire du Yémen du Sud, qui met fin à 128 ans de domination coloniale.",45.03,12.8],
+[1990,0,"f","Unification","Le 22 mai 1990, les deux Yémen fusionnent en République du Yémen, avec Sanaa pour capitale ; Ali Abdallah Saleh en est le chef de l'État et Ali Salem al-Beidh le chef du gouvernement.",44.2,15.35],
 [2014,0,"c","Guerre civile","Les Houthis prennent Sanaa ; intervention saoudienne (2015).",44.2,15.35,300]]},
 "Oman":{lks:["oman"],w:"Histoire d'Oman",ev:[
-[1507,0,"q","Les Portugais à Mascate","",58.59,23.61],
-[1650,0,"q","Les Ya'ariba reprennent Mascate","",58.59,23.61],
-[1856,0,"p","Séparation de Zanzibar","",58.59,23.61],
-[1965,1976,"c","Guerre du Dhofar","",54.1,17.0,150],
-[1970,0,"p","Qabous ibn Saïd au pouvoir","",58.59,23.61]]},
+[1507,0,"q","Les Portugais à Mascate","En 1507, Afonso de Albuquerque conquiert avec environ 500 hommes les villes côtières du nord d'Oman et impose un tribut en échange d'une autonomie locale.",58.59,23.61],
+[1650,0,"q","Les Ya'ariba reprennent Mascate","Après un siège en 1648 et une paix négociée, les Ya'ariba prennent Mascate vers 1650.",58.59,23.61],
+[1856,0,"p","Séparation de Zanzibar","À la mort de Saïd ben Sultan en 1856, ses fils se disputent la succession : Thuwaini règne sur Mascate et Oman, Majid devient premier sultan de Zanzibar.",58.59,23.61],
+[1965,1976,"c","Guerre du Dhofar","La rébellion commence le 9 juin 1965, par une embuscade du Front de libération du Dhofar contre les forces du sultan, appuyées par le Royaume-Uni puis l'Iran ; elle est déclarée vaincue en janvier 1976.",54.1,17.0,150],
+[1970,0,"p","Qabous ibn Saïd au pouvoir","Le 23 juillet 1970, Qabous ben Saïd évince son père Saïd ben Taïmour lors d'un coup d'État soutenu par les Britanniques.",58.59,23.61]]},
 "United Arab Emirates":{lks:["trucial"],w:"Histoire des Émirats arabes unis",ev:[
 [1820,0,"p","Traité maritime général","Premier traité avec les souverains de la côte ; la protection britannique suit en 1892.",55.3,25.27],
-[1958,0,"e","Pétrole à Abou Dabi","",54.37,24.47],
-[1971,0,"i","Fédération","",54.37,24.47]]},
-"Qatar":{lks:["qatar"],w:"Histoire du Qatar",ev:[[1868,0,"p","Traité avec les Britanniques","",51.53,25.29],[1971,0,"i","Indépendance","",51.53,25.29],[1996,0,"e","Al Jazeera","",51.53,25.29]]},
-"Bahrain":{lks:["bahrain"],w:"Histoire de Bahreïn",ev:[[1783,0,"q","Les Al Khalifa prennent Bahreïn","",50.58,26.22],[1932,0,"e","Pétrole","",50.58,26.1],[1971,0,"i","Indépendance","",50.58,26.22],[2011,0,"c","Soulèvement réprimé","",50.58,26.22,15]]},
-"Kuwait":{lks:["kuwait"],w:"Histoire du Koweït",ev:[[1899,0,"p","Protectorat britannique","",47.98,29.37],[1938,0,"e","Pétrole de Burgan","",47.95,28.97],[1961,0,"i","Indépendance","",47.98,29.37]]},
+[1958,0,"e","Pétrole à Abou Dabi","En 1958, du pétrole est découvert dans les eaux d'Abou Dabi, à Umm Shaif, première découverte commerciale de la côte de la Trêve.",54.37,24.47],
+[1971,0,"i","Fédération","Le 2 décembre 1971, six émirats (Abou Dabi, Ajman, Dubaï, Foujaïrah, Charjah, Oumm al-Qaïwaïn) forment une union ; Ras el-Khaïmah la rejoint le 10 février 1972.",54.37,24.47]]},
+"Qatar":{lks:["qatar"],w:"Histoire du Qatar",ev:[[1868,0,"p","Traité avec les Britanniques","En 1868, le résident britannique Lewis Pelly conclut avec Mohammed ben Thani un accord de paix qui reconnaît implicitement le Qatar comme distinct de Bahreïn.",51.53,25.29],[1971,0,"i","Indépendance","Le 3 septembre 1971, le Qatar devient pleinement indépendant, à la fin de ses accords spéciaux avec le Royaume-Uni.",51.53,25.29],[1996,0,"e","Al Jazeera","La chaîne Al Jazeera, basée à Doha, est lancée le 1er novembre 1996 par l'émir Hamad ben Khalifa Al Thani ; l'État qatarien la finance principalement.",51.53,25.29]]},
+"Bahrain":{lks:["bahrain"],w:"Histoire de Bahreïn",ev:[[1783,0,"q","Les Al Khalifa prennent Bahreïn","En 1783, les Bani Utbah et leurs alliés prennent Bahreïn à Nasr al-Madhkur ; la famille Al Khalifa y règne depuis.",50.58,26.22],[1932,0,"e","Pétrole","Le pétrole est découvert en 1932 par la Bahrain Petroleum Company, filiale de Standard Oil of California.",50.58,26.1],[1971,0,"i","Indépendance","Le 15 août 1971, Bahreïn proclame son indépendance à l'égard du Royaume-Uni.",50.58,26.22],[2011,0,"c","Soulèvement réprimé","En 2011, inspirée par le Printemps arabe, la population chiite manifeste en nombre contre les dirigeants sunnites ; la répression fait des dizaines de morts.",50.58,26.22,15]]},
+"Kuwait":{lks:["kuwait"],w:"Histoire du Koweït",ev:[[1899,0,"p","Protectorat britannique","En 1899, le cheikh Moubarak Al Sabah signe avec le gouvernement britannique des Indes un accord qui fait du Koweït un protectorat britannique.",47.98,29.37],[1938,0,"e","Pétrole de Burgan","Le pétrole est découvert à Burgan le 22 février 1938, ce qui lancera plus tard la modernisation du pays.",47.95,28.97],[1961,0,"i","Indépendance","Le 19 juin 1961, le Koweït devient indépendant du Royaume-Uni, à la fin du protectorat.",47.98,29.37]]},
 "Kazakhstan":{lks:["kazakh","nogai","golden_horde","sibir","kipchak"],w:"Histoire du Kazakhstan",ev:[
-[1465,0,"f","Khanat kazakh","",68.25,43.3],
+[1465,0,"f","Khanat kazakh","Le khanat kazakh est daté de 1465 dans l'historiographie kazakhe, d'après Muhammad Haidar Dughlat ; vers 1470, les peuples kazakhs menés par Janibek et Kerei s'installent dans l'actuel Kazakhstan.",68.25,43.3],
 [1723,1727,"c","« Grande calamité »","Invasions dzoungares.",70.0,44.0,500],
-[1837,1847,"c","Révolte de Kenesary","",67.0,48.0,400],
+[1837,1847,"c","Révolte de Kenesary","De 1837 à 1847, Kenesary Kassymov mène la révolte contre l'avancée russe ; proclamé khan en 1841, il est tué en 1847 en combattant des chefs kirghizes.",67.0,48.0,400],
 [1916,0,"c","Révolte contre la conscription","Massacres et exode vers la Chine.",76.9,43.25,400],
 [1932,1933,"p","Famine kazakhe","Plus d'un million de morts.",71.4,51.17],
-[1949,1989,"p","Essais nucléaires de Semipalatinsk","",78.4,50.1],
+[1949,1989,"p","Essais nucléaires de Semipalatinsk","Le premier essai soviétique a lieu en 1949 sur le site de Semipalatinsk ; la dernière explosion date du 19 octobre 1989.",78.4,50.1],
 [1954,0,"e","Terres vierges","Défrichement massif des steppes du Nord.",69.4,53.3],
 [1955,0,"f","Cosmodrome de Baïkonour","Premier satellite artificiel lancé en 1957.",63.3,45.6],
-[1997,0,"p","Astana, capitale","",71.43,51.13],
-[2022,0,"c","Émeutes de janvier","",76.9,43.25,30]]},
+[1997,0,"p","Astana, capitale","Le 10 décembre 1997, le Kazakhstan transfère sa capitale d'Almaty à Akmola, rebaptisée Astana en 1998.",71.43,51.13],
+[2022,0,"c","Émeutes de janvier","À partir du 2 janvier 2022, la hausse du prix du gaz de pétrole liquéfié déclenche des émeutes ; l'OTSC envoie des troupes à la demande de Tokaïev, et 227 morts sont recensés.",76.9,43.25,30]]},
 "Uzbekistan":{lks:["uzbek","bukhara","khiva","shaybanid","timurid","karakhanid","khwarazm"],w:"Histoire de l'Ouzbékistan",ev:[
-[1220,0,"q","Les Mongols prennent Boukhara et Samarcande","",64.42,39.77,150],
-[1370,0,"f","Samarcande capitale de Tamerlan","",66.96,39.65],
+[1220,0,"q","Les Mongols prennent Boukhara et Samarcande","En 1220, Gengis Khan assiège Boukhara pendant 15 jours ; la ville est en grande partie ruinée.",64.42,39.77,150],
+[1370,0,"f","Samarcande capitale de Tamerlan","En 1370, Tamerlan est reconnu maître de la Transoxiane et du Khorassan et fait de Samarcande sa capitale, jusqu'à sa mort en 1405.",66.96,39.65],
 [1429,0,"e","Observatoire d'Ulugh Beg","Médersa d'Ulugh Beg ouverte en 1420 ; observatoire construit vers 1429.",66.99,39.67],
-[1500,0,"q","Conquête ouzbèke","",66.96,39.65],
-[1865,0,"q","Prise de Tachkent","",69.24,41.3],
+[1500,0,"q","Conquête ouzbèke","Vers 1500, Muhammad Shaybani conquiert les grandes villes de la Transoxiane et établit la domination des Ouzbeks chaybanides.",66.96,39.65],
+[1865,0,"q","Prise de Tachkent","Le 29 juin 1865, les troupes russes du général Tchernaïev prennent Tachkent ; Khodjent tombe en 1867.",69.24,41.3],
 [1868,0,"p","Protectorat russe sur Boukhara","",64.42,39.77],
-[1917,1926,"c","Révolte des Basmatchis","",71.0,40.5,300],
-[1924,0,"f","RSS d'Ouzbékistan","",69.24,41.3],
+[1917,1926,"c","Révolte des Basmatchis","Née de la révolte de 1916 contre la conscription, la résistance basmachi combat le pouvoir russe puis soviétique au Turkestan ; elle est largement écrasée vers le milieu des années 1920.",71.0,40.5,300],
+[1924,0,"f","RSS d'Ouzbékistan","Le 27 octobre 1924, la délimitation nationale soviétique crée la République socialiste soviétique d'Ouzbékistan, l'une de cinq républiques issues du Turkestan, de Boukhara et de Khorezm.",69.24,41.3],
 [1960,2000,"e","Assèchement de la mer d'Aral","Irrigation du coton.",59.6,45.0],
-[2005,0,"c","Massacre d'Andijan","",72.35,40.78,20]]},
+[2005,0,"c","Massacre d'Andijan","Le 13 mai 2005, des soldats ouzbeks tirent sur des manifestants à Andijan ; le bilan officiel est de 187 morts, les estimations indépendantes de plusieurs centaines.",72.35,40.78,20]]},
 "Turkmenistan":{lks:["turkmen"],w:"Histoire du Turkménistan",ev:[
-[1221,0,"q","Destruction de Merv","",61.83,37.66],
-[1881,0,"c","Massacre de Geok Tepe","",58.0,38.2,30],
-[1924,0,"f","RSS du Turkménistan","",58.38,37.95],
-[1948,0,"p","Séisme d'Achgabat","",58.38,37.95]]},
+[1221,0,"q","Destruction de Merv","En 1221, Tolui arrive devant Merv vers le 25 février ; après un assaut général, les habitants qui s'étaient rendus sont massacrés.",61.83,37.66],
+[1881,0,"c","Massacre de Geok Tepe","Le 24 janvier 1881, les troupes de Skobelev ouvrent une brèche par une mine dans le fort de Geok Tepe et poursuivent les Tekkés en fuite ; Skobelev rapporte 8 000 morts.",58.0,38.2,30],
+[1924,0,"f","RSS du Turkménistan","La délimitation d'octobre 1924 redessine l'Asie centrale ; la république socialiste soviétique du Turkménistan est proclamée le 13 mai 1925.",58.38,37.95],
+[1948,0,"p","Séisme d'Achgabat","Le 6 octobre 1948, un séisme de magnitude 7,3 frappe Achgabat ; le bilan, limité par la censure soviétique, est estimé entre 10 000 et 110 000 morts.",58.38,37.95]]},
 "Kyrgyzstan":{lks:["kyrgyz","qara_khitai"],w:"Histoire du Kirghizistan",ev:[
-[1876,0,"q","Annexion russe (khanat de Kokand)","",72.8,40.53],
+[1876,0,"q","Annexion russe (khanat de Kokand)","Sous le khan Nasr al-Din, hostile aux Russes, les généraux Kaufman et Skobelev annexent le khanat de Kokand, déclaré aboli en 1876 et intégré à l'oblast de Ferghana.",72.8,40.53],
 [1916,0,"c","Révolte de 1916 (Ürkün)","Exode vers la Chine.",76.0,42.5,250],
-[1936,0,"f","RSS kirghize","",74.6,42.87],
-[2010,0,"c","Violences d'Och","",72.8,40.53,30]]},
+[1936,0,"f","RSS kirghize","Le 5 décembre 1936, la nouvelle constitution soviétique fait de la Kirghizie une république fédérée de plein droit de l'URSS.",74.6,42.87],
+[2010,0,"c","Violences d'Och","Le 10 juin 2010, des émeutes éclatent à Och après les troubles de Bichkek ; les violences des 11 à 14 juin détruisent plus de 2 000 bâtiments et approfondissent le fossé entre Kirghiz et Ouzbeks.",72.8,40.53,30]]},
 "Tajikistan":{lks:["tajik"],w:"Histoire du Tadjikistan",ev:[
-[1929,0,"f","RSS du Tadjikistan","",68.78,38.56],
-[1992,1997,"c","Guerre civile","",69.5,38.0,200]]},
+[1929,0,"f","RSS du Tadjikistan","Le 5 décembre 1929, le Tadjikistan, détaché de l'Ouzbékistan, devient une république socialiste soviétique à part entière.",68.78,38.56],
+[1992,1997,"c","Guerre civile","La guerre civile oppose, de mai 1992 à juin 1997, le gouvernement à des groupes régionaux et d'opposition ; l'accord de paix de Moscou est signé le 27 juin 1997 ; le bilan est estimé de 20 000 à 150 000 morts.",69.5,38.0,200]]},
 "Russia":{lks:["russia","siberia_p","sibir","rus","novgorod","volga_bulgar","kievan_rus","rus_princ","vladimir","finno","crimea"],w:"Histoire de la Russie",ev:[
-[1147,0,"f","Première mention de Moscou","",37.62,55.75],
-[1236,0,"q","Les Mongols détruisent la Bulgarie de la Volga","",49.08,54.98],
+[1147,0,"f","Première mention de Moscou","La première mention connue de Moscou date de 1147 : la ville accueille une rencontre entre Sviatoslav Olgovitch et Iouri Dolgorouki, dans la principauté de Vladimir-Souzdal.",37.62,55.75],
+[1236,0,"q","Les Mongols détruisent la Bulgarie de la Volga","En 1236, l'armée mongole de Batu attaque Bolghar, grande ville de la Bulgarie de la Volga, qui est pillée et incendiée.",49.08,54.98],
 [1242,0,"c","Bataille du lac Peïpous","Alexandre Nevski, prince de Novgorod, bat les chevaliers Teutoniques.",27.6,58.7,40],
-[1478,0,"q","Moscou annexe Novgorod","",31.27,58.52],
-[1547,0,"p","Ivan IV couronné tsar","",37.62,55.75],
+[1478,0,"q","Moscou annexe Novgorod","En 1478, Ivan III envoie son armée prendre le contrôle direct de Novgorod, abolit le veche et fait transporter sa cloche à Moscou, ce qui met fin à la république.",31.27,58.52],
+[1547,0,"p","Ivan IV couronné tsar","Le 16 janvier 1547, Ivan IV, âgé de seize ans, est couronné dans la cathédrale de la Dormition du Kremlin, premier souverain russe couronné tsar de toute la Russie.",37.62,55.75],
 [1598,1613,"c","Temps des troubles","Crise dynastique, famine, interventions polonaise et suédoise (1598-1613, ou 1606-1613 selon les périodisations).",37.62,55.75,300],
-[1670,1671,"c","Révolte de Stenka Razine","",45.0,48.7,300],
-[1773,1775,"c","Révolte de Pougatchev","",55.0,52.0,400],
+[1670,1671,"c","Révolte de Stenka Razine","Défait à Simbirsk et livré par des atamans cosaques, Stenka Razine est exécuté le 16 juin 1671 sur la place Rouge ; la répression est d'une brutalité très supérieure aux exactions des insurgés.",45.0,48.7,300],
+[1773,1775,"c","Révolte de Pougatchev","La révolte paysanne d'Emelian Pougatchev contre Catherine II dure de 1773 à 1775 ; trahi par ses cosaques, il est exécuté à Moscou le 21 janvier 1775.",55.0,52.0,400],
 [1812,0,"c","Campagne de Russie","Napoléon prend Moscou, puis se retire.",37.62,55.75,300],
-[1918,1922,"c","Guerre civile russe","",60.0,56.0,800],
-[1929,1933,"e","Collectivisation et famines","",45.0,51.0],
-[1942,1943,"c","Bataille de Stalingrad","",44.5,48.7,60],
-[1994,2009,"c","Guerres de Tchétchénie","",45.7,43.3,100],
-[1587,0,"f","Fondation de Tobolsk","",68.25,58.2],
-[1604,0,"f","Fondation de Tomsk","",84.95,56.48],
-[1632,0,"f","Fondation de Iakoutsk","",129.73,62.03],
-[1661,0,"f","Fondation d'Irkoutsk","",104.3,52.29],
-[1860,0,"f","Fondation de Vladivostok","",131.89,43.12],
-[1891,1916,"e","Transsibérien","",104.3,52.29],
+[1918,1922,"c","Guerre civile russe","Déclenchée par la révolution d'Octobre, la guerre civile oppose surtout l'Armée rouge aux Blancs, avec des interventions étrangères ; elle s'achève en 1922 par la victoire des bolcheviks.",60.0,56.0,800],
+[1929,1933,"e","Collectivisation et famines","La collectivisation forcée du premier plan quinquennal contribue à la famine de 1930-1933 ; on estime entre 5,7 et 8,7 millions le nombre de morts de faim.",45.0,51.0],
+[1942,1943,"c","Bataille de Stalingrad","Du 23 août 1942 au 2 février 1943, la VIe armée allemande se bat pour Stalingrad ; encerclée, elle capitule le 2 février et l'initiative stratégique passe aux Soviétiques.",44.5,48.7,60],
+[1994,2009,"c","Guerres de Tchétchénie","La première guerre (1994-1996) oppose l'armée russe aux séparatistes tchétchènes et s'achève par les accords de Khassaviourt ; la seconde commence en 1999 et sa phase de guérilla dure jusqu'en 2009 environ.",45.7,43.3,100],
+[1587,0,"f","Fondation de Tobolsk","En 1587, des cosaques menés par Danila Tchoulkov fondent Tobolsk près des ruines de Qashliq, ancienne capitale du khanat de Sibérie ; c'est la deuxième ville russe de Sibérie après Tioumen.",68.25,58.2],
+[1604,0,"f","Fondation de Tomsk","En 1604, Tomsk est fondée par décret du tsar Boris Godounov, à la demande du prince tatar Toïan ; des cosaques y construisent une forteresse sur la Tom.",84.95,56.48],
+[1632,0,"f","Fondation de Iakoutsk","En 1632, le détachement du sotnik Piotr Beketov construit le fort de la Lena (Lenski ostrog) ; il est déplacé en 1642-1643 sur le site actuel de Iakoutsk.",129.73,62.03],
+[1661,0,"f","Fondation d'Irkoutsk","En 1661, Iakov Pokhabov construit un petit fort près du site, avant-poste de l'expansion russe dans la région de l'Angara ; Irkoutsk reçoit le statut de ville en 1686.",104.3,52.29],
+[1860,0,"f","Fondation de Vladivostok","Le 2 juillet 1860, un poste militaire russe est fondé sur la baie de la Corne d'Or, après des accords territoriaux avec la Chine des Qing.",131.89,43.12],
+[1891,1916,"e","Transsibérien","Les travaux du Transsibérien commencent le 9 mars 1891 ; la ligne, longue de 9 289 km, ouvre le 21 juin 1904.",104.3,52.29],
 [1937,0,"p","Déportation des Coréens","Du Primorié vers l'Asie centrale.",131.89,43.12]]},
 "Vietnam":{lks:["vietnam","dai_viet","nguyen","champa","cochinchine","indochine"],w:"Histoire du Viêt Nam",ev:[
-[1075,0,"p","Premier concours mandarinal","",105.85,21.03],
+[1075,0,"p","Premier concours mandarinal","En 1075, sous le règne de Lý Nhân Tông, le Viêt Nam tient son premier concours impérial, destiné à choisir des fonctionnaires subalternes ; Lê Văn Thịnh en est le premier lauréat.",105.85,21.03],
 [1288,0,"c","Bataille du Bạch Đằng","Trần Hưng Đạo détruit la flotte mongole.",106.75,20.95,30],
 [1471,0,"q","Prise de Vijaya","Le Champa est réduit à une principauté.",109.1,13.9],
 [1627,1672,"c","Guerre Trịnh-Nguyễn","Le pays est coupé en deux.",106.6,17.5,150],
 [1789,0,"c","Victoire de Quang Trung sur les Qing","Bataille de Đống Đa.",105.83,21.01,20],
-[1858,0,"q","Expédition de Tourane","",108.22,16.05],
+[1858,0,"q","Expédition de Tourane","Le 1er septembre 1858, une expédition navale franco-espagnole prend Tourane (Da Nang), ce qui ouvre la campagne de Cochinchine.",108.22,16.05],
 [1883,1885,"q","Protectorats sur l'Annam et le Tonkin","Guerre franco-chinoise.",105.85,21.03],
-[1930,0,"f","Parti communiste indochinois","",105.85,21.03],
+[1930,0,"f","Parti communiste indochinois","Le Parti communiste indochinois est fondé en octobre 1930, quand le Parti communiste vietnamien est rebaptisé selon les directives du Komintern ; Hô Chi Minh en est le fondateur.",105.85,21.03],
 [1945,0,"p","Famine de 1945","Entre 600 000 et deux millions de morts au Nord selon les estimations (famine de 1944-1945).",105.85,21.03],
-[1945,0,"i","Proclamation de l'indépendance","",105.85,21.03],
-[1946,1954,"c","Guerre d'Indochine","",105.0,21.0,400],
-[1955,1975,"c","Guerre du Viêt Nam","",106.0,15.0,500],
-[1968,0,"c","Offensive du Têt","",107.59,16.46,200],
-[1979,0,"c","Guerre sino-vietnamienne","",106.0,22.4,100],
+[1945,0,"i","Proclamation de l'indépendance","Le 2 septembre 1945, Hô Chi Minh proclame l'indépendance sur la place Ba Dinh, à Hanoï, et fonde la République démocratique du Viêt Nam.",105.85,21.03],
+[1946,1954,"c","Guerre d'Indochine","Du 19 décembre 1946 à 1954, la guerre se solde par une victoire du Viet Minh ; la défaite française de Diên Biên Phu conduit à la conférence de Genève, qui sépare le Viêt Nam au 17e parallèle.",105.0,21.0,400],
+[1955,1975,"c","Guerre du Viêt Nam","Entre 1955 et le 30 avril 1975, le Nord-Viêt Nam, soutenu par la Chine et l'URSS, affronte le Sud-Viêt Nam, soutenu par les États-Unis ; le Nord l'emporte et le pays est réunifié en 1976.",106.0,15.0,500],
+[1968,0,"c","Offensive du Têt","Les 30 et 31 janvier 1968, les forces nord-vietnamiennes et du Viet Cong attaquent par surprise tout le Sud-Viêt Nam ; elles prennent temporairement plusieurs villes mais sont repoussées.",107.59,16.46,200],
+[1979,0,"c","Guerre sino-vietnamienne","Du 17 février au 16 mars 1979, la Chine envahit le nord du Viêt Nam après l'intervention vietnamienne au Cambodge de décembre 1978, puis retire ses troupes ; les deux camps revendiquent la victoire.",106.0,22.4,100],
 [1986,0,"e","Đổi mới","Ouverture économique.",105.85,21.03]]},
 "Laos":{lks:["laos","lan_xang","laos_k"],w:"Histoire du Laos",ev:[
-[1354,0,"f","Lan Xang","",102.14,19.89],
-[1560,0,"p","Vientiane capitale","",102.6,17.97],
+[1353,0,"f","Lan Xang","Vers 1353, Fa Ngum fonde le royaume de Lan Xang (« le million d'éléphants »), avec pour capitale Muang Sua, future Luang Prabang.",102.14,19.89],
+[1560,0,"p","Vientiane capitale","En 1560, le roi Setthathirath déplace la capitale de Luang Prabang à Vientiane.",102.6,17.97],
 [1827,1828,"c","Révolte d'Anouvong","Vientiane rasée par le Siam.",102.6,17.97,80],
-[1893,0,"q","Protectorat français","",102.6,17.97],
-[1964,1973,"c","Bombardements américains","",103.0,19.5,250],
-[1975,0,"f","République démocratique populaire","",102.6,17.97]]},
+[1893,0,"q","Protectorat français","Du 13 juillet au 3 octobre 1893, la crise franco-siamoise s'achève par le traité du 3 octobre, signé après l'arrivée de canonnières françaises à Bangkok ; il ouvre la voie au protectorat français sur le Laos.",102.6,17.97],
+[1964,1973,"c","Bombardements américains","De 1964 à 1973, les régions du Laos tenues par le Nord-Viêt Nam subissent ce que l'article qualifie de plus intense campagne de bombardements de l'histoire.",103.0,19.5,250],
+[1975,0,"f","République démocratique populaire","Le 2 décembre 1975, la victoire du Pathet Lao et des Nord-Vietnamiens met fin au royaume du Laos et établit la République démocratique populaire lao.",102.6,17.97]]},
 "Cambodia":{lks:["cambodia","khmer"],w:"Histoire du Cambodge",ev:[
 [1181,1218,"p","Jayavarman VII","Bayon, routes, hôpitaux.",103.86,13.44],
-[1431,0,"q","Prise d'Angkor","",103.86,13.44],
-[1863,0,"p","Protectorat français","",104.92,11.56],
-[1953,0,"i","Indépendance","",104.92,11.56],
-[1970,1975,"c","Guerre civile","",104.92,11.56,200],
-[1975,1979,"c","Régime des Khmers rouges","",104.92,11.56,250],
-[1979,0,"q","Intervention vietnamienne","",104.92,11.56],
-[1991,0,"p","Accords de Paris","",104.92,11.56]]},
+[1431,0,"q","Prise d'Angkor","En 1431, le roi d'Ayutthaya Borommaracha II prend Angkor après un siège ; le roi khmer Ponhea Yat abandonne la ville et déplace sa cour vers le sud.",103.86,13.44],
+[1863,0,"p","Protectorat français","Le 11 août 1863, le roi Norodom signe le traité qui place le Cambodge sous protection française ; un résident général à Phnom Penh détient l'essentiel du pouvoir.",104.92,11.56],
+[1953,0,"i","Indépendance","Le 9 novembre 1953, sous le roi Sihanouk, le Cambodge obtient son indépendance complète.",104.92,11.56],
+[1970,1975,"c","Guerre civile","Le 18 mars 1970, l'Assemblée nationale écarte Norodom Sihanouk ; le régime de Lon Nol affronte les Khmers rouges et les Nord-Vietnamiens jusqu'à la prise de Phnom Penh, le 17 avril 1975.",104.92,11.56,200],
+[1975,1979,"c","Régime des Khmers rouges","Du 17 avril 1975 au 7 janvier 1979, les politiques du régime sont liées à la mort de 1,5 à 2 millions de personnes, environ un quart de la population.",104.92,11.56,250],
+[1979,0,"q","Intervention vietnamienne","Le Viêt Nam envahit le Kampuchéa démocratique le 25 décembre 1978 ; ses forces et des dissidents cambodgiens entrent à Phnom Penh le 7 janvier 1979 et chassent le gouvernement khmer rouge.",104.92,11.56],
+[1991,0,"p","Accords de Paris","Les accords de Paris sont signés en octobre 1991 ; l'APRONUC, créée en février 1992, doit organiser des élections, désarmer les groupes armés et protéger les droits de l'homme.",104.92,11.56]]},
 "Thailand":{lks:["siam","sukhothai","ayutthaya","lanna","hariphunchai","dvaravati","lavo","thai_m"],w:"Histoire de la Thaïlande",ev:[
-[1238,0,"f","Sukhothaï","",99.7,17.0],
-[1296,0,"f","Chiang Mai","",98.99,18.79],
-[1569,0,"q","Première chute d'Ayutthaya","",100.57,14.35],
+[1238,0,"f","Sukhothaï","En 1238, le chef local Pho Khun Bang Klang Hao se révolte contre le gouverneur de Sukhodaya, fonde un État thaï indépendant et prend le nom de règne de Si Inthrathit.",99.7,17.0],
+[1296,0,"f","Chiang Mai","Le roi Mangrai fonde Chiang Mai en 1296, sur un site que les Lawa appelaient Wiang Nopburi ; elle remplace Chiang Rai comme capitale du royaume de Lan Na.",98.99,18.79],
+[1569,0,"q","Première chute d'Ayutthaya","Dans la nuit du 7 août 1569, l'armée de Bayinnaung prend Ayutthaya, dont un espion ouvre les portes ; la ville est pillée et devient un État vassal birman.",100.57,14.35],
 [1688,0,"p","Révolution siamoise","Expulsion des Français.",100.57,14.35],
-[1855,0,"e","Traité Bowring","",100.5,13.75],
-[1893,0,"c","Crise franco-siamoise","",100.5,13.75,30],
-[1932,0,"p","Fin de la monarchie absolue","",100.5,13.75],
-[1939,0,"p","Le Siam devient la Thaïlande","",100.5,13.75],
-[1973,1976,"c","Soulèvement étudiant et massacre de Thammasat","",100.49,13.76,10],
-[2014,0,"p","Coup d'État","",100.5,13.75]]},
+[1855,0,"e","Traité Bowring","Le 18 avril 1855, John Bowring signe avec les envoyés du roi Mongkut un traité qui soumet les Britanniques à la juridiction consulaire et fixe à 3 % les droits d'importation.",100.5,13.75],
+[1893,0,"c","Crise franco-siamoise","Du 13 juillet au 3 octobre 1893, la crise franco-siamoise s'achève par le traité du 3 octobre, après l'arrivée de canonnières françaises à Bangkok ; le Siam cède le Laos à la France.",100.5,13.75,30],
+[1932,0,"p","Fin de la monarchie absolue","Le 24 juin 1932, le Khana Ratsadon (Parti du peuple) renverse sans presque de violence la monarchie absolue ; le roi Prajadhipok reste sur le trône et une charte provisoire crée une Assemblée nationale.",100.5,13.75],
+[1939,0,"p","Le Siam devient la Thaïlande","Le pays, jusque-là nommé Siam, est officiellement rebaptisé Thaïlande le 24 juin 1939.",100.5,13.75],
+[1973,1976,"c","Soulèvement étudiant et massacre de Thammasat","Le soulèvement du 14 octobre 1973 chasse la dictature militaire ; le 6 octobre 1976, police et paramilitaires d'extrême droite attaquent les manifestants de gauche de l'université Thammasat.",100.49,13.76,10],
+[2014,0,"p","Coup d'État","Le 22 mai 2014, le général Prayut Chan-o-cha prend le pouvoir après des mois de troubles et met en place une junte, le Conseil national pour la paix et l'ordre.",100.5,13.75]]},
 "Myanmar":{lks:["burma","pagan","ava","toungoo","konbaung","hanthawaddy","mrauk_u","shan","mon"],w:"Histoire de la Birmanie",ev:[
-[1044,0,"f","Anawrahta unifie la Birmanie","",94.86,21.17],
-[1287,0,"q","Invasion mongole","",94.86,21.17],
-[1539,0,"q","Les Taungû prennent Pégou","",96.48,17.34],
-[1752,0,"f","Alaungpaya","",95.7,22.6],
-[1852,0,"q","Basse-Birmanie britannique","",96.16,16.8],
-[1886,0,"q","Rattachement à l'Inde britannique","",96.08,21.97],
-[1942,1945,"c","Occupation japonaise","",96.16,16.8,300],
+[1044,0,"f","Anawrahta unifie la Birmanie","Monté sur le trône de Pagan en 1044 après avoir tué le roi Sokkate en combat singulier, Anawrahta prend en 1057 la ville môn de Thaton après un siège d'environ trois mois.",94.86,21.17],
+[1287,0,"q","Invasion mongole","Les Mongols de Kubilaï envahissent la Birmanie en 1277 ; en 1287, le roi Narathihapate est assassiné par son fils et, après une seconde invasion, les vassaux de Pagan font sécession.",94.86,21.17],
+[1539,0,"q","Les Taungû prennent Pégou","Pendant la campagne de 1538-1539, les forces de Tabinshwehti percent les défenses de Pégou et prennent la ville ; Taungû contrôle tout le Hanthawaddy dès mi-1541.",96.48,17.34],
+[1752,0,"f","Alaungpaya","En 1752, Aung Zeya refuse la soumission exigée par Hanthawaddy et se proclame roi sous le nom d'Alaungpaya, le 29 février, fondant la dynastie Konbaung ; il reprend Ava le 3 janvier 1754.",95.7,22.6],
+[1852,0,"q","Basse-Birmanie britannique","Après la chute de Martaban le 5 avril 1852, la Compagnie des Indes prend la Basse-Birmanie ; l'annexion de Pégou est proclamée le 20 janvier 1853, sans traité.",96.16,16.8],
+[1886,0,"q","Rattachement à l'Inde britannique","Après la guerre du 7 au 29 novembre 1885, la Grande-Bretagne annexe formellement la Birmanie le 1er janvier 1886, intégrée à l'Inde britannique.",96.08,21.97],
+[1942,1945,"c","Occupation japonaise","Le Japon envahit la Birmanie en 1942 et la déclare nominalement indépendante le 1er août 1943 ; les Alliés l'ont chassé en avril 1945.",96.16,16.8,300],
 [1948,0,"i","Indépendance","Aung San assassiné en 1947.",96.16,16.8],
-[1962,0,"p","Coup d'État de Ne Win","",96.16,16.8],
-[1988,0,"c","Soulèvement 8888","",96.16,16.8,30],
-[2017,0,"c","Exode des Rohingyas","",92.9,20.8,100]]},
+[1962,0,"p","Coup d'État de Ne Win","Le 2 mars 1962, l'armée du général Ne Win renverse le gouvernement civil d'U Nu et installe un Conseil révolutionnaire ; ce coup « sans effusion de sang » ouvre des décennies de domination militaire.",96.16,16.8],
+[1988,0,"c","Soulèvement 8888","Le 8 août 1988, grève générale et manifestations de masse éclatent ; les soldats tirent sur la foule, puis l'armée prend le pouvoir le 18 septembre.",96.16,16.8,30],
+[2017,0,"c","Exode des Rohingyas","Après les opérations militaires lancées le 25 août 2017, près de 690 000 Rohingyas ont fui l'État d'Arakan pour le Bangladesh en janvier 2018.",92.9,20.8,100]]},
 "Malaysia":{lks:["malaya","malacca","johor","malay_sult","malay_s"],w:"Histoire de la Malaisie",ev:[
-[1400,0,"f","Fondation de Malacca","",102.25,2.2],
-[1641,0,"q","Malacca néerlandaise","",102.25,2.2],
-[1786,0,"f","Penang britannique","",100.33,5.41],
+[1400,0,"f","Fondation de Malacca","Vers 1400, Parameswara fonde le sultanat de Malacca, qui devient un grand carrefour commercial du détroit ; les Portugais en prennent la capitale en 1511.",102.25,2.2],
+[1641,0,"q","Malacca néerlandaise","En janvier 1641, la Compagnie néerlandaise des Indes orientales et ses alliés javanais, environ 700 hommes, prennent Malacca aux Portugais, aidés par des troupes du Johor.",102.25,2.2],
+[1786,0,"f","Penang britannique","En 1786, Francis Light obtient l'île de Penang du sultan de Kedah ; le 11 août, il la revendique pour la Couronne et fonde George Town.",100.33,5.41],
 [1824,0,"p","Traité anglo-néerlandais","Partage du détroit.",102.25,2.2],
-[1874,0,"p","Traité de Pangkor","",100.55,4.23],
+[1874,0,"p","Traité de Pangkor","Le 20 janvier 1874, le traité de Pangkor reconnaît Abdullah comme sultan de Perak face à Ismail et impose un résident britannique, James Birch.",100.55,4.23],
 [1948,1960,"c","État d'urgence malais","Guérilla communiste.",101.7,4.0,250],
-[1957,0,"i","Indépendance","",101.69,3.14],
-[1963,0,"f","Fédération de Malaisie","",101.69,3.14],
-[1969,0,"c","Émeutes du 13 mai","",101.69,3.14,20]]},
-"Singapore":{lks:["singapore"],w:"Histoire de Singapour",ev:[[1819,0,"f","Comptoir britannique","",103.85,1.29],[1942,0,"q","Chute de Singapour","",103.85,1.29],[1965,0,"i","Indépendance","",103.85,1.29]]},
-"Brunei":{lks:["brunei"],w:"Histoire de Brunei",ev:[[1578,0,"c","Guerre de Castille","Contre l'Espagne : Brunei est capturé en avril 1578, puis les Espagnols regagnent Manille le 26 juin.",114.94,4.89,30],[1841,0,"p","Sarawak cédé à James Brooke","Le sultan offre à James Brooke le gouvernorat en 1841 (titre de rajah le 24 septembre 1841) ; cession de la souveraineté en 1842 ; indépendance du Sarawak reconnue par le sultan en 1843.",110.34,1.55],[1888,0,"p","Protectorat britannique","",114.94,4.89],[1984,0,"i","Indépendance","",114.94,4.89]]},
+[1957,0,"i","Indépendance","Le 31 août 1957, la Malaisie britannique devient indépendante sous le nom de Fédération de Malaya.",101.69,3.14],
+[1963,0,"f","Fédération de Malaisie","Le 16 septembre 1963, la Malaya s'unit à Sabah, au Sarawak et à Singapour pour former la Malaisie ; Singapour en sort en août 1965.",101.69,3.14],
+[1969,0,"c","Émeutes du 13 mai","Le 13 mai 1969, des émeutes entre Malais et Chinois éclatent à Kuala Lumpur après les législatives du 10 mai ; le bilan officiel est de 196 morts, d'autres sources parlent de 600 à plus de 1 000.",101.69,3.14,20]]},
+"Singapore":{lks:["singapore"],w:"Histoire de Singapour",ev:[[1819,0,"f","Comptoir britannique","Le 6 février 1819, Stamford Raffles signe avec le souverain de Johor un traité qui permet aux Britanniques d'établir un comptoir sur l'île.",103.85,1.29],[1942,0,"q","Chute de Singapour","Le 15 février 1942, les forces japonaises capturent la garnison britannique de Singapour.",103.85,1.29],[1965,0,"i","Indépendance","Le 9 août 1965, Singapour devient une république souveraine après sa séparation de la Malaisie.",103.85,1.29]]},
+"Brunei":{lks:["brunei"],w:"Histoire de Brunei",ev:[[1578,0,"c","Guerre de Castille","Contre l'Espagne : Brunei est capturé en avril 1578, puis les Espagnols regagnent Manille le 26 juin.",114.94,4.89,30],[1841,0,"p","Sarawak cédé à James Brooke","Le sultan offre à James Brooke le gouvernorat en 1841 (titre de rajah le 24 septembre 1841) ; cession de la souveraineté en 1842 ; indépendance du Sarawak reconnue par le sultan en 1843.",110.34,1.55],[1888,0,"p","Protectorat britannique","En 1888, Brunei devient un protectorat britannique : la Grande-Bretagne prend en charge ses affaires extérieures.",114.94,4.89],[1984,0,"i","Indépendance","Le 1er janvier 1984, le protectorat prend fin et Brunei devient un État pleinement souverain.",114.94,4.89]]},
 "Indonesia":{lks:["insulinde","srivijaya","malayu","kahuripan","kediri","singhasari","majapahit","islam_states","nusantara","pasai","aceh","papua"],w:"Histoire de l'Indonésie",ev:[
 [1365,0,"p","Nagarakretagama","Poème décrivant Majapahit.",112.38,-7.56],
-[1527,0,"q","Demak l'emporte sur Majapahit","",110.64,-6.89],
-[1607,1636,"p","Iskandar Muda à Aceh","",95.32,5.55],
+[1527,0,"q","Demak l'emporte sur Majapahit","Sous Trenggana, Demak conquiert les derniers vestiges de Majapahit, dernier État javanais hindou-bouddhiste, et prend Tuban vers 1527.",110.64,-6.89],
+[1607,1636,"p","Iskandar Muda à Aceh","Sultan d'Aceh du 4 avril 1607 au 27 décembre 1636, Iskandar Muda mène le sultanat à son extension maximale (Deli, Aru, Pahang, Kedah, Perak, Nias) ; son attaque de Malacca en 1629 échoue.",95.32,5.55],
 [1621,0,"c","Massacre des îles Banda","Conquête par Jan Pieterszoon Coen.",129.9,-4.53,30],
-[1667,1669,"q","Conquête de Makassar","",119.42,-5.14],
+[1667,1669,"q","Conquête de Makassar","La guerre de Makassar (1666-1669) voit la Compagnie néerlandaise et ses alliés bugis vaincre Gowa : traité de Bungaya en novembre 1667, puis chute de Somba Opu en juin 1669.",119.42,-5.14],
 [1755,0,"p","Partage de Mataram","Traité de Giyanti.",110.36,-7.8],
 [1815,0,"p","Éruption du Tambora","La plus violente de l'histoire récente.",118.0,-8.25],
-[1873,1904,"c","Guerre d'Aceh","",95.32,5.55,150],
-[1883,0,"p","Éruption du Krakatoa","",105.42,-6.1],
+[1873,1904,"c","Guerre d'Aceh","La guerre commence en mars 1873, quand les Néerlandais lancent une campagne pour annexer le sultanat d'Aceh ; le sultanat se rend en 1904, la guérilla se poursuivant ensuite.",95.32,5.55,150],
+[1883,0,"p","Éruption du Krakatoa","L'éruption de 1883 et les tsunamis qu'elle provoque font 36 417 morts ; des vagues atteignant 42 mètres frappent l'ouest de Java et détruisent la ville de Merak.",105.42,-6.1],
 [1846,1906,"c","Conquête de Bali","Suicides collectifs (puputan) des cours balinaises.",115.22,-8.65,40],
-[1942,1945,"q","Occupation japonaise","",106.8,-6.2],
-[1945,1949,"c","Révolution nationale","",110.4,-7.5,400],
-[1998,0,"p","Chute de Suharto","",106.83,-6.2]]},
-"Timor-Leste":{lks:["timor"],w:"Histoire du Timor oriental",ev:[[1702,0,"f","Gouverneur portugais à Lifau","",124.3,-9.2],[1975,0,"q","Invasion indonésienne","",125.57,-8.56],[1991,0,"c","Massacre de Santa Cruz","",125.57,-8.56,10],[1999,0,"p","Référendum et violences","",125.57,-8.56]]},
+[1942,1945,"q","Occupation japonaise","Le Japon attaque l'Indonésie néerlandaise en janvier 1942 ; les Néerlandais capitulent les 8-9 mars et l'occupation s'achève avec la reddition japonaise du 15 août 1945.",106.8,-6.2],
+[1945,1949,"c","Révolution nationale","Après la proclamation d'indépendance de Sukarno et Hatta le 17 août 1945, quatre ans de combats contre les Néerlandais s'achèvent le 27 décembre 1949 par le transfert de souveraineté.",110.4,-7.5,400],
+[1998,0,"p","Chute de Suharto","Le 21 mai 1998, après plus de trente ans de pouvoir, Suharto démissionne sous la pression de la crise financière asiatique et des émeutes de mai ; Habibie lui succède.",106.83,-6.2]]},
+"Timor-Leste":{lks:["timor"],w:"Histoire du Timor oriental",ev:[[1702,0,"f","Gouverneur portugais à Lifau","En 1702, le vice-roi de Goa nomme António Coelho Guerreiro gouverneur ; envoyé à Lifau, il en fait la capitale des possessions portugaises des petites îles de la Sonde.",124.3,-9.2],[1975,0,"q","Invasion indonésienne","Le 7 décembre 1975, les forces indonésiennes bombardent Dili depuis la mer, débarquent et parachutent des troupes, et prennent la ville vers midi ; des civils sont tués ensuite.",125.57,-8.56],[1991,0,"c","Massacre de Santa Cruz","Le 12 novembre 1991, des soldats indonésiens tirent sur des Timorais venus à un enterrement au cimetière de Santa Cruz, à Dili, et tuent au moins 250 personnes.",125.57,-8.56,10],[1999,0,"p","Référendum et violences","Le 30 août 1999, 78,5 % des votants choisissent l'indépendance ; des milices pro-indonésiennes déchaînent ensuite la violence et au moins 1 400 civils auraient été tués.",125.57,-8.56]]},
 "Philippines":{lks:["philippines","barangay"],w:"Histoire des Philippines",ev:[
 [1521,0,"c","Bataille de Mactan","Magellan est tué par Lapu-Lapu.",123.98,10.31,10],
-[1565,0,"f","Legazpi à Cebu","",123.89,10.31],
+[1565,0,"f","Legazpi à Cebu","Le 27 avril 1565, l'expédition de Legazpi débarque à Cebu et bat le rajah Tupas ; les Espagnols y fondent la colonie de Villa del Santísimo Nombre de Jesús.",123.89,10.31],
 [1872,0,"c","Mutinerie de Cavite","Exécution de trois prêtres philippins.",120.9,14.48,10],
 [1896,0,"c","Révolution philippine","Le Katipunan se soulève ; exécution de José Rizal.",120.98,14.6,150],
 [1898,0,"i","Proclamation d'indépendance","Par Emilio Aguinaldo.",120.93,14.43],
-[1899,1902,"c","Guerre américano-philippine","",121.0,15.0,400],
-[1935,0,"p","Commonwealth des Philippines","",120.98,14.6],
+[1899,1902,"c","Guerre américano-philippine","La guerre commence le 4 février 1899 à Manille, après le refus américain de reconnaître la première République philippine ; les États-Unis la déclarent finie le 4 juillet 1902.",121.0,15.0,400],
+[1935,0,"p","Commonwealth des Philippines","Le 15 novembre 1935, le Commonwealth des Philippines est inauguré à Manille, en application de la loi Tydings-McDuffie ; Manuel Quezon, élu avec près de 68 % des voix, le dirige.",120.98,14.6],
 [1942,1945,"q","Occupation japonaise","Marche de la mort de Bataan.",120.5,14.6],
-[1946,0,"i","Indépendance","",120.98,14.6],
-[1972,1981,"p","Loi martiale de Marcos","",120.98,14.6],
-[1986,0,"p","Révolution « People Power »","",120.98,14.6]]},
-"Hong Kong":{lks:["hongkong"],w:"Histoire de Hong Kong",ev:[[1841,0,"q","Occupation britannique","",114.17,22.3],[1860,0,"p","Kowloon cédé","",114.17,22.32],[1898,0,"p","Bail des Nouveaux Territoires","",114.1,22.4],[1941,1945,"q","Occupation japonaise","",114.17,22.3],[1997,0,"p","Rétrocession","",114.17,22.3],[2019,0,"c","Manifestations","",114.17,22.3,10]]}
+[1946,0,"i","Indépendance","Le 4 juillet 1946, les États-Unis reconnaissent l'indépendance des Philippines par le traité de Manille.",120.98,14.6],
+[1972,1981,"p","Loi martiale de Marcos","Marcos signe le 21 septembre 1972 la proclamation 1081 instaurant la loi martiale ; elle est levée officiellement le 17 janvier 1981, mais il garde l'essentiel de ses pouvoirs.",120.98,14.6],
+[1986,0,"p","Révolution « People Power »","Du 22 au 25 février 1986, plus de deux millions de Philippins manifestent surtout sur l'EDSA ; Marcos s'exile à Hawaï et Corazon Aquino devient présidente.",120.98,14.6]]},
+"Hong Kong":{lks:["hongkong"],w:"Histoire de Hong Kong",ev:[[1841,0,"q","Occupation britannique","Les 25 et 26 janvier 1841, les Britanniques occupent l'île de Hong Kong ; le traité de Nankin la leur cède en 1842.",114.17,22.3],[1860,0,"p","Kowloon cédé","En 1860, la convention de Pékin cède à la Grande-Bretagne la péninsule de Kowloon, au sud de Boundary Street.",114.17,22.32],[1898,0,"p","Bail des Nouveaux Territoires","En 1898, une convention loue les Nouveaux Territoires à la Grande-Bretagne pour 99 ans.",114.1,22.4],[1941,1945,"q","Occupation japonaise","Le Japon occupe Hong Kong du 23 décembre 1941 au 15 août 1945 ; la reddition de la colonie a lieu le 25 décembre 1941.",114.17,22.3],[1997,0,"p","Rétrocession","Le 1er juillet 1997, la Grande-Bretagne rétrocède Hong Kong à la République populaire de Chine.",114.17,22.3],[2019,0,"c","Manifestations","En juin 2019, des manifestations de masse éclatent contre un projet de loi d'extradition ; la marche du 9 juin réunit des centaines de milliers de personnes et le texte est suspendu le 15 juin.",114.17,22.3,10]]}
 };
 const GLOBAL=[
 [1054,0,"Schisme entre Rome et Constantinople","Rupture, datée par convention de 1054, entre Églises latine et grecque ; elle se creuse sur plusieurs siècles.","reg:west"],
@@ -3593,7 +3606,7 @@ const SCENES=[
 {d:"IVe – VIe siècles",snap:"600",t:"Le bouddhisme gagne la Corée et le Japon",x:"Le bouddhisme arrive au Koguryo (372), puis au Baekje et au Silla (religion d'État en 528) ; depuis le Baekje, il atteint le Japon du Yamato (538 ou 552 selon les traditions). L'écriture chinoise, le confucianisme et les techniques continentales l'accompagnent.",
  ar:[["relig",[[112.4,34.6],[118.8,32.06],[126.9,37],[127.1,36.5],[130.5,33.6],[135.8,34.7]]]],pins:[["Gyeongju",129.21,35.84],["Asuka",135.82,34.47]],hl:["Koguryo","Silla","Yamato"],
  src:["w:Bouddhisme en Corée","w:Bouddhisme au Japon","w:Période Asuka"]},
-{d:"552 – 618",snap:"600",t:"Les Türk et la réunification de la Chine",x:"Le khaganat türk (552) domine les steppes de la Mandchourie à la mer Noire ; ses successeurs du second khaganat laissent les inscriptions de l'Orkhon (VIIIe s.), parmi les plus anciens textes turcs. La dynastie Sui réunifie la Chine (589) et fait creuser le Grand Canal entre le Yangzi et le Nord (605-609).",
+{d:"552 – 618",snap:"600",t:"Les Türk et la réunification de la Chine",x:"Le khaganat türk (552) domine les steppes de la Mandchourie à la mer Noire ; ses successeurs du second khaganat laissent les inscriptions de l'Orkhon (VIIIe s.), parmi les plus anciens textes turcs. La dynastie Sui réunifie la Chine (589) et fait creuser le Grand Canal entre le Yangzi et le Nord (605–609).",
  ar:[["conq",[[106,47],[90,45],[75,44],[65,42]]],["trade",[[120.15,30.25],[119.4,32.4],[116.5,34.5],[114.3,34.8],[112.45,34.62],[116.4,39.9]]]],pins:[["Chang'an",108.94,34.34],["Luoyang",112.45,34.62]],hl:["Göktürks","Sui Empire"],
  src:["w:Khaganat turc","w:Dynastie Sui","w:Grand Canal (Chine)"]},
 {d:"622 – 751",snap:"800",t:"L'expansion de l'islam",x:"Après l'hégire (622) et la mort de Mahomet (632), les armées arabes conquièrent l'Iran sassanide (Qadisiyya 636, Nahavand 642), le Sind (711–714) et la Transoxiane. Les Omeyyades règnent depuis Damas (661–750), puis les Abbassides fondent Bagdad (762). En 751, à Talas, les Arabes battent une armée Tang.",
@@ -3606,7 +3619,7 @@ const SCENES=[
 {d:"VIIe – IXe siècles",snap:"800",t:"L'empire tibétain",x:"Unifié par Songtsen Gampo (VIIe s.), le Tibet devient une grande puissance : il dispute le Tarim aux Tang et occupe brièvement Chang'an (763). Le bouddhisme y est adopté. Un traité de paix est gravé à Lhassa (821–823) ; l'empire s'effondre en 842.",
  ar:[["conq",[[91.1,29.65],[95,35],[100,37],[103,36],[108.9,34.3]]],["conq",[[91.1,29.65],[85,33],[80,37],[78,39.5]]]],pins:[["Lhassa",91.12,29.65],["Chang'an",108.94,34.34]],hl:["Tibetan Empire"],
  src:["w:Empire tibétain","w:Songtsen Gampo"]},
-{d:"VIIe – Xe siècles",snap:"800",t:"Thalassocraties et royaumes indianisés",x:"Par la route maritime entre l'Inde et la Chine, Srivijaya (Sumatra) contrôle par moments le détroit de Malacca. À Java, les Shailendra élèvent Borobudur (achevé en 825). Le Champa et le Chenla adoptent écritures, cultes hindous et bouddhistes venus de l'Inde ; en 802, Jayavarman II proclame l'indépendance du Khmer vis-à-vis de Java.",
+{d:"VIIe – Xe siècles",snap:"800",t:"Thalassocraties et royaumes indianisés",x:"Par la route maritime entre l'Inde et la Chine, Srivijaya (Sumatra) contrôle par moments le détroit de Malacca. À Java, les Shailendra élèvent Borobudur (achevé en 825). Le Champa et le Chenla adoptent écritures, cultes hindous et bouddhistes venus de l'Inde ; en 802, Jayavarman II proclame l'indépendance du pays khmer vis-à-vis de Java.",
  ar:[["sea",[[80.3,13],[95,6],[100,4],[104.75,-2.99],[107,10],[110,16],[113.26,23.13]]]],pins:[["Palembang",104.75,-2.99],["Borobudur",110.2,-7.61],["Kanchipuram",79.7,12.83],["Canton",113.26,23.13]],hl:["Srivijaya Empire","Chen-La","Champa","Mataram"],
  src:["w:Srivijaya","w:Borobudur","w:Indianisation de l'Asie du Sud-Est"]},
 {d:"VIIe – IXe siècles",snap:"800",t:"Corée et Japon : des États sur le modèle Tang",x:"Le Silla unifie la majeure partie de la péninsule coréenne (668–676) ; au nord, le Balhae (698–926) lui fait face. Au Japon, les capitales de Nara (710) puis Heian-kyō (794) reproduisent le plan de Chang'an.",
@@ -3614,7 +3627,7 @@ const SCENES=[
 {d:"750 – 1000",snap:"900",t:"Bagdad et la renaissance persane",x:"La Bagdad des Abbassides attire savants et traducteurs : al-Khwarizmi y fonde l'algèbre (IXe s.) et le papier s'y répand. À l'est, les Samanides de Boukhara (819–999) font renaître la langue persane (Roudaki) tout en employant des esclaves militaires turcs, futurs maîtres de la région.",
  ar:[["trade",[[44.36,33.31],[51.4,35.6],[59.6,36.3],[64.42,39.77],[66.96,39.65]]]],pins:[["Bagdad",44.36,33.31],["Boukhara",64.42,39.77],["Nichapour",58.8,36.21]],hl:["Abbasid Caliphate","Samanid Empire","Saffarids"],
  src:["w:Maison de la sagesse","w:Al-Khwârizmî","w:Samanides"]},
-{d:"840 – 960",snap:"900",t:"Fin des Tang et nouvelles puissances",x:"Le khaganat ouïghour est détruit par les Kirghiz (840) et l'empire tibétain s'effondre (842). En Chine, la révolte de Huang Chao (875–884) ruine les Tang, qui disparaissent en 907 : c'est l'époque des Cinq Dynasties et des Dix Royaumes, jusqu'en 979. Les Khitan fondent l'empire Liao (916), le Viêt Nam se libère de la Chine (939), Goryeo unifie la Corée (936) et les Song, fondés en 960, réunifient la Chine en 979.",
+{d:"840 – 960",snap:"900",t:"Fin des Tang et nouvelles puissances",x:"Le khaganat ouïghour est détruit par les Kirghiz (840) et l'empire tibétain s'effondre (842). En Chine, la révolte de Huang Chao (875–884) ruine les Tang, qui disparaissent en 907 : c'est l'époque des Cinq Dynasties et des Dix Royaumes, jusqu'en 979. Les Khitans fondent l'empire Liao (916), le Viêt Nam se libère de la Chine (938–939), Goryeo unifie la Corée (936) et les Song, fondés en 960, réunifient la Chine en 979.",
  ar:[["mig",[[100,48],[93,44],[89,43]]]],pins:[["Kaifeng",114.3,34.8],["Bạch Đằng",106.75,20.95],["Kaesong",126.56,37.97]],hl:["Tang Empire","Khitans","Uyghurs","Tibetan Empire"],
  src:["w:Cinq Dynasties et Dix Royaumes","w:Révolte de Huang Chao","w:Khaganat ouïghour"]},
 {d:"Vers l'an 1000",snap:"1000",t:"L'Asie en l'an 1000",x:"La Chine des Song, peut-être le pays le plus riche du monde, cohabite avec les Liao des steppes. Mahmud de Ghazni multiplie les raids en Inde du Nord, où dominent des royaumes rajputs ; au sud, les Chola de Thanjavur arment des flottes. L'empire khmer et Srivijaya dominent l'Asie du Sud-Est ; au Japon, la cour de Heian connaît son âge d'or. La carte principale commence ici.",
@@ -3630,8 +3643,7 @@ const INOTES=[
  ["Anyang","Dernière capitale des Shang (vers 1300–1046 av. J.-C.) : les inscriptions sur os et carapaces y forment le plus ancien corpus d'écriture chinoise attesté à ce jour."],
  ["Persépolis","Capitale cérémonielle des Achéménides (fondée vers 518 av. J.-C.), en grande partie détruite par un incendie après sa prise par Alexandre en 330 av. J.-C."],
  ["Pataliputra","Capitale de l'empire maurya ; Ashoka y règne et fait graver ses édits bouddhiques sur rochers et colonnes dans toute l'Inde."],
- ["Flèche violette","Conquête d'Alexandre le Grand (334–323 av. J.-C.), de la Macédoine jusqu'à l'Indus ; ses successeurs séleucides puis gréco-bactriens diffusent l'hellénisme en Asie."],
- ["Fond de carte (vers l'an 1)","Les territoires dessinés sont ceux de l'an 1, aboutissement de cette longue histoire : empire Han à l'est, empire parthe à l'ouest.","Han"]],
+ ["Flèche violette","Conquête d'Alexandre le Grand (334–323 av. J.-C.), de la Macédoine jusqu'à l'Indus ; ses successeurs séleucides puis gréco-bactriens diffusent l'hellénisme en Asie."]],
 /* 1 Han, Parthes */ [
  ["Empire Han","Capitale Chang'an ; près de 58 millions d'habitants au recensement de l'an 2, administration de fonctionnaires lettrés et monopole d'État du sel et du fer.","Han"],
  ["Xiongnu","Confédération nomade de Mongolie qui rançonne les Han ; divisée en 48 apr. J.-C., sa branche méridionale se soumet à la Chine.","Xiongnu"],
@@ -3639,7 +3651,7 @@ const INOTES=[
  ["Royaumes saka et indo-parthes","Des peuples iraniens venus des steppes gouvernent l'Afghanistan et le nord-ouest de l'Inde ; Taxila en est la grande ville.","Saka Kingdom"],
  ["Empire romain","Il atteint la Syrie et l'Égypte ; ses marchands achètent soie, poivre et épices payés en or et en argent.","Roman Empire"],
  ["Arabie du Sud","Royaumes himyarite et du Hadramaout : l'encens et la myrrhe y sont récoltés et exportés par caravanes et par mer.","Himyarite Kingdom"],
- ["Kachgar, Taxila","Étapes caravanières : Kachgar, carrefour des routes au débouché du Tarim ; Taxila, ville de marchands."],
+ ["Kachgar et Taxila","Étapes caravanières : Kachgar, carrefour des routes au débouché du Tarim ; Taxila, ville de marchands."],
  ["Pointillés jaunes et bleus","Routes de la soie terrestres (oasis du Tarim, Iran) et route maritime de la mousson (mer Rouge – côte de Malabar)."],
  ["Corée et Japon","Koguryo et Silla apparaissent dans la péninsule ; l'archipel japonais est encore morcelé en chefferies (époque Yayoi).","Koguryo"]],
 /* 2 Kouchans */ [
@@ -3662,8 +3674,8 @@ const INOTES=[
  ["Koguryo","Royaume du nord de la Corée et de la Mandchourie, à son apogée sous Gwanggaeto (391–412 ou 413).","Koguryo"]],
 /* 4 Bouddhisme Corée Japon */ [
  ["Koguryo","Premier royaume coréen à adopter le bouddhisme (372), venu de Chine du Nord.","Koguryo"],
- ["Silla","Royaume du sud-est, capitale Gyeongju ; il adopte le bouddhisme comme religion d'État en 528 et unifiera la péninsule en 668.","Silla"],
- ["Baekje","Royaume du sud-ouest (non nommé à cette échelle), relais du bouddhisme, de l'écriture et des artisans vers le Japon."],
+ ["Silla","Royaume du sud-est, capitale Gyeongju ; il adopte le bouddhisme comme religion d'État en 528 et unifiera la péninsule (668–676).","Silla"],
+ ["Baekje","Royaume du sud-ouest, capitale Sabi à partir de 538, relais du bouddhisme, de l'écriture et des artisans vers le Japon."],
  ["Yamato","Pouvoir central du Japon ; le prince Shōtoku (574–622) promeut le bouddhisme et fonde le Hōryū-ji, l'un des plus anciens édifices en bois du monde.","Yamato"],
  ["Asuka","Région-capitale du Yamato aux VIe–VIIe s., qui donne son nom à l'époque Asuka."],
  ["Flèche rouge","Chemin du bouddhisme : Chine → Koguryo → Baekje → Japon."],
@@ -3700,15 +3712,15 @@ const INOTES=[
  ["Srivijaya","Thalassocratie de Palembang qui taxe le passage du détroit de Malacca ; centre d'étude bouddhique visité par le moine Yijing (671).","Srivijaya Empire"],
  ["Borobudur","Considéré comme le plus grand temple bouddhique du monde, élevé par les Shailendra (vers 780–830)."],
  ["Mataram (Java)","Royaume javanais des Shailendra (bouddhistes) et des Sanjaya (hindous), qui bâtissent aussi Prambanan.","Mataram"],
- ["Chenla et Khmers","Le Chenla succède au Funan ; en 802, Jayavarman II proclame l'indépendance des Khmers vis-à-vis de Java, début de l'empire khmer.","Chen-La"],
+ ["Chenla et Khmers","Le Chenla succède au Funan ; en 802, Jayavarman II proclame l'indépendance du pays khmer vis-à-vis de Java, début de l'empire khmer.","Chen-La"],
  ["Champa","Royaume côtier du centre du Viêt Nam, de culture hindoue, peuplé de Chams austronésiens.","Champa"],
  ["Kanchipuram et Canton","Ports et capitales aux deux bouts de la route : Kanchipuram des Pallava, Canton où vivent des marchands arabes et persans."],
  ["Pointillés bleus","Route maritime Inde – Asie du Sud-Est – Chine, rythmée par les moussons."],
  ["Inde vers 800","Trois puissances se disputent Kannauj : Pala (Bengale), Gurjara-Pratihara (nord-ouest), Rashtrakuta (Deccan).","Palas"]],
 /* 10 Corée Japon modèle Tang */ [
  ["Silla unifié","Allié aux Tang, il détruit le Baekje (660) et le Koguryo (668), puis chasse les troupes chinoises lors d'une guerre de 670 à 676 ; le bouddhisme y fleurit (Bulguksa).","Silia"],
- ["Balhae","Fondé en 698 par des réfugiés du Koguryo et des Mohe ; prospère jusqu'à sa destruction par les Khitan (926).","Parhae"],
- ["Japon","État centralisé sur le modèle chinois (réforme de Taika, 645 ; code de Taihō, 701-702).","Japan"],
+ ["Balhae","Fondé en 698 par des réfugiés du Koguryo et des Mohe ; prospère jusqu'à sa destruction par les Khitans (926).","Parhae"],
+ ["Japon","État centralisé sur le modèle chinois (réforme de Taika, 645 ; code de Taihō, 701–702).","Japan"],
  ["Gyeongju","Capitale du Silla, l'une des grandes villes d'Asie orientale."],
  ["Nara et Heian-kyō","Capitales japonaises successives (710, 794) au plan en damier ; Heian-kyō deviendra Kyoto."]],
 /* 11 Bagdad, Perse */ [
@@ -3727,17 +3739,17 @@ const INOTES=[
  ["Bạch Đằng","Victoire de Ngô Quyền sur les Han du Sud (938) : fin de mille ans de domination chinoise au Viêt Nam."],
  ["Kaesong","Capitale du Goryeo, qui réunifie la Corée en 936."],
  ["Kaifeng","Capitale des Song à partir de 960."],
- ["Flèche verte","Expansion des Khitan depuis la Mandchourie vers la Mongolie et la Chine du Nord."]],
+ ["Flèche verte","Expansion des Khitans depuis la Mandchourie vers la Mongolie et la Chine du Nord."]],
 /* 13 L'an 1000 */ [
  ["Empire Song","Capitale Kaifeng ; papier-monnaie, riz précoce du Champa, examens impériaux ; il paie un tribut aux Liao après le traité de Shanyuan (1005).","Song Empire"],
  ["Liao","Empire khitan des steppes et de Chine du Nord, doté d'une double administration (nomade et chinoise).","Liao"],
- ["Xia occidentaux","Royaume tangoute du Gansu, proclamé en 1038.","Xixia"],
- ["Ghaznévides","Mahmud de Ghazni (998–1030) mène dix-sept raids en Inde (Somnath, 1025-1026).","Ghaznavid Emirate"],
+ ["Tangoutes (Xia)","Pays tangoute de l'ancien Dingnan, en révolte contre les Song depuis 984 ; il ne se proclame empire des Xia occidentaux qu'en 1038.","Xixia"],
+ ["Ghaznévides","Mahmud de Ghazni (998–1030) mène dix-sept raids en Inde (Somnath, 1025–1026).","Ghaznavid Emirate"],
  ["Bouyides","Émirs chiites qui tiennent le calife abbasside de Bagdad sous tutelle (945–1055).","Buwayhid Emirates"],
  ["Chola","Rajaraja Ier (985–1014) et Rajendra Ier (1014–1044) conquièrent Sri Lanka, les Maldives et lancent un raid naval sur Srivijaya (1025).","Chola Empire"],
  ["Empire khmer","Angkor aurait compté jusqu'à 750 000 à un million d'habitants (estimation débattue) ; Angkor Vat sera bâti au XIIe s.","Khmer Empire"],
- ["Japon (Heian)","Régence des Fujiwara ; Murasaki Shikibu écrit le Dit du Genji (années 1000-1010).","Imperial Japan (Fujiwara)"],
- ["Rus' de Kiev","Christianisée en 988 sous Vladimir ; elle commerce avec Byzance par le Dniepr."]]
+ ["Japon (Heian)","Régence des Fujiwara ; Murasaki Shikibu écrit le Dit du Genji (années 1000–1010).","Imperial Japan (Fujiwara)"],
+ ["Rus' de Kiev","Christianisée en 988 sous Vladimir ; elle commerce avec Byzance par le Dniepr.","Kyivan Rus"]]
 ];
 SCENES.forEach((s,i)=>{ if(INOTES[i]) s.k=INOTES[i]; });
 
@@ -3756,7 +3768,10 @@ add("Slavonic tribes","Peuples slaves orientaux, avant la formation de la Rus' d
 add("Bashkirs","Peuple turc de l'Oural méridional.");
 add("Mordvinians|Mari|Permians","Peuples finno-ougriens de la Volga et de l'Oural.");
 add("Chauhans","Clan rajpoute du Rajasthan (Ajmer, Delhi), futur adversaire des Ghurides.");
-add("Hindu states|Hindu kingdoms|Rajput Clans and Small States|Rajput kingdoms","Royaumes hindous régionaux de l'Inde, souvent rajpoutes.");
+/* « rajpoute » réservé à l'an 1000 : terme apparu au VIIe s. (https://en.wikipedia.org/wiki/Rajput) ; « Rajput Clans and Small States » (800) est dessiné en Asie du Sud-Est (https://en.wikipedia.org/wiki/Tai_peoples) */
+add("Hindu states|Hindu kingdoms","Royaumes hindous régionaux de l'Inde.");
+add("Rajput kingdoms","Royaumes hindous régionaux de l'Inde, souvent rajpoutes.");
+add("Rajput Clans and Small States","Cités mônes et principautés du nord de l'Asie du Sud-Est, où les groupes taï arrivent entre le VIIIe et le Xe s.");
 add("minor Hindu and Buddhist states|minor states under Indian influence","Petits États indianisés d'Asie du Sud-Est insulaire.");
 add("Champa","Royaume cham hindouisé du centre du Viêt Nam.");
 add("Khazars","Khaganat turc de la basse Volga et du Caucase du Nord (VIIe–Xe s.).");
@@ -3777,7 +3792,7 @@ add("Pyu state","Cités-États pyu de haute Birmanie (Sri Ksetra), bouddhistes."
 add("Rashtrakuta state|Rashtrakuta","Dynastie du Deccan (753–982), bâtisseuse du temple d'Ellora.");
 add("Tang Empire","Empire chinois des Tang (618–907).");
 add("Pallava state|Pallavas|Pallava","Dynastie tamoule de Kanchipuram (temples de Mahabalipuram).");
-add("Uyghurs","Khaganat ouïghour de Mongolie (744–840), puis royaumes du Gansu et de Turfan.");
+add("Uyghurs","Khaganat ouïghour de Mongolie (744–840), puis royaumes du Gansu et de Tourfan.");
 add("Tibetan Empire|Tibet","Empire tibétain (VIIe–IXe s.), puis principautés après 842.");
 add("Rus' Khaganate|Kyivan Rus","Premier État des Rus', sur les routes fluviales entre Baltique et mer Noire.");
 add("Abbasid Caliphate","Califat de Bagdad (750–1258).");
@@ -3786,7 +3801,9 @@ add("Kalinga","Royaume de la côte de l'Odisha.");
 add("Parhae|Balhae","Royaume de Mandchourie et du nord de la Corée (698–926).");
 add("Japan|Yamato","État japonais centralisé autour de la cour impériale.");
 add("Satavahanihara","Dynastie satavahana du Deccan (Ier s. av. – IIIe s. apr. J.-C.).");
-add("Himyarite Kingdom|Yemen","Royaume du Yémen antique, puis émirats yéménites.");
+/* https://en.wikipedia.org/wiki/Himyarite_Kingdom */
+add("Himyarite Kingdom","Royaume du Yémen antique (vers 110 av. J.-C. – 575/578 apr. J.-C.).");
+add("Yemen","Yémen (Arabie du Sud).");
 add("Koguryo","Royaume du nord de la Corée et de Mandchourie (Ier s. av. J.-C. – 668).");
 add("Saka Kingdom","Royaumes des Saka (Scythes d'Asie) au nord-ouest de l'Inde.");
 add("Suren Kingdom","Royaume indo-parthe puis domaine kouchan, de l'Afghanistan au Pendjab.");
@@ -3803,14 +3820,16 @@ add("Sasanian dependencies|Sasanian Empire","Empire perse sassanide (224–651) 
 add("Hejaz","Région de La Mecque et de Médine.");
 add("Funan","Premier royaume indianisé du delta du Mékong (Ier–VIe s.).");
 add("Pagan|Kingdom of Pagan","Royaume birman de l'Irrawaddy, fondé au IXe s.");
-add("Sindh|Multan","Émirats arabes de la vallée de l'Indus, issus de la conquête de 711–712.");
+add("Sindh|Multan","Émirats arabes de la vallée de l'Indus, issus de la conquête arabe (vers 711–714).");
 add("Arakan","Royaume côtier de l'ouest de la Birmanie.");
 add("Khmer Empire","Empire d'Angkor, fondé en 802.");
 add("Oghuz Turks","Confédération turque des steppes de l'Aral, d'où sortiront les Seldjoukides.");
 add("Hindu Shahis","Dynastie hindoue de Kaboul et du Gandhara (IXe–XIe s.).");
 add("Banas|Somvamsis","Dynasties régionales de l'Inde du Sud et de l'Odisha.");
 add("Parthian Empire","Empire iranien des Arsacides (247 av. J.-C. – 224 apr. J.-C.).");
-add("Xiongnu|Southern Xiongnu","Confédération nomade de Mongolie, rivale des Han.");
+add("Xiongnu","Confédération nomade de Mongolie, rivale des Han.");
+/* https://en.wikipedia.org/wiki/Southern_Xiongnu */
+add("Southern Xiongnu","Branche méridionale des Xiongnu, soumise aux Han en 50 et installée sur leur frontière nord.");
 add("Magadha","Royaume de la plaine du Gange, berceau des empires maurya et gupta.");
 add("Caucasian Alans|Alans","Peuple iranien du Caucase du Nord, ancêtre des Ossètes.");
 add("Hunnic Empire","Confédération des Huns, des steppes pontiques à l'Europe centrale (Ve s.).");
@@ -3822,13 +3841,14 @@ add("Khitans","Peuple proto-mongol de Mandchourie, fondateur de l'empire Liao (9
 add("Karluks","Confédération turque du Sémiretchié, à l'origine des Karakhanides.");
 add("Samanid Empire","Émirat persan de Boukhara (819–999).");
 add("Saffarids","Dynastie du Sistan (861–1003).");
-add("Annam","Protectorat chinois du nord du Viêt Nam, indépendant en 938.");
+/* https://en.wikipedia.org/wiki/%C4%90%E1%BA%A1i_Vi%E1%BB%87t ; https://en.wikipedia.org/wiki/Battle_of_B%E1%BA%A1ch_%C4%90%E1%BA%B1ng_(938) */
+add("Annam","Royaume viêt du nord du Viêt Nam, indépendant de la Chine depuis 938–939 (nommé Đại Việt en 1054).");
 add("Korea","Royaume de Goryeo, fondé en 918.");
 add("Buyid Emirate","Émirs iraniens chiites, maîtres de Bagdad de 945 à 1055.");
 add("Fatimid Caliphate","Califat chiite du Caire, qui tient la Syrie et le Hedjaz.");
 add("Kimek-Kipchak khaganate","Confédération turque des steppes de l'Irtych et du Kazakhstan.");
 add("Kingdom of Georgia","Royaume chrétien du Caucase, unifié en 1008.");
-add("Orissa|Senas","Royaumes de l'est de l'Inde (Odisha, Bengale).");
+add("Orissa","Royaumes de l'Odisha, dans l'est de l'Inde.");
 add("Haripunjaya","Royaume môn de Lamphun, dans le nord de la Thaïlande.");
 add("Peshemegs","Petchénègues : nomades turcs des steppes de la mer Noire.");
 add("Han","Empire chinois des Han (206 av. J.-C. – 220 apr. J.-C.).");
@@ -4169,6 +4189,74 @@ const ARRIVALS=[
 /* Lieux cités dans le film « Avant l'an 1000 » et ajoutés comme repères (tools/lieux_intros.py ;
    coordonnées : Wikipédia anglaise). */
 var INTRO_PLUS={"6": [["Qadisiyya", 44.5, 31.583], ["Nahavand", 48.373, 34.193]], "10": [["Chang'an", 108.858, 34.308]]};
+/* Ajouts de décembre 2026 (relecture) : [lieu, longitude, latitude], coordonnées des articles cités. */
+(function(){ const A={
+ 3:[["Nalanda",85.44,25.14],                 // reprise de l'épingle de la scène 8 (https://en.wikipedia.org/wiki/Nalanda_mahavihara)
+    ["Ayodhya",82.2044,26.7992]],            // https://en.wikipedia.org/wiki/Ayodhya
+ 4:[["Hōryū-ji",135.7342,34.6144],           // https://en.wikipedia.org/wiki/H%C5%8Dry%C5%AB-ji
+    ["Sabi (Baekje)",126.9125,36.2819]],     // capitale du Baekje 538–660, actuel Buyeo : https://en.wikipedia.org/wiki/Baekje , https://en.wikipedia.org/wiki/Buyeo_County
+ 5:[["Inscriptions de l'Orkhon",102.8411,47.5606]], // https://en.wikipedia.org/wiki/Orkhon_inscriptions
+ 6:[["Samarcande",66.9758,39.6547],          // https://en.wikipedia.org/wiki/Samarkand
+    ["Ctésiphon",44.58,33.09]],              // reprise de l'épingle des scènes 2 et 4
+ 7:[["Nara",135.83,34.68],["Heian-kyō",135.77,35.01], // reprises de la scène 11
+    ["Ordu-Baliq",102.6594,47.4311]],        // https://en.wikipedia.org/wiki/Ordu-Baliq
+ 9:[["Kannauj",79.919,27.0564],              // https://en.wikipedia.org/wiki/Kannauj
+    ["Prambanan",110.4917,-7.7522]],         // https://en.wikipedia.org/wiki/Prambanan
+ 12:[["Shangjing (Liao)",119.391,43.9624],   // capitale des Liao fondée en 918 : https://en.wikipedia.org/wiki/Shangjing_Linhuangfu
+     ["Gaochang (Tourfan)",89.5292,42.8528]],// https://en.wikipedia.org/wiki/Gaochang
+ 13:[["Somnath",70.4014,20.888]]             // https://en.wikipedia.org/wiki/Somnath_Temple
+}; for(const k in A) INTRO_PLUS[k]=(INTRO_PLUS[k]||[]).concat(A[k]); })();
+
+/* Corrections propres à certaines scènes du film « Avant l'an 1000 » (index de scène à partir de 0).
+   fix : nom brut → nom affiché (null = zone masquée) ; desc : nom brut → légende propre à la scène. */
+const INTRO_CORR={
+ /* scène 4 (220–589) */
+ 3:{desc:{
+  // la légende générale est celle des Satavahana : https://en.wikipedia.org/wiki/Vakataka_dynasty
+  "Satavahanihara":"Dynastie du Deccan (vers 250–510), qui succède aux Satavahana.",
+  // annexé par Himyar vers 290 : https://en.wikipedia.org/wiki/Kingdom_of_Hadhramaut
+  "Hadramaut":"Royaume d'Arabie du Sud, producteur d'encens, annexé par Himyar vers 290."}},
+ /* scène 5 (IVe–VIe s., fond de 600) */
+ 4:{fix:{
+  // Mataram fondé vers 716–732 : https://en.wikipedia.org/wiki/Mataram_Kingdom
+  "Mataram":null,
+  // les groupes taï arrivent entre le VIIIe et le Xe s. : https://en.wikipedia.org/wiki/Tai_peoples
+  "Thai Kingdoms":"Peuples du nord de l'Asie du Sud-Est"},
+  desc:{"Thai Kingdoms":"Peuples du nord de l'Asie du Sud-Est ; les groupes taï n'y arrivent qu'entre le VIIIe et le Xe s."}},
+ /* scène 6 (552–618, fond de 600) : mêmes raisons */
+ 5:{fix:{"Mataram":null,"Thai Kingdoms":"Peuples du nord de l'Asie du Sud-Est"},
+  desc:{"Thai Kingdoms":"Peuples du nord de l'Asie du Sud-Est ; les groupes taï n'y arrivent qu'entre le VIIIe et le Xe s."}},
+ /* scène 12 (750–1000, fond de 900) */
+ 11:{fix:{
+  // Maitraka éteints vers 776 : https://en.wikipedia.org/wiki/Maitraka_dynasty
+  "Vallabhi":null},
+  // Nanzhao remplacé par Dali en 937 : https://en.wikipedia.org/wiki/Dali_Kingdom
+  desc:{"Nan Chao":"Royaume du Yunnan (738–902), auquel succède le royaume de Dali (937)."}},
+ /* scène 13 (840–960, fond de 900) : mêmes raisons */
+ 12:{fix:{"Vallabhi":null},desc:{"Nan Chao":"Royaume du Yunnan (738–902), auquel succède le royaume de Dali (937)."}},
+ /* scène 14 (vers l'an 1000) */
+ 13:{fix:{
+  // https://en.wikipedia.org/wiki/Dali_Kingdom
+  "Nan Chao":"Dali",
+  // Sena : 1070–1230 : https://en.wikipedia.org/wiki/Sena_dynasty
+  "Senas":null,
+  // Atil pris en 969 : https://en.wikipedia.org/wiki/Khazars
+  "Khazars":null,
+  // royaume annexé vers 290 : https://en.wikipedia.org/wiki/Kingdom_of_Hadhramaut
+  "Hadramaut":"Hadramaout (région)",
+  // Kahuripan fondé en 1019 ; Mataram (Medang) jusqu'en 1017 : https://en.wikipedia.org/wiki/Kahuripan , https://en.wikipedia.org/wiki/Mataram_Kingdom
+  "East Java":"Mataram (Medang)",
+  // Đại Cồ Việt (968), Đại Việt seulement en 1054 : https://en.wikipedia.org/wiki/%C4%90%E1%BA%A1i_Vi%E1%BB%87t
+  "Annam":"Đại Cồ Việt",
+  // Xia proclamé en 1038 : https://en.wikipedia.org/wiki/Western_Xia
+  "Xixia":"Tangoutes (Xia)",
+  // doublon de « Bouyides » (commenté dans « Sur la carte » sous Buwayhid Emirates)
+  "Buyid Emirate":null},
+  desc:{
+  "Hadramaut":"Région d'Arabie du Sud ; l'ancien royaume a été annexé par Himyar vers 290.",
+  "Nan Chao":"Royaume du Yunnan (937–1253), successeur du Nanzhao.",
+  "East Java":"Royaume javanais (Medang), dont le centre est passé à l'est de Java au Xe s. ; il s'effondre en 1017."}}
+};
 
 // Parcours « Essentiel » : événements majeurs (année + titre exacts de EVENTS)
 const MAJOR=[[1005,"Traité de Shanyuan"],[1025,"Raid naval chola contre Srivijaya"],[1071,"Bataille de Manzikert"],[1099,"Les croisés prennent Jérusalem"],[1113,"Angkor Vat"],[1185,"Premier shogunat au Japon"],[1206,"Gengis Khan"],[1206,"Naissance du sultanat de Delhi"],[1258,"Sac de Bagdad"],[1260,"Aïn Djalout"],[1271,"Kubilai fonde les Yuan"],[1293,"Fondation de Majapahit"],[1336,"Vijayanagar"],[1368,"Les Ming chassent les Mongols"],[1370,"Tamerlan"],[1405,"Expéditions de Zheng He"],[1428,"Lê Lợi libère le Viêt Nam"],[1446,"L'alphabet hangeul"],[1453,"Prise de Constantinople"],[1498,"Vasco de Gama à Calicut"],[1501,"Ismaïl Ier et les Safavides"],[1526,"Panipat : naissance de l'Empire moghol"],[1582,"Iermak attaque le khanat de Sibir"],[1644,"Les Mandchous à Pékin"],[1752,"Les Qing anéantissent les Dzoungars"],[1757,"Bataille de Plassey"],[1825,"Guerre de Java"],[1839,"Première guerre de l'opium"],[1850,"Révolte des Taiping"],[1857,"Révolte de 1857"],[1868,"Restauration de Meiji"],[1885,"Mouvement Cần Vương"],[1898,"Les Philippines américaines"],[1910,"Annexion de la Corée"],[1916,"Révolte de 1916 en Asie centrale (Ürkün)"],[1919,"Mouvements du 1er Mars et du 4 Mai"],[1930,"La marche du sel"],[1943,"Famine du Bengale"],[1945,"Indépendances proclamées"],[1947,"Indépendance et partition de l'Inde"],[1948,"Création d'Israël et Nakba"],[1949,"République populaire de Chine"],[1975,"Fin de la guerre du Viêt Nam"],[1979,"Révolution islamique en Iran"],[1991,"Indépendances post-soviétiques"]];
@@ -4490,7 +4578,7 @@ function focusClamp(){ const g=focusTop.querySelector("g"); if(!g) return; const
  /* jamais sous l'horloge : l'étiquette descend juste en dessous */
  try{ const y=$("#yearbig").getBoundingClientRect(), l=r.left-d, rt=r.right-d; if(y.width&&r.top<y.bottom+4&&r.bottom>y.top-4&&rt>y.left-12&&l<y.right+12){ const dy=y.bottom+8-r.top; rc.setAttribute("y",-20+dy/u); tx.setAttribute("y",-7+dy/u); } }catch(e){} }
 function clearFocus(){ focusG.innerHTML=""; focusTop.innerHTML=""; layers.classList.remove("dim"); }
-function focusPred(pred,label,showBox=true){
+function focusPred(pred,label,showBox=false){ /* cadre pointillé et onglet retirés (demande du 3 décembre 2026) : contour et mise en surbrillance suffisent */
  clearFocus(); const hit=cur.feats.filter(o=>o.r&&o.r.ref&&pred(o)); if(!hit.length) return 0;
  layers.classList.add("dim");
  let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;
@@ -4620,7 +4708,7 @@ function drawOverlays(force){
  const kb=k.toFixed(2)+"/"+UPX().toFixed(2), st=cur.feats.map(o=>o.r?(o.r.ref||"")+(o.r.by||""):"").join("|");
  const flags=["optLabels","optFlags","optPlaces","optProd","optPins","optConf","optRivers"].map(id=>+opt(id)).join("")+modeOf();
  const pa=placesAt(year).map(p=>p.id).join()+"/"+conflictsAt(year).map(c=>c.t).join();
- if(dirty("text",[cur.key,kb,st,flags,pa,(CFG.sigYears||[]).map(t=>+(year>=t)).join(""),sel?sel.lk:"",film?film.keys.join():""].join(";"))) drawText();
+ if(dirty("text",[cur.key,kb,st,flags,pa,(CFG.sigYears||[]).map(t=>+(year>=t)).join(""),sel?sel.lk:"",film?film.keys.join():"",/* lieux cités par l'événement : sans eux, un simple recentrage ne les faisait pas apparaître */typeof uxForced==="function"?[...uxForced()].join("|"):""].join(";"))) drawText();
  drawPinsSig(); drawZonesSig(); drawHydroSig(kb); drawLangSig();
 }
 /* placement des textes sans chevauchement : symboles de lieux, puis noms de territoires (+ drapeau, + langue),
@@ -4638,7 +4726,7 @@ function drawText(){
  if(opt("optPlaces")){
   /* densité selon le zoom : capitales seules en vue d'ensemble, puis ports et centres religieux, puis tout */
   const zt=k<1.5?0:k<2.6?1:2, keep=r=>zt===2||r.includes("P")||(zt===1&&/[HR]/.test(r));
-  const pl=placesAt(year).map(p=>({p,roles:roleAt(p.roles)})).filter(x=>x.roles&&(keep(x.roles)||FS.has(x.p.n))).sort((a,b)=>(FS.has(b.p.n)-FS.has(a.p.n))||ORD.indexOf(a.roles[0])-ORD.indexOf(b.roles[0]));
+  const pl=placesAt(year).map(p=>({p,roles:roleAt(p.roles)})).filter(x=>x.roles&&(keep(x.roles)||FS.has(x.p.n))).sort((a,b)=>(uxFtit.has(b.p.n)-uxFtit.has(a.p.n))||(FS.has(b.p.n)-FS.has(a.p.n))||ORD.indexOf(a.roles[0])-ORD.indexOf(b.roles[0]));
   for(const x of pl){ const [px,py]=x.p.at; if(sym.some(s=>Math.hypot(s.x-px,s.y-py)<rr*2.2)) continue; sym.push({x:px,y:py,p:x.p,roles:x.roles}); boxes.push({x0:px-rr,x1:px+rr,y0:py-rr,y1:py+rr}); }
  }
  // 2. territoires
@@ -4832,6 +4920,11 @@ const gObs=new MutationObserver(ms=>{ const roots=new Set(); for(const m of ms){
 function obsAll(){ ["#panel","#evcard","#flagcard","#toasts"].forEach(s=>{ const el=$(s); if(el) gObs.observe(el,{childList:true,subtree:true}); }); }
 obsAll();
 
+/* Corrections propres à une scène (dNN_intro_corr.js : INTRO_CORR[index] = {fix:{nom brut: nom affiché | null}, desc:{nom brut: légende}}) :
+   plusieurs scènes partagent le même fond de carte, une zone peut donc y être renommée, masquée ou recommentée scène par scène. */
+function icorr(S){ return (typeof INTRO_CORR!=="undefined"&&INTRO_CORR[SCENES.indexOf(S)])||{}; }
+function ifixS(S){ return Object.assign({},IFIX[S.snap]||{},icorr(S).fix||{}); }
+function idescS(S,n){ const c=icorr(S).desc; return (c&&n in c)?c[n]:(typeof IDESC!=="undefined"&&IDESC[n])||""; }
 function iname(n,snap){ if(INAME[n]) return INAME[n]; if(CFG.introRawNames) return n; const y=+snap, id=idOf(n,y), l=lblOf(n,y); return l||(id?shortName(id):n); }
 const introG=document.createElementNS(NS,"g"); introG.id="introL"; world.insertBefore(introG,langG);
 const introTop=document.createElementNS(NS,"g"); introTop.id="introTop"; pinsG.after(introTop);
@@ -4850,21 +4943,26 @@ function drawIntroMap(S,prevSnap){
  S.ar.forEach(([ty,pts],i)=>{ const A=ARROW[ty]; t+=`<path class="iarrow${A[2]?" dashed":""}" d="${smooth(pts)}" style="stroke:${A[1]};stroke-width:${(3.2*iu).toFixed(2)}px;${A[2]?`stroke-dasharray:${A[2]}`:""};animation-delay:${.3+i*.35}s" marker-end="url(#ah-${ty})" pathLength="100"/>`; });
  /* repères ajoutés : lieux cités dans le texte (dNN_intro_lieux.js, INTRO_PLUS) */
  const plus=(typeof INTRO_PLUS!=="undefined"&&INTRO_PLUS[SCENES.indexOf(S)])||[];
- for(const [n,lo,la] of S.pins.concat(plus.filter(q=>!S.pins.some(p=>p[0]===q[0])))){ const [x,y]=project(lo,la); boxes.push({x0:x-5*iu,x1:x+5*iu,y0:y-5*iu,y1:y+5*iu});
-  const w=n.length*5.6*iu, o=8*iu; let pos=[x+o,y+4*iu,"start"]; if(hit({x0:x+o,x1:x+o+w,y0:y-6*iu,y1:y+5*iu})) pos=[x-o,y+4*iu,"end"]; boxes.push(pos[2]==="start"?{x0:x+o,x1:x+o+w,y0:y-6*iu,y1:y+5*iu}:{x0:x-o-w,x1:x-o,y0:y-6*iu,y1:y+5*iu});
+ /* points d'abord (tous), puis noms : à droite, à gauche, au-dessus ou au-dessous ; à défaut, la place la moins encombrée */
+ const PINS=S.pins.concat(plus.filter(q=>!S.pins.some(p=>p[0]===q[0]))).map(([n,lo,la])=>{ const [x,y]=project(lo,la); boxes.push({x0:x-5*iu,x1:x+5*iu,y0:y-5*iu,y1:y+5*iu}); return [n,x,y]; });
+ const gene=b=>boxes.reduce((a,q)=>a+Math.max(0,Math.min(b.x1,q.x1)-Math.max(b.x0,q.x0))*Math.max(0,Math.min(b.y1,q.y1)-Math.max(b.y0,q.y0)),0);
+ for(const [n,x,y] of PINS){ const w=n.length*5.6*iu, o=8*iu, h=11*iu;
+  const C=[[x+o,y+4*iu,"start"],[x-o,y+4*iu,"end"],[x+o*.6,y-o,"start"],[x+o*.6,y+o+h*.7,"start"],[x-o*.6,y-o,"end"],[x-o*.6,y+o+h*.7,"end"]].map(c=>({c,b:c[2]==="start"?{x0:c[0],x1:c[0]+w,y0:c[1]-10*iu,y1:c[1]+1*iu}:{x0:c[0]-w,x1:c[0],y0:c[1]-10*iu,y1:c[1]+1*iu}}));
+  let best=C.find(k=>!hit(k.b)); if(!best){ best=C[0]; let g0=gene(C[0].b); for(const k of C){ const g=gene(k.b); if(g<g0){ g0=g; best=k; } } }
+  boxes.push(best.b); const pos=best.c;
   t+=`<circle class="ipin" cx="${x}" cy="${y}" r="${4*iu}" style="stroke-width:${1.4*iu}px"/><text class="ipn" x="${pos[0]}" y="${pos[1]}" style="text-anchor:${pos[2]};font-size:${11*iu}px;stroke-width:${3*iu}px">${n}</text>`; }
- const fix=IFIX[S.snap]||{};
+ const fix=ifixS(S);
  for(const f of [...feats].sort((a,b)=>(S.hl.includes(b.n)-S.hl.includes(a.n))||b.a-a.a)){ let n=f.n in fix?fix[f.n]:iname(f.n,S.snap); if(!n||f.a<45000) continue; const ppl=PEOPLES.includes(f.n);
   const fs=(S.hl.includes(f.n)?12.5:10.5)*iu, w=n.length*fs*.56, [x,y]=f.c; let b=null;
-  for(const dy of [0,14*iu,-14*iu,28*iu]){ const c={x0:x-w/2,x1:x+w/2,y0:y+dy-fs,y1:y+dy+3}; if(!hit(c)){ b=c; b.y=y+dy; break; } } if(!b) continue; boxes.push(b);
-  t+=`<text class="ilbl${ppl?" ppl":""}${S.hl.includes(f.n)?" on":""}" x="${x}" y="${b.y}" style="font-size:${fs}px">${n}</text>`; }
+  for(const [dx,dy] of [[0,0],[0,14*iu],[0,-14*iu],[0,28*iu],[0,-28*iu],[w*.6,0],[-w*.6,0],[w*.6,14*iu],[-w*.6,14*iu],[w*.6,-14*iu],[-w*.6,-14*iu]]){ const c={x0:x+dx-w/2,x1:x+dx+w/2,y0:y+dy-fs,y1:y+dy+3}; if(!hit(c)){ b=c; b.y=y+dy; b.x=x+dx; break; } } if(!b) continue; boxes.push(b);
+  t+=`<text class="ilbl${ppl?" ppl":""}${S.hl.includes(f.n)?" on":""}" x="${b.x}" y="${b.y}" style="font-size:${fs}px">${n}</text>`; }
  introTop.innerHTML=t;
 }
 function introCard(){
  const S=SCENES[intro.i], used=[...new Set(S.ar.map(a=>a[0]))];
- panel.classList.remove("shut"); panel.scrollTop=0; panel.innerHTML=`<div class="introp"><div class="iplayer"><div class="row"><button class="btn" id="iprev" aria-label="Scène précédente">‹</button><button class="btn" id="ipause">${intro.paused?"▶ Reprendre":"⏸ Pause"}</button><button class="btn" id="inext" aria-label="Scène suivante">›</button><button class="btn pri" id="iskip">${intro.i===SCENES.length-1?"Commencer en l'an 1000 →":"Passer l'introduction →"}</button></div><div class="bar"><i id="ibar"></i></div></div><div class="ey">AVANT L'AN 1000 · ${intro.i+1}/${SCENES.length}</div><div class="idate">${S.d}</div><h3>${S.t}</h3><p>${S.x}</p>${S.k&&S.k.length?`<div class="ion"><div class="ionh">Sur la carte</div><dl>${S.k.map(([a,b,n])=>{ const f=n&&G3[S.snap].find(q=>q.n===n); return `<dt>${f?`<i style="background:${PAL[hash(n)%PAL.length]}${PEOPLES.includes(n)?";opacity:.45;border-style:dashed":""}"></i>`:""}${a}</dt><dd>${b}</dd>`; }).join("")}</dl></div>`:""}${(()=>{ if(S.blank) return ""; const cov=new Set((S.k||[]).map(q=>q[2]).filter(Boolean)), fix=IFIX[S.snap]||{}, seen=new Set(), L=[];
+ panel.classList.remove("shut"); panel.scrollTop=0; panel.innerHTML=`<div class="introp"><div class="iplayer"><div class="row"><button class="btn" id="iprev" aria-label="Scène précédente">‹</button><button class="btn" id="ipause">${intro.paused?"▶ Reprendre":"⏸ Pause"}</button><button class="btn" id="inext" aria-label="Scène suivante">›</button><button class="btn pri" id="iskip">${intro.i===SCENES.length-1?"Commencer en l'an 1000 →":"Passer l'introduction →"}</button></div><div class="bar"><i id="ibar"></i></div></div><div class="ey">AVANT L'AN 1000 · ${intro.i+1}/${SCENES.length}</div><div class="idate">${S.d}</div><h3>${S.t}</h3><p>${S.x}</p>${S.k&&S.k.length?`<div class="ion"><div class="ionh">Sur la carte</div><dl>${S.k.map(([a,b,n])=>{ const f=n&&G3[S.snap].find(q=>q.n===n); return `<dt>${f?`<i style="background:${PAL[hash(n)%PAL.length]}${PEOPLES.includes(n)?";opacity:.45;border-style:dashed":""}"></i>`:""}${a}</dt><dd>${b}</dd>`; }).join("")}</dl></div>`:""}${(()=>{ if(S.blank) return ""; const cov=new Set((S.k||[]).map(q=>q[2]).filter(Boolean)), fix=ifixS(S), seen=new Set(), L=[];
   for(const f of [...(S.vide?[]:G3[S.snap])].sort((a,b)=>b.a-a.a)){ if(f.a<45000||cov.has(f.n)) continue; const n=f.n in fix?fix[f.n]:iname(f.n,S.snap); if(!n||seen.has(n)) continue; seen.add(n);
-   L.push(`<dt><i style="background:${PAL[hash(f.n)%PAL.length]}${PEOPLES.includes(f.n)?";opacity:.45;border-style:dashed":""}"></i>${n}</dt>${typeof IDESC!=="undefined"&&IDESC[f.n]?`<dd>${IDESC[f.n]}</dd>`:""}`); }
+   L.push(`<dt><i style="background:${PAL[hash(f.n)%PAL.length]}${PEOPLES.includes(f.n)?";opacity:.45;border-style:dashed":""}"></i>${n}</dt>${idescS(S,f.n)?`<dd>${idescS(S,f.n)}</dd>`:""}`); }
   return L.length?`<details class="ion iall" open><summary class="ionh">Autres zones visibles (${L.length})</summary><dl>${L.join("")}</dl></details>`:""; })()}${used.length?`<div class="ileg">${used.map(u=>`<span><i style="background:${ARROW[u][1]}"></i>${ARROW[u][0]}</span>`).join("")}</div>`:""}<p class="ifilm">${atlasA("antiquite","▶ Voir le film « Le monde antique »","","btn")}</p><details class="isrc"><summary>Sources</summary><ul class="src">${srcLinks(S.src)}</ul></details><p class="note">Frontières indicatives (jeu historical-basemaps), certaines dénominations corrigées ou masquées lorsqu'elles sont anachroniques. Flèches schématiques.</p></div>`;
  $("#iprev").onclick=()=>introGo(Math.max(0,intro.i-1)); $("#inext").onclick=()=>introGo(intro.i+1); $("#iskip").onclick=introEnd;
  $("#ipause").onclick=()=>{ intro.paused=!intro.paused; introGo(intro.i,true); };
@@ -4901,7 +4999,7 @@ function introStart(){
 function introEnd(){
  if(!intro) return; cancelAnimationFrame(intro.raf); cancelAnimationFrame(intro.craf); if(k!==1){ k=1;tx=0;ty=0;applyT(); } intro=null; introG.innerHTML=""; introTop.innerHTML=""; document.body.classList.remove("intro"); SIG.panel=null; if(innerWidth<=820) panel.classList.add("shut");
  try{ localStorage.setItem(CFG.key+"-intro-vue","1"); }catch(e){}
- year=Y0; prevYear=Y0; drawOverlays(true); setYear(Y0);
+ year=Y0; prevYear=Y0; drawOverlays(true); setYear(Y0); if(typeof ybPlace==="function") ybPlace(); /* rend à la grande date sa taille normale */
 }
 $("#resume").onclick=introStart;
 document.addEventListener("keydown",e=>{ if(!intro) return; if(e.key==="ArrowRight"){ e.stopImmediatePropagation(); introGo(intro.i+1); } else if(e.key==="ArrowLeft"){ e.stopImmediatePropagation(); introGo(Math.max(0,intro.i-1)); } else if(e.key==="Escape") introEnd(); },true);
@@ -4958,7 +5056,8 @@ const pad=(b,f)=>{ const w=b.w??b.width, h=b.h??b.height; return {x:b.x-w*(f-1)/
  /* halo côtier : contour allégé (points espacés d'au moins 4 px, îlots écartés), 3 traits */
  const mlS=ml.split("M").filter(Boolean).map(r=>{ const p=r.replace(/Z/g,"").split("L").map(s=>s.split(",").map(Number)); if(p.length<10) return ""; const o=[p[0]]; let l=p[0];
   for(const q of p) if(Math.hypot(q[0]-l[0],q[1]-l[1])>=4){ o.push(q); l=q; } return o.length>3?"M"+o.map(q=>q.join(",")).join("L")+"Z":""; }).join("");
- [[27,.13],[14,.2],[5,.34]].forEach(([w,o])=>h+=`<path d="${mlS}" class="wline" style="stroke-width:${w};opacity:${o}"/>`);
+ /* 3/12/2026 : halo élargi (bleu soutenu au ras des côtes, qui s'éclaircit vers le large) ; les deux traits larges (wx) sont masqués en mode sombre */
+ [[70,.07],[44,.1],[26,.14],[13,.2],[5,.34]].forEach(([w,o])=>h+=`<path d="${mlS}" class="wline${w>30?" wx":""}" style="stroke-width:${w};opacity:${o}"/>`);
  h+=`<path d="${G2.grat}" class="grat"/>`;
  const og=document.createElementNS("http://www.w3.org/2000/svg","g"); og.id="olbls"; og.innerHTML=G2.ocean.map(o=>`<text class="olbl" transform="translate(${o.x},${o.y}) rotate(${o.a})">${o.n}</text>`).join(""); world.insertBefore(og,world.firstChild);
  h+=`<path d="${ml}" class="landshadow"/>`;
@@ -5054,6 +5153,21 @@ function showEvent(v,auto){
  if($("#evx")) $("#evx").onclick=hideEvent;
  if($("#evgo")) $("#evgo").onclick=()=>{ const ce=curEvent; hideEvent(); waiting=null; loop.t=null; if(!playing) start(ce); };
  if(!film&&opt("optZoom")){ const hits=cur.feats.filter(o=>o.r&&o.r.ref&&evPred(v)(o)).map(o=>o.p); let b=bboxOf(hits);
+  /* cartes à configuration evCentre : pas de zoom sur le territoire ou la ville, la carte se centre sur le lieu de l'événement
+     (ou le centre du territoire) dans la zone libre, à l'échelle courante */
+  if(CFG.evCentre){ const c=v.at||(b&&[b.x+b.w/2,b.y+b.h/2]); if(!c) return; const ev0=v;
+   /* le lieu doit être dans la zone libre (entre l'année et le carton, hors des bords) : sinon la carte glisse juste assez pour l'y amener.
+      Calcul différé : le carton n'a sa taille et sa place définitives qu'après sa mise en page. */
+   setTimeout(()=>{ if(curEvent!==ev0) return;
+    const wr=$("#mapwrap").getBoundingClientRect(), vb=svg.parentNode.getBoundingClientRect(), s0=Math.min(vb.width/GEO.W,vb.height/GEO.H); if(!s0) return;
+    const cr=card.hidden?null:card.getBoundingClientRect(), top=Math.max(wr.top,$("#yearbig").getBoundingClientRect().bottom)+40;
+    const bot=(cr&&cr.width&&cr.top>top+80?cr.top:wr.bottom)-40, x0=wr.left+60, x1=wr.right-60;
+    /* position à l'écran calculée depuis la caméra (k, tx, ty) et non depuis le SVG, qui peut être en plein vol */
+    const a=s0*k, sx=vb.left+(vb.width-GEO.W*s0)/2+s0*tx+c[0]*a, sy=vb.top+(vb.height-GEO.H*s0)/2+s0*ty+c[1]*a;
+    const dx=sx<x0?x0-sx+40:sx>x1?x1-sx-40:0, dy=sy<top?top-sy+30:sy>bot?bot-sy-30:0;
+    if(!dx&&!dy) return; if(!camBack) camBack={k,tx,ty};
+    const kk=Math.max(1,k), w=GEO.W/(kk*1.15), h=GEO.H/(kk*1.15), cx=(GEO.W/2-tx)/k-dx/a, cy=(GEO.H/2-ty)/k-dy/a;
+    flyTo({x:cx-w/2,y:cy-h/2,w,h},800,0,true); },150); return; }
   if(!b&&v.at) b={x:v.at[0]-60,y:v.at[1]-60,w:120,h:120};
   if(b&&b.w<GEO.W*.4&&b.h<GEO.H*.4){ if(!camBack) camBack={k,tx,ty};
    /* le carton occupe le bas de la carte : on cadre le lieu dans la partie restée libre au-dessus, pour qu'il ne soit pas caché */
@@ -6295,9 +6409,12 @@ function uxTourDraw(){ if(!uxTour) return; const t=TOURS[uxTour.ti], i=uxTour.i,
 /* lieux cités dans l'événement ou l'étape en cours : toujours affichés, quel que soit le zoom */
 var uxFtxt="", uxFset=new Set(), uxFdrawn="", uxTNk="", uxTNs=new Set();
 function uxTourNames(){ try{ if(!uxTour) return new Set(); const key=uxTour.ti+"_"+uxTour.i+(uxTour.all?"a":""); if(key===uxTNk) return uxTNs; uxTNk=key; uxTNs=new Set(); const nn=x=>norm(x.split(/\s*[\/(,]/)[0]).o.trim(); const N=new Set(); TOURS[uxTour.ti].steps.slice(0,uxTour.i+1).forEach(q=>{ N.add(nn(q.place)); (q.mv||[]).forEach(m=>{ N.add(nn(m[0])); if(m[3]) N.add(nn(m[3])); }); }); for(const p of PL) if(N.has(nn(p.n))) uxTNs.add(p.n); return uxTNs; }catch(e){ return new Set(); } }
+var uxFtit=new Set();
 function uxForced(){ try{ let t=""; if(curEvent) t+=curEvent.t+" "+curEvent.x; if(uxTour){ const q=TOURS[uxTour.ti].steps[uxTour.i]; t+=" "+q.t+" "+q.x; }
   if(t===uxFtxt) return uxFset; uxFtxt=t; uxFset=new Set(); if(!t) return uxFset; const T=" "+norm(t).o.replace(/[^a-z0-9]+/g," ")+" ";
-  for(const p of PL){ const n=norm(p.n.split(/\s*[\/(]/)[0]).o.replace(/[^a-z0-9]+/g," ").trim(); if(n.length>2&&T.includes(" "+n+" ")) uxFset.add(p.n); }
+  /* uxFtit : lieux nommés dans le titre de l'événement, prioritaires quand deux lieux cités se chevauchent */
+  const TT=" "+norm(curEvent?curEvent.t:"").o.replace(/[^a-z0-9]+/g," ")+" "; uxFtit=new Set();
+  for(const p of PL){ const n=norm(p.n.split(/\s*[\/(]/)[0]).o.replace(/[^a-z0-9]+/g," ").trim(); if(n.length>2&&T.includes(" "+n+" ")){ uxFset.add(p.n); if(TT.includes(" "+n+" ")) uxFtit.add(p.n); } }
   return uxFset; }catch(e){ return new Set(); } }
 setInterval(()=>{ if(uxTour&&Math.abs(k-trK)>.01*k) uxTourDraw(); const sig=[...uxForced()].join("|")+"#"+(uxTour?uxTour.ti+"_"+uxTour.i+(uxTour.all?"a":""):""); if(sig!==uxFdrawn){ uxFdrawn=sig; if(!trans) drawOverlays(); } },400);
 /* ===== suivi : la vue s'adapte au territoire suivi ===== */
@@ -6451,6 +6568,8 @@ function setMode(m){
   const fm=document.querySelector('input[name="fillmode"]:checked'); if(modeReady&&fm&&(fm.value==="rel"||fm.value==="lang")){ const p=document.querySelector('input[name="fillmode"][value="pol"]'); p.checked=true; if(p.onchange) p.onchange(); }
   $("#optProd").checked=false; if(cmp) uxCmpClose(); CHG.hidden=true; chgG.innerHTML=""; THP.hidden=true;
   toastG.querySelectorAll(".toast").forEach(t=>{ if(!(t.dataset.k||"").startsWith("era")) t.remove(); }); }
+ /* pendant l'introduction « Avant l'an 1000 », le panneau et la carte restent ceux du film : la carte principale est redessinée à sa fin */
+ if(modeReady&&document.body.classList.contains("intro")){ drawTicks(); return; }
  if(modeReady){ drawTicks(); drawOverlays(true); renderNow(); if(!card.hidden&&curEvent) placeCard(card,curEvent); }
 }
 MSW.addEventListener("click",e=>{ const b=e.target.closest("button[data-mode]"); if(b&&b.dataset.mode!==MODE) setMode(b.dataset.mode); });
@@ -6829,10 +6948,11 @@ toastG.addEventListener("click",e=>{ const t=e.target.closest('.toast[data-k^="e
   addEventListener("resize",()=>requestAnimationFrame(loge)); }
 /* ---------- fondu au bord du cadre géographique (décision du 30/11/2026) ----------
    Sur écran large, la carte s'arrêtait net au bord du cadre : quatre bandes en dégradé, de la couleur de la mer vers la transparence,
-   posées sous les noms, fondent les terres dans le fond de la page. */
+   posées sous les noms, fondent les terres dans le fond de la page.
+   3/12/2026 : bande réduite de moitié (7 % → 3,5 %) et plus transparente, les pays des bords paraissaient flous. */
 { const g=document.createElementNS(NS,"g"); g.id="m2fade"; g.setAttribute("pointer-events","none"); g.setAttribute("aria-hidden","true");
-  const W=GEO.W, H=GEO.H, b=Math.round(Math.min(W,H)*.07), st=(o)=>`<stop offset="${o[0]}" style="stop-color:var(--sea);stop-opacity:${o[1]}"/>`;
-  const gr=(id,x1,y1,x2,y2)=>`<linearGradient id="${id}" x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}">${st([0,1])}${st([.35,.75])}${st([1,0])}</linearGradient>`;
+  const W=GEO.W, H=GEO.H, b=Math.round(Math.min(W,H)*.035), st=(o)=>`<stop offset="${o[0]}" style="stop-color:var(--sea);stop-opacity:${o[1]}"/>`;
+  const gr=(id,x1,y1,x2,y2)=>`<linearGradient id="${id}" x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}">${st([0,1])}${st([.4,.45])}${st([1,0])}</linearGradient>`;
   g.innerHTML=`<defs>${gr("m2fl",0,0,1,0)}${gr("m2fr",1,0,0,0)}${gr("m2ft",0,0,0,1)}${gr("m2fb",0,1,0,0)}</defs>`+
    `<rect x="-2" y="-2" width="${b+2}" height="${H+4}" fill="url(#m2fl)"/><rect x="${W-b}" y="-2" width="${b+2}" height="${H+4}" fill="url(#m2fr)"/>`+
    `<rect x="-2" y="-2" width="${W+4}" height="${b+2}" fill="url(#m2ft)"/><rect x="-2" y="${H-b}" width="${W+4}" height="${b+2}" fill="url(#m2fb)"/>`+
@@ -6869,7 +6989,15 @@ function eraFit(){ const yb=$("#yearbig"), sm=yb&&yb.querySelector("small"); if(
  for(const e of [r,m]) if(e&&e.offsetParent){ const q=e.getBoundingClientRect(); if(q.left>cx&&q.bottom>a.top-4) { place=Math.min(place,q.left-cx-10); break; } }
  if(place<Infinity&&sm.getBoundingClientRect().width>2*place) sm.style.maxWidth=Math.max(80,Math.floor(2*place))+"px"; }
 { const sm=document.querySelector("#yearbig small"); if(sm) new MutationObserver(()=>requestAnimationFrame(eraFit)).observe(sm,{childList:true,subtree:true,characterData:true}); }
-function ybPlace(){ eraFit(); const yb=$("#yearbig"); if(!yb) return; yb.classList.remove("yb-cache"); if(!document.body.classList.contains("intro")) return;
+/* introduction : la date tient sur une ligne, réduite si besoin à l'espace libre entre le menu et la recherche (éléments à la même hauteur) ;
+   deux lignes seulement en dernier recours, sans couper « av. J.-C. » (relecture du 3 décembre 2026) */
+function ybFit(yb){ yb.style.fontSize=""; yb.style.whiteSpace=""; yb.style.maxWidth=""; if(!document.body.classList.contains("intro")) return;
+ const w=document.createTreeWalker(yb,NodeFilter.SHOW_TEXT); let n; while((n=w.nextNode())){ if(n.parentNode.closest("small")) continue; const t=n.nodeValue.replace(/J\.-C\./g,"J.\u2011C.").replace(/\b(av|apr)\. /g,"$1.\u00a0").replace(/ (–|-) /g,"\u00a0$1 "); if(t!==n.nodeValue) n.nodeValue=t; }
+ yb.style.whiteSpace="nowrap"; yb.style.maxWidth="none"; const a=yb.getBoundingClientRect(); if(!a.width) return; const cx=(a.left+a.right)/2; let place=(innerWidth/2)-12;
+ for(const e of [document.querySelector(".ak-brand"),document.querySelector("header.top .search"),document.querySelector(".modesw")]){ if(!e||!e.offsetParent) continue; const q=e.getBoundingClientRect(); if(q.bottom<=a.top||q.top>=a.bottom) continue; place=Math.min(place,q.right<cx?cx-q.right-14:q.left>cx?q.left-cx-14:place); }
+ const dispo=2*place, fs=parseFloat(getComputedStyle(yb).fontSize), lg=Math.max(...[...yb.childNodes].filter(c=>!(c.tagName==="SMALL")).map(c=>{ const r=document.createRange(); r.selectNodeContents(c); return r.getBoundingClientRect().width; }),1);
+ if(lg>dispo){ const nf=fs*dispo/lg; if(nf>=20) yb.style.fontSize=nf.toFixed(1)+"px"; else { yb.style.fontSize="20px"; yb.style.whiteSpace="normal"; yb.style.maxWidth=Math.floor(dispo)+"px"; } } }
+function ybPlace(){ eraFit(); const yb=$("#yearbig"); if(!yb) return; yb.classList.remove("yb-cache"); if(!document.body.classList.contains("intro")){ ybFit(yb); return; } ybFit(yb);
  requestAnimationFrame(()=>{ const a=yb.getBoundingClientRect(); if(!a.width) return;
   const touche=e=>{ if(!e||!e.offsetParent) return false; const q=e.getBoundingClientRect(); return !(q.right<=a.left||q.left>=a.right||q.bottom<=a.top||q.top>=a.bottom); };
   if(touche(document.querySelector(".ak-brand"))||touche(document.querySelector("header.top .search"))||touche(document.querySelector(".modesw"))) yb.classList.add("yb-cache"); }); }

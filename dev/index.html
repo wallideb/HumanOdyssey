@@ -161,6 +161,10 @@
 [data-ak-tip]:focus-visible::after{opacity:1;visibility:visible;transition-delay:0s}
 [data-ak-tip]:is(:hover,:focus-visible)::after{transform:translate(-50%,0)}
 [data-ak-tip-pos="right"]:is(:hover,:focus-visible)::after{transform:translate(0,50%)}
+/* bulle alignée sur le bord droit du bouton (bouton collé au bord droit d'un carton ou de l'écran : la bulle centrée serait coupée) */
+[data-ak-tip-pos="top-end"]::after,[data-ak-tip-pos="bottom-end"]::after{left:auto;right:0;transform:translate(0,3px)}
+[data-ak-tip-pos="bottom-end"]::after{bottom:auto;top:calc(100% + 8px);transform:translate(0,-3px)}
+[data-ak-tip-pos$="-end"]:is(:hover,:focus-visible)::after{transform:none}
 
 /* Horloge */
 .ak-clock{position:relative;display:inline-flex;flex-direction:column;align-items:center;gap:4px;text-align:center;color:var(--ak-ink);pointer-events:none}
@@ -347,10 +351,36 @@ html,body{margin:0;height:100%;background:#05070d;overflow:hidden}
 /* carton d'étape */
 .ac-carton{position:absolute;z-index:7;right:max(28px,env(safe-area-inset-right,0px));top:50%;transform:translateY(-50%);width:400px;max-height:calc(100% - 210px)}
 .ac-carton .ak-card__body{overflow-y:auto;user-select:text}
-.ac-carton{display:flex;flex-direction:column}.ac-img__row{display:flex;gap:2px}.ac-img__row img{flex:1 1 0;min-width:0}.ac-img img{aspect-ratio:16/9;object-fit:contain;background:#05070d}.ac-img figcaption{padding:5px 18px 0}
+.ac-carton{display:flex;flex-direction:column}.ac-img__row{display:flex;gap:2px}.ac-img__c{position:relative;flex:1 1 0;min-width:0}.ac-img__c img{display:block;width:100%;cursor:zoom-in}.ac-img img{aspect-ratio:16/9;object-fit:contain;background:#05070d}.ac-img figcaption{padding:5px 18px 0}
 .ac-img--2 img{object-fit:cover;aspect-ratio:4/3}
 @media (max-height:760px){.ac-img img{aspect-ratio:21/9}.ac-img--2 img{aspect-ratio:16/10}}
 @media (max-width:700px){.ac-img img{aspect-ratio:auto;height:96px;object-fit:cover}.ac-img figcaption{padding:3px 14px 0;font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}}
+/* agrandir l'image de l'étape : bouton visible au survol (toujours visible sur écran tactile) */
+.ac-agrandir{position:absolute;top:8px;right:8px;width:36px;height:36px;opacity:0;transition:opacity .2s ease}
+.ac-img__c:hover .ac-agrandir,.ac-agrandir:focus-visible{opacity:1}
+@media (hover:none){.ac-agrandir{opacity:.92;width:32px;height:32px;top:6px;right:6px}}
+.ac-visu{position:absolute;z-index:26;inset:0;display:grid;place-items:center;padding:20px;background:rgba(5,7,13,.78);animation:ac-fondu .28s ease}
+.ac-visu[hidden]{display:none}
+.ac-visu__boite{position:relative;margin:0;display:flex;flex-direction:column;width:min(980px,100%);max-height:100%;overflow:hidden}
+.ac-visu__boite img{display:block;min-height:0;width:100%;max-height:calc(100dvh - 250px);object-fit:contain;background:#05070d;margin:0 auto}
+.ac-visu figcaption{flex:none;width:0;min-width:100%;box-sizing:border-box;padding:14px 20px 16px;overflow-y:auto}
+.ac-visu__titre{margin:0 0 6px;font:400 20px/1.2 var(--ak-f-display)}
+.ac-visu figcaption p{margin:0 0 8px;font-size:15px;line-height:1.5;text-wrap:pretty}
+.ac-visu .ac-visu__pied{margin:0;font-size:13px;color:var(--ak-muted)}
+.ac-visu__pied a{color:inherit}.ac-visu__pied a:first-child{color:var(--ak-ink);font-weight:500}
+.ac-visu__x{position:absolute;top:10px;right:10px;z-index:2}
+@media (max-width:899px){.ac-visu{padding:10px}.ac-visu__boite img{max-height:calc(100dvh - 280px)}.ac-visu figcaption{padding:12px 15px 14px}.ac-visu figcaption p{font-size:14px}}
+/* nombre estimé d'humains vivants, en haut à gauche (sur téléphone : sous l'horloge, placé par placerPop) */
+.ac-pop{position:absolute;z-index:3;left:max(12px,env(safe-area-inset-left,0px));top:66px;max-width:240px;padding:8px 12px 9px;border-radius:12px}
+.ac-pop[hidden]{display:none}
+.ac-pop__lbl{display:block;font:500 11px/1.2 var(--ak-f-mono);letter-spacing:.06em;text-transform:uppercase;color:var(--ak-muted)}
+.ac-pop__n{display:block;margin-top:3px;font:400 22px/1.15 var(--ak-f-display);color:var(--ak-ink)}
+.ac-pop.is-vide .ac-pop__n{font:500 15px/1.2 var(--ak-f-body);color:var(--ak-muted)}
+.ac-pop__note{display:block;margin-top:3px;font-size:12px;line-height:1.3;color:var(--ak-muted)}
+.ac-pop__note a{color:inherit}
+@media (max-width:899px){.ac-pop{left:50%;top:var(--pop-top,112px);transform:translateX(-50%);max-width:calc(100% - 32px);width:max-content;padding:3px 10px 4px;text-align:center}
+ .ac-pop__lbl,.ac-pop__n{display:inline}.ac-pop__lbl{font-size:10px}.ac-pop__n,.ac-pop.is-vide .ac-pop__n{margin:0 0 0 6px;font:500 14px/1.2 var(--ak-f-body)}.ac-pop__note{display:none}}
+.ac-vitesse{min-width:46px;padding:0 8px;font:500 13px var(--ak-f-mono)}
 .ac-carton .ak-card__date{justify-content:flex-start}
 .ac-carton .ak-sources{margin-top:2px}
 .ac-carton .ak-card__body{padding-bottom:14px}
@@ -489,6 +519,7 @@ html,body{margin:0;height:100%;background:#05070d;overflow:hidden}
  </section>
 
  <div class="ak-clock ac-horloge ac-si-film" aria-hidden="true"><span class="ak-clock__era">Le peuplement de la Terre</span><output class="ak-clock__year" id="hDate"></output></div>
+ <div class="ac-pop ak-glass ac-si-film" id="pop" hidden><span class="ac-pop__lbl">Humains vivants</span><b class="ac-pop__n" id="popN"></b><span class="ac-pop__note" id="popNote"></span></div>
 
  <article class="ak-card ak-glass ak-glass--strong ac-carton ac-si-film" id="carton" aria-label="Étape du film">
   <div class="ak-card__body ak-scroll" id="cCorps">
@@ -502,7 +533,7 @@ html,body{margin:0;height:100%;background:#05070d;overflow:hidden}
   <div class="ak-card__actions ac-carton__pied">
    <button type="button" class="ak-btn ak-btn--pri" id="bContinuer">Continuer</button>
    <button type="button" class="ak-btn" id="bRecentrer" hidden><span data-ak-icon="recadrer" data-ak-size="18"></span>Recentrer la vue</button>
-   <button type="button" class="ak-btn ak-btn--icon ak-btn--ghost ac-sig" data-sig="etape" aria-label="Signaler une erreur dans cette étape" data-ak-tip="Signaler une erreur" data-ak-tip-pos="top"><span data-ak-icon="drapeau" data-ak-size="18"></span></button>
+   <button type="button" class="ak-btn ak-btn--icon ak-btn--ghost ac-sig" data-sig="etape" aria-label="Signaler une erreur dans cette étape" data-ak-tip="Signaler une erreur" data-ak-tip-pos="top-end"><span data-ak-icon="drapeau" data-ak-size="18"></span></button>
   </div>
   <div class="ak-card__bar"><i id="pbar"></i></div>
  </article>
@@ -520,7 +551,7 @@ html,body{margin:0;height:100%;background:#05070d;overflow:hidden}
    <button type="button" class="ak-btn ak-btn--icon ak-btn--ghost" id="bSuiv" aria-label="Étape suivante" data-ak-tip="Étape suivante (→)"><span data-ak-icon="suivant"></span></button>
   </div>
   <div class="ac-etapes" id="etapes" role="group" aria-label="Étapes du film"></div>
-  <div class="ak-frise__end"><span class="ac-compte ak-num" id="compte" aria-hidden="true"></span></div>
+  <div class="ak-frise__end"><button type="button" class="ak-btn ak-btn--ghost ac-vitesse" id="bVitesse" aria-label="Vitesse du film : ×1" data-ak-tip="Vitesse du film (la musique garde son rythme)" data-ak-tip-pos="top-end">×1</button><span class="ac-compte ak-num" id="compte" aria-hidden="true"></span></div>
  </div>
  <div class="ak-tip ac-apercu" id="apercu" aria-hidden="true"></div>
 
@@ -574,6 +605,13 @@ html,body{margin:0;height:100%;background:#05070d;overflow:hidden}
   </div>
  </section>
 
+ <div class="ac-visu" id="visu" role="dialog" aria-modal="true" aria-labelledby="vsTitre" hidden>
+  <figure class="ac-visu__boite ak-glass ak-glass--strong">
+   <button type="button" class="ak-btn ak-btn--icon ak-glass ac-visu__x" id="vsFermer" aria-label="Fermer l'image (Échap)"><span data-ak-icon="fermer"></span></button>
+   <img id="vsImg" alt="">
+   <figcaption><h2 class="ac-visu__titre" id="vsTitre"></h2><p id="vsTexte"></p><p class="ac-visu__pied"><a id="vsWiki" target="_blank" rel="noopener"></a><span id="vsCredit"></span></p></figcaption>
+  </figure>
+ </div>
  <div class="ac-dialogue" id="preambule" role="dialog" aria-modal="true" aria-labelledby="prTitre" hidden>
   <div class="ak-glass ak-glass--strong ac-dialogue__boite">
    <header><h2 class="ak-h" id="prTitre">Préambule</h2><button type="button" class="ak-btn ak-btn--icon ak-btn--ghost" id="prFermer" aria-label="Fermer le préambule"><span data-ak-icon="fermer"></span></button></header>
@@ -738,6 +776,8 @@ function atlasGo(cle,hash){
  if(!window.ATLAS_SAME_TAB){window.open(u,"_blank","noopener");return}
  let memePage=false;try{memePage=new URL(u,location.href).href.split("#")[0]===location.href.split("#")[0]}catch(e){}
  if(memePage){location.href=u;return}
+ /* une page peut mettre en scène le départ (accueil : plongée vers le continent) ; elle appelle partir() à la fin */
+ if(typeof window.atlasPlongee==="function"&&window.atlasPlongee(cle,()=>{location.href=u}))return;
  let v=document.querySelector(".ak-veil");
  if(!v){v=document.createElement("div");v.className="ak-veil";document.body.appendChild(v);v.offsetWidth}
  v.classList.add("is-on");
@@ -1675,11 +1715,11 @@ const IMAGES_ETAPES={
   "alt": "Monte Verde 2012"
  },
  "Les navigateurs du Pacifique": {
-  "src": "https://commons.wikimedia.org/wiki/Special:FilePath/%22Prehistoric_pottery_from_the_island_of_Taumako%22.jpg?width=960",
-  "page": "https://commons.wikimedia.org/wiki/File:%22Prehistoric_pottery_from_the_island_of_Taumako%22.jpg",
-  "credit": "Nukuoro2",
+  "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Carte_lapita.png?width=960",
+  "page": "https://commons.wikimedia.org/wiki/File:Carte_lapita.png",
+  "credit": "Christophe cagé",
   "lic": "CC BY-SA 3.0",
-  "alt": "\"Prehistoric pottery from the island of Taumako\""
+  "alt": "Carte lapita"
  },
  "Madagascar, peuplée tardivement": {
   "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Atlas_Van_der_Hagen-KW1049B13_070-INSULA_LAVRENTII%2C_Vulgo_MADAGASCAR.jpeg?width=960",
@@ -1767,6 +1807,212 @@ const IMAGES_ETAPES={
    "alt": "Toutânkhamon sur son char tiré par deux chevaux"
   }
  ]
+};
+/* légendes des images agrandies : {titre d'étape: [{fichier, legende, wiki}]} (accueil/legendes.json) */
+const LEGENDES={
+ "Les premiers humains": [
+  {
+   "fichier": "LD_350-1_mandible.jpg",
+   "legende": "La mâchoire LD 350-1, vue de côté (a) et de dessus (b). Trouvée dans l'Afar (Éthiopie), datée de 2,75 à 2,8 millions d'années, c'est le plus ancien fossile connu du genre Homo.",
+   "wiki": "https://fr.wikipedia.org/wiki/LD_350-1"
+  }
+ ],
+ "Avant nous, d'autres humains quittent l'Afrique": [
+  {
+   "fichier": "Altruistic_behaviour_of_Homo_erectus.jpg",
+   "legende": "Reconstitution de Mauricio Antón (2021) : des Homo erectus de Géorgie partagent leur nourriture avec un individu sans dents, connu par le crâne D3444 et la mâchoire D3900 de Dmanisi.",
+   "wiki": "https://fr.wikipedia.org/wiki/Dmanissi"
+  }
+ ],
+ "Homo sapiens, une espèce née en Afrique": [
+  {
+   "fichier": "Jebel_Irhoud-1_NMNH.jpg",
+   "legende": "Moulage du crâne Jebel Irhoud 1, exposé au Musée national d'histoire naturelle de la Smithsonian. Il vient du site marocain qui a livré les plus anciens fossiles d'Homo sapiens connus.",
+   "wiki": "https://fr.wikipedia.org/wiki/Djebel_Irhoud"
+  }
+ ],
+ "Premières sorties vers le Levant": [
+  {
+   "fichier": "Skhul_5_cast,_norma_frontalis.jpg",
+   "legende": "Moulage du crâne Skhul 5, humain anatomiquement moderne vu de face, daté d'environ 95 000 ans : il provient de Skhul (Israël), l'un des sites des premiers Homo sapiens du Levant.",
+   "wiki": "https://en.wikipedia.org/wiki/Skhul_and_Qafzeh_hominins"
+  }
+ ],
+ "Traverser la mer jusqu'en Australie": [
+  {
+   "fichier": "Glen_Namundja.jpg",
+   "legende": "L'artiste aborigène Glen Namundja au travail en 2014, en Terre d'Arnhem (Australie), région où se trouve l'abri de Madjedbebe, occupé depuis au moins 50 000 ans.",
+   "wiki": "https://en.wikipedia.org/wiki/Madjedbebe"
+  }
+ ],
+ "Homo sapiens en Europe": [
+  {
+   "fichier": "Bacho_Kiro_Cave.jpg",
+   "legende": "Vue de la grotte de Bacho Kiro (Bulgarie), qui a livré des restes d'Homo sapiens d'environ 45 000 ans, contemporains des derniers Néandertaliens d'Europe.",
+   "wiki": "https://fr.wikipedia.org/wiki/Grotte_de_Bacho_Kiro"
+  }
+ ],
+ "Jusqu'en Asie orientale": [
+  {
+   "fichier": "Schematic_of_Populations_in_Eurasia_from_45_to_10_kaBP_(migration_routes).png",
+   "legende": "Schéma des populations d'Eurasie entre 45 000 et 10 000 ans avant le présent, dont les lignées d'Asie orientale, et de leurs routes de migration, établi d'après des études génétiques.",
+   "wiki": "https://fr.wikipedia.org/wiki/Homme_de_Tianyuan"
+  }
+ ],
+ "Au-delà du cercle arctique": [
+  {
+   "fichier": "Excavation_of_the_Northern_Point_area_(NP)_of_the_Yana_site_complex.jpg",
+   "legende": "Fouilles de la zone Northern Point (NP) du complexe de sites de Yana, en Sibérie arctique, où des chasseurs vivaient il y a environ 32 000 ans.",
+   "wiki": "https://en.wikipedia.org/wiki/Yana_Rhinoceros_Horn_Site"
+  }
+ ],
+ "Par la Béringie, vers les Amériques": [
+  {
+   "fichier": "Human_fossil_tracks_at_White_Sands_New_Mexico.jpg",
+   "legende": "Empreintes de pas humaines fossiles à White Sands (Nouveau-Mexique), photographiées par l'USGS : datées de 21 000 à 23 000 ans, elles témoignent d'une présence humaine ancienne en Amérique.",
+   "wiki": "https://fr.wikipedia.org/wiki/Premier_peuplement_de_l%27Am%C3%A9rique"
+  }
+ ],
+ "Jusqu'au sud de l'Amérique": [
+  {
+   "fichier": "Monte_Verde_2012.jpg",
+   "legende": "Vue du site de Monte Verde (Chili) en 2012. Longtemps daté d'environ 14 500 ans, ce site a fait admettre une présence humaine en Amérique avant Clovis.",
+   "wiki": "https://fr.wikipedia.org/wiki/Monte_Verde"
+  }
+ ],
+ "Les navigateurs du Pacifique": [
+  {
+   "fichier": "Carte_lapita.png",
+   "legende": "Carte des zones de poteries Lapita (2008), d'après l'archéologue Matthew Spriggs : l'aire de la culture Lapita, dont les navigateurs austronésiens peuplent la Mélanésie insulaire.",
+   "wiki": "https://fr.wikipedia.org/wiki/Culture_Lapita"
+  }
+ ],
+ "Madagascar, peuplée tardivement": [
+  {
+   "fichier": "Atlas_Van_der_Hagen-KW1049B13_070-INSULA_LAVRENTII,_Vulgo_MADAGASCAR.jpeg",
+   "legende": "Carte de Madagascar publiée en 1662 dans l'Atlas Maior de Joan Blaeu (Bibliothèque royale des Pays-Bas) : une vue européenne bien postérieure au peuplement de l'île.",
+   "wiki": "https://fr.wikipedia.org/wiki/Histoire_de_Madagascar"
+  }
+ ],
+ "La dernière grande terre habitable": [
+  {
+   "fichier": "Early_Maori_objects_from_Wairau_Bar,_Canterbury_Museum,_2016-01-27.jpg",
+   "legende": "Objets maoris anciens provenant de Wairau Bar (Nouvelle-Zélande), exposés au Canterbury Museum : des témoins des premiers temps du peuplement polynésien de l'archipel.",
+   "wiki": "https://fr.wikipedia.org/wiki/Histoire_de_la_Nouvelle-Z%C3%A9lande"
+  }
+ ],
+ "Les premiers outils de pierre": [
+  {
+   "fichier": "Canto_tallado_2-Guelmim-Es_Semara.jpg",
+   "legende": "Galet taillé de tradition oldowayenne provenant de la région de Guelmim-Es Semara (Maroc), conservé au Musée archéologique national de Madrid : un exemple d'outil de pierre taillée.",
+   "wiki": "https://fr.wikipedia.org/wiki/Lomekwi_3"
+  }
+ ],
+ "La maîtrise du feu": [
+  {
+   "fichier": "Font-de-Gaume.jpg",
+   "legende": "Peinture de Charles R. Knight (1920) imaginant des artistes de Cro-Magnon peignant des mammouths dans la grotte de Font-de-Gaume (France), scène bien plus récente que les premiers feux évoqués ici.",
+   "wiki": "https://fr.wikipedia.org/wiki/Domestication_du_feu"
+  }
+ ],
+ "Des signes et des parures": [
+  {
+   "fichier": "BBC-shell-beads.jpg",
+   "legende": "Perles de coquillage (Nassarius) de la grotte de Blombos (Afrique du Sud), découvertes dans les niveaux qui ont aussi livré des lignes tracées à l'ocre il y a environ 73 000 ans.",
+   "wiki": "https://fr.wikipedia.org/wiki/Grotte_de_Blombos"
+  }
+ ],
+ "Rencontres avec d'autres humains": [
+  {
+   "fichier": "Brno,_Neanderthal_Mother_(detail_of_diorama).jpg",
+   "legende": "« Mère néandertalienne », détail d'un diorama du pavillon Anthropos du Musée morave, à Brno (Tchéquie) : une reconstitution des Néandertaliens que Homo sapiens rencontre hors d'Afrique.",
+   "wiki": "https://fr.wikipedia.org/wiki/Grotte_de_Denisova"
+  }
+ ],
+ "Le chien, compagnon avant l'agriculture": [
+  {
+   "fichier": "Canis_variabilis_mandible.tif",
+   "legende": "Mandibule de Canis variabilis, canidé de l'Arctique sibérien daté d'au moins 360 000 ans, dont l'ADN ancien a été étudié pour rechercher sa contribution génétique au chien domestique.",
+   "wiki": "https://fr.wikipedia.org/wiki/Domestication_du_chien"
+  }
+ ],
+ "L'agriculture": [
+  {
+   "fichier": "Asikli_Hoyuk_sarah_c_murray_6176.jpg",
+   "legende": "Reconstitution de bâtiments néolithiques à Aşıklı Höyük, en Anatolie centrale (Turquie) : un exemple des villages permanents qui accompagnent les débuts de l'agriculture au Proche-Orient.",
+   "wiki": "https://fr.wikipedia.org/wiki/R%C3%A9volution_n%C3%A9olithique"
+  }
+ ],
+ "Le bétail": [
+  {
+   "fichier": "Copenhagen_Aurochse.jpg",
+   "legende": "Squelette d'aurochs mâle trouvé à Vig (Danemark), exposé au Musée national de Copenhague. L'aurochs sauvage, domestiqué il y a environ 10 500 ans, est l'ancêtre des bovins taurins.",
+   "wiki": "https://fr.wikipedia.org/wiki/Bos_taurus"
+  }
+ ],
+ "Le chat, gardien des greniers": [
+  {
+   "fichier": "African_Wild_Cat_(Felis_lybica)_(6549450873)_(cropped).jpg",
+   "legende": "Chat sauvage d'Afrique (Felis lybica), photographié dans le parc transfrontalier de Kgalagadi (Afrique du Sud) : l'espèce sauvage dont descend le chat domestique.",
+   "wiki": "https://fr.wikipedia.org/wiki/Histoire_du_chat"
+  }
+ ],
+ "Le cheval, domestiqué deux fois": [
+  {
+   "fichier": "Przewalskis_horse_02.jpg",
+   "legende": "Jument de Przewalski réintroduite en 2005 sur le site de Seer, à Khomyn Tal (Mongolie). Les chevaux de Przewalski sont liés à la lignée élevée à Botai vers 3500 av. J.-C.",
+   "wiki": "https://fr.wikipedia.org/wiki/Domestication_du_cheval"
+  },
+  {
+   "fichier": "Ägyptischer_Maler_um_1355_v._Chr._001.jpg",
+   "legende": "Coffre du tombeau de Toutânkhamon (vers 1358-1350 av. J.-C., musée du Caire) : le pharaon, sur un char tiré par deux chevaux, combat des Asiatiques. Le cheval sert aussi à la guerre.",
+   "wiki": "https://fr.wikipedia.org/wiki/Domestication_du_cheval"
+  }
+ ]
+};
+/* Population mondiale estimée (en millions), commune à l'accueil et au film de l'Antiquité.
+   Source : tableau « Before 1950 » de https://en.wikipedia.org/wiki/Estimates_of_historical_world_population (lu le 3 décembre 2026).
+   On fait la moyenne des trois séries qui couvrent sans interruption toute la période utilisée (−10 000 à 1400) : PRB (1973–2016),
+   HYDE (2010) et McEvedy & Jones (1978). Les séries qui ne commencent qu'à l'an 1 (Nations unies, Maddison, Biraben, Clark, Durand,
+   Thomlinson) créeraient un saut artificiel de la moyenne à leur entrée ; Gapminder recopie McEvedy & Jones puis Biraben.
+   Entre deux valeurs d'une même série, interpolation géométrique (croissance régulière). */
+const POP_SERIES={
+ "PRB (1973–2016)":{"-8000":5,"-7000":7,"-6000":14,"-5000":27,"-4000":50,"-3000":100,"-1000":100,"-500":150,"-200":227,"1":300,"500":280,"1000":400,"1100":450,"1200":500,"1300":500,"1400":500},
+ "HYDE (2010)":{"-10000":2,"-9000":4,"-8000":5,"-7000":8,"-6000":11,"-5000":18,"-4000":28,"-3000":45,"-2000":72,"-1000":115,"1":188,"100":195,"200":202,"300":205,"400":209,"500":210,"600":213,"700":226,"800":240,"900":269,"1000":295,"1100":353,"1200":393,"1300":392,"1400":390},
+ "McEvedy & Jones (1978)":{"-10000":4,"-5000":5,"-4000":7,"-3000":14,"-2000":27,"-1000":50,"-200":150,"1":170,"200":190,"400":190,"500":190,"600":200,"700":210,"800":220,"900":240,"1000":265,"1100":320,"1200":360,"1300":360,"1400":350}
+};
+const POP_SOURCE="https://en.wikipedia.org/wiki/Estimates_of_historical_world_population";
+const POP_PTS=Object.values(POP_SERIES).map(s=>Object.keys(s).map(Number).sort((a,b)=>a-b).map(k=>[k,s[k]]));
+/* valeur d'une série pour l'année y (années astronomiques : 1 av. J.-C. = 0), ou null hors de sa plage */
+function popSerie(P,y){ if(y<P[0][0]||y>P[P.length-1][0]) return null;
+ for(let i=1;i<P.length;i++){ const [a,va]=P[i-1], [b,vb]=P[i]; if(y<=b) return Math.exp(Math.log(va)+(Math.log(vb)-Math.log(va))*(y-a)/(b-a)); }
+ return P[P.length-1][1]; }
+/* moyenne des séries qui couvrent l'année y (millions) */
+function popMoyenne(y){ let n=0, t=0; for(const P of POP_PTS){ const v=popSerie(P,y); if(v!=null){ n++; t+=v; } } return n?t/n:null; }
+/* croissance annuelle moyenne autour de y (fenêtre de ±100 ans), en fraction par an */
+function popTaux(y){ const a=popMoyenne(y-100), b=popMoyenne(y+100); return a&&b?Math.log(b/a)/200:null; }
+/* « ≈ 4 millions », « ≈ 230 millions » : un chiffre significatif sous 10 millions, deux au-delà */
+function popTexte(m){ if(m==null) return ""; const r=m<10?Math.round(m):Number(m.toPrecision(2));
+ return r>=1000?(r/1000).toLocaleString("fr-FR",{maximumFractionDigits:1})+" milliard"+(r>=2000?"s":""):r.toLocaleString("fr-FR")+" million"+(r>=2?"s":""); }
+/* nombre estimé d'humains vivants à chaque étape : t = texte tiré d'une estimation publiée (s = source), an / de–a = année(s)
+   lue(s) sur la moyenne des séries de refonte/ui/population.js ; sans t ni année : « non estimé ». Étape absente : compteur masqué. */
+const POP_PREHIST="https://en.wikipedia.org/wiki/Prehistoric_demography";
+const POP_HOMINIDES={t:"10 000 – 100 000",n:"hominidés d'Afrique, entre 4 millions et 200 000 ans (estimation très incertaine)",s:POP_PREHIST};
+const POP_GLACIAIRE={t:"≈ 2 – 8 millions",n:"Afrique et Eurasie, au dernier maximum glaciaire (il y a 26 500 à 19 000 ans)",s:POP_PREHIST};
+const POP_AUCUNE={n:"aucune estimation chiffrée fiable pour cette période"};
+const POP_ETAPES={
+ "Les premiers outils de pierre":POP_HOMINIDES, "Les premiers humains":POP_HOMINIDES,
+ "Avant nous, d'autres humains quittent l'Afrique":POP_HOMINIDES, "La maîtrise du feu":POP_HOMINIDES,
+ "Homo sapiens, une espèce née en Afrique":{t:"100 000 – 300 000",n:"Homo sapiens, il y a 200 000 à 130 000 ans (estimation génétique)",s:POP_PREHIST},
+ "Premières sorties vers le Levant":{t:"≈ 500 000",n:"il y a 100 000 ans",s:"https://fr.wikipedia.org/wiki/Population_mondiale"},
+ "Des signes et des parures":POP_AUCUNE, "La grande dispersion hors d'Afrique":POP_AUCUNE, "Rencontres avec d'autres humains":POP_AUCUNE,
+ "Traverser la mer jusqu'en Australie":POP_AUCUNE, "Homo sapiens en Europe":POP_AUCUNE, "Jusqu'en Asie orientale":POP_AUCUNE,
+ "Au-delà du cercle arctique":POP_AUCUNE, "Le chien, compagnon avant l'agriculture":POP_GLACIAIRE, "Par la Béringie, vers les Amériques":POP_GLACIAIRE,
+ "Jusqu'au sud de l'Amérique":POP_AUCUNE,
+ "L'agriculture":{an:-9000,n:"vers 9000 av. J.-C."}, "Le bétail":{an:-8500,n:"vers 8500 av. J.-C."},
+ "Le chat, gardien des greniers":{an:-7500,n:"vers 7500 av. J.-C."}, "Le cheval, domestiqué deux fois":{an:-3500,n:"vers 3500 av. J.-C."},
+ "Les navigateurs du Pacifique":{de:-1600,a:-500,n:"de 1600 à 500 av. J.-C."}, "Madagascar, peuplée tardivement":{an:490,n:"vers 490 apr. J.-C."},
+ "La dernière grande terre habitable":{an:1335,n:"vers 1335"}
 };
 
 /* Cartes du choix des explorations : ordre alphabétique (celui du menu de l'atlas) ; vue = [longitude, latitude, cadrage] de la vignette */
@@ -1891,10 +2137,36 @@ function afficher(i){
 function imageEtape(st){ const art=$("#carton"), old=art.querySelector("figure.ak-card__img"); if(old) old.remove(); const L=[].concat(IMAGES_ETAPES[st.t]||[]).filter(im=>im&&im.src); if(!L.length) return;
  const f=document.createElement("figure"); f.className="ak-card__img ac-img"+(L.length>1?" ac-img--2":""); const row=document.createElement("div"); row.className="ac-img__row"; f.appendChild(row);
  const fc=document.createElement("figcaption");
- L.forEach((im,i)=>{ const img=document.createElement("img"); img.alt=im.alt||""; img.decoding="async"; img.onerror=()=>{ img.remove(); if(!row.querySelector("img")) f.remove(); }; img.src=im.src; row.appendChild(img);
+ L.forEach((im,i)=>{ const c=document.createElement("div"); c.className="ac-img__c"; const img=document.createElement("img"); img.alt=im.alt||""; img.decoding="async"; img.onerror=()=>{ c.remove(); if(!row.querySelector("img")) f.remove(); }; img.src=im.src;
+  const b=document.createElement("button"); b.type="button"; b.className="ak-btn ak-btn--icon ak-glass ac-agrandir"; b.setAttribute("aria-label","Agrandir l'image"+(L.length>1?" "+(i+1):"")); b.setAttribute("data-ak-tip","Agrandir"); b.setAttribute("data-ak-tip-pos","bottom-end"); b.innerHTML=akIcon("plein-ecran",17);
+  b.addEventListener("click",()=>ouvrirVisu(im,st,b)); img.addEventListener("click",()=>ouvrirVisu(im,st,b)); c.append(img,b); row.appendChild(c);
   const a=document.createElement("a"); a.href=im.page; a.target="_blank"; a.rel="noopener"; a.textContent=im.credit||"Wikimedia Commons"; if(i) fc.append(" · "); fc.append(a,", "+(im.lic||"")); });
  f.appendChild(fc); art.prepend(f); }
-function carton(i){ const st=STEPS[i]; imageEtape(st);
+/* compteur d'humains vivants */
+const popEl=$("#pop"), popN=$("#popN"), popNote=$("#popNote");
+function majPop(st){ const p=POP_ETAPES[st.t]; popEl.hidden=!p; if(!p) return;
+ let t=p.t||"", src=p.s||"";
+ if(p.an!=null){ t="≈ "+popTexte(popMoyenne(p.an)); src=POP_SOURCE; }
+ else if(p.de!=null){ const b=popTexte(popMoyenne(p.a)); t="≈ "+popTexte(popMoyenne(p.de)).replace(/ millions?$/,"")+" – "+b; src=POP_SOURCE; }
+ popEl.classList.toggle("is-vide",!t); popN.textContent=t||"non estimé";
+ popNote.innerHTML=esc(p.n||"")+(src?' · <a href="'+esc(src)+'" target="_blank" rel="noopener">source</a>':"");
+ popEl.title=t?(p.an!=null||p.de!=null?"Moyenne de trois estimations publiées (PRB, HYDE, McEvedy et Jones)":"Estimation publiée")+(p.n?" — "+p.n:""):"";
+ placerPop(); }
+function placerPop(){ if(!matchMedia("(max-width:899px)").matches){ popEl.style.removeProperty("--pop-top"); return; }
+ const h=document.querySelector(".ac-horloge").getBoundingClientRect(), r=scene.getBoundingClientRect(); popEl.style.setProperty("--pop-top",Math.round(h.bottom-r.top+4)+"px"); }
+addEventListener("resize",()=>{ if(cur>=0) placerPop(); });
+/* image agrandie : met le film en pause (la musique continue) ; il reprend à la fermeture s'il était en lecture */
+const visu=$("#visu"), vsImg=$("#vsImg"), vsWiki=$("#vsWiki"); let visuReprise=false, visuRetour=null;
+function ouvrirVisu(im,st,btn){ let fic=String(im.page||"").split("File:")[1]||""; try{ fic=decodeURIComponent(fic); }catch(e){} const L=(LEGENDES[st.t]||[]).find(l=>l.fichier===fic)||{};
+ visuReprise=mode==="film"&&playing&&!libre; if(playing){ playing=false; majEtat(); }
+ vsImg.onerror=()=>{ vsImg.onerror=null; vsImg.src=im.src; }; vsImg.src=im.src.replace(/width=\d+/,"width=1600"); vsImg.alt=im.alt||"";
+ $("#vsTitre").textContent=st.t; $("#vsTexte").textContent=L.legende||"";
+ vsWiki.hidden=!L.wiki; if(L.wiki){ let nom=L.wiki.split("/wiki/")[1]||""; try{ nom=decodeURIComponent(nom); }catch(e){} vsWiki.href=L.wiki; vsWiki.textContent="Wikipédia"+(/\/\/en\./.test(L.wiki)?" (en anglais)":"")+" : "+nom.replace(/_/g," "); }
+ $("#vsCredit").innerHTML=(L.wiki?" · ":"")+"Image : "+'<a href="'+esc(im.page)+'" target="_blank" rel="noopener">'+esc(im.credit||"Wikimedia Commons")+"</a>"+(im.lic?", "+esc(im.lic):"");
+ visuRetour=btn; visu.hidden=false; $("#vsFermer").focus(); }
+function fermerVisu(){ if(visu.hidden) return; visu.hidden=true; vsImg.onerror=null; vsImg.removeAttribute("src");
+ if(visuReprise&&mode==="film"&&cur>=0&&cur<FIN){ playing=true; majEtat(); } visuReprise=false; if(visuRetour&&visuRetour.isConnected) visuRetour.focus(); }
+function carton(i){ const st=STEPS[i]; imageEtape(st); majPop(st);
  hDate.textContent=st.d;
  cNum.innerHTML="Étape "+(i+1)+" / "+N+'<span class="ak-sr"> : '+esc(st.d)+"</span>";
  cTitre.textContent=st.t; cTexte.innerHTML=st.x; atlasLinks(cTexte);
@@ -2004,8 +2276,16 @@ function finPointeur(e){ pts.delete(e.pointerId); if(pts.size<2) pinch=null; con
 ov.addEventListener("pointerup",finPointeur); ov.addEventListener("pointercancel",finPointeur);
 ov.addEventListener("pointerleave",()=>{ if(hoverK){ hoverK=null; force=true; } ov.classList.remove("hot"); });
 ov.addEventListener("wheel",e=>{ if(mode==="ouverture") return; e.preventDefault(); zoomer(cam.z*Math.exp(-e.deltaY*(e.deltaMode?.05:.0015))); },{passive:false});
+/* départ vers une carte ou le film (même onglet) : plongée vers la région, l'écran passe au noir, puis la page s'ouvre
+   après environ une seconde de noir (demande du 3 décembre 2026) */
+window.atlasPlongee=(k,partir)=>{ const ll=k==="antiquite"?[38,36]:CONT[k]&&CONT[k].c; if(!ll||RM) return false;
+ auto=false; tw=null; voler(ll,1300,3.2);
+ let v=document.querySelector(".ak-veil"); if(!v){ v=document.createElement("div"); v.className="ak-veil"; document.body.appendChild(v); }
+ v.style.transition="opacity 1.4s cubic-bezier(.55,0,.9,.6)"; v.offsetWidth; v.classList.add("is-on");
+ setTimeout(partir,2500); return true; };
+window.addEventListener("pageshow",e=>{ const v=document.querySelector(".ak-veil"); if(e.persisted&&v){ v.style.transition=""; v.classList.remove("is-on"); } });
 function ouvrir(k){ if(!ATLAS_LINKS[k]){ akToast("Pas de carte prévue pour cette région."); return; }
- atlasGo(k,hashDe(k)); auto=false; voler(CONT[k].c,1100,1.5); if(!window.ATLAS_SAME_TAB) akToast(CONT[k].n+" : la carte s'ouvre dans un nouvel onglet."); }
+ atlasGo(k,hashDe(k)); if(window.ATLAS_SAME_TAB) return; auto=false; voler(CONT[k].c,1100,1.5); akToast(CONT[k].n+" : la carte s'ouvre dans un nouvel onglet."); }
 
 /* ---------- frise : un bouton par étape (clavier), balayage au doigt ou à la souris avec aperçu ---------- */
 etapes.innerHTML=STEPS.map((s,i)=>'<button type="button" style="flex:'+DUR[i]+'" data-i="'+i+'" aria-label="Étape '+(i+1)+" : "+esc(s.t)+'"><i></i></button>').join("");
@@ -2084,6 +2364,11 @@ document.addEventListener("visibilitychange",()=>{ const a=son.a;
  if(document.hidden){ if(a&&!a.paused){ son.repr=true; a.pause(); a.volume=0; son.g=0; son.actif=false; } }
  else { prevT=performance.now(); if(son.repr){ son.repr=false; sonJouer(); } if(mode==="explorer") majCartes(); } });
 
+/* ---------- vitesse du film : ×1, ×1,5, ×0,75 (avance des étapes et animations ; la musique garde son rythme) ---------- */
+const VITESSES=[1,1.5,.75], bVitesse=$("#bVitesse");
+function majVitesse(v){ vitesse=v; const t="×"+String(v).replace(".",","); bVitesse.textContent=t; bVitesse.setAttribute("aria-label","Vitesse du film : "+t); }
+bVitesse.addEventListener("click",()=>majVitesse(VITESSES[(VITESSES.indexOf(vitesse)+1)%VITESSES.length]));
+
 /* ---------- plein écran, préambule, clavier ---------- */
 const racine=document.documentElement, bPlein=$("#bPlein");
 const fsEl=()=>document.fullscreenElement||document.webkitFullscreenElement||null;
@@ -2095,10 +2380,11 @@ const dlg=$("#preambule"); let dialogueOuvert=false, retour=null;
 function ouvrirPreambule(e){ retour=e&&e.currentTarget||null; if(mode==="film"&&playing){ playing=false; majEtat(); } dlg.hidden=false; dialogueOuvert=true; $("#prFermer").focus(); }
 function fermerPreambule(){ if(!dialogueOuvert) return; dlg.hidden=true; dialogueOuvert=false; if(retour&&retour.focus) retour.focus(); }
 $$("[data-preambule]").forEach(b=>b.addEventListener("click",ouvrirPreambule));
-$("#prFermer").addEventListener("click",fermerPreambule); dlg.addEventListener("click",e=>{ if(e.target===dlg) fermerPreambule(); });
+$("#prFermer").addEventListener("click",fermerPreambule); $("#vsFermer").addEventListener("click",fermerVisu); visu.addEventListener("click",e=>{ if(e.target===visu) fermerVisu(); }); dlg.addEventListener("click",e=>{ if(e.target===dlg) fermerPreambule(); });
 document.addEventListener("keydown",e=>{
  if(e.defaultPrevented||e.ctrlKey||e.metaKey||e.altKey) return;
  const t=e.target&&e.target.closest?e.target:document.body, k=e.key.length===1?e.key.toLowerCase():e.key;
+ if(!visu.hidden){ if(k==="Escape"){ e.preventDefault(); fermerVisu(); } else if(k==="Tab"){ e.preventDefault(); (document.activeElement===$("#vsFermer")&&!vsWiki.hidden?vsWiki:$("#vsFermer")).focus(); } return; }
  if(dialogueOuvert){ if(k==="Escape"){ e.preventDefault(); fermerPreambule(); } else if(k==="Tab"){ e.preventDefault(); (document.activeElement===$("#prFermer")?$("#prTexte"):$("#prFermer")).focus(); } return; }
  if(t.closest(".ak-menu,[role=radiogroup],input,textarea,select")) return;
  if(k==="m"){ sonBascule(); return; }
@@ -2144,7 +2430,7 @@ requestAnimationFrame(t=>{ prevT=t; tick(t); });
 window.__accueil={journal,STEPS,DUR,CONFIG,terre,
  etat:()=>({mode,cur,playing,libre,tLect,tAnim,dur:cur>=0?DUR[cur]:0,z:cam.z,lon:cam.lon,lat:cam.lat,cx:lay.cx,cy:lay.cy,R:lay.R,tel,hash:hCourant,
   son:{present:!!son.a,veut:son.veut,actif:son.actif,pause:son.a?son.a.paused:true,volume:son.a?son.a.volume:0},rendu:terre&&terre.stats?terre.stats.renderer:null}),
- aller:afficher, vitesse:x=>{ vitesse=x; }, mesure:()=>{ const r={images:nImg,ms:tImg,rendus:nRendu}; nImg=0; tImg=0; nRendu=0; return r; }};
+ aller:afficher, vitesse:x=>{ majVitesse(x); }, mesure:()=>{ const r={images:nImg,ms:tImg,rendus:nRendu}; nImg=0; tImg=0; nRendu=0; return r; }};
 })();
 </script>
 

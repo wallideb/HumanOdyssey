@@ -161,6 +161,10 @@
 [data-ak-tip]:focus-visible::after{opacity:1;visibility:visible;transition-delay:0s}
 [data-ak-tip]:is(:hover,:focus-visible)::after{transform:translate(-50%,0)}
 [data-ak-tip-pos="right"]:is(:hover,:focus-visible)::after{transform:translate(0,50%)}
+/* bulle alignée sur le bord droit du bouton (bouton collé au bord droit d'un carton ou de l'écran : la bulle centrée serait coupée) */
+[data-ak-tip-pos="top-end"]::after,[data-ak-tip-pos="bottom-end"]::after{left:auto;right:0;transform:translate(0,3px)}
+[data-ak-tip-pos="bottom-end"]::after{bottom:auto;top:calc(100% + 8px);transform:translate(0,-3px)}
+[data-ak-tip-pos$="-end"]:is(:hover,:focus-visible)::after{transform:none}
 
 /* Horloge */
 .ak-clock{position:relative;display:inline-flex;flex-direction:column;align-items:center;gap:4px;text-align:center;color:var(--ak-ink);pointer-events:none}
@@ -821,7 +825,7 @@ a.atl:hover{background:var(--chip)}.atl.ici{color:var(--muted)}
 :root{
  --ink:var(--ak-ink); --muted:var(--ak-muted); --panel:var(--ak-panel); --rule:var(--ak-line); --gold:var(--ak-gold); --chip:var(--ak-chip);
  --btn:var(--ak-pri); --btn-ink:var(--ak-on-pri); --f-display:var(--ak-f-display); --f-body:var(--ak-f-body); --f-mono:var(--ak-f-mono);
- --sea:#c5d6d6; --sea2:#a3bfc3; --land:#ebe5d6; --land-line:#bdb29b; --halo:rgba(251,250,246,.88); --hatchbg:#f1ece0;
+ --sea:#dce9f2; --sea2:#eef4f8; --sealine:#1f5f8f; --land:#ebe5d6; --land-line:#bdb29b; --halo:rgba(251,250,246,.88); --hatchbg:#f1ece0;
  --m2-it:66px; --m2-il:70px; --m2-ir:12px; --m2-ib:150px; --m2-fb:132px; --m2-blur:blur(14px) saturate(1.2);
  --m2-solid:color-mix(in srgb,var(--ak-panel) 94%,transparent); --m2-veil:color-mix(in srgb,var(--sea) 86%,transparent); --m2-relief-o:.62;
 }
@@ -1343,6 +1347,13 @@ body.intro .yearbig.yb-cache{visibility:hidden}
    menu et la recherche (« Human Odyssey » est plus long que l'ancien « Atlas » ; la carte reste nommée dans le panneau) */
 @media (min-width:821px) and (max-width:1180px){ header.top .ak-brand small{display:none} }
 
+/* introduction « Avant l'an 1000 » : pas de cadres « agrandir » des encarts sur la carte du film (relecture du 3 décembre 2026) */
+body.intro #insetsG{display:none}
+
+/* halo côtier élargi réservé au mode clair (3/12/2026) */
+:root[data-theme="dark"] .wline.wx{display:none}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .wline.wx{display:none}}
+
 </style>
 
 <div class="app">
@@ -1547,6 +1558,8 @@ function atlasGo(cle,hash){
  if(!window.ATLAS_SAME_TAB){window.open(u,"_blank","noopener");return}
  let memePage=false;try{memePage=new URL(u,location.href).href.split("#")[0]===location.href.split("#")[0]}catch(e){}
  if(memePage){location.href=u;return}
+ /* une page peut mettre en scène le départ (accueil : plongée vers le continent) ; elle appelle partir() à la fin */
+ if(typeof window.atlasPlongee==="function"&&window.atlasPlongee(cle,()=>{location.href=u}))return;
  let v=document.querySelector(".ak-veil");
  if(!v){v=document.createElement("div");v.className="ak-veil";document.body.appendChild(v);v.offsetWidth}
  v.classList.add("is-on");
@@ -1710,7 +1723,7 @@ const CARTE={"cle": "amsud", "nom": "Amérique du Sud", "titre": "Royaumes et em
 // Configuration propre à la carte « Amérique du Sud »
 const SHORT={}, SYM={}, MOD={}, DETAIL={}, EVENTS=[];
 const TWCFG={a:"Nations autochtones",b:"Empires et États coloniaux"};
-const CFG={title:"Amérique du Sud",h1:"Royaumes et empires d'Amérique du Sud, de l'an 1000 à aujourd'hui",key:"amsud",ROT:[62,16],
+const CFG={evCentre:true /* événement : la carte se centre sans changer d'échelle (demande du 3/12/2026) */,title:"Amérique du Sud",h1:"Royaumes et empires d'Amérique du Sud, de l'an 1000 à aujourd'hui",key:"amsud",ROT:[62,16],
  SNAPS:[1000,1200,1400,1470,1530,1550,1600,1650,1715,1783,1800,1815,1825,1830,1880,1900,1914,1938],
  ERAS:[[1000,1438,"Royaumes andins et peuples autonomes","#d9c9a3"],[1438,1533,"Tawantinsuyu, l'empire inca","#e2c7a0"],[1533,1700,"Conquête et colonies ibériques","#c9cfa7"],[1700,1808,"Réformes et révoltes coloniales","#d6c1b0"],[1808,1830,"Indépendances","#cfd8b8"],[1830,1914,"Nations, caudillos et frontières","#e2b9a4"],[1914,1990,"Populismes, dictatures et guerre froide","#c8c2d6"],[1990,2027,"Démocraties contemporaines","#b9cfd6"]],
  home:"Couleur pleine : entité souveraine ou peuple autonome. Hachures : domination d'une puissance extérieure (couleur de cette puissance). Cliquez un territoire pour sa fiche ; pendant la lecture, la carte s'arrête à chaque changement profond de l'entité sélectionnée.",
@@ -3003,7 +3016,7 @@ const IFIX={"1000":{"Tiahuanaco Empire":"Tiwanaku (effondrement vers 1000)","Hua
 const PEOPLES=["Amazon hunter-gatherers","Savanna hunter-gatherers","Pampas cultures","Andean hunter-gatherers","Patagonian shellfish and marine mammal hunters","Caribbean hunter-gatherers","Shellfish gatherers","Maize farmers","Manioc farmers","Tupis"];
 const SCENES=[
 {d:"Avant 8000 av. J.-C.",snap:"bc3000",blank:true,t:"Les premiers Sud-Américains",
- x:"Les spécialistes situent en général l'arrivée de l'homme au sud des glaciers nord-américains entre environ 18 000 et 13 000 av. J.-C., une fourchette débattue ; une voie côtière pacifique est l'une des hypothèses. Monte Verde (sud du Chili, couche MV-II) est daté d'environ 12 500 av. J.-C. : camp de tentes en bois conservé sous la tourbe, restes de Notiomastodon (parent des mastodontes) et de paléolamas, algues et tubercules. Une étude de mars 2026 propose pour ce site environ 6 250 à 2 250 av. J.-C. ; les fouilleurs lui répondent, dans Science, que la couche de tephra invoquée ne se trouve pas sous les vestiges, et le débat reste ouvert. À Pedra Furada (Brésil), des charbons datés d'environ 46 000 à 30 000 av. J.-C. ont été avancés, mais l'origine humaine des pierres éclatées est contestée (éclats naturels) et ces âges ne sont pas largement acceptés. À Huaca Prieta (côte du Pérou), les niveaux les plus profonds remontent à environ 12 500 av. J.-C., avec une présence humaine seulement intermittente. Dans la grotte Fell (Patagonie), des pointes « queue de poisson » sont associées à des restes de cheval américain, de paresseux géant et de camélidés, datés par le radiocarbone d'environ 10 800 à 10 300 av. J.-C. (datations radiocarbone brutes, converties approximativement).",
+ x:"Les spécialistes situent en général l'arrivée de l'homme au sud des glaciers nord-américains entre environ 18 000 et 13 000 av. J.-C., une fourchette débattue ; une voie côtière pacifique est l'une des hypothèses. Monte Verde (sud du Chili, couche MV-II) est daté d'environ 12 500 av. J.-C. : camp de tentes en bois conservé sous la tourbe, restes de Notiomastodon (parent des mastodontes) et de paléolamas, algues et tubercules. Une étude de 2026 (Science) situe l'occupation après environ 6 250 av. J.-C. ; Tom Dillehay et d'autres spécialistes contestent l'argument de la couche de téphra, et le débat reste ouvert. À Pedra Furada (Brésil), des charbons datés d'environ 46 000 à 30 000 av. J.-C. ont été avancés, mais l'origine humaine des pierres éclatées est contestée (éclats naturels) et ces âges ne sont pas largement acceptés. À Huaca Prieta (côte du Pérou), les niveaux les plus profonds remontent à environ 12 500 av. J.-C., avec une présence humaine seulement intermittente. Dans la grotte Fell (Patagonie), des pointes « queue de poisson » sont associées à des restes de cheval américain, de paresseux géant et de camélidés, datés par le radiocarbone d'environ 11 000 à 10 000 ans avant le présent (âges non calibrés).",
  ar:[["mig",[[-79.5,8.5],[-81,-2],[-79.3,-7.9],[-76,-14],[-71.5,-30],[-73.2,-41.5]]],["mig",[[-73.2,-41.5],[-71,-47],[-69.8,-52.1]]]],
  pins:[["Monte Verde",-73.2,-41.5],["Pedra Furada",-42.55,-8.83],["Huaca Prieta",-79.3,-7.92],["Grotte Fell",-69.8,-52.1]],hl:[],
  src:["e:Peopling of the Americas","e:Monte Verde",["The Debrief — Monte Verde et la contestation de 2026","https://thedebrief.org/14500-year-old-evidence-of-human-presence-in-south-america-experts-fire-back-at-controversial-study-challenging-age-of-chiles-monte-verde-site/"],"e:Pedra Furada","e:Huaca Prieta",["Met Museum — Fell's Cave","https://www.metmuseum.org/TOAH/HD/fell/hd_fell.htm"],["Chungara 2022 — Fell Cave reinterpreted","https://www.chungara.cl/Vols/2022/54-3/5403_09-FABIANA_MARTIN.pdf"]]},
@@ -3012,7 +3025,7 @@ const SCENES=[
  ar:[],pins:[["Ñanchoc",-79.2,-6.9],["Huaca Prieta",-79.3,-7.92],["Llanos de Moxos",-65.5,-14],["Andes centrales",-75.5,-11.5],["Chinchorro (Arica)",-70.3,-18.5]],hl:[],
  src:["e:Huaca Prieta","e:Chinchorro culture",["Britannica — L'agriculture en Amérique du Sud","https://www.britannica.com/topic/agriculture/South-America"],["Phys.org — Ñanchoc (Science, 2007)","https://phys.org/news/2007-07-earliest-evidence-peanut-cotton-farming.amp"],["Gizmodo — Llanos de Moxos (Nature, 2020)","https://gizmodo.com/evidence-of-10-000-year-old-crops-points-to-the-amazon-1842749202"],["Florida Museum — Domestication animale dans les Andes","https://www.floridamuseum.ufl.edu/envarch/research/peruvian-zooarchaeology/origins-of-animal-domestication-in-the-andes/"]]},
 {d:"Vers 3500 – 1500 av. J.-C.",snap:"bc3000",t:"Valdivia et Norte Chico (Caral)",
- x:"Sur la côte du Pérou central, la civilisation de Norte Chico (Caral-Supe) élève des plates-formes monumentales et des places circulaires enfoncées : Huaricanga est datée d'environ 3500 av. J.-C. (datations au radiocarbone de Jonathan Haas), un peuplement important est net dès 3200–3100 av. J.-C. et Caral est occupée d'environ 2627 à 2020 av. J.-C. selon Ruth Shady (datation publiée en 2001) ; la civilisation de Caral-Supe est datée d'environ 3500 à 1800 av. J.-C. Ces dates comme le statut de « plus ancienne cité des Amériques » sont discutés : Sandweiss et Moseley y voient le plus grand site précéramique, mais pas le plus ancien. Cette société ignore la céramique ; le coton, les anchois et sardines et des cultures irriguées la soutiennent ; la plus grande plate-forme de Caral, la Pyramide majeure, mesure environ 160 × 150 m pour 18 m de haut. Une étude de 2025 relie l'abandon de Caral à une sécheresse vers 2200 av. J.-C. ; les habitants de la vallée de Supe semblent avoir migré plutôt que s'être effondrés, et la région décline vers 1800 av. J.-C. ; les quipus de Caral, signalés en 2005, n'ont pas été publiés formellement. En Équateur, la culture Valdivia occupe la presqu'île de Santa Elena et Real Alto vers 3500–1500 av. J.-C. (3800 selon une autre estimation) : sa céramique est attestée vers 2700 av. J.-C., ses figurines féminines dites « Vénus » sont célèbres, et elle cultive maïs, haricot, courge, manioc et coton tout en vivant beaucoup de la pêche.",
+ x:"Sur la côte du Pérou central, la civilisation de Norte Chico (Caral-Supe) élève des plates-formes monumentales et des places circulaires enfoncées : Huaricanga est datée d'environ 3500 av. J.-C. (datations au radiocarbone de Jonathan Haas), un peuplement important est net dès 3200–3100 av. J.-C. et Caral est occupée d'environ 2627 à 2020 av. J.-C. selon Ruth Shady (datation publiée en 2001) ; la civilisation de Caral-Supe est datée d'environ 3500 à 1800 av. J.-C. Ces dates comme le statut de « plus ancienne cité des Amériques » sont discutés : Sandweiss et Moseley y voient le plus grand site précéramique, mais pas le plus ancien. Cette société ignore la céramique ; le coton, les anchois et sardines et des cultures irriguées la soutiennent ; la plus grande plate-forme de Caral, la Pyramide majeure, mesure environ 150 × 110 m pour 28 m de haut. Une étude de 2025 relie l'abandon de Caral à une sécheresse vers 2200 av. J.-C. ; les habitants de la vallée de Supe semblent avoir migré plutôt que s'être effondrés, et la région décline vers 1800 av. J.-C. ; les quipus de Caral, signalés en 2005, n'ont pas été publiés formellement. En Équateur, la culture Valdivia occupe la presqu'île de Santa Elena et Real Alto vers 3500–1500 av. J.-C. (3800 selon une autre estimation) : sa céramique est attestée vers 2700 av. J.-C., ses figurines féminines dites « Vénus » sont célèbres, et elle cultive maïs, haricot, courge, manioc et coton tout en vivant beaucoup de la pêche.",
  ar:[],pins:[["Caral",-77.52,-10.89],["Aspero",-77.75,-10.82],["Real Alto",-80.6,-2.3],["Valdivia",-80.7,-1.97]],hl:["Norte Chico","Valdivia"],
  src:["e:Norte Chico civilization","e:Valdivia culture",["Britannica — L'agriculture en Amérique du Sud","https://www.britannica.com/topic/agriculture/South-America"]]},
 {d:"Vers 1500 – 250 av. J.-C.",snap:"bc1000",t:"Chavín et les premiers centres cérémoniels",
@@ -3034,11 +3047,11 @@ const SCENES=[
  ar:[],pins:[["Géoglyphes de l'Acre",-67.8,-9.97],["Casarabe (Moxos)",-64.6,-14.3],["Île de Marajó",-49.5,-1]],hl:["Amazon hunter-gatherers"],
  src:["e:Terra preta","e:Pre-Columbian agriculture in the Amazon Basin",["Antiquity — Les géoglyphes de l'Acre","https://www.cambridge.org/core/journals/antiquity/article/geoglyph-sites-of-acre-brazil-10-000yearold-landuse-practices-and-climate-change-in-amazonia/6E74670EB776FB3DE3EE426A87847C33"],"e:Llanos de Moxos (archaeology)","e:Marajoara culture"]},
 {d:"Du Xe millénaire av. J.-C. au Ier millénaire apr. J.-C.",snap:"400",t:"Chasseurs, pêcheurs et ramasseurs hors des États",
- x:"Une grande partie du continent reste peuplée de sociétés non étatisées. En Patagonie, les peintures de la Cueva de las Manos sont datées d'environ 11 000 à 7 000 av. J.-C. et se poursuivent jusque vers 700 apr. J.-C. ; elles sont attribuées aux ancêtres probables des Tehuelche, dont l'industrie casapedrense (vers 7000–4000 av. J.-C.) est tournée vers la chasse au guanaco. Ces peuples restent chasseurs-cueilleurs jusqu'au contact européen du XVIe siècle, en bandes mobiles de 50 à 100 personnes. Plus au sud, les Yagans circulent en canoë, chassant otaries et ramassant des coquillages. Sur la côte centre-sud du Brésil, les amas coquilliers (sambaquis) étaient datés d'environ 4 000 av. J.-C., un site de l'État de Rio (Sambaqui do Algodão) étant daté en 2004 d'environ 5 900 av. J.-C. Dans les Petites Antilles, les Ortoiroïdes, chasseurs-cueilleurs de coquillages sans poterie, occupent Trinité dès au moins 5500 av. J.-C. et sont supplantés par les Saladoïdes, disparaissant de nombreuses îles vers 400 av. J.-C.",
+ x:"Une grande partie du continent reste peuplée de sociétés non étatisées. En Patagonie, les peintures de la Cueva de las Manos commencent il y a environ 13 000 à 9 300 ans et se poursuivent jusque vers 700 apr. J.-C. ; elles sont attribuées aux ancêtres probables des Tehuelche, dont l'industrie casapedrense (vers 7000–4000 av. J.-C.) est tournée vers la chasse au guanaco. Ces peuples restent chasseurs-cueilleurs jusqu'au contact européen du XVIe siècle, en bandes mobiles de 50 à 100 personnes. Plus au sud, les Yagans circulent en canoë, chassant otaries et ramassant des coquillages. Sur la côte centre-sud du Brésil, les amas coquilliers (sambaquis) étaient datés d'environ 4 000 av. J.-C., un site de l'État de Rio (Sambaqui do Algodão) étant daté en 2004 d'environ 5 900 av. J.-C. Dans les Petites Antilles, les Ortoiroïdes, chasseurs-cueilleurs de coquillages sans poterie, occupent Trinité dès au moins 5500 av. J.-C. et sont supplantés par les Saladoïdes, disparaissant de nombreuses îles vers 400 av. J.-C.",
  ar:[],pins:[["Cueva de las Manos",-70.65,-47.15],["Sambaqui do Algodão",-44.3,-23],["Banwari Trace",-61.7,10.1]],hl:["Pampas cultures","Patagonian shellfish and marine mammal hunters","Shellfish gatherers","Caribbean hunter-gatherers"],
  src:["e:Tehuelche people","e:Yaghans",["Purdue — Premiers amas coquilliers du Brésil","https://docs.lib.purdue.edu/physics_articles/462"],"e:Ortoiroid people","e:Saladoid"]},
 {d:"Vers 600 – 1000",snap:"600",t:"Tiwanaku et Wari",
- x:"Tiwanaku, au sud du lac Titicaca (Bolivie, plus de 3 800 m), est le centre d'une civilisation active entre les Ve et XIe siècles ; le site est fondé vers 110 (entre 50 et 170), la ville prend de l'importance d'environ 375 à 700, avec un apogée vers 500–600, et la société s'effondre vers 1000. La ville couvre environ 4 km², avec une population de 10 000 à 20 000 habitants vers 800 selon une estimation prudente ; on y trouve l'Akapana, plate-forme à degrés où des sacrifices d'humains et de camélidés ont eu lieu, et la Porte du Soleil. Tiwanaku étend son influence jusqu'à la vallée de Moquegua (Pérou). L'empire wari, qui prospère d'environ 500 à 1000 près de l'actuelle Ayacucho, a pour capitale Huari ; ses sites provinciaux suivent un réseau routier comparable à celui des Incas, avec des centres comme Pikillacta près de Cusco et des vestiges à Cerro Baúl (Moquegua). Beaucoup de spécialistes estiment que les Wari sont à l'origine de l'usage du quipu comme outil d'enregistrement, leur administration restant mal connue. Tiwanaku et les Wari entretiennent des relations étroites, de nature commerciale ou militaire.",
+ x:"Tiwanaku, au sud du lac Titicaca (Bolivie, plus de 3 800 m), est le centre d'une civilisation active entre les Ve et XIe siècles ; le site est fondé vers 110 (entre 50 et 170), la ville prend de l'importance d'environ 375 à 700, avec un apogée vers 500–600, et la société s'effondre vers 1000. La ville couvre environ 4 km², avec une population de 10 000 à 20 000 habitants vers 800 selon une estimation prudente ; on y trouve l'Akapana, plate-forme à degrés où des sacrifices d'humains et de camélidés ont eu lieu, et la Porte du Soleil. Tiwanaku étend son influence jusqu'à la vallée de Moquegua (Pérou). L'empire wari, qui prospère d'environ 600 à 1100 près de l'actuelle Ayacucho, a pour capitale Huari ; ses sites provinciaux suivent un réseau routier comparable à celui des Incas, avec des centres comme Pikillacta près de Cusco et des vestiges à Cerro Baúl (Moquegua). Beaucoup de spécialistes estiment que les Wari sont à l'origine de l'usage du quipu comme outil d'enregistrement, leur administration restant mal connue. Tiwanaku et les Wari entretiennent des relations étroites, de nature commerciale ou militaire.",
  ar:[["conq",[[-74.2,-13.06],[-72.9,-13.3],[-71.7,-13.6]]],["conq",[[-74.2,-13.06],[-73,-15],[-71.5,-16.5],[-70.9,-17.2]]],["conq",[[-68.67,-16.55],[-69.8,-17],[-70.9,-17.3]]]],
  pins:[["Tiwanaku",-68.67,-16.55],["Huari",-74.2,-13.06],["Pikillacta",-71.7,-13.6],["Cerro Baúl",-70.9,-17.2]],hl:["Tiahuanaco Empire","Huari Empire","Moche"],
  src:["e:Tiwanaku Empire","e:Wari Empire","e:Moche culture"]},
@@ -3148,7 +3161,7 @@ add("Caribbean hunter-gatherers","Ortoiroïdes des Antilles : chasseurs-cueilleu
 add("Chavin","Culture et centre cérémoniel d'Ancash (vers 900–250 av. J.-C.), premier style artistique largement diffusé des Andes ; Chavín de Huántar est inscrit à l'UNESCO depuis 1985.");
 add("Moche","Culture de la côte nord du Pérou (vers 100–800 apr. J.-C. selon une synthèse), irrigation, huacas d'adobe, tombes de Sipán et poterie à scènes peintes ; unité politique débattue.");
 add("Nazca","Culture de la côte sud du Pérou (vers 100 av. J.-C.–800 apr. J.-C.) : centre cérémoniel de Cahuachi, lignes du désert, puquios et poterie polychrome.");
-add("Tiahuanaco Empire","Tiwanaku : État du sud du lac Titicaca, actif d'environ 600 à 1000, avec champs surélevés et colonies comme Moquegua ; effondrement vers 1000.");
+add("Tiahuanaco Empire","Tiwanaku : État du sud du lac Titicaca (site fondé vers 110), important d'environ 375 à 1000, avec champs surélevés et colonies comme Moquegua ; effondrement vers 1000.");
 add("Huari Empire","Empire wari : État né vers 600 dans le bassin d'Ayacucho, de capitale Huari, étendu sur une grande partie du Pérou, fin vers 1100.");
 add("Tupis","Locuteurs tupi-guarani, d'abord installés en Amazonie : migration vers le sud depuis environ 950 av. J.-C., occupation du littoral du sud-est brésilien à partir d'environ 950 apr. J.-C. ; chronologie débattue.");
 add("Chimú Empire","Chimor : royaume de la côte nord du Pérou, de capitale Chan Chan, héritier des Moche, apparu vers 900 (plus tard selon d'autres synthèses) ; soumis par les Incas dans les années 1470.");
@@ -3415,7 +3428,14 @@ const ARRIVALS=[
 
 /* Lieux cités dans le film « Avant l'an 1000 » et ajoutés comme repères (tools/lieux_intros.py ;
    coordonnées : Wikipédia anglaise). */
-var INTRO_PLUS={"3": [["Lima", -77.037, -12.06]], "8": [["Ayacucho", -74.224, -13.163], ["Moquegua", -70.933, -17.2], ["Cusco", -71.979, -13.517]], "10": [["Trujillo", -79.029, -8.112], ["Moquegua", -70.933, -17.2]]};
+/* Ajouts du 3 décembre 2026 (relecture) — coordonnées de la Wikipédia anglaise : Huaricanga, Piura, Pucará District (Lampa) ; Paracas, Casarabe, Marajó : mêmes points que les épingles des scènes 5 et 7. */
+var INTRO_PLUS={"2": [["Huaricanga", -77.767, -10.483]], "3": [["Lima", -77.037, -12.06], ["Piura", -80.633, -5.2], ["Paracas", -76.28, -13.86], ["Pucará", -70.379, -15.049]], "8": [["Ayacucho", -74.224, -13.163], ["Moquegua", -70.933, -17.2], ["Cusco", -71.979, -13.517]], "10": [["Trujillo", -79.029, -8.112], ["Moquegua", -70.933, -17.2], ["Casarabe (Moxos)", -64.6, -14.3], ["Île de Marajó", -49.5, -1.0]]};
+
+/* Corrections propres à certaines scènes du film « Avant l'an 1000 » (relecture du 3 décembre 2026 ; index à partir de 0). */
+const INTRO_CORR={
+ 0:{fix:{"Norte Chico":null,"Valdivia":null}}, // « Avant 8000 av. J.-C. » : Norte Chico et Valdivia commencent vers 3500 av. J.-C. (https://en.wikipedia.org/wiki/Norte_Chico_civilization, https://en.wikipedia.org/wiki/Valdivia_culture)
+ 3:{fix:{"Chinchoros":null}}                   // Chavín (fond de 1000 av. J.-C.) : la culture Chinchorro s'achève vers 1500 av. J.-C. (https://en.wikipedia.org/wiki/Chinchorro_culture)
+};
 
 // Parcours « Essentiel » de la carte Amérique du Sud : événements majeurs (année + titre exacts de la frise)
 const MAJOR=[[1000,"Déclin de Tiwanaku"],[1438,"Pachacutec et l'expansion inca"],[1450,"Le Qhapaq Ñan, réseau routier inca"],[1470,"Conquête inca de Chimor"],[1494,"Traité de Tordesillas"],[1500,"Cabral aborde le Brésil"],[1529,"Guerre civile inca"],[1532,"Cajamarca : capture d'Atahualpa"],
@@ -3730,7 +3750,7 @@ function focusClamp(){ const g=focusTop.querySelector("g"); if(!g) return; const
  /* jamais sous l'horloge : l'étiquette descend juste en dessous */
  try{ const y=$("#yearbig").getBoundingClientRect(), l=r.left-d, rt=r.right-d; if(y.width&&r.top<y.bottom+4&&r.bottom>y.top-4&&rt>y.left-12&&l<y.right+12){ const dy=y.bottom+8-r.top; rc.setAttribute("y",-20+dy/u); tx.setAttribute("y",-7+dy/u); } }catch(e){} }
 function clearFocus(){ focusG.innerHTML=""; focusTop.innerHTML=""; layers.classList.remove("dim"); }
-function focusPred(pred,label,showBox=true){
+function focusPred(pred,label,showBox=false){ /* cadre pointillé et onglet retirés (demande du 3 décembre 2026) : contour et mise en surbrillance suffisent */
  clearFocus(); const hit=cur.feats.filter(o=>o.r&&o.r.ref&&pred(o)); if(!hit.length) return 0;
  layers.classList.add("dim");
  let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;
@@ -3860,7 +3880,7 @@ function drawOverlays(force){
  const kb=k.toFixed(2)+"/"+UPX().toFixed(2), st=cur.feats.map(o=>o.r?(o.r.ref||"")+(o.r.by||""):"").join("|");
  const flags=["optLabels","optFlags","optPlaces","optProd","optPins","optConf","optRivers"].map(id=>+opt(id)).join("")+modeOf();
  const pa=placesAt(year).map(p=>p.id).join()+"/"+conflictsAt(year).map(c=>c.t).join();
- if(dirty("text",[cur.key,kb,st,flags,pa,(CFG.sigYears||[]).map(t=>+(year>=t)).join(""),sel?sel.lk:"",film?film.keys.join():""].join(";"))) drawText();
+ if(dirty("text",[cur.key,kb,st,flags,pa,(CFG.sigYears||[]).map(t=>+(year>=t)).join(""),sel?sel.lk:"",film?film.keys.join():"",/* lieux cités par l'événement : sans eux, un simple recentrage ne les faisait pas apparaître */typeof uxForced==="function"?[...uxForced()].join("|"):""].join(";"))) drawText();
  drawPinsSig(); drawZonesSig(); drawHydroSig(kb); drawLangSig();
 }
 /* placement des textes sans chevauchement : symboles de lieux, puis noms de territoires (+ drapeau, + langue),
@@ -3878,7 +3898,7 @@ function drawText(){
  if(opt("optPlaces")){
   /* densité selon le zoom : capitales seules en vue d'ensemble, puis ports et centres religieux, puis tout */
   const zt=k<1.5?0:k<2.6?1:2, keep=r=>zt===2||r.includes("P")||(zt===1&&/[HR]/.test(r));
-  const pl=placesAt(year).map(p=>({p,roles:roleAt(p.roles)})).filter(x=>x.roles&&(keep(x.roles)||FS.has(x.p.n))).sort((a,b)=>(FS.has(b.p.n)-FS.has(a.p.n))||ORD.indexOf(a.roles[0])-ORD.indexOf(b.roles[0]));
+  const pl=placesAt(year).map(p=>({p,roles:roleAt(p.roles)})).filter(x=>x.roles&&(keep(x.roles)||FS.has(x.p.n))).sort((a,b)=>(uxFtit.has(b.p.n)-uxFtit.has(a.p.n))||(FS.has(b.p.n)-FS.has(a.p.n))||ORD.indexOf(a.roles[0])-ORD.indexOf(b.roles[0]));
   for(const x of pl){ const [px,py]=x.p.at; if(sym.some(s=>Math.hypot(s.x-px,s.y-py)<rr*2.2)) continue; sym.push({x:px,y:py,p:x.p,roles:x.roles}); boxes.push({x0:px-rr,x1:px+rr,y0:py-rr,y1:py+rr}); }
  }
  // 2. territoires
@@ -4072,6 +4092,11 @@ const gObs=new MutationObserver(ms=>{ const roots=new Set(); for(const m of ms){
 function obsAll(){ ["#panel","#evcard","#flagcard","#toasts"].forEach(s=>{ const el=$(s); if(el) gObs.observe(el,{childList:true,subtree:true}); }); }
 obsAll();
 
+/* Corrections propres à une scène (dNN_intro_corr.js : INTRO_CORR[index] = {fix:{nom brut: nom affiché | null}, desc:{nom brut: légende}}) :
+   plusieurs scènes partagent le même fond de carte, une zone peut donc y être renommée, masquée ou recommentée scène par scène. */
+function icorr(S){ return (typeof INTRO_CORR!=="undefined"&&INTRO_CORR[SCENES.indexOf(S)])||{}; }
+function ifixS(S){ return Object.assign({},IFIX[S.snap]||{},icorr(S).fix||{}); }
+function idescS(S,n){ const c=icorr(S).desc; return (c&&n in c)?c[n]:(typeof IDESC!=="undefined"&&IDESC[n])||""; }
 function iname(n,snap){ if(INAME[n]) return INAME[n]; if(CFG.introRawNames) return n; const y=+snap, id=idOf(n,y), l=lblOf(n,y); return l||(id?shortName(id):n); }
 const introG=document.createElementNS(NS,"g"); introG.id="introL"; world.insertBefore(introG,langG);
 const introTop=document.createElementNS(NS,"g"); introTop.id="introTop"; pinsG.after(introTop);
@@ -4090,21 +4115,26 @@ function drawIntroMap(S,prevSnap){
  S.ar.forEach(([ty,pts],i)=>{ const A=ARROW[ty]; t+=`<path class="iarrow${A[2]?" dashed":""}" d="${smooth(pts)}" style="stroke:${A[1]};stroke-width:${(3.2*iu).toFixed(2)}px;${A[2]?`stroke-dasharray:${A[2]}`:""};animation-delay:${.3+i*.35}s" marker-end="url(#ah-${ty})" pathLength="100"/>`; });
  /* repères ajoutés : lieux cités dans le texte (dNN_intro_lieux.js, INTRO_PLUS) */
  const plus=(typeof INTRO_PLUS!=="undefined"&&INTRO_PLUS[SCENES.indexOf(S)])||[];
- for(const [n,lo,la] of S.pins.concat(plus.filter(q=>!S.pins.some(p=>p[0]===q[0])))){ const [x,y]=project(lo,la); boxes.push({x0:x-5*iu,x1:x+5*iu,y0:y-5*iu,y1:y+5*iu});
-  const w=n.length*5.6*iu, o=8*iu; let pos=[x+o,y+4*iu,"start"]; if(hit({x0:x+o,x1:x+o+w,y0:y-6*iu,y1:y+5*iu})) pos=[x-o,y+4*iu,"end"]; boxes.push(pos[2]==="start"?{x0:x+o,x1:x+o+w,y0:y-6*iu,y1:y+5*iu}:{x0:x-o-w,x1:x-o,y0:y-6*iu,y1:y+5*iu});
+ /* points d'abord (tous), puis noms : à droite, à gauche, au-dessus ou au-dessous ; à défaut, la place la moins encombrée */
+ const PINS=S.pins.concat(plus.filter(q=>!S.pins.some(p=>p[0]===q[0]))).map(([n,lo,la])=>{ const [x,y]=project(lo,la); boxes.push({x0:x-5*iu,x1:x+5*iu,y0:y-5*iu,y1:y+5*iu}); return [n,x,y]; });
+ const gene=b=>boxes.reduce((a,q)=>a+Math.max(0,Math.min(b.x1,q.x1)-Math.max(b.x0,q.x0))*Math.max(0,Math.min(b.y1,q.y1)-Math.max(b.y0,q.y0)),0);
+ for(const [n,x,y] of PINS){ const w=n.length*5.6*iu, o=8*iu, h=11*iu;
+  const C=[[x+o,y+4*iu,"start"],[x-o,y+4*iu,"end"],[x+o*.6,y-o,"start"],[x+o*.6,y+o+h*.7,"start"],[x-o*.6,y-o,"end"],[x-o*.6,y+o+h*.7,"end"]].map(c=>({c,b:c[2]==="start"?{x0:c[0],x1:c[0]+w,y0:c[1]-10*iu,y1:c[1]+1*iu}:{x0:c[0]-w,x1:c[0],y0:c[1]-10*iu,y1:c[1]+1*iu}}));
+  let best=C.find(k=>!hit(k.b)); if(!best){ best=C[0]; let g0=gene(C[0].b); for(const k of C){ const g=gene(k.b); if(g<g0){ g0=g; best=k; } } }
+  boxes.push(best.b); const pos=best.c;
   t+=`<circle class="ipin" cx="${x}" cy="${y}" r="${4*iu}" style="stroke-width:${1.4*iu}px"/><text class="ipn" x="${pos[0]}" y="${pos[1]}" style="text-anchor:${pos[2]};font-size:${11*iu}px;stroke-width:${3*iu}px">${n}</text>`; }
- const fix=IFIX[S.snap]||{};
+ const fix=ifixS(S);
  for(const f of [...feats].sort((a,b)=>(S.hl.includes(b.n)-S.hl.includes(a.n))||b.a-a.a)){ let n=f.n in fix?fix[f.n]:iname(f.n,S.snap); if(!n||f.a<45000) continue; const ppl=PEOPLES.includes(f.n);
   const fs=(S.hl.includes(f.n)?12.5:10.5)*iu, w=n.length*fs*.56, [x,y]=f.c; let b=null;
-  for(const dy of [0,14*iu,-14*iu,28*iu]){ const c={x0:x-w/2,x1:x+w/2,y0:y+dy-fs,y1:y+dy+3}; if(!hit(c)){ b=c; b.y=y+dy; break; } } if(!b) continue; boxes.push(b);
-  t+=`<text class="ilbl${ppl?" ppl":""}${S.hl.includes(f.n)?" on":""}" x="${x}" y="${b.y}" style="font-size:${fs}px">${n}</text>`; }
+  for(const [dx,dy] of [[0,0],[0,14*iu],[0,-14*iu],[0,28*iu],[0,-28*iu],[w*.6,0],[-w*.6,0],[w*.6,14*iu],[-w*.6,14*iu],[w*.6,-14*iu],[-w*.6,-14*iu]]){ const c={x0:x+dx-w/2,x1:x+dx+w/2,y0:y+dy-fs,y1:y+dy+3}; if(!hit(c)){ b=c; b.y=y+dy; b.x=x+dx; break; } } if(!b) continue; boxes.push(b);
+  t+=`<text class="ilbl${ppl?" ppl":""}${S.hl.includes(f.n)?" on":""}" x="${b.x}" y="${b.y}" style="font-size:${fs}px">${n}</text>`; }
  introTop.innerHTML=t;
 }
 function introCard(){
  const S=SCENES[intro.i], used=[...new Set(S.ar.map(a=>a[0]))];
- panel.classList.remove("shut"); panel.scrollTop=0; panel.innerHTML=`<div class="introp"><div class="iplayer"><div class="row"><button class="btn" id="iprev" aria-label="Scène précédente">‹</button><button class="btn" id="ipause">${intro.paused?"▶ Reprendre":"⏸ Pause"}</button><button class="btn" id="inext" aria-label="Scène suivante">›</button><button class="btn pri" id="iskip">${intro.i===SCENES.length-1?"Commencer en l'an 1000 →":"Passer l'introduction →"}</button></div><div class="bar"><i id="ibar"></i></div></div><div class="ey">AVANT L'AN 1000 · ${intro.i+1}/${SCENES.length}</div><div class="idate">${S.d}</div><h3>${S.t}</h3><p>${S.x}</p>${S.k&&S.k.length?`<div class="ion"><div class="ionh">Sur la carte</div><dl>${S.k.map(([a,b,n])=>{ const f=n&&G3[S.snap].find(q=>q.n===n); return `<dt>${f?`<i style="background:${PAL[hash(n)%PAL.length]}${PEOPLES.includes(n)?";opacity:.45;border-style:dashed":""}"></i>`:""}${a}</dt><dd>${b}</dd>`; }).join("")}</dl></div>`:""}${(()=>{ if(S.blank) return ""; const cov=new Set((S.k||[]).map(q=>q[2]).filter(Boolean)), fix=IFIX[S.snap]||{}, seen=new Set(), L=[];
+ panel.classList.remove("shut"); panel.scrollTop=0; panel.innerHTML=`<div class="introp"><div class="iplayer"><div class="row"><button class="btn" id="iprev" aria-label="Scène précédente">‹</button><button class="btn" id="ipause">${intro.paused?"▶ Reprendre":"⏸ Pause"}</button><button class="btn" id="inext" aria-label="Scène suivante">›</button><button class="btn pri" id="iskip">${intro.i===SCENES.length-1?"Commencer en l'an 1000 →":"Passer l'introduction →"}</button></div><div class="bar"><i id="ibar"></i></div></div><div class="ey">AVANT L'AN 1000 · ${intro.i+1}/${SCENES.length}</div><div class="idate">${S.d}</div><h3>${S.t}</h3><p>${S.x}</p>${S.k&&S.k.length?`<div class="ion"><div class="ionh">Sur la carte</div><dl>${S.k.map(([a,b,n])=>{ const f=n&&G3[S.snap].find(q=>q.n===n); return `<dt>${f?`<i style="background:${PAL[hash(n)%PAL.length]}${PEOPLES.includes(n)?";opacity:.45;border-style:dashed":""}"></i>`:""}${a}</dt><dd>${b}</dd>`; }).join("")}</dl></div>`:""}${(()=>{ if(S.blank) return ""; const cov=new Set((S.k||[]).map(q=>q[2]).filter(Boolean)), fix=ifixS(S), seen=new Set(), L=[];
   for(const f of [...(S.vide?[]:G3[S.snap])].sort((a,b)=>b.a-a.a)){ if(f.a<45000||cov.has(f.n)) continue; const n=f.n in fix?fix[f.n]:iname(f.n,S.snap); if(!n||seen.has(n)) continue; seen.add(n);
-   L.push(`<dt><i style="background:${PAL[hash(f.n)%PAL.length]}${PEOPLES.includes(f.n)?";opacity:.45;border-style:dashed":""}"></i>${n}</dt>${typeof IDESC!=="undefined"&&IDESC[f.n]?`<dd>${IDESC[f.n]}</dd>`:""}`); }
+   L.push(`<dt><i style="background:${PAL[hash(f.n)%PAL.length]}${PEOPLES.includes(f.n)?";opacity:.45;border-style:dashed":""}"></i>${n}</dt>${idescS(S,f.n)?`<dd>${idescS(S,f.n)}</dd>`:""}`); }
   return L.length?`<details class="ion iall" open><summary class="ionh">Autres zones visibles (${L.length})</summary><dl>${L.join("")}</dl></details>`:""; })()}${used.length?`<div class="ileg">${used.map(u=>`<span><i style="background:${ARROW[u][1]}"></i>${ARROW[u][0]}</span>`).join("")}</div>`:""}<p class="ifilm">${atlasA("antiquite","▶ Voir le film « Le monde antique »","","btn")}</p><details class="isrc"><summary>Sources</summary><ul class="src">${srcLinks(S.src)}</ul></details><p class="note">Frontières indicatives (jeu historical-basemaps), certaines dénominations corrigées ou masquées lorsqu'elles sont anachroniques. Flèches schématiques.</p></div>`;
  $("#iprev").onclick=()=>introGo(Math.max(0,intro.i-1)); $("#inext").onclick=()=>introGo(intro.i+1); $("#iskip").onclick=introEnd;
  $("#ipause").onclick=()=>{ intro.paused=!intro.paused; introGo(intro.i,true); };
@@ -4141,7 +4171,7 @@ function introStart(){
 function introEnd(){
  if(!intro) return; cancelAnimationFrame(intro.raf); cancelAnimationFrame(intro.craf); if(k!==1){ k=1;tx=0;ty=0;applyT(); } intro=null; introG.innerHTML=""; introTop.innerHTML=""; document.body.classList.remove("intro"); SIG.panel=null; if(innerWidth<=820) panel.classList.add("shut");
  try{ localStorage.setItem(CFG.key+"-intro-vue","1"); }catch(e){}
- year=Y0; prevYear=Y0; drawOverlays(true); setYear(Y0);
+ year=Y0; prevYear=Y0; drawOverlays(true); setYear(Y0); if(typeof ybPlace==="function") ybPlace(); /* rend à la grande date sa taille normale */
 }
 $("#resume").onclick=introStart;
 document.addEventListener("keydown",e=>{ if(!intro) return; if(e.key==="ArrowRight"){ e.stopImmediatePropagation(); introGo(intro.i+1); } else if(e.key==="ArrowLeft"){ e.stopImmediatePropagation(); introGo(Math.max(0,intro.i-1)); } else if(e.key==="Escape") introEnd(); },true);
@@ -4198,7 +4228,8 @@ const pad=(b,f)=>{ const w=b.w??b.width, h=b.h??b.height; return {x:b.x-w*(f-1)/
  /* halo côtier : contour allégé (points espacés d'au moins 4 px, îlots écartés), 3 traits */
  const mlS=ml.split("M").filter(Boolean).map(r=>{ const p=r.replace(/Z/g,"").split("L").map(s=>s.split(",").map(Number)); if(p.length<10) return ""; const o=[p[0]]; let l=p[0];
   for(const q of p) if(Math.hypot(q[0]-l[0],q[1]-l[1])>=4){ o.push(q); l=q; } return o.length>3?"M"+o.map(q=>q.join(",")).join("L")+"Z":""; }).join("");
- [[27,.13],[14,.2],[5,.34]].forEach(([w,o])=>h+=`<path d="${mlS}" class="wline" style="stroke-width:${w};opacity:${o}"/>`);
+ /* 3/12/2026 : halo élargi (bleu soutenu au ras des côtes, qui s'éclaircit vers le large) ; les deux traits larges (wx) sont masqués en mode sombre */
+ [[70,.07],[44,.1],[26,.14],[13,.2],[5,.34]].forEach(([w,o])=>h+=`<path d="${mlS}" class="wline${w>30?" wx":""}" style="stroke-width:${w};opacity:${o}"/>`);
  h+=`<path d="${G2.grat}" class="grat"/>`;
  const og=document.createElementNS("http://www.w3.org/2000/svg","g"); og.id="olbls"; og.innerHTML=G2.ocean.map(o=>`<text class="olbl" transform="translate(${o.x},${o.y}) rotate(${o.a})">${o.n}</text>`).join(""); world.insertBefore(og,world.firstChild);
  h+=`<path d="${ml}" class="landshadow"/>`;
@@ -4294,6 +4325,21 @@ function showEvent(v,auto){
  if($("#evx")) $("#evx").onclick=hideEvent;
  if($("#evgo")) $("#evgo").onclick=()=>{ const ce=curEvent; hideEvent(); waiting=null; loop.t=null; if(!playing) start(ce); };
  if(!film&&opt("optZoom")){ const hits=cur.feats.filter(o=>o.r&&o.r.ref&&evPred(v)(o)).map(o=>o.p); let b=bboxOf(hits);
+  /* cartes à configuration evCentre : pas de zoom sur le territoire ou la ville, la carte se centre sur le lieu de l'événement
+     (ou le centre du territoire) dans la zone libre, à l'échelle courante */
+  if(CFG.evCentre){ const c=v.at||(b&&[b.x+b.w/2,b.y+b.h/2]); if(!c) return; const ev0=v;
+   /* le lieu doit être dans la zone libre (entre l'année et le carton, hors des bords) : sinon la carte glisse juste assez pour l'y amener.
+      Calcul différé : le carton n'a sa taille et sa place définitives qu'après sa mise en page. */
+   setTimeout(()=>{ if(curEvent!==ev0) return;
+    const wr=$("#mapwrap").getBoundingClientRect(), vb=svg.parentNode.getBoundingClientRect(), s0=Math.min(vb.width/GEO.W,vb.height/GEO.H); if(!s0) return;
+    const cr=card.hidden?null:card.getBoundingClientRect(), top=Math.max(wr.top,$("#yearbig").getBoundingClientRect().bottom)+40;
+    const bot=(cr&&cr.width&&cr.top>top+80?cr.top:wr.bottom)-40, x0=wr.left+60, x1=wr.right-60;
+    /* position à l'écran calculée depuis la caméra (k, tx, ty) et non depuis le SVG, qui peut être en plein vol */
+    const a=s0*k, sx=vb.left+(vb.width-GEO.W*s0)/2+s0*tx+c[0]*a, sy=vb.top+(vb.height-GEO.H*s0)/2+s0*ty+c[1]*a;
+    const dx=sx<x0?x0-sx+40:sx>x1?x1-sx-40:0, dy=sy<top?top-sy+30:sy>bot?bot-sy-30:0;
+    if(!dx&&!dy) return; if(!camBack) camBack={k,tx,ty};
+    const kk=Math.max(1,k), w=GEO.W/(kk*1.15), h=GEO.H/(kk*1.15), cx=(GEO.W/2-tx)/k-dx/a, cy=(GEO.H/2-ty)/k-dy/a;
+    flyTo({x:cx-w/2,y:cy-h/2,w,h},800,0,true); },150); return; }
   if(!b&&v.at) b={x:v.at[0]-60,y:v.at[1]-60,w:120,h:120};
   if(b&&b.w<GEO.W*.4&&b.h<GEO.H*.4){ if(!camBack) camBack={k,tx,ty};
    /* le carton occupe le bas de la carte : on cadre le lieu dans la partie restée libre au-dessus, pour qu'il ne soit pas caché */
@@ -5486,9 +5532,12 @@ function uxTourDraw(){ if(!uxTour) return; const t=TOURS[uxTour.ti], i=uxTour.i,
 /* lieux cités dans l'événement ou l'étape en cours : toujours affichés, quel que soit le zoom */
 var uxFtxt="", uxFset=new Set(), uxFdrawn="", uxTNk="", uxTNs=new Set();
 function uxTourNames(){ try{ if(!uxTour) return new Set(); const key=uxTour.ti+"_"+uxTour.i+(uxTour.all?"a":""); if(key===uxTNk) return uxTNs; uxTNk=key; uxTNs=new Set(); const nn=x=>norm(x.split(/\s*[\/(,]/)[0]).o.trim(); const N=new Set(); TOURS[uxTour.ti].steps.slice(0,uxTour.i+1).forEach(q=>{ N.add(nn(q.place)); (q.mv||[]).forEach(m=>{ N.add(nn(m[0])); if(m[3]) N.add(nn(m[3])); }); }); for(const p of PL) if(N.has(nn(p.n))) uxTNs.add(p.n); return uxTNs; }catch(e){ return new Set(); } }
+var uxFtit=new Set();
 function uxForced(){ try{ let t=""; if(curEvent) t+=curEvent.t+" "+curEvent.x; if(uxTour){ const q=TOURS[uxTour.ti].steps[uxTour.i]; t+=" "+q.t+" "+q.x; }
   if(t===uxFtxt) return uxFset; uxFtxt=t; uxFset=new Set(); if(!t) return uxFset; const T=" "+norm(t).o.replace(/[^a-z0-9]+/g," ")+" ";
-  for(const p of PL){ const n=norm(p.n.split(/\s*[\/(]/)[0]).o.replace(/[^a-z0-9]+/g," ").trim(); if(n.length>2&&T.includes(" "+n+" ")) uxFset.add(p.n); }
+  /* uxFtit : lieux nommés dans le titre de l'événement, prioritaires quand deux lieux cités se chevauchent */
+  const TT=" "+norm(curEvent?curEvent.t:"").o.replace(/[^a-z0-9]+/g," ")+" "; uxFtit=new Set();
+  for(const p of PL){ const n=norm(p.n.split(/\s*[\/(]/)[0]).o.replace(/[^a-z0-9]+/g," ").trim(); if(n.length>2&&T.includes(" "+n+" ")){ uxFset.add(p.n); if(TT.includes(" "+n+" ")) uxFtit.add(p.n); } }
   return uxFset; }catch(e){ return new Set(); } }
 setInterval(()=>{ if(uxTour&&Math.abs(k-trK)>.01*k) uxTourDraw(); const sig=[...uxForced()].join("|")+"#"+(uxTour?uxTour.ti+"_"+uxTour.i+(uxTour.all?"a":""):""); if(sig!==uxFdrawn){ uxFdrawn=sig; if(!trans) drawOverlays(); } },400);
 /* ===== suivi : la vue s'adapte au territoire suivi ===== */
@@ -5642,6 +5691,8 @@ function setMode(m){
   const fm=document.querySelector('input[name="fillmode"]:checked'); if(modeReady&&fm&&(fm.value==="rel"||fm.value==="lang")){ const p=document.querySelector('input[name="fillmode"][value="pol"]'); p.checked=true; if(p.onchange) p.onchange(); }
   $("#optProd").checked=false; if(cmp) uxCmpClose(); CHG.hidden=true; chgG.innerHTML=""; THP.hidden=true;
   toastG.querySelectorAll(".toast").forEach(t=>{ if(!(t.dataset.k||"").startsWith("era")) t.remove(); }); }
+ /* pendant l'introduction « Avant l'an 1000 », le panneau et la carte restent ceux du film : la carte principale est redessinée à sa fin */
+ if(modeReady&&document.body.classList.contains("intro")){ drawTicks(); return; }
  if(modeReady){ drawTicks(); drawOverlays(true); renderNow(); if(!card.hidden&&curEvent) placeCard(card,curEvent); }
 }
 MSW.addEventListener("click",e=>{ const b=e.target.closest("button[data-mode]"); if(b&&b.dataset.mode!==MODE) setMode(b.dataset.mode); });
@@ -6020,10 +6071,11 @@ toastG.addEventListener("click",e=>{ const t=e.target.closest('.toast[data-k^="e
   addEventListener("resize",()=>requestAnimationFrame(loge)); }
 /* ---------- fondu au bord du cadre géographique (décision du 30/11/2026) ----------
    Sur écran large, la carte s'arrêtait net au bord du cadre : quatre bandes en dégradé, de la couleur de la mer vers la transparence,
-   posées sous les noms, fondent les terres dans le fond de la page. */
+   posées sous les noms, fondent les terres dans le fond de la page.
+   3/12/2026 : bande réduite de moitié (7 % → 3,5 %) et plus transparente, les pays des bords paraissaient flous. */
 { const g=document.createElementNS(NS,"g"); g.id="m2fade"; g.setAttribute("pointer-events","none"); g.setAttribute("aria-hidden","true");
-  const W=GEO.W, H=GEO.H, b=Math.round(Math.min(W,H)*.07), st=(o)=>`<stop offset="${o[0]}" style="stop-color:var(--sea);stop-opacity:${o[1]}"/>`;
-  const gr=(id,x1,y1,x2,y2)=>`<linearGradient id="${id}" x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}">${st([0,1])}${st([.35,.75])}${st([1,0])}</linearGradient>`;
+  const W=GEO.W, H=GEO.H, b=Math.round(Math.min(W,H)*.035), st=(o)=>`<stop offset="${o[0]}" style="stop-color:var(--sea);stop-opacity:${o[1]}"/>`;
+  const gr=(id,x1,y1,x2,y2)=>`<linearGradient id="${id}" x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}">${st([0,1])}${st([.4,.45])}${st([1,0])}</linearGradient>`;
   g.innerHTML=`<defs>${gr("m2fl",0,0,1,0)}${gr("m2fr",1,0,0,0)}${gr("m2ft",0,0,0,1)}${gr("m2fb",0,1,0,0)}</defs>`+
    `<rect x="-2" y="-2" width="${b+2}" height="${H+4}" fill="url(#m2fl)"/><rect x="${W-b}" y="-2" width="${b+2}" height="${H+4}" fill="url(#m2fr)"/>`+
    `<rect x="-2" y="-2" width="${W+4}" height="${b+2}" fill="url(#m2ft)"/><rect x="-2" y="${H-b}" width="${W+4}" height="${b+2}" fill="url(#m2fb)"/>`+
@@ -6060,7 +6112,15 @@ function eraFit(){ const yb=$("#yearbig"), sm=yb&&yb.querySelector("small"); if(
  for(const e of [r,m]) if(e&&e.offsetParent){ const q=e.getBoundingClientRect(); if(q.left>cx&&q.bottom>a.top-4) { place=Math.min(place,q.left-cx-10); break; } }
  if(place<Infinity&&sm.getBoundingClientRect().width>2*place) sm.style.maxWidth=Math.max(80,Math.floor(2*place))+"px"; }
 { const sm=document.querySelector("#yearbig small"); if(sm) new MutationObserver(()=>requestAnimationFrame(eraFit)).observe(sm,{childList:true,subtree:true,characterData:true}); }
-function ybPlace(){ eraFit(); const yb=$("#yearbig"); if(!yb) return; yb.classList.remove("yb-cache"); if(!document.body.classList.contains("intro")) return;
+/* introduction : la date tient sur une ligne, réduite si besoin à l'espace libre entre le menu et la recherche (éléments à la même hauteur) ;
+   deux lignes seulement en dernier recours, sans couper « av. J.-C. » (relecture du 3 décembre 2026) */
+function ybFit(yb){ yb.style.fontSize=""; yb.style.whiteSpace=""; yb.style.maxWidth=""; if(!document.body.classList.contains("intro")) return;
+ const w=document.createTreeWalker(yb,NodeFilter.SHOW_TEXT); let n; while((n=w.nextNode())){ if(n.parentNode.closest("small")) continue; const t=n.nodeValue.replace(/J\.-C\./g,"J.\u2011C.").replace(/\b(av|apr)\. /g,"$1.\u00a0").replace(/ (–|-) /g,"\u00a0$1 "); if(t!==n.nodeValue) n.nodeValue=t; }
+ yb.style.whiteSpace="nowrap"; yb.style.maxWidth="none"; const a=yb.getBoundingClientRect(); if(!a.width) return; const cx=(a.left+a.right)/2; let place=(innerWidth/2)-12;
+ for(const e of [document.querySelector(".ak-brand"),document.querySelector("header.top .search"),document.querySelector(".modesw")]){ if(!e||!e.offsetParent) continue; const q=e.getBoundingClientRect(); if(q.bottom<=a.top||q.top>=a.bottom) continue; place=Math.min(place,q.right<cx?cx-q.right-14:q.left>cx?q.left-cx-14:place); }
+ const dispo=2*place, fs=parseFloat(getComputedStyle(yb).fontSize), lg=Math.max(...[...yb.childNodes].filter(c=>!(c.tagName==="SMALL")).map(c=>{ const r=document.createRange(); r.selectNodeContents(c); return r.getBoundingClientRect().width; }),1);
+ if(lg>dispo){ const nf=fs*dispo/lg; if(nf>=20) yb.style.fontSize=nf.toFixed(1)+"px"; else { yb.style.fontSize="20px"; yb.style.whiteSpace="normal"; yb.style.maxWidth=Math.floor(dispo)+"px"; } } }
+function ybPlace(){ eraFit(); const yb=$("#yearbig"); if(!yb) return; yb.classList.remove("yb-cache"); if(!document.body.classList.contains("intro")){ ybFit(yb); return; } ybFit(yb);
  requestAnimationFrame(()=>{ const a=yb.getBoundingClientRect(); if(!a.width) return;
   const touche=e=>{ if(!e||!e.offsetParent) return false; const q=e.getBoundingClientRect(); return !(q.right<=a.left||q.left>=a.right||q.bottom<=a.top||q.top>=a.bottom); };
   if(touche(document.querySelector(".ak-brand"))||touche(document.querySelector("header.top .search"))||touche(document.querySelector(".modesw"))) yb.classList.add("yb-cache"); }); }

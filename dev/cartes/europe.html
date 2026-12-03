@@ -161,6 +161,10 @@
 [data-ak-tip]:focus-visible::after{opacity:1;visibility:visible;transition-delay:0s}
 [data-ak-tip]:is(:hover,:focus-visible)::after{transform:translate(-50%,0)}
 [data-ak-tip-pos="right"]:is(:hover,:focus-visible)::after{transform:translate(0,50%)}
+/* bulle alignée sur le bord droit du bouton (bouton collé au bord droit d'un carton ou de l'écran : la bulle centrée serait coupée) */
+[data-ak-tip-pos="top-end"]::after,[data-ak-tip-pos="bottom-end"]::after{left:auto;right:0;transform:translate(0,3px)}
+[data-ak-tip-pos="bottom-end"]::after{bottom:auto;top:calc(100% + 8px);transform:translate(0,-3px)}
+[data-ak-tip-pos$="-end"]:is(:hover,:focus-visible)::after{transform:none}
 
 /* Horloge */
 .ak-clock{position:relative;display:inline-flex;flex-direction:column;align-items:center;gap:4px;text-align:center;color:var(--ak-ink);pointer-events:none}
@@ -821,7 +825,7 @@ a.atl:hover{background:var(--chip)}.atl.ici{color:var(--muted)}
 :root{
  --ink:var(--ak-ink); --muted:var(--ak-muted); --panel:var(--ak-panel); --rule:var(--ak-line); --gold:var(--ak-gold); --chip:var(--ak-chip);
  --btn:var(--ak-pri); --btn-ink:var(--ak-on-pri); --f-display:var(--ak-f-display); --f-body:var(--ak-f-body); --f-mono:var(--ak-f-mono);
- --sea:#c5d6d6; --sea2:#a3bfc3; --land:#ebe5d6; --land-line:#bdb29b; --halo:rgba(251,250,246,.88); --hatchbg:#f1ece0;
+ --sea:#dce9f2; --sea2:#eef4f8; --sealine:#1f5f8f; --land:#ebe5d6; --land-line:#bdb29b; --halo:rgba(251,250,246,.88); --hatchbg:#f1ece0;
  --m2-it:66px; --m2-il:70px; --m2-ir:12px; --m2-ib:150px; --m2-fb:132px; --m2-blur:blur(14px) saturate(1.2);
  --m2-solid:color-mix(in srgb,var(--ak-panel) 94%,transparent); --m2-veil:color-mix(in srgb,var(--sea) 86%,transparent); --m2-relief-o:.62;
 }
@@ -1343,6 +1347,13 @@ body.intro .yearbig.yb-cache{visibility:hidden}
    menu et la recherche (« Human Odyssey » est plus long que l'ancien « Atlas » ; la carte reste nommée dans le panneau) */
 @media (min-width:821px) and (max-width:1180px){ header.top .ak-brand small{display:none} }
 
+/* introduction « Avant l'an 1000 » : pas de cadres « agrandir » des encarts sur la carte du film (relecture du 3 décembre 2026) */
+body.intro #insetsG{display:none}
+
+/* halo côtier élargi réservé au mode clair (3/12/2026) */
+:root[data-theme="dark"] .wline.wx{display:none}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .wline.wx{display:none}}
+
 </style>
 
 <div class="app">
@@ -1547,6 +1558,8 @@ function atlasGo(cle,hash){
  if(!window.ATLAS_SAME_TAB){window.open(u,"_blank","noopener");return}
  let memePage=false;try{memePage=new URL(u,location.href).href.split("#")[0]===location.href.split("#")[0]}catch(e){}
  if(memePage){location.href=u;return}
+ /* une page peut mettre en scène le départ (accueil : plongée vers le continent) ; elle appelle partir() à la fin */
+ if(typeof window.atlasPlongee==="function"&&window.atlasPlongee(cle,()=>{location.href=u}))return;
  let v=document.querySelector(".ak-veil");
  if(!v){v=document.createElement("div");v.className="ak-veil";document.body.appendChild(v);v.offsetWidth}
  v.classList.add("is-on");
@@ -5290,23 +5303,23 @@ const PNOW={"Andrinople (Edirne)":"Prise par les Ottomans vers 1361–1369","Kaf
    telles que les sources les rapportent. Flèches schématiques (tracés non exacts, points de départ et d'arrivée sourcés).
    ===================================================================== */
 const ARROW={mig:["Migration, peuplement","#2c7a4b",""],hyp:["Route supposée ou discutée","#2c7a4b","5 4"],trade:["Échanges, comptoirs","#a77b12","5 4"],inf:["Influence, intervention, conquête","#8a4b2c","2 3"]};
-const INAME={"Abbasid Caliphate": "Califat abbasside", "Achaemenid Empire": "Empire perse achéménide", "Akatziri": "Akatzires", "Alamans": "Alamans", "Alans": "Alains", "Aragón": "Aragon", "Arameans": "Araméens", "Armenia": "Arménie", "Arran": "Arran (Albanie du Caucase)", "Assyria": "Assyrie", "Asturias": "Asturies", "Atropatene": "Atropatène", "Avars": "Avars", "Baltic tribes": "Peuples baltes", "Bashkirs": "Bachkirs", "Bell-shaped burials culture": "Culture des tombes en cloche", "Boihaenum": "Boïohaemum (Bohême)", "Boii": "Boïens", "Bosporan Kingdom": "Royaume du Bosphore", "Bosporian Kingdom": "Royaume du Bosphore", "Britany": "Bretagne", "Broërec": "Bro Waroch", "Brushed Pottery culture": "Culture de la céramique brossée", "Bulgar Khanate": "Khanat bulgare", "Bulgars": "Bulgares", "Burgandy": "Bourgogne", "Burgundians": "Burgondes", "Buwayhid Emirates": "Émirats", "Byzantine Empire": "Empire byzantin", "Caliphate of Córdoba": "Califat de Cordoue", "Cantia": "Cantia (Kent)", "Cappadocia": "Cappadoce", "Carolingian Empire": "Empire carolingien", "Carthaginian Empire": "Carthage", "Castilla": "Castille", "Caucasian Alans": "Alains du Caucase", "Celtiberians": "Celtibères", "Celtic kingdoms": "Royaumes celtiques", "Celts": "Celtes", "Chelmia": "Chelmia", "Chuds": "Tchoudes", "Cimerians": "Cimmériens", "Colchis": "Colchide", "Corsica": "Corse", "Croatia": "Croatie", "Croatian kingdom": "Royaume de Croatie", "Curonians": "Coures", "Cyprus": "Chypre", "Czechs": "Tchèques", "Dacia": "Dacie", "Danes": "Danois", "Dardania": "Dardanie", "Denmark-Norway": "Danemark", "Duchy of Benevento": "Duché de Bénévent", "Duchy of Swabia": "Duché de Souabe", "Dumnonia": "Dumnonée", "Dumonii": "Dumnonii", "East Francia": "Francie orientale", "Eastern Masurian culture": "Culture de Mazurie orientale", "Eastern Roman Empire": "Empire romain d'Orient", "Emirate of Córdoba": "Émirat de Cordoue", "Emirate of Sicily": "Émirat de Sicile", "Empire of Alexander": "Empire d'Alexandre", "England": "Angleterre", "Essex": "Essex", "Ests": "Estes", "Etrurians": "Étrusques", "Finno-Ugric taiga hunter-gatherers": "Chasseurs-cueilleurs finno-ougriens", "Finns": "Finnois", "Frankish Kingdom": "Royaume franc", "Franks": "Francs", "Frisians": "Frisons", "Geats": "Gètes (Götar)", "Gepids": "Gépides", "Great Moravia": "Grande-Moravie", "Greek city-states": "Cités grecques", "Guta": "Gutes (Gotland)", "Heruli": "Hérules", "Hittites": "Hittites", "Holy Roman Empire": "Saint-Empire", "Hunnic Empire": "Empire hunnique", "Hunters-gatherers": "Chasseurs-cueilleurs", "Hurrian Kingdoms": "Royaumes hourrites", "Icelandic Commonwealth": "État libre islandais", "Illyrians": "Illyriens", "Irlanda": "Irlande", "Karasuk culture": "Culture de Karassouk", "Karelians": "Caréliens", "Kent": "Kent", "Khazars": "Khazars", "Kimek-Kipchak khaganate": "Khaganat kimek-kiptchak", "Kingdom of France": "Royaume de France", "Kingdom of Georgia": "Royaume de Géorgie", "Kingdom of Norway": "Royaume de Norvège", "Kurs": "Coures", "Kyivan Rus": "Rus' de Kiev", "León": "León", "Lombard duchies": "Duchés lombards", "Lombard principalities": "Principautés lombardes", "Macedon and Hellenic League": "Macédoine et Ligue hellénique", "Magyars": "Magyars", "Mari": "Maris", "Mercia": "Mercie", "Milograd culture": "Culture de Milograd", "Minoan": "Crète minoenne", "Mordvinians": "Mordves", "N. European Bronze Age cultures": "Cultures de l'âge du bronze nordique", "Navarre": "Navarre", "Neustria": "Neustrie", "Norsemen": "Scandinaves", "Northmen": "Scandinaves", "Northumbria": "Northumbrie", "Odrysian Kingdom": "Royaume odryse", "Oghuz Turks": "Turcs oghouzes", "Ostrogoths": "Ostrogoths", "Papal States": "États pontificaux", "Parthian Empire": "Empire parthe", "Pechenegs": "Petchénègues", "Pergamon": "Pergame", "Permians": "Permiens", "Persia": "Perse", "Peshemegs": "Petchénègues", "Phrygians": "Phrygiens", "Picts": "Pictes", "Plain-Pottery culture": "Culture de la céramique lisse", "Poland": "Pologne", "Polyanians": "Polianes", "Pomerania": "Poméranie", "Pomeranian culture ": "Culture poméranienne", "Prussians": "Prussiens (Baltes)", "Ptolemaic Kingdom": "Égypte lagide", "Roman Empire": "Empire romain", "Rome": "Rome", "Rus' Khaganate": "Khaganat de la Rus'", "Saami": "Sâmes", "Sabines": "Sabins", "Sabini": "Sabins", "Sambian-Nothangian culture": "Culture sambienne", "Sami": "Sâmes", "Samis": "Sâmes", "Samnites": "Samnites", "Sardinia": "Sardaigne", "Sasanian Empire": "Empire sassanide", "Saxons": "Saxons", "Scotland": "Écosse", "Scots": "Scots", "Scythians": "Scythes", "Seleucid Kingdom": "Royaume séleucide", "Serbia": "Serbie", "Shirvan": "Chirvan", "Skirii": "Skires", "Slavic tribes": "Peuples slaves", "Slavonic tribes": "Peuples slaves", "Slavs": "Slaves", "Suomi": "Finnois (Suomi)", "Sweden": "Suède", "Swedes": "Suédois (Svear)", "Swedes and Goths": "Svear et Götar", "Sámi": "Sâmes", "Thrace": "Thrace", "Urartu": "Ourartou", "Urnfield cultures": "Cultures des champs d'urnes", "Vasconia": "Vasconie", "Venice": "Venise", "Veps": "Vepses", "Visigothic Kingdom": "Royaume wisigoth", "Visigoths": "Wisigoths", "Volga Bulgars": "Bulgares de la Volga", "Welsh": "Gallois", "Wessex": "Wessex", "West Francia": "Francie occidentale", "Western Masurian culture": "Culture de Mazurie occidentale", "Western Roman Empire": "Empire romain d'Occident", "Yamnaya culture": "Culture Yamna", "city-states": "Cités-États", "minor states": "Petits États"};
+const INAME={"Abbasid Caliphate": "Califat abbasside", "Achaemenid Empire": "Empire perse achéménide", "Akatziri": "Akatzires", "Alamans": "Alamans", "Alans": "Alains", "Aragón": "Aragon", "Arameans": "Araméens", "Armenia": "Arménie", "Arran": "Arran (Albanie du Caucase)", "Assyria": "Assyrie", "Asturias": "Asturies", "Atropatene": "Atropatène", "Avars": "Avars", "Baltic tribes": "Peuples baltes", "Bashkirs": "Bachkirs", "Bell-shaped burials culture": "Culture des tombes en cloche", "Boihaenum": "Boïohaemum (Bohême)", "Boii": "Boïens", "Bosporan Kingdom": "Royaume du Bosphore", "Bosporian Kingdom": "Royaume du Bosphore", "Britany": "Bretagne", "Broërec": "Bro Waroch", "Brushed Pottery culture": "Culture de la céramique brossée", "Bulgar Khanate": "Premier Empire bulgare", "Bulgars": "Bulgares", "Burgandy": "Bourgogne", "Burgundians": "Burgondes", "Buwayhid Emirates": "Émirats", "Byzantine Empire": "Empire byzantin", "Caliphate of Córdoba": "Califat de Cordoue", "Cantia": "Cantia (Kent)", "Cappadocia": "Cappadoce", "Carolingian Empire": "Empire carolingien", "Carthaginian Empire": "Carthage", "Castilla": "Castille", "Caucasian Alans": "Alains du Caucase", "Celtiberians": "Celtibères", "Celtic kingdoms": "Irlande", "Celts": "Celtes", "Chelmia": "Chelmia", "Chuds": "Tchoudes", "Cimerians": "Cimmériens", "Colchis": "Colchide", "Corsica": "Corse", "Croatia": "Croatie", "Croatian kingdom": "Royaume de Croatie", "Curonians": "Coures", "Cyprus": "Chypre", "Czechs": "Tchèques", "Dacia": "Dacie", "Danes": "Danois", "Dardania": "Dardanie", "Denmark-Norway": "Danemark", "Duchy of Benevento": "Duché de Bénévent", "Duchy of Swabia": "Duché de Souabe", "Dumnonia": "Dumnonée", "Dumonii": "Dumnonii", "East Francia": "Francie orientale", "Eastern Masurian culture": "Culture de Mazurie orientale", "Eastern Roman Empire": "Empire romain d'Orient", "Emirate of Córdoba": "Émirat de Cordoue", "Emirate of Sicily": "Émirat de Sicile", "Empire of Alexander": "Empire d'Alexandre", "England": "Angleterre", "Essex": "Essex", "Ests": "Estes", "Etrurians": "Étrusques", "Finno-Ugric taiga hunter-gatherers": "Peuples finno-ougriens", "Finns": "Finnois", "Frankish Kingdom": "Royaume franc", "Franks": "Francs", "Frisians": "Frisons", "Geats": "Gètes (Götar)", "Gepids": "Gépides", "Great Moravia": "Grande-Moravie", "Greek city-states": "Cités grecques", "Guta": "Gutes (Gotland)", "Heruli": "Hérules", "Hittites": "Hittites", "Holy Roman Empire": "Saint-Empire", "Hunnic Empire": "Empire hunnique", "Hunters-gatherers": "Chasseurs-cueilleurs", "Hurrian Kingdoms": "Royaumes hourrites", "Icelandic Commonwealth": "État libre islandais", "Illyrians": "Illyriens", "Irlanda": "Irlande", "Karasuk culture": "Culture de Karassouk", "Karelians": "Caréliens", "Kent": "Kent", "Khazars": "Khazars", "Kimek-Kipchak khaganate": "Khaganat kimek-kiptchak", "Kingdom of France": "Royaume de France", "Kingdom of Georgia": "Royaume de Géorgie", "Kingdom of Norway": "Royaume de Norvège", "Kurs": "Coures", "Kyivan Rus": "Rus' de Kiev", "León": "León", "Lombard duchies": "Duchés lombards", "Lombard principalities": "Principautés lombardes", "Macedon and Hellenic League": "Macédoine et Ligue hellénique", "Magyars": "Magyars", "Mari": "Maris", "Mercia": "Mercie", "Milograd culture": "Culture de Milograd", "Minoan": "Crète minoenne", "Mordvinians": "Mordves", "N. European Bronze Age cultures": "Cultures de l'âge du bronze nordique", "Navarre": "Navarre", "Neustria": "Neustrie", "Norsemen": "Scandinaves", "Northmen": "Scandinaves", "Northumbria": "Northumbrie", "Odrysian Kingdom": "Royaume odryse", "Oghuz Turks": "Turcs oghouzes", "Ostrogoths": "Ostrogoths", "Papal States": "États pontificaux", "Parthian Empire": "Empire parthe", "Pechenegs": "Petchénègues", "Pergamon": "Pergame", "Permians": "Permiens", "Persia": "Perse", "Peshemegs": "Petchénègues", "Phrygians": "Phrygiens", "Picts": "Pictes", "Plain-Pottery culture": "Culture de la céramique lisse", "Poland": "Pologne", "Polyanians": "Polianes", "Pomerania": "Poméranie", "Pomeranian culture ": "Culture poméranienne", "Prussians": "Prussiens (Baltes)", "Ptolemaic Kingdom": "Égypte lagide", "Roman Empire": "Empire romain", "Rome": "Rome", "Rus' Khaganate": "Khaganat de la Rus'", "Saami": "Sâmes", "Sabines": "Sabins", "Sabini": "Sabins", "Sambian-Nothangian culture": "Culture sambienne", "Sami": "Sâmes", "Samis": "Sâmes", "Samnites": "Samnites", "Sardinia": "Sardaigne", "Sasanian Empire": "Empire sassanide", "Saxons": "Saxons", "Scotland": "Écosse", "Scots": "Scots", "Scythians": "Scythes", "Seleucid Kingdom": "Royaume séleucide", "Serbia": "Serbie", "Shirvan": "Chirvan", "Skirii": "Skires", "Slavic tribes": "Peuples slaves", "Slavonic tribes": "Peuples slaves", "Slavs": "Slaves", "Suomi": "Finnois (Suomi)", "Sweden": "Suède", "Swedes": "Suédois (Svear)", "Swedes and Goths": "Svear et Götar", "Sámi": "Sâmes", "Thrace": "Thrace", "Urartu": "Ourartou", "Urnfield cultures": "Cultures des champs d'urnes", "Vasconia": "Vasconie", "Venice": "Venise", "Veps": "Vepses", "Visigothic Kingdom": "Royaume wisigoth", "Visigoths": "Wisigoths", "Volga Bulgars": "Bulgares de la Volga", "Welsh": "Gallois", "Wessex": "Wessex", "West Francia": "Francie occidentale", "Western Masurian culture": "Culture de Mazurie occidentale", "Western Roman Empire": "Empire romain d'Occident", "Yamnaya culture": "Culture Yamna", "city-states": "Cités-États", "minor states": "Petits États"};
 // libellés corrigés par instantané (null = masqué)
 const IFIX={};
 let PEOPLES=[];
 const SCENES=[
 {d:"Il y a environ 46 000 – 35 000 ans",snap:"none",blank:true,t:"Les premiers Homo sapiens en Europe de l'Est",
- x:"La grotte de Bacho Kiro, en Bulgarie, livre des restes humains d'Homo sapiens datés d'environ 45 000 ans (jusqu'à environ 46 000 ans selon les estimations). La couche dite de l'Upper Paleolithic initial (IUP) est datée au radiocarbone d'environ 45 800 à 43 700 ans (ou 44 000 à 40 000 ans selon d'autres estimations), et un individu plus récent, nommé BK1653, est daté d'environ 35 000 ans. La grotte sert donc de repère pour l'arrivée d'Homo sapiens en Europe vers 45 000 ans.",
+ x:"La grotte de Bacho Kiro, en Bulgarie, livre des restes humains d'Homo sapiens datés d'environ 45 000 ans (jusqu'à environ 46 000 ans selon les estimations). La couche dite du Paléolithique supérieur initial (IUP) est datée au radiocarbone d'environ 45 800 à 43 700 ans (ou 44 000 à 40 000 ans selon d'autres estimations), et un individu plus récent, nommé BK1653, est daté d'environ 35 000 ans. La grotte sert donc de repère pour l'arrivée d'Homo sapiens en Europe vers 45 000 ans.",
  ar:[],
  pins:[["Grotte de Bacho Kiro (Bulgarie)",25.43028,42.94667]],hl:[],
  src:["e:Bacho Kiro Cave"]},
 {d:"Vers 6500 – 4000 av. J.-C. (diffusion néolithique)",snap:"none",blank:true,t:"L'agriculture gagne l'Europe depuis l'Anatolie",
- x:"L'agriculture apparaît au Proche-Orient, dans le Croissant fertile, il y a environ 10 000 à 9 000 ans. La culture néolithique entre en Europe par l'Anatolie occidentale, et les données génétiques suggèrent une voie maritime : les premiers agriculteurs passent par Chypre et les îles de la mer Égée. Des sites égéens (Cnossos, Franchthi, Thessalie) sont datés vers 6500 av. J.-C. La progression jusqu'à la Grande-Bretagne prend environ 2 500 ans, soit une vitesse estimée entre 0,6 et 1,3 km par an. Çatalhöyük, sur le plateau de Konya, est occupé d'environ 7500 à 5600 av. J.-C.",
+ x:"L'agriculture apparaît au Proche-Orient, dans le Croissant fertile, vers 10 000 à 8 000 av. J.-C.. La culture néolithique entre en Europe par l'Anatolie occidentale, et les données génétiques suggèrent une voie maritime : les premiers agriculteurs passent par Chypre et les îles de la mer Égée. Des sites égéens (Cnossos, Franchthi, Thessalie) sont datés vers 6500 av. J.-C. La progression jusqu'à la Grande-Bretagne prend environ 2 500 ans, soit une vitesse estimée entre 0,6 et 1,3 km par an. Çatalhöyük, sur le plateau de Konya, est occupé d'environ 7500 à 5600 av. J.-C.",
  ar:[["mig",[[32.82806,37.66667],[27.5,38.5],[22.417,39.6417]]],["mig",[[22.417,39.6417],[21.2,44.5],[16.5,47.5],[9.0,49.0],[3.0,50.8],[-1.2,51.2]]]],
  pins:[["Çatalhöyük (plateau de Konya)",32.82806,37.66667],["Thessalie (repère : Larissa)",22.417,39.6417]],hl:[],
  src:["e:Neolithic Revolution","e:Çatalhöyük"]},
 {d:"Vers 3200 – 600 av. J.-C.",snap:"bc3000",blank:false,t:"L'âge du bronze : Égée, steppes et Europe centrale",
- x:"La période commence en Égée vers 3200 av. J.-C. ; en Grande-Bretagne elle s'étend d'environ 2100 à 750 av. J.-C., et dans le nord de l'Europe jusque vers 600 av. J.-C. Des cultures ont leurs propres dates : Yamnaya, dans la steppe pontique, vers 3300 à 2600 av. J.-C. ; Unětice, en Europe centrale, vers 2300 à 1600 av. J.-C. Les Mycéniens entrent dans l'histoire vers 1600 av. J.-C. ; une tablette en linéaire B trouvée en Messénie date de 1450 à 1350 av. J.-C. Une conquête mycénienne de Cnossos a lieu vers 1450 av. J.-C., et des attaques contre Troie vers 1250 av. J.-C.",
+ x:"La période commence en Égée vers 3200 av. J.-C. ; en Grande-Bretagne elle s'étend d'environ 2100 à 750 av. J.-C., et dans le nord de l'Europe jusque vers 600 av. J.-C. Des cultures ont leurs propres dates : Yamna, dans la steppe pontique, vers 3300 à 2600 av. J.-C. ; Unětice, en Europe centrale, vers 2300 à 1600 av. J.-C. Les Mycéniens entrent dans l'histoire vers 1600 av. J.-C. ; une tablette en linéaire B trouvée en Messénie date de 1450 à 1350 av. J.-C. Une conquête mycénienne de Cnossos a lieu vers 1450 av. J.-C., et des attaques contre Troie vers 1250 av. J.-C.",
  ar:[["inf",[[22.7575,37.73028],[24.0,36.5],[25.16306,35.29806]]],["inf",[[22.7575,37.73028],[24.5,38.8],[26.23889,39.9575]]]],
  pins:[["Mycènes",22.7575,37.73028],["Cnossos (Crète)",25.16306,35.29806],["Troie (repère : Hisarlik)",26.23889,39.9575]],hl:["Minoan", "Yamnaya culture", "Hurrian Kingdoms"],
  src:["e:Bronze Age","e:Mycenae","e:Knossos","e:Troy"]},
@@ -5316,11 +5329,11 @@ const SCENES=[
  pins:[["Corinthe (repère : Corinthe antique)",22.88019,37.90535],["Syracuse",15.2875,37.06917],["Marseille (Massalia)",5.37,43.2964],["Carthage",10.3233,36.8528]],hl:["Greek city-states", "Carthaginian Empire", "Etrurians", "Achaemenid Empire"],
  src:["e:Greek colonisation","e:Carthage","e:Cádiz","e:Ancient Corinth","e:Syracuse, Sicily","e:Marseille"]},
 {d:"264 – 146 av. J.-C.",snap:"bc200",blank:false,t:"Rome contre Carthage : les guerres puniques",
- x:"La première guerre dure de 264 à 241 av. J.-C., la deuxième de 218 à 201 av. J.-C. (bataille de Zama en 202, traité en 201), et la troisième de 149 à 146 av. J.-C. Le traité de 201 av. J.-C., imposé par Rome, prive Carthage de ses territoires d'outre-mer et de certains territoires africains. Le dernier comptoir carthaginois d'Ibérie, Gadès (Cadix), fait défection au profit des Romains. Après la victoire romaine d'Ilipa, le sort de Carthage est scellé dans la péninsule. En 146 av. J.-C., Rome prend Carthage.",
+ x:"La première guerre dure de 264 à 241 av. J.-C., la deuxième de 218 à 201 av. J.-C. (bataille de Zama en 202, traité en 201), et la troisième de 149 à 146 av. J.-C. Après la victoire romaine d'Ilipa (206 av. J.-C.), le sort de Carthage est scellé dans la péninsule ; son dernier comptoir d'Ibérie, Gadès (Cadix), fait ensuite défection au profit des Romains. Le traité de 201 av. J.-C., imposé par Rome, prive Carthage de ses territoires d'outre-mer et de certains territoires africains. En 146 av. J.-C., Rome prend Carthage.",
  ar:[["inf",[[12.48278,41.89333],[11.0,39.4],[10.3233,36.8528]]],["inf",[[12.48278,41.89333],[2.0,38.5],[-2.5,37.5],[-6.2975,36.535]]]],
  pins:[["Rome",12.48278,41.89333],["Carthage",10.3233,36.8528],["Cadix (Gadès)",-6.2975,36.535]],hl:["Rome", "Macedon and Hellenic League", "Seleucid Kingdom", "Celts"],
  src:["e:Punic Wars","e:Rome","e:Carthage"]},
-{d:"27 av. J.-C. – 395 apr. J.-C.",snap:"1",blank:false,t:"L'Empire romain : d'Auguste à Trajan",
+{d:"27 av. J.-C. – 395 apr. J.-C.",snap:"1",blank:false,t:"L'Empire romain : d'Auguste à Théodose",
  x:"Le Sénat accorde à Octave, en 27 av. J.-C., un pouvoir militaire étendu ; il est reconnu comme le premier empereur. L'Empire atteint sa plus grande étendue sous Trajan (98–117), avec environ 5 millions de km². Théodose Ier, mort en 395, est présenté comme le dernier empereur à avoir régné sur l'Est et l'Ouest. La division entre empire d'Orient et d'Occident n'a pas de date unique : l'historiographie en discute les étapes.",
  ar:[],
  pins:[["Rome",12.48278,41.89333]],hl:["Roman Empire", "Parthian Empire", "Dacia"],
@@ -5336,12 +5349,12 @@ const SCENES=[
  pins:[["Constantinople (Istanbul)",28.955,41.01361]],hl:["Eastern Roman Empire", "Frankish Kingdom", "Visigothic Kingdom", "Avars", "Lombard principalities"],
  src:["e:Byzantine Empire","e:Istanbul"]},
 {d:"711 – 781",snap:"800",blank:false,t:"Expansion arabe et Al-Andalus",
- x:"Tariq ibn Ziyad franchit le détroit de Gibraltar en 711. En juillet 711, à la bataille du Guadalete, l'armée du roi wisigoth Rodrigue est mise en déroute. Abd al-Aziz est nommé gouverneur en 715, avec Séville pour capitale. Narbonne tombe vers 720. En 781, Abd al-Rahman Ier a écrasé les rébellions et unifié la péninsule. La domination musulmane prend fin avec la chute de Grenade en 1492. Cordoue devient capitale d'un émirat en 756.",
+ x:"Tariq ibn Ziyad franchit le détroit de Gibraltar en 711. En juillet 711, à la bataille du Guadalete, l'armée du roi wisigoth Rodrigue est mise en déroute. Abd al-Aziz est nommé gouverneur en 715, avec Séville pour capitale. Narbonne tombe vers 720. Cordoue devient capitale d'un émirat en 756 ; Abd al-Rahman Ier passe son règne à réprimer les révoltes pour imposer son autorité sur al-Andalus. La domination musulmane prend fin avec la chute de Grenade en 1492.",
  ar:[["mig",[[-5.80389,35.77667],[-5.343111,36.124472]]],["mig",[[-5.343111,36.124472],[-3.5,38.5],[-1.5,41.0],[1.5,42.5],[3.0042,43.1836]]]],
  pins:[["Rocher de Gibraltar",-5.343111,36.124472],["Cordoue (émirat, 756)",-4.78,37.89],["Narbonne",3.0042,43.1836]],hl:["Emirate of Córdoba", "Asturias", "Abbasid Caliphate"],
  src:["e:Umayyad conquest of Hispania","e:Córdoba, Spain","e:Rock of Gibraltar","e:Narbonne"]},
 {d:"751 – 843",snap:"800",blank:false,t:"Francs et Carolingiens : Charlemagne",
- x:"La dynastie règne comme rois des Francs depuis 751 (Pépin III accepte la désignation du pape Zacharie vers 741). Charlemagne est couronné empereur le 25 décembre 800 par le pape Léon III. L'empire couvre environ 1,1 à 1,2 million de km². Aix-la-Chapelle, sa résidence principale à partir des années 780, n'est pas une capitale permanente. Le traité de Verdun, signé à Verdun, partage l'empire en trois royaumes en 843.",
+ x:"La dynastie carolingienne règne sur les Francs depuis 751 : Pépin III est élu roi avec l'accord du pape Zacharie. Charlemagne est couronné empereur le 25 décembre 800 par le pape Léon III. L'empire couvre environ 1,1 à 1,2 million de km². Aix-la-Chapelle, sa résidence principale à partir des années 790, n'est pas une capitale permanente. Le traité de Verdun partage l'empire en trois royaumes en 843.",
  ar:[],
  pins:[["Aix-la-Chapelle (Aachen)",6.08361,50.77556],["Verdun",5.3876,49.162]],hl:["Carolingian Empire", "Papal States", "Byzantine Empire"],
  src:["e:Carolingian Empire","e:Aachen","e:Verdun"]},
@@ -5350,13 +5363,13 @@ const SCENES=[
  ar:[["mig",[[5.33,60.38944],[-8.0,62.8],[-21.0,64.1]]],["mig",[[31.267,58.55],[31.0,54.5],[30.52333,50.45]]]],
  pins:[["Rouen (Normandie)",1.08861,49.44278],["Novgorod",31.267,58.55],["Kiev",30.52333,50.45]],hl:["Kingdom of Norway", "Danes", "Swedes and Goths", "Kyivan Rus"],
  src:["e:Viking Age","e:Rouen","e:Veliky Novgorod","e:Kyiv"]},
-{d:"Vers 895 – 902",snap:"900",blank:false,t:"Les Magyars dans le bassin des Carpates",
- x:"En 895–896, sous la conduite d'Árpád, des Hongrois franchissent les Carpates et entrent dans le bassin des Carpates. La prise de possession est progressive, avec une longue installation entre 862 et 895. Dès 900, l'avancée atteint la Transdanubie, qui devient le cœur de l'État hongrois. Vers 902, les frontières atteignent les Carpates de Moravie du Sud, et la principauté de Moravie s'effondre. Le prince Álmos, chef sacré de la Grande Principauté hongroise, meurt avant d'atteindre la Pannonie.",
+{d:"Vers 862 – 906",snap:"900",blank:false,t:"Les Magyars dans le bassin des Carpates",
+ x:"Les Hongrois apparaissent dans les sources dès 862, par un raid en Francie orientale. En 895–896, sous la conduite d'Árpád, ils franchissent les Carpates, puis s'installent progressivement dans le bassin des Carpates. En 900, ils occupent la Pannonie, à l'ouest du Danube ; entre 902 et 906, ils détruisent la Grande-Moravie. Le prince Álmos, père d'Árpád, meurt avant d'atteindre la Pannonie.",
  ar:[["mig",[[35.0,47.0],[29.0,48.5],[24.0,48.2],[19.05139,47.4925]]]],
- pins:[["Budapest (bassin des Carpates)",19.05139,47.4925]],hl:["Magyars", "Great Moravia", "East Francia", "Bulgars"],
+ pins:[["Bassin des Carpates",19.05139,47.4925]],hl:["Magyars", "Great Moravia", "East Francia", "Bulgars"],
  src:["e:Hungarians","e:Budapest"]},
 {d:"988 – 1001",snap:"1000",blank:false,t:"La Rus' de Kiev et la christianisation",
- x:"Selon la Chronique primitive, Vladimir est baptisé vers 987, et le baptême de la population de Kiev a lieu en août 988 ; la christianisation est datée vers 988. Kiev, dont la fondation est traditionnellement fixée à 482, est le centre de la Rus'. En Hongrie, Étienne Ier est couronné roi en 1001 ; le pape approuve l'établissement des Hongrois après leur conversion au christianisme.",
+ x:"Selon la Chronique primitive, Vladimir est baptisé vers 987, et le baptême de la population de Kiev a lieu en août 988 ; la christianisation est datée vers 988. Kiev, dont la fondation est traditionnellement fixée à 482, est le centre de la Rus'. En Hongrie, Étienne Ier est couronné roi à Noël 1000 ou le 1er janvier 1001, avec une couronne envoyée par le pape Sylvestre II.",
  ar:[],
  pins:[["Kiev",30.52333,50.45]],hl:["Kyivan Rus", "Byzantine Empire", "Poland", "Holy Roman Empire", "Magyars"],
  src:["e:Kievan Rus'","e:Kyiv","e:Hungarians"]}
@@ -5497,8 +5510,8 @@ add("Papal States","États pontificaux : territoires d'Italie centrale gouverné
 add("Volga Bulgars","Bulgarie de la Volga : État des Bulgares sur la moyenne Volga, convertis à l'islam en 922 ; carrefour commercial.");
 add("Rus' Khaganate","Khaganat de la Rus' : première organisation politique des Rus' (IXe s.), connue par quelques sources ; sa localisation est discutée.");
 add("Kyivan Rus","Rus' de Kiev : État des princes riourikides de Kiev ; christianisé en 988 sous Vladimir.");
-add("Magyars","Magyars (Hongrois) : peuple ougrien qui s'installe dans le bassin des Carpates vers 895 ; royaume de Hongrie à partir de l'an 1000.");
-add("Great Moravia","Grande-Moravie : principauté slave (IXe s.) où Cyrille et Méthode diffusent la liturgie slave ; elle s'effondre vers 906.");
+add("Magyars","Magyars (Hongrois) : peuple ougrien qui s'installe dans le bassin des Carpates vers 895 ; royaume de Hongrie à partir de 1000–1001.");
+add("Great Moravia","Grande-Moravie : principauté slave (IXe s.) où Cyrille et Méthode diffusent la liturgie slave ; elle s'effondre entre 902 et 906.");
 add("East Francia","Francie orientale : royaume issu du partage de 843, futur royaume de Germanie.");
 add("West Francia","Francie occidentale : royaume issu du partage de 843, futur royaume de France.");
 add("Kingdom of Norway","Royaume de Norvège : unifié selon la tradition par Harald à la Belle Chevelure vers 872.");
@@ -5510,7 +5523,7 @@ add("Polyanians","Polianes : peuple slave de la région de Kiev.");
 add("Emirate of Sicily","Émirat de Sicile : la Sicile sous domination musulmane (827–1091).");
 add("Mercia|Wessex|Northumbria|Essex","Royaume anglo-saxon d'Angleterre ; le Wessex d'Alfred le Grand et de ses successeurs unifie l'Angleterre au Xe siècle.");
 add("Picts","Pictes : peuple du nord de l'Écosse actuelle, fondu avec les Scots dans le royaume d'Alba au IXe siècle.");
-add("Scots|Scotland","Scots : peuple gaélique venu d'Irlande ; le royaume d'Alba devient l'Écosse.");
+add("Scots|Scotland","Scots : peuple de langue gaélique ; le royaume d'Alba devient l'Écosse.");
 add("Welsh","Gallois : royaumes brittoniques du pays de Galles.");
 add("Irlanda|Celtic kingdoms","Royaumes gaéliques d'Irlande, christianisés au Ve siècle.");
 add("Holy Roman Empire","Saint-Empire : Otton Ier est couronné empereur à Rome en 962 ; l'empire réunit la Germanie et le nord de l'Italie.");
@@ -5662,7 +5675,7 @@ const ARRIVALS=[
 
 /* Lieux cités dans le film « Avant l'an 1000 » et ajoutés comme repères (tools/lieux_intros.py ;
    coordonnées : Wikipédia anglaise). */
-var INTRO_PLUS={"1": [["Cnossos", 25.163, 35.298], ["Franchthi", 23.132, 37.423]], "3": [["Tarente", 17.243, 40.471], ["Cyrène", 21.863, 32.822], ["Utique", 10.062, 37.057]], "4": [["Zama", 9.449, 36.299], ["Ilipa", -5.936, 37.549]], "8": [["Séville", -5.995, 37.389], ["Grenade", -3.6, 37.175]], "10": [["Lindisfarne", -1.802, 55.68]]};
+var INTRO_PLUS={"1": [["Cnossos", 25.163, 35.298], ["Franchthi", 23.132, 37.423]], "3": [["Tarente", 17.243, 40.471], ["Cyrène", 21.863, 32.822], ["Utique", 10.062, 37.057], ["Cadix (Gadès)", -6.2975, 36.535]], "4": [["Zama", 9.449, 36.299], ["Ilipa", -5.936, 37.549]], "8": [["Séville", -5.995, 37.389], ["Grenade", -3.6, 37.175]], "10": [["Lindisfarne", -1.802, 55.68]]};
 
 // Événements des empires coloniaux placés en métropole sur la carte d'Europe : lien vers la carte du continent concerné
 // (décision du 30/11/2026). Clé "année|titre exact" → clé de carte (afrique, asie, amnord, amsud, oceanie). Lu par le moteur.
@@ -5676,6 +5689,18 @@ const XVERS={
 "1884|Conférence de Berlin":"afrique",
 "1954|Guerre d'Algérie":"afrique",
 "1960|Indépendance du Congo belge":"afrique"
+};
+
+/* Corrections par scène du film « Avant l'an 1000 » (index à partir de 0), lues par moteur/js/intro_engine.js.
+   fix : renommer (texte) ou masquer (null) une zone ; desc : légende propre à la scène. */
+const INTRO_CORR={
+ 6:{fix:{"Persia":"Empire sassanide"}},
+ 7:{fix:{"Lombard principalities":null,"Khazars":null}},
+ 8:{fix:{"Carolingian Empire":"Royaume franc","Rus' Khaganate":null},desc:{"Carolingian Empire":"Royaume des Francs, gouverné par les Carolingiens à partir de 751."}},
+ 10:{fix:{"Avars":null}},
+ 11:{fix:{"Avars":null,"Croatian kingdom":"Duché de Croatie"}},
+ 12:{fix:{"Khazars":null,"Kingdom of Georgia":"Royaumes géorgiens","Magyars":"Royaume de Hongrie"},
+     desc:{"Kingdom of Georgia":"Royaumes géorgiens, unifiés sous Bagrat III vers 1008.","Magyars":"Royaume de Hongrie : Étienne Ier est couronné à Noël 1000 ou le 1er janvier 1001.","Alans":"Alains : peuple iranien du Caucase du Nord."}}
 };
 
 // Parcours « Essentiel » de l'Europe (1000–2026) : [année, titre exact de l'événement].
@@ -6023,7 +6048,7 @@ function focusClamp(){ const g=focusTop.querySelector("g"); if(!g) return; const
  /* jamais sous l'horloge : l'étiquette descend juste en dessous */
  try{ const y=$("#yearbig").getBoundingClientRect(), l=r.left-d, rt=r.right-d; if(y.width&&r.top<y.bottom+4&&r.bottom>y.top-4&&rt>y.left-12&&l<y.right+12){ const dy=y.bottom+8-r.top; rc.setAttribute("y",-20+dy/u); tx.setAttribute("y",-7+dy/u); } }catch(e){} }
 function clearFocus(){ focusG.innerHTML=""; focusTop.innerHTML=""; layers.classList.remove("dim"); }
-function focusPred(pred,label,showBox=true){
+function focusPred(pred,label,showBox=false){ /* cadre pointillé et onglet retirés (demande du 3 décembre 2026) : contour et mise en surbrillance suffisent */
  clearFocus(); const hit=cur.feats.filter(o=>o.r&&o.r.ref&&pred(o)); if(!hit.length) return 0;
  layers.classList.add("dim");
  let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;
@@ -6153,7 +6178,7 @@ function drawOverlays(force){
  const kb=k.toFixed(2)+"/"+UPX().toFixed(2), st=cur.feats.map(o=>o.r?(o.r.ref||"")+(o.r.by||""):"").join("|");
  const flags=["optLabels","optFlags","optPlaces","optProd","optPins","optConf","optRivers"].map(id=>+opt(id)).join("")+modeOf();
  const pa=placesAt(year).map(p=>p.id).join()+"/"+conflictsAt(year).map(c=>c.t).join();
- if(dirty("text",[cur.key,kb,st,flags,pa,(CFG.sigYears||[]).map(t=>+(year>=t)).join(""),sel?sel.lk:"",film?film.keys.join():""].join(";"))) drawText();
+ if(dirty("text",[cur.key,kb,st,flags,pa,(CFG.sigYears||[]).map(t=>+(year>=t)).join(""),sel?sel.lk:"",film?film.keys.join():"",/* lieux cités par l'événement : sans eux, un simple recentrage ne les faisait pas apparaître */typeof uxForced==="function"?[...uxForced()].join("|"):""].join(";"))) drawText();
  drawPinsSig(); drawZonesSig(); drawHydroSig(kb); drawLangSig();
 }
 /* placement des textes sans chevauchement : symboles de lieux, puis noms de territoires (+ drapeau, + langue),
@@ -6171,7 +6196,7 @@ function drawText(){
  if(opt("optPlaces")){
   /* densité selon le zoom : capitales seules en vue d'ensemble, puis ports et centres religieux, puis tout */
   const zt=k<1.5?0:k<2.6?1:2, keep=r=>zt===2||r.includes("P")||(zt===1&&/[HR]/.test(r));
-  const pl=placesAt(year).map(p=>({p,roles:roleAt(p.roles)})).filter(x=>x.roles&&(keep(x.roles)||FS.has(x.p.n))).sort((a,b)=>(FS.has(b.p.n)-FS.has(a.p.n))||ORD.indexOf(a.roles[0])-ORD.indexOf(b.roles[0]));
+  const pl=placesAt(year).map(p=>({p,roles:roleAt(p.roles)})).filter(x=>x.roles&&(keep(x.roles)||FS.has(x.p.n))).sort((a,b)=>(uxFtit.has(b.p.n)-uxFtit.has(a.p.n))||(FS.has(b.p.n)-FS.has(a.p.n))||ORD.indexOf(a.roles[0])-ORD.indexOf(b.roles[0]));
   for(const x of pl){ const [px,py]=x.p.at; if(sym.some(s=>Math.hypot(s.x-px,s.y-py)<rr*2.2)) continue; sym.push({x:px,y:py,p:x.p,roles:x.roles}); boxes.push({x0:px-rr,x1:px+rr,y0:py-rr,y1:py+rr}); }
  }
  // 2. territoires
@@ -6365,6 +6390,11 @@ const gObs=new MutationObserver(ms=>{ const roots=new Set(); for(const m of ms){
 function obsAll(){ ["#panel","#evcard","#flagcard","#toasts"].forEach(s=>{ const el=$(s); if(el) gObs.observe(el,{childList:true,subtree:true}); }); }
 obsAll();
 
+/* Corrections propres à une scène (dNN_intro_corr.js : INTRO_CORR[index] = {fix:{nom brut: nom affiché | null}, desc:{nom brut: légende}}) :
+   plusieurs scènes partagent le même fond de carte, une zone peut donc y être renommée, masquée ou recommentée scène par scène. */
+function icorr(S){ return (typeof INTRO_CORR!=="undefined"&&INTRO_CORR[SCENES.indexOf(S)])||{}; }
+function ifixS(S){ return Object.assign({},IFIX[S.snap]||{},icorr(S).fix||{}); }
+function idescS(S,n){ const c=icorr(S).desc; return (c&&n in c)?c[n]:(typeof IDESC!=="undefined"&&IDESC[n])||""; }
 function iname(n,snap){ if(INAME[n]) return INAME[n]; if(CFG.introRawNames) return n; const y=+snap, id=idOf(n,y), l=lblOf(n,y); return l||(id?shortName(id):n); }
 const introG=document.createElementNS(NS,"g"); introG.id="introL"; world.insertBefore(introG,langG);
 const introTop=document.createElementNS(NS,"g"); introTop.id="introTop"; pinsG.after(introTop);
@@ -6383,21 +6413,26 @@ function drawIntroMap(S,prevSnap){
  S.ar.forEach(([ty,pts],i)=>{ const A=ARROW[ty]; t+=`<path class="iarrow${A[2]?" dashed":""}" d="${smooth(pts)}" style="stroke:${A[1]};stroke-width:${(3.2*iu).toFixed(2)}px;${A[2]?`stroke-dasharray:${A[2]}`:""};animation-delay:${.3+i*.35}s" marker-end="url(#ah-${ty})" pathLength="100"/>`; });
  /* repères ajoutés : lieux cités dans le texte (dNN_intro_lieux.js, INTRO_PLUS) */
  const plus=(typeof INTRO_PLUS!=="undefined"&&INTRO_PLUS[SCENES.indexOf(S)])||[];
- for(const [n,lo,la] of S.pins.concat(plus.filter(q=>!S.pins.some(p=>p[0]===q[0])))){ const [x,y]=project(lo,la); boxes.push({x0:x-5*iu,x1:x+5*iu,y0:y-5*iu,y1:y+5*iu});
-  const w=n.length*5.6*iu, o=8*iu; let pos=[x+o,y+4*iu,"start"]; if(hit({x0:x+o,x1:x+o+w,y0:y-6*iu,y1:y+5*iu})) pos=[x-o,y+4*iu,"end"]; boxes.push(pos[2]==="start"?{x0:x+o,x1:x+o+w,y0:y-6*iu,y1:y+5*iu}:{x0:x-o-w,x1:x-o,y0:y-6*iu,y1:y+5*iu});
+ /* points d'abord (tous), puis noms : à droite, à gauche, au-dessus ou au-dessous ; à défaut, la place la moins encombrée */
+ const PINS=S.pins.concat(plus.filter(q=>!S.pins.some(p=>p[0]===q[0]))).map(([n,lo,la])=>{ const [x,y]=project(lo,la); boxes.push({x0:x-5*iu,x1:x+5*iu,y0:y-5*iu,y1:y+5*iu}); return [n,x,y]; });
+ const gene=b=>boxes.reduce((a,q)=>a+Math.max(0,Math.min(b.x1,q.x1)-Math.max(b.x0,q.x0))*Math.max(0,Math.min(b.y1,q.y1)-Math.max(b.y0,q.y0)),0);
+ for(const [n,x,y] of PINS){ const w=n.length*5.6*iu, o=8*iu, h=11*iu;
+  const C=[[x+o,y+4*iu,"start"],[x-o,y+4*iu,"end"],[x+o*.6,y-o,"start"],[x+o*.6,y+o+h*.7,"start"],[x-o*.6,y-o,"end"],[x-o*.6,y+o+h*.7,"end"]].map(c=>({c,b:c[2]==="start"?{x0:c[0],x1:c[0]+w,y0:c[1]-10*iu,y1:c[1]+1*iu}:{x0:c[0]-w,x1:c[0],y0:c[1]-10*iu,y1:c[1]+1*iu}}));
+  let best=C.find(k=>!hit(k.b)); if(!best){ best=C[0]; let g0=gene(C[0].b); for(const k of C){ const g=gene(k.b); if(g<g0){ g0=g; best=k; } } }
+  boxes.push(best.b); const pos=best.c;
   t+=`<circle class="ipin" cx="${x}" cy="${y}" r="${4*iu}" style="stroke-width:${1.4*iu}px"/><text class="ipn" x="${pos[0]}" y="${pos[1]}" style="text-anchor:${pos[2]};font-size:${11*iu}px;stroke-width:${3*iu}px">${n}</text>`; }
- const fix=IFIX[S.snap]||{};
+ const fix=ifixS(S);
  for(const f of [...feats].sort((a,b)=>(S.hl.includes(b.n)-S.hl.includes(a.n))||b.a-a.a)){ let n=f.n in fix?fix[f.n]:iname(f.n,S.snap); if(!n||f.a<45000) continue; const ppl=PEOPLES.includes(f.n);
   const fs=(S.hl.includes(f.n)?12.5:10.5)*iu, w=n.length*fs*.56, [x,y]=f.c; let b=null;
-  for(const dy of [0,14*iu,-14*iu,28*iu]){ const c={x0:x-w/2,x1:x+w/2,y0:y+dy-fs,y1:y+dy+3}; if(!hit(c)){ b=c; b.y=y+dy; break; } } if(!b) continue; boxes.push(b);
-  t+=`<text class="ilbl${ppl?" ppl":""}${S.hl.includes(f.n)?" on":""}" x="${x}" y="${b.y}" style="font-size:${fs}px">${n}</text>`; }
+  for(const [dx,dy] of [[0,0],[0,14*iu],[0,-14*iu],[0,28*iu],[0,-28*iu],[w*.6,0],[-w*.6,0],[w*.6,14*iu],[-w*.6,14*iu],[w*.6,-14*iu],[-w*.6,-14*iu]]){ const c={x0:x+dx-w/2,x1:x+dx+w/2,y0:y+dy-fs,y1:y+dy+3}; if(!hit(c)){ b=c; b.y=y+dy; b.x=x+dx; break; } } if(!b) continue; boxes.push(b);
+  t+=`<text class="ilbl${ppl?" ppl":""}${S.hl.includes(f.n)?" on":""}" x="${b.x}" y="${b.y}" style="font-size:${fs}px">${n}</text>`; }
  introTop.innerHTML=t;
 }
 function introCard(){
  const S=SCENES[intro.i], used=[...new Set(S.ar.map(a=>a[0]))];
- panel.classList.remove("shut"); panel.scrollTop=0; panel.innerHTML=`<div class="introp"><div class="iplayer"><div class="row"><button class="btn" id="iprev" aria-label="Scène précédente">‹</button><button class="btn" id="ipause">${intro.paused?"▶ Reprendre":"⏸ Pause"}</button><button class="btn" id="inext" aria-label="Scène suivante">›</button><button class="btn pri" id="iskip">${intro.i===SCENES.length-1?"Commencer en l'an 1000 →":"Passer l'introduction →"}</button></div><div class="bar"><i id="ibar"></i></div></div><div class="ey">AVANT L'AN 1000 · ${intro.i+1}/${SCENES.length}</div><div class="idate">${S.d}</div><h3>${S.t}</h3><p>${S.x}</p>${S.k&&S.k.length?`<div class="ion"><div class="ionh">Sur la carte</div><dl>${S.k.map(([a,b,n])=>{ const f=n&&G3[S.snap].find(q=>q.n===n); return `<dt>${f?`<i style="background:${PAL[hash(n)%PAL.length]}${PEOPLES.includes(n)?";opacity:.45;border-style:dashed":""}"></i>`:""}${a}</dt><dd>${b}</dd>`; }).join("")}</dl></div>`:""}${(()=>{ if(S.blank) return ""; const cov=new Set((S.k||[]).map(q=>q[2]).filter(Boolean)), fix=IFIX[S.snap]||{}, seen=new Set(), L=[];
+ panel.classList.remove("shut"); panel.scrollTop=0; panel.innerHTML=`<div class="introp"><div class="iplayer"><div class="row"><button class="btn" id="iprev" aria-label="Scène précédente">‹</button><button class="btn" id="ipause">${intro.paused?"▶ Reprendre":"⏸ Pause"}</button><button class="btn" id="inext" aria-label="Scène suivante">›</button><button class="btn pri" id="iskip">${intro.i===SCENES.length-1?"Commencer en l'an 1000 →":"Passer l'introduction →"}</button></div><div class="bar"><i id="ibar"></i></div></div><div class="ey">AVANT L'AN 1000 · ${intro.i+1}/${SCENES.length}</div><div class="idate">${S.d}</div><h3>${S.t}</h3><p>${S.x}</p>${S.k&&S.k.length?`<div class="ion"><div class="ionh">Sur la carte</div><dl>${S.k.map(([a,b,n])=>{ const f=n&&G3[S.snap].find(q=>q.n===n); return `<dt>${f?`<i style="background:${PAL[hash(n)%PAL.length]}${PEOPLES.includes(n)?";opacity:.45;border-style:dashed":""}"></i>`:""}${a}</dt><dd>${b}</dd>`; }).join("")}</dl></div>`:""}${(()=>{ if(S.blank) return ""; const cov=new Set((S.k||[]).map(q=>q[2]).filter(Boolean)), fix=ifixS(S), seen=new Set(), L=[];
   for(const f of [...(S.vide?[]:G3[S.snap])].sort((a,b)=>b.a-a.a)){ if(f.a<45000||cov.has(f.n)) continue; const n=f.n in fix?fix[f.n]:iname(f.n,S.snap); if(!n||seen.has(n)) continue; seen.add(n);
-   L.push(`<dt><i style="background:${PAL[hash(f.n)%PAL.length]}${PEOPLES.includes(f.n)?";opacity:.45;border-style:dashed":""}"></i>${n}</dt>${typeof IDESC!=="undefined"&&IDESC[f.n]?`<dd>${IDESC[f.n]}</dd>`:""}`); }
+   L.push(`<dt><i style="background:${PAL[hash(f.n)%PAL.length]}${PEOPLES.includes(f.n)?";opacity:.45;border-style:dashed":""}"></i>${n}</dt>${idescS(S,f.n)?`<dd>${idescS(S,f.n)}</dd>`:""}`); }
   return L.length?`<details class="ion iall" open><summary class="ionh">Autres zones visibles (${L.length})</summary><dl>${L.join("")}</dl></details>`:""; })()}${used.length?`<div class="ileg">${used.map(u=>`<span><i style="background:${ARROW[u][1]}"></i>${ARROW[u][0]}</span>`).join("")}</div>`:""}<p class="ifilm">${atlasA("antiquite","▶ Voir le film « Le monde antique »","","btn")}</p><details class="isrc"><summary>Sources</summary><ul class="src">${srcLinks(S.src)}</ul></details><p class="note">Frontières indicatives (jeu historical-basemaps), certaines dénominations corrigées ou masquées lorsqu'elles sont anachroniques. Flèches schématiques.</p></div>`;
  $("#iprev").onclick=()=>introGo(Math.max(0,intro.i-1)); $("#inext").onclick=()=>introGo(intro.i+1); $("#iskip").onclick=introEnd;
  $("#ipause").onclick=()=>{ intro.paused=!intro.paused; introGo(intro.i,true); };
@@ -6434,7 +6469,7 @@ function introStart(){
 function introEnd(){
  if(!intro) return; cancelAnimationFrame(intro.raf); cancelAnimationFrame(intro.craf); if(k!==1){ k=1;tx=0;ty=0;applyT(); } intro=null; introG.innerHTML=""; introTop.innerHTML=""; document.body.classList.remove("intro"); SIG.panel=null; if(innerWidth<=820) panel.classList.add("shut");
  try{ localStorage.setItem(CFG.key+"-intro-vue","1"); }catch(e){}
- year=Y0; prevYear=Y0; drawOverlays(true); setYear(Y0);
+ year=Y0; prevYear=Y0; drawOverlays(true); setYear(Y0); if(typeof ybPlace==="function") ybPlace(); /* rend à la grande date sa taille normale */
 }
 $("#resume").onclick=introStart;
 document.addEventListener("keydown",e=>{ if(!intro) return; if(e.key==="ArrowRight"){ e.stopImmediatePropagation(); introGo(intro.i+1); } else if(e.key==="ArrowLeft"){ e.stopImmediatePropagation(); introGo(Math.max(0,intro.i-1)); } else if(e.key==="Escape") introEnd(); },true);
@@ -6491,7 +6526,8 @@ const pad=(b,f)=>{ const w=b.w??b.width, h=b.h??b.height; return {x:b.x-w*(f-1)/
  /* halo côtier : contour allégé (points espacés d'au moins 4 px, îlots écartés), 3 traits */
  const mlS=ml.split("M").filter(Boolean).map(r=>{ const p=r.replace(/Z/g,"").split("L").map(s=>s.split(",").map(Number)); if(p.length<10) return ""; const o=[p[0]]; let l=p[0];
   for(const q of p) if(Math.hypot(q[0]-l[0],q[1]-l[1])>=4){ o.push(q); l=q; } return o.length>3?"M"+o.map(q=>q.join(",")).join("L")+"Z":""; }).join("");
- [[27,.13],[14,.2],[5,.34]].forEach(([w,o])=>h+=`<path d="${mlS}" class="wline" style="stroke-width:${w};opacity:${o}"/>`);
+ /* 3/12/2026 : halo élargi (bleu soutenu au ras des côtes, qui s'éclaircit vers le large) ; les deux traits larges (wx) sont masqués en mode sombre */
+ [[70,.07],[44,.1],[26,.14],[13,.2],[5,.34]].forEach(([w,o])=>h+=`<path d="${mlS}" class="wline${w>30?" wx":""}" style="stroke-width:${w};opacity:${o}"/>`);
  h+=`<path d="${G2.grat}" class="grat"/>`;
  const og=document.createElementNS("http://www.w3.org/2000/svg","g"); og.id="olbls"; og.innerHTML=G2.ocean.map(o=>`<text class="olbl" transform="translate(${o.x},${o.y}) rotate(${o.a})">${o.n}</text>`).join(""); world.insertBefore(og,world.firstChild);
  h+=`<path d="${ml}" class="landshadow"/>`;
@@ -6587,6 +6623,21 @@ function showEvent(v,auto){
  if($("#evx")) $("#evx").onclick=hideEvent;
  if($("#evgo")) $("#evgo").onclick=()=>{ const ce=curEvent; hideEvent(); waiting=null; loop.t=null; if(!playing) start(ce); };
  if(!film&&opt("optZoom")){ const hits=cur.feats.filter(o=>o.r&&o.r.ref&&evPred(v)(o)).map(o=>o.p); let b=bboxOf(hits);
+  /* cartes à configuration evCentre : pas de zoom sur le territoire ou la ville, la carte se centre sur le lieu de l'événement
+     (ou le centre du territoire) dans la zone libre, à l'échelle courante */
+  if(CFG.evCentre){ const c=v.at||(b&&[b.x+b.w/2,b.y+b.h/2]); if(!c) return; const ev0=v;
+   /* le lieu doit être dans la zone libre (entre l'année et le carton, hors des bords) : sinon la carte glisse juste assez pour l'y amener.
+      Calcul différé : le carton n'a sa taille et sa place définitives qu'après sa mise en page. */
+   setTimeout(()=>{ if(curEvent!==ev0) return;
+    const wr=$("#mapwrap").getBoundingClientRect(), vb=svg.parentNode.getBoundingClientRect(), s0=Math.min(vb.width/GEO.W,vb.height/GEO.H); if(!s0) return;
+    const cr=card.hidden?null:card.getBoundingClientRect(), top=Math.max(wr.top,$("#yearbig").getBoundingClientRect().bottom)+40;
+    const bot=(cr&&cr.width&&cr.top>top+80?cr.top:wr.bottom)-40, x0=wr.left+60, x1=wr.right-60;
+    /* position à l'écran calculée depuis la caméra (k, tx, ty) et non depuis le SVG, qui peut être en plein vol */
+    const a=s0*k, sx=vb.left+(vb.width-GEO.W*s0)/2+s0*tx+c[0]*a, sy=vb.top+(vb.height-GEO.H*s0)/2+s0*ty+c[1]*a;
+    const dx=sx<x0?x0-sx+40:sx>x1?x1-sx-40:0, dy=sy<top?top-sy+30:sy>bot?bot-sy-30:0;
+    if(!dx&&!dy) return; if(!camBack) camBack={k,tx,ty};
+    const kk=Math.max(1,k), w=GEO.W/(kk*1.15), h=GEO.H/(kk*1.15), cx=(GEO.W/2-tx)/k-dx/a, cy=(GEO.H/2-ty)/k-dy/a;
+    flyTo({x:cx-w/2,y:cy-h/2,w,h},800,0,true); },150); return; }
   if(!b&&v.at) b={x:v.at[0]-60,y:v.at[1]-60,w:120,h:120};
   if(b&&b.w<GEO.W*.4&&b.h<GEO.H*.4){ if(!camBack) camBack={k,tx,ty};
    /* le carton occupe le bas de la carte : on cadre le lieu dans la partie restée libre au-dessus, pour qu'il ne soit pas caché */
@@ -8155,9 +8206,12 @@ function uxTourDraw(){ if(!uxTour) return; const t=TOURS[uxTour.ti], i=uxTour.i,
 /* lieux cités dans l'événement ou l'étape en cours : toujours affichés, quel que soit le zoom */
 var uxFtxt="", uxFset=new Set(), uxFdrawn="", uxTNk="", uxTNs=new Set();
 function uxTourNames(){ try{ if(!uxTour) return new Set(); const key=uxTour.ti+"_"+uxTour.i+(uxTour.all?"a":""); if(key===uxTNk) return uxTNs; uxTNk=key; uxTNs=new Set(); const nn=x=>norm(x.split(/\s*[\/(,]/)[0]).o.trim(); const N=new Set(); TOURS[uxTour.ti].steps.slice(0,uxTour.i+1).forEach(q=>{ N.add(nn(q.place)); (q.mv||[]).forEach(m=>{ N.add(nn(m[0])); if(m[3]) N.add(nn(m[3])); }); }); for(const p of PL) if(N.has(nn(p.n))) uxTNs.add(p.n); return uxTNs; }catch(e){ return new Set(); } }
+var uxFtit=new Set();
 function uxForced(){ try{ let t=""; if(curEvent) t+=curEvent.t+" "+curEvent.x; if(uxTour){ const q=TOURS[uxTour.ti].steps[uxTour.i]; t+=" "+q.t+" "+q.x; }
   if(t===uxFtxt) return uxFset; uxFtxt=t; uxFset=new Set(); if(!t) return uxFset; const T=" "+norm(t).o.replace(/[^a-z0-9]+/g," ")+" ";
-  for(const p of PL){ const n=norm(p.n.split(/\s*[\/(]/)[0]).o.replace(/[^a-z0-9]+/g," ").trim(); if(n.length>2&&T.includes(" "+n+" ")) uxFset.add(p.n); }
+  /* uxFtit : lieux nommés dans le titre de l'événement, prioritaires quand deux lieux cités se chevauchent */
+  const TT=" "+norm(curEvent?curEvent.t:"").o.replace(/[^a-z0-9]+/g," ")+" "; uxFtit=new Set();
+  for(const p of PL){ const n=norm(p.n.split(/\s*[\/(]/)[0]).o.replace(/[^a-z0-9]+/g," ").trim(); if(n.length>2&&T.includes(" "+n+" ")){ uxFset.add(p.n); if(TT.includes(" "+n+" ")) uxFtit.add(p.n); } }
   return uxFset; }catch(e){ return new Set(); } }
 setInterval(()=>{ if(uxTour&&Math.abs(k-trK)>.01*k) uxTourDraw(); const sig=[...uxForced()].join("|")+"#"+(uxTour?uxTour.ti+"_"+uxTour.i+(uxTour.all?"a":""):""); if(sig!==uxFdrawn){ uxFdrawn=sig; if(!trans) drawOverlays(); } },400);
 /* ===== suivi : la vue s'adapte au territoire suivi ===== */
@@ -8311,6 +8365,8 @@ function setMode(m){
   const fm=document.querySelector('input[name="fillmode"]:checked'); if(modeReady&&fm&&(fm.value==="rel"||fm.value==="lang")){ const p=document.querySelector('input[name="fillmode"][value="pol"]'); p.checked=true; if(p.onchange) p.onchange(); }
   $("#optProd").checked=false; if(cmp) uxCmpClose(); CHG.hidden=true; chgG.innerHTML=""; THP.hidden=true;
   toastG.querySelectorAll(".toast").forEach(t=>{ if(!(t.dataset.k||"").startsWith("era")) t.remove(); }); }
+ /* pendant l'introduction « Avant l'an 1000 », le panneau et la carte restent ceux du film : la carte principale est redessinée à sa fin */
+ if(modeReady&&document.body.classList.contains("intro")){ drawTicks(); return; }
  if(modeReady){ drawTicks(); drawOverlays(true); renderNow(); if(!card.hidden&&curEvent) placeCard(card,curEvent); }
 }
 MSW.addEventListener("click",e=>{ const b=e.target.closest("button[data-mode]"); if(b&&b.dataset.mode!==MODE) setMode(b.dataset.mode); });
@@ -8689,10 +8745,11 @@ toastG.addEventListener("click",e=>{ const t=e.target.closest('.toast[data-k^="e
   addEventListener("resize",()=>requestAnimationFrame(loge)); }
 /* ---------- fondu au bord du cadre géographique (décision du 30/11/2026) ----------
    Sur écran large, la carte s'arrêtait net au bord du cadre : quatre bandes en dégradé, de la couleur de la mer vers la transparence,
-   posées sous les noms, fondent les terres dans le fond de la page. */
+   posées sous les noms, fondent les terres dans le fond de la page.
+   3/12/2026 : bande réduite de moitié (7 % → 3,5 %) et plus transparente, les pays des bords paraissaient flous. */
 { const g=document.createElementNS(NS,"g"); g.id="m2fade"; g.setAttribute("pointer-events","none"); g.setAttribute("aria-hidden","true");
-  const W=GEO.W, H=GEO.H, b=Math.round(Math.min(W,H)*.07), st=(o)=>`<stop offset="${o[0]}" style="stop-color:var(--sea);stop-opacity:${o[1]}"/>`;
-  const gr=(id,x1,y1,x2,y2)=>`<linearGradient id="${id}" x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}">${st([0,1])}${st([.35,.75])}${st([1,0])}</linearGradient>`;
+  const W=GEO.W, H=GEO.H, b=Math.round(Math.min(W,H)*.035), st=(o)=>`<stop offset="${o[0]}" style="stop-color:var(--sea);stop-opacity:${o[1]}"/>`;
+  const gr=(id,x1,y1,x2,y2)=>`<linearGradient id="${id}" x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}">${st([0,1])}${st([.4,.45])}${st([1,0])}</linearGradient>`;
   g.innerHTML=`<defs>${gr("m2fl",0,0,1,0)}${gr("m2fr",1,0,0,0)}${gr("m2ft",0,0,0,1)}${gr("m2fb",0,1,0,0)}</defs>`+
    `<rect x="-2" y="-2" width="${b+2}" height="${H+4}" fill="url(#m2fl)"/><rect x="${W-b}" y="-2" width="${b+2}" height="${H+4}" fill="url(#m2fr)"/>`+
    `<rect x="-2" y="-2" width="${W+4}" height="${b+2}" fill="url(#m2ft)"/><rect x="-2" y="${H-b}" width="${W+4}" height="${b+2}" fill="url(#m2fb)"/>`+
@@ -8729,7 +8786,15 @@ function eraFit(){ const yb=$("#yearbig"), sm=yb&&yb.querySelector("small"); if(
  for(const e of [r,m]) if(e&&e.offsetParent){ const q=e.getBoundingClientRect(); if(q.left>cx&&q.bottom>a.top-4) { place=Math.min(place,q.left-cx-10); break; } }
  if(place<Infinity&&sm.getBoundingClientRect().width>2*place) sm.style.maxWidth=Math.max(80,Math.floor(2*place))+"px"; }
 { const sm=document.querySelector("#yearbig small"); if(sm) new MutationObserver(()=>requestAnimationFrame(eraFit)).observe(sm,{childList:true,subtree:true,characterData:true}); }
-function ybPlace(){ eraFit(); const yb=$("#yearbig"); if(!yb) return; yb.classList.remove("yb-cache"); if(!document.body.classList.contains("intro")) return;
+/* introduction : la date tient sur une ligne, réduite si besoin à l'espace libre entre le menu et la recherche (éléments à la même hauteur) ;
+   deux lignes seulement en dernier recours, sans couper « av. J.-C. » (relecture du 3 décembre 2026) */
+function ybFit(yb){ yb.style.fontSize=""; yb.style.whiteSpace=""; yb.style.maxWidth=""; if(!document.body.classList.contains("intro")) return;
+ const w=document.createTreeWalker(yb,NodeFilter.SHOW_TEXT); let n; while((n=w.nextNode())){ if(n.parentNode.closest("small")) continue; const t=n.nodeValue.replace(/J\.-C\./g,"J.\u2011C.").replace(/\b(av|apr)\. /g,"$1.\u00a0").replace(/ (–|-) /g,"\u00a0$1 "); if(t!==n.nodeValue) n.nodeValue=t; }
+ yb.style.whiteSpace="nowrap"; yb.style.maxWidth="none"; const a=yb.getBoundingClientRect(); if(!a.width) return; const cx=(a.left+a.right)/2; let place=(innerWidth/2)-12;
+ for(const e of [document.querySelector(".ak-brand"),document.querySelector("header.top .search"),document.querySelector(".modesw")]){ if(!e||!e.offsetParent) continue; const q=e.getBoundingClientRect(); if(q.bottom<=a.top||q.top>=a.bottom) continue; place=Math.min(place,q.right<cx?cx-q.right-14:q.left>cx?q.left-cx-14:place); }
+ const dispo=2*place, fs=parseFloat(getComputedStyle(yb).fontSize), lg=Math.max(...[...yb.childNodes].filter(c=>!(c.tagName==="SMALL")).map(c=>{ const r=document.createRange(); r.selectNodeContents(c); return r.getBoundingClientRect().width; }),1);
+ if(lg>dispo){ const nf=fs*dispo/lg; if(nf>=20) yb.style.fontSize=nf.toFixed(1)+"px"; else { yb.style.fontSize="20px"; yb.style.whiteSpace="normal"; yb.style.maxWidth=Math.floor(dispo)+"px"; } } }
+function ybPlace(){ eraFit(); const yb=$("#yearbig"); if(!yb) return; yb.classList.remove("yb-cache"); if(!document.body.classList.contains("intro")){ ybFit(yb); return; } ybFit(yb);
  requestAnimationFrame(()=>{ const a=yb.getBoundingClientRect(); if(!a.width) return;
   const touche=e=>{ if(!e||!e.offsetParent) return false; const q=e.getBoundingClientRect(); return !(q.right<=a.left||q.left>=a.right||q.bottom<=a.top||q.top>=a.bottom); };
   if(touche(document.querySelector(".ak-brand"))||touche(document.querySelector("header.top .search"))||touche(document.querySelector(".modesw"))) yb.classList.add("yb-cache"); }); }

@@ -23,7 +23,7 @@ const ARRIVALS=[
 [1644,"qing","war",[123.4,41.8,"depuis Moukden"],[116.4,39.9],"Les Mandchous prennent Pékin","e:Battle of Shanhai Pass"],
 [1757,"britain","war",[80.3,13.1,"depuis Madras"],[88.25,23.8],"Plassey : Clive conquiert le Bengale","e:Battle of Plassey"],
 [1819,"britain","sea",[98.3,5.4,"depuis Penang"],[103.85,1.29],"Raffles fonde Singapour","e:Stamford Raffles"],
-[1840,"britain","sea",[80,6,"depuis l'Inde"],[122.1,30.0],"Première guerre de l'opium","e:First Opium War"],
+[1839,"britain","sea",[80,6,"depuis l'Inde"],[122.1,30.0],"Première guerre de l'opium","e:First Opium War"],
 [1853,"usa","sea",[127.8,26.2,"depuis les îles Ryūkyū"],[139.72,35.25],"Perry à Uraga : ouverture du Japon","e:Perry Expedition"],
 [1858,"france","sea",[114.2,22.3,"depuis la Chine"],[108.22,16.07],"Les Français à Tourane (Da Nang)","e:Siege of Tourane"],
 [1860,"britain","war",[114.17,22.3,"depuis Hong Kong"],[117.2,39.1],"Deuxième guerre de l'opium : Tianjin","e:Second Opium War"],

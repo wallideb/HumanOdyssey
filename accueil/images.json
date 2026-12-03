@@ -89,5 +89,77 @@
   "credit": "Szilas",
   "lic": "Public domain",
   "alt": "Early Maori objects from Wairau Bar, Canterbury Museum, 2016-01-27"
- }
+ },
+ "Les premiers outils de pierre": {
+  "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Canto_tallado_2-Guelmim-Es_Semara.jpg?width=960",
+  "page": "https://commons.wikimedia.org/wiki/File:Canto_tallado_2-Guelmim-Es_Semara.jpg",
+  "credit": "José-Manuel Benito Álvarez (España) —> Locutus Borg",
+  "lic": "Public domain",
+  "alt": "Canto tallado 2-Guelmim-Es Semara"
+ },
+ "La maîtrise du feu": {
+  "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Font-de-Gaume.jpg?width=960",
+  "page": "https://commons.wikimedia.org/wiki/File:Font-de-Gaume.jpg",
+  "credit": "Charles Robert Knight",
+  "lic": "Public domain",
+  "alt": "Font-de-Gaume"
+ },
+ "Des signes et des parures": {
+  "src": "https://commons.wikimedia.org/wiki/Special:FilePath/BBC-shell-beads.jpg?width=960",
+  "page": "https://commons.wikimedia.org/wiki/File:BBC-shell-beads.jpg",
+  "credit": "Chenshilwood at English Wikipedia",
+  "lic": "CC BY 2.5",
+  "alt": "BBC-shell-beads"
+ },
+ "Rencontres avec d'autres humains": {
+  "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Brno%2C_Neanderthal_Mother_%28detail_of_diorama%29.jpg?width=960",
+  "page": "https://commons.wikimedia.org/wiki/File:Brno,_Neanderthal_Mother_(detail_of_diorama).jpg",
+  "credit": "Jaroslav A. Polák from Brno, Czech Republic",
+  "lic": "CC0",
+  "alt": "Brno, Neanderthal Mother (detail of diorama)"
+ },
+ "Le chien, compagnon avant l'agriculture": {
+  "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Canis_variabilis_mandible.tif?width=960",
+  "page": "https://commons.wikimedia.org/wiki/File:Canis_variabilis_mandible.tif",
+  "credit": "Esther J. Lee , D. Andrew Merriwether, Alexei K. Kasparov, Pavel A. Nikolskiy, Marina V. Sotnikova, Elena Yu Pavlova, Vl",
+  "lic": "CC BY-SA 4.0",
+  "alt": "Canis variabilis mandible"
+ },
+ "L'agriculture": {
+  "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Asikli_Hoyuk_sarah_c_murray_6176.jpg?width=960",
+  "page": "https://commons.wikimedia.org/wiki/File:Asikli_Hoyuk_sarah_c_murray_6176.jpg",
+  "credit": "Sarah Murray from Palo Alto, CA",
+  "lic": "CC BY-SA 2.0",
+  "alt": "Asikli Hoyuk sarah c murray 6176"
+ },
+ "Le bétail": {
+  "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Copenhagen_Aurochse.jpg?width=960",
+  "page": "https://commons.wikimedia.org/wiki/File:Copenhagen_Aurochse.jpg",
+  "credit": "Marcus Sümnick from Rostock, Germany",
+  "lic": "CC BY-SA 2.0",
+  "alt": "Copenhagen Aurochse"
+ },
+ "Le chat, gardien des greniers": {
+  "src": "https://commons.wikimedia.org/wiki/Special:FilePath/African_Wild_Cat_%28Felis_lybica%29_%286549450873%29_%28cropped%29.jpg?width=960",
+  "page": "https://commons.wikimedia.org/wiki/File:African_Wild_Cat_(Felis_lybica)_(6549450873)_(cropped).jpg",
+  "credit": "Bernard DUPONT from FRANCE",
+  "lic": "CC BY-SA 2.0",
+  "alt": "African Wild Cat (Felis lybica) (6549450873) (cropped)"
+ },
+ "Le cheval, domestiqué deux fois": [
+  {
+   "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Przewalskis_horse_02.jpg?width=960",
+   "page": "https://commons.wikimedia.org/wiki/File:Przewalskis_horse_02.jpg",
+   "credit": "Claudia Feh",
+   "lic": "CC BY-SA 4.0",
+   "alt": "Cheval de Przewalski réintroduit en Mongolie"
+  },
+  {
+   "src": "https://commons.wikimedia.org/wiki/Special:FilePath/%C3%84gyptischer_Maler_um_1355_v._Chr._001.jpg?width=960",
+   "page": "https://commons.wikimedia.org/wiki/File:%C3%84gyptischer_Maler_um_1355_v._Chr._001.jpg",
+   "credit": "Peintre égyptien, vers 1355 av. J.-C. (coffre de Toutânkhamon)",
+   "lic": "Domaine public",
+   "alt": "Toutânkhamon sur son char tiré par deux chevaux"
+  }
+ ]
 }

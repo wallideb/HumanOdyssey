@@ -67,8 +67,9 @@ html,body{margin:0;height:100%;background:#05070d;overflow:hidden}
 /* carton d'étape */
 .ac-carton{position:absolute;z-index:7;right:max(28px,env(safe-area-inset-right,0px));top:50%;transform:translateY(-50%);width:400px;max-height:calc(100% - 210px)}
 .ac-carton .ak-card__body{overflow-y:auto;user-select:text}
-.ac-carton{display:flex;flex-direction:column}.ac-img img{aspect-ratio:16/9;object-fit:contain;background:#05070d}.ac-img figcaption{padding:5px 18px 0}
-@media (max-height:760px){.ac-img img{aspect-ratio:21/9}}
+.ac-carton{display:flex;flex-direction:column}.ac-img__row{display:flex;gap:2px}.ac-img__row img{flex:1 1 0;min-width:0}.ac-img img{aspect-ratio:16/9;object-fit:contain;background:#05070d}.ac-img figcaption{padding:5px 18px 0}
+.ac-img--2 img{object-fit:cover;aspect-ratio:4/3}
+@media (max-height:760px){.ac-img img{aspect-ratio:21/9}.ac-img--2 img{aspect-ratio:16/10}}
 @media (max-width:700px){.ac-img img{aspect-ratio:auto;height:96px;object-fit:cover}.ac-img figcaption{padding:3px 14px 0;font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}}
 .ac-carton .ak-card__date{justify-content:flex-start}
 .ac-carton .ak-sources{margin-top:2px}
@@ -437,9 +438,13 @@ function afficher(i){
 }
 /* image de l'étape (Wikimedia Commons, choisie par l'utilisateur : refonte/images/choix.json → accueil/images.json), en tête du carton ;
    si elle ne charge pas, le bloc disparaît */
-function imageEtape(st){ const art=$("#carton"), old=art.querySelector("figure.ak-card__img"); if(old) old.remove(); const im=IMAGES_ETAPES[st.t]; if(!im||!im.src) return;
- const f=document.createElement("figure"), img=document.createElement("img"); f.className="ak-card__img ac-img"; img.alt=im.alt||""; img.decoding="async"; img.onerror=()=>f.remove(); img.src=im.src; f.appendChild(img);
- const fc=document.createElement("figcaption"), a=document.createElement("a"); a.href=im.page; a.target="_blank"; a.rel="noopener"; a.textContent=im.credit||"Wikimedia Commons"; fc.append(a,", "+(im.lic||"")); f.appendChild(fc); art.prepend(f); }
+/* une étape peut avoir deux images (liste) : affichées côte à côte, chacune avec son crédit */
+function imageEtape(st){ const art=$("#carton"), old=art.querySelector("figure.ak-card__img"); if(old) old.remove(); const L=[].concat(IMAGES_ETAPES[st.t]||[]).filter(im=>im&&im.src); if(!L.length) return;
+ const f=document.createElement("figure"); f.className="ak-card__img ac-img"+(L.length>1?" ac-img--2":""); const row=document.createElement("div"); row.className="ac-img__row"; f.appendChild(row);
+ const fc=document.createElement("figcaption");
+ L.forEach((im,i)=>{ const img=document.createElement("img"); img.alt=im.alt||""; img.decoding="async"; img.onerror=()=>{ img.remove(); if(!row.querySelector("img")) f.remove(); }; img.src=im.src; row.appendChild(img);
+  const a=document.createElement("a"); a.href=im.page; a.target="_blank"; a.rel="noopener"; a.textContent=im.credit||"Wikimedia Commons"; if(i) fc.append(" · "); fc.append(a,", "+(im.lic||"")); });
+ f.appendChild(fc); art.prepend(f); }
 function carton(i){ const st=STEPS[i]; imageEtape(st);
  hDate.textContent=st.d;
  cNum.innerHTML="Étape "+(i+1)+" / "+N+'<span class="ak-sr"> : '+esc(st.d)+"</span>";

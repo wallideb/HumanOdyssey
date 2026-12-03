@@ -47,7 +47,7 @@ Object.assign(DETAIL,{
 [1991,1991,"i","Indépendance et accords de Belovej","Le 25 août 1991, la Biélorussie devient indépendante. Le 8 décembre 1991, les dirigeants russe, ukrainien et biélorusse se réunissent dans la forêt de Białowieża et déclarent l'URSS dissoute.",23.85,52.70,0,["Belarus","https://en.wikipedia.org/wiki/Belarus"]],
 [1994,1994,"p","Élection d'Alexandre Loukachenko","Alexandre Loukachenko est élu premier président de Biélorussie, au terme d'un scrutin en deux tours les 24 juin et 10 juillet 1994.",27.56,53.90,0,["Belarus","https://en.wikipedia.org/wiki/Belarus"]],
 [1996,1996,"p","Référendum de 1996","Un référendum controversé de 1996 prolonge le mandat présidentiel de cinq à sept ans.",27.56,53.90,0,["Belarus","https://en.wikipedia.org/wiki/Belarus"]],
-[2020,2021,"p","Manifestations de 2020–2021","",27.56,53.90,0,["Histoire de la Biélorussie","https://fr.wikipedia.org/wiki/Histoire_de_la_Biélorussie"]]
+[2020,2021,"p","Manifestations de 2020–2021","Après l'élection présidentielle du 9 août 2020, qui proclame Alexandre Loukachenko réélu, des manifestations massives contestent le résultat ; elles sont réprimées et des milliers de personnes sont arrêtées.",27.56,53.90,0,["Histoire de la Biélorussie","https://fr.wikipedia.org/wiki/Histoire_de_la_Biélorussie"]]
 ]},
 "Moldova":{lks:["moldavia","wallachia","romania","russia","ussr"],w:"Histoire de la Moldavie",ev:[
 [1359,0,"f","Principauté de Moldavie","En 1359, Bogdan Ier prend le contrôle de la Moldavie. La date de fondation varie selon les sources (1346 pour la marche moldave).",26.25,47.66,0,["Principality of Moldavia","https://en.wikipedia.org/wiki/Principality_of_Moldavia"]],

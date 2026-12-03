@@ -17,7 +17,7 @@ add("Caribbean hunter-gatherers","Ortoiroïdes des Antilles : chasseurs-cueilleu
 add("Chavin","Culture et centre cérémoniel d'Ancash (vers 900–250 av. J.-C.), premier style artistique largement diffusé des Andes ; Chavín de Huántar est inscrit à l'UNESCO depuis 1985.");
 add("Moche","Culture de la côte nord du Pérou (vers 100–800 apr. J.-C. selon une synthèse), irrigation, huacas d'adobe, tombes de Sipán et poterie à scènes peintes ; unité politique débattue.");
 add("Nazca","Culture de la côte sud du Pérou (vers 100 av. J.-C.–800 apr. J.-C.) : centre cérémoniel de Cahuachi, lignes du désert, puquios et poterie polychrome.");
-add("Tiahuanaco Empire","Tiwanaku : État du sud du lac Titicaca, actif d'environ 600 à 1000, avec champs surélevés et colonies comme Moquegua ; effondrement vers 1000.");
+add("Tiahuanaco Empire","Tiwanaku : État du sud du lac Titicaca (site fondé vers 110), important d'environ 375 à 1000, avec champs surélevés et colonies comme Moquegua ; effondrement vers 1000.");
 add("Huari Empire","Empire wari : État né vers 600 dans le bassin d'Ayacucho, de capitale Huari, étendu sur une grande partie du Pérou, fin vers 1100.");
 add("Tupis","Locuteurs tupi-guarani, d'abord installés en Amazonie : migration vers le sud depuis environ 950 av. J.-C., occupation du littoral du sud-est brésilien à partir d'environ 950 apr. J.-C. ; chronologie débattue.");
 add("Chimú Empire","Chimor : royaume de la côte nord du Pérou, de capitale Chan Chan, héritier des Moche, apparu vers 900 (plus tard selon d'autres synthèses) ; soumis par les Incas dans les années 1470.");

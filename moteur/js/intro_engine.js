@@ -32,8 +32,8 @@ function drawIntroMap(S,prevSnap){
  const fix=ifixS(S);
  for(const f of [...feats].sort((a,b)=>(S.hl.includes(b.n)-S.hl.includes(a.n))||b.a-a.a)){ let n=f.n in fix?fix[f.n]:iname(f.n,S.snap); if(!n||f.a<45000) continue; const ppl=PEOPLES.includes(f.n);
   const fs=(S.hl.includes(f.n)?12.5:10.5)*iu, w=n.length*fs*.56, [x,y]=f.c; let b=null;
-  for(const dy of [0,14*iu,-14*iu,28*iu]){ const c={x0:x-w/2,x1:x+w/2,y0:y+dy-fs,y1:y+dy+3}; if(!hit(c)){ b=c; b.y=y+dy; break; } } if(!b) continue; boxes.push(b);
-  t+=`<text class="ilbl${ppl?" ppl":""}${S.hl.includes(f.n)?" on":""}" x="${x}" y="${b.y}" style="font-size:${fs}px">${n}</text>`; }
+  for(const [dx,dy] of [[0,0],[0,14*iu],[0,-14*iu],[0,28*iu],[0,-28*iu],[w*.6,0],[-w*.6,0],[w*.6,14*iu],[-w*.6,14*iu],[w*.6,-14*iu],[-w*.6,-14*iu]]){ const c={x0:x+dx-w/2,x1:x+dx+w/2,y0:y+dy-fs,y1:y+dy+3}; if(!hit(c)){ b=c; b.y=y+dy; b.x=x+dx; break; } } if(!b) continue; boxes.push(b);
+  t+=`<text class="ilbl${ppl?" ppl":""}${S.hl.includes(f.n)?" on":""}" x="${b.x}" y="${b.y}" style="font-size:${fs}px">${n}</text>`; }
  introTop.innerHTML=t;
 }
 function introCard(){

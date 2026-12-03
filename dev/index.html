@@ -347,8 +347,9 @@ html,body{margin:0;height:100%;background:#05070d;overflow:hidden}
 /* carton d'étape */
 .ac-carton{position:absolute;z-index:7;right:max(28px,env(safe-area-inset-right,0px));top:50%;transform:translateY(-50%);width:400px;max-height:calc(100% - 210px)}
 .ac-carton .ak-card__body{overflow-y:auto;user-select:text}
-.ac-carton{display:flex;flex-direction:column}.ac-img img{aspect-ratio:16/9;object-fit:contain;background:#05070d}.ac-img figcaption{padding:5px 18px 0}
-@media (max-height:760px){.ac-img img{aspect-ratio:21/9}}
+.ac-carton{display:flex;flex-direction:column}.ac-img__row{display:flex;gap:2px}.ac-img__row img{flex:1 1 0;min-width:0}.ac-img img{aspect-ratio:16/9;object-fit:contain;background:#05070d}.ac-img figcaption{padding:5px 18px 0}
+.ac-img--2 img{object-fit:cover;aspect-ratio:4/3}
+@media (max-height:760px){.ac-img img{aspect-ratio:21/9}.ac-img--2 img{aspect-ratio:16/10}}
 @media (max-width:700px){.ac-img img{aspect-ratio:auto;height:96px;object-fit:cover}.ac-img figcaption{padding:3px 14px 0;font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}}
 .ac-carton .ak-card__date{justify-content:flex-start}
 .ac-carton .ak-sources{margin-top:2px}
@@ -1553,17 +1554,17 @@ function contOf(lo,la){
 
 /* Voyage : apparition de l'humain puis peuplement des continents (dates profondes en « il y a … ans ») */
 const STEPS=[
- {t:"Les premiers outils de pierre",d:"il y a ≈ 3,3 millions d'années",view:[36,5],k:"early",m:[{at:[35.751,3.874],l:"Lomekwi · ≈ 3,3 millions d'années"}],
+ {t:"Les premiers outils de pierre",d:"il y a ≈ 3,3 millions d'années",view:[36,5],k:"early",m:[{at:[35.751,3.874],l:"Lomekwi · ≈ 3,3 millions d'années"},{at:[39.233,12.233],l:"Gona · 2,6 millions d'années"}],
   x:"Sur la rive ouest du lac Turkana (Kenya), le site de Lomekwi a livré des outils de pierre taillée vieux de 3,3 millions d'années : 700 000 ans de plus que ceux de Gona (2,6 millions d'années), et davantage que le plus ancien fossile connu du genre Homo, présenté à l'étape suivante.",s:[["Lomekwi",E+"Lomekwi"]]},
  {t:"Les premiers humains",d:"il y a ≈ 2,8 millions d'années",view:[38,8],k:"early",m:[{at:[40.9,11.3],l:"Ledi-Geraru"}],
   x:"Le plus ancien fossile connu du genre Homo, la mâchoire LD 350-1, a été trouvé dans l'Afar (Éthiopie). Il est daté de 2,75 à 2,8 millions d'années.",s:[["LD 350-1",E+"LD_350-1"]]},
  {t:"Avant nous, d'autres humains quittent l'Afrique",d:"1,85 – 1,77 million d'années",view:[40,25],k:"early",r:[{p:[[40.9,11.3],[38,22],[44.3,41.3]],k:"early",d:"≈ 1,8 Ma"}],m:[{at:[44.3,41.3],l:"Dmanisi"}],
   x:"Bien avant Homo sapiens, des humains anciens atteignent le Caucase : les fossiles et outils de Dmanisi (Géorgie) ont entre 1,85 et 1,77 million d'années.",s:[["Hominidés de Dmanisi",E+"Dmanisi_hominins"]]},
- {t:"La maîtrise du feu",d:"il y a 1,8 – 1 million d'années",view:[24,-20],k:"early",m:[{at:[23.554,-27.845],l:"Wonderwerk"}],
+ {t:"La maîtrise du feu",d:"il y a 1,8 – 1 million d'années",view:[24,-20],k:"early",m:[{at:[23.554,-27.845],l:"Wonderwerk"},{at:[35.628,33.010],l:"Pont des Filles-de-Jacob · ≈ 780 000 ans"}],
   x:"Dans la grotte de Wonderwerk (Afrique du Sud), des traces de feu entretenu par des humains sont datées d'entre 1 et 1,8 million d'années selon les études. Les indices deviennent nombreux et convaincants il y a 400 000 à 300 000 ans. Le feu sert notamment à cuire les aliments : au pont des Filles-de-Jacob (Golan), des dents de poisson chauffées sont datées d'environ 780 000 ans.",s:[["Maîtrise du feu",E+"Control_of_fire_by_early_humans"],["Grotte de Wonderwerk",E+"Wonderwerk_Cave"]]},
  {t:"Homo sapiens, une espèce née en Afrique",d:"il y a ≈ 315 000 ans",view:[12,15],k:"main",m:[{at:[-8.87,31.85],l:"Jebel Irhoud · ≈ 315 000 ans"},{at:[35.95,5.4],l:"Omo Kibish · ≥ 233 000 ans"}],
   x:"Les plus anciens fossiles d'Homo sapiens connus viennent de Jebel Irhoud (Maroc), datés d'environ 315 000 ans, et d'Omo Kibish (Éthiopie), au moins 233 000 ans. Notre espèce émerge à l'échelle du continent africain.",s:[["Jebel Irhoud",E+"Jebel_Irhoud"],["Restes d'Omo",E+"Omo_remains"]]},
- {t:"Premières sorties vers le Levant",d:"il y a ≈ 100 000 – 90 000 ans",view:[36,20],k:"early",r:[{p:[[35.95,5.4],[33,16],[32.5,26],[35.3,32.7]],k:"early",d:"≈ 100 000 ans"}],m:[{at:[35.3,32.7],l:"Qafzeh · ≈ 120 000 – 90 000 ans"}],
+ {t:"Premières sorties vers le Levant",d:"il y a ≈ 100 000 – 90 000 ans",view:[36,20],k:"early",r:[{p:[[35.95,5.4],[33,16],[32.5,26],[35.3,32.7]],k:"early",d:"≈ 100 000 ans"}],m:[{at:[35.3,32.7],l:"Qafzeh, Skhul et Misliya (Israël)"}],
   x:"Des Homo sapiens atteignent le Levant tôt : les fossiles de Qafzeh et Skhul (Israël) ont environ 80 000 à 120 000 ans, et la mâchoire de Misliya 177 000 à 194 000 ans. Ils ont ensuite été remplacés dans la région par les Néandertaliens.",s:[["Hominidés de Skhul et Qafzeh",E+"Skhul_and_Qafzeh_hominins"],["Origine africaine récente",E+"Recent_African_origin_of_modern_humans"]]},
  {t:"Des signes et des parures",d:"il y a ≈ 100 000 – 70 000 ans",view:[22,-30],k:"main",m:[{at:[21.223,-34.414],l:"Blombos · ≈ 73 000 ans"}],
   x:"Le langage ne laisse pas de traces directes, mais certains objets montrent une pensée symbolique. Dans la grotte de Blombos (Afrique du Sud), occupée il y a 100 000 à 70 000 ans, des lignes ont été tracées au crayon d'ocre il y a environ 73 000 ans, et plus de 70 perles de coquillage ont été trouvées dans les mêmes niveaux. De telles parures y apparaissent au moins 30 000 ans avant leur premier usage en Europe.",s:[["Grotte de Blombos",E+"Blombos_Cave"]]},
@@ -1579,7 +1580,7 @@ const STEPS=[
   x:"L'homme de Tianyuan, découvert près de Pékin, est daté par le radiocarbone de 42 000 à 39 000 ans.",s:[["Homme de Tianyuan",E+"Tianyuan_man"]]},
  {t:"Au-delà du cercle arctique",d:"il y a ≈ 32 000 ans",view:[125,58],k:"main",r:[{p:[[115.9,39.6],[122,52],[135.4,70.7]],k:"main",d:"≈ 32 000 ans"}],m:[{at:[135.4,70.7],l:"Yana · ≈ 32 000 ans"}],
   x:"Le site de Yana, en Sibérie arctique, montre que des chasseurs vivent dans le Grand Nord il y a environ 32 000 ans (27 000 ans radiocarbone).",s:[["Site de Yana",E+"Yana_Rhinoceros_Horn_Site"]]},
- {t:"Le chien, compagnon avant l'agriculture",d:"il y a ≈ 30 000 – 15 000 ans",view:[95,55],k:"main",
+ {t:"Le chien, compagnon avant l'agriculture",d:"il y a ≈ 30 000 – 15 000 ans",view:[70,50],k:"main",m:[{at:[2,47],l:"Europe de l'Ouest (région)"},{at:[65,45],l:"Asie centrale (région)"},{at:[110,35],l:"Asie de l'Est (région)"},{at:[100,62],l:"Sibérie (région)"}],
   x:"Le chien descend du loup. Sa domestication commence il y a environ 30 000 à 15 000 ans, bien avant celle des plantes et des autres animaux. Le lieu reste débattu (Asie centrale, Asie de l'Est, Europe de l'Ouest) ; une revue de 2021 la situe en Sibérie, il y a 26 000 à 19 700 ans.",s:[["Domestication du chien",E+"Domestication_of_the_dog"]]},
  {t:"Par la Béringie, vers les Amériques",d:"il y a 23 000 – 21 000 ans",view:[-150,52],k:"main",r:[{p:[[135.4,70.7],[170,66],[-168,65.5],[-150,61],[-130,52],[-112,40],[-106.3,32.8]],k:"main",d:"23 000 – 21 000 ans"}],m:[{at:[-106.3,32.8],l:"White Sands"}],
   x:"Par la Béringie, qui reliait alors l'Asie et l'Amérique, des humains gagnent le continent américain. Les empreintes de pas de White Sands (Nouveau-Mexique) sont datées de 21 000 à 23 000 ans.",s:[["Empreintes de White Sands",E+"White_Sands_footprints"],["Peuplement des Amériques",E+"Settlement_of_the_Americas"]]},
@@ -1587,11 +1588,11 @@ const STEPS=[
   x:"Le site de Monte Verde (Chili), longtemps daté d'environ 14 500 ans, a fait admettre une présence humaine avant Clovis ; sa datation est contestée depuis 2026, mais d'autres sites, comme White Sands, soutiennent un peuplement pré-Clovis.",s:[["Monte Verde",E+"Monte_Verde"]]},
  {t:"L'agriculture",d:"à partir du IXe millénaire av. J.-C.",view:[42,32],k:"main",m:[{at:[40,35],l:"Croissant fertile (région)"}],
   x:"Au Proche-Orient, dans le Croissant fertile, des humains commencent à cultiver des plantes et à vivre en villages permanents, à partir du IXe millénaire av. J.-C. ; la transition s'étale sur près de 4 000 ans. L'agriculture naît aussi, séparément, dans au moins sept ou huit autres régions du monde et à des époques différentes : peut-être dès 10 000 av. J.-C. en Mélanésie, vers 2 500 av. J.-C. en Afrique subsaharienne. Avec elle viennent les villages, puis les premières villes, où commence le film « Le monde antique ».",s:[["Révolution néolithique","https://fr.wikipedia.org/wiki/R%C3%A9volution_n%C3%A9olithique"]]},
- {t:"Le bétail",d:"il y a ≈ 10 500 ans",view:[45,33],k:"main",m:[{at:[33,39],l:"Anatolie centrale (région)"},{at:[67.617,29.383],l:"Mehrgarh"}],
+ {t:"Le bétail",d:"il y a ≈ 10 500 ans",view:[45,33],k:"main",m:[{at:[33,39],l:"Anatolie centrale (région)"},{at:[36,33.5],l:"Levant"},{at:[48,36],l:"Ouest de l'Iran"},{at:[67.617,29.383],l:"Mehrgarh"}],
   x:"Il y a environ 10 500 ans, des aurochs sauvages sont domestiqués en Anatolie centrale, au Levant et dans l'ouest de l'Iran : ce sont les ancêtres des bovins taurins. Une autre domestication, à Mehrgarh (nord-ouest du Pakistan), il y a 7 000 à 6 000 ans, donne le zébu.",s:[["Bovins",E+"Cattle"],["Zébu",E+"Zebu"],["Mehrgarh",E+"Mehrgarh"]]},
  {t:"Le chat, gardien des greniers",d:"il y a ≈ 9 500 ans",view:[34,34],k:"main",m:[{at:[33.11,34.675],l:"Shillourokambos (Chypre)"}],
   x:"Le chat domestique descend du chat sauvage d'Afrique, au Proche-Orient. Le stockage du grain attire les souris et les rats, qui attirent les chats. À Shillourokambos, près de Limassol (Chypre), une tombe néolithique vieille d'environ 9 500 ans réunit un humain et un chat, sans doute apprivoisé plutôt que domestiqué.",s:[["Histoire du chat","https://fr.wikipedia.org/wiki/Histoire_du_chat"],["Shillourokambos",E+"Shillourokambos"]]},
- {t:"Le cheval, domestiqué deux fois",d:"vers 3500 et vers 2200 av. J.-C.",view:[60,48],k:"main",m:[{at:[67.645,53.303],l:"Botai"}],
+ {t:"Le cheval, domestiqué deux fois",d:"vers 3500 et vers 2200 av. J.-C.",view:[60,48],k:"main",m:[{at:[67.645,53.303],l:"Botai · vers 3500 av. J.-C."},{at:[44.04,48.57],l:"Entre Don et basse Volga (région) · vers 2200 av. J.-C."}],
   x:"Le cheval a été domestiqué deux fois, de façon indépendante. Première domestication, vers 3500 av. J.-C., à Botai, au nord du Kazakhstan : des populations élèvent des chevaux pour leur viande et leur lait ; la génétique montre que cette lignée n'a pas donné nos chevaux domestiques, mais qu'elle est liée aux chevaux de Przewalski. Seconde domestication, vers 2200 av. J.-C., entre le Don et la basse Volga : une nouvelle lignée (DOM2) apparaît et remplace rapidement les autres chevaux d'Eurasie ; c'est l'ancêtre des chevaux domestiques actuels. Le cheval sert au transport, aux travaux agricoles et à la guerre.",s:[["Domestication du cheval","https://fr.wikipedia.org/wiki/Domestication_du_cheval"],["INRAE : il y a 4 200 ans, la domestication du cheval","https://www.inrae.fr/actualites/il-y-4200-ans-domestication-du-cheval-vallee-du-don-accelere-lessor-civilisations-peuples-deurasie"],["Culture de Botai",E+"Botai_culture"]]},
  {t:"Les navigateurs du Pacifique",d:"1600 – 500 av. J.-C.",view:[162,-10],k:"main",r:[{p:[[150,-4],[160,-9],[167,-15.5],[178,-18]],k:"main",d:"1600 – 500 av. J.-C."}],m:[{at:[178,-18],l:"Fidji"}],
   x:"Les Austronésiens de la culture Lapita colonisent par la mer la Mélanésie insulaire entre 1600 et 500 av. J.-C., ouvrant la voie au peuplement de la Polynésie.",s:[["Culture Lapita",E+"Lapita_culture"]]},
@@ -1693,7 +1694,79 @@ const IMAGES_ETAPES={
   "credit": "Szilas",
   "lic": "Public domain",
   "alt": "Early Maori objects from Wairau Bar, Canterbury Museum, 2016-01-27"
- }
+ },
+ "Les premiers outils de pierre": {
+  "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Canto_tallado_2-Guelmim-Es_Semara.jpg?width=960",
+  "page": "https://commons.wikimedia.org/wiki/File:Canto_tallado_2-Guelmim-Es_Semara.jpg",
+  "credit": "José-Manuel Benito Álvarez (España) —> Locutus Borg",
+  "lic": "Public domain",
+  "alt": "Canto tallado 2-Guelmim-Es Semara"
+ },
+ "La maîtrise du feu": {
+  "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Font-de-Gaume.jpg?width=960",
+  "page": "https://commons.wikimedia.org/wiki/File:Font-de-Gaume.jpg",
+  "credit": "Charles Robert Knight",
+  "lic": "Public domain",
+  "alt": "Font-de-Gaume"
+ },
+ "Des signes et des parures": {
+  "src": "https://commons.wikimedia.org/wiki/Special:FilePath/BBC-shell-beads.jpg?width=960",
+  "page": "https://commons.wikimedia.org/wiki/File:BBC-shell-beads.jpg",
+  "credit": "Chenshilwood at English Wikipedia",
+  "lic": "CC BY 2.5",
+  "alt": "BBC-shell-beads"
+ },
+ "Rencontres avec d'autres humains": {
+  "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Brno%2C_Neanderthal_Mother_%28detail_of_diorama%29.jpg?width=960",
+  "page": "https://commons.wikimedia.org/wiki/File:Brno,_Neanderthal_Mother_(detail_of_diorama).jpg",
+  "credit": "Jaroslav A. Polák from Brno, Czech Republic",
+  "lic": "CC0",
+  "alt": "Brno, Neanderthal Mother (detail of diorama)"
+ },
+ "Le chien, compagnon avant l'agriculture": {
+  "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Canis_variabilis_mandible.tif?width=960",
+  "page": "https://commons.wikimedia.org/wiki/File:Canis_variabilis_mandible.tif",
+  "credit": "Esther J. Lee , D. Andrew Merriwether, Alexei K. Kasparov, Pavel A. Nikolskiy, Marina V. Sotnikova, Elena Yu Pavlova, Vl",
+  "lic": "CC BY-SA 4.0",
+  "alt": "Canis variabilis mandible"
+ },
+ "L'agriculture": {
+  "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Asikli_Hoyuk_sarah_c_murray_6176.jpg?width=960",
+  "page": "https://commons.wikimedia.org/wiki/File:Asikli_Hoyuk_sarah_c_murray_6176.jpg",
+  "credit": "Sarah Murray from Palo Alto, CA",
+  "lic": "CC BY-SA 2.0",
+  "alt": "Asikli Hoyuk sarah c murray 6176"
+ },
+ "Le bétail": {
+  "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Copenhagen_Aurochse.jpg?width=960",
+  "page": "https://commons.wikimedia.org/wiki/File:Copenhagen_Aurochse.jpg",
+  "credit": "Marcus Sümnick from Rostock, Germany",
+  "lic": "CC BY-SA 2.0",
+  "alt": "Copenhagen Aurochse"
+ },
+ "Le chat, gardien des greniers": {
+  "src": "https://commons.wikimedia.org/wiki/Special:FilePath/African_Wild_Cat_%28Felis_lybica%29_%286549450873%29_%28cropped%29.jpg?width=960",
+  "page": "https://commons.wikimedia.org/wiki/File:African_Wild_Cat_(Felis_lybica)_(6549450873)_(cropped).jpg",
+  "credit": "Bernard DUPONT from FRANCE",
+  "lic": "CC BY-SA 2.0",
+  "alt": "African Wild Cat (Felis lybica) (6549450873) (cropped)"
+ },
+ "Le cheval, domestiqué deux fois": [
+  {
+   "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Przewalskis_horse_02.jpg?width=960",
+   "page": "https://commons.wikimedia.org/wiki/File:Przewalskis_horse_02.jpg",
+   "credit": "Claudia Feh",
+   "lic": "CC BY-SA 4.0",
+   "alt": "Cheval de Przewalski réintroduit en Mongolie"
+  },
+  {
+   "src": "https://commons.wikimedia.org/wiki/Special:FilePath/%C3%84gyptischer_Maler_um_1355_v._Chr._001.jpg?width=960",
+   "page": "https://commons.wikimedia.org/wiki/File:%C3%84gyptischer_Maler_um_1355_v._Chr._001.jpg",
+   "credit": "Peintre égyptien, vers 1355 av. J.-C. (coffre de Toutânkhamon)",
+   "lic": "Domaine public",
+   "alt": "Toutânkhamon sur son char tiré par deux chevaux"
+  }
+ ]
 };
 
 /* Cartes du choix des explorations : ordre alphabétique (celui du menu de l'atlas) ; vue = [longitude, latitude, cadrage] de la vignette */
@@ -1760,6 +1833,18 @@ let shown=[], cur=-1, dernier=-1, tAnim=0, tLect=0, tChange=0, playing=false, li
 const visible=p=>d3.geoDistance(p,[cam.lon,cam.lat])<Math.PI/2-.02;
 function etiquette(cls,x,y,s,op){ const lim=tel||mode!=="film"?W-6:W-436, fin=x+s.length*7.4+10>lim&&x>s.length*7.4+30;
  return '<text class="'+cls+'"'+(fin?' text-anchor="end"':'')+' style="opacity:'+op.toFixed(2)+'" x="'+(fin?x-20:x).toFixed(1)+'" y="'+y.toFixed(1)+'">'+esc(s)+'</text>'; }
+// Étiquettes des lieux : à droite du point, sinon à gauche, au-dessus ou au-dessous, sans chevaucher les précédentes ni sortir de la carte.
+// Faute de place (téléphone), l'étiquette perd sa date (« · … ») puis sa précision entre parenthèses.
+function placer(p,s0,op,pris,points){ const lim=tel||mode!=="film"?W-6:W-436, cands=[[10,5,0],[-10,5,1],[10,-11,0],[10,21,0],[-10,-11,1],[-10,21,1],[10,-25,0],[10,35,0],[-10,-25,1],[-10,35,1]];
+ const s1=s0.split(" · ")[0], s2=s1.replace(/ \([^)]*\)$/,""), formes=[...new Set([s0,s1,s2])];
+ const boite=(c,s)=>{ const w=s.length*7.4+4, x0=c[2]?p[0]+c[0]-w:p[0]+c[0]; return [x0,p[1]+c[1]-12,x0+w,p[1]+c[1]+3]; }, dedans=r=>r[0]>=6&&r[2]<=lim,
+  inter=(r,q)=>Math.max(0,Math.min(r[2],q[2])-Math.max(r[0],q[0]))*Math.max(0,Math.min(r[3],q[3])-Math.max(r[1],q[1])),
+  gene=r=>pris.reduce((a,q)=>a+inter(r,q),0)+points.reduce((a,q)=>a+inter(r,[q[0]-7,q[1]-7,q[0]+7,q[1]+7]),0);
+ // Première position sans gêne (formes longues d'abord) ; à défaut, la moins gênante.
+ let c=null, s=s2, best=Infinity;
+ for(const f of formes){ for(const k of cands){ const r=boite(k,f); if(!dedans(r)) continue; const g=gene(r); if(g===0){ c=k; s=f; best=0; break; } if(g<best-1){ best=g; c=k; s=f; } } if(best===0) break; }
+ if(!c){ c=cands[0]; s=s2; } pris.push(boite(c,s));
+ return '<text class="lbl"'+(c[2]?' text-anchor="end"':'')+' style="opacity:'+op.toFixed(2)+'" x="'+(p[0]+c[0]).toFixed(1)+'" y="'+(p[1]+c[1]).toFixed(1)+'">'+esc(s)+'</text>'; }
 function tracer(){
  let h="", hm="", ht="", hh=""; const film=mode==="film";
  for(const o of shown){ const n=Math.max(2,Math.round(o.smp.length*o.t)), seg=n>=o.smp.length?o.smp:o.smp.slice(0,n);
@@ -1772,9 +1857,10 @@ function tracer(){
    h+='<path class="ah '+o.r.k+'" d="M'+(a[0]+ux*3).toFixed(1)+','+(a[1]+uy*3).toFixed(1)+'L'+(a[0]-ux*s-uy*s*.55).toFixed(1)+','+(a[1]-uy*s+ux*s*.55).toFixed(1)+'L'+(a[0]-ux*s+uy*s*.55).toFixed(1)+','+(a[1]-uy*s-ux*s*.55).toFixed(1)+'Z"/>'; }
   if(o.t>.55&&o.r.d){ const mid=o.smp[Math.floor(o.smp.length*.5)]; if(visible(mid)){ const p=proj(mid); ht+=etiquette("dlb "+o.r.k,p[0]+10,p[1]-10,o.r.d,Math.min(1,(o.t-.55)/.2)); } } }
  const st=film?STEPS[cur]:null;
+ const pris=[], points=st&&st.m?st.m.filter(m=>visible(m.at)).map(m=>proj(m.at)):[];
  if(st&&st.m) for(const m of st.m){ if(!visible(m.at)) continue; const p=proj(m.at), op=RM?1:clamp((tAnim-(st.r?1700:400))/500,0,1);
   hm+='<g class="mk"><circle class="pulse" cx="'+p[0].toFixed(1)+'" cy="'+p[1].toFixed(1)+'" r="5"/><circle class="dot" cx="'+p[0].toFixed(1)+'" cy="'+p[1].toFixed(1)+'" r="5"/></g>';
-  if(op>0) ht+=etiquette("lbl",p[0]+10,p[1]+5,m.l,op); }
+  if(op>0) ht+=placer(p,m.l,op,pris,points.filter(q=>q!==null&&(q[0]!==p[0]||q[1]!==p[1]))); }
  if(hoverK&&mode==="explorer"&&hoverLL&&visible(hoverLL)){ const p=proj(hoverLL);
   hh='<text class="hov" x="'+p[0].toFixed(1)+'" y="'+(p[1]-14).toFixed(1)+'">'+esc(CONT[hoverK].n)+'</text><text class="hov2" x="'+p[0].toFixed(1)+'" y="'+(p[1]+6).toFixed(1)+'">'+(ATLAS_LINKS[hoverK]?"CLIQUER POUR OUVRIR":"PAS DE CARTE")+'</text>'; }
  gR.innerHTML=h; gM.innerHTML=hm; gT.innerHTML=ht; gH.innerHTML=hh;
@@ -1801,9 +1887,13 @@ function afficher(i){
 }
 /* image de l'étape (Wikimedia Commons, choisie par l'utilisateur : refonte/images/choix.json → accueil/images.json), en tête du carton ;
    si elle ne charge pas, le bloc disparaît */
-function imageEtape(st){ const art=$("#carton"), old=art.querySelector("figure.ak-card__img"); if(old) old.remove(); const im=IMAGES_ETAPES[st.t]; if(!im||!im.src) return;
- const f=document.createElement("figure"), img=document.createElement("img"); f.className="ak-card__img ac-img"; img.alt=im.alt||""; img.decoding="async"; img.onerror=()=>f.remove(); img.src=im.src; f.appendChild(img);
- const fc=document.createElement("figcaption"), a=document.createElement("a"); a.href=im.page; a.target="_blank"; a.rel="noopener"; a.textContent=im.credit||"Wikimedia Commons"; fc.append(a,", "+(im.lic||"")); f.appendChild(fc); art.prepend(f); }
+/* une étape peut avoir deux images (liste) : affichées côte à côte, chacune avec son crédit */
+function imageEtape(st){ const art=$("#carton"), old=art.querySelector("figure.ak-card__img"); if(old) old.remove(); const L=[].concat(IMAGES_ETAPES[st.t]||[]).filter(im=>im&&im.src); if(!L.length) return;
+ const f=document.createElement("figure"); f.className="ak-card__img ac-img"+(L.length>1?" ac-img--2":""); const row=document.createElement("div"); row.className="ac-img__row"; f.appendChild(row);
+ const fc=document.createElement("figcaption");
+ L.forEach((im,i)=>{ const img=document.createElement("img"); img.alt=im.alt||""; img.decoding="async"; img.onerror=()=>{ img.remove(); if(!row.querySelector("img")) f.remove(); }; img.src=im.src; row.appendChild(img);
+  const a=document.createElement("a"); a.href=im.page; a.target="_blank"; a.rel="noopener"; a.textContent=im.credit||"Wikimedia Commons"; if(i) fc.append(" · "); fc.append(a,", "+(im.lic||"")); });
+ f.appendChild(fc); art.prepend(f); }
 function carton(i){ const st=STEPS[i]; imageEtape(st);
  hDate.textContent=st.d;
  cNum.innerHTML="Étape "+(i+1)+" / "+N+'<span class="ak-sr"> : '+esc(st.d)+"</span>";

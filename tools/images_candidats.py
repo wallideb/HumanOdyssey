@@ -69,7 +69,7 @@ SUJETS = {
  "accueil:L'agriculture": ['Neolithic Revolution', 'Göbekli Tepe', 'Fertile Crescent'],
  "accueil:Le bétail": ['Aurochs', 'Domestication of cattle', 'Cattle'],
  "accueil:Le chat, gardien des greniers": ['Shillourokambos', 'Domestication of the cat', 'African wildcat'],
- "accueil:Le cheval": ['Botai culture', 'Domestication of the horse', 'Przewalski\'s horse'],
+ "accueil:Le cheval": ['Przewalski\'s horse', 'Horse', 'Sintashta culture'],
 }
 LIBRE = re.compile(r'cc[ -]?by|cc[ -]?sa|cc0|public domain|^pd|gfdl|free art|copyrighted free use|attribution', re.I)
 NONLIBRE = re.compile(r'\b(nc|nd)\b|non-?commercial|no ?deriv|fair use', re.I)
@@ -119,6 +119,7 @@ def main():
     C = {}
     for cle, articles in SUJETS.items():
         if nouveaux and not (cle.startswith('accueil:') and not cle[8:].isdigit()): continue
+        if '--seul' in sys.argv and sys.argv[sys.argv.index('--seul') + 1].lower() not in cle.lower(): continue   # ex. --seul cheval
         cands = []
         for a in articles:
             noms, t = fichiers_article(a); I = infos_commons(noms)
@@ -128,7 +129,7 @@ def main():
             time.sleep(.5)
         C[cle] = cands[:PAR_SUJET]; print(f'{cle[:60]:60s} {len(C[cle])} candidat(s)')
     d = os.path.join(R, 'refonte', 'images'); os.makedirs(d, exist_ok=True)
-    suf = '-nouveaux' if nouveaux else ''
+    suf = ('-nouveaux' if nouveaux else '') + ('-' + sys.argv[sys.argv.index('--seul') + 1].lower() if '--seul' in sys.argv else '')
     json.dump(C, open(os.path.join(d, 'candidats' + suf + '.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
     choix = os.path.join(d, 'choix' + suf + '.json')
     if not os.path.exists(choix): json.dump({k: (1 if v else None) for k, v in C.items()}, open(choix, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)

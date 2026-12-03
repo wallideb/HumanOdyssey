@@ -67,10 +67,36 @@ html,body{margin:0;height:100%;background:#05070d;overflow:hidden}
 /* carton d'étape */
 .ac-carton{position:absolute;z-index:7;right:max(28px,env(safe-area-inset-right,0px));top:50%;transform:translateY(-50%);width:400px;max-height:calc(100% - 210px)}
 .ac-carton .ak-card__body{overflow-y:auto;user-select:text}
-.ac-carton{display:flex;flex-direction:column}.ac-img__row{display:flex;gap:2px}.ac-img__row img{flex:1 1 0;min-width:0}.ac-img img{aspect-ratio:16/9;object-fit:contain;background:#05070d}.ac-img figcaption{padding:5px 18px 0}
+.ac-carton{display:flex;flex-direction:column}.ac-img__row{display:flex;gap:2px}.ac-img__c{position:relative;flex:1 1 0;min-width:0}.ac-img__c img{display:block;width:100%;cursor:zoom-in}.ac-img img{aspect-ratio:16/9;object-fit:contain;background:#05070d}.ac-img figcaption{padding:5px 18px 0}
 .ac-img--2 img{object-fit:cover;aspect-ratio:4/3}
 @media (max-height:760px){.ac-img img{aspect-ratio:21/9}.ac-img--2 img{aspect-ratio:16/10}}
 @media (max-width:700px){.ac-img img{aspect-ratio:auto;height:96px;object-fit:cover}.ac-img figcaption{padding:3px 14px 0;font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}}
+/* agrandir l'image de l'étape : bouton visible au survol (toujours visible sur écran tactile) */
+.ac-agrandir{position:absolute;top:8px;right:8px;width:36px;height:36px;opacity:0;transition:opacity .2s ease}
+.ac-img__c:hover .ac-agrandir,.ac-agrandir:focus-visible{opacity:1}
+@media (hover:none){.ac-agrandir{opacity:.92;width:32px;height:32px;top:6px;right:6px}}
+.ac-visu{position:absolute;z-index:26;inset:0;display:grid;place-items:center;padding:20px;background:rgba(5,7,13,.78);animation:ac-fondu .28s ease}
+.ac-visu[hidden]{display:none}
+.ac-visu__boite{position:relative;margin:0;display:flex;flex-direction:column;width:min(980px,100%);max-height:100%;overflow:hidden}
+.ac-visu__boite img{display:block;min-height:0;width:100%;max-height:calc(100dvh - 250px);object-fit:contain;background:#05070d;margin:0 auto}
+.ac-visu figcaption{flex:none;width:0;min-width:100%;box-sizing:border-box;padding:14px 20px 16px;overflow-y:auto}
+.ac-visu__titre{margin:0 0 6px;font:400 20px/1.2 var(--ak-f-display)}
+.ac-visu figcaption p{margin:0 0 8px;font-size:15px;line-height:1.5;text-wrap:pretty}
+.ac-visu .ac-visu__pied{margin:0;font-size:13px;color:var(--ak-muted)}
+.ac-visu__pied a{color:inherit}.ac-visu__pied a:first-child{color:var(--ak-ink);font-weight:500}
+.ac-visu__x{position:absolute;top:10px;right:10px;z-index:2}
+@media (max-width:899px){.ac-visu{padding:10px}.ac-visu__boite img{max-height:calc(100dvh - 280px)}.ac-visu figcaption{padding:12px 15px 14px}.ac-visu figcaption p{font-size:14px}}
+/* nombre estimé d'humains vivants, en haut à gauche (sur téléphone : sous l'horloge, placé par placerPop) */
+.ac-pop{position:absolute;z-index:3;left:max(12px,env(safe-area-inset-left,0px));top:66px;max-width:240px;padding:8px 12px 9px;border-radius:12px}
+.ac-pop[hidden]{display:none}
+.ac-pop__lbl{display:block;font:500 11px/1.2 var(--ak-f-mono);letter-spacing:.06em;text-transform:uppercase;color:var(--ak-muted)}
+.ac-pop__n{display:block;margin-top:3px;font:400 22px/1.15 var(--ak-f-display);color:var(--ak-ink)}
+.ac-pop.is-vide .ac-pop__n{font:500 15px/1.2 var(--ak-f-body);color:var(--ak-muted)}
+.ac-pop__note{display:block;margin-top:3px;font-size:12px;line-height:1.3;color:var(--ak-muted)}
+.ac-pop__note a{color:inherit}
+@media (max-width:899px){.ac-pop{left:50%;top:var(--pop-top,112px);transform:translateX(-50%);max-width:calc(100% - 32px);width:max-content;padding:3px 10px 4px;text-align:center}
+ .ac-pop__lbl,.ac-pop__n{display:inline}.ac-pop__lbl{font-size:10px}.ac-pop__n,.ac-pop.is-vide .ac-pop__n{margin:0 0 0 6px;font:500 14px/1.2 var(--ak-f-body)}.ac-pop__note{display:none}}
+.ac-vitesse{min-width:46px;padding:0 8px;font:500 13px var(--ak-f-mono)}
 .ac-carton .ak-card__date{justify-content:flex-start}
 .ac-carton .ak-sources{margin-top:2px}
 .ac-carton .ak-card__body{padding-bottom:14px}
@@ -209,6 +235,7 @@ html,body{margin:0;height:100%;background:#05070d;overflow:hidden}
  </section>
 
  <div class="ak-clock ac-horloge ac-si-film" aria-hidden="true"><span class="ak-clock__era">Le peuplement de la Terre</span><output class="ak-clock__year" id="hDate"></output></div>
+ <div class="ac-pop ak-glass ac-si-film" id="pop" hidden><span class="ac-pop__lbl">Humains vivants</span><b class="ac-pop__n" id="popN"></b><span class="ac-pop__note" id="popNote"></span></div>
 
  <article class="ak-card ak-glass ak-glass--strong ac-carton ac-si-film" id="carton" aria-label="Étape du film">
   <div class="ak-card__body ak-scroll" id="cCorps">
@@ -222,7 +249,7 @@ html,body{margin:0;height:100%;background:#05070d;overflow:hidden}
   <div class="ak-card__actions ac-carton__pied">
    <button type="button" class="ak-btn ak-btn--pri" id="bContinuer">Continuer</button>
    <button type="button" class="ak-btn" id="bRecentrer" hidden><span data-ak-icon="recadrer" data-ak-size="18"></span>Recentrer la vue</button>
-   <button type="button" class="ak-btn ak-btn--icon ak-btn--ghost ac-sig" data-sig="etape" aria-label="Signaler une erreur dans cette étape" data-ak-tip="Signaler une erreur" data-ak-tip-pos="top"><span data-ak-icon="drapeau" data-ak-size="18"></span></button>
+   <button type="button" class="ak-btn ak-btn--icon ak-btn--ghost ac-sig" data-sig="etape" aria-label="Signaler une erreur dans cette étape" data-ak-tip="Signaler une erreur" data-ak-tip-pos="top-end"><span data-ak-icon="drapeau" data-ak-size="18"></span></button>
   </div>
   <div class="ak-card__bar"><i id="pbar"></i></div>
  </article>
@@ -240,7 +267,7 @@ html,body{margin:0;height:100%;background:#05070d;overflow:hidden}
    <button type="button" class="ak-btn ak-btn--icon ak-btn--ghost" id="bSuiv" aria-label="Étape suivante" data-ak-tip="Étape suivante (→)"><span data-ak-icon="suivant"></span></button>
   </div>
   <div class="ac-etapes" id="etapes" role="group" aria-label="Étapes du film"></div>
-  <div class="ak-frise__end"><span class="ac-compte ak-num" id="compte" aria-hidden="true"></span></div>
+  <div class="ak-frise__end"><button type="button" class="ak-btn ak-btn--ghost ac-vitesse" id="bVitesse" aria-label="Vitesse du film : ×1" data-ak-tip="Vitesse du film (la musique garde son rythme)" data-ak-tip-pos="top-end">×1</button><span class="ac-compte ak-num" id="compte" aria-hidden="true"></span></div>
  </div>
  <div class="ak-tip ac-apercu" id="apercu" aria-hidden="true"></div>
 
@@ -294,6 +321,13 @@ html,body{margin:0;height:100%;background:#05070d;overflow:hidden}
   </div>
  </section>
 
+ <div class="ac-visu" id="visu" role="dialog" aria-modal="true" aria-labelledby="vsTitre" hidden>
+  <figure class="ac-visu__boite ak-glass ak-glass--strong">
+   <button type="button" class="ak-btn ak-btn--icon ak-glass ac-visu__x" id="vsFermer" aria-label="Fermer l'image (Échap)"><span data-ak-icon="fermer"></span></button>
+   <img id="vsImg" alt="">
+   <figcaption><h2 class="ac-visu__titre" id="vsTitre"></h2><p id="vsTexte"></p><p class="ac-visu__pied"><a id="vsWiki" target="_blank" rel="noopener"></a><span id="vsCredit"></span></p></figcaption>
+  </figure>
+ </div>
  <div class="ac-dialogue" id="preambule" role="dialog" aria-modal="true" aria-labelledby="prTitre" hidden>
   <div class="ak-glass ak-glass--strong ac-dialogue__boite">
    <header><h2 class="ak-h" id="prTitre">Préambule</h2><button type="button" class="ak-btn ak-btn--icon ak-btn--ghost" id="prFermer" aria-label="Fermer le préambule"><span data-ak-icon="fermer"></span></button></header>
@@ -332,6 +366,29 @@ const CONFIG=Object.assign({
 
 /*DONNEES*/
 const IMAGES_ETAPES=/*IMAGES_ETAPES*/;
+/* légendes des images agrandies : {titre d'étape: [{fichier, legende, wiki}]} (accueil/legendes.json) */
+const LEGENDES=/*LEGENDES*/;
+/*POPULATION*/
+/* nombre estimé d'humains vivants à chaque étape : t = texte tiré d'une estimation publiée (s = source), an / de–a = année(s)
+   lue(s) sur la moyenne des séries de refonte/ui/population.js ; sans t ni année : « non estimé ». Étape absente : compteur masqué. */
+const POP_PREHIST="https://en.wikipedia.org/wiki/Prehistoric_demography";
+const POP_HOMINIDES={t:"10 000 – 100 000",n:"hominidés d'Afrique, entre 4 millions et 200 000 ans (estimation très incertaine)",s:POP_PREHIST};
+const POP_GLACIAIRE={t:"≈ 2 – 8 millions",n:"Afrique et Eurasie, au dernier maximum glaciaire (il y a 26 500 à 19 000 ans)",s:POP_PREHIST};
+const POP_AUCUNE={n:"aucune estimation chiffrée fiable pour cette période"};
+const POP_ETAPES={
+ "Les premiers outils de pierre":POP_HOMINIDES, "Les premiers humains":POP_HOMINIDES,
+ "Avant nous, d'autres humains quittent l'Afrique":POP_HOMINIDES, "La maîtrise du feu":POP_HOMINIDES,
+ "Homo sapiens, une espèce née en Afrique":{t:"100 000 – 300 000",n:"Homo sapiens, il y a 200 000 à 130 000 ans (estimation génétique)",s:POP_PREHIST},
+ "Premières sorties vers le Levant":{t:"≈ 500 000",n:"il y a 100 000 ans",s:"https://fr.wikipedia.org/wiki/Population_mondiale"},
+ "Des signes et des parures":POP_AUCUNE, "La grande dispersion hors d'Afrique":POP_AUCUNE, "Rencontres avec d'autres humains":POP_AUCUNE,
+ "Traverser la mer jusqu'en Australie":POP_AUCUNE, "Homo sapiens en Europe":POP_AUCUNE, "Jusqu'en Asie orientale":POP_AUCUNE,
+ "Au-delà du cercle arctique":POP_AUCUNE, "Le chien, compagnon avant l'agriculture":POP_GLACIAIRE, "Par la Béringie, vers les Amériques":POP_GLACIAIRE,
+ "Jusqu'au sud de l'Amérique":POP_AUCUNE,
+ "L'agriculture":{an:-9000,n:"vers 9000 av. J.-C."}, "Le bétail":{an:-8500,n:"vers 8500 av. J.-C."},
+ "Le chat, gardien des greniers":{an:-7500,n:"vers 7500 av. J.-C."}, "Le cheval, domestiqué deux fois":{an:-3500,n:"vers 3500 av. J.-C."},
+ "Les navigateurs du Pacifique":{de:-1600,a:-500,n:"de 1600 à 500 av. J.-C."}, "Madagascar, peuplée tardivement":{an:490,n:"vers 490 apr. J.-C."},
+ "La dernière grande terre habitable":{an:1335,n:"vers 1335"}
+};
 
 /* Cartes du choix des explorations : ordre alphabétique (celui du menu de l'atlas) ; vue = [longitude, latitude, cadrage] de la vignette */
 const FILM_ANTIQUE={k:"antiquite",n:"Le monde antique",per:"De l'écriture à 476",vue:[38,31,1.25],
@@ -455,10 +512,36 @@ function afficher(i){
 function imageEtape(st){ const art=$("#carton"), old=art.querySelector("figure.ak-card__img"); if(old) old.remove(); const L=[].concat(IMAGES_ETAPES[st.t]||[]).filter(im=>im&&im.src); if(!L.length) return;
  const f=document.createElement("figure"); f.className="ak-card__img ac-img"+(L.length>1?" ac-img--2":""); const row=document.createElement("div"); row.className="ac-img__row"; f.appendChild(row);
  const fc=document.createElement("figcaption");
- L.forEach((im,i)=>{ const img=document.createElement("img"); img.alt=im.alt||""; img.decoding="async"; img.onerror=()=>{ img.remove(); if(!row.querySelector("img")) f.remove(); }; img.src=im.src; row.appendChild(img);
+ L.forEach((im,i)=>{ const c=document.createElement("div"); c.className="ac-img__c"; const img=document.createElement("img"); img.alt=im.alt||""; img.decoding="async"; img.onerror=()=>{ c.remove(); if(!row.querySelector("img")) f.remove(); }; img.src=im.src;
+  const b=document.createElement("button"); b.type="button"; b.className="ak-btn ak-btn--icon ak-glass ac-agrandir"; b.setAttribute("aria-label","Agrandir l'image"+(L.length>1?" "+(i+1):"")); b.setAttribute("data-ak-tip","Agrandir"); b.setAttribute("data-ak-tip-pos","bottom-end"); b.innerHTML=akIcon("plein-ecran",17);
+  b.addEventListener("click",()=>ouvrirVisu(im,st,b)); img.addEventListener("click",()=>ouvrirVisu(im,st,b)); c.append(img,b); row.appendChild(c);
   const a=document.createElement("a"); a.href=im.page; a.target="_blank"; a.rel="noopener"; a.textContent=im.credit||"Wikimedia Commons"; if(i) fc.append(" · "); fc.append(a,", "+(im.lic||"")); });
  f.appendChild(fc); art.prepend(f); }
-function carton(i){ const st=STEPS[i]; imageEtape(st);
+/* compteur d'humains vivants */
+const popEl=$("#pop"), popN=$("#popN"), popNote=$("#popNote");
+function majPop(st){ const p=POP_ETAPES[st.t]; popEl.hidden=!p; if(!p) return;
+ let t=p.t||"", src=p.s||"";
+ if(p.an!=null){ t="≈ "+popTexte(popMoyenne(p.an)); src=POP_SOURCE; }
+ else if(p.de!=null){ const b=popTexte(popMoyenne(p.a)); t="≈ "+popTexte(popMoyenne(p.de)).replace(/ millions?$/,"")+" – "+b; src=POP_SOURCE; }
+ popEl.classList.toggle("is-vide",!t); popN.textContent=t||"non estimé";
+ popNote.innerHTML=esc(p.n||"")+(src?' · <a href="'+esc(src)+'" target="_blank" rel="noopener">source</a>':"");
+ popEl.title=t?(p.an!=null||p.de!=null?"Moyenne de trois estimations publiées (PRB, HYDE, McEvedy et Jones)":"Estimation publiée")+(p.n?" — "+p.n:""):"";
+ placerPop(); }
+function placerPop(){ if(!matchMedia("(max-width:899px)").matches){ popEl.style.removeProperty("--pop-top"); return; }
+ const h=document.querySelector(".ac-horloge").getBoundingClientRect(), r=scene.getBoundingClientRect(); popEl.style.setProperty("--pop-top",Math.round(h.bottom-r.top+4)+"px"); }
+addEventListener("resize",()=>{ if(cur>=0) placerPop(); });
+/* image agrandie : met le film en pause (la musique continue) ; il reprend à la fermeture s'il était en lecture */
+const visu=$("#visu"), vsImg=$("#vsImg"), vsWiki=$("#vsWiki"); let visuReprise=false, visuRetour=null;
+function ouvrirVisu(im,st,btn){ let fic=String(im.page||"").split("File:")[1]||""; try{ fic=decodeURIComponent(fic); }catch(e){} const L=(LEGENDES[st.t]||[]).find(l=>l.fichier===fic)||{};
+ visuReprise=mode==="film"&&playing&&!libre; if(playing){ playing=false; majEtat(); }
+ vsImg.onerror=()=>{ vsImg.onerror=null; vsImg.src=im.src; }; vsImg.src=im.src.replace(/width=\d+/,"width=1600"); vsImg.alt=im.alt||"";
+ $("#vsTitre").textContent=st.t; $("#vsTexte").textContent=L.legende||"";
+ vsWiki.hidden=!L.wiki; if(L.wiki){ let nom=L.wiki.split("/wiki/")[1]||""; try{ nom=decodeURIComponent(nom); }catch(e){} vsWiki.href=L.wiki; vsWiki.textContent="Wikipédia"+(/\/\/en\./.test(L.wiki)?" (en anglais)":"")+" : "+nom.replace(/_/g," "); }
+ $("#vsCredit").innerHTML=(L.wiki?" · ":"")+"Image : "+'<a href="'+esc(im.page)+'" target="_blank" rel="noopener">'+esc(im.credit||"Wikimedia Commons")+"</a>"+(im.lic?", "+esc(im.lic):"");
+ visuRetour=btn; visu.hidden=false; $("#vsFermer").focus(); }
+function fermerVisu(){ if(visu.hidden) return; visu.hidden=true; vsImg.onerror=null; vsImg.removeAttribute("src");
+ if(visuReprise&&mode==="film"&&cur>=0&&cur<FIN){ playing=true; majEtat(); } visuReprise=false; if(visuRetour&&visuRetour.isConnected) visuRetour.focus(); }
+function carton(i){ const st=STEPS[i]; imageEtape(st); majPop(st);
  hDate.textContent=st.d;
  cNum.innerHTML="Étape "+(i+1)+" / "+N+'<span class="ak-sr"> : '+esc(st.d)+"</span>";
  cTitre.textContent=st.t; cTexte.innerHTML=st.x; atlasLinks(cTexte);
@@ -648,6 +731,11 @@ document.addEventListener("visibilitychange",()=>{ const a=son.a;
  if(document.hidden){ if(a&&!a.paused){ son.repr=true; a.pause(); a.volume=0; son.g=0; son.actif=false; } }
  else { prevT=performance.now(); if(son.repr){ son.repr=false; sonJouer(); } if(mode==="explorer") majCartes(); } });
 
+/* ---------- vitesse du film : ×1, ×1,5, ×0,75 (avance des étapes et animations ; la musique garde son rythme) ---------- */
+const VITESSES=[1,1.5,.75], bVitesse=$("#bVitesse");
+function majVitesse(v){ vitesse=v; const t="×"+String(v).replace(".",","); bVitesse.textContent=t; bVitesse.setAttribute("aria-label","Vitesse du film : "+t); }
+bVitesse.addEventListener("click",()=>majVitesse(VITESSES[(VITESSES.indexOf(vitesse)+1)%VITESSES.length]));
+
 /* ---------- plein écran, préambule, clavier ---------- */
 const racine=document.documentElement, bPlein=$("#bPlein");
 const fsEl=()=>document.fullscreenElement||document.webkitFullscreenElement||null;
@@ -659,10 +747,11 @@ const dlg=$("#preambule"); let dialogueOuvert=false, retour=null;
 function ouvrirPreambule(e){ retour=e&&e.currentTarget||null; if(mode==="film"&&playing){ playing=false; majEtat(); } dlg.hidden=false; dialogueOuvert=true; $("#prFermer").focus(); }
 function fermerPreambule(){ if(!dialogueOuvert) return; dlg.hidden=true; dialogueOuvert=false; if(retour&&retour.focus) retour.focus(); }
 $$("[data-preambule]").forEach(b=>b.addEventListener("click",ouvrirPreambule));
-$("#prFermer").addEventListener("click",fermerPreambule); dlg.addEventListener("click",e=>{ if(e.target===dlg) fermerPreambule(); });
+$("#prFermer").addEventListener("click",fermerPreambule); $("#vsFermer").addEventListener("click",fermerVisu); visu.addEventListener("click",e=>{ if(e.target===visu) fermerVisu(); }); dlg.addEventListener("click",e=>{ if(e.target===dlg) fermerPreambule(); });
 document.addEventListener("keydown",e=>{
  if(e.defaultPrevented||e.ctrlKey||e.metaKey||e.altKey) return;
  const t=e.target&&e.target.closest?e.target:document.body, k=e.key.length===1?e.key.toLowerCase():e.key;
+ if(!visu.hidden){ if(k==="Escape"){ e.preventDefault(); fermerVisu(); } else if(k==="Tab"){ e.preventDefault(); (document.activeElement===$("#vsFermer")&&!vsWiki.hidden?vsWiki:$("#vsFermer")).focus(); } return; }
  if(dialogueOuvert){ if(k==="Escape"){ e.preventDefault(); fermerPreambule(); } else if(k==="Tab"){ e.preventDefault(); (document.activeElement===$("#prFermer")?$("#prTexte"):$("#prFermer")).focus(); } return; }
  if(t.closest(".ak-menu,[role=radiogroup],input,textarea,select")) return;
  if(k==="m"){ sonBascule(); return; }
@@ -708,6 +797,6 @@ requestAnimationFrame(t=>{ prevT=t; tick(t); });
 window.__accueil={journal,STEPS,DUR,CONFIG,terre,
  etat:()=>({mode,cur,playing,libre,tLect,tAnim,dur:cur>=0?DUR[cur]:0,z:cam.z,lon:cam.lon,lat:cam.lat,cx:lay.cx,cy:lay.cy,R:lay.R,tel,hash:hCourant,
   son:{present:!!son.a,veut:son.veut,actif:son.actif,pause:son.a?son.a.paused:true,volume:son.a?son.a.volume:0},rendu:terre&&terre.stats?terre.stats.renderer:null}),
- aller:afficher, vitesse:x=>{ vitesse=x; }, mesure:()=>{ const r={images:nImg,ms:tImg,rendus:nRendu}; nImg=0; tImg=0; nRendu=0; return r; }};
+ aller:afficher, vitesse:x=>{ majVitesse(x); }, mesure:()=>{ const r={images:nImg,ms:tImg,rendus:nRendu}; nImg=0; tImg=0; nRendu=0; return r; }};
 })();
 </script>

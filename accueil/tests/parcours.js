@@ -187,6 +187,26 @@ const BRUIT=/Failed to load resource/;   // ligne réseau du navigateur pour un 
   ok('K '+vue+' : rien n\'est redessiné quand rien ne bouge',repos.rendus<=2,repos.rendus+' rendus');
   await fermer(s,'K '+vue); }
 
+ /* M. vitesse, compteur d'humains, image agrandie (3 décembre 2026) */
+ { const s=await ouvrir(b,'bureau',{hash:'etape=20'}), {pg}=s; const IMG=require('fs').readFileSync(require('path').resolve(__dirname,'../../refonte/globe/terre_4096.jpg'));
+  await s.ctx.route(/(commons|upload)\.wikimedia\.org/,r=>r.fulfill({status:200,contentType:'image/jpeg',body:IMG})); await pg.reload(); await pg.waitForTimeout(2500);
+  const v=[]; for(let i=0;i<3;i++){ await pg.click('#bVitesse'); v.push(await pg.textContent('#bVitesse')); }
+  ok('M : vitesse ×1,5 puis ×0,75 puis ×1',v.join(' ')==='×1,5 ×0,75 ×1',v.join(' '));
+  const pop=await pg.evaluate(()=>({vis:!document.querySelector('#pop').hidden,t:document.querySelector('#popN').textContent}));
+  ok('M : compteur d\'humains affiché (étape du cheval)',pop.vis&&/million/.test(pop.t),pop.t);
+  const img=await pg.$('.ac-agrandir');
+  if(img){ await pg.evaluate(()=>window.__accueil&&0); const avant=await s.etat(); if(!avant.playing) await pg.keyboard.press('k');
+   await img.click({force:true}); await pg.waitForTimeout(500); const e=await s.etat();
+   const vu=await pg.evaluate(()=>({ouvert:!document.querySelector('#visu').hidden,texte:document.querySelector('#vsTexte').textContent,wiki:document.querySelector('#vsWiki').href}));
+   ok('M : « Agrandir » ouvre l\'image avec sa légende et son lien Wikipédia',vu.ouvert&&vu.texte.length>20&&/wikipedia\.org/.test(vu.wiki),vu.texte.slice(0,40));
+   ok('M : le film est en pause pendant l\'image agrandie',!e.playing);
+   await pg.keyboard.press('Escape'); await pg.waitForTimeout(300); const e2=await s.etat();
+   ok('M : Échap ferme l\'image et la lecture reprend',(await pg.evaluate(()=>document.querySelector('#visu').hidden))&&e2.playing); }
+  else ok('M : bouton « Agrandir » présent',false);
+  await pg.evaluate(()=>window.__home?0:0); await pg.goto(pg.url().replace(/#.*/,'')+'#etape=24'); await pg.waitForTimeout(2000);
+  ok('M : compteur masqué à la dernière étape',await pg.evaluate(()=>document.querySelector('#pop').hidden));
+  await fermer(s,'M'); }
+
  ok('L : aucune erreur de console ni de page sur l\'ensemble des parcours',toutesErreurs.length===0,toutesErreurs.join(' || ').slice(0,600));
  await b.close();
  console.log(res.join('\n')); console.log(echecs?('\n'+echecs+' ÉCHEC(S)'):'\nTOUT EST BON ('+res.length+' lignes)');

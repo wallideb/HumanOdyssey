@@ -77,7 +77,7 @@ function introStart(){
 function introEnd(){
  if(!intro) return; cancelAnimationFrame(intro.raf); cancelAnimationFrame(intro.craf); if(k!==1){ k=1;tx=0;ty=0;applyT(); } intro=null; introG.innerHTML=""; introTop.innerHTML=""; document.body.classList.remove("intro"); SIG.panel=null; if(innerWidth<=820) panel.classList.add("shut");
  try{ localStorage.setItem(CFG.key+"-intro-vue","1"); }catch(e){}
- year=Y0; prevYear=Y0; drawOverlays(true); setYear(Y0);
+ year=Y0; prevYear=Y0; drawOverlays(true); setYear(Y0); if(typeof ybPlace==="function") ybPlace(); /* rend à la grande date sa taille normale */
 }
 $("#resume").onclick=introStart;
 document.addEventListener("keydown",e=>{ if(!intro) return; if(e.key==="ArrowRight"){ e.stopImmediatePropagation(); introGo(intro.i+1); } else if(e.key==="ArrowLeft"){ e.stopImmediatePropagation(); introGo(Math.max(0,intro.i-1)); } else if(e.key==="Escape") introEnd(); },true);

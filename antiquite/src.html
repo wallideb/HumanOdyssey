@@ -108,11 +108,19 @@ html,body{margin:0;height:100%;background:#05070d;overflow:hidden;overscroll-beh
 .film:not([data-mode="film"]) #chapBtn{display:none}
 .film .ak-frise__years span:nth-child(2){flex:1;min-width:0;padding:0 12px;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-family:var(--ak-f-body);letter-spacing:0}
 .film .ak-frise__segs button b{font-weight:500;color:var(--ak-gold-ink);margin-right:5px}
+/* nombre estimé d'humains vivants (refonte/ui/population.js) : en haut à gauche ; sur téléphone, sous l'horloge */
+.f-pop{position:absolute;z-index:3;left:max(12px,env(safe-area-inset-left,0px));top:68px;padding:7px 12px 8px;border-radius:12px;cursor:help;transition:opacity .5s ease}
+.f-pop small{display:block;font:500 11px/1.2 var(--ak-f-mono);letter-spacing:.06em;text-transform:uppercase;color:var(--ak-muted)}
+.f-pop b{display:block;margin-top:3px;font:400 22px/1.15 var(--ak-f-display);color:var(--ak-ink);transition:color .6s ease}
+.f-pop.alerte b{color:#ff6b5b}
+.film:not([data-mode="film"]) .f-pop{opacity:0;visibility:hidden}
 @media (max-width:900px){.f-legend{display:none}}
 @media (max-width:720px){
  .f-clock{top:58px} .f-era-t{display:none}
- .f-banner{top:calc(104px + clamp(40px,5.2vw,72px))}
- .f-turn{left:12px;right:12px;top:calc(100px + clamp(40px,5.2vw,72px));width:auto;max-height:none;transform:translate(0,-8px);display:grid;grid-template-columns:auto 1fr}
+ .f-pop{left:50%;top:var(--pop-top,124px);transform:translateX(-50%);width:max-content;padding:3px 10px 4px}
+ .f-pop small,.f-pop b{display:inline}.f-pop small{font-size:10px}.f-pop b{margin-left:6px;font:500 14px/1.2 var(--ak-f-body)}
+ .f-banner{top:calc(128px + clamp(40px,5.2vw,72px))}
+ .f-turn{left:12px;right:12px;top:calc(124px + clamp(40px,5.2vw,72px));width:auto;max-height:none;transform:translate(0,-8px);display:grid;grid-template-columns:auto 1fr}
  .f-turn.on{transform:none}
  .f-turn .ak-card__img{display:contents}
  .f-turn .ak-card__img img{grid-column:1;grid-row:1;width:104px;height:100%;min-height:104px;aspect-ratio:auto}
@@ -153,6 +161,7 @@ html,body{margin:0;height:100%;background:#05070d;overflow:hidden;overscroll-beh
  <div class="f-legend ak-glass ak-autohide" aria-hidden="true"><div><i class="f-leg-st"></i>État, tracé de frontières</div><div><i class="f-leg-cu"></i>Aire culturelle sans frontière connue</div><div><i class="f-leg-wr"></i>Foyer d'écriture</div><div class="f-leg-sym"><svg class="f-leg-ic" viewBox="-12 -12 24 24" aria-hidden="true"><circle r="11.5" fill="rgba(5,7,13,.72)"/><g fill="none" stroke="#ffd36b" stroke-width="1.8" stroke-linecap="round"><path d="M-7 7 7-7M7 7-7-7M-6.5 1.5l3 3M6.5 1.5l-3 3"/></g></svg>guerre <svg class="f-leg-ic" viewBox="-12 -12 24 24" aria-hidden="true"><circle r="11.5" fill="rgba(5,7,13,.72)"/><g fill="none" stroke="#ffd36b" stroke-width="1.8" stroke-linecap="round"><circle cx="-2.7" r="4.4"/><circle cx="2.7" r="4.4"/></g></svg>union <svg class="f-leg-ic" viewBox="-12 -12 24 24" aria-hidden="true"><circle r="11.5" fill="rgba(5,7,13,.72)"/><g fill="none" stroke="#ffd36b" stroke-width="1.8" stroke-linecap="round"><path d="M-7 2.7h14M4 0.5l3 2.2-3 2.2M7-2.7h-14M-4-4.9l-3 2.2 3 2.2"/></g></svg>commerce</div><div class="f-leg-sym"><svg class="f-leg-ic" viewBox="-12 -12 24 24" aria-hidden="true"><circle r="11.5" fill="rgba(5,7,13,.72)"/><g fill="none" stroke="#ffd36b" stroke-width="1.8" stroke-linecap="round"><path d="M-7 7 5-5"/><path d="M7-7 2-4 4-2z" fill="#ffd36b"/></g></svg>chasse, cueillette <svg class="f-leg-ic" viewBox="-12 -12 24 24" aria-hidden="true"><circle r="11.5" fill="rgba(5,7,13,.72)"/><g fill="none" stroke="#ffd36b" stroke-width="1.8" stroke-linecap="round"><path d="M0 7V-6"/><g fill="#ffd36b" stroke="none"><ellipse cx="2.3" cy="-4" rx="1.5" ry="2.3"/><ellipse cx="-2.3" cy="-4" rx="1.5" ry="2.3"/><ellipse cx="2.3" cy="0" rx="1.5" ry="2.3"/><ellipse cx="-2.3" cy="0" rx="1.5" ry="2.3"/><ellipse cx="2.3" cy="4" rx="1.5" ry="2.3"/><ellipse cx="-2.3" cy="4" rx="1.5" ry="2.3"/></g></g></svg>agriculture <svg class="f-leg-ic" viewBox="-12 -12 24 24" aria-hidden="true"><circle r="11.5" fill="rgba(5,7,13,.72)"/><g fill="none" stroke="#ffd36b" stroke-width="1.8" stroke-linecap="round"><path d="M1 7V-2.5A2.6 2.6 0 0 0-4.2-2.5"/></g></svg>élevage</div></div>
 
  <div class="ak-clock f-clock" aria-live="off"><span class="ak-clock__era" id="era">Acte I · Les premières écritures</span><output class="ak-clock__year" id="year"></output></div>
+ <div class="f-pop ak-glass" id="pop" title="Nombre estimé d'humains vivants : moyenne de trois estimations publiées (PRB, HYDE, McEvedy et Jones). En rouge : stagnation ou recul (croissance inférieure à 0,01 % par an), ou très forte croissance (plus du double de la croissance moyenne de 3300 av. J.-C. à 476)."><small>Humains vivants</small><b id="popN"></b></div>
  <div class="f-banner" id="banner"></div>
 
  <article class="f-turn ak-card ak-card--turn ak-glass ak-glass--strong" id="card" role="status">
@@ -288,6 +297,7 @@ html,body{margin:0;height:100%;background:#05070d;overflow:hidden;overscroll-beh
 /* Textures fines de la Terre : fichiers voisins de la page (chemins relatifs). Mettre null pour rester sur la texture 2048 intégrée. */
 const FILM_TEXTURES={4096:"terre_4096.jpg",8192:"terre_8192.jpg"};
 /* Images des tournants (film_images.json, SPEC §5) : clé = titre exact du tournant. Vide : aucun bloc image. */
+/*POPULATION*/
 const FILM_IMAGES=/*IMAGES*/;
 const LIEUX=/*LIEUX*/; // villes citées : {nom:[lon,lat,source]} (antiquite/lieux.json)
 const TOPO=/*TOPO*/, META=/*META*/, FILM=/*FILM*/, ANC=/*ANC*/;
@@ -465,11 +475,11 @@ function regionOf(ll){ const lo=ll[0], la=ll[1]; // continent d'un point (approx
 const stage=$("#stage"), cv=$("#cv"), ctx=cv.getContext("2d");
 /* « ?gl=force » dans l'adresse : garde WebGL même émulé (tests sans carte graphique) */
 const terre=createTerre($("#terre"),{adaptive:!/[?&]gl=force/.test(location.search),textures:[4096,8192].filter(s=>FILM_TEXTURES&&FILM_TEXTURES[s]).map(s=>({size:s,url:FILM_TEXTURES[s]}))});
-let W=0,H=0,dpr=1,R0=1,narrow=false,clockBox=[0,0,0,0];
+let W=0,H=0,dpr=1,R0=1,narrow=false,clockBox=[0,0,0,0],popBox=[0,0,0,0];
 const ortho=d3.geoOrthographic().clipAngle(90).precision(0), flat=d3.geoEquirectangular().precision(0); // pas de rééchantillonnage : les tracés sont déjà denses (gain ≈ un tiers du temps de projection)
 const pathO=d3.geoPath(ortho,ctx), pathF=d3.geoPath(flat,ctx), GRAT=d3.geoGraticule10();
 function fit(){ const r=stage.getBoundingClientRect(); dpr=Math.min(2,devicePixelRatio||1); W=r.width; H=r.height; cv.width=Math.round(W*dpr); cv.height=Math.round(H*dpr); R0=Math.min(W,H)*.43; narrow=W<=720;
- stage.style.setProperty("--fh",$("#frise").offsetHeight+"px"); const c=clockEl.getBoundingClientRect(), cw=Math.min(W,narrow?300:460); clockBox=[W/2-cw/2,0,cw,c.bottom-r.top+6];
+ stage.style.setProperty("--fh",$("#frise").offsetHeight+"px"); const c=clockEl.getBoundingClientRect(), cw=Math.min(W,narrow?300:460); clockBox=[W/2-cw/2,0,cw,c.bottom-r.top+6]; { const q=$("#pop").getBoundingClientRect(); popBox=[q.left-r.left-4,q.top-r.top-4,q.width+8,q.height+8]; }
  try{ terre.resize(); }catch(e){} dirty=true; }
 let VIEW={ll:[45,32],z:4,year:-3400,yps:0};
 function rowAlpha(R,y,w){ return smooth(R.a-w,R.a+w*.2,y)*(1-smooth(R.b+1-w*.2,R.b+1+w,y)); }
@@ -517,7 +527,7 @@ function draw(st){
  const P=tflat>=.5?flat:ortho; P.rotate(rot).scale(Rz).translate([cx,cy]);
  const vis=ll2=>{ const p=P(ll2); if(!p) return null; if(P===ortho&&d3.geoDistance(ll2,c0)>1.25) return null; if(p[0]<-40||p[0]>W+40||p[1]<-40||p[1]>H+40) return null; return p; };
  ctx.textAlign="center"; ctx.textBaseline="middle"; ctx.lineJoin="round";
- const boxes=[clockBox], cand=[]; const kpx=(Rz/6371)**2;
+ const boxes=[clockBox,popBox], cand=[]; const kpx=(Rz/6371)**2;
  for(const [R,a] of act){ if(a<.45) continue; const px=R.area*1000*kpx; if(px<1500) continue; cand.push({R,a,px}); }
  cand.sort((x,y)=>y.px-x.px); const doneE=new Set();
  const free=(x,y,w,h)=>{ if(x<4||y<8||x+w>W-4||y+h>H-4) return false; for(const b of boxes) if(x<b[0]+b[2]&&x+w>b[0]&&y<b[1]+b[3]&&y+h>b[1]) return false; return true; };
@@ -572,6 +582,12 @@ let off={dl:0,dp:0,dz:1}; // décalage manuel de caméra (glisser, molette, pinc
 const LOG=[]; // journal pour les tests : apparitions de cartons, fin
 const clockEl=$(".f-clock"), yearEl=$("#year"), eraEl=$("#era"), banner=$("#banner"), subP=$("#subP"), cardEl=$("#card"), fiche=$("#fiche");
 const yNum=document.createTextNode(""), ySuf=el("small"); yearEl.append(yNum,ySuf);
+/* compteur d'humains : valeur moyenne à l'année de l'horloge ; rouge si la croissance locale (±100 ans) est < 0,01 %/an ou > 2 × la moyenne du film */
+const popEl=$("#pop"), popN=$("#popN"), POP_REF=Math.log(popMoyenne(476)/popMoyenne(-3300))/3776; let uPop="", uAl=null;
+function majPop(y){ const r=Math.round(y/10)*10, t="≈ "+popTexte(popMoyenne(r)); if(t!==uPop){ uPop=t; popN.textContent=t; }
+ const k=popTaux(r), al=k!=null&&(k<0.0001||k>2*POP_REF); if(al!==uAl){ uAl=al; popEl.classList.toggle("alerte",al); } }
+function placerPop(){ if(!matchMedia("(max-width:720px)").matches){ popEl.style.removeProperty("--pop-top"); return; } const c=clockEl.getBoundingClientRect(), r=popEl.offsetParent.getBoundingClientRect(); popEl.style.setProperty("--pop-top",Math.round(c.bottom-r.top+2)+"px"); }
+addEventListener("resize",placerPop);
 const cardBar=$("#cardBar"), tmA=$("#tmA"), track=$("#track"), range=$("#range"), peek=$("#peek"), rule=$("#rule"), suite=$("#suite");
 /* tintement : deux cloches douces synthétisées (aucun fichier son), hauteur prise dans une gamme pentatonique */
 let AC=null, sndOn=true, subsOn=true, ci=0;
@@ -640,9 +656,9 @@ function onPlan(p){ $("#planLab").textContent=(p.i===PLANS.length-1?"Dans le mon
 let uYear="",uSuf="",uEra="",uRew=null,uBan="",uSub=null,uCard=-1,uPlan=-1,uAct=-1,uSec=-1,uSuite=-2;
 function update(st){
  const p=st.p, fy=fmtY(st.year,st.yps>30?5:1);
- if(fy[0]!==uYear){ uYear=fy[0]; yNum.nodeValue=fy[0]; } if(fy[1]!==uSuf){ uSuf=fy[1]; ySuf.textContent=fy[1]; }
+ majPop(st.year); if(fy[0]!==uYear){ uYear=fy[0]; yNum.nodeValue=fy[0]; } if(fy[1]!==uSuf){ uSuf=fy[1]; ySuf.textContent=fy[1]; }
  if(!!st.rewind!==uRew){ uRew=!!st.rewind; clockEl.classList.toggle("rew",uRew); }
- const era=st.rewind?"⟲ Retour en arrière":actName(p.act); if(era!==uEra){ uEra=era; const a=FILM.acts[p.act]; eraEl.textContent=""; if(st.rewind||!a[0]) eraEl.textContent=era; else eraEl.append(el("span",null,"Acte "+a[0]),el("span","f-era-t"," · "+a[1])); }
+ const era=st.rewind?"⟲ Retour en arrière":actName(p.act); if(era!==uEra){ uEra=era; requestAnimationFrame(placerPop); const a=FILM.acts[p.act]; eraEl.textContent=""; if(st.rewind||!a[0]) eraEl.textContent=era; else eraEl.append(el("span",null,"Acte "+a[0]),el("span","f-era-t"," · "+a[1])); }
  const ban=st.bare?null:bannerAt(st), bk=ban?ban.join("|"):"";
  if(bk!==uBan){ uBan=bk; if(ban){ banner.textContent=""; if(ban[1]) banner.appendChild(el("small",null,ban[1])); banner.appendChild(el("b",null,ban[0])); } banner.classList.toggle("on",!!ban); }
  const sub=subsOn&&!st.bare?st.sub:""; if(sub!==uSub){ uSub=sub; subP.textContent=sub; subP.hidden=!sub; }

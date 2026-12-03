@@ -525,3 +525,6 @@ body.intro .yearbig.yb-cache{visibility:hidden}
 /* écrans moyens (821–1180 px) : sans le nom de la carte dans le bouton du menu, l'année et l'étiquette d'ère tiennent entre le
    menu et la recherche (« Human Odyssey » est plus long que l'ancien « Atlas » ; la carte reste nommée dans le panneau) */
 @media (min-width:821px) and (max-width:1180px){ header.top .ak-brand small{display:none} }
+
+/* introduction « Avant l'an 1000 » : pas de cadres « agrandir » des encarts sur la carte du film (relecture du 3 décembre 2026) */
+body.intro #insetsG{display:none}

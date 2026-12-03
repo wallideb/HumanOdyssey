@@ -5,7 +5,7 @@ const INOTES=[
  ["Madjedbebe","Abri sous roche de la Terre d'Arnhem (12°30′ S, 132°53′ E) : occupation estimée à environ 65 000 ans (2017), datation contestée ; au moins 48 000 ans, minimum largement admis."],
  ["Flèches vertes en pointillés","Deux routes supposées vers le Sahul, l'une par Timor, l'autre par Sulawesi et la Nouvelle-Guinée ; tracées de manière schématique, la route réelle est débattue."]],
 /* 1 Tasmanie, Torres */ [
- ["Tasmanie (repère : Hobart)","Occupée il y a environ 40 000 ans ; isolée par la montée des mers il y a environ 14 000 ans. Le repère moderne est la ville de Hobart."],
+ ["Tasmanie (repère : Hobart)","Occupée il y a environ 40 000 ans ; isolée par la montée des mers il y a environ 14 000 à 12 000 ans. Le repère moderne est la ville de Hobart."],
  ["Détroit de Torres (repère : île Thursday)","Isthme inondé il y a environ 8 000 ans ; des milliers d'îles se forment entre 8 000 et 6 000 ans. Le repère est l'île Thursday."],
  ["Flèche verte","Passage schématique du continent vers la Tasmanie à l'époque du pont terrestre."]],
 /* 2 Nouvelle-Guinée */ [

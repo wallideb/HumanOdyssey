@@ -78,6 +78,8 @@ const check=(nom,cond,detail)=>{ if(cond){ ok++; console.log('ok   '+nom); } els
  await p.keyboard.press('Escape'); await p.waitForTimeout(150); check('Échap la ferme',await p.evaluate(()=>!document.querySelector('#help').open));
  await p.keyboard.press('f'); await p.waitForTimeout(300); await p.keyboard.press('f'); await p.waitForTimeout(200);
  await p.click('#speed'); check('vitesse : ×1,5 puis ×0,75 puis ×1',await p.evaluate(()=>__film.speed())===1.5); { const c=await p.evaluate(()=>__film.musique().cadence); check('×1,5 : la musique garde sa cadence normale',c===null||c===1,'cadence '+c); } await p.click('#speed'); await p.click('#speed');
+ { const r=[]; for(const y of [-2500,-300,400]){ await p.evaluate(y=>{__film.seek(__film.timeOfYear(y));__film.pause();},y); await p.waitForTimeout(300); r.push(await p.evaluate(()=>[document.querySelector('#popN').textContent,document.querySelector('#pop').classList.contains('alerte')])); }
+  check('compteur d\'humains : valeurs croissantes, rouge en -300 (forte croissance) et en 400 (stagnation), pas en -2500',/million/.test(r[0][0])&&!r[0][1]&&r[1][1]&&r[2][1],r); }
  // barre de progression : clic, glisser, aperçu
  const rr=await p.evaluate(()=>{ const r=document.querySelector('#range').getBoundingClientRect(); return [r.left,r.top+r.height/2,r.width]; });
  await p.mouse.click(rr[0]+rr[2]*.5,rr[1]); await p.waitForTimeout(200);

@@ -261,7 +261,7 @@ function focusClamp(){ const g=focusTop.querySelector("g"); if(!g) return; const
  /* jamais sous l'horloge : l'étiquette descend juste en dessous */
  try{ const y=$("#yearbig").getBoundingClientRect(), l=r.left-d, rt=r.right-d; if(y.width&&r.top<y.bottom+4&&r.bottom>y.top-4&&rt>y.left-12&&l<y.right+12){ const dy=y.bottom+8-r.top; rc.setAttribute("y",-20+dy/u); tx.setAttribute("y",-7+dy/u); } }catch(e){} }
 function clearFocus(){ focusG.innerHTML=""; focusTop.innerHTML=""; layers.classList.remove("dim"); }
-function focusPred(pred,label,showBox=true){
+function focusPred(pred,label,showBox=false){ /* cadre pointillé et onglet retirés (demande du 3 décembre 2026) : contour et mise en surbrillance suffisent */
  clearFocus(); const hit=cur.feats.filter(o=>o.r&&o.r.ref&&pred(o)); if(!hit.length) return 0;
  layers.classList.add("dim");
  let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;

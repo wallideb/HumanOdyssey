@@ -13,7 +13,10 @@ add("Slavonic tribes","Peuples slaves orientaux, avant la formation de la Rus' d
 add("Bashkirs","Peuple turc de l'Oural méridional.");
 add("Mordvinians|Mari|Permians","Peuples finno-ougriens de la Volga et de l'Oural.");
 add("Chauhans","Clan rajpoute du Rajasthan (Ajmer, Delhi), futur adversaire des Ghurides.");
-add("Hindu states|Hindu kingdoms|Rajput Clans and Small States|Rajput kingdoms","Royaumes hindous régionaux de l'Inde, souvent rajpoutes.");
+/* « rajpoute » réservé à l'an 1000 : terme apparu au VIIe s. (https://en.wikipedia.org/wiki/Rajput) ; « Rajput Clans and Small States » (800) est dessiné en Asie du Sud-Est (https://en.wikipedia.org/wiki/Tai_peoples) */
+add("Hindu states|Hindu kingdoms","Royaumes hindous régionaux de l'Inde.");
+add("Rajput kingdoms","Royaumes hindous régionaux de l'Inde, souvent rajpoutes.");
+add("Rajput Clans and Small States","Cités mônes et principautés du nord de l'Asie du Sud-Est, où les groupes taï arrivent entre le VIIIe et le Xe s.");
 add("minor Hindu and Buddhist states|minor states under Indian influence","Petits États indianisés d'Asie du Sud-Est insulaire.");
 add("Champa","Royaume cham hindouisé du centre du Viêt Nam.");
 add("Khazars","Khaganat turc de la basse Volga et du Caucase du Nord (VIIe–Xe s.).");
@@ -34,7 +37,7 @@ add("Pyu state","Cités-États pyu de haute Birmanie (Sri Ksetra), bouddhistes."
 add("Rashtrakuta state|Rashtrakuta","Dynastie du Deccan (753–982), bâtisseuse du temple d'Ellora.");
 add("Tang Empire","Empire chinois des Tang (618–907).");
 add("Pallava state|Pallavas|Pallava","Dynastie tamoule de Kanchipuram (temples de Mahabalipuram).");
-add("Uyghurs","Khaganat ouïghour de Mongolie (744–840), puis royaumes du Gansu et de Turfan.");
+add("Uyghurs","Khaganat ouïghour de Mongolie (744–840), puis royaumes du Gansu et de Tourfan.");
 add("Tibetan Empire|Tibet","Empire tibétain (VIIe–IXe s.), puis principautés après 842.");
 add("Rus' Khaganate|Kyivan Rus","Premier État des Rus', sur les routes fluviales entre Baltique et mer Noire.");
 add("Abbasid Caliphate","Califat de Bagdad (750–1258).");
@@ -43,7 +46,9 @@ add("Kalinga","Royaume de la côte de l'Odisha.");
 add("Parhae|Balhae","Royaume de Mandchourie et du nord de la Corée (698–926).");
 add("Japan|Yamato","État japonais centralisé autour de la cour impériale.");
 add("Satavahanihara","Dynastie satavahana du Deccan (Ier s. av. – IIIe s. apr. J.-C.).");
-add("Himyarite Kingdom|Yemen","Royaume du Yémen antique, puis émirats yéménites.");
+/* https://en.wikipedia.org/wiki/Himyarite_Kingdom */
+add("Himyarite Kingdom","Royaume du Yémen antique (vers 110 av. J.-C. – 575/578 apr. J.-C.).");
+add("Yemen","Yémen (Arabie du Sud).");
 add("Koguryo","Royaume du nord de la Corée et de Mandchourie (Ier s. av. J.-C. – 668).");
 add("Saka Kingdom","Royaumes des Saka (Scythes d'Asie) au nord-ouest de l'Inde.");
 add("Suren Kingdom","Royaume indo-parthe puis domaine kouchan, de l'Afghanistan au Pendjab.");
@@ -60,14 +65,16 @@ add("Sasanian dependencies|Sasanian Empire","Empire perse sassanide (224–651) 
 add("Hejaz","Région de La Mecque et de Médine.");
 add("Funan","Premier royaume indianisé du delta du Mékong (Ier–VIe s.).");
 add("Pagan|Kingdom of Pagan","Royaume birman de l'Irrawaddy, fondé au IXe s.");
-add("Sindh|Multan","Émirats arabes de la vallée de l'Indus, issus de la conquête de 711–712.");
+add("Sindh|Multan","Émirats arabes de la vallée de l'Indus, issus de la conquête arabe (vers 711–714).");
 add("Arakan","Royaume côtier de l'ouest de la Birmanie.");
 add("Khmer Empire","Empire d'Angkor, fondé en 802.");
 add("Oghuz Turks","Confédération turque des steppes de l'Aral, d'où sortiront les Seldjoukides.");
 add("Hindu Shahis","Dynastie hindoue de Kaboul et du Gandhara (IXe–XIe s.).");
 add("Banas|Somvamsis","Dynasties régionales de l'Inde du Sud et de l'Odisha.");
 add("Parthian Empire","Empire iranien des Arsacides (247 av. J.-C. – 224 apr. J.-C.).");
-add("Xiongnu|Southern Xiongnu","Confédération nomade de Mongolie, rivale des Han.");
+add("Xiongnu","Confédération nomade de Mongolie, rivale des Han.");
+/* https://en.wikipedia.org/wiki/Southern_Xiongnu */
+add("Southern Xiongnu","Branche méridionale des Xiongnu, soumise aux Han en 50 et installée sur leur frontière nord.");
 add("Magadha","Royaume de la plaine du Gange, berceau des empires maurya et gupta.");
 add("Caucasian Alans|Alans","Peuple iranien du Caucase du Nord, ancêtre des Ossètes.");
 add("Hunnic Empire","Confédération des Huns, des steppes pontiques à l'Europe centrale (Ve s.).");
@@ -79,13 +86,14 @@ add("Khitans","Peuple proto-mongol de Mandchourie, fondateur de l'empire Liao (9
 add("Karluks","Confédération turque du Sémiretchié, à l'origine des Karakhanides.");
 add("Samanid Empire","Émirat persan de Boukhara (819–999).");
 add("Saffarids","Dynastie du Sistan (861–1003).");
-add("Annam","Protectorat chinois du nord du Viêt Nam, indépendant en 938.");
+/* https://en.wikipedia.org/wiki/%C4%90%E1%BA%A1i_Vi%E1%BB%87t ; https://en.wikipedia.org/wiki/Battle_of_B%E1%BA%A1ch_%C4%90%E1%BA%B1ng_(938) */
+add("Annam","Royaume viêt du nord du Viêt Nam, indépendant de la Chine depuis 938–939 (nommé Đại Việt en 1054).");
 add("Korea","Royaume de Goryeo, fondé en 918.");
 add("Buyid Emirate","Émirs iraniens chiites, maîtres de Bagdad de 945 à 1055.");
 add("Fatimid Caliphate","Califat chiite du Caire, qui tient la Syrie et le Hedjaz.");
 add("Kimek-Kipchak khaganate","Confédération turque des steppes de l'Irtych et du Kazakhstan.");
 add("Kingdom of Georgia","Royaume chrétien du Caucase, unifié en 1008.");
-add("Orissa|Senas","Royaumes de l'est de l'Inde (Odisha, Bengale).");
+add("Orissa","Royaumes de l'Odisha, dans l'est de l'Inde.");
 add("Haripunjaya","Royaume môn de Lamphun, dans le nord de la Thaïlande.");
 add("Peshemegs","Petchénègues : nomades turcs des steppes de la mer Noire.");
 add("Han","Empire chinois des Han (206 av. J.-C. – 220 apr. J.-C.).");

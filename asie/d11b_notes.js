@@ -6,8 +6,7 @@ const INOTES=[
  ["Anyang","Dernière capitale des Shang (vers 1300–1046 av. J.-C.) : les inscriptions sur os et carapaces y forment le plus ancien corpus d'écriture chinoise attesté à ce jour."],
  ["Persépolis","Capitale cérémonielle des Achéménides (fondée vers 518 av. J.-C.), en grande partie détruite par un incendie après sa prise par Alexandre en 330 av. J.-C."],
  ["Pataliputra","Capitale de l'empire maurya ; Ashoka y règne et fait graver ses édits bouddhiques sur rochers et colonnes dans toute l'Inde."],
- ["Flèche violette","Conquête d'Alexandre le Grand (334–323 av. J.-C.), de la Macédoine jusqu'à l'Indus ; ses successeurs séleucides puis gréco-bactriens diffusent l'hellénisme en Asie."],
- ["Fond de carte (vers l'an 1)","Les territoires dessinés sont ceux de l'an 1, aboutissement de cette longue histoire : empire Han à l'est, empire parthe à l'ouest.","Han"]],
+ ["Flèche violette","Conquête d'Alexandre le Grand (334–323 av. J.-C.), de la Macédoine jusqu'à l'Indus ; ses successeurs séleucides puis gréco-bactriens diffusent l'hellénisme en Asie."]],
 /* 1 Han, Parthes */ [
  ["Empire Han","Capitale Chang'an ; près de 58 millions d'habitants au recensement de l'an 2, administration de fonctionnaires lettrés et monopole d'État du sel et du fer.","Han"],
  ["Xiongnu","Confédération nomade de Mongolie qui rançonne les Han ; divisée en 48 apr. J.-C., sa branche méridionale se soumet à la Chine.","Xiongnu"],
@@ -15,7 +14,7 @@ const INOTES=[
  ["Royaumes saka et indo-parthes","Des peuples iraniens venus des steppes gouvernent l'Afghanistan et le nord-ouest de l'Inde ; Taxila en est la grande ville.","Saka Kingdom"],
  ["Empire romain","Il atteint la Syrie et l'Égypte ; ses marchands achètent soie, poivre et épices payés en or et en argent.","Roman Empire"],
  ["Arabie du Sud","Royaumes himyarite et du Hadramaout : l'encens et la myrrhe y sont récoltés et exportés par caravanes et par mer.","Himyarite Kingdom"],
- ["Kachgar, Taxila","Étapes caravanières : Kachgar, carrefour des routes au débouché du Tarim ; Taxila, ville de marchands."],
+ ["Kachgar et Taxila","Étapes caravanières : Kachgar, carrefour des routes au débouché du Tarim ; Taxila, ville de marchands."],
  ["Pointillés jaunes et bleus","Routes de la soie terrestres (oasis du Tarim, Iran) et route maritime de la mousson (mer Rouge – côte de Malabar)."],
  ["Corée et Japon","Koguryo et Silla apparaissent dans la péninsule ; l'archipel japonais est encore morcelé en chefferies (époque Yayoi).","Koguryo"]],
 /* 2 Kouchans */ [
@@ -38,8 +37,8 @@ const INOTES=[
  ["Koguryo","Royaume du nord de la Corée et de la Mandchourie, à son apogée sous Gwanggaeto (391–412 ou 413).","Koguryo"]],
 /* 4 Bouddhisme Corée Japon */ [
  ["Koguryo","Premier royaume coréen à adopter le bouddhisme (372), venu de Chine du Nord.","Koguryo"],
- ["Silla","Royaume du sud-est, capitale Gyeongju ; il adopte le bouddhisme comme religion d'État en 528 et unifiera la péninsule en 668.","Silla"],
- ["Baekje","Royaume du sud-ouest (non nommé à cette échelle), relais du bouddhisme, de l'écriture et des artisans vers le Japon."],
+ ["Silla","Royaume du sud-est, capitale Gyeongju ; il adopte le bouddhisme comme religion d'État en 528 et unifiera la péninsule (668–676).","Silla"],
+ ["Baekje","Royaume du sud-ouest, capitale Sabi à partir de 538, relais du bouddhisme, de l'écriture et des artisans vers le Japon."],
  ["Yamato","Pouvoir central du Japon ; le prince Shōtoku (574–622) promeut le bouddhisme et fonde le Hōryū-ji, l'un des plus anciens édifices en bois du monde.","Yamato"],
  ["Asuka","Région-capitale du Yamato aux VIe–VIIe s., qui donne son nom à l'époque Asuka."],
  ["Flèche rouge","Chemin du bouddhisme : Chine → Koguryo → Baekje → Japon."],
@@ -76,15 +75,15 @@ const INOTES=[
  ["Srivijaya","Thalassocratie de Palembang qui taxe le passage du détroit de Malacca ; centre d'étude bouddhique visité par le moine Yijing (671).","Srivijaya Empire"],
  ["Borobudur","Considéré comme le plus grand temple bouddhique du monde, élevé par les Shailendra (vers 780–830)."],
  ["Mataram (Java)","Royaume javanais des Shailendra (bouddhistes) et des Sanjaya (hindous), qui bâtissent aussi Prambanan.","Mataram"],
- ["Chenla et Khmers","Le Chenla succède au Funan ; en 802, Jayavarman II proclame l'indépendance des Khmers vis-à-vis de Java, début de l'empire khmer.","Chen-La"],
+ ["Chenla et Khmers","Le Chenla succède au Funan ; en 802, Jayavarman II proclame l'indépendance du pays khmer vis-à-vis de Java, début de l'empire khmer.","Chen-La"],
  ["Champa","Royaume côtier du centre du Viêt Nam, de culture hindoue, peuplé de Chams austronésiens.","Champa"],
  ["Kanchipuram et Canton","Ports et capitales aux deux bouts de la route : Kanchipuram des Pallava, Canton où vivent des marchands arabes et persans."],
  ["Pointillés bleus","Route maritime Inde – Asie du Sud-Est – Chine, rythmée par les moussons."],
  ["Inde vers 800","Trois puissances se disputent Kannauj : Pala (Bengale), Gurjara-Pratihara (nord-ouest), Rashtrakuta (Deccan).","Palas"]],
 /* 10 Corée Japon modèle Tang */ [
  ["Silla unifié","Allié aux Tang, il détruit le Baekje (660) et le Koguryo (668), puis chasse les troupes chinoises lors d'une guerre de 670 à 676 ; le bouddhisme y fleurit (Bulguksa).","Silia"],
- ["Balhae","Fondé en 698 par des réfugiés du Koguryo et des Mohe ; prospère jusqu'à sa destruction par les Khitan (926).","Parhae"],
- ["Japon","État centralisé sur le modèle chinois (réforme de Taika, 645 ; code de Taihō, 701-702).","Japan"],
+ ["Balhae","Fondé en 698 par des réfugiés du Koguryo et des Mohe ; prospère jusqu'à sa destruction par les Khitans (926).","Parhae"],
+ ["Japon","État centralisé sur le modèle chinois (réforme de Taika, 645 ; code de Taihō, 701–702).","Japan"],
  ["Gyeongju","Capitale du Silla, l'une des grandes villes d'Asie orientale."],
  ["Nara et Heian-kyō","Capitales japonaises successives (710, 794) au plan en damier ; Heian-kyō deviendra Kyoto."]],
 /* 11 Bagdad, Perse */ [
@@ -103,16 +102,16 @@ const INOTES=[
  ["Bạch Đằng","Victoire de Ngô Quyền sur les Han du Sud (938) : fin de mille ans de domination chinoise au Viêt Nam."],
  ["Kaesong","Capitale du Goryeo, qui réunifie la Corée en 936."],
  ["Kaifeng","Capitale des Song à partir de 960."],
- ["Flèche verte","Expansion des Khitan depuis la Mandchourie vers la Mongolie et la Chine du Nord."]],
+ ["Flèche verte","Expansion des Khitans depuis la Mandchourie vers la Mongolie et la Chine du Nord."]],
 /* 13 L'an 1000 */ [
  ["Empire Song","Capitale Kaifeng ; papier-monnaie, riz précoce du Champa, examens impériaux ; il paie un tribut aux Liao après le traité de Shanyuan (1005).","Song Empire"],
  ["Liao","Empire khitan des steppes et de Chine du Nord, doté d'une double administration (nomade et chinoise).","Liao"],
- ["Xia occidentaux","Royaume tangoute du Gansu, proclamé en 1038.","Xixia"],
- ["Ghaznévides","Mahmud de Ghazni (998–1030) mène dix-sept raids en Inde (Somnath, 1025-1026).","Ghaznavid Emirate"],
+ ["Tangoutes (Xia)","Pays tangoute de l'ancien Dingnan, en révolte contre les Song depuis 984 ; il ne se proclame empire des Xia occidentaux qu'en 1038.","Xixia"],
+ ["Ghaznévides","Mahmud de Ghazni (998–1030) mène dix-sept raids en Inde (Somnath, 1025–1026).","Ghaznavid Emirate"],
  ["Bouyides","Émirs chiites qui tiennent le calife abbasside de Bagdad sous tutelle (945–1055).","Buwayhid Emirates"],
  ["Chola","Rajaraja Ier (985–1014) et Rajendra Ier (1014–1044) conquièrent Sri Lanka, les Maldives et lancent un raid naval sur Srivijaya (1025).","Chola Empire"],
  ["Empire khmer","Angkor aurait compté jusqu'à 750 000 à un million d'habitants (estimation débattue) ; Angkor Vat sera bâti au XIIe s.","Khmer Empire"],
- ["Japon (Heian)","Régence des Fujiwara ; Murasaki Shikibu écrit le Dit du Genji (années 1000-1010).","Imperial Japan (Fujiwara)"],
- ["Rus' de Kiev","Christianisée en 988 sous Vladimir ; elle commerce avec Byzance par le Dniepr."]]
+ ["Japon (Heian)","Régence des Fujiwara ; Murasaki Shikibu écrit le Dit du Genji (années 1000–1010).","Imperial Japan (Fujiwara)"],
+ ["Rus' de Kiev","Christianisée en 988 sous Vladimir ; elle commerce avec Byzance par le Dniepr.","Kyivan Rus"]]
 ];
 SCENES.forEach((s,i)=>{ if(INOTES[i]) s.k=INOTES[i]; });

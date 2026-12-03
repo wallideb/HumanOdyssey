@@ -279,7 +279,7 @@ const DETAIL={
 "Yemen":{lks:["yemen","hadramaut","mahra"],w:"Histoire du Yémen",ev:[
 [1229,0,"f","Dynastie rassoulide","La dynastie est fondée en 1229 par al-Mansur Omar Ier, fils d'un chef militaire ayyoubide ; elle dure environ 225 ans, jusqu'en 1454, avec Zabid pour capitale.",44.02,13.58],
 [1538,0,"q","Première conquête ottomane","En 1538, Hadım Süleyman Pacha s'empare d'Aden pour les Ottomans et tue son souverain, étendant leur autorité sur le sud du Yémen.",44.2,15.35],
-[1635,0,"i","Les imams chassent les Ottomans","",44.2,15.35],
+[1635,0,"i","Les imams chassent les Ottomans","Menée par l'imam al-Mu'ayyad Muhammad, la guerre contre les Ottomans s'achève en 1635 : son frère al-Hasan les chasse de Zabid et de Moka, leurs dernières places.",44.2,15.35],
 [1839,0,"q","Aden britannique","Le 18 janvier 1839, la Compagnie des Indes orientales débarque des fusiliers marins à Aden pour y établir un port de ravitaillement et lutter contre la piraterie.",45.03,12.8],
 [1962,1970,"c","Guerre civile au Nord","Du 26 septembre 1962 au 1er décembre 1970, royalistes soutenus par l'Arabie saoudite et républicains soutenus par l'Égypte s'affrontent ; les républicains l'emportent.",44.2,15.35,200],
 [1967,0,"i","Indépendance du Sud","Dans la nuit du 29 au 30 novembre 1967, après le retrait britannique, naît la République populaire du Yémen du Sud, qui met fin à 128 ans de domination coloniale.",45.03,12.8],
@@ -315,7 +315,7 @@ const DETAIL={
 [1429,0,"e","Observatoire d'Ulugh Beg","Médersa d'Ulugh Beg ouverte en 1420 ; observatoire construit vers 1429.",66.99,39.67],
 [1500,0,"q","Conquête ouzbèke","Vers 1500, Muhammad Shaybani conquiert les grandes villes de la Transoxiane et établit la domination des Ouzbeks chaybanides.",66.96,39.65],
 [1865,0,"q","Prise de Tachkent","Le 29 juin 1865, les troupes russes du général Tchernaïev prennent Tachkent ; Khodjent tombe en 1867.",69.24,41.3],
-[1868,0,"p","Protectorat russe sur Boukhara","",64.42,39.77],
+[1868,0,"p","Protectorat russe sur Boukhara","En 1868, l'émirat de Boukhara, vaincu par la Russie, perd une grande partie de son territoire dont Samarkand ; il devient un protectorat russe, étendu au reste de l'émirat en 1873.",64.42,39.77],
 [1917,1926,"c","Révolte des Basmatchis","Née de la révolte de 1916 contre la conscription, la résistance basmachi combat le pouvoir russe puis soviétique au Turkestan ; elle est largement écrasée vers le milieu des années 1920.",71.0,40.5,300],
 [1924,0,"f","RSS d'Ouzbékistan","Le 27 octobre 1924, la délimitation nationale soviétique crée la République socialiste soviétique d'Ouzbékistan, l'une de cinq républiques issues du Turkestan, de Boukhara et de Khorezm.",69.24,41.3],
 [1960,2000,"e","Assèchement de la mer d'Aral","Irrigation du coton.",59.6,45.0],

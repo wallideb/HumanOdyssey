@@ -741,7 +741,8 @@ $("#cardGo").onclick=()=>{ const st=stateAt(g), p=st.p; if(st.card){ g=p.t0+p.mo
 function setSnd(v,quiet){ sndOn=v; const b=$("#snd"); b.setAttribute("aria-pressed",String(v)); b.innerHTML=akIcon(v?"son":"son-coupe"); b.setAttribute("aria-label",v?"Son activé":"Son coupé"); if(v&&!quiet){ audio(); chime(); } mem.set("antiquite.son",v?1:0); }
 function setSubs(v){ subsOn=v; $("#cc").setAttribute("aria-pressed",String(v)); dirty=true; mem.set("antiquite.st",v?1:0); }
 const SPEEDS=[1,1.5,.75];
-function setSpeed(v){ speed=v; const t="×"+String(v).replace(".",","); $("#speed").textContent=t; $("#speed").setAttribute("aria-label","Vitesse de lecture : "+t); }
+// La vitesse ne touche que le film et les sous-titres : la musique garde sa cadence (×1) et le tic-tac suit le temps réel.
+function setSpeed(v){ speed=v; if(MUS.a) MUS.a.playbackRate=1; const t="×"+String(v).replace(".",","); $("#speed").textContent=t; $("#speed").setAttribute("aria-label","Vitesse de lecture : "+t); }
 $("#snd").onclick=()=>setSnd(!sndOn); $("#cc").onclick=()=>setSubs(!subsOn);
 $("#speed").onclick=()=>setSpeed(SPEEDS[(SPEEDS.indexOf(speed)+1)%SPEEDS.length]);
 $("#go").onclick=()=>begin(0); $("#again").onclick=()=>{ doSeek(0); play(); };
@@ -815,7 +816,7 @@ addEventListener("hashchange",()=>{ const t=fromHash(); if(t!=null){ pend=t; } }
 if(document.fonts&&document.fonts.ready) document.fonts.ready.then(()=>{ fit(); });
 render(); dirty=false; requestAnimationFrame(frame);
 window.__film={PLANS,TOTAL,ACTSEG,SPARK,LOG,images:FILM_IMAGES,terre,seek,play,pause,begin,toggle,stateAt,timeOfYear,
- state:()=>stateAt(g), g:()=>g, musique:()=>({charge:!!MUS.a,mort:MUS.mort,joue:!!MUS.a&&!MUS.a.paused,volume:MUS.a?+MUS.a.volume.toFixed(3):0,tics:MUS.cote}), mode:()=>mode, playing:()=>playing, frames:()=>frames,
+ state:()=>stateAt(g), g:()=>g, musique:()=>({charge:!!MUS.a,mort:MUS.mort,joue:!!MUS.a&&!MUS.a.paused,volume:MUS.a?+MUS.a.volume.toFixed(3):0,tics:MUS.cote,cadence:MUS.a?MUS.a.playbackRate:null}), mode:()=>mode, playing:()=>playing, frames:()=>frames,
  locate:n=>{ const V=VIEW, P=V.tflat>=.5?flat:ortho; P.rotate(V.rot).scale(V.Rz).translate([V.cx,V.cy]); for(const [R] of V.act) if(ENTS[R.e].n.includes(n)) return P(anchor(R)); for(const [C] of V.cul) if(C.n.includes(n)) return P(C.ll); return null; },
  advance:d=>{ if(mode==="film"){ advance(d); render(); dirty=false; } }, speed:()=>speed, view:()=>VIEW};
 })();

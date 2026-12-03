@@ -77,7 +77,7 @@ const check=(nom,cond,detail)=>{ if(cond){ ok++; console.log('ok   '+nom); } els
  await p.keyboard.press('?'); await p.waitForTimeout(150); check('? ouvre l\'aide',await p.evaluate(()=>document.querySelector('#help').open));
  await p.keyboard.press('Escape'); await p.waitForTimeout(150); check('Échap la ferme',await p.evaluate(()=>!document.querySelector('#help').open));
  await p.keyboard.press('f'); await p.waitForTimeout(300); await p.keyboard.press('f'); await p.waitForTimeout(200);
- await p.click('#speed'); check('vitesse : ×1,5 puis ×0,75 puis ×1',await p.evaluate(()=>__film.speed())===1.5); await p.click('#speed'); await p.click('#speed');
+ await p.click('#speed'); check('vitesse : ×1,5 puis ×0,75 puis ×1',await p.evaluate(()=>__film.speed())===1.5); { const c=await p.evaluate(()=>__film.musique().cadence); check('×1,5 : la musique garde sa cadence normale',c===null||c===1,'cadence '+c); } await p.click('#speed'); await p.click('#speed');
  // barre de progression : clic, glisser, aperçu
  const rr=await p.evaluate(()=>{ const r=document.querySelector('#range').getBoundingClientRect(); return [r.left,r.top+r.height/2,r.width]; });
  await p.mouse.click(rr[0]+rr[2]*.5,rr[1]); await p.waitForTimeout(200);

@@ -313,9 +313,12 @@ function uxTourDraw(){ if(!uxTour) return; const t=TOURS[uxTour.ti], i=uxTour.i,
 /* lieux cités dans l'événement ou l'étape en cours : toujours affichés, quel que soit le zoom */
 var uxFtxt="", uxFset=new Set(), uxFdrawn="", uxTNk="", uxTNs=new Set();
 function uxTourNames(){ try{ if(!uxTour) return new Set(); const key=uxTour.ti+"_"+uxTour.i+(uxTour.all?"a":""); if(key===uxTNk) return uxTNs; uxTNk=key; uxTNs=new Set(); const nn=x=>norm(x.split(/\s*[\/(,]/)[0]).o.trim(); const N=new Set(); TOURS[uxTour.ti].steps.slice(0,uxTour.i+1).forEach(q=>{ N.add(nn(q.place)); (q.mv||[]).forEach(m=>{ N.add(nn(m[0])); if(m[3]) N.add(nn(m[3])); }); }); for(const p of PL) if(N.has(nn(p.n))) uxTNs.add(p.n); return uxTNs; }catch(e){ return new Set(); } }
+var uxFtit=new Set();
 function uxForced(){ try{ let t=""; if(curEvent) t+=curEvent.t+" "+curEvent.x; if(uxTour){ const q=TOURS[uxTour.ti].steps[uxTour.i]; t+=" "+q.t+" "+q.x; }
   if(t===uxFtxt) return uxFset; uxFtxt=t; uxFset=new Set(); if(!t) return uxFset; const T=" "+norm(t).o.replace(/[^a-z0-9]+/g," ")+" ";
-  for(const p of PL){ const n=norm(p.n.split(/\s*[\/(]/)[0]).o.replace(/[^a-z0-9]+/g," ").trim(); if(n.length>2&&T.includes(" "+n+" ")) uxFset.add(p.n); }
+  /* uxFtit : lieux nommés dans le titre de l'événement, prioritaires quand deux lieux cités se chevauchent */
+  const TT=" "+norm(curEvent?curEvent.t:"").o.replace(/[^a-z0-9]+/g," ")+" "; uxFtit=new Set();
+  for(const p of PL){ const n=norm(p.n.split(/\s*[\/(]/)[0]).o.replace(/[^a-z0-9]+/g," ").trim(); if(n.length>2&&T.includes(" "+n+" ")){ uxFset.add(p.n); if(TT.includes(" "+n+" ")) uxFtit.add(p.n); } }
   return uxFset; }catch(e){ return new Set(); } }
 setInterval(()=>{ if(uxTour&&Math.abs(k-trK)>.01*k) uxTourDraw(); const sig=[...uxForced()].join("|")+"#"+(uxTour?uxTour.ti+"_"+uxTour.i+(uxTour.all?"a":""):""); if(sig!==uxFdrawn){ uxFdrawn=sig; if(!trans) drawOverlays(); } },400);
 /* ===== suivi : la vue s'adapte au territoire suivi ===== */

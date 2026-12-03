@@ -141,6 +141,21 @@ function showEvent(v,auto){
  if($("#evx")) $("#evx").onclick=hideEvent;
  if($("#evgo")) $("#evgo").onclick=()=>{ const ce=curEvent; hideEvent(); waiting=null; loop.t=null; if(!playing) start(ce); };
  if(!film&&opt("optZoom")){ const hits=cur.feats.filter(o=>o.r&&o.r.ref&&evPred(v)(o)).map(o=>o.p); let b=bboxOf(hits);
+  /* cartes à configuration evCentre : pas de zoom sur le territoire ou la ville, la carte se centre sur le lieu de l'événement
+     (ou le centre du territoire) dans la zone libre, à l'échelle courante */
+  if(CFG.evCentre){ const c=v.at||(b&&[b.x+b.w/2,b.y+b.h/2]); if(!c) return; const ev0=v;
+   /* le lieu doit être dans la zone libre (entre l'année et le carton, hors des bords) : sinon la carte glisse juste assez pour l'y amener.
+      Calcul différé : le carton n'a sa taille et sa place définitives qu'après sa mise en page. */
+   setTimeout(()=>{ if(curEvent!==ev0) return;
+    const wr=$("#mapwrap").getBoundingClientRect(), vb=svg.parentNode.getBoundingClientRect(), s0=Math.min(vb.width/GEO.W,vb.height/GEO.H); if(!s0) return;
+    const cr=card.hidden?null:card.getBoundingClientRect(), top=Math.max(wr.top,$("#yearbig").getBoundingClientRect().bottom)+40;
+    const bot=(cr&&cr.width&&cr.top>top+80?cr.top:wr.bottom)-40, x0=wr.left+60, x1=wr.right-60;
+    /* position à l'écran calculée depuis la caméra (k, tx, ty) et non depuis le SVG, qui peut être en plein vol */
+    const a=s0*k, sx=vb.left+(vb.width-GEO.W*s0)/2+s0*tx+c[0]*a, sy=vb.top+(vb.height-GEO.H*s0)/2+s0*ty+c[1]*a;
+    const dx=sx<x0?x0-sx+40:sx>x1?x1-sx-40:0, dy=sy<top?top-sy+30:sy>bot?bot-sy-30:0;
+    if(!dx&&!dy) return; if(!camBack) camBack={k,tx,ty};
+    const kk=Math.max(1,k), w=GEO.W/(kk*1.15), h=GEO.H/(kk*1.15), cx=(GEO.W/2-tx)/k-dx/a, cy=(GEO.H/2-ty)/k-dy/a;
+    flyTo({x:cx-w/2,y:cy-h/2,w,h},800,0,true); },150); return; }
   if(!b&&v.at) b={x:v.at[0]-60,y:v.at[1]-60,w:120,h:120};
   if(b&&b.w<GEO.W*.4&&b.h<GEO.H*.4){ if(!camBack) camBack={k,tx,ty};
    /* le carton occupe le bas de la carte : on cadre le lieu dans la partie restée libre au-dessus, pour qu'il ne soit pas caché */

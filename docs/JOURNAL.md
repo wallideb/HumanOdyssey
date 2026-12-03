@@ -367,3 +367,21 @@ Audit par clics réels (`AUDIT_BASE=https://wallideb.github.io/HumanOdyssey/dev/
 - **Film antique** : lecture intégrale à ×1,5 sans erreur (38 plans dans l'ordre, 24 tournants illustrés). Les 2 « reculs d'horloge »
   relevés sont la fin des retours en arrière des plans 13 et 28 (2 ans, mesure prise juste après la levée de l'indicateur de retour) :
   pas un défaut. Vitesse ×1,5 : seuls film et sous-titres accélèrent, la musique garde sa cadence (contrôle ajouté, 68 vérifications).
+- **Séance du 3 décembre 2026 (suite)** :
+  - Corrections tirées de Wikipédia dans les films « Avant l'an 1000 » (Hongrois : installation progressive puis franchissement des
+    Carpates ; Caral ; Cueva de las Manos ; Tasmanie, fourchette de deux sources ; noms corrigés par `d15_intro_corr.js`).
+  - Accueil : vitesse ×1 / ×1,5 / ×0,75, « agrandir » l'image (pause du film, pas de la musique, légende et lien Wikipédia),
+    compteur de population estimée (`refonte/ui/population.js` : moyenne PRB, HYDE, McEvedy & Jones), drapeau de signalement non tronqué.
+    Plongée vers la région choisie (zoom, fondu au noir, ouverture après environ 1 s de noir ; crochet `atlasPlongee` du kit).
+  - Film antique : même compteur ; rouge si croissance < 0,01 %/an (stagnation ou recul) ou > 2 fois la moyenne du film.
+  - Films « Avant l'an 1000 » : changement de mode ou clic pendant le film ne casse plus l'interface (`modes.js`) ; cadre pointillé des
+    pays sélectionnés retiré ; année ajustée à la place libre (`ybFit`, `m2.js`) ; cadres « agrandir » masqués pendant le film.
+    Test de clics au hasard (12 films × bureau/téléphone) : aucun problème.
+  - Cartes : fondu des bords réduit de moitié (les pays des extrémités paraissaient flous) ; mode clair : mer bleutée, halo côtier
+    bleu soutenu qui s'éclaircit vers le large. Amériques (`evCentre` dans `d0_config.js`) : plus de zoom sur un événement, la carte
+    glisse seulement si le lieu sort de la zone libre ; les lieux cités par un événement s'affichent à toute échelle (signature de
+    redessin corrigée dans `layers.js`), priorité au lieu du titre (Tenochtitlan).
+  - Descriptions d'événements par pays : Afrique 183 textes (11 restent vides, dates à vérifier), Asie 248 (2 vides) ; sources
+    Wikipédia lues par deux sous-agents, relues. Dates corrigées : Lan Xang 1353, guerre du Cachemire 1947-1949.
+  - Reste : règle flèches / événements en mode Essentiel (question posée à l'utilisateur), refonte « cinéma » des films avant 1000
+    (reportée par l'utilisateur).

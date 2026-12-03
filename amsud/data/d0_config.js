@@ -1,7 +1,7 @@
 // Configuration propre à la carte « Amérique du Sud »
 const SHORT={}, SYM={}, MOD={}, DETAIL={}, EVENTS=[];
 const TWCFG={a:"Nations autochtones",b:"Empires et États coloniaux"};
-const CFG={title:"Amérique du Sud",h1:"Royaumes et empires d'Amérique du Sud, de l'an 1000 à aujourd'hui",key:"amsud",ROT:[62,16],
+const CFG={evCentre:true /* événement : la carte se centre sans changer d'échelle (demande du 3/12/2026) */,title:"Amérique du Sud",h1:"Royaumes et empires d'Amérique du Sud, de l'an 1000 à aujourd'hui",key:"amsud",ROT:[62,16],
  SNAPS:[1000,1200,1400,1470,1530,1550,1600,1650,1715,1783,1800,1815,1825,1830,1880,1900,1914,1938],
  ERAS:[[1000,1438,"Royaumes andins et peuples autonomes","#d9c9a3"],[1438,1533,"Tawantinsuyu, l'empire inca","#e2c7a0"],[1533,1700,"Conquête et colonies ibériques","#c9cfa7"],[1700,1808,"Réformes et révoltes coloniales","#d6c1b0"],[1808,1830,"Indépendances","#cfd8b8"],[1830,1914,"Nations, caudillos et frontières","#e2b9a4"],[1914,1990,"Populismes, dictatures et guerre froide","#c8c2d6"],[1990,2027,"Démocraties contemporaines","#b9cfd6"]],
  home:"Couleur pleine : entité souveraine ou peuple autonome. Hachures : domination d'une puissance extérieure (couleur de cette puissance). Cliquez un territoire pour sa fiche ; pendant la lecture, la carte s'arrête à chaque changement profond de l'entité sélectionnée.",

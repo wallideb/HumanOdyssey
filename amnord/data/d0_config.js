@@ -1,6 +1,6 @@
 // Configuration propre à la carte « Amérique du Nord »
 const SHORT={}, SYM={}, MOD={}, DETAIL={}, EVENTS=[];
-const CFG={title:"Amérique du Nord",h1:"Royaumes et empires d'Amérique du Nord, de l'an 1000 à aujourd'hui",key:"amnord",ROT:[96,-44],
+const CFG={evCentre:true /* événement : la carte se centre sans changer d'échelle (demande du 3/12/2026) */,title:"Amérique du Nord",h1:"Royaumes et empires d'Amérique du Nord, de l'an 1000 à aujourd'hui",key:"amnord",ROT:[96,-44],
  SNAPS:[1000,1200,1400,1492,1530,1600,1650,1700,1715,1763],
  ERAS:[[1000,1350,"Chefferies du Mississippi et cités mésoaméricaines","#d8cba8"],[1350,1492,"Triple Alliance et nations autochtones","#cfd8b8"],[1492,1607,"Conquête espagnole et premiers contacts","#e2c9a0"],[1607,1763,"Empires coloniaux rivaux","#d6c1b0"],[1763,1821,"Révolutions et indépendances","#c9b8d6"],[1821,1890,"Expansion vers l'Ouest et guerres autochtones","#e2b9a4"],[1890,1945,"Puissance américaine, révolution mexicaine","#c9a3a3"],[1945,2027,"Guerre froide, droits civiques et autonomie autochtone","#b9cfd6"]],
  home:"Couleur pleine : nation autochtone, État ou colonie qui contrôle la plus grande partie du territoire. Hachures : domination d'une puissance extérieure (couleur de cette puissance). Le mode « Peuples autochtones » ne colore que les terres des nations autochtones, pour suivre leurs cessions au fil du temps. Cliquez un territoire pour sa fiche.",

@@ -69,7 +69,7 @@ SUJETS = {
  "accueil:L'agriculture": ['Neolithic Revolution', 'Göbekli Tepe', 'Fertile Crescent'],
  "accueil:Le bétail": ['Aurochs', 'Domestication of cattle', 'Cattle'],
  "accueil:Le chat, gardien des greniers": ['Shillourokambos', 'Domestication of the cat', 'African wildcat'],
- "accueil:Le cheval": ['Przewalski\'s horse', 'Horse', 'Sintashta culture'],
+ "accueil:Le cheval, domestiqué deux fois": ["Przewalski's horse", 'Horse', 'Sintashta culture'],
 }
 LIBRE = re.compile(r'cc[ -]?by|cc[ -]?sa|cc0|public domain|^pd|gfdl|free art|copyrighted free use|attribution', re.I)
 NONLIBRE = re.compile(r'\b(nc|nd)\b|non-?commercial|no ?deriv|fair use', re.I)

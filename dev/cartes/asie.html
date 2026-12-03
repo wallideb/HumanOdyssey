@@ -3167,7 +3167,7 @@ const DETAIL={
 "Yemen":{lks:["yemen","hadramaut","mahra"],w:"Histoire du Yémen",ev:[
 [1229,0,"f","Dynastie rassoulide","La dynastie est fondée en 1229 par al-Mansur Omar Ier, fils d'un chef militaire ayyoubide ; elle dure environ 225 ans, jusqu'en 1454, avec Zabid pour capitale.",44.02,13.58],
 [1538,0,"q","Première conquête ottomane","En 1538, Hadım Süleyman Pacha s'empare d'Aden pour les Ottomans et tue son souverain, étendant leur autorité sur le sud du Yémen.",44.2,15.35],
-[1635,0,"i","Les imams chassent les Ottomans","",44.2,15.35],
+[1635,0,"i","Les imams chassent les Ottomans","Menée par l'imam al-Mu'ayyad Muhammad, la guerre contre les Ottomans s'achève en 1635 : son frère al-Hasan les chasse de Zabid et de Moka, leurs dernières places.",44.2,15.35],
 [1839,0,"q","Aden britannique","Le 18 janvier 1839, la Compagnie des Indes orientales débarque des fusiliers marins à Aden pour y établir un port de ravitaillement et lutter contre la piraterie.",45.03,12.8],
 [1962,1970,"c","Guerre civile au Nord","Du 26 septembre 1962 au 1er décembre 1970, royalistes soutenus par l'Arabie saoudite et républicains soutenus par l'Égypte s'affrontent ; les républicains l'emportent.",44.2,15.35,200],
 [1967,0,"i","Indépendance du Sud","Dans la nuit du 29 au 30 novembre 1967, après le retrait britannique, naît la République populaire du Yémen du Sud, qui met fin à 128 ans de domination coloniale.",45.03,12.8],
@@ -3203,7 +3203,7 @@ const DETAIL={
 [1429,0,"e","Observatoire d'Ulugh Beg","Médersa d'Ulugh Beg ouverte en 1420 ; observatoire construit vers 1429.",66.99,39.67],
 [1500,0,"q","Conquête ouzbèke","Vers 1500, Muhammad Shaybani conquiert les grandes villes de la Transoxiane et établit la domination des Ouzbeks chaybanides.",66.96,39.65],
 [1865,0,"q","Prise de Tachkent","Le 29 juin 1865, les troupes russes du général Tchernaïev prennent Tachkent ; Khodjent tombe en 1867.",69.24,41.3],
-[1868,0,"p","Protectorat russe sur Boukhara","",64.42,39.77],
+[1868,0,"p","Protectorat russe sur Boukhara","En 1868, l'émirat de Boukhara, vaincu par la Russie, perd une grande partie de son territoire dont Samarkand ; il devient un protectorat russe, étendu au reste de l'émirat en 1873.",64.42,39.77],
 [1917,1926,"c","Révolte des Basmatchis","Née de la révolte de 1916 contre la conscription, la résistance basmachi combat le pouvoir russe puis soviétique au Turkestan ; elle est largement écrasée vers le milieu des années 1920.",71.0,40.5,300],
 [1924,0,"f","RSS d'Ouzbékistan","Le 27 octobre 1924, la délimitation nationale soviétique crée la République socialiste soviétique d'Ouzbékistan, l'une de cinq républiques issues du Turkestan, de Boukhara et de Khorezm.",69.24,41.3],
 [1960,2000,"e","Assèchement de la mer d'Aral","Irrigation du coton.",59.6,45.0],
@@ -4172,7 +4172,7 @@ const ARRIVALS=[
 [1644,"qing","war",[123.4,41.8,"depuis Moukden"],[116.4,39.9],"Les Mandchous prennent Pékin","e:Battle of Shanhai Pass"],
 [1757,"britain","war",[80.3,13.1,"depuis Madras"],[88.25,23.8],"Plassey : Clive conquiert le Bengale","e:Battle of Plassey"],
 [1819,"britain","sea",[98.3,5.4,"depuis Penang"],[103.85,1.29],"Raffles fonde Singapour","e:Stamford Raffles"],
-[1840,"britain","sea",[80,6,"depuis l'Inde"],[122.1,30.0],"Première guerre de l'opium","e:First Opium War"],
+[1839,"britain","sea",[80,6,"depuis l'Inde"],[122.1,30.0],"Première guerre de l'opium","e:First Opium War"],
 [1853,"usa","sea",[127.8,26.2,"depuis les îles Ryūkyū"],[139.72,35.25],"Perry à Uraga : ouverture du Japon","e:Perry Expedition"],
 [1858,"france","sea",[114.2,22.3,"depuis la Chine"],[108.22,16.07],"Les Français à Tourane (Da Nang)","e:Siege of Tourane"],
 [1860,"britain","war",[114.17,22.3,"depuis Hong Kong"],[117.2,39.1],"Deuxième guerre de l'opium : Tianjin","e:Second Opium War"],
@@ -5367,9 +5367,16 @@ const arrTop=document.createElementNS(NS,"g"); arrTop.setAttribute("class","arrg
 const ARR_SPAN=8, SWORD="M-7,-7 L7,7 M7,-7 L-7,7 M-8,-3 L-3,-8 M8,-3 L3,-8"; let arrSig=""; const ARRS=typeof ARRIVALS!=="undefined"?ARRIVALS:[];
 const SHIP="M-9,2 L9,2 L6,6 L-6,6 Z M-0.6,2 L-0.6,-12 L0.6,-12 L0.6,2 Z M1,-11 Q8,-6 1,-1 Z M-1,-10 Q-7,-6 -1,-2 Z";
 function arrSrc(s){ return s.startsWith("w:")?"https://fr.wikipedia.org/w/index.php?search="+encodeURIComponent(s.slice(2)):s.startsWith("e:")?"https://en.wikipedia.org/w/index.php?search="+encodeURIComponent(s.slice(2)):s; }
+/* mode Essentiel (choix de l'utilisateur, 3/12/2026) : seules restent les flèches liées à une étape Essentiel
+   (événement d'année proche, à 3 ans près, dont le titre partage un mot significatif avec celui de la flèche) */
+const arrMots=t=>t.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9 ]/g," ").split(/\s+/).filter(w=>w.length>3&&!["dans","pour","avec","sous","depuis","contre","prise","fondation","guerre","prennent","premiere"].includes(w));
+let arrEssC=null;
+function arrEss(a){ if(!arrEssC){ arrEssC=new Map(); const P=EV.filter(v=>v.kind==="main"&&typeof MAJSET!=="undefined"&&MAJSET.has(v.y+"|"+v.t));
+  for(const x of ARRS){ const w=arrMots(x[5]+" "+(x[3][2]||"")); arrEssC.set(x,P.some(v=>Math.abs(v.y-x[0])<=3&&arrMots(v.t).some(m=>w.includes(m)))); } }
+ return arrEssC.get(a); }
 function drawArrivals(force){
- const on=(!$("#optArr")||opt("optArr"))&&!film&&!(typeof intro!=="undefined"&&intro)&&!(typeof uxTour!=="undefined"&&uxTour), act=on?ARRS.filter(a=>year>=a[0]&&year<a[0]+(a[7]||ARR_SPAN)):[];
- const sig=act.length?act.map(a=>a[0]+a[5]).join("|")+"@"+k.toFixed(2)+"@"+Math.round(tx/30)+"@"+Math.round(ty/30)+"@"+(card.hidden?0:1)+"@"+year+"@"+(window.TXTB||[]).length+"@"+(window.INSB||[]).map(q=>Math.round(q.x0)).join(","):""; if(sig===arrSig&&!force) return; arrSig=sig;
+ const on=(!$("#optArr")||opt("optArr"))&&!film&&!(typeof intro!=="undefined"&&intro)&&!(typeof uxTour!=="undefined"&&uxTour), act=on?ARRS.filter(a=>year>=a[0]&&year<a[0]+(a[7]||ARR_SPAN)&&(MODE!=="essentiel"||!MAJSET.size||arrEss(a))):[];
+ const sig=act.length?MODE+act.map(a=>a[0]+a[5]).join("|")+"@"+k.toFixed(2)+"@"+Math.round(tx/30)+"@"+Math.round(ty/30)+"@"+(card.hidden?0:1)+"@"+year+"@"+(window.TXTB||[]).length+"@"+(window.INSB||[]).map(q=>Math.round(q.x0)).join(","):""; if(sig===arrSig&&!force) return; arrSig=sig;
  const u=1.9/(k/(typeof UPX==="function"?UPX():1)), f=n=>n.toFixed(1); let h="", ht="", abox=[];
  let vis=null; try{ const w=$("#mapwrap").getBoundingClientRect(), m=arrG.getScreenCTM().inverse(), P=(x,y)=>{ const q=svg.createSVGPoint(); q.x=x; q.y=y; return q.matrixTransform(m); }, A=P(w.left+8,w.top+8), Bq=P(w.right-8,w.bottom-8); vis={x0:A.x,y0:A.y,x1:Bq.x,y1:Bq.y};
   /* le carton d'événement est un obstacle : aucune étiquette de flèche ne se glisse dessous */

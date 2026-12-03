@@ -4987,9 +4987,16 @@ const arrTop=document.createElementNS(NS,"g"); arrTop.setAttribute("class","arrg
 const ARR_SPAN=8, SWORD="M-7,-7 L7,7 M7,-7 L-7,7 M-8,-3 L-3,-8 M8,-3 L3,-8"; let arrSig=""; const ARRS=typeof ARRIVALS!=="undefined"?ARRIVALS:[];
 const SHIP="M-9,2 L9,2 L6,6 L-6,6 Z M-0.6,2 L-0.6,-12 L0.6,-12 L0.6,2 Z M1,-11 Q8,-6 1,-1 Z M-1,-10 Q-7,-6 -1,-2 Z";
 function arrSrc(s){ return s.startsWith("w:")?"https://fr.wikipedia.org/w/index.php?search="+encodeURIComponent(s.slice(2)):s.startsWith("e:")?"https://en.wikipedia.org/w/index.php?search="+encodeURIComponent(s.slice(2)):s; }
+/* mode Essentiel (choix de l'utilisateur, 3/12/2026) : seules restent les flèches liées à une étape Essentiel
+   (événement d'année proche, à 3 ans près, dont le titre partage un mot significatif avec celui de la flèche) */
+const arrMots=t=>t.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9 ]/g," ").split(/\s+/).filter(w=>w.length>3&&!["dans","pour","avec","sous","depuis","contre","prise","fondation","guerre","prennent","premiere"].includes(w));
+let arrEssC=null;
+function arrEss(a){ if(!arrEssC){ arrEssC=new Map(); const P=EV.filter(v=>v.kind==="main"&&typeof MAJSET!=="undefined"&&MAJSET.has(v.y+"|"+v.t));
+  for(const x of ARRS){ const w=arrMots(x[5]+" "+(x[3][2]||"")); arrEssC.set(x,P.some(v=>Math.abs(v.y-x[0])<=3&&arrMots(v.t).some(m=>w.includes(m)))); } }
+ return arrEssC.get(a); }
 function drawArrivals(force){
- const on=(!$("#optArr")||opt("optArr"))&&!film&&!(typeof intro!=="undefined"&&intro)&&!(typeof uxTour!=="undefined"&&uxTour), act=on?ARRS.filter(a=>year>=a[0]&&year<a[0]+(a[7]||ARR_SPAN)):[];
- const sig=act.length?act.map(a=>a[0]+a[5]).join("|")+"@"+k.toFixed(2)+"@"+Math.round(tx/30)+"@"+Math.round(ty/30)+"@"+(card.hidden?0:1)+"@"+year+"@"+(window.TXTB||[]).length+"@"+(window.INSB||[]).map(q=>Math.round(q.x0)).join(","):""; if(sig===arrSig&&!force) return; arrSig=sig;
+ const on=(!$("#optArr")||opt("optArr"))&&!film&&!(typeof intro!=="undefined"&&intro)&&!(typeof uxTour!=="undefined"&&uxTour), act=on?ARRS.filter(a=>year>=a[0]&&year<a[0]+(a[7]||ARR_SPAN)&&(MODE!=="essentiel"||!MAJSET.size||arrEss(a))):[];
+ const sig=act.length?MODE+act.map(a=>a[0]+a[5]).join("|")+"@"+k.toFixed(2)+"@"+Math.round(tx/30)+"@"+Math.round(ty/30)+"@"+(card.hidden?0:1)+"@"+year+"@"+(window.TXTB||[]).length+"@"+(window.INSB||[]).map(q=>Math.round(q.x0)).join(","):""; if(sig===arrSig&&!force) return; arrSig=sig;
  const u=1.9/(k/(typeof UPX==="function"?UPX():1)), f=n=>n.toFixed(1); let h="", ht="", abox=[];
  let vis=null; try{ const w=$("#mapwrap").getBoundingClientRect(), m=arrG.getScreenCTM().inverse(), P=(x,y)=>{ const q=svg.createSVGPoint(); q.x=x; q.y=y; return q.matrixTransform(m); }, A=P(w.left+8,w.top+8), Bq=P(w.right-8,w.bottom-8); vis={x0:A.x,y0:A.y,x1:Bq.x,y1:Bq.y};
   /* le carton d'événement est un obstacle : aucune étiquette de flèche ne se glisse dessous */

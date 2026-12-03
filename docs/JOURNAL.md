@@ -359,3 +359,11 @@ Audit par clics réels (`AUDIT_BASE=https://wallideb.github.io/HumanOdyssey/dev/
   cheval (Botai, Volga–Don). Faits et coordonnées relus sur Wikipédia (articles cités dans chaque étape). Non écrit faute de source lue :
   le rôle du cheval jusqu'à l'automobile. Tests de l'accueil adaptés (NB=24). Images des nouvelles étapes : `tools/images_candidats.py
   --nouveaux`, à lancer dans un codespace.
+- **Accueil, suite (3 décembre 2026)** : images des nouvelles étapes ; deux images pour le cheval (Przewalski, coffre de Toutânkhamon),
+  affichées côte à côte. Lieux cités placés sur la carte (règle de l'utilisateur) : Don–basse Volga, Gona, pont des Filles-de-Jacob,
+  Skhul et Misliya (regroupés avec Qafzeh), Levant, ouest de l'Iran, régions du chien. Étiquettes des lieux placées sans chevauchement
+  (`placer()` dans `accueil/page.html`), raccourcies sur téléphone faute de place. Coordonnées de Gona reprises de Wikipédia
+  (12,23° N, 39,23° E), non recoupées.
+- **Film antique** : lecture intégrale à ×1,5 sans erreur (38 plans dans l'ordre, 24 tournants illustrés). Les 2 « reculs d'horloge »
+  relevés sont la fin des retours en arrière des plans 13 et 28 (2 ans, mesure prise juste après la levée de l'indicateur de retour) :
+  pas un défaut. Vitesse ×1,5 : seuls film et sous-titres accélèrent, la musique garde sa cadence (contrôle ajouté, 68 vérifications).

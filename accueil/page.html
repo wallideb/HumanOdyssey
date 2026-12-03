@@ -651,8 +651,16 @@ function finPointeur(e){ pts.delete(e.pointerId); if(pts.size<2) pinch=null; con
 ov.addEventListener("pointerup",finPointeur); ov.addEventListener("pointercancel",finPointeur);
 ov.addEventListener("pointerleave",()=>{ if(hoverK){ hoverK=null; force=true; } ov.classList.remove("hot"); });
 ov.addEventListener("wheel",e=>{ if(mode==="ouverture") return; e.preventDefault(); zoomer(cam.z*Math.exp(-e.deltaY*(e.deltaMode?.05:.0015))); },{passive:false});
+/* départ vers une carte ou le film (même onglet) : plongée vers la région, l'écran passe au noir, puis la page s'ouvre
+   après environ une seconde de noir (demande du 3 décembre 2026) */
+window.atlasPlongee=(k,partir)=>{ const ll=k==="antiquite"?[38,36]:CONT[k]&&CONT[k].c; if(!ll||RM) return false;
+ auto=false; tw=null; voler(ll,1300,3.2);
+ let v=document.querySelector(".ak-veil"); if(!v){ v=document.createElement("div"); v.className="ak-veil"; document.body.appendChild(v); }
+ v.style.transition="opacity 1.4s cubic-bezier(.55,0,.9,.6)"; v.offsetWidth; v.classList.add("is-on");
+ setTimeout(partir,2500); return true; };
+window.addEventListener("pageshow",e=>{ const v=document.querySelector(".ak-veil"); if(e.persisted&&v){ v.style.transition=""; v.classList.remove("is-on"); } });
 function ouvrir(k){ if(!ATLAS_LINKS[k]){ akToast("Pas de carte prévue pour cette région."); return; }
- atlasGo(k,hashDe(k)); auto=false; voler(CONT[k].c,1100,1.5); if(!window.ATLAS_SAME_TAB) akToast(CONT[k].n+" : la carte s'ouvre dans un nouvel onglet."); }
+ atlasGo(k,hashDe(k)); if(window.ATLAS_SAME_TAB) return; auto=false; voler(CONT[k].c,1100,1.5); akToast(CONT[k].n+" : la carte s'ouvre dans un nouvel onglet."); }
 
 /* ---------- frise : un bouton par étape (clavier), balayage au doigt ou à la souris avec aperçu ---------- */
 etapes.innerHTML=STEPS.map((s,i)=>'<button type="button" style="flex:'+DUR[i]+'" data-i="'+i+'" aria-label="Étape '+(i+1)+" : "+esc(s.t)+'"><i></i></button>').join("");

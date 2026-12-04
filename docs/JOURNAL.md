@@ -476,3 +476,18 @@ Audit par clics réels (`AUDIT_BASE=https://wallideb.github.io/HumanOdyssey/dev/
   - un défaut trouvé et corrigé : sur téléphone, à l'étape 11 de l'accueil, l'étiquette « Bacho Kiro » chevauchait la date du
     trajet « ≈ 45 000 ans ». Les dates des trajets réservent maintenant leur place avant le placement des étiquettes des lieux ;
   - reste non vérifié : Safari sur iPhone (seul Chromium est disponible dans la session).
+- **Retours iPhone (Chrome) de l'utilisateur, 4 décembre 2026** :
+  - film antique, téléphone : un tournant ne masque plus les sous-titres. Le carton du tournant remonte au-dessus d'eux, et seule
+    la ligne « tournant » du bas disparaît ;
+  - bouton ⏭ « Aller à la fin » dans le lecteur des films :
+    - film antique : `#toEnd`, qui mène à l'écran de fin ;
+    - accueil : `#bFin`, qui mène au choix des explorations et remplace le bouton texte « Passer le film » ;
+  - récit « avant l'an 1000 » des cartes, téléphone : carton court (titre, 3 lignes, lien « Lire la suite » qui ouvre le texte
+    entier et met en pause ; cible tactile de 44 px). La durée d'une scène est raccourcie en conséquence. La carte reste visible ;
+  - le lieu le plus à l'est d'une scène écrit son nom vers l'intérieur (« Çatalhöyük » sortait de l'écran) ;
+  - bords du fond en relief fondus (`tools/relief_fondu.py`, idempotent ; +50 Ko au total pour six cartes) : le bord rectangulaire
+    se voyait quand la caméra recule ;
+  - audit par clics réels : 16 lignes « FIN ». Restent des alertes anciennes (pastilles de période tronquées, segments de frise
+    étroits, outils sous la fiche) ;
+  - reste à voir : sur téléphone, la scène 2 de l'Europe recule beaucoup (Grande-Bretagne → Anatolie), et l'on voit le bord des
+    données de la carte. Safari n'est pas testé.

@@ -430,3 +430,7 @@ Audit par clics réels (`AUDIT_BASE=https://wallideb.github.io/HumanOdyssey/dev/
     affiché ; « Lire la suite » avec une zone tactile de 43 px ; double clic sur « Continuer » : le second clic n'ouvre plus l'image
     de l'étape suivante (protection de 600 ms dans `ouvrirVisu`). Tests : film 69/69, accueil 77 lignes bonnes, site et
     signalement « TOUT PASSE » ; audit de l'accueil et du film (bureau, téléphone) : 4 « FIN », signalements connus seulement.
+- **Compteur de population de l'accueil (4 décembre 2026, décision de l'utilisateur)** : étiquette « Hominidés (Afrique) » pour les
+  étapes chiffrées d'après l'estimation des hominidés d'Afrique (10 000 – 100 000, Wikipédia en « Prehistoric demography »), « Homo
+  sapiens » ensuite ; la précision (période, nature de l'estimation, source) s'affiche aussi sur téléphone. Non vérifié : le chiffre
+  « ≈ 2 – 8 millions » du dernier maximum glaciaire n'a pas été retrouvé dans les articles relus.

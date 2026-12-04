@@ -470,3 +470,9 @@ Audit par clics réels (`AUDIT_BASE=https://wallideb.github.io/HumanOdyssey/dev/
   `tools/test_site.js` teste les deux versions (en version restreinte : liens grisés, `atlasGo` sans effet). Les cartes seront
   plus tard reprises sous forme de films (plan « vue monde ») ; elles restent dans le dépôt, pour archive et pour une future option
   « cartes seules ».
+- **Vérification avant `main` (4 décembre 2026)** :
+  - audit par clics réels **sur la version `dev` en ligne** (vraies images Wikimedia, vraie musique), accueil et film, bureau et
+    téléphone : 4 lignes « FIN », aucun état inattendu ; planches relues ;
+  - un défaut trouvé et corrigé : sur téléphone, à l'étape 11 de l'accueil, l'étiquette « Bacho Kiro » chevauchait la date du
+    trajet « ≈ 45 000 ans ». Les dates des trajets réservent maintenant leur place avant le placement des étiquettes des lieux ;
+  - reste non vérifié : Safari sur iPhone (seul Chromium est disponible dans la session).

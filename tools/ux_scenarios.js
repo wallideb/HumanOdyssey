@@ -110,7 +110,7 @@ exports.accueil=async({p,etape,clic,existe,sl,tel})=>{
  await etape('film-zoom',tel?[async()=>{await p.touchscreen.tap(195,250);await sl(400)}]:['#bPlus','#bPlus',()=>sl(800)]);
  await etape('film-repos-lecture',tel?['#bLecture',()=>sl(5500)]:['#bCadre','#bLecture',()=>sl(5500)]);
  await etape('film-fin',[()=>rappel('button[data-i="14"]'),'button[data-i="14"]',()=>sl(6000)]);
- await etape('explorer',[async()=>{if(await existe('#bPasser'))return clic('#bPasser')},()=>sl(3000)]);
+ await etape('explorer',[async()=>{await rappel('#bFin');if(await existe('#bFin'))return clic('#bFin');return 'pas de bouton « Passer le film » dans le lecteur'},()=>sl(3000)]);
  await etape('explorer-bas',[async()=>{await p.evaluate(()=>{window.scrollTo(0,document.documentElement.scrollHeight);for(const e of document.querySelectorAll('*'))if(e.scrollHeight>e.clientHeight+40&&/(auto|scroll)/.test(getComputedStyle(e).overflowY))e.scrollTop=e.scrollHeight})}]);
  await etape('menu-atlas','.ak-brand');
  await etape('vers-carte',['.ak-menu [data-atlas="afrique"]',()=>sl(3500)],()=>!p.url().includes('cartes/afrique')&&'le menu n\'ouvre pas la carte d\'Afrique');

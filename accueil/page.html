@@ -50,7 +50,7 @@ html,body{margin:0;height:100%;background:#05070d;overflow:hidden}
 .ac-haut .ak-btn{height:44px;flex:none}
 .ac-etroit{display:none}
 .ac-haut .ak-btn--icon{width:44px}
-.ac:not([data-mode="film"]) #bPasser,.ac:not([data-mode="explorer"]) #bFilm{display:none}
+#bPasser,.ac:not([data-mode="explorer"]) #bFilm{display:none}
 #bSon[aria-pressed="false"]{color:var(--ak-muted)}
 /* écran-titre */
 .ac-ouverture{position:absolute;z-index:7;left:max(6vw,28px);top:50%;transform:translateY(-50%);width:min(620px,48vw);display:grid;gap:20px;justify-items:start}
@@ -289,6 +289,7 @@ html,body{margin:0;height:100%;background:#05070d;overflow:hidden}
    <button type="button" class="ak-btn ak-btn--icon ak-btn--ghost" id="bPrec" aria-label="Étape précédente" data-ak-tip="Étape précédente (←)"><span data-ak-icon="precedent"></span></button>
    <button type="button" class="ak-btn ak-btn--icon ak-btn--pri ak-btn--round" id="bLecture" aria-label="Lecture"></button>
    <button type="button" class="ak-btn ak-btn--icon ak-btn--ghost" id="bSuiv" aria-label="Étape suivante" data-ak-tip="Étape suivante (→)"><span data-ak-icon="suivant"></span></button>
+   <button type="button" class="ak-btn ak-btn--icon ak-btn--ghost" id="bFin" aria-label="Passer le film (aller au choix des explorations)" data-ak-tip="Passer le film"><span data-ak-icon="fin"></span></button>
   </div>
   <div class="ac-etapes" id="etapes" role="group" aria-label="Étapes du film"></div>
   <div class="ak-frise__end"><button type="button" class="ak-btn ak-btn--ghost ac-vitesse" id="bVitesse" aria-label="Vitesse du film : ×1" data-ak-tip="Vitesse du film (la musique garde son rythme)" data-ak-tip-pos="top-end">×1</button><span class="ac-compte ak-num" id="compte" aria-hidden="true"></span></div>
@@ -834,7 +835,7 @@ document.addEventListener("keydown",e=>{
 });
 
 /* ---------- boutons ---------- */
-$("#bPasser").onclick=()=>versExplorer();
+$("#bPasser").onclick=()=>versExplorer(); $("#bFin").onclick=()=>versExplorer();   // « Passer le film » : bouton ⏭ du lecteur ; #bPasser (haut d'écran) n'est plus affiché
 const revoir=()=>versFilm(repriseIdx(),true);
 $("#bFilm").onclick=revoir; $("#bFilm2").onclick=()=>versFilm(0,true);
 bSon.onclick=sonBascule; bPlein.onclick=plein;

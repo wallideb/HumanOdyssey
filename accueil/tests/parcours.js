@@ -60,7 +60,7 @@ const BRUIT=/Failed to load resource/;   // ligne réseau du navigateur pour un 
 
  /* D. défauts d'avant refonte : extrémités, relance différée */
  { const s=await ouvrir(b,'portable'), {pg}=s; await pg.click('#bUn'); await pg.waitForTimeout(300);
-  await pg.keyboard.press('ArrowLeft'); await pg.keyboard.press('ArrowLeft'); await pg.click('#bPasser'); await pg.waitForTimeout(200); await pg.click('#bFilm'); await pg.waitForTimeout(450);
+  await pg.keyboard.press('ArrowLeft'); await pg.keyboard.press('ArrowLeft'); await pg.click('#bFin'); await pg.waitForTimeout(200); await pg.click('#bFilm'); await pg.waitForTimeout(450);
   await pg.keyboard.press('ArrowRight'); await pg.waitForTimeout(2600);
   const j=await pg.evaluate(()=>window.__accueil.journal.join(',')), e=await s.etat();
   ok('D : ← à la première étape ne réaffiche rien ; Passer puis Revoir puis → : pas de retour différé à l\'étape 1',j==='0,0,1'&&e.cur===1,j);

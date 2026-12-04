@@ -288,6 +288,16 @@ html:not(.ak-noveil)::before{content:"";position:fixed;z-index:9999;inset:0;back
 .ak-menu__pied{display:flex;flex-wrap:wrap;gap:4px 16px;margin:14px 0 0;padding-top:12px;border-top:1px solid var(--ak-line);font-size:13.5px}
 .ak-menu__pied a{color:var(--ak-muted);text-decoration:underline;text-decoration-color:var(--ak-line);text-underline-offset:3px}
 .ak-menu__pied a:hover,.ak-menu__pied a[aria-current]{color:var(--ak-ink)}
+/* Page pas encore publiée (ATLAS_PUBLIEES) : grisée, non cliquable, mention « À venir prochainement » */
+a.is-avenir{cursor:default}
+a.is-avenir .ak-link__pic,a.is-avenir .ak-link__name,a.is-avenir .ak-link__text{opacity:.5;filter:grayscale(1)}
+a.is-avenir:hover,.ak-next a.is-avenir:hover{background:transparent;border-color:var(--ak-line)}
+.ak-menu a.is-avenir:hover{border-color:transparent}
+a.is-avenir .ak-link__state{color:var(--ak-muted);font-style:italic}
+.ak-link--tile.is-avenir .ak-link__state{color:#e9e4d8;background:rgba(5,7,13,.6);font-size:11.5px}
+/* la mention passe sous le texte : elle ne couvre ni l'image d'une tuile ni le texte d'une ligne */
+a.is-avenir.ak-link:not(.ak-link--tile) .ak-link__state{grid-row:auto;grid-column:2;font-size:12.5px}
+.ak-link--tile.is-avenir .ak-link__state{position:static;order:9;padding:0 3px;background:none;color:var(--ak-muted);font-size:12px;line-height:1.25}
 /* ===== Accueil : « Le peuplement de la Terre » et la porte d'entrée de l'atlas =====
    Une seule scène plein écran (toujours sombre). Trois états, portés par data-mode sur #scene :
    ouverture (écran-titre), film (étapes du peuplement), explorer (choix des explorations). */
@@ -507,6 +517,10 @@ html,body{margin:0;height:100%;background:#05070d;overflow:hidden}
 @media (min-width:900px) and (max-height:640px){.ac-ouverture{gap:14px}.ac-ouverture .ak-display{font-size:clamp(38px,9.5vh,64px)}}
 @media (pointer:coarse){.ac-zoom .ac-fin{display:none}}
 @media (prefers-reduced-motion:reduce){.mk .pulse{animation:none}.ac-carte,.ac-carte__img canvas{transition:none}.ac-carte:hover,.ac-carte:hover canvas{transform:none}.ac-dialogue{animation:none}}
+/* carte pas encore publiée (ATLAS_PUBLIEES) : grisée, sans effet au survol */
+.ac-carte.is-avenir{cursor:default}.ac-carte.is-avenir .ac-carte__img,.ac-carte.is-avenir .ac-carte__nom,.ac-carte.is-avenir .ac-carte__txt{opacity:.5;filter:grayscale(1)}
+.ac-carte.is-avenir .ac-carte__go{font-style:italic;color:var(--ak-muted)}
+.ac-carte.is-avenir:hover{border-color:var(--ak-line);background:rgba(11,18,32,.72)}.ac-carte.is-avenir:hover,.ac-carte.is-avenir:hover canvas{transform:none}
 /* téléphone : pas de pause aux étapes, donc pas de flèche « Continuer » (le lecteur garde ses boutons) */
 @media (max-width:899px){#bContinuer.ak-btn--icon{display:none}}
 </style>
@@ -580,14 +594,14 @@ html,body{margin:0;height:100%;background:#05070d;overflow:hidden}
    <header class="ac-ex-tete">
     <p class="ak-label">La suite du voyage</p>
     <h2 class="ak-display ac-ex-titre" id="exTitre" tabindex="-1">Choisir une exploration</h2>
-    <p class="ak-lead">Les cartes de cet atlas reprennent l'histoire à partir de l'an 1000 : royaumes, empires, échanges et conflits, jusqu'au monde actuel. Un film à part raconte l'Antiquité.</p>
+    <p class="ak-lead" id="exLead">Les cartes de cet atlas reprennent l'histoire à partir de l'an 1000 : royaumes, empires, échanges et conflits, jusqu'au monde actuel. Un film à part raconte l'Antiquité.</p>
    </header>
    <div class="ac-ex-sec">
     <p class="ak-label">Le film <span>avant l'an 1000</span></p>
     <div id="exFilm"></div>
    </div>
    <div class="ac-ex-sec">
-    <p class="ak-label">Royaumes et empires <span>six cartes, de l'an 1000 à aujourd'hui</span></p>
+    <p class="ak-label">Royaumes et empires <span id="exCartesLbl">six cartes, de l'an 1000 à aujourd'hui</span></p>
     <div class="ac-cartes" id="exCartes"></div>
    </div>
    <div class="ac-modes">
@@ -740,6 +754,12 @@ const ATLAS_LINKS={
  credits:"credits.html",
  mentions:"mentions-legales.html"
 };
+/* Pages publiées (interrupteur unique) : null = toutes. tools/build_site.py remplace null par la liste de publication.json
+   pour la version visée (main : accueil et film antique pour l'instant). Une page absente de la liste reste dans le dépôt et
+   dans les menus, grisée, avec « À venir prochainement » ; ses liens ne mènent nulle part. Crédits et mentions : toujours publiés. */
+const ATLAS_PUBLIEES=null;
+function atlasPubliee(cle){return !ATLAS_PUBLIEES||ATLAS_PUBLIEES.indexOf(cle)>=0||cle==="credits"||cle==="mentions"}
+const ATLAS_AVENIR="À venir prochainement";
 /* Vrai = navigation dans le même onglet, avec fondu de sortie (site final). Faux = nouvel onglet (artefacts). */
 var ATLAS_SAME_TAB=window.ATLAS_SAME_TAB===true;
 
@@ -793,6 +813,7 @@ function atlasHref(cle,hash){
  return(ATLAS_LINKS[cle]||"")+(h?"#"+h:"");
 }
 function atlasGo(cle,hash){
+ if(!atlasPubliee(cle)){if(typeof akToast==="function")akToast(((ATLAS_PAGES.find(p=>p[0]===cle)||[])[1]||"Cette page")+" : "+ATLAS_AVENIR.toLowerCase()+".");return}
  const u=atlasHref(cle,hash);
  if(!window.ATLAS_SAME_TAB){window.open(u,"_blank","noopener");return}
  let memePage=false;try{memePage=new URL(u,location.href).href.split("#")[0]===location.href.split("#")[0]}catch(e){}
@@ -806,6 +827,10 @@ function atlasGo(cle,hash){
 }
 function atlasLink(a){
  const k=a.getAttribute("data-atlas");if(!ATLAS_LINKS[k])return;
+ if(!atlasPubliee(k)){a.removeAttribute("href");a.removeAttribute("target");a.classList.add("is-avenir");a.setAttribute("aria-disabled","true");
+  const st=a.querySelector(".ak-link__state");if(st)st.textContent=ATLAS_AVENIR;
+  else if(!a.querySelector(".ak-avenir")&&a.classList.contains("ak-link")){const b=document.createElement("span");b.className="ak-link__state ak-avenir";b.textContent=ATLAS_AVENIR;a.appendChild(b)}
+  return}
  a.href=atlasHref(k,a.getAttribute("data-atlas-hash")||"");
  if(window.ATLAS_SAME_TAB){a.removeAttribute("target")}else{a.target="_blank";a.rel="noopener"}
 }
@@ -814,6 +839,7 @@ function atlasLinks(racine){(racine||document).querySelectorAll("a[data-atlas]")
  const lien=e=>e.target&&e.target.closest?e.target.closest("a[data-atlas]"):null;
  ["pointerover","focusin","touchstart","auxclick"].forEach(t=>document.addEventListener(t,e=>{const a=lien(e);if(a)atlasLink(a)},{capture:true,passive:true}));
  document.addEventListener("click",e=>{const a=lien(e);if(!a)return;atlasLink(a);
+  if(!atlasPubliee(a.getAttribute("data-atlas"))){e.preventDefault();e.stopPropagation();atlasGo(a.getAttribute("data-atlas"));return}
   if(window.ATLAS_SAME_TAB&&e.button===0&&!e.metaKey&&!e.ctrlKey&&!e.shiftKey&&!e.altKey&&!e.defaultPrevented){e.preventDefault();atlasGo(a.getAttribute("data-atlas"),a.getAttribute("data-atlas-hash")||"")}},true);
  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",()=>atlasLinks());else atlasLinks();
  window.addEventListener("pageshow",e=>{if(e.persisted){const v=document.querySelector(".ak-veil");if(v)v.classList.remove("is-on")}});
@@ -837,14 +863,14 @@ function atlasMenu(opt){
  function item(p,tuile){
   const k=p[0],ici=k===page,vu=atlasProgress.seen(k),reprise=!ici&&atlasProgress.get("reprise."+k);
   let h="";if(!ici){if(estCarte(k)&&estCarte(page)&&opt.mapHash){try{h=opt.mapHash(k)||""}catch(e){}}else if(typeof reprise==="string")h=reprise}
-  const etat=ici?(tuile?"ici":"Vous êtes ici"):reprise&&!tuile?"Reprendre":vu?COCHE+(tuile?'<span class="ak-sr">déjà visitée</span>':"Vu"):"";
+  const etat=!atlasPubliee(k)?ATLAS_AVENIR:ici?(tuile?"ici":"Vous êtes ici"):reprise&&!tuile?"Reprendre":vu?COCHE+(tuile?'<span class="ak-sr">déjà visitée</span>':"Vu"):"";
   return'<a class="ak-link'+(tuile?" ak-link--tile":"")+(vu&&!ici?" is-seen":"")+'" data-atlas="'+k+'"'+(h?' data-atlas-hash="'+String(h).replace(/"/g,"&quot;")+'"':"")+(ici?' aria-current="page"':"")+'>'
    +'<span class="ak-link__pic">'+atlasShape(k,tuile?64:52)+'</span><span class="ak-link__name">'+p[1]+'</span>'
    +(p[2]&&!tuile?'<span class="ak-link__text">'+p[2]+'</span>':"")+(etat?'<span class="ak-link__state">'+etat+'</span>':"")+'</a>';
  }
  function refresh(){
   panel.innerHTML='<p class="ak-label">Films</p>'+ATLAS_PAGES.slice(0,2).map(p=>item(p,false)).join("")
-   +'<p class="ak-label">Cartes <span>de l\'an 1000 à aujourd\'hui</span></p><div class="ak-menu__grid">'+ATLAS_PAGES.slice(2).map(p=>item(p,true)).join("")+'</div>'
+   +'<p class="ak-label">Cartes <span>'+(ATLAS_PAGES.slice(2).some(p=>atlasPubliee(p[0]))?'de l\'an 1000 à aujourd\'hui':'de l\'an 1000 à aujourd\'hui · '+ATLAS_AVENIR.toLowerCase())+'</span></p><div class="ak-menu__grid">'+ATLAS_PAGES.slice(2).map(p=>item(p,true)).join("")+'</div>'
    +'<div class="ak-menu__pied"><a data-atlas="credits"'+(page==="credits"?' aria-current="page"':'')+'>Crédits et licences</a><a data-atlas="mentions"'+(page==="mentions"?' aria-current="page"':'')+'>Mentions légales</a>'
    +'<a href="https://github.com/wallideb/HumanOdyssey" target="_blank" rel="noopener">Code source</a></div>';
   atlasLinks(panel);
@@ -2108,7 +2134,8 @@ const SMP=new Map(); for(const s of STEPS) for(const r of (s.r||[])) SMP.set(r,e
 const routesJusqua=(i,toutes)=>{ const o=[]; for(let j=0;j<=i;j++) for(const r of (STEPS[j].r||[])) o.push({r,smp:SMP.get(r),t:toutes||j<i?1:0,old:toutes||j<i}); return o; };
 let attente=false, shown=[], cur=-1, dernier=-1, tAnim=0, tLect=0, tChange=0, playing=false, libre=false, hoverK=null, hoverLL=null, vitesse=1;
 const visible=p=>d3.geoDistance(p,[cam.lon,cam.lat])<Math.PI/2-.02;
-function etiquette(cls,x,y,s,op){ const lim=tel||mode!=="film"?W-6:W-436, cw=tel?8.2:7.4, fin=x+s.length*cw+10>lim&&x>s.length*cw+30;
+function etiquette(cls,x,y,s,op,boites){ const lim=tel||mode!=="film"?W-6:W-436, cw=tel?8.2:7.4, fin=x+s.length*cw+10>lim&&x>s.length*cw+30;
+ if(boites){ const w=s.length*cw+4, x0=fin?x-20-w:x; boites.push([x0,y-12,x0+w,y+3]); }
  return '<text class="'+cls+'"'+(fin?' text-anchor="end"':'')+' style="opacity:'+op.toFixed(2)+'" x="'+(fin?x-20:x).toFixed(1)+'" y="'+y.toFixed(1)+'">'+esc(s)+'</text>'; }
 // Étiquettes des lieux : à droite du point, sinon à gauche, au-dessus ou au-dessous, sans chevaucher les précédentes ni sortir de la carte.
 // Faute de place (téléphone), l'étiquette perd sa date (« · … ») puis sa précision entre parenthèses.
@@ -2124,6 +2151,7 @@ function placer(p,s0,op,pris,points){ const lim=tel||mode!=="film"?W-6:W-436, ca
  return '<text class="lbl"'+(c[2]?' text-anchor="end"':'')+' style="opacity:'+op.toFixed(2)+'" x="'+(p[0]+c[0]).toFixed(1)+'" y="'+(p[1]+c[1]).toFixed(1)+'">'+esc(s)+'</text>'; }
 function tracer(){
  let h="", hm="", ht="", hh=""; const film=mode==="film";
+ const prisR=[];   // boîtes des dates de trajets : les étiquettes des lieux les évitent (Bacho Kiro / « ≈ 45 000 ans » sur téléphone)
  for(const o of shown){ const n=Math.max(2,Math.round(o.smp.length*o.t)), seg=n>=o.smp.length?o.smp:o.smp.slice(0,n);
   const d=path({type:"LineString",coordinates:seg}); if(!d) continue;
   if(!o.old) h+='<path class="rth" d="'+d+'"/>';
@@ -2132,14 +2160,14 @@ function tracer(){
   const tip=seg[seg.length-1], prev=seg[Math.max(0,seg.length-3)];
   if(visible(tip)&&o.t>.02){ const a=proj(tip), b=proj(prev), dx=a[0]-b[0], dy=a[1]-b[1], L=Math.hypot(dx,dy)||1, ux=dx/L, uy=dy/L, s=12;
    h+='<path class="ah '+o.r.k+'" d="M'+(a[0]+ux*3).toFixed(1)+','+(a[1]+uy*3).toFixed(1)+'L'+(a[0]-ux*s-uy*s*.55).toFixed(1)+','+(a[1]-uy*s+ux*s*.55).toFixed(1)+'L'+(a[0]-ux*s+uy*s*.55).toFixed(1)+','+(a[1]-uy*s-ux*s*.55).toFixed(1)+'Z"/>'; }
-  if(o.t>.55&&o.r.d){ const mid=o.smp[Math.floor(o.smp.length*.5)]; if(visible(mid)){ const p=proj(mid); ht+=etiquette("dlb "+o.r.k,p[0]+10,p[1]-10,o.r.d,Math.min(1,(o.t-.55)/.2)); } } }
+  if(o.t>.55&&o.r.d){ const mid=o.smp[Math.floor(o.smp.length*.5)]; if(visible(mid)){ const p=proj(mid); ht+=etiquette("dlb "+o.r.k,p[0]+10,p[1]-10,o.r.d,Math.min(1,(o.t-.55)/.2),prisR); } } }
  const st=film?STEPS[cur]:null;
- const pris=[], points=st&&st.m?st.m.filter(m=>visible(m.at)).map(m=>proj(m.at)):[];
+ const pris=prisR, points=st&&st.m?st.m.filter(m=>visible(m.at)).map(m=>proj(m.at)):[];
  if(st&&st.m) for(const m of st.m){ if(!visible(m.at)) continue; const p=proj(m.at), op=RM?1:clamp((tAnim-(st.r?1700:400))/500,0,1);
   hm+='<g class="mk"><circle class="pulse" cx="'+p[0].toFixed(1)+'" cy="'+p[1].toFixed(1)+'" r="5"/><circle class="dot" cx="'+p[0].toFixed(1)+'" cy="'+p[1].toFixed(1)+'" r="5"/></g>';
   if(op>0) ht+=placer(p,m.l,op,pris,points.filter(q=>q!==null&&(q[0]!==p[0]||q[1]!==p[1]))); }
  if(hoverK&&mode==="explorer"&&hoverLL&&visible(hoverLL)){ const p=proj(hoverLL);
-  hh='<text class="hov" x="'+p[0].toFixed(1)+'" y="'+(p[1]-14).toFixed(1)+'">'+esc(CONT[hoverK].n)+'</text><text class="hov2" x="'+p[0].toFixed(1)+'" y="'+(p[1]+6).toFixed(1)+'">'+(ATLAS_LINKS[hoverK]?"CLIQUER POUR OUVRIR":"PAS DE CARTE")+'</text>'; }
+  hh='<text class="hov" x="'+p[0].toFixed(1)+'" y="'+(p[1]-14).toFixed(1)+'">'+esc(CONT[hoverK].n)+'</text><text class="hov2" x="'+p[0].toFixed(1)+'" y="'+(p[1]+6).toFixed(1)+'">'+(!ATLAS_LINKS[hoverK]?"PAS DE CARTE":atlasPubliee(hoverK)?"CLIQUER POUR OUVRIR":ATLAS_AVENIR.toUpperCase())+'</text>'; }
  gR.innerHTML=h; gM.innerHTML=hm; gT.innerHTML=ht; gH.innerHTML=hh;
 }
 function rendre(){ const R=lay.R*cam.z;
@@ -2333,6 +2361,7 @@ window.atlasPlongee=(k,partir)=>{ const ll=k==="antiquite"?[38,36]:CONT[k]&&CONT
  setTimeout(partir,2500); return true; };
 window.addEventListener("pageshow",e=>{ const v=document.querySelector(".ak-veil"); if(e.persisted&&v){ v.style.transition=""; v.classList.remove("is-on"); } });
 function ouvrir(k){ if(!ATLAS_LINKS[k]){ akToast("Pas de carte prévue pour cette région."); return; }
+ if(!atlasPubliee(k)){ auto=false; voler(CONT[k].c,1100,1.3); akToast(CONT[k].n+" : carte "+ATLAS_AVENIR.toLowerCase()+"."); return; }
  atlasGo(k,hashDe(k)); if(window.ATLAS_SAME_TAB) return; auto=false; voler(CONT[k].c,1100,1.5); akToast(CONT[k].n+" : la carte s'ouvre dans un nouvel onglet."); }
 
 /* ---------- frise : un bouton par étape (clavier), balayage au doigt ou à la souris avec aperçu ---------- */
@@ -2362,13 +2391,16 @@ function carteHTML(c,film){ return '<a class="ac-carte'+(film?" ac-carte--film":
  +'<span class="ac-carte__corps"><span class="ac-carte__per">'+(film?esc(c.per):"An 1000 → aujourd'hui")+'</span><span class="ac-carte__nom">'+esc(film?c.n:nomDe(c.k))+'</span><span class="ac-carte__txt">'+esc(c.x)+'</span><span class="ac-carte__go"></span></span></a>'; }
 $("#exFilm").innerHTML=carteHTML(FILM_ANTIQUE,true);
 $("#exCartes").innerHTML=CARTES.map(c=>carteHTML(c,false)).join("");
+if(!CARTES.some(c=>atlasPubliee(c.k))){ $("#exLead").textContent="Les cartes de cet atlas reprendront l'histoire à partir de l'an 1000 : royaumes, empires, échanges et conflits, jusqu'au monde actuel ("+ATLAS_AVENIR.toLowerCase()+"). Un film à part raconte l'Antiquité.";
+ $("#exCartesLbl").textContent="six cartes, de l'an 1000 à aujourd'hui · "+ATLAS_AVENIR.toLowerCase(); }
 const modeChoisi=()=>{ const m=P.get("mode"); return m==="essentiel"||m==="complet"?m:""; };
 function hashDe(k){ const rep=P.get("reprise."+k), parts=[]; if(typeof rep==="string"&&rep) parts.push(rep);
  if(k!=="antiquite"&&modeChoisi()&&!/(^|&)mode=/.test(parts.join("&"))) parts.push("mode="+modeChoisi()); return parts.join("&"); }
 function majCartes(){ $$(".ac-carte").forEach(a=>{ const k=a.dataset.k, film=k==="antiquite", vu=P.seen(k), rep=typeof P.get("reprise."+k)==="string"&&P.get("reprise."+k), h=hashDe(k);
   if(h) a.setAttribute("data-atlas-hash",h); else a.removeAttribute("data-atlas-hash");
   const et=a.querySelector(".ac-carte__etat"); et.hidden=!vu; et.innerHTML=akIcon("coche",14)+(film?"Déjà vu":"Déjà visitée");
-  a.querySelector(".ac-carte__go").innerHTML=(rep?"Reprendre":film?"Voir le film":"Ouvrir la carte")+akIcon("fleche-suite",16); });
+  const pub=atlasPubliee(k); if(!pub) et.hidden=true;
+  a.querySelector(".ac-carte__go").innerHTML=!pub?ATLAS_AVENIR:(rep?"Reprendre":film?"Voir le film":"Ouvrir la carte")+akIcon("fleche-suite",16); });
  atlasLinks($("#explorer")); majHaut(); }
 $$(".ac-carte").forEach(a=>{ const k=a.dataset.k, vue=k==="antiquite"?[38,36]:CONT[k].c;
  const va=()=>{ if(mode!=="explorer"||drag) return; auto=false; voler(vue,1100,tel?1:k==="europe"||k==="antiquite"?1.3:1.12); };

@@ -288,6 +288,16 @@ html:not(.ak-noveil)::before{content:"";position:fixed;z-index:9999;inset:0;back
 .ak-menu__pied{display:flex;flex-wrap:wrap;gap:4px 16px;margin:14px 0 0;padding-top:12px;border-top:1px solid var(--ak-line);font-size:13.5px}
 .ak-menu__pied a{color:var(--ak-muted);text-decoration:underline;text-decoration-color:var(--ak-line);text-underline-offset:3px}
 .ak-menu__pied a:hover,.ak-menu__pied a[aria-current]{color:var(--ak-ink)}
+/* Page pas encore publiée (ATLAS_PUBLIEES) : grisée, non cliquable, mention « À venir prochainement » */
+a.is-avenir{cursor:default}
+a.is-avenir .ak-link__pic,a.is-avenir .ak-link__name,a.is-avenir .ak-link__text{opacity:.5;filter:grayscale(1)}
+a.is-avenir:hover,.ak-next a.is-avenir:hover{background:transparent;border-color:var(--ak-line)}
+.ak-menu a.is-avenir:hover{border-color:transparent}
+a.is-avenir .ak-link__state{color:var(--ak-muted);font-style:italic}
+.ak-link--tile.is-avenir .ak-link__state{color:#e9e4d8;background:rgba(5,7,13,.6);font-size:11.5px}
+/* la mention passe sous le texte : elle ne couvre ni l'image d'une tuile ni le texte d'une ligne */
+a.is-avenir.ak-link:not(.ak-link--tile) .ak-link__state{grid-row:auto;grid-column:2;font-size:12.5px}
+.ak-link--tile.is-avenir .ak-link__state{position:static;order:9;padding:0 3px;background:none;color:var(--ak-muted);font-size:12px;line-height:1.25}
 
 /* ---- Film « Le monde antique » : scène plein écran, toujours sombre ---- */
 *{box-sizing:border-box}
@@ -674,6 +684,12 @@ const ATLAS_LINKS={
  credits:"../credits.html",
  mentions:"../mentions-legales.html"
 };
+/* Pages publiées (interrupteur unique) : null = toutes. tools/build_site.py remplace null par la liste de publication.json
+   pour la version visée (main : accueil et film antique pour l'instant). Une page absente de la liste reste dans le dépôt et
+   dans les menus, grisée, avec « À venir prochainement » ; ses liens ne mènent nulle part. Crédits et mentions : toujours publiés. */
+const ATLAS_PUBLIEES=null;
+function atlasPubliee(cle){return !ATLAS_PUBLIEES||ATLAS_PUBLIEES.indexOf(cle)>=0||cle==="credits"||cle==="mentions"}
+const ATLAS_AVENIR="À venir prochainement";
 /* Vrai = navigation dans le même onglet, avec fondu de sortie (site final). Faux = nouvel onglet (artefacts). */
 var ATLAS_SAME_TAB=window.ATLAS_SAME_TAB===true;
 
@@ -727,6 +743,7 @@ function atlasHref(cle,hash){
  return(ATLAS_LINKS[cle]||"")+(h?"#"+h:"");
 }
 function atlasGo(cle,hash){
+ if(!atlasPubliee(cle)){if(typeof akToast==="function")akToast(((ATLAS_PAGES.find(p=>p[0]===cle)||[])[1]||"Cette page")+" : "+ATLAS_AVENIR.toLowerCase()+".");return}
  const u=atlasHref(cle,hash);
  if(!window.ATLAS_SAME_TAB){window.open(u,"_blank","noopener");return}
  let memePage=false;try{memePage=new URL(u,location.href).href.split("#")[0]===location.href.split("#")[0]}catch(e){}
@@ -740,6 +757,10 @@ function atlasGo(cle,hash){
 }
 function atlasLink(a){
  const k=a.getAttribute("data-atlas");if(!ATLAS_LINKS[k])return;
+ if(!atlasPubliee(k)){a.removeAttribute("href");a.removeAttribute("target");a.classList.add("is-avenir");a.setAttribute("aria-disabled","true");
+  const st=a.querySelector(".ak-link__state");if(st)st.textContent=ATLAS_AVENIR;
+  else if(!a.querySelector(".ak-avenir")&&a.classList.contains("ak-link")){const b=document.createElement("span");b.className="ak-link__state ak-avenir";b.textContent=ATLAS_AVENIR;a.appendChild(b)}
+  return}
  a.href=atlasHref(k,a.getAttribute("data-atlas-hash")||"");
  if(window.ATLAS_SAME_TAB){a.removeAttribute("target")}else{a.target="_blank";a.rel="noopener"}
 }
@@ -748,6 +769,7 @@ function atlasLinks(racine){(racine||document).querySelectorAll("a[data-atlas]")
  const lien=e=>e.target&&e.target.closest?e.target.closest("a[data-atlas]"):null;
  ["pointerover","focusin","touchstart","auxclick"].forEach(t=>document.addEventListener(t,e=>{const a=lien(e);if(a)atlasLink(a)},{capture:true,passive:true}));
  document.addEventListener("click",e=>{const a=lien(e);if(!a)return;atlasLink(a);
+  if(!atlasPubliee(a.getAttribute("data-atlas"))){e.preventDefault();e.stopPropagation();atlasGo(a.getAttribute("data-atlas"));return}
   if(window.ATLAS_SAME_TAB&&e.button===0&&!e.metaKey&&!e.ctrlKey&&!e.shiftKey&&!e.altKey&&!e.defaultPrevented){e.preventDefault();atlasGo(a.getAttribute("data-atlas"),a.getAttribute("data-atlas-hash")||"")}},true);
  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",()=>atlasLinks());else atlasLinks();
  window.addEventListener("pageshow",e=>{if(e.persisted){const v=document.querySelector(".ak-veil");if(v)v.classList.remove("is-on")}});
@@ -771,14 +793,14 @@ function atlasMenu(opt){
  function item(p,tuile){
   const k=p[0],ici=k===page,vu=atlasProgress.seen(k),reprise=!ici&&atlasProgress.get("reprise."+k);
   let h="";if(!ici){if(estCarte(k)&&estCarte(page)&&opt.mapHash){try{h=opt.mapHash(k)||""}catch(e){}}else if(typeof reprise==="string")h=reprise}
-  const etat=ici?(tuile?"ici":"Vous êtes ici"):reprise&&!tuile?"Reprendre":vu?COCHE+(tuile?'<span class="ak-sr">déjà visitée</span>':"Vu"):"";
+  const etat=!atlasPubliee(k)?ATLAS_AVENIR:ici?(tuile?"ici":"Vous êtes ici"):reprise&&!tuile?"Reprendre":vu?COCHE+(tuile?'<span class="ak-sr">déjà visitée</span>':"Vu"):"";
   return'<a class="ak-link'+(tuile?" ak-link--tile":"")+(vu&&!ici?" is-seen":"")+'" data-atlas="'+k+'"'+(h?' data-atlas-hash="'+String(h).replace(/"/g,"&quot;")+'"':"")+(ici?' aria-current="page"':"")+'>'
    +'<span class="ak-link__pic">'+atlasShape(k,tuile?64:52)+'</span><span class="ak-link__name">'+p[1]+'</span>'
    +(p[2]&&!tuile?'<span class="ak-link__text">'+p[2]+'</span>':"")+(etat?'<span class="ak-link__state">'+etat+'</span>':"")+'</a>';
  }
  function refresh(){
   panel.innerHTML='<p class="ak-label">Films</p>'+ATLAS_PAGES.slice(0,2).map(p=>item(p,false)).join("")
-   +'<p class="ak-label">Cartes <span>de l\'an 1000 à aujourd\'hui</span></p><div class="ak-menu__grid">'+ATLAS_PAGES.slice(2).map(p=>item(p,true)).join("")+'</div>'
+   +'<p class="ak-label">Cartes <span>'+(ATLAS_PAGES.slice(2).some(p=>atlasPubliee(p[0]))?'de l\'an 1000 à aujourd\'hui':'de l\'an 1000 à aujourd\'hui · '+ATLAS_AVENIR.toLowerCase())+'</span></p><div class="ak-menu__grid">'+ATLAS_PAGES.slice(2).map(p=>item(p,true)).join("")+'</div>'
    +'<div class="ak-menu__pied"><a data-atlas="credits"'+(page==="credits"?' aria-current="page"':'')+'>Crédits et licences</a><a data-atlas="mentions"'+(page==="mentions"?' aria-current="page"':'')+'>Mentions légales</a>'
    +'<a href="https://github.com/wallideb/HumanOdyssey" target="_blank" rel="noopener">Code source</a></div>';
   atlasLinks(panel);
@@ -1933,7 +1955,7 @@ function update(st){
  const sec=Math.floor(g); if(sec!==uSec){ uSec=sec; tmA.textContent=mmss(g); if(!scrub) range.value=g; range.setAttribute("aria-valuetext",mmss(g)+" sur "+mmss(TOTAL)+", "+fmtYear(st.year,1)); }
  if(p.act!==uAct){ uAct=p.act; SEGB.forEach((b,k)=>b.classList.toggle("is-on",k===p.act)); }
  if(p.i!==uPlan){ uPlan=p.i; cardVu=-1; onPlan(p); }
- const sg=ACTSEG[p.act], sk=SUITE[p.act]&&g>=sg.t1-9&&g<sg.t1-.4?p.act:-1;
+ const sg=ACTSEG[p.act], sk=SUITE[p.act]&&atlasPubliee(SUITE[p.act])&&g>=sg.t1-9&&g<sg.t1-.4?p.act:-1;   // pastille seulement vers une carte publiée
  if(sk!==uSuite){ uSuite=sk; if(sk>=0){ const k=SUITE[sk]; suite.dataset.atlas=k; suite.innerHTML="<span>La suite après le film : <b>carte "+DE[k]+"</b>, à partir de l'an 1000</span>"+akIcon("fleche-suite",16); try{ atlasLinks(suite.parentNode); }catch(e){} } suite.classList.toggle("on",sk>=0); }
 }
 function render(){
@@ -1984,6 +2006,7 @@ for(const [ol,dlg] of [[$("#chaps1"),null],[$("#chaps2"),$("#chap")]]) for(const
  b.append(el("b",null,s.num||"·"),el("span",null,s.name),el("small",null,s.yrs)); b.onclick=()=>{ if(dlg){ dlg.dataset.resume=""; dlg.close(); } if(mode==="title") begin(s.t0+.001); else { doSeek(s.t0+.001); play(); } }; li.appendChild(b); ol.appendChild(li); }
 for(const [k,t] of NEXT){ const a=el("a","ak-link"); a.dataset.atlas=k; a.dataset.atlasHash="annee=1000"; const pic=el("span","ak-link__pic"); try{ pic.innerHTML=atlasShape(k); }catch(e){}
  a.append(pic,el("span","ak-link__name",MAPS[k]),el("span","ak-link__text",t),el("span","ak-link__state","an 1000")); $("#nextGrid").appendChild(a); }
+if(!NEXT.some(([k])=>atlasPubliee(k))) $(".f-end .ak-lead").textContent="L'atlas des royaumes et empires, de l'an 1000 à nos jours, continuera l'histoire continent par continent : "+ATLAS_AVENIR.toLowerCase()+".";
 function closeFiche(){ if(fiche.classList.contains("is-open")){ fiche.classList.remove("is-open"); dirty=true; } }
 function openFiche(hit){
  pause(); fiche.textContent=""; let name,dates,lead,col,src,srcLab,pt;

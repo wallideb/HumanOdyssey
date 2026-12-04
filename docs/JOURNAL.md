@@ -404,3 +404,11 @@ Audit par clics réels (`AUDIT_BASE=https://wallideb.github.io/HumanOdyssey/dev/
     (on glisse le doigt le long de la frise, aperçu, scène ouverte au relâcher) ; réveil de l'interface de l'accueil dans l'audit
     téléphone (`tools/ux_audit.js`). Restent signalés par l'audit, sans défaut réel : « cible trop petite » des segments (voir
     ci-dessus), bruit connu (repères de frise serrés, fenêtres modales, `h1` masqué, avertissement sur une ligne).
+- **Revérification des dates corrigées (4 décembre 2026)** : les 20 dates et textes modifiés lors des corrections du 3 décembre ont
+  été relus sur les pages Wikipédia elles-mêmes (citations relevées par deux agents). Confirmés : Libye 1956, Kimberley 1871,
+  Zanzibar 1840, Swaziland 1903, Saint-Louis 1817, Guinée portugaise 1879, Manifeste de l'indépendance 1944, révolution torodo 1776,
+  Tunisie 1846 et 1861, Yémen 1635, Lan Xang 1353, Cachemire 1947-1949, guerre de l'opium 1839, Succession d'Espagne 1701,
+  État libre d'Irlande 1922, Anguilla 1834. Corrigé : protectorat russe sur Boukhara daté de 1873 (1868 = défaite et perte de
+  Samarkand). Divergence fr/en non tranchée : Panama, rattaché à la Nouvelle-Grenade en 1717 (liste des provinces, fr) ou en 1739
+  (en) ; la fiche garde 1717 et cite le rétablissement de 1739.
+- `docs/site.md5` régénéré : 40 fichiers de `site/` (hors `.zip`), construction vérifiée déterministe (deux constructions identiques).

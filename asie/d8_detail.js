@@ -315,7 +315,7 @@ const DETAIL={
 [1429,0,"e","Observatoire d'Ulugh Beg","Médersa d'Ulugh Beg ouverte en 1420 ; observatoire construit vers 1429.",66.99,39.67],
 [1500,0,"q","Conquête ouzbèke","Vers 1500, Muhammad Shaybani conquiert les grandes villes de la Transoxiane et établit la domination des Ouzbeks chaybanides.",66.96,39.65],
 [1865,0,"q","Prise de Tachkent","Le 29 juin 1865, les troupes russes du général Tchernaïev prennent Tachkent ; Khodjent tombe en 1867.",69.24,41.3],
-[1868,0,"p","Protectorat russe sur Boukhara","En 1868, l'émirat de Boukhara, vaincu par la Russie, perd une grande partie de son territoire dont Samarkand ; il devient un protectorat russe, étendu au reste de l'émirat en 1873.",64.42,39.77],
+[1873,0,"p","Protectorat russe sur Boukhara","Vaincu par la Russie en 1868, l'émirat de Boukhara perd une grande partie de son territoire, dont Samarkand ; en 1873, ce qui en reste devient un protectorat russe.",64.42,39.77],
 [1917,1926,"c","Révolte des Basmatchis","Née de la révolte de 1916 contre la conscription, la résistance basmachi combat le pouvoir russe puis soviétique au Turkestan ; elle est largement écrasée vers le milieu des années 1920.",71.0,40.5,300],
 [1924,0,"f","RSS d'Ouzbékistan","Le 27 octobre 1924, la délimitation nationale soviétique crée la République socialiste soviétique d'Ouzbékistan, l'une de cinq républiques issues du Turkestan, de Boukhara et de Khorezm.",69.24,41.3],
 [1960,2000,"e","Assèchement de la mer d'Aral","Irrigation du coton.",59.6,45.0],

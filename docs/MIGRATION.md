@@ -24,7 +24,7 @@ Trois fichiers ont été remis à l'utilisateur :
 1. `git init`, premier commit de l'archive telle quelle, dépôt GitHub (public si GitHub Pages gratuit ; la GPL-3.0 des tracés demande
    de toute façon des sources disponibles).
 2. `npm install`, puis les quatre commandes de construction de `CLAUDE.md`.
-3. `(cd site && md5sum -c --quiet ../docs/site.md5) && echo identique` : les douze fichiers doivent correspondre (sous macOS : `md5 -r`).
+3. `(cd site && md5sum -c --quiet ../docs/site.md5) && echo identique` : les quarante fichiers doivent correspondre (sous macOS : `md5 -r`).
 4. Tests : `node tools/test_site.js`, `bash refonte/tests/tout.sh rapide` (12 `[OK]`), `node tools/test_images.js`,
    `(cd accueil && node tests/parcours.js)`, `(cd antiquite && node tools/test_film.js)`.
    Si Playwright n'est pas installé : `npm install -D playwright && npx playwright install chromium`.

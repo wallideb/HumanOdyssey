@@ -14,6 +14,23 @@ Ce document est un plan : rien n'est codé.
 
 ---
 
+## 0. Décisions de l'utilisateur (4 décembre 2026) — elles l'emportent sur le reste de ce plan
+
+| Question | Décision | Conséquence pour le plan |
+|---|---|---|
+| Film antique absorbé dans la vue monde ? | **Non.** Il reste un film à part, comme « Le peuplement de la Terre » : peu d'informations, il donne envie d'aller plus loin | La vue monde couvre l'an 1000 → 2026 en exploration libre. Avant l'an 1000, chaque continent a un **résumé sur rail** (les scènes d'intro actuelles), sans possibilité d'aller voir autour |
+| Fond de carte | **Le globe du film** (texture satellite), même au zoom fort | Pas de style « carte ancienne ». Textures plus fines seulement si nécessaire, par niveaux de détail (LOD) selon le zoom |
+| Première version | **Le film « avant l'an 1000 » d'un seul continent** | Enchaînement : fin du film antique → invitation à choisir un continent (cartes à droite, comme aujourd'hui) → la caméra vole vers ce continent → question « Voulez-vous voir le résumé avant l'an 1000, restreint à ce continent, avant de poursuivre l'exploration librement ? ». Ce premier jalon valide le moteur, le rendu, la fluidité, l'affichage des informations et l'interactivité |
+| Portée du brouillard | Réglable si le travail se fait sur l'appareil de l'utilisateur, sinon fixe | Le dessin se fait **entièrement dans le navigateur** (site statique, aucun serveur de calcul) : la portée sera **réglable**, avec une valeur par défaut choisie selon l'appareil (téléphone plus serré) |
+| Phrases de liaison entre continents | **Oui** | Écrites puis relues selon la règle des sources de `CLAUDE.md` |
+| Volume de téléchargement | Aucun téléchargement à faire par l'utilisateur ; **données au poids le plus faible possible** | Tout ce qui peut l'être devient nombres et vecteurs compacts (voir 6.1) ; seuls les textures et les textes restent tels quels |
+| Calendrier | Ce travail se fera **sur `dev`, après la publication du travail actuel sur `main`**, pour que les films « Le peuplement de la Terre » et « Le monde antique » soient explorables en attendant | Étape préalable : terminer l'ordre de travail de `docs/DECISIONS-2026-12-01.md` (section 2) et publier `main` |
+
+Précision sur la « séance » de la question 6 : il s'agissait d'une visite du site. Le navigateur récupère des données au fil de la
+visite ; l'utilisateur n'a rien à installer ni à télécharger lui-même. L'objectif retenu est que ce volume soit minimal.
+
+---
+
 ## 1. État des lieux (mesuré dans le dépôt le 4 décembre 2026)
 
 | Élément | Constat | Conséquence |
@@ -77,6 +94,8 @@ Trois couronnes autour du point visé, dont le rayon dépend du zoom :
   brouillard.
 - Le voile se dessine dans l'espace de l'écran, au-dessus de la carte (dégradé radial, ou nuanceur WebGL selon le moteur retenu) :
   il coûte presque rien et masque les morceaux pas encore arrivés.
+- **Portée réglable** (décision du 4 décembre) : un curseur « portée de vue », comme dans les réglages d'un jeu, mémorisé dans le
+  navigateur. Valeur par défaut selon l'appareil (téléphone plus serré). L'ordonnanceur ne charge rien au-delà de la portée.
 - Option exploratoire, à soumettre : un **brouillard du temps**. Les événements d'avant et d'après la fenêtre courante pâlissent,
   comme une traînée, pour faire sentir ce qui vient de se passer et ce qui approche.
 
@@ -135,14 +154,12 @@ Pour chacun de ces recouvrements :
   année, lieux proches) ;
 - les **vrais conflits** (deux fiches qui se contredisent) sont soumis à l'utilisateur, selon la règle des sources de `CLAUDE.md`.
 
-### 4.3 Une échelle de temps continue
-- Antiquité (−3400 → 476, Cliopatria), puis 476 → 1000 (aujourd'hui seulement les scènes des intros), puis 1000 → 2026
-  (*historical-basemaps*).
-- Pour 476 → 1000 :
-  - Cliopatria couvre peut-être cette période : **à vérifier sur le jeu de données** (le film le coupe à 476 dans `prep.py`) ;
-  - à défaut, les instantanés d'*historical-basemaps* antérieurs à l'an 1000 servent de base ;
-  - les textes viennent des scènes des intros.
-- Raccord entre deux sources : fondu sur 20 à 30 ans de lecture pour éviter le saut de style des frontières.
+### 4.3 Une échelle de temps unique, deux régimes
+- L'échelle de temps reste **unique** (années entières, négatives avant notre ère), mais le film antique reste à part
+  (décision du 4 décembre).
+- **Avant l'an 1000** : résumé sur rail, propre à chaque continent ; c'est la suite des scènes d'intro actuelles. Leurs instantanés
+  (`geo3.json`, eux aussi déjà projetés) sont à reconvertir en lon/lat comme les cartes.
+- **De l'an 1000 à 2026** : exploration libre, morceaux chargés par proximité.
 - Entre deux instantanés, les frontières restent fixes puis changent par fondu, comme aujourd'hui : on n'interpole pas des
   frontières, ce serait inventer.
 
@@ -173,11 +190,22 @@ Pour chacun de ces recouvrements :
 
 ## 6. Contraintes et risques
 
-### 6.1 Hébergement
-- GitHub Pages : site publié ≤ 1 Go, bande passante « souple » de 100 Go par mois ([documentation GitHub](https://docs.github.com/en/pages/getting-started-with-github-pages/github-pages-limits)).
-  Avec `dev` et `main` côte à côte, garder la vue monde sous ~200 Mo, tuiles d'image comprises.
-- Avec ~150 Ko par morceau et une lecture qui en demande quelques dizaines par minute, l'ordre de grandeur est de quelques Mo par
-  minute de lecture : à mesurer dans le prototype.
+### 6.1 Poids des données (objectif : le plus faible possible)
+- Hébergement GitHub Pages : site publié ≤ 1 Go, bande passante « souple » de 100 Go par mois
+  ([documentation GitHub](https://docs.github.com/en/pages/getting-started-with-github-pages/github-pages-limits)).
+- Conversion systématique en **données chiffrées compactes** :
+  - **Tracés** : aujourd'hui du texte SVG (`"740.2,799.4L740.4,801…"`). Ils deviennent des entiers quantifiés, enregistrés comme
+    écarts entre points successifs, avec des frontières partagées et stockées une seule fois (principe de TopoJSON), dans un
+    tableau binaire. Les tracés qui ne changent pas d'un instantané à l'autre sont stockés une fois et référencés.
+  - **Dates, coordonnées, couleurs, liens entité ↔ événement** : tableaux numériques avec index, au lieu d'objets répétant les
+    noms de champs.
+  - **Textes** : un seul exemplaire par texte (aujourd'hui, des fiches existent en double entre cartes), regroupés par continent
+    et par siècle, chargés seulement à l'ouverture d'un carton ou d'une fiche.
+  - **Drapeaux** (`flags.json`, 0,7 Mo pour l'Europe) : un seul jeu commun aux six continents, sans doublon.
+  - Compression gzip à la volée par GitHub Pages pour les fichiers texte (non vérifiée pour les fichiers binaires : à mesurer).
+- Ordre de grandeur attendu : plusieurs fois moins que les 14 Mo actuels des six pages. Ce n'est qu'une **estimation**, à mesurer
+  au prototype, continent par continent.
+- **Textures** : niveaux de détail selon le zoom, chargés seulement pour la zone visible.
 
 ### 6.2 Format des tuiles
 - PMTiles (un seul fichier, lu par requêtes partielles HTTP) est fait pour l'hébergement statique ([Protomaps](https://docs.protomaps.com/pmtiles/)).
@@ -205,22 +233,20 @@ Chaque étape est commitée, testée et vérifiée sur les planches de captures,
 
 | Étape | Contenu | Livrable et critère de fin |
 |---|---|---|
-| 0. Décisions | Réponses aux questions de la section 8 | Décisions consignées dans `docs/` |
-| 1. Prototype | Méditerranée 1000 → 1500, moteurs A et B, morceaux, brouillard, une traversée vers l'Asie | Page d'essai + mesures (images par seconde, mémoire, octets) ; choix du moteur |
-| 2. Chaîne de données | Sources en lon/lat, surcharges rejouées, recollage des six cartes et de l'Antiquité, découpage en morceaux et LOD | Dossier de morceaux + index ; contrôle de non-régression par points : 0 écart non expliqué ; liste des vrais conflits soumise |
-| 3. Moteur monde | Caméra, temps unique, ordonnanceur, cache, brouillard, étiquettes, cartons, sous-titres, signalement | `monde.html` en mode Libre sur toute la Terre, −3400 → 2026 |
-| 4. Récit | Rails des six continents et de l'Antiquité, raccords entre continents, sous-titres | Mode Récit complet ; lecture d'un bout à l'autre sans trou (test « continuer » adapté) |
-| 5. Parité | Fonctions des cartes reprises une à une (liste en 6.3) | Tableau de parité rempli |
-| 6. Vérification | Scénarios `tools/ux_scenarios.js` pour `monde`, audit bureau et téléphone, planches relues, budget de performance mesuré | 2 lignes « FIN », défauts corrigés |
-| 7. Intégration | Lien depuis l'accueil (« Explorer le monde »), menu de l'atlas ; les six cartes restent accessibles | Mise en ligne sur `dev`, puis décision de l'utilisateur pour `main` et pour le retrait éventuel des cartes |
+| 0. Préalable | Publier le travail actuel sur `main` (ordre de travail de `docs/DECISIONS-2026-12-01.md`) | Site `main` en ligne avec l'accueil et le film antique |
+| 1. Données du premier continent | Tracés en lon/lat (sources + surcharges rejouées), scènes « avant l'an 1000 » reconverties, format compact (6.1) | Fichiers compacts + contrôle de non-régression par points sur chaque scène : 0 écart non expliqué ; poids mesuré |
+| 2. Prototype moteur | Moteurs A et B (section 3) sur ces données : vol de caméra, scènes sur rail, cartons, sous-titres, brouillard réglable | Mesures (images par seconde ordinateur/téléphone, mémoire, octets) ; choix du moteur |
+| 3. Premier jalon visible | Fin du film antique → choix du continent → vol de la caméra → question « résumé avant l'an 1000 ? » → résumé sur rail → invitation à l'exploration libre | Page sur `dev`, audit par clics réels (bureau et téléphone), planches relues |
+| 4. Exploration libre, premier continent | 1000 → 2026, morceaux par proximité, brouillard, fiches, événements, modes Essentiel/Complet | Parité avec la carte actuelle du continent (tableau de parité) |
+| 5. Autres continents | Mêmes étapes pour les cinq autres ; recollage des recouvrements (4.2) ; changement de continent en vol, même année ; phrases de liaison relues | Toute la Terre explorable ; vrais conflits soumis à l'utilisateur |
+| 6. Vérification | Scénarios `tools/ux_scenarios.js`, audit complet, budget de poids et de performance | « FIN » sur tous les scénarios, défauts corrigés |
+| 7. Intégration | Lien depuis l'accueil et le menu ; les six cartes restent accessibles | Mise en ligne sur `dev`, puis décision de l'utilisateur pour `main` et pour le retrait éventuel des cartes |
 
 ---
 
-## 8. Questions pour l'utilisateur
-1. Le film antique est-il absorbé dans la vue monde (temps continu −3400 → 2026), ou reste-t-il un film à part ?
-2. Style du fond : le globe « satellite » du film, ou le style « carte ancienne » des cartes continentales, ou un passage de l'un à
-   l'autre selon le zoom ?
-3. Priorité entre le mode Récit et le mode Libre pour la première version ?
-4. Rayons de netteté et de brouillard : réglage fixe, ou réglable par l'utilisateur, comme une « portée de vue » de jeu ?
-5. Phrases de liaison entre continents : accord pour en écrire quelques-unes, relues selon la règle des sources ?
-6. Budget de téléchargement acceptable pour une séance (ex. ≤ 30 Mo) ?
+## 8. Questions encore ouvertes
+1. **Quel continent pour le premier jalon ?** Proposition : l'**Europe**. C'est la carte la plus fournie, et elle permet de tester
+   le brouillard sur la Méditerranée : Afrique du Nord et Proche-Orient visibles en pénombre. Autre candidat : l'**Afrique**, plus
+   légère, pour valider d'abord le moteur à moindre poids.
+2. Le résumé « avant l'an 1000 » sur rail : faut-il garder les mêmes scènes et textes qu'aujourd'hui, seulement transposés sur le
+   globe, ou les retravailler (rythme, sous-titres) ?

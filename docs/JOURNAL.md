@@ -454,3 +454,7 @@ Audit par clics réels (`AUDIT_BASE=https://wallideb.github.io/HumanOdyssey/dev/
     cartons est donc masquée ; on avance avec les boutons du lecteur ;
   - accueil, téléphone : l'astuce de pause (« En pause : glissez ou pincez la planète ») passe en haut, sur une ligne, et ne couvre
     plus le globe.
+- **Plan « vue monde » (4 décembre 2026)** : `docs/PLAN-VUE-MONDE.md`, avec les décisions de l'utilisateur : le film antique
+  reste à part ; fond = globe du film ; premier jalon = résumé « avant l'an 1000 » d'un continent, choisi depuis la fin du film
+  antique ; brouillard réglable ; phrases de liaison acceptées ; données au poids minimal. Travail à faire sur `dev` après la
+  publication de `main`. Rien n'est codé.

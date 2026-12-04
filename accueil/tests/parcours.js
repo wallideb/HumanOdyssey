@@ -149,6 +149,7 @@ const BRUIT=/Failed to load resource/;   // ligne réseau du navigateur pour un 
  for(const vue of ['telephone','portable','bureau']){
   const s=await ouvrir(b,vue,{hash:'etape=1'}), {pg}=s; const pb=[]; let defile=0;
   for(let i=0;i<15;i++){ await pg.evaluate(k=>window.__accueil.aller(k),i); await pg.waitForTimeout(120);
+   await pg.waitForFunction(()=>!document.querySelector('#carton').classList.contains('is-attente'),null,{timeout:4000}); await pg.waitForTimeout(350); // téléphone : carton révélé à l'arrivée de la caméra
    const r=await pg.evaluate(()=>{ const q=s=>document.querySelector(s).getBoundingClientRect(), W=innerWidth, H=innerHeight, c=q('#carton'), f=q('#frise'), h=q('.ac-horloge'), m=q('#menu'), p=q('#bPasser'), cc=document.querySelector('#cCorps');
     const dans=r=>r.left>=-1&&r.right<=W+1&&r.top>=-1&&r.bottom<=H+1, croise=(a,b)=>a.left<b.right-1&&b.left<a.right-1&&a.top<b.bottom-1&&b.top<a.bottom-1;
     return {hors:[['carton',c],['frise',f],['horloge',h],['passer',p]].filter(x=>!dans(x[1])).map(x=>x[0]),

@@ -130,6 +130,10 @@ html,body{margin:0;height:100%;background:#05070d;overflow:hidden;overscroll-beh
  .f-turn .ak-card__bar{grid-column:1/-1}
  .f-turn .ak-card__title{font-size:19px}
  .f-turn .ak-card__text{margin-bottom:6px;font-size:13.5px}
+ .f-turn-s{margin:0 0 8px;font-size:15.5px;line-height:1.45;color:var(--ak-text,#f2ead6)}
+ /* le carton prend la place des sous-titres, en bas : le lieu de l'événement reste visible au centre */
+ .f-turn{top:auto;bottom:calc(var(--fh) + 30px + env(safe-area-inset-bottom,0px));max-height:calc(100% - var(--fh) - 190px);overflow:auto}
+ .film:has(#card.on) .f-low{visibility:hidden}
  .f-pause>span{display:none}
  .f-subs p{font-size:15.5px;padding:3px 9px}
  #start{background:linear-gradient(180deg,rgba(5,7,13,.3) 0%,rgba(5,7,13,.12) 20%,rgba(5,7,13,.88) 42%,#05070d 62%)}
@@ -165,7 +169,7 @@ html,body{margin:0;height:100%;background:#05070d;overflow:hidden;overscroll-beh
  <div class="f-banner" id="banner"></div>
 
  <article class="f-turn ak-card ak-card--turn ak-glass ak-glass--strong" id="card" role="status">
-  <div class="ak-card__body"><p class="ak-card__date">Tournant</p><h3 class="ak-card__title" id="cardT"></h3><p class="ak-card__text" id="cardD"></p>
+  <div class="ak-card__body"><p class="ak-card__date">Tournant</p><h3 class="ak-card__title" id="cardT"></h3><p class="ak-card__text" id="cardD"></p><p class="f-turn-s" id="cardS" hidden></p>
    <div class="ak-card__actions"><button class="ak-btn" id="cardGo" type="button">Continuer<span data-ak-icon="fleche-suite" data-ak-size="16"></span></button></div></div>
   <div class="ak-card__bar"><i id="cardBar"></i></div>
  </article>
@@ -329,8 +333,13 @@ function anchor(R){ if(R.anc) return R.anc; const g=R.f.geometry; let best=null,
  R.anc=best?d3.geoCentroid({type:"Polygon",coordinates:best}):d3.geoCentroid(R.f); return R.anc; }
 
 /* ---------- plans et minutage ---------- */
+/* téléphone (écran étroit au chargement) : durée de chaque plan = temps de lecture de son texte (≈ 19 signes/s + 0,6 s par phrase),
+   déplacements plus courts, carton de tournant le temps de lire son titre et sa phrase (décembre 2026, demande de l'utilisateur) */
+const TEL=matchMedia("(max-width:720px)").matches;
+const lecture=s=>(s.match(/[^.!?]+[.!?]+(\s|$)/g)||[s]).reduce((a,x)=>a+.6+x.trim().length/19,0);
 const PLANS=FILM.plans.map((p,i)=>{ const raw=Array.isArray(p[4])?[[p[4][0],p[4][1]]]:p[4].path, z=Array.isArray(p[4])?p[4][2]:p[4].z;
- return {i,act:p[0],y0:p[1],y1:p[2],dur:p[3],cam:{path:raw.map(q=>[q[0],q[1]]),kw:raw.map(q=>q[2]||null),z},kind:p[5],where:p[6],turn:p[7],text:p[8],move:i===0?0:(RM?1.0:2.2),card:p[7]?5:0}; });
+ const mv=i===0?0:(RM?1.0:TEL?1.6:2.2);
+ return {i,act:p[0],y0:p[1],y1:p[2],dur:TEL?mv+Math.max(3.5,lecture(p[8]||"")):p[3],cam:{path:raw.map(q=>[q[0],q[1]]),kw:raw.map(q=>q[2]||null),z},kind:p[5],where:p[6],turn:p[7],text:p[8],move:mv,card:p[7]?(TEL?clamp(1.6+p[7][0].length/16,2.6,4.2):5):0}; });
 // retour en arrière : quand le nouveau plan commence avant la fin du précédent, l'horloge remonte le temps, plus lentement si l'écart est grand
 for(const p of PLANS){ const q=PLANS[p.i-1]; p.back=q?Math.max(0,q.y1-p.y0):0; if(p.back>=20&&!RM){ const ex=clamp(p.back/350,.6,1.6); p.move+=ex; p.dur+=ex; } }
 let T=0; for(const p of PLANS){ p.t0=T; p.len=p.dur+p.card; T+=p.len; } const TOTAL=T;
@@ -530,8 +539,9 @@ function draw(st){
  const boxes=[clockBox,popBox], cand=[]; const kpx=(Rz/6371)**2;
  for(const [R,a] of act){ if(a<.45) continue; const px=R.area*1000*kpx; if(px<1500) continue; cand.push({R,a,px}); }
  cand.sort((x,y)=>y.px-x.px); const doneE=new Set();
+ if(banner.classList.contains("on")){ const q=banner.getBoundingClientRect(), s=stage.getBoundingClientRect(); boxes.push([q.left-s.left-4,q.top-s.top-4,q.width+8,q.height+8]); } // bandeau de chapitre
  const free=(x,y,w,h)=>{ if(x<4||y<8||x+w>W-4||y+h>H-4) return false; for(const b of boxes) if(x<b[0]+b[2]&&x+w>b[0]&&y<b[1]+b[3]&&y+h>b[1]) return false; return true; };
- for(const {R,a,px} of cand){ if(doneE.has(R.e)) continue; const p=vis(anchor(R)); if(!p) continue; const E=ENTS[R.e]; const fs=clamp(Math.sqrt(px)/7.5,11.5,20);
+ for(const {R,a,px} of cand){ if(doneE.has(R.e)) continue; const p=vis(anchor(R)); if(!p) continue; const E=ENTS[R.e]; const fs=clamp(Math.sqrt(px)/7.5,narrow?12.5:11.5,20);
   ctx.font=`600 ${fs}px "Instrument Sans",system-ui,sans-serif`; const tw=ctx.measureText(E.n).width;
   if(!free(p[0]-tw/2-3,p[1]-fs/2-2,tw+6,fs+4)) continue; boxes.push([p[0]-tw/2-3,p[1]-fs/2-2,tw+6,fs+4]); doneE.add(R.e);
   ctx.globalAlpha=clamp((a-.45)/.4,0,1); ctx.lineWidth=3.5; ctx.strokeStyle="rgba(5,7,13,.82)"; ctx.strokeText(E.n,p[0],p[1]); ctx.fillStyle="#f6f0e2"; ctx.fillText(E.n,p[0],p[1]); }
@@ -573,7 +583,15 @@ function draw(st){
   const gl=ctx.createRadialGradient(p[0],p[1],0,p[0],p[1],9); gl.addColorStop(0,"rgba(255,225,140,.95)"); gl.addColorStop(1,"rgba(255,211,107,0)"); ctx.fillStyle=gl; ctx.beginPath(); ctx.arc(p[0],p[1],9,0,6.283); ctx.fill();
   ctx.fillStyle="#fff3cf"; ctx.beginPath(); ctx.arc(p[0],p[1],2.4,0,6.283); ctx.fill();
   if(age>=0&&age<6){ const al=age<5?1:1-(age-5); ctx.globalAlpha=al; ctx.font=`600 13.5px "Instrument Sans",system-ui,sans-serif`; ctx.textAlign="left";
-   const tx=`${S.n} · ${S.t}`, twS=ctx.measureText(tx).width; let lx=p[0]+12; if(lx+twS>W-6){ ctx.textAlign="right"; lx=p[0]-12; if(lx-twS<6){ ctx.textAlign="left"; lx=Math.max(6,W-6-twS); } } /* jamais coupée par le bord de l'écran */ ctx.lineWidth=4; ctx.strokeStyle="rgba(5,7,13,.85)"; ctx.strokeText(tx,lx,p[1]-12); ctx.fillStyle="#ffd36b"; ctx.fillText(tx,lx,p[1]-12); ctx.textAlign="center"; ctx.globalAlpha=1; } }
+   const tx=`${S.n} · ${S.t}`, twS=ctx.measureText(tx).width;
+   if(twS>W*.62){ /* trop long pour l'écran (téléphone) : nom puis précision, sur deux lignes, sans sortir de l'écran */
+    ctx.lineWidth=4; ctx.strokeStyle="rgba(5,7,13,.85)"; ctx.fillStyle="#ffd36b"; ctx.textAlign="left";
+    const L2=[[S.n,-17],[S.t,0]].map(([s,dy])=>{ const w=ctx.measureText(s).width; return [s,dy,w,clamp(p[0]-w/2,6,W-6-w)]; });
+    const gene=c=>L2.reduce((n,[s,dy,w,x])=>n+boxes.reduce((m,b)=>{ const y=p[1]+c+dy-9, ix=Math.min(x+w+2,b[0]+b[2])-Math.max(x-2,b[0]), iy=Math.min(y+18,b[1]+b[3])-Math.max(y,b[1]); return m+(ix>0&&iy>0?ix*iy:0); },0)+(p[1]+c+dy-9<8?1e5:0),0);
+    let o=-19, gm=Infinity; for(const c of [-19,-55,24,-91]){ const gc=gene(c); if(gc<gm-1){ gm=gc; o=c; } if(gc===0) break; } // au-dessus du point, sinon plus haut, sinon dessous : la place la moins gênée
+    L2.forEach(([s,dy,w,x])=>{ boxes.push([x-2,p[1]+o+dy-9,w+4,18]); ctx.strokeText(s,x,p[1]+o+dy); ctx.fillText(s,x,p[1]+o+dy); });
+    ctx.textAlign="center"; ctx.globalAlpha=1; continue; }
+   let lx=p[0]+12; if(lx+twS>W-6){ ctx.textAlign="right"; lx=p[0]-12; if(lx-twS<6){ ctx.textAlign="left"; lx=Math.max(6,W-6-twS); } } /* jamais coupée par le bord de l'écran */ ctx.lineWidth=4; ctx.strokeStyle="rgba(5,7,13,.85)"; ctx.strokeText(tx,lx,p[1]-12); ctx.fillStyle="#ffd36b"; ctx.fillText(tx,lx,p[1]-12); ctx.textAlign="center"; ctx.globalAlpha=1; } }
 }
 
 /* ---------- état de lecture ---------- */
@@ -643,7 +661,8 @@ function bannerAt(st){ const p=st.p; if(st.t>=4.2||st.card) return null; const p
 /* images des tournants : préchargées à l'entrée du plan */
 const PRE=new Map();
 function preload(p){ if(!p||!p.turn) return; const im=FILM_IMAGES[p.turn[0]]; if(!im||!im.src||PRE.has(im.src)) return; const i=new Image(); i.decoding="async"; i.src=im.src; PRE.set(im.src,i); } // clé : l'adresse de l'image (une image changée n'hérite pas d'un échec)
-function fillCard(p){ $("#cardT").textContent=p.turn[0]; $("#cardD").textContent=p.turn[1]; const old=cardEl.querySelector("figure"); if(old) old.remove();
+function fillCard(p){ $("#cardT").textContent=p.turn[0]; $("#cardD").textContent=p.turn[1];
+ { let s=""; if(TEL) for(const u of p.subs) if(u.t<=p.tc+.01) s=u.s; $("#cardS").textContent=s; $("#cardS").hidden=!s; } const old=cardEl.querySelector("figure"); if(old) old.remove();
  const im=FILM_IMAGES[p.turn[0]], pre=im&&PRE.get(im.src); if(!im||!im.src||(pre&&pre.complete&&!pre.naturalWidth)) return;
  const fig=el("figure","ak-card__img"), img=el("img"); img.alt=im.alt||""; img.onerror=()=>fig.remove(); img.src=im.src; fig.appendChild(img);
  const fc=el("figcaption"); if(im.page){ const a=el("a",null,im.credit||"Wikimedia Commons"); a.href=im.page; a.target="_blank"; a.rel="noopener"; fc.appendChild(a); } else fc.append(im.credit||"");

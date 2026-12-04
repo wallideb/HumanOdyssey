@@ -169,7 +169,13 @@ html,body{margin:0;height:100%;background:#05070d;overflow:hidden}
 /* fenêtres étroites et téléphones : la planète en haut, la lecture en bas */
 /* la scène ne peut pas être décalée par un défilement programmé (un contenu masqué dépassait de 21 px) */
 #scene{overflow:clip}
+/* téléphone : carton court, qui entre à l'arrivée de la caméra sur l'événement */
+.ac-suite{display:inline;margin:0;padding:0;border:0;background:none;font:inherit;font-weight:600;color:var(--ak-gold);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.ac-carton{transition:opacity .45s ease,transform .45s cubic-bezier(.2,.8,.2,1)}
+.ac-carton.is-attente{opacity:0;transform:translateY(24px);pointer-events:none}
 @media (max-width:899px){
+ .lbl{font-size:15px} .dlb{font-size:14px}
+ .ac-carton.is-court .ak-card__text{font-size:16px;line-height:1.45}
  /* le message d'aide ne recouvre pas le carton : il se place sous l'horloge */
  .ak-toast{bottom:auto;top:150px}
  .ac-voile--o{background:linear-gradient(180deg,rgba(5,7,13,.92) 0%,rgba(5,7,13,.7) 46%,rgba(5,7,13,.25) 74%,rgba(5,7,13,.5) 100%)}
@@ -410,8 +416,15 @@ const P=atlasProgress, N=STEPS.length, FIN=N-1;
 const scene=$("#scene"), ov=$("#ov");
 /* durée de lecture d'une étape, selon la longueur du texte (l'avertissement final n'est pas compté) */
 const nu=s=>s.replace(/<span class="avert">[\s\S]*$/,"").replace(/<[^>]+>/g,"");
-const DUR=STEPS.map(s=>clamp(4500+60*nu(s.x).length,9000,20000));
-const MINUTES=Math.max(1,Math.round(DUR.slice(0,FIN).reduce((a,b)=>a+b,0)/60000));
+/* téléphone (demande de l'utilisateur, décembre 2026) : le carton ne montre que le début du texte (phrases entières, au moins 60 signes),
+   le temps de le lire (environ 45 ms par signe, après 1,5 s de vol de la caméra), puis le film enchaîne ; « Lire la suite » met en pause */
+const COURT=STEPS.map(s=>{ const d=document.createElement("div"); d.innerHTML=nu(s.x); const t=d.textContent.replace(/\s+/g," ").trim();
+ const re=/(?<!\b(?:av|apr|env|cf|ca|n°|St|Mt|s|p))[.!?…](?:\s*»)?\s+(?=[A-ZÀÂÉÈÊÎÔÛÇ«])/g; let m, fin=t.length; while((m=re.exec(t))){ const e=m.index+m[0].length; if(e>=60){ fin=e; break; } }
+ return t.slice(0,fin).trim(); });
+const DUR_BUREAU=STEPS.map(s=>clamp(4500+60*nu(s.x).length,9000,20000)), DUR_TEL=COURT.map(c=>1500+clamp(1000+45*c.length,4000,12000));
+const DUR=DUR_BUREAU.slice(); let MINUTES=1;
+function majDurees(){ const src=tel?DUR_TEL:DUR_BUREAU; src.forEach((d,i)=>DUR[i]=d); MINUTES=Math.max(1,Math.round(DUR.slice(0,FIN).reduce((a,b)=>a+b,0)/60000));
+ if(typeof etapes!=="undefined"&&etapes) [...etapes.children].forEach((b,i)=>b.style.flex=DUR[i]); }
 
 /* ---------- la planète (terre.js) et la projection des tracés ---------- */
 let terre=null;
@@ -419,19 +432,19 @@ try{ terre=createTerre($("#terre"),{r0:.43,flatRange:null,textures:CONFIG.textur
 const proj=d3.geoOrthographic().clipAngle(90).precision(.5), path=d3.geoPath(proj);
 const land=topojson.feature(LAND,LAND.objects.land);
 const cam={lon:14,lat:9,z:1}, lay={cx:0,cy:0,R:1};
-let W=0,H=0,tel=false,mode="ouverture",layA=null,layB=null,layT=1,tw=null,force=true,auto=true;
+let MINUTES_OK=false, W=0,H=0,tel=false,mode="ouverture",layA=null,layB=null,layT=1,tw=null,force=true,auto=true;
 /* place de la planète à l'écran, selon l'état et la fenêtre (pixels CSS) */
 function cible(m){
  if(tel){
   if(m==="ouverture") return {cx:W*.5,cy:H*.93,R:Math.min(W*.82,H*.42)};
-  if(m==="film"){ const R=Math.max(70,Math.min(W*.42,(H*.56-118)/2)); return {cx:W*.5,cy:118+R,R}; }
+  if(m==="film"){ const R=Math.max(70,Math.min(W*.46,(H*.6-118)/2)); return {cx:W*.5,cy:118+R,R}; }
   return {cx:W*.5,cy:H*.17,R:Math.min(W*.36,H*.15)};
  }
  if(m==="ouverture") return {cx:W*.74,cy:H*.57,R:Math.min(H*.6,W*.37)};
  if(m==="film") return {cx:(W-440)/2+12,cy:H*.48,R:Math.min(H*.39,(W-440)*.44)};
  const lw=W-Math.min(W*.62,900); return {cx:lw*.5+8,cy:H*.5,R:Math.min(H*.37,lw*.44)};
 }
-function fit(){ const r=scene.getBoundingClientRect(); if(!r.width||!r.height) return; W=r.width; H=r.height; tel=W<900;
+function fit(){ const r=scene.getBoundingClientRect(); if(!r.width||!r.height) return; W=r.width; H=r.height; const t0=tel; tel=W<900; if(tel!==t0||!MINUTES_OK){ MINUTES_OK=true; majDurees(); if(typeof majInfo==="function") try{ majInfo(); }catch(e){} if(cur>=0) carton(cur,true); }
  ov.setAttribute("viewBox","0 0 "+W+" "+H); Object.assign(lay,cible(mode)); layT=1;
  scene.style.setProperty("--gx",cible("film").cx+"px"); force=true; }
 function disposer(m){ layA={cx:lay.cx,cy:lay.cy,R:lay.R}; layB=cible(m); layT=RM?1:0; if(RM) Object.assign(lay,layB); force=true; }
@@ -443,22 +456,23 @@ function zoomer(z,doux){ z=clamp(z,.6,3.2); if(mode==="ouverture") return; if(mo
 /* zoom d'une étape : resserré quand les repères sont proches du centre de la vue */
 function zEtape(i){ const st=STEPS[i], pts=[]; (st.m||[]).forEach(m=>pts.push(m.at)); (st.r||[]).forEach(r=>r.p.forEach(p=>pts.push(p)));
  if(!pts.length) return 1; const c=[st.view[0],clamp(st.view[1]*.85,-60,60)]; let a=0; for(const p of pts) a=Math.max(a,d3.geoDistance(p,c));
- return clamp(.6/Math.sin(Math.min(a+.14,1.5)),1,tel?1.22:1.42); }
+ if(tel){ const R=cible("film").R; return clamp(Math.min(.66/Math.sin(Math.min(a+.12,1.5)),(W/2-64)/(R*Math.sin(Math.max(a,.04)))),1,1.9); }
+ return clamp(.6/Math.sin(Math.min(a+.14,1.5)),1,1.42); }
 
 /* ---------- tracés : routes, repères, étiquettes (SVG en pixels, au-dessus de la planète) ---------- */
 const gR=$("#gR"), gM=$("#gM"), gT=$("#gT"), gH=$("#gH");
 function echantillonner(pts){ const out=[]; for(let i=0;i<pts.length-1;i++){ const f=d3.geoInterpolate(pts[i],pts[i+1]); const n=Math.max(8,Math.round(d3.geoDistance(pts[i],pts[i+1])*120)); for(let j=0;j<n;j++) out.push(f(j/n)); } out.push(pts[pts.length-1]); return out; }
 const SMP=new Map(); for(const s of STEPS) for(const r of (s.r||[])) SMP.set(r,echantillonner(r.p));
 const routesJusqua=(i,toutes)=>{ const o=[]; for(let j=0;j<=i;j++) for(const r of (STEPS[j].r||[])) o.push({r,smp:SMP.get(r),t:toutes||j<i?1:0,old:toutes||j<i}); return o; };
-let shown=[], cur=-1, dernier=-1, tAnim=0, tLect=0, tChange=0, playing=false, libre=false, hoverK=null, hoverLL=null, vitesse=1;
+let attente=false, shown=[], cur=-1, dernier=-1, tAnim=0, tLect=0, tChange=0, playing=false, libre=false, hoverK=null, hoverLL=null, vitesse=1;
 const visible=p=>d3.geoDistance(p,[cam.lon,cam.lat])<Math.PI/2-.02;
-function etiquette(cls,x,y,s,op){ const lim=tel||mode!=="film"?W-6:W-436, fin=x+s.length*7.4+10>lim&&x>s.length*7.4+30;
+function etiquette(cls,x,y,s,op){ const lim=tel||mode!=="film"?W-6:W-436, cw=tel?8.2:7.4, fin=x+s.length*cw+10>lim&&x>s.length*cw+30;
  return '<text class="'+cls+'"'+(fin?' text-anchor="end"':'')+' style="opacity:'+op.toFixed(2)+'" x="'+(fin?x-20:x).toFixed(1)+'" y="'+y.toFixed(1)+'">'+esc(s)+'</text>'; }
 // Étiquettes des lieux : à droite du point, sinon à gauche, au-dessus ou au-dessous, sans chevaucher les précédentes ni sortir de la carte.
 // Faute de place (téléphone), l'étiquette perd sa date (« · … ») puis sa précision entre parenthèses.
 function placer(p,s0,op,pris,points){ const lim=tel||mode!=="film"?W-6:W-436, cands=[[10,5,0],[-10,5,1],[10,-11,0],[10,21,0],[-10,-11,1],[-10,21,1],[10,-25,0],[10,35,0],[-10,-25,1],[-10,35,1]];
  const s1=s0.split(" · ")[0], s2=s1.replace(/ \([^)]*\)$/,""), formes=[...new Set([s0,s1,s2])];
- const boite=(c,s)=>{ const w=s.length*7.4+4, x0=c[2]?p[0]+c[0]-w:p[0]+c[0]; return [x0,p[1]+c[1]-12,x0+w,p[1]+c[1]+3]; }, dedans=r=>r[0]>=6&&r[2]<=lim,
+ const boite=(c,s)=>{ const w=s.length*(tel?8.2:7.4)+4, x0=c[2]?p[0]+c[0]-w:p[0]+c[0]; return [x0,p[1]+c[1]-12,x0+w,p[1]+c[1]+3]; }, dedans=r=>r[0]>=6&&r[2]<=lim,
   inter=(r,q)=>Math.max(0,Math.min(r[2],q[2])-Math.max(r[0],q[0]))*Math.max(0,Math.min(r[3],q[3])-Math.max(r[1],q[1])),
   gene=r=>pris.reduce((a,q)=>a+inter(r,q),0)+points.reduce((a,q)=>a+inter(r,[q[0]-7,q[1]-7,q[0]+7,q[1]+7]),0);
  // Première position sans gêne (formes longues d'abord) ; à défaut, la moins gênante.
@@ -504,6 +518,7 @@ function afficher(i){
  shown=routesJusqua(i,false);
  voler(STEPS[i].view,1500,zEtape(i));
  carton(i); majFrise(); majEtat(); memoriser(); adresse(); force=true;
+ attente=tel&&!RM&&i>0; $("#carton").classList.toggle("is-attente",attente);
  return true;
 }
 /* image de l'étape (Wikimedia Commons, choisie par l'utilisateur : refonte/images/choix.json → accueil/images.json), en tête du carton ;
@@ -541,14 +556,18 @@ function ouvrirVisu(im,st,btn){ let fic=String(im.page||"").split("File:")[1]||"
  visuRetour=btn; visu.hidden=false; $("#vsFermer").focus(); }
 function fermerVisu(){ if(visu.hidden) return; visu.hidden=true; vsImg.onerror=null; vsImg.removeAttribute("src");
  if(visuReprise&&mode==="film"&&cur>=0&&cur<FIN){ playing=true; majEtat(); } visuReprise=false; if(visuRetour&&visuRetour.isConnected) visuRetour.focus(); }
-function carton(i){ const st=STEPS[i]; imageEtape(st); majPop(st);
+function carton(i,refaire,plein){ const st=STEPS[i]; if(!refaire||plein===undefined) imageEtape(st); majPop(st);
  hDate.textContent=st.d;
  cNum.innerHTML="Étape "+(i+1)+" / "+N+'<span class="ak-sr"> : '+esc(st.d)+"</span>";
- cTitre.textContent=st.t; cTexte.innerHTML=st.x; atlasLinks(cTexte);
+ cTitre.textContent=st.t; const court=tel&&!plein&&COURT[i].length<nu(st.x).replace(/<[^>]+>/g,"").trim().length;
+ if(court){ cTexte.textContent=COURT[i]+" "; const b=document.createElement("button"); b.type="button"; b.className="ac-suite"; b.textContent="Lire la suite";
+  b.addEventListener("click",()=>{ if(playing){ playing=false; majEtat(); } carton(i,true,true); }); cTexte.appendChild(b); }
+ else { cTexte.innerHTML=st.x; atlasLinks(cTexte); }
+ $("#carton").classList.toggle("is-court",court);
  cSrc.hidden=!st.s.length;
  cSrc.innerHTML=st.s.length?"Source"+(st.s.length>1?"s":"")+" : "+st.s.map(s=>'<a href="'+esc(s[1])+'" target="_blank" rel="noopener">'+esc(s[0])+"</a>").join(" · "):"";
  bContinuer.innerHTML=i===FIN?"Choisir une exploration"+akIcon("fleche-suite",18):"Continuer";
- cCorps.scrollTop=0;
+ cCorps.scrollTop=0; if(refaire) return;
  if(!RM&&cCorps.animate){ cCorps.animate([{opacity:0,transform:"translateY(12px)"},{opacity:1,transform:"none"}],{duration:460,easing:"cubic-bezier(.2,.8,.2,1)"}); hDate.animate([{opacity:0},{opacity:1}],{duration:520}); }
 }
 let pVu=-1;
@@ -625,6 +644,7 @@ function tick(now){
   tAnim+=v;
   for(const o of shown) if(!o.old&&o.t<1){ o.t=RM?1:clamp((tAnim-700)/1800,0,1); bouge=true; }
   if(tAnim<2700) bouge=true;
+  if(attente&&tAnim>=1300){ attente=false; $("#carton").classList.remove("is-attente"); }
   if(playing&&!libre&&cur<FIN){ tLect+=v; if(tLect>=DUR[cur]) afficher(cur+1); }
   majBarre();
  }

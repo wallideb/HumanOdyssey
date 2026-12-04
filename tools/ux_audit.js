@@ -64,7 +64,7 @@ const etat=p=>p.evaluate(()=>{const q=s=>document.querySelector(s),c=q('#evcard'
  const p=await ctx.newPage(),J=[];let n=0,errs=[];
  p.on('pageerror',e=>errs.push(String(e).slice(0,160)));p.on('console',m=>{if(m.type()==='error')errs.push(m.text().slice(0,160))});
  const sl=ms=>p.waitForTimeout(ms);
- let wk=0;const reveil=async()=>{if(tel){/* interface effacée : un toucher sur la carte la rappelle */if(await p.evaluate(()=>!!document.querySelector('.app.ak-idle'))){await p.touchscreen.tap(VP.width/2,150);await p.waitForTimeout(450)}return}wk++;await p.mouse.move(VP.width/2+(wk%2?7:-7),96+(wk%3));await p.waitForTimeout(260)};
+ let wk=0;const reveil=async()=>{if(tel){/* interface effacée : un toucher sur la carte la rappelle */if(await p.evaluate(()=>!!document.querySelector('.ak-idle'))){await p.touchscreen.tap(VP.width/2,150);await p.waitForTimeout(450)}return}wk++;await p.mouse.move(VP.width/2+(wk%2?7:-7),96+(wk%3));await p.waitForTimeout(260)};
  const clic=async(sel,o={})=>{try{await reveil();await p.click(sel,{timeout:o.t||3500});return true}catch(e){const l=String(e).split('\n').find(x=>/intercepts/.test(x));return 'clic impossible sur '+sel+(l?' — '+l.replace(/\u001b\[\d+m/g,'').trim().slice(0,110):/Timeout/.test(String(e))?' — introuvable ou invisible':'')}};
  const carton=async(avant,t=75000)=>{try{await p.waitForFunction(k=>{const c=document.querySelector('#evcard');return c&&!c.hidden&&c.getBoundingClientRect().width>0&&c.dataset.key!==k},avant||'',{timeout:t});await sl(1500);return true}catch(e){return 'aucun carton d\'événement après '+t/1000+' s'}};
  // une étape : actions (chaînes = clics ; fonctions = libres), puis contrôle + capture ; attendu(e) → message si l'état est faux

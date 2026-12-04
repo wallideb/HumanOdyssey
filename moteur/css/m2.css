@@ -557,7 +557,7 @@ body.intro header.top .search,body.intro .ctrls,body.intro footer.timebar,body.i
 .icine-film{margin:12px 0 0}.icine-film a{color:var(--ak-gold-ink);font-weight:500}
 .icine-carton .note{margin:10px 0 0;font-size:12px;color:var(--ak-muted)}
 .icine-frise{position:fixed;z-index:40}
-.icine-scenes{display:flex;gap:4px;align-items:stretch;min-width:0;height:40px;cursor:pointer}
+.icine-scenes{display:flex;gap:4px;align-items:stretch;min-width:0;height:40px;cursor:pointer;touch-action:none}
 .icine-scenes button{position:relative;flex:1 1 0;min-width:0;height:100%;margin:0;padding:0;border:0;border-radius:4px;background:none;cursor:pointer}
 .icine-scenes button::before,.icine-scenes button i{content:"";position:absolute;left:0;top:50%;height:5px;margin-top:-2.5px;border-radius:3px;transition:height .18s,margin .18s}
 .icine-scenes button::before{right:0;background:var(--ak-line)}
@@ -591,3 +591,6 @@ body.intro .yearbig.icine-date{animation:icineDate .9s cubic-bezier(.2,.7,.2,1)}
 /* grande date : sous la barre du haut, centrée sur la partie de carte laissée libre par le carton */
 @media (min-width:821px){body.intro .yearbig{top:calc(64px - var(--m2-it));left:calc(50% - 212px);max-width:min(calc(100vw - 520px),900px)}}
 @media (max-width:820px){.icine-frise .ak-btn--icon{width:38px;height:38px}.icine-scenes{height:34px}}
+/* film « avant l'an 1000 » sur téléphone : la date s'affiche sous l'en-tête au lieu d'être masquée */
+@media (max-width:820px){body.intro .yearbig{display:block;top:calc(58px - var(--m2-it,0px));font-size:22px;max-width:88vw}
+ body.intro .yearbig small{font-size:9px}}

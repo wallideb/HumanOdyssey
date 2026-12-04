@@ -316,7 +316,7 @@ let bgSync=null, cT=null, cTt=0, cTm=null;
    entre-temps, l'image déjà dessinée est simplement déplacée et mise à l'échelle par le navigateur (transformation CSS). */
 function commitT(){ clearTimeout(cTm); cTm=null; const t=`translate(${tx},${ty}) scale(${k})`; world.setAttribute("transform",t); bgw.setAttribute("transform",t);
  svg.style.transform=""; bgsvg.style.transform=""; cT={k,tx,ty}; cTt=performance.now(); }
-function applyT(){ if(bgSync) bgSync(); const now=performance.now(); if(!cT||now-cTt>130){ commitT(); return; }
+function applyT(){ if(bgSync) bgSync(); const now=performance.now(); if(!cT||now-cTt>130||k<cT.k*.98){ commitT(); return; } /* dézoom : la transformation CSS rétrécirait le cadre du svg et laisserait des bords non dessinés */
  const w=svg.parentNode, W=w.clientWidth, H=w.clientHeight, s=Math.min(W/GEO.W,H/GEO.H), ox=(W-GEO.W*s)/2, oy=(H-GEO.H*s)/2, a=k/cT.k;
  svg.style.transform=bgsvg.style.transform=`translate(${ox+s*tx-a*(ox+s*cT.tx)}px,${oy+s*ty-a*(oy+s*cT.ty)}px) scale(${a})`;
  clearTimeout(cTm); cTm=setTimeout(commitT,90); }

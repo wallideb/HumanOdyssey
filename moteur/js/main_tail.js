@@ -78,6 +78,8 @@ const pad=(b,f)=>{ const w=b.w??b.width, h=b.h??b.height; return {x:b.x-w*(f-1)/
   img.onerror=()=>{ bgsvg.style.visibility=""; cv.style.display="none"; bgSync=null; };
   img.src="data:image/svg+xml;charset=utf-8,"+encodeURIComponent(str); }
  bgSync=()=>{ place(); clearTimeout(tm); tm=setTimeout(render,200); };
+ /* film : fond rendu d'avance pour la vue d'arrivée (dézoom ou déplacement), sans quoi ses bords manquent pendant le mouvement */
+ window.bgPre=(K,X,Y)=>{ if(!bgSync) return; const o=[k,tx,ty]; k=K;tx=X;ty=Y; try{ render(); } finally{ [k,tx,ty]=o; } };
  if(window.ResizeObserver) new ResizeObserver(()=>{ bgSync&&bgSync(); clearTimeout(window._rzT); window._rzT=setTimeout(()=>drawOverlays(),120); }).observe(wrap);
  try{ matchMedia("(prefers-color-scheme: dark)").addEventListener("change",()=>bgSync&&bgSync()); new MutationObserver(()=>bgSync&&bgSync()).observe(document.documentElement,{attributes:true,attributeFilter:["data-theme","class"]}); }catch(e){}
  render();

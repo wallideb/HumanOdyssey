@@ -4,8 +4,10 @@ exports.carte=async({p,etape,clic,carton,existe,sl,reveil,etat,tel,vue,B})=>{
  const cle=async()=>(await etat()).carton;
  const anNum=e=>parseInt(e.an,10);
  await etape('chargement',[],e=>!/intro/.test(e.classes)&&'pas d\'introduction à la première visite');
- await etape('intro-scene-2','#inext');
- await etape('apres-intro',['#iskip',()=>sl(1700)],e=>/intro/i.test(e.ere)&&'étiquette d\'ère restée sur « Introduction »');
+ await etape('intro-scene-2','#ifSuiv');
+ await etape('intro-scene-4',['#ifSuiv','#ifSuiv']);
+ await etape('intro-retour-frise','#ifScenes button:first-child',async()=>!/^1 \//.test((await p.textContent('#ifCompte')).trim())&&'la frise ne ramène pas à la scène 1');
+ await etape('apres-intro',['#icPasser',()=>sl(1700)],e=>/intro/i.test(e.ere)&&'étiquette d\'ère restée sur « Introduction »');
  if(await existe('.uxhelp')){await etape('tutoriel-2','.uxhelp [data-h=n]');await etape('tutoriel-3','.uxhelp [data-h=n]');await etape('tutoriel-fini','.uxhelp [data-h=n]',async()=>await existe('.uxhelp')&&'le tutoriel ne se ferme pas')}
  else await etape('pas-de-tutoriel',[],()=>'le tutoriel de première visite ne s\'affiche pas');
  // lecture et pauses

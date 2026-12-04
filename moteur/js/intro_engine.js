@@ -79,11 +79,18 @@ function introCard(){ if(!intro) return;
 /* frise : un segment par scène ; clic = aller à la scène (y compris revenir en arrière) ; survol = aperçu */
 function ifriseMaj(){ const box=$("#ifScenes"), N=SCENES.length;
  if(box.children.length!==N){ box.innerHTML=SCENES.map((S,i)=>`<button type="button" data-i="${i}" aria-label="Scène ${i+1} : ${S.d.replace(/"/g,"")}"><i></i></button>`).join("");
-  box.onclick=e=>{ const b=e.target.closest("button"); if(b) introGo(+b.dataset.i); };
-  box.onpointermove=e=>{ const b=e.target.closest("button"); if(!b){ iel.tip.classList.remove("is-on"); return; } const S=SCENES[+b.dataset.i], r=b.getBoundingClientRect(), w=iel.tip;
-   w.innerHTML=`<span class="ak-label">Scène ${+b.dataset.i+1} / ${N}</span><b>${S.d}</b><span>${S.t}</span>`; w.classList.add("is-on");
+  /* la scène visée se lit à la position du pointeur : on peut glisser le doigt le long de la frise (aperçu), la scène s'ouvre au relâcher */
+  const vise=e=>{ const r=box.getBoundingClientRect(); return Math.max(0,Math.min(N-1,Math.floor((e.clientX-r.left)/r.width*N))); };
+  const apercu=i=>{ const S=SCENES[i], r=box.children[i].getBoundingClientRect(), w=iel.tip;
+   w.innerHTML=`<span class="ak-label">Scène ${i+1} / ${N}</span><b>${S.d}</b><span>${S.t}</span>`; w.classList.add("is-on");
    const fr=iel.f.getBoundingClientRect(); w.style.left=Math.max(8,Math.min(innerWidth-w.offsetWidth-8,r.left+r.width/2-w.offsetWidth/2))+"px"; w.style.top=(fr.top-w.offsetHeight-8)+"px"; };
-  box.onpointerleave=()=>iel.tip.classList.remove("is-on"); }
+  let glisse=false;
+  box.onclick=e=>{ if(e.detail!==0) return; const b=e.target.closest("button"); if(b) introGo(+b.dataset.i); }; /* clavier (Entrée, Espace) */
+  box.onpointerdown=e=>{ if(e.button>0) return; glisse=true; try{ box.setPointerCapture(e.pointerId); }catch(x){} apercu(vise(e)); };
+  box.onpointermove=e=>apercu(vise(e));
+  box.onpointerup=e=>{ if(!glisse) return; glisse=false; const i=vise(e); if(e.pointerType!=="mouse") iel.tip.classList.remove("is-on"); if(intro) introGo(i); };
+  box.onpointercancel=()=>{ glisse=false; iel.tip.classList.remove("is-on"); };
+  box.onpointerleave=()=>{ if(!glisse) iel.tip.classList.remove("is-on"); }; }
  [...box.children].forEach((b,i)=>{ b.classList.toggle("is-fait",i<intro.i); if(i===intro.i) b.setAttribute("aria-current","step"); else b.removeAttribute("aria-current"); });
  $("#ifCompte").textContent=`${intro.i+1} / ${N}`;
  const L=$("#ifLect"); L.innerHTML=typeof akIcon==="function"?akIcon(intro.paused?"lecture":"pause"):(intro.paused?"▶":"⏸"); L.setAttribute("aria-label",intro.paused?"Lecture":"Pause"); L.dataset.akTip=intro.paused?"Lecture (espace)":"Pause (espace)";
@@ -127,6 +134,7 @@ function introTarget(S){
  if(nk*GEO.W>=vx1-vx0) ntx=Math.min(vx0,Math.max(vx1-nk*GEO.W,ntx)); if(nk*GEO.H>=vy1-vy0) nty=Math.min(vy0,Math.max(vy1-nk*GEO.H,nty)); return {nk,ntx,nty}; }
 function introCam(T){ if(!T) return; const k0=k,x0=tx,y0=ty,t0=performance.now(); cancelAnimationFrame(intro&&intro.craf);
  if(reduced){ k=T.nk;tx=T.ntx;ty=T.nty;applyT();return; }
+ if(T.nk<=k*1.02&&typeof window.bgPre==="function") window.bgPre(T.nk,T.ntx,T.nty);
  const D=1600; const st=t=>{ const u=Math.min(1,(t-t0)/D), e=u<.5?4*u*u*u:1-((-2*u+2)**3)/2; k=k0+(T.nk-k0)*e; tx=x0+(T.ntx-x0)*e; ty=y0+(T.nty-y0)*e; applyT(); if(u<1&&intro) intro.craf=requestAnimationFrame(st); else if(intro) introRescale(); };
  if(intro) intro.craf=requestAnimationFrame(st); }
 function introGo(i,keep){

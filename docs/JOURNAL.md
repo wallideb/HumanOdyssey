@@ -385,3 +385,22 @@ Audit par clics réels (`AUDIT_BASE=https://wallideb.github.io/HumanOdyssey/dev/
     Wikipédia lues par deux sous-agents, relues. Dates corrigées : Lan Xang 1353, guerre du Cachemire 1947-1949.
   - Reste : règle flèches / événements en mode Essentiel (question posée à l'utilisateur), refonte « cinéma » des films avant 1000
     (reportée par l'utilisateur).
+- **Refonte « cinéma » des films « Avant l'an 1000 » (3 décembre 2026)**, six cartes (`moteur/js/intro_engine.js`, styles en fin de
+  `moteur/css/m2.css`) :
+  - carton détaché à droite (bas de l'écran sur téléphone) : « Scène i / N · date », titre, texte, repères ; en mode Complet, légende
+    des flèches, zones de la carte et sources ; boutons « Continuer » / « Entrer dans l'an 1000 », « Passer le film », signalement ;
+  - frise de lecture : scène précédente / suivante, pause, un segment par scène (clic = retour ou saut, aperçu au survol), vitesse
+    ×1 / ×1,5 / ×0,75 (mémorisée), compteur ; clavier : flèches, Espace, Échap ; temps écoulé conservé à la pause et au changement
+    de vitesse ; la dernière scène s'arrête d'elle-même ;
+  - date animée à chaque scène, synchronisée avec le carton, visible aussi sur téléphone (sous l'en-tête) ;
+  - caméra : cadrage automatique des flèches, repères (avec la largeur de leurs étiquettes) et zones dans la place laissée libre par
+    la date, le carton et la frise ; dézoom sous 1 seulement si les repères l'exigent ;
+  - contrôles : 12 lectures au hasard (`cinefuzz.js`, 6 cartes × bureau/téléphone, 60 actions chacune) sans erreur ni désaccord
+    carton / frise ; captures de toutes les scènes relues (cadrages corrigés : Europe 4 et 9, Afrique 1, Amérique du Nord 13,
+    Océanie 8) ; tests des cartes adaptés (`fonctions.js`).
+  - Audit par clics réels (16 parcours, scénario du film mis à jour : `#ifSuiv`, retour par la frise, `#icPasser`) : aucune erreur
+    console ni état inattendu. Corrigé ensuite : bords de carte non dessinés pendant un dézoom du film (fond pré-rendu pour la vue
+    d'arrivée, `bgPre` dans `main_tail.js` ; `applyT` redessine directement au dézoom) ; segments de frise étroits sur téléphone
+    (on glisse le doigt le long de la frise, aperçu, scène ouverte au relâcher) ; réveil de l'interface de l'accueil dans l'audit
+    téléphone (`tools/ux_audit.js`). Restent signalés par l'audit, sans défaut réel : « cible trop petite » des segments (voir
+    ci-dessus), bruit connu (repères de frise serrés, fenêtres modales, `h1` masqué, avertissement sur une ligne).

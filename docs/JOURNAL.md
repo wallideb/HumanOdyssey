@@ -409,6 +409,6 @@ Audit par clics réels (`AUDIT_BASE=https://wallideb.github.io/HumanOdyssey/dev/
   Zanzibar 1840, Swaziland 1903, Saint-Louis 1817, Guinée portugaise 1879, Manifeste de l'indépendance 1944, révolution torodo 1776,
   Tunisie 1846 et 1861, Yémen 1635, Lan Xang 1353, Cachemire 1947-1949, guerre de l'opium 1839, Succession d'Espagne 1701,
   État libre d'Irlande 1922, Anguilla 1834. Corrigé : protectorat russe sur Boukhara daté de 1873 (1868 = défaite et perte de
-  Samarkand). Divergence fr/en non tranchée : Panama, rattaché à la Nouvelle-Grenade en 1717 (liste des provinces, fr) ou en 1739
+  Samarkand). Divergence fr/en, tranchée par l'utilisateur (garder 1717) : Panama, rattaché à la Nouvelle-Grenade en 1717 (liste des provinces, fr) ou en 1739
   (en) ; la fiche garde 1717 et cite le rétablissement de 1739.
 - `docs/site.md5` régénéré : 40 fichiers de `site/` (hors `.zip`), construction vérifiée déterministe (deux constructions identiques).

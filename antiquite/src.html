@@ -702,7 +702,7 @@ function update(st){
  const sec=Math.floor(g); if(sec!==uSec){ uSec=sec; tmA.textContent=mmss(g); if(!scrub) range.value=g; range.setAttribute("aria-valuetext",mmss(g)+" sur "+mmss(TOTAL)+", "+fmtYear(st.year,1)); }
  if(p.act!==uAct){ uAct=p.act; SEGB.forEach((b,k)=>b.classList.toggle("is-on",k===p.act)); }
  if(p.i!==uPlan){ uPlan=p.i; cardVu=-1; onPlan(p); }
- const sg=ACTSEG[p.act], sk=SUITE[p.act]&&g>=sg.t1-9&&g<sg.t1-.4?p.act:-1;
+ const sg=ACTSEG[p.act], sk=SUITE[p.act]&&atlasPubliee(SUITE[p.act])&&g>=sg.t1-9&&g<sg.t1-.4?p.act:-1;   // pastille seulement vers une carte publiée
  if(sk!==uSuite){ uSuite=sk; if(sk>=0){ const k=SUITE[sk]; suite.dataset.atlas=k; suite.innerHTML="<span>La suite après le film : <b>carte "+DE[k]+"</b>, à partir de l'an 1000</span>"+akIcon("fleche-suite",16); try{ atlasLinks(suite.parentNode); }catch(e){} } suite.classList.toggle("on",sk>=0); }
 }
 function render(){
@@ -753,6 +753,7 @@ for(const [ol,dlg] of [[$("#chaps1"),null],[$("#chaps2"),$("#chap")]]) for(const
  b.append(el("b",null,s.num||"·"),el("span",null,s.name),el("small",null,s.yrs)); b.onclick=()=>{ if(dlg){ dlg.dataset.resume=""; dlg.close(); } if(mode==="title") begin(s.t0+.001); else { doSeek(s.t0+.001); play(); } }; li.appendChild(b); ol.appendChild(li); }
 for(const [k,t] of NEXT){ const a=el("a","ak-link"); a.dataset.atlas=k; a.dataset.atlasHash="annee=1000"; const pic=el("span","ak-link__pic"); try{ pic.innerHTML=atlasShape(k); }catch(e){}
  a.append(pic,el("span","ak-link__name",MAPS[k]),el("span","ak-link__text",t),el("span","ak-link__state","an 1000")); $("#nextGrid").appendChild(a); }
+if(!NEXT.some(([k])=>atlasPubliee(k))) $(".f-end .ak-lead").textContent="L'atlas des royaumes et empires, de l'an 1000 à nos jours, continuera l'histoire continent par continent : "+ATLAS_AVENIR.toLowerCase()+".";
 function closeFiche(){ if(fiche.classList.contains("is-open")){ fiche.classList.remove("is-open"); dirty=true; } }
 function openFiche(hit){
  pause(); fiche.textContent=""; let name,dates,lead,col,src,srcLab,pt;

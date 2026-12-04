@@ -2,9 +2,10 @@
 """Assemble le site final (noms GitHub Pages, liens relatifs, navigation dans le même onglet).
 Usage : python3 tools/build_site.py   →  site/  (+ site.zip)
         ATLAS_NOINDEX=1 python3 tools/build_site.py   →  idem, avec <meta name="robots" content="noindex"> (version dev)
+        ATLAS_CIBLE=main python3 tools/build_site.py  →  seulement les pages publiées sur main (publication.json)
 Chaque page source est un fragment d'artefact ; on ajoute le squelette HTML et on remplace
 les huit URL d'artefact (une occurrence par fichier, dans ATLAS_LINKS) par des chemins relatifs."""
-import os, re, shutil, sys
+import json, os, re, shutil, sys
 R = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PAGES = {  # clé : (source, chemin final, URL d'artefact)
  'accueil':  ('accueil/Atlas-des-histoires-humaines.html', 'index.html',                    'https://claude.ai/artifact/Ng7WKDWzFdJPaTYdemjCSt'),
@@ -26,6 +27,10 @@ POLICES = [('young-serif', [400]), ('instrument-sans', [400, 500, 600]), ('jetbr
 GF = re.compile(r'<link rel="preconnect" href="https://fonts\.googleapis\.com">\s*|<link rel="stylesheet" href="https://fonts\.googleapis\.com/css2\?[^"]*">')
 CDN = re.compile(r'<script src="https://cdn\.jsdelivr\.net/npm/([a-z0-9-]+)@[0-9.]+/dist/([a-z0-9.-]+\.js)"></script>')
 NOINDEX = os.environ.get('ATLAS_NOINDEX') == '1'  # version de travail (dev) : pages exclues des moteurs de recherche
+# Pages publiées (publication.json, décision du 4 décembre 2026) : ATLAS_CIBLE=main → accueil et film antique ; dev (défaut) → tout.
+CIBLE = os.environ.get('ATLAS_CIBLE') or 'dev'
+PUBLIEES = json.load(open(R + '/publication.json', encoding='utf-8')).get(CIBLE)
+def publiee(k): return PUBLIEES is None or k in PUBLIEES
 shutil.rmtree(S, ignore_errors=True)
 os.makedirs(S + '/assets'); bilan = []
 for a, src in ASSETS.items(): shutil.copy(R + '/' + src, S + '/assets/' + a)
@@ -43,10 +48,10 @@ open(S + '/assets/polices/polices.css', 'w', encoding='utf-8').write(
 libs = set()
 # Pages annexes (pages/*.html) : kit d'interface, liste des images et avis de licence insérés ici.
 ANNEXES = [('pages/credits.html', 'credits.html'), ('pages/mentions-legales.html', 'mentions-legales.html')]
-import html as H, json
+import html as H
 def lire(*c): return open(os.path.join(R, *c), encoding='utf-8').read()
 def table_images():
-    cartes = [('Afrique', 'src'), ('Amérique du Nord', 'amnord'), ('Amérique du Sud', 'amsud'), ('Asie', 'asie'), ('Europe', 'europe'), ('Océanie', 'oceanie')]
+    cartes = [(n, d) for n, d, k in [('Afrique', 'src', 'afrique'), ('Amérique du Nord', 'amnord', 'amnord'), ('Amérique du Sud', 'amsud', 'amsud'), ('Asie', 'asie', 'asie'), ('Europe', 'europe', 'europe'), ('Océanie', 'oceanie', 'oceanie')] if publiee(k)]
     out, total = [], 0
     for nom, d in cartes:
         t = lire(d, 'x_images.js'); imgs = json.loads(re.search(r'=\s*(\{.*\})\s*;?\s*$', t, re.S).group(1))
@@ -74,7 +79,7 @@ def annexe(src):
                  ('/*KIT_MENU*/', lire('refonte/ui/atlas-menu.js')), ('<!--IMAGES-->', table_images()), ('<!--AVIS-->', avis())):
         h = h.replace(m, v)
     return h
-SOURCES = [(dst, lire(src)) for k, (src, dst, url) in PAGES.items()] + [(dst, annexe(src)) for src, dst in ANNEXES]
+SOURCES = [(dst, lire(src)) for k, (src, dst, url) in PAGES.items() if publiee(k)] + [(dst, annexe(src)) for src, dst in ANNEXES]
 for dst, h in SOURCES:
     depth = dst.count('/'); up = '../' * depth
     manq = []
@@ -82,6 +87,8 @@ for dst, h in SOURCES:
         n = h.count(u2)
         if n == 0: manq.append(k2)
         h = h.replace(u2, os.path.relpath(S + '/' + d2, os.path.dirname(S + '/' + dst)))
+    if PUBLIEES is not None:   # interrupteur du kit (refonte/ui/atlas-menu.js)
+        h = h.replace('const ATLAS_PUBLIEES=null;', 'const ATLAS_PUBLIEES=' + json.dumps(PUBLIEES) + ';')
     h = re.sub(r'"@site/([^"]+)"', lambda m: '"' + up + m.group(1) + '"', h)   # liens vers les pages annexes (ATLAS_LINKS)
     for a in ASSETS:
         h = re.sub(r'(["\'])' + re.escape(a) + r'\1', lambda m: m.group(1) + up + 'assets/' + a + m.group(1), h)
@@ -104,5 +111,6 @@ for pq, f in sorted(libs):   # d3-array, d3-geo, topojson-client (ISC) : version
     shutil.copy(NM + '/' + pq + '/dist/' + f, S + '/assets/lib/' + f)
     shutil.copy(NM + '/' + pq + '/LICENSE', S + '/assets/lib/LICENCE-' + pq + '.txt')
 open(S + '/.nojekyll', 'w').write('')
+print('version visée :', CIBLE, '— pages publiées :', 'toutes' if PUBLIEES is None else ', '.join(PUBLIEES))
 print('\n'.join(bilan))
 shutil.make_archive(R + '/site', 'zip', S); print('archive', os.path.getsize(R + '/site.zip') // 1024, 'Ko')

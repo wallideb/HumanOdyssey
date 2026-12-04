@@ -24,6 +24,12 @@ const ATLAS_LINKS={
  credits:"@site/credits.html",
  mentions:"@site/mentions-legales.html"
 };
+/* Pages publiées (interrupteur unique) : null = toutes. tools/build_site.py remplace null par la liste de publication.json
+   pour la version visée (main : accueil et film antique pour l'instant). Une page absente de la liste reste dans le dépôt et
+   dans les menus, grisée, avec « À venir prochainement » ; ses liens ne mènent nulle part. Crédits et mentions : toujours publiés. */
+const ATLAS_PUBLIEES=null;
+function atlasPubliee(cle){return !ATLAS_PUBLIEES||ATLAS_PUBLIEES.indexOf(cle)>=0||cle==="credits"||cle==="mentions"}
+const ATLAS_AVENIR="À venir prochainement";
 /* Vrai = navigation dans le même onglet, avec fondu de sortie (site final). Faux = nouvel onglet (artefacts). */
 var ATLAS_SAME_TAB=window.ATLAS_SAME_TAB===true;
 
@@ -77,6 +83,7 @@ function atlasHref(cle,hash){
  return(ATLAS_LINKS[cle]||"")+(h?"#"+h:"");
 }
 function atlasGo(cle,hash){
+ if(!atlasPubliee(cle)){if(typeof akToast==="function")akToast(((ATLAS_PAGES.find(p=>p[0]===cle)||[])[1]||"Cette page")+" : "+ATLAS_AVENIR.toLowerCase()+".");return}
  const u=atlasHref(cle,hash);
  if(!window.ATLAS_SAME_TAB){window.open(u,"_blank","noopener");return}
  let memePage=false;try{memePage=new URL(u,location.href).href.split("#")[0]===location.href.split("#")[0]}catch(e){}
@@ -90,6 +97,10 @@ function atlasGo(cle,hash){
 }
 function atlasLink(a){
  const k=a.getAttribute("data-atlas");if(!ATLAS_LINKS[k])return;
+ if(!atlasPubliee(k)){a.removeAttribute("href");a.removeAttribute("target");a.classList.add("is-avenir");a.setAttribute("aria-disabled","true");
+  const st=a.querySelector(".ak-link__state");if(st)st.textContent=ATLAS_AVENIR;
+  else if(!a.querySelector(".ak-avenir")&&a.classList.contains("ak-link")){const b=document.createElement("span");b.className="ak-link__state ak-avenir";b.textContent=ATLAS_AVENIR;a.appendChild(b)}
+  return}
  a.href=atlasHref(k,a.getAttribute("data-atlas-hash")||"");
  if(window.ATLAS_SAME_TAB){a.removeAttribute("target")}else{a.target="_blank";a.rel="noopener"}
 }
@@ -98,6 +109,7 @@ function atlasLinks(racine){(racine||document).querySelectorAll("a[data-atlas]")
  const lien=e=>e.target&&e.target.closest?e.target.closest("a[data-atlas]"):null;
  ["pointerover","focusin","touchstart","auxclick"].forEach(t=>document.addEventListener(t,e=>{const a=lien(e);if(a)atlasLink(a)},{capture:true,passive:true}));
  document.addEventListener("click",e=>{const a=lien(e);if(!a)return;atlasLink(a);
+  if(!atlasPubliee(a.getAttribute("data-atlas"))){e.preventDefault();e.stopPropagation();atlasGo(a.getAttribute("data-atlas"));return}
   if(window.ATLAS_SAME_TAB&&e.button===0&&!e.metaKey&&!e.ctrlKey&&!e.shiftKey&&!e.altKey&&!e.defaultPrevented){e.preventDefault();atlasGo(a.getAttribute("data-atlas"),a.getAttribute("data-atlas-hash")||"")}},true);
  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",()=>atlasLinks());else atlasLinks();
  window.addEventListener("pageshow",e=>{if(e.persisted){const v=document.querySelector(".ak-veil");if(v)v.classList.remove("is-on")}});
@@ -121,14 +133,14 @@ function atlasMenu(opt){
  function item(p,tuile){
   const k=p[0],ici=k===page,vu=atlasProgress.seen(k),reprise=!ici&&atlasProgress.get("reprise."+k);
   let h="";if(!ici){if(estCarte(k)&&estCarte(page)&&opt.mapHash){try{h=opt.mapHash(k)||""}catch(e){}}else if(typeof reprise==="string")h=reprise}
-  const etat=ici?(tuile?"ici":"Vous êtes ici"):reprise&&!tuile?"Reprendre":vu?COCHE+(tuile?'<span class="ak-sr">déjà visitée</span>':"Vu"):"";
+  const etat=!atlasPubliee(k)?ATLAS_AVENIR:ici?(tuile?"ici":"Vous êtes ici"):reprise&&!tuile?"Reprendre":vu?COCHE+(tuile?'<span class="ak-sr">déjà visitée</span>':"Vu"):"";
   return'<a class="ak-link'+(tuile?" ak-link--tile":"")+(vu&&!ici?" is-seen":"")+'" data-atlas="'+k+'"'+(h?' data-atlas-hash="'+String(h).replace(/"/g,"&quot;")+'"':"")+(ici?' aria-current="page"':"")+'>'
    +'<span class="ak-link__pic">'+atlasShape(k,tuile?64:52)+'</span><span class="ak-link__name">'+p[1]+'</span>'
    +(p[2]&&!tuile?'<span class="ak-link__text">'+p[2]+'</span>':"")+(etat?'<span class="ak-link__state">'+etat+'</span>':"")+'</a>';
  }
  function refresh(){
   panel.innerHTML='<p class="ak-label">Films</p>'+ATLAS_PAGES.slice(0,2).map(p=>item(p,false)).join("")
-   +'<p class="ak-label">Cartes <span>de l\'an 1000 à aujourd\'hui</span></p><div class="ak-menu__grid">'+ATLAS_PAGES.slice(2).map(p=>item(p,true)).join("")+'</div>'
+   +'<p class="ak-label">Cartes <span>'+(ATLAS_PAGES.slice(2).some(p=>atlasPubliee(p[0]))?'de l\'an 1000 à aujourd\'hui':'de l\'an 1000 à aujourd\'hui · '+ATLAS_AVENIR.toLowerCase())+'</span></p><div class="ak-menu__grid">'+ATLAS_PAGES.slice(2).map(p=>item(p,true)).join("")+'</div>'
    +'<div class="ak-menu__pied"><a data-atlas="credits"'+(page==="credits"?' aria-current="page"':'')+'>Crédits et licences</a><a data-atlas="mentions"'+(page==="mentions"?' aria-current="page"':'')+'>Mentions légales</a>'
    +'<a href="https://github.com/wallideb/HumanOdyssey" target="_blank" rel="noopener">Code source</a></div>';
   atlasLinks(panel);

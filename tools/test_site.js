@@ -11,22 +11,33 @@ const srv=http.createServer((q,s)=>{let p=path.join(R,decodeURIComponent(q.url.s
  await ctx.route(/fonts\.(googleapis|gstatic)\.com/,r=>r.fulfill({status:200,contentType:'text/css',body:''}));
  await ctx.route(/cdn\.jsdelivr\.net\/npm\//,r=>{const m=r.request().url().match(/npm\/([a-z0-9-]+)@[^/]+\/(.*)$/);r.fulfill({status:200,contentType:'application/javascript',body:fs.readFileSync(ROOT+'/node_modules/'+m[1]+'/'+m[2])})});
  const pages=['index.html','films/antiquite.html','cartes/afrique.html','cartes/asie.html','cartes/europe.html','cartes/amerique-du-nord.html','cartes/amerique-du-sud.html','cartes/oceanie.html','credits.html','mentions-legales.html'];
+ // version restreinte (ATLAS_CIBLE=main) : seules les pages présentes dans site/ sont testées ; les autres doivent être grisées
+ const presentes=pages.filter(pg=>fs.existsSync(R+'/'+pg)), restreint=presentes.length<pages.length;
  let ko=0;const say=(ok,m)=>{if(!ok)ko++;console.log((ok?'ok  ':'KO  ')+m)};
- for(const pg of pages){const p=await ctx.newPage();const errs=[],bad=[];
+ for(const pg of presentes){const p=await ctx.newPage();const errs=[],bad=[];
   p.on('pageerror',e=>errs.push(String(e).slice(0,120)));p.on('console',m=>{if(m.type()==='error')errs.push(m.text().slice(0,120))});
   p.on('response',r=>{if(r.status()>=400)bad.push(r.url().replace(B,''))});
   await p.goto(B+pg+(pg.startsWith('cartes')?'#annee=1453':''),{waitUntil:'load'});await p.waitForTimeout(2500);
   const L=await p.evaluate(()=>typeof ATLAS_LINKS==='object'?ATLAS_LINKS:null);
   say(!!L&&Object.keys(L).length===10,pg+' : ATLAS_LINKS '+(L?Object.keys(L).length:0)+' liens');
-  if(L)for(const k in L){const u=new URL(L[k],B+pg).href;const r=await p.request.get(u);if(r.status()!==200)say(false,pg+' → '+k+' '+L[k]+' : '+r.status())}
+  const PUB=await p.evaluate(()=>typeof ATLAS_PUBLIEES==='undefined'?null:ATLAS_PUBLIEES);
+  if(restreint)say(Array.isArray(PUB),pg+' : liste des pages publiées présente ('+JSON.stringify(PUB)+')');
+  if(L)for(const k in L){if(PUB&&!PUB.includes(k)&&k!=='credits'&&k!=='mentions')continue;const u=new URL(L[k],B+pg).href;const r=await p.request.get(u);if(r.status()!==200)say(false,pg+' → '+k+' '+L[k]+' : '+r.status())}
   say(!errs.length,pg+' : erreurs console '+errs.length+(errs.length?' '+errs[0]:''));say(!bad.length,pg+' : ressources en échec '+bad.join(','));
   // liens internes du document (crédits, mentions, textes de licence joints) : tous doivent répondre
   for(const h of await p.evaluate(()=>[...document.querySelectorAll('main a[href]')].map(a=>a.getAttribute('href')).filter(h=>!/^(https?:|#|mailto:)/.test(h)))){const r=await p.request.get(new URL(h,B+pg).href);if(r.status()!==200)say(false,pg+' → lien '+h+' : '+r.status())}
   if(pg.startsWith('cartes')){const y=await p.evaluate(()=>document.body.innerText.includes('1453'));say(y,pg+' : lien profond #annee=1453')}
   await p.close()}
- // navigation dans le même onglet : accueil → Asie → film → accueil
+ // navigation dans le même onglet : accueil → Asie (si publiée) → film → accueil
  const p=await ctx.newPage();await p.goto(B+'index.html',{waitUntil:'load'});await p.waitForTimeout(1500);
- for(const [k,attendu] of [['asie','cartes/asie.html'],['antiquite','films/antiquite.html'],['accueil','index.html']]){
+ if(restreint){
+  // carte non publiée : lien grisé, atlasGo sans effet, menu « À venir prochainement »
+  const r=await p.evaluate(()=>{const a=document.querySelector('a[data-atlas="asie"]');atlasGo('asie');return{grise:!!a&&a.classList.contains('is-avenir')&&!a.hasAttribute('href')&&a.getAttribute('aria-disabled')==='true',texte:a?a.textContent:''}});
+  await p.waitForTimeout(800);
+  say(r.grise&&/À venir prochainement/.test(r.texte),'carte d\'Asie grisée, « À venir prochainement » ('+r.texte.slice(0,60)+')');
+  say(p.url().replace(B,'').split('#')[0]==='index.html','atlasGo(asie) sans effet : '+p.url().replace(B,''));
+ }
+ for(const [k,attendu] of (restreint?[]:[['asie','cartes/asie.html']]).concat([['antiquite','films/antiquite.html'],['accueil','index.html']])){
   await Promise.all([p.waitForNavigation({timeout:15000}).catch(()=>0),p.evaluate(k=>atlasGo(k),k)]);await p.waitForTimeout(1500);
   say(p.url().replace(B,'').split('#')[0].split('?')[0]===attendu,'atlasGo('+k+') → '+p.url().replace(B,''))}
  say(b.contexts().reduce((n,c)=>n+c.pages().length,0)===1,'aucun nouvel onglet ouvert');

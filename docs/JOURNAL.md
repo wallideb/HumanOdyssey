@@ -458,3 +458,15 @@ Audit par clics réels (`AUDIT_BASE=https://wallideb.github.io/HumanOdyssey/dev/
   reste à part ; fond = globe du film ; premier jalon = résumé « avant l'an 1000 » d'un continent, choisi depuis la fin du film
   antique ; brouillard réglable ; phrases de liaison acceptées ; données au poids minimal. Travail à faire sur `dev` après la
   publication de `main`. Rien n'est codé.
+- **Publication restreinte de `main` (4 décembre 2026, décision de l'utilisateur)** : `main` ne publie que l'accueil et le film
+  antique ; `dev` garde tout. Interrupteur unique `publication.json`, lu par `tools/build_site.py` (`ATLAS_CIBLE`, posé par
+  `.github/workflows/pages.yml`) et appliqué à `ATLAS_PUBLIEES` du kit (`refonte/ui/atlas-menu.js`) :
+  - une page non publiée n'est pas copiée dans `site/` ;
+  - ses liens sont grisés et non cliquables, avec « À venir prochainement » : menu de l'atlas, choix des explorations et globe de
+    l'accueil (la caméra vole quand même vers la région), fin du film antique ;
+  - la pastille « La suite après le film : carte… » n'apparaît plus ;
+  - les crédits ne listent que les images des pages publiées.
+
+  `tools/test_site.js` teste les deux versions (en version restreinte : liens grisés, `atlasGo` sans effet). Les cartes seront
+  plus tard reprises sous forme de films (plan « vue monde ») ; elles restent dans le dépôt, pour archive et pour une future option
+  « cartes seules ».

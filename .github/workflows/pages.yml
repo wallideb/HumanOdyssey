@@ -42,6 +42,7 @@ jobs:
       - name: Construction
         env:
           ATLAS_NOINDEX: ${{ github.ref_name == 'dev' && '1' || '' }}
+          ATLAS_CIBLE: ${{ github.ref_name }}   # pages publiées selon publication.json (main : accueil et film antique)
         run: |
           python3 moteur/build.py toutes --silencieux
           (cd accueil && python3 build.py)

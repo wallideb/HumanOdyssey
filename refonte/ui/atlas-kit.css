@@ -276,3 +276,13 @@ html:not(.ak-noveil)::before{content:"";position:fixed;z-index:9999;inset:0;back
 .ak-menu__pied{display:flex;flex-wrap:wrap;gap:4px 16px;margin:14px 0 0;padding-top:12px;border-top:1px solid var(--ak-line);font-size:13.5px}
 .ak-menu__pied a{color:var(--ak-muted);text-decoration:underline;text-decoration-color:var(--ak-line);text-underline-offset:3px}
 .ak-menu__pied a:hover,.ak-menu__pied a[aria-current]{color:var(--ak-ink)}
+/* Page pas encore publiée (ATLAS_PUBLIEES) : grisée, non cliquable, mention « À venir prochainement » */
+a.is-avenir{cursor:default}
+a.is-avenir .ak-link__pic,a.is-avenir .ak-link__name,a.is-avenir .ak-link__text{opacity:.5;filter:grayscale(1)}
+a.is-avenir:hover,.ak-next a.is-avenir:hover{background:transparent;border-color:var(--ak-line)}
+.ak-menu a.is-avenir:hover{border-color:transparent}
+a.is-avenir .ak-link__state{color:var(--ak-muted);font-style:italic}
+.ak-link--tile.is-avenir .ak-link__state{color:#e9e4d8;background:rgba(5,7,13,.6);font-size:11.5px}
+/* la mention passe sous le texte : elle ne couvre ni l'image d'une tuile ni le texte d'une ligne */
+a.is-avenir.ak-link:not(.ak-link--tile) .ak-link__state{grid-row:auto;grid-column:2;font-size:12.5px}
+.ak-link--tile.is-avenir .ak-link__state{position:static;order:9;padding:0 3px;background:none;color:var(--ak-muted);font-size:12px;line-height:1.25}

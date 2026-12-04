@@ -55,6 +55,7 @@ python3 moteur/build.py toutes --silencieux   # six cartes → <dossier>/<carte>
 (cd accueil && python3 build.py)              # accueil
 (cd antiquite && python3 film_data.py && python3 build.py)   # film
 python3 tools/build_site.py                   # site/ + site.zip ; doit afficher 8 lignes « restantes: 0 »
+ATLAS_CIBLE=main python3 tools/build_site.py # version publiée sur main : pages de publication.json seulement
 ```
 `moteur/build.py <carte> --donnees <dossier> --sortie <fichier> --charset` construit une page d'essai ouvrable en `file://`.
 Le moteur charge tout fichier `dNN_*.js` (NN ≥ 14) présent dans le dossier de données : c'est la façon d'ajouter des données.
@@ -83,6 +84,9 @@ Crochet de test dans les cartes : `window.__atlas` (setMode, setYear, start, sto
 - Carton d'événement : image en bandeau sur grand écran, en vignette (`evth`) sur téléphone ou quand la place manque ; boutons collés
   (`evlong`) si le texte défile. Logique dans `moteur/js/m2.js` (`loge`), styles dans `moteur/css/m2.css`.
 - `moteur/js/m2.js` et `moteur/css/m2.css` sont chargés en dernier : c'est là que vont les correctifs d'ergonomie.
+- **Pages publiées** : `publication.json` (main : accueil et film antique ; dev : tout), appliqué par `tools/build_site.py`
+  (`ATLAS_CIBLE`, posé par l'action de publication) à `ATLAS_PUBLIEES` du kit. Une page non publiée n'est pas copiée dans `site/` et
+  reste grisée dans les menus avec « À venir prochainement ».
 - Les liens entre pages sont dans `ATLAS_LINKS` (`refonte/ui/atlas-menu.js`) : URL d'artefacts claude.ai, remplacées par des chemins
   relatifs par `tools/build_site.py`.
 - Signalement d'une erreur : drapeau (`data-sig`) dans chaque carton et chaque fiche des cartes, dans le carton d'étape de l'accueil

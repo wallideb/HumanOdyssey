@@ -434,3 +434,14 @@ Audit par clics réels (`AUDIT_BASE=https://wallideb.github.io/HumanOdyssey/dev/
   étapes chiffrées d'après l'estimation des hominidés d'Afrique (10 000 – 100 000, Wikipédia en « Prehistoric demography »), « Homo
   sapiens » ensuite ; la précision (période, nature de l'estimation, source) s'affiche aussi sur téléphone. Non vérifié : le chiffre
   « ≈ 2 – 8 millions » du dernier maximum glaciaire n'a pas été retrouvé dans les articles relus.
+- **Suite mobile (4 décembre 2026)** :
+  - accueil : encart de population réduit, précisions repliées derrière un petit triangle (`#popPlus`, ne met pas le film en
+    pause) ; téléphone couché (largeur > 1,3 × hauteur, hauteur < 520 px, classe `is-paysage`) : globe à gauche, carton à droite ;
+  - film antiquité : le mode téléphone (`TEL`, classe `tel`) couvre aussi le téléphone couché (écran tactile de moins de 500 px de
+    haut) : même rythme (9 min 02), carton sans arrêt en haut à droite, sans image, plus large ; aide mise à jour (bouton de
+    lecture au lieu de « Reprendre », cartons sans arrêt sur téléphone).
+  - Population, sources relues (Wikipédia en « Prehistoric demography », d'après Gautney et Holliday 2015) : au dernier maximum
+    glaciaire, Afrique et Eurasie entre 2 998 820 et 8 260 262 personnes, ou 2 120 000 à 2 950 000 selon un autre calcul ;
+    « ≈ 2 – 8 millions » = l'enveloppe des deux. Vers 100 000 ans, Homo sapiens majoritaire : plausible (≈ 100 000 – 300 000
+    sapiens vers 130 000 ans, Sjödin et al. 2012 ; Néandertaliens : effectif efficace de 3 000 à 12 000, article « Neanderthal »)
+    mais aucune source ne l'affirme : non vérifié.

@@ -130,10 +130,9 @@ html,body{margin:0;height:100%;background:#05070d;overflow:hidden;overscroll-beh
  .f-turn .ak-card__text{margin-bottom:6px;font-size:13.5px}
  .f-turn-go{top:6px;right:6px;transform:none;width:42px;height:42px}
  .f-turn .ak-card__body{padding-right:12px} .f-turn .ak-card__title,.f-turn .ak-card__date{padding-right:40px}
- .f-turn-s{margin:0 0 8px;font-size:15.5px;line-height:1.45;color:var(--ak-text,#f2ead6)}
+ .f-turn-s{font-size:15.5px}
  /* le carton prend la place des sous-titres, en bas : le lieu de l'événement reste visible au centre */
  .f-turn{top:auto;bottom:calc(var(--fh) + 30px + env(safe-area-inset-bottom,0px));max-height:calc(100% - var(--fh) - 190px);overflow:auto}
- .film:has(#card.on) .f-low{visibility:hidden}
  .f-subs p{font-size:15.5px;padding:3px 9px}
  #start{background:linear-gradient(180deg,rgba(5,7,13,.3) 0%,rgba(5,7,13,.12) 20%,rgba(5,7,13,.88) 42%,#05070d 62%)}
  .f-title{padding:0 18px 20px;margin-top:max(300px,38vh)}
@@ -141,6 +140,10 @@ html,body{margin:0;height:100%;background:#05070d;overflow:hidden;overscroll-beh
  .f-chaps{grid-template-columns:1fr}
  .f-end{padding-top:68px}
 }
+/* mode téléphone (classe tel) : le carton porte la phrase en cours, les sous-titres s'effacent pendant qu'il est affiché */
+.f-turn-s{margin:0 0 8px;font-size:15px;line-height:1.45;color:var(--ak-text,#f2ead6)}
+.film.tel:has(#card.on) .f-low{visibility:hidden}
+@media (max-height:560px) and (min-width:721px){.film.tel .f-turn{left:auto;right:max(16px,env(safe-area-inset-right,0px));top:64px;width:min(460px,52vw);transform:translate(14px,0);max-height:calc(100% - var(--fh) - 96px);overflow:auto}.film.tel .f-turn.on{transform:none}.film.tel .f-turn .ak-card__img{display:none}}
 @media (max-height:560px) and (min-width:721px){.f-title{padding-top:64px}.f-title .ak-display{font-size:clamp(34px,5vw,56px);margin:6px 0 10px}.f-turn{max-height:calc(100% - 150px)}}
 @media (prefers-reduced-motion:reduce){.f-banner,.f-turn,.f-suite,.f-low{transition:opacity .2s!important}.f-banner,.f-banner.on{transform:translate(-50%,0)}.f-turn,.f-turn.on{transform:translate(0,-50%)}}
 @media (prefers-reduced-motion:reduce) and (max-width:720px){.f-turn,.f-turn.on{transform:none}}
@@ -253,7 +256,8 @@ html,body{margin:0;height:100%;background:#05070d;overflow:hidden;overscroll-beh
   <h3>Souris et écran tactile</h3>
   <ul>
    <li>Cliquez ou touchez l'image pour mettre en pause ou reprendre ; les commandes s'effacent pendant la lecture et reviennent au moindre geste.</li>
-   <li>Glissez pour tourner le globe, molette ou pincement pour zoomer : le film se met en pause, « Reprendre » ramène la caméra.</li>
+   <li>Glissez pour tourner le globe, molette ou pincement pour zoomer : le film se met en pause, le bouton de lecture ramène la caméra.</li>
+   <li>Sur téléphone, les cartons des tournants accompagnent la lecture sans l'arrêter ; la flèche les ferme.</li>
    <li>Cliquez un État ou un halo pour ouvrir sa fiche.</li>
    <li>Barre du bas : cliquez ou glissez pour aller n'importe où ; les repères rouges sont les tournants.</li>
   </ul>
@@ -333,7 +337,8 @@ function anchor(R){ if(R.anc) return R.anc; const g=R.f.geometry; let best=null,
 /* ---------- plans et minutage ---------- */
 /* téléphone (écran étroit au chargement) : durée de chaque plan = temps de lecture de son texte (≈ 19 signes/s + 0,6 s par phrase),
    déplacements plus courts, carton de tournant le temps de lire son titre et sa phrase (décembre 2026, demande de l'utilisateur) */
-const TEL=matchMedia("(max-width:720px)").matches; let cardVu=-1, cardH=300; // téléphone : plan dont le carton a été fermé par la flèche
+const TEL=matchMedia("(max-width:720px), (pointer:coarse) and (max-height:500px)").matches; // téléphone, debout ou couché
+let cardVu=-1, cardH=300; // téléphone : plan dont le carton a été fermé par la flèche ; hauteur du carton
 const lecture=s=>(s.match(/[^.!?]+[.!?]+(\s|$)/g)||[s]).reduce((a,x)=>a+.6+x.trim().length/19,0);
 const PLANS=FILM.plans.map((p,i)=>{ const raw=Array.isArray(p[4])?[[p[4][0],p[4][1]]]:p[4].path, z=Array.isArray(p[4])?p[4][2]:p[4].z;
  const mv=i===0?0:(RM?1.0:TEL?1.6:2.2);
@@ -480,7 +485,7 @@ function regionOf(ll){ const lo=ll[0], la=ll[1]; // continent d'un point (approx
  return "asie"; }
 
 /* ---------- rendu ---------- */
-const stage=$("#stage"), cv=$("#cv"), ctx=cv.getContext("2d");
+const stage=$("#stage"), cv=$("#cv"), ctx=cv.getContext("2d"); stage.classList.toggle("tel",TEL);
 /* « ?gl=force » dans l'adresse : garde WebGL même émulé (tests sans carte graphique) */
 const terre=createTerre($("#terre"),{adaptive:!/[?&]gl=force/.test(location.search),textures:[4096,8192].filter(s=>FILM_TEXTURES&&FILM_TEXTURES[s]).map(s=>({size:s,url:FILM_TEXTURES[s]}))});
 let W=0,H=0,dpr=1,R0=1,narrow=false,clockBox=[0,0,0,0],popBox=[0,0,0,0];
@@ -702,7 +707,7 @@ function render(){
  if(mode==="title"&&!intro){ const st=stateAt(0), q=titlePose(); st.ll=q.ll; st.z=q.z; st.cx=q.cx; st.cy=q.cy; st.bare=true; st.g=0; draw(st); return; }
  const st=stateAt(g); st.g=g;
  if(intro){ const u=ease(clamp((performance.now()-intro.t0)/intro.dur,0,1)), a=intro.from; st.ll=d3.geoInterpolate(a.ll,st.ll)(u); st.z=Math.exp(lerp(Math.log(a.z),Math.log(st.z),u)); st.cx=lerp(a.cx,W/2,u); st.cy=lerp(a.cy,H/2,u); st.bare=u<.7; }
- else { st.ll=[st.ll[0]+off.dl,clamp(st.ll[1]+off.dp,-80,80)]; st.z=clamp(st.z*off.dz,.8,9); if(st.cf) st.cy=H/2-st.cf*clamp(cardH/2,0,H*.22); } // téléphone : la scène remonte au-dessus du carton
+ else { st.ll=[st.ll[0]+off.dl,clamp(st.ll[1]+off.dp,-80,80)]; st.z=clamp(st.z*off.dz,.8,9); if(st.cf&&narrow) st.cy=H/2-st.cf*clamp(cardH/2,0,H*.22); } // téléphone : la scène remonte au-dessus du carton
  if(mode==="end") st.bare=true; // écran de fin : la Terre et les tracés, sans étiquettes
  draw(st); update(st);
 }

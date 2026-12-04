@@ -41,9 +41,6 @@ html,body{margin:0;height:100%;background:#05070d;overflow:hidden;overscroll-beh
 .film.ak-idle .f-low{transform:translate(-50%,0)}
 .f-subs{min-height:1px}
 .f-subs p{display:inline;margin:0;font:400 clamp(16px,1.6vw,21px)/1.6 var(--ak-f-body);background:rgba(5,7,13,.76);box-decoration-break:clone;-webkit-box-decoration-break:clone;padding:4px 12px;border-radius:7px}
-.f-pause{display:none;align-items:center;gap:12px;padding:6px 6px 6px 16px;border-radius:999px;font-size:14px;pointer-events:auto}
-.f-pause b{font-weight:600} .f-pause>span{color:var(--ak-muted)}
-.film[data-mode="film"][data-play="0"] .f-pause{display:flex}
 .f-suite{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 14px;border-radius:999px;font-size:14px;text-decoration:none;opacity:0;visibility:hidden;transform:translateY(6px);transition:opacity .5s,transform .5s var(--ak-ease),visibility 0s .5s;pointer-events:auto}
 .f-suite.on{opacity:1;visibility:visible;transform:none;transition-delay:0s}
 .f-suite{white-space:normal;text-align:left;padding-top:6px;padding-bottom:6px}
@@ -53,7 +50,8 @@ html,body{margin:0;height:100%;background:#05070d;overflow:hidden;overscroll-beh
 .f-turn.on{transform:translate(0,-50%);opacity:1;visibility:visible;transition-delay:0s}
 .f-turn .ak-card__title{font-size:clamp(20px,1.9vw,25px);margin-bottom:6px}
 .f-turn .ak-card__text{margin-bottom:12px;color:var(--ak-muted);font-size:14.5px}
-.f-turn .ak-card__body{padding-bottom:12px}
+.f-turn .ak-card__body{padding-bottom:12px;padding-right:62px;position:relative}
+.f-turn-go{position:absolute;right:12px;top:50%;transform:translateY(-50%);width:40px;height:40px;border-radius:999px}
 .f-turn .ak-card__img figcaption{padding-top:5px}
 /* fiche */
 .f-fiche-actions{display:flex;flex-direction:column;gap:8px;margin-top:16px}
@@ -130,11 +128,12 @@ html,body{margin:0;height:100%;background:#05070d;overflow:hidden;overscroll-beh
  .f-turn .ak-card__bar{grid-column:1/-1}
  .f-turn .ak-card__title{font-size:19px}
  .f-turn .ak-card__text{margin-bottom:6px;font-size:13.5px}
+ .f-turn-go{top:6px;right:6px;transform:none;width:42px;height:42px}
+ .f-turn .ak-card__body{padding-right:12px} .f-turn .ak-card__title,.f-turn .ak-card__date{padding-right:40px}
  .f-turn-s{margin:0 0 8px;font-size:15.5px;line-height:1.45;color:var(--ak-text,#f2ead6)}
  /* le carton prend la place des sous-titres, en bas : le lieu de l'événement reste visible au centre */
  .f-turn{top:auto;bottom:calc(var(--fh) + 30px + env(safe-area-inset-bottom,0px));max-height:calc(100% - var(--fh) - 190px);overflow:auto}
  .film:has(#card.on) .f-low{visibility:hidden}
- .f-pause>span{display:none}
  .f-subs p{font-size:15.5px;padding:3px 9px}
  #start{background:linear-gradient(180deg,rgba(5,7,13,.3) 0%,rgba(5,7,13,.12) 20%,rgba(5,7,13,.88) 42%,#05070d 62%)}
  .f-title{padding:0 18px 20px;margin-top:max(300px,38vh)}
@@ -170,7 +169,7 @@ html,body{margin:0;height:100%;background:#05070d;overflow:hidden;overscroll-beh
 
  <article class="f-turn ak-card ak-card--turn ak-glass ak-glass--strong" id="card" role="status">
   <div class="ak-card__body"><p class="ak-card__date">Tournant</p><h3 class="ak-card__title" id="cardT"></h3><p class="ak-card__text" id="cardD"></p><p class="f-turn-s" id="cardS" hidden></p>
-   <div class="ak-card__actions"><button class="ak-btn" id="cardGo" type="button">Continuer<span data-ak-icon="fleche-suite" data-ak-size="16"></span></button></div></div>
+   <button class="ak-btn ak-btn--icon ak-btn--pri f-turn-go" id="cardGo" type="button" aria-label="Continuer" data-ak-tip="Continuer"><span data-ak-icon="fleche-suite" data-ak-size="18"></span></button></div>
   <div class="ak-card__bar"><i id="cardBar"></i></div>
  </article>
 
@@ -178,7 +177,6 @@ html,body{margin:0;height:100%;background:#05070d;overflow:hidden;overscroll-beh
 
  <div class="f-low">
   <a class="f-suite ak-glass" id="suite" data-atlas="asie" data-atlas-hash="annee=1000"></a>
-  <div class="f-pause ak-glass ak-glass--strong"><b>En pause</b><span>Glissez pour explorer, cliquez un territoire pour sa fiche</span><button class="ak-btn ak-btn--pri" id="resumeBtn" type="button"><span data-ak-icon="lecture" data-ak-size="16"></span>Reprendre</button></div>
   <div class="f-subs" id="subs" aria-live="polite"><p id="subP" hidden></p></div>
  </div>
 
@@ -335,11 +333,11 @@ function anchor(R){ if(R.anc) return R.anc; const g=R.f.geometry; let best=null,
 /* ---------- plans et minutage ---------- */
 /* téléphone (écran étroit au chargement) : durée de chaque plan = temps de lecture de son texte (≈ 19 signes/s + 0,6 s par phrase),
    déplacements plus courts, carton de tournant le temps de lire son titre et sa phrase (décembre 2026, demande de l'utilisateur) */
-const TEL=matchMedia("(max-width:720px)").matches;
+const TEL=matchMedia("(max-width:720px)").matches; let cardVu=-1, cardH=300; // téléphone : plan dont le carton a été fermé par la flèche
 const lecture=s=>(s.match(/[^.!?]+[.!?]+(\s|$)/g)||[s]).reduce((a,x)=>a+.6+x.trim().length/19,0);
 const PLANS=FILM.plans.map((p,i)=>{ const raw=Array.isArray(p[4])?[[p[4][0],p[4][1]]]:p[4].path, z=Array.isArray(p[4])?p[4][2]:p[4].z;
  const mv=i===0?0:(RM?1.0:TEL?1.6:2.2);
- return {i,act:p[0],y0:p[1],y1:p[2],dur:TEL?mv+Math.max(3.5,lecture(p[8]||"")):p[3],cam:{path:raw.map(q=>[q[0],q[1]]),kw:raw.map(q=>q[2]||null),z},kind:p[5],where:p[6],turn:p[7],text:p[8],move:mv,card:p[7]?(TEL?clamp(1.6+p[7][0].length/16,2.6,4.2):5):0}; });
+ return {i,act:p[0],y0:p[1],y1:p[2],dur:TEL?mv+Math.max(3.5,lecture(p[8]||"")):p[3],cam:{path:raw.map(q=>[q[0],q[1]]),kw:raw.map(q=>q[2]||null),z},kind:p[5],where:p[6],turn:p[7],text:p[8],move:mv,card:p[7]&&!TEL?5:0,vu:p[7]&&TEL?clamp(3+p[7][0].length/14,4.5,7):0}; });
 // retour en arrière : quand le nouveau plan commence avant la fin du précédent, l'horloge remonte le temps, plus lentement si l'écart est grand
 for(const p of PLANS){ const q=PLANS[p.i-1]; p.back=q?Math.max(0,q.y1-p.y0):0; if(p.back>=20&&!RM){ const ex=clamp(p.back/350,.6,1.6); p.move+=ex; p.dur+=ex; } }
 let T=0; for(const p of PLANS){ p.t0=T; p.len=p.dur+p.card; T+=p.len; } const TOTAL=T;
@@ -385,7 +383,7 @@ function stateAt(g){
  g=clamp(g,0,TOTAL-1e-6); let p=PLANS[0]; for(const q of PLANS){ if(g>=q.t0) p=q; else break; }
  const t=g-p.t0, prev=PLANS[p.i-1];
  const y0=p.y0, y1=p.y1;
- let year,yps,ll,z=p.cam.z,card=false,moving=false,tau=0;
+ let year,yps,ll,z=p.cam.z,card=false,moving=false,tau=0,cf=0;
  const still=p.cam.path.length===1&&!RM, drift=still?2.5:0;
  if(t<p.move){ // déplacement vers le nouveau foyer
   const u=ease(t/p.move), from=prev?camEnd(prev):p.cam.path[0], fz=prev?prev.cam.z:p.cam.z, to=p.cam.path[0];
@@ -395,13 +393,14 @@ function stateAt(g){
    const dip=clamp(d/1.4,0,.62); z=Math.max(.95,lerp(fz,p.cam.z,u)*(1-dip*Math.sin(Math.PI*u))); }
  } else {
   let r=t-p.move;
-  if(p.turn){ if(r>=p.tc&&r<p.tc+p.card){ card=true; r=p.tc; } else if(r>=p.tc+p.card) r-=p.card; }
+  if(p.turn){ if(p.vu){ if(r>=p.tc&&r<p.tc+p.vu&&cardVu!==p.i){ card=true; cf=Math.min(1,(r-p.tc)/.6,(p.tc+p.vu-r)/.6); } } // téléphone : le carton accompagne la lecture, sans l'arrêter
+   else if(r>=p.tc&&r<p.tc+p.card){ card=true; r=p.tc; } else if(r>=p.tc+p.card) r-=p.card; }
   tau=Math.min(r,p.main);
-  year=yearAt(p,tau); yps=card?0:Math.abs(yearAt(p,tau+.25)-year)*4;
+  year=yearAt(p,tau); yps=card&&!p.vu?0:Math.abs(yearAt(p,tau+.25)-year)*4;
   const c=camAt(p,tau,year); ll=[c[0]+drift*(tau/Math.max(.1,p.main)),c[1]];
  }
  let sub=""; if(!moving) for(const s of p.subs){ if(tau>=s.t) sub=s.s; }
- return {p,t,year,yps,ll,z,card,moving,sub,rewind:moving&&p.back>=20};
+ return {p,t,year,yps,ll,z,card,cf,moving,sub,rewind:moving&&p.back>=20};
 }
 const actName=k=>{ const a=FILM.acts[k]; return a[0]?`Acte ${a[0]} · ${a[1]}`:a[1]; };
 const ACTSEG=FILM.acts.map((a,k)=>{ const ps=PLANS.filter(p=>p.act===k), l=ps[ps.length-1], ya=Math.min(...ps.map(p=>p.y0)), yb=Math.max(...ps.map(p=>p.y1));
@@ -574,8 +573,11 @@ function draw(st){
    for(const L of MN.l){ const q=vis(L.ll); if(!q) continue;
     if(!RM){ ctx.strokeStyle=`rgba(255,211,107,${.7*pu})`; ctx.lineWidth=1.6; ctx.beginPath(); ctx.arc(q[0],q[1],7+5*(1-pu),0,6.283); ctx.stroke(); }
     ctx.fillStyle="#ffd36b"; ctx.strokeStyle="rgba(5,7,13,.9)"; ctx.lineWidth=2; ctx.beginPath(); ctx.arc(q[0],q[1],4.2,0,6.283); ctx.fill(); ctx.stroke();
-    ctx.font=`700 14px "Instrument Sans",system-ui,sans-serif`; ctx.textAlign="left"; const tw=ctx.measureText(L.n).width; let lx=q[0]+10; if(lx+tw>W-6) { ctx.textAlign="right"; lx=q[0]-10; }
-    ctx.lineWidth=4; ctx.strokeStyle="rgba(5,7,13,.88)"; ctx.strokeText(L.n,lx,q[1]); ctx.fillStyle="#fff3cf"; ctx.fillText(L.n,lx,q[1]); ctx.textAlign="center"; } } }
+    // lieu cité : à droite du point, sinon à gauche, au-dessus ou au-dessous, là où il ne recouvre aucune autre étiquette
+    ctx.font=`700 14px "Instrument Sans",system-ui,sans-serif`; ctx.textAlign="left"; const tw=ctx.measureText(L.n).width;
+    const cL=[[q[0]+10,q[1]],[q[0]-10-tw,q[1]],[q[0]-tw/2,q[1]-17],[q[0]-tw/2,q[1]+17]].map(([x,y])=>[clamp(x,6,W-6-tw),y]);
+    let pos=cL.find(([x,y])=>free(x-2,y-9,tw+4,18))||cL[0]; boxes.push([pos[0]-2,pos[1]-9,tw+4,18]);
+    ctx.lineWidth=4; ctx.strokeStyle="rgba(5,7,13,.88)"; ctx.strokeText(L.n,pos[0],pos[1]); ctx.fillStyle="#fff3cf"; ctx.fillText(L.n,pos[0],pos[1]); ctx.textAlign="center"; } } }
  // foyers d'écriture : l'âge de l'étincelle est compté en temps du film (figé en pause, exact après un saut)
  for(const S of SPARK){ if(year<S.y) continue; const p=vis(S.ll); if(!p) continue;
   const age=S.g==null?99:st.g-S.g;
@@ -583,15 +585,18 @@ function draw(st){
   const gl=ctx.createRadialGradient(p[0],p[1],0,p[0],p[1],9); gl.addColorStop(0,"rgba(255,225,140,.95)"); gl.addColorStop(1,"rgba(255,211,107,0)"); ctx.fillStyle=gl; ctx.beginPath(); ctx.arc(p[0],p[1],9,0,6.283); ctx.fill();
   ctx.fillStyle="#fff3cf"; ctx.beginPath(); ctx.arc(p[0],p[1],2.4,0,6.283); ctx.fill();
   if(age>=0&&age<6){ const al=age<5?1:1-(age-5); ctx.globalAlpha=al; ctx.font=`600 13.5px "Instrument Sans",system-ui,sans-serif`; ctx.textAlign="left";
-   const tx=`${S.n} · ${S.t}`, twS=ctx.measureText(tx).width;
-   if(twS>W*.62){ /* trop long pour l'écran (téléphone) : nom puis précision, sur deux lignes, sans sortir de l'écran */
-    ctx.lineWidth=4; ctx.strokeStyle="rgba(5,7,13,.85)"; ctx.fillStyle="#ffd36b"; ctx.textAlign="left";
-    const L2=[[S.n,-17],[S.t,0]].map(([s,dy])=>{ const w=ctx.measureText(s).width; return [s,dy,w,clamp(p[0]-w/2,6,W-6-w)]; });
-    const gene=c=>L2.reduce((n,[s,dy,w,x])=>n+boxes.reduce((m,b)=>{ const y=p[1]+c+dy-9, ix=Math.min(x+w+2,b[0]+b[2])-Math.max(x-2,b[0]), iy=Math.min(y+18,b[1]+b[3])-Math.max(y,b[1]); return m+(ix>0&&iy>0?ix*iy:0); },0)+(p[1]+c+dy-9<8?1e5:0),0);
-    let o=-19, gm=Infinity; for(const c of [-19,-55,24,-91]){ const gc=gene(c); if(gc<gm-1){ gm=gc; o=c; } if(gc===0) break; } // au-dessus du point, sinon plus haut, sinon dessous : la place la moins gênée
-    L2.forEach(([s,dy,w,x])=>{ boxes.push([x-2,p[1]+o+dy-9,w+4,18]); ctx.strokeText(s,x,p[1]+o+dy); ctx.fillText(s,x,p[1]+o+dy); });
-    ctx.textAlign="center"; ctx.globalAlpha=1; continue; }
-   let lx=p[0]+12; if(lx+twS>W-6){ ctx.textAlign="right"; lx=p[0]-12; if(lx-twS<6){ ctx.textAlign="left"; lx=Math.max(6,W-6-twS); } } /* jamais coupée par le bord de l'écran */ ctx.lineWidth=4; ctx.strokeStyle="rgba(5,7,13,.85)"; ctx.strokeText(tx,lx,p[1]-12); ctx.fillStyle="#ffd36b"; ctx.fillText(tx,lx,p[1]-12); ctx.textAlign="center"; ctx.globalAlpha=1; } }
+   /* légende du foyer : sur une ligne si elle tient, sinon le nom puis la précision coupée en lignes ; posée là où elle gêne le moins
+      (à droite du point, à gauche, au-dessus, au-dessous), jamais coupée par le bord de l'écran */
+   const tx=`${S.n} · ${S.t}`, lmax=Math.min(W*.62,W-24); let lignes=[tx];
+   if(ctx.measureText(tx).width>lmax){ lignes=[S.n]; let cur=""; for(const m of S.t.split(" ")){ const e=cur?cur+" "+m:m; if(cur&&ctx.measureText(e).width>lmax){ lignes.push(cur); cur=m; } else cur=e; } if(cur) lignes.push(cur); }
+   const lw=lignes.map(s=>ctx.measureText(s).width), bw=Math.max(...lw), bh=lignes.length*17;
+   const cands=[[p[0]+12,p[1]-12-(bh-17)/2],[p[0]-12-bw,p[1]-12-(bh-17)/2],[p[0]-bw/2,p[1]-14-bh],[p[0]-bw/2,p[1]+12],[p[0]-bw/2,p[1]-50-bh]]
+    .map(([x,y])=>[clamp(x,6,W-6-bw),y]);
+   const gene=([x,y])=>boxes.reduce((m,b)=>{ const ix=Math.min(x+bw+2,b[0]+b[2])-Math.max(x-2,b[0]), iy=Math.min(y+bh,b[1]+b[3])-Math.max(y,b[1]); return m+(ix>0&&iy>0?ix*iy:0); },0)+(y<8||y+bh>H-8?1e5:0);
+   let best=cands[0], gm=Infinity; for(const c of cands){ const gc=gene(c); if(gc<gm-1){ gm=gc; best=c; } if(gc===0) break; }
+   boxes.push([best[0]-2,best[1],bw+4,bh]); ctx.lineWidth=4; ctx.strokeStyle="rgba(5,7,13,.85)"; ctx.fillStyle="#ffd36b"; ctx.textAlign="left";
+   lignes.forEach((s,k)=>{ const y=best[1]+8.5+k*17; ctx.strokeText(s,best[0],y); ctx.fillText(s,best[0],y); });
+   ctx.textAlign="center"; ctx.globalAlpha=1; } }
 }
 
 /* ---------- état de lecture ---------- */
@@ -672,7 +677,7 @@ function onPlan(p){ $("#planLab").textContent=(p.i===PLANS.length-1?"Dans le mon
  if(!started||mode!=="film") return; const h="plan="+(p.i+1);
  try{ history.replaceState(null,"","#"+h); }catch(e){}
  mem.set("reprise.antiquite",p.i>0?h:null); }
-let uYear="",uSuf="",uEra="",uRew=null,uBan="",uSub=null,uCard=-1,uPlan=-1,uAct=-1,uSec=-1,uSuite=-2;
+let uCardS=null, uYear="",uSuf="",uEra="",uRew=null,uBan="",uSub=null,uCard=-1,uPlan=-1,uAct=-1,uSec=-1,uSuite=-2;
 function update(st){
  const p=st.p, fy=fmtY(st.year,st.yps>30?5:1);
  majPop(st.year); if(fy[0]!==uYear){ uYear=fy[0]; yNum.nodeValue=fy[0]; } if(fy[1]!==uSuf){ uSuf=fy[1]; ySuf.textContent=fy[1]; }
@@ -682,12 +687,14 @@ function update(st){
  if(bk!==uBan){ uBan=bk; if(ban){ banner.textContent=""; if(ban[1]) banner.appendChild(el("small",null,ban[1])); banner.appendChild(el("b",null,ban[0])); } banner.classList.toggle("on",!!ban); }
  const sub=subsOn&&!st.bare?st.sub:""; if(sub!==uSub){ uSub=sub; subP.textContent=sub; subP.hidden=!sub; }
  const ck=st.card&&p.turn&&!st.bare?p.i:-1;
- if(ck!==uCard){ uCard=ck; if(ck>=0){ fillCard(p); LOG.push({e:"carton",plan:p.i,g:+g.toFixed(2)}); } cardEl.classList.toggle("on",ck>=0); }
- if(ck>=0) cardBar.style.width=clamp((st.t-p.move-p.tc)/p.card*100,0,100).toFixed(1)+"%";
+ if(ck>=0&&TEL) cardH=cardEl.offsetHeight;
+ if(ck!==uCard){ uCard=ck; uCardS=null; if(ck>=0){ fillCard(p); LOG.push({e:"carton",plan:p.i,g:+g.toFixed(2)}); } cardEl.classList.toggle("on",ck>=0); }
+ if(ck>=0) cardBar.style.width=clamp((st.t-p.move-p.tc)/(p.vu||p.card)*100,0,100).toFixed(1)+"%";
+ if(ck>=0&&p.vu&&st.sub!==uCardS){ uCardS=st.sub; $("#cardS").textContent=st.sub||""; $("#cardS").hidden=!st.sub; } // la phrase en cours s'affiche dans le carton
  track.style.setProperty("--p",(g/TOTAL*100).toFixed(3)+"%");
  const sec=Math.floor(g); if(sec!==uSec){ uSec=sec; tmA.textContent=mmss(g); if(!scrub) range.value=g; range.setAttribute("aria-valuetext",mmss(g)+" sur "+mmss(TOTAL)+", "+fmtYear(st.year,1)); }
  if(p.act!==uAct){ uAct=p.act; SEGB.forEach((b,k)=>b.classList.toggle("is-on",k===p.act)); }
- if(p.i!==uPlan){ uPlan=p.i; onPlan(p); }
+ if(p.i!==uPlan){ uPlan=p.i; cardVu=-1; onPlan(p); }
  const sg=ACTSEG[p.act], sk=SUITE[p.act]&&g>=sg.t1-9&&g<sg.t1-.4?p.act:-1;
  if(sk!==uSuite){ uSuite=sk; if(sk>=0){ const k=SUITE[sk]; suite.dataset.atlas=k; suite.innerHTML="<span>La suite après le film : <b>carte "+DE[k]+"</b>, à partir de l'an 1000</span>"+akIcon("fleche-suite",16); try{ atlasLinks(suite.parentNode); }catch(e){} } suite.classList.toggle("on",sk>=0); }
 }
@@ -695,7 +702,7 @@ function render(){
  if(mode==="title"&&!intro){ const st=stateAt(0), q=titlePose(); st.ll=q.ll; st.z=q.z; st.cx=q.cx; st.cy=q.cy; st.bare=true; st.g=0; draw(st); return; }
  const st=stateAt(g); st.g=g;
  if(intro){ const u=ease(clamp((performance.now()-intro.t0)/intro.dur,0,1)), a=intro.from; st.ll=d3.geoInterpolate(a.ll,st.ll)(u); st.z=Math.exp(lerp(Math.log(a.z),Math.log(st.z),u)); st.cx=lerp(a.cx,W/2,u); st.cy=lerp(a.cy,H/2,u); st.bare=u<.7; }
- else { st.ll=[st.ll[0]+off.dl,clamp(st.ll[1]+off.dp,-80,80)]; st.z=clamp(st.z*off.dz,.8,9); }
+ else { st.ll=[st.ll[0]+off.dl,clamp(st.ll[1]+off.dp,-80,80)]; st.z=clamp(st.z*off.dz,.8,9); if(st.cf) st.cy=H/2-st.cf*clamp(cardH/2,0,H*.22); } // téléphone : la scène remonte au-dessus du carton
  if(mode==="end") st.bare=true; // écran de fin : la Terre et les tracés, sans étiquettes
  draw(st); update(st);
 }
@@ -769,10 +776,10 @@ function pick(e){
 }
 
 /* ---------- interactions ---------- */
-$("#play").onclick=toggle; $("#resumeBtn").onclick=play;
+$("#play").onclick=toggle; 
 $("#next").onclick=()=>{ const p=stateAt(g).p, n=PLANS[p.i+1]; if(mode==="title") return begin(); doSeek(n?n.t0+.001:TOTAL-.05); };
 $("#prev").onclick=()=>{ const st=stateAt(g), p=st.p; doSeek(st.t>3||!p.i?p.t0+.001:PLANS[p.i-1].t0+.001); };
-$("#cardGo").onclick=()=>{ const st=stateAt(g), p=st.p; if(st.card){ g=p.t0+p.move+p.tc+p.card+.002; dirty=true; } if(!playing) play(); };
+$("#cardGo").onclick=()=>{ const st=stateAt(g), p=st.p; if(st.card&&p.vu){ cardVu=p.i; dirty=true; } else if(st.card){ g=p.t0+p.move+p.tc+p.card+.002; dirty=true; } if(!playing) play(); };
 function setSnd(v,quiet){ sndOn=v; const b=$("#snd"); b.setAttribute("aria-pressed",String(v)); b.innerHTML=akIcon(v?"son":"son-coupe"); b.setAttribute("aria-label",v?"Son activé":"Son coupé"); if(v&&!quiet){ audio(); chime(); } mem.set("antiquite.son",v?1:0); }
 function setSubs(v){ subsOn=v; $("#cc").setAttribute("aria-pressed",String(v)); dirty=true; mem.set("antiquite.st",v?1:0); }
 const SPEEDS=[1,1.5,.75];

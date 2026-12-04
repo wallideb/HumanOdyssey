@@ -412,3 +412,21 @@ Audit par clics réels (`AUDIT_BASE=https://wallideb.github.io/HumanOdyssey/dev/
   Samarkand). Divergence fr/en, tranchée par l'utilisateur (garder 1717) : Panama, rattaché à la Nouvelle-Grenade en 1717 (liste des provinces, fr) ou en 1739
   (en) ; la fiche garde 1717 et cite le rétablissement de 1739.
 - `docs/site.md5` régénéré : 40 fichiers de `site/` (hors `.zip`), construction vérifiée déterministe (deux constructions identiques).
+- **Films sur téléphone (4 décembre 2026, demande de l'utilisateur : défilement trop lent, pauses trop longues, encart court)** :
+  - accueil (`accueil/page.html`) : sur écran étroit, durée d'étape = temps de lecture du texte court (première phrase de 60 signes
+    au moins, `COURT`) ; lien « Lire la suite » (met en pause et affiche le texte entier) ; carton caché pendant le vol de la caméra
+    puis révélé à l'arrivée (`is-attente`) ; globe plus grand, zoom par étape adapté, étiquettes à 15 px (largeur estimée ajustée) ;
+  - film antiquité (`antiquite/src.html`, constante `TEL` au chargement) : durée de plan = temps de lecture (≈ 19 signes/s + 0,6 s
+    par phrase), déplacements de 1,6 s ; plus d'arrêt aux tournants : le carton s'affiche en bas, à la place des sous-titres, avec
+    la phrase en cours, pendant 4,5 à 7 s, le film continuant (la flèche le ferme) ; durée totale 13 min 39 → 9 min 02 ; légendes
+    des foyers d'écriture sur deux lignes quand elles sont trop longues, placées là où elles gênent le moins ; bandeau de chapitre
+    réservé aux étiquettes ; noms d'États à 12,5 px au moins ;
+  - partout : pastille « En pause / Reprendre » retirée du film antiquité (le bouton de lecture suffit) ; « Continuer » des cartons
+    remplacé par une flèche ronde à droite (antiquité) ou sur la ligne « Étape n / N » avec le drapeau (accueil ; pied complet gardé
+    à la dernière étape et quand « Recentrer la vue » est proposé). Tests adaptés (`accueil/tests/parcours.js` : mesure après la
+    révélation du carton ; `antiquite/tools/test_film.js` : pastille retirée, sous-titres masqués pendant le carton sur téléphone).
+  - suite de la relecture des planches : légendes des foyers d'écriture et lieux cités placés là où ils ne recouvrent aucune autre
+    étiquette (à droite, à gauche, au-dessus, au-dessous) ; sur téléphone, la scène remonte au-dessus du carton pendant qu'il est
+    affiché ; « Lire la suite » avec une zone tactile de 43 px ; double clic sur « Continuer » : le second clic n'ouvre plus l'image
+    de l'étape suivante (protection de 600 ms dans `ouvrirVisu`). Tests : film 69/69, accueil 77 lignes bonnes, site et
+    signalement « TOUT PASSE » ; audit de l'accueil et du film (bureau, téléphone) : 4 « FIN », signalements connus seulement.

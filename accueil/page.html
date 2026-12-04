@@ -100,7 +100,10 @@ html,body{margin:0;height:100%;background:#05070d;overflow:hidden}
 .ac-carton .ak-card__date{justify-content:flex-start}
 .ac-carton .ak-sources{margin-top:2px}
 .ac-carton .ak-card__body{padding-bottom:14px}
-.ac-sig{margin-left:auto;color:var(--ak-muted)}.ac-sig:hover{color:var(--ak-ink)}
+.ac-sig{margin-left:auto;color:var(--ak-muted)}
+/* « Continuer » : flèche ronde, à droite du pied du carton (décembre 2026, demande de l'utilisateur : bouton moins encombrant) */
+.ac-carton__pied{display:flex;align-items:center} #bContinuer{order:9} #bContinuer.ak-btn--icon{border-radius:999px;width:44px;height:44px}
+.ac-tete{display:flex;align-items:center;gap:4px} .ac-tete .ak-card__date{flex:1;margin:0} .ac-tete .ac-sig{margin-left:0} .ac-tete #bContinuer.ak-btn--icon{width:40px;height:40px}.ac-sig:hover{color:var(--ak-ink)}
 .ac-carton__pied{flex:none;padding:12px 18px 14px;border-top:1px solid var(--ak-line)}
 .ac-carton .ak-card__text{font-size:15.5px}
 .ac-carton .ak-card__bar i{transition:width .12s linear}
@@ -170,7 +173,7 @@ html,body{margin:0;height:100%;background:#05070d;overflow:hidden}
 /* la scène ne peut pas être décalée par un défilement programmé (un contenu masqué dépassait de 21 px) */
 #scene{overflow:clip}
 /* téléphone : carton court, qui entre à l'arrivée de la caméra sur l'événement */
-.ac-suite{display:inline;margin:0;padding:0;border:0;background:none;font:inherit;font-weight:600;color:var(--ak-gold);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.ac-suite{display:inline-block;margin:-10px -4px;padding:10px 4px;line-height:inherit;border:0;background:none;font:inherit;font-weight:600;color:var(--ak-gold);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
 .ac-carton{transition:opacity .45s ease,transform .45s cubic-bezier(.2,.8,.2,1)}
 .ac-carton.is-attente{opacity:0;transform:translateY(24px);pointer-events:none}
 @media (max-width:899px){
@@ -547,7 +550,8 @@ function placerPop(){ if(!matchMedia("(max-width:899px)").matches){ popEl.style.
 addEventListener("resize",()=>{ if(cur>=0) placerPop(); });
 /* image agrandie : met le film en pause (la musique continue) ; il reprend à la fermeture s'il était en lecture */
 const visu=$("#visu"), vsImg=$("#vsImg"), vsWiki=$("#vsWiki"); let visuReprise=false, visuRetour=null;
-function ouvrirVisu(im,st,btn){ let fic=String(im.page||"").split("File:")[1]||""; try{ fic=decodeURIComponent(fic); }catch(e){} const L=(LEGENDES[st.t]||[]).find(l=>l.fichier===fic)||{};
+function ouvrirVisu(im,st,btn){ if(performance.now()-tChange<600) return; // double clic sur « Continuer » : le second clic ne doit pas ouvrir l'image de l'étape suivante
+ let fic=String(im.page||"").split("File:")[1]||""; try{ fic=decodeURIComponent(fic); }catch(e){} const L=(LEGENDES[st.t]||[]).find(l=>l.fichier===fic)||{};
  visuReprise=mode==="film"&&playing&&!libre; if(playing){ playing=false; majEtat(); }
  vsImg.onerror=()=>{ vsImg.onerror=null; vsImg.src=im.src; }; vsImg.src=im.src.replace(/width=\d+/,"width=1600"); vsImg.alt=im.alt||"";
  $("#vsTitre").textContent=st.t; $("#vsTexte").textContent=L.legende||"";
@@ -566,7 +570,8 @@ function carton(i,refaire,plein){ const st=STEPS[i]; if(!refaire||plein===undefi
  $("#carton").classList.toggle("is-court",court);
  cSrc.hidden=!st.s.length;
  cSrc.innerHTML=st.s.length?"Source"+(st.s.length>1?"s":"")+" : "+st.s.map(s=>'<a href="'+esc(s[1])+'" target="_blank" rel="noopener">'+esc(s[0])+"</a>").join(" · "):"";
- bContinuer.innerHTML=i===FIN?"Choisir une exploration"+akIcon("fleche-suite",18):"Continuer";
+ bContinuer.innerHTML=i===FIN?"Choisir une exploration"+akIcon("fleche-suite",18):akIcon("fleche-suite",20); bContinuer.classList.toggle("ak-btn--icon",i!==FIN);
+ majPied(i); bContinuer.setAttribute("aria-label",i===FIN?"Choisir une exploration":"Continuer"); if(i===FIN) bContinuer.removeAttribute("data-ak-tip"); else bContinuer.setAttribute("data-ak-tip","Continuer (→)");
  cCorps.scrollTop=0; if(refaire) return;
  if(!RM&&cCorps.animate){ cCorps.animate([{opacity:0,transform:"translateY(12px)"},{opacity:1,transform:"none"}],{duration:460,easing:"cubic-bezier(.2,.8,.2,1)"}); hDate.animate([{opacity:0},{opacity:1}],{duration:520}); }
 }
@@ -576,11 +581,17 @@ function majBarre(){ if(cur<0) return; const p=cur>=FIN?1:clamp(tLect/DUR[cur],0
 function majFrise(){ const b=etapes.children; for(let i=0;i<b.length;i++){ b[i].classList.toggle("is-fait",i<cur); b[i].firstChild.style.width=""; if(i===cur) b[i].setAttribute("aria-current","step"); else b[i].removeAttribute("aria-current"); }
  compte.textContent=(cur+1)+" / "+N; pVu=-1; majBarre(); }
 const repos=akIdle(scene,3000);
+/* pied du carton : flèche « Continuer » et drapeau sur la ligne « Étape n / N » (carton moins haut) ; pied complet à la dernière
+   étape (« Choisir une exploration ») ou quand « Recentrer la vue » est proposé (décembre 2026, demande de l'utilisateur) */
+const pied=document.querySelector(".ac-carton__pied"), sigEt=pied.querySelector(".ac-sig"), tete=document.createElement("div");
+tete.className="ac-tete"; $("#cNum").before(tete); tete.append($("#cNum"));
+function majPied(i=cur){ const compact=i!==FIN&&bRecentrer.hidden, dans=sigEt.parentNode===tete; if(compact===dans) return;
+ if(compact) tete.append(sigEt,bContinuer); else pied.append(bContinuer,sigEt); pied.hidden=compact; }
 function majEtat(){ const enLecture=mode==="film"&&playing&&!libre, fin=mode==="film"&&cur===FIN;
  scene.dataset.lecture=enLecture?"1":"0";
  bLecture.innerHTML=akIcon(fin?"reprise":enLecture?"pause":"lecture");
  bLecture.setAttribute("aria-label",fin?"Revoir le film depuis le début":enLecture?"Pause":libre?"Reprendre le film":"Lecture");
- bRecentrer.hidden=!(mode==="film"&&libre);
+ bRecentrer.hidden=!(mode==="film"&&libre); majPied();
  $("#bPrec").disabled=cur<=0;
  if(enLecture) repos.on(); else repos.off();
 }

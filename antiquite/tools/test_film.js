@@ -64,7 +64,7 @@ const check=(nom,cond,detail)=>{ if(cond){ ok++; console.log('ok   '+nom); } els
  await p.mouse.move(600,400); await p.mouse.move(610,404); await p.waitForTimeout(1100);
  check('lecture : elles reviennent au moindre mouvement',await p.evaluate(()=>!document.querySelector('#stage').classList.contains('ak-idle')&&getComputedStyle(document.querySelector('#frise')).opacity>.9));
  await p.keyboard.press('Space'); await p.waitForTimeout(100);
- check('Espace met en pause (pastille « En pause »)',await p.evaluate(()=>!__film.playing()&&getComputedStyle(document.querySelector('.f-pause')).display==='flex'));
+ check('Espace met en pause (sans pastille « En pause », retirée en décembre 2026)',await p.evaluate(()=>!__film.playing()&&!document.querySelector('.f-pause')));
  const pl=()=>p.evaluate(()=>__film.state().p.i);
  await p.keyboard.press('ArrowRight'); await p.waitForTimeout(80); const a1=await pl(); await p.keyboard.press('ArrowRight'); await p.waitForTimeout(80); const a2=await pl(); await p.keyboard.press('ArrowLeft'); await p.waitForTimeout(80); const a3=await pl();
  check('flèches : plan suivant, plan précédent',a1===1&&a2===2&&a3===1,[a1,a2,a3]);
@@ -102,9 +102,9 @@ const check=(nom,cond,detail)=>{ if(cond){ ok++; console.log('ok   '+nom); } els
  await p.evaluate(()=>__film.play()); await p.mouse.move(640,300); await p.mouse.down(); await p.mouse.move(700,330,{steps:4}); await p.mouse.up(); await p.waitForTimeout(100);
  const d1=await p.evaluate(()=>[__film.playing(),__film.view().ll[0]-__film.state().ll[0]]);
  check('glisser : pause et caméra décalée',!d1[0]&&Math.abs(d1[1])>.5,d1);
- await p.click('#resumeBtn'); await p.waitForTimeout(1800);
+ await p.click('#play'); await p.waitForTimeout(1800);
  const d2=await p.evaluate(()=>{ const v=__film.view(); return [__film.playing(),v.ll[0]-__film.state().ll[0]]; });
- check('« Reprendre » : lecture, et la caméra revient d\'elle-même',d2[0]&&Math.abs(d2[1])<.6,d2);
+ check('bouton de lecture : reprise, et la caméra revient d\'elle-même',d2[0]&&Math.abs(d2[1])<.6,d2);
  // images des cartons
  r=await p.evaluate(async()=>{ __film.pause(); const P=__film.PLANS[16], t=P.t0+P.move+P.tc+1, q=()=>!!document.querySelector('#card figure img');
   const vraie=__film.images[P.turn[0]]; delete __film.images[P.turn[0]]; // le tournant peut avoir une vraie image : retirée le temps du contrôle
@@ -147,7 +147,7 @@ const check=(nom,cond,detail)=>{ if(cond){ ok++; console.log('ok   '+nom); } els
   if(tactile) await p.tap('#go'); else await p.click('#go'); await p.waitForTimeout(2500); await p.evaluate(()=>{ const P=__film.PLANS[16]; __film.pause(); __film.seek(P.t0+P.move+P.tc+1); }); await p.waitForTimeout(500);
   r=await p.evaluate(()=>{ const R=s=>document.querySelector(s).getBoundingClientRect(), x=(a,b)=>a.left<b.right-1&&b.left<a.right-1&&a.top<b.bottom-1&&b.top<a.bottom-1;
    const horl=R('#year'), outils=R('.f-tools'), menu=R('.ak-brand'), carton=R('#card'), bas=R('.f-low'), frise=R('#frise'), sub=R('#subP');
-   return {horlogeOutils:x(horl,outils)||x(horl,menu),cartonHorloge:x(carton,horl),cartonBas:x(carton,sub),sousTitresFrise:x(sub,frise),centreLibre:!(carton.left<innerWidth/2&&carton.right>innerWidth/2&&carton.top<innerHeight/2&&carton.bottom>innerHeight/2)}; });
+   return {horlogeOutils:x(horl,outils)||x(horl,menu),cartonHorloge:x(carton,horl),cartonBas:getComputedStyle(document.querySelector('#subP')).visibility!=='hidden'&&x(carton,sub),sousTitresFrise:x(sub,frise),centreLibre:!(carton.left<innerWidth/2&&carton.right>innerWidth/2&&carton.top<innerHeight/2&&carton.bottom>innerHeight/2)}; });
   check(t+'lecture avec carton : rien ne se chevauche, le centre de l\'image reste libre',!r.horlogeOutils&&!r.cartonHorloge&&!r.cartonBas&&!r.sousTitresFrise&&r.centreLibre,r);
   check(t+'lecture sans débordement',!(await deb())&&(await hors('#frise,#card,.f-low>*,.f-clock,#era,#year,.f-tools')).length===0,await hors('#frise,#card,.f-low>*,.f-clock,#era,#year,.f-tools'));
   r=await p.evaluate(()=>[...document.querySelectorAll('#stage button,#stage a.ak-btn,#stage .f-suite')].filter(e=>{ const s=getComputedStyle(e); if(s.visibility==='hidden'||s.display==='none'||e.closest('dialog,.f-screen,.ak-frise__segs,.ak-menu__panel')) return false; const r=e.getBoundingClientRect(); return r.width>0&&(r.width<39.5||r.height<39.5); }).map(e=>e.id||e.className));

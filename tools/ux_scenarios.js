@@ -7,7 +7,7 @@ exports.carte=async({p,etape,clic,carton,existe,sl,reveil,etat,tel,vue,B})=>{
  await etape('intro-scene-2','#ifSuiv');
  await etape('intro-scene-4',['#ifSuiv','#ifSuiv']);
  await etape('intro-retour-frise','#ifScenes button:first-child',async()=>!/^1 \//.test((await p.textContent('#ifCompte')).trim())&&'la frise ne ramène pas à la scène 1');
- await etape('apres-intro',['#icPasser',()=>sl(1700)],e=>/intro/i.test(e.ere)&&'étiquette d\'ère restée sur « Introduction »');
+ await etape('apres-intro',['#ifFin',()=>sl(1700)],e=>/intro/i.test(e.ere)&&'étiquette d\'ère restée sur « Introduction »');
  if(await existe('.uxhelp')){await etape('tutoriel-2','.uxhelp [data-h=n]');await etape('tutoriel-3','.uxhelp [data-h=n]');await etape('tutoriel-fini','.uxhelp [data-h=n]',async()=>await existe('.uxhelp')&&'le tutoriel ne se ferme pas')}
  else await etape('pas-de-tutoriel',[],()=>'le tutoriel de première visite ne s\'affiche pas');
  // lecture et pauses
@@ -103,7 +103,7 @@ exports.accueil=async({p,etape,clic,existe,sl,tel})=>{
  await etape('preambule','.ac-lien');await p.keyboard.press('Escape');await sl(500);
  if(await existe('.ac-lien')===false&&await existe('#bUn')===false)await etape('preambule-non-ferme',[],()=>'le préambule ne se ferme pas avec Échap');
  await etape('film-etape-1',['#bUn',()=>sl(5000)]);
- await etape('film-etape-2',[async()=>{if(await existe('#bContinuer'))return clic('#bContinuer');return 'pas de bouton « Continuer » sur le carton'},()=>sl(6000)]);
+ await etape('film-etape-2',[async()=>{if(await existe('#bContinuer'))return clic('#bContinuer');if(tel){await rappel('#bSuiv');return clic('#bSuiv')}return 'pas de bouton « Continuer » sur le carton'},()=>sl(6000)]);
  await etape('film-suivant',[()=>rappel('#bSuiv'),'#bSuiv',()=>sl(4500)]);
  await etape('film-etape-10',[()=>rappel('button[data-i="9"]'),'button[data-i="9"]',()=>sl(6000)]);
  await etape('film-pause',[()=>rappel('#bLecture'),'#bLecture']);

@@ -445,3 +445,12 @@ Audit par clics réels (`AUDIT_BASE=https://wallideb.github.io/HumanOdyssey/dev/
     « ≈ 2 – 8 millions » = l'enveloppe des deux. Vers 100 000 ans, Homo sapiens majoritaire : plausible (≈ 100 000 – 300 000
     sapiens vers 130 000 ans, Sjödin et al. 2012 ; Néandertaliens : effectif efficace de 3 000 à 12 000, article « Neanderthal »)
     mais aucune source ne l'affirme : non vérifié.
+- **Boutons des films (4 décembre 2026, demandes de l'utilisateur)** :
+  - films d'introduction des six cartes : le grand bouton « Continuer » devient une flèche ronde dans l'en-tête du carton
+    (`.icine-tete`, numéro réduit à « Scène n / N ») ; « Passer le film » quitte le carton pour un bouton fixe « aller à la fin »
+    (`#ifFin`, nouvelle icône `fin` du kit) dans la frise, à droite de « Scène suivante » ; à la dernière scène, « Entrer dans
+    l'an 1000 » reste en bas du carton ;
+  - téléphone (accueil, film antique, intros des cartes) : la lecture ne s'arrête pas aux étapes, la flèche « Continuer » des
+    cartons est donc masquée ; on avance avec les boutons du lecteur ;
+  - accueil, téléphone : l'astuce de pause (« En pause : glissez ou pincez la planète ») passe en haut, sur une ligne, et ne couvre
+    plus le globe.

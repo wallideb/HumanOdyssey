@@ -69,7 +69,9 @@ const INTRO=()=>{ try{ for(const k of ['asie','afrique','amsud','amnord','europe
  await E(pg,()=>window.__atlas.setMode('essentiel')); await pg.waitForTimeout(300);
  ok('film d\'avant l\'an 1000 : changement de mode sans casser le film',await E(pg,()=>document.body.classList.contains('intro')&&!document.querySelector('#icarton').hidden&&!document.querySelector('#icPlus .ion')));
  await E(pg,()=>window.__atlas.setMode('complet')); await pg.waitForTimeout(200);
- await E(pg,()=>document.querySelector('#icPasser').click()); await pg.waitForTimeout(300);
+ ok('film d\'avant l\'an 1000 : titre et texte du carton remplis',await E(pg,()=>document.querySelector('#icTitre').textContent.trim().length>3&&document.querySelector('#icTexte').textContent.trim().length>20));
+ ok('film d\'avant l\'an 1000 : bouton « Passer le film » dans la frise',await E(pg,()=>{const b=document.querySelector('#ifFin');return !!b&&b.getBoundingClientRect().width>=36&&!!b.querySelector('svg')}));
+ await pg.click('#ifFin'); await pg.waitForTimeout(300);
  const urls=[...new Set(html.match(/https:\/\/claude\.ai\/artifact\/[A-Za-z0-9]+/g)||[])]; const multi=urls.filter(u=>html.split(u).length-1!==1);
  ok('URL de l\'atlas : huit, une seule occurrence de chacune (objet ATLAS_LINKS)',urls.length===8&&!multi.length,urls.length+' URL, répétées : '+multi);
  // ---------- 4. recherche ----------

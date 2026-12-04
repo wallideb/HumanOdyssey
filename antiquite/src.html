@@ -147,6 +147,8 @@ html,body{margin:0;height:100%;background:#05070d;overflow:hidden;overscroll-beh
 @media (max-height:560px) and (min-width:721px){.f-title{padding-top:64px}.f-title .ak-display{font-size:clamp(34px,5vw,56px);margin:6px 0 10px}.f-turn{max-height:calc(100% - 150px)}}
 @media (prefers-reduced-motion:reduce){.f-banner,.f-turn,.f-suite,.f-low{transition:opacity .2s!important}.f-banner,.f-banner.on{transform:translate(-50%,0)}.f-turn,.f-turn.on{transform:translate(0,-50%)}}
 @media (prefers-reduced-motion:reduce) and (max-width:720px){.f-turn,.f-turn.on{transform:none}}
+/* téléphone : le film ne s'arrête pas aux cartons, la flèche « Continuer » n'a pas lieu d'être */
+.film.tel .f-turn-go{display:none}.film.tel .f-turn .ak-card__body{padding-right:12px}.film.tel .f-turn .ak-card__title,.film.tel .f-turn .ak-card__date{padding-right:0}
 </style>
 
 <div class="ak-scene ak-stage film" id="stage" data-mode="title" data-play="0">

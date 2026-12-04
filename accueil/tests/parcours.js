@@ -23,6 +23,7 @@ const BRUIT=/Failed to load resource/;   // ligne réseau du navigateur pour un 
    titres.push(await pg.textContent('#cTitre'));
    await pg.waitForTimeout(400);
    if(i%4===1){ await pg.evaluate(()=>{ const c=document.querySelector('#bContinuer'); c.click(); c.click(); c.click(); }); }   // triple clic : une seule avance
+   else if(!(await pg.isVisible('#bContinuer'))) await pg.click('#bSuiv');                                                   // téléphone : pas de flèche dans le carton, bouton « suivant » du lecteur
    else if(i%4===2){ await pg.click('#bContinuer',{clickCount:2,delay:30}); }                                                // double clic réel
    else await pg.click('#bContinuer');
    if(i%5===3) await pg.waitForTimeout(900);                                                                                 // on laisse passer du temps : rien ne revient

@@ -187,7 +187,7 @@ html,body{margin:0;height:100%;background:#05070d;overflow:hidden}
  .lbl{font-size:15px} .dlb{font-size:14px}
  .ac-carton.is-court .ak-card__text{font-size:16px;line-height:1.45}
  /* le message d'aide ne recouvre pas le carton : il se place sous l'horloge */
- .ak-toast{bottom:auto;top:150px}
+ .ak-toast{bottom:auto;top:148px;padding:6px 12px 6px 10px;font-size:13.5px;white-space:nowrap}
  .ac-voile--o{background:linear-gradient(180deg,rgba(5,7,13,.92) 0%,rgba(5,7,13,.7) 46%,rgba(5,7,13,.25) 74%,rgba(5,7,13,.5) 100%)}
  .ac-voile--e{background:linear-gradient(180deg,rgba(5,7,13,.2) 0,rgba(5,7,13,.5) 30%)}
  .ac-ouverture{left:20px;right:20px;top:74px;transform:none;width:auto;gap:15px}
@@ -223,6 +223,8 @@ html,body{margin:0;height:100%;background:#05070d;overflow:hidden}
 @media (min-width:900px) and (max-height:640px){.ac-ouverture{gap:14px}.ac-ouverture .ak-display{font-size:clamp(38px,9.5vh,64px)}}
 @media (pointer:coarse){.ac-zoom .ac-fin{display:none}}
 @media (prefers-reduced-motion:reduce){.mk .pulse{animation:none}.ac-carte,.ac-carte__img canvas{transition:none}.ac-carte:hover,.ac-carte:hover canvas{transform:none}.ac-dialogue{animation:none}}
+/* téléphone : pas de pause aux étapes, donc pas de flèche « Continuer » (le lecteur garde ses boutons) */
+@media (max-width:899px){#bContinuer.ak-btn--icon{display:none}}
 </style>
 
 <div class="ak-scene ak-stage ac" id="scene" data-mode="ouverture" data-lecture="0">
@@ -623,7 +625,7 @@ function precedent(){ if(mode==="film"&&cur>0) afficher(cur-1); }
 function continuer(e){ const t=e&&e.timeStamp>0?Math.min(e.timeStamp,performance.now()):performance.now(); if(t-tChange<350) return; suivant(); }   // heure du geste, pas celle de son traitement
 function liberer(){ if(libre) return; libre=true; majEtat(); }
 function recentrer(){ if(mode==="film"&&cur>=0){ libre=false; voler(STEPS[cur].view,900,zEtape(cur)); majEtat(); } else if(mode==="explorer"){ voler([cam.lon,12],900,1); auto=true; } }
-function astuce(){ if(P.get("accueil.astuce")) return; P.set("accueil.astuce",1); akToast("En pause, explorez : faites glisser la planète, zoomez à la molette ou en pinçant.",5200); }
+function astuce(){ if(P.get("accueil.astuce")) return; P.set("accueil.astuce",1); akToast(tel?"En pause : glissez ou pincez la planète":"En pause, explorez : faites glisser la planète, zoomez à la molette ou en pinçant.",tel?3800:5200); } // téléphone : une ligne courte, qui masque peu le globe
 /* reprise et progression (stockage local du kit) */
 function repriseIdx(){ const m=/^etape=(\d+)$/.exec(String(P.get("reprise.accueil")||"")), n=m?+m[1]-1:0; return n>0&&n<FIN?n:0; }
 function memoriser(){ if(cur>0&&cur<FIN) P.set("reprise.accueil","etape="+(cur+1)); else if(cur===0) P.set("reprise.accueil",null); }

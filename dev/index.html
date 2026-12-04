@@ -378,6 +378,13 @@ html,body{margin:0;height:100%;background:#05070d;overflow:hidden}
 .ac-pop.is-vide .ac-pop__n{font:500 15px/1.2 var(--ak-f-body);color:var(--ak-muted)}
 .ac-pop__note{display:block;margin-top:3px;font-size:12px;line-height:1.3;color:var(--ak-muted)}
 .ac-pop__note a{color:inherit}
+/* précisions repliées derrière un petit triangle (décembre 2026, demande de l'utilisateur : encart plus petit) */
+.ac-pop:not(.is-ouvert) .ac-pop__note{display:none!important}
+.ac-pop__plus{display:inline-grid;place-items:center;vertical-align:middle;width:26px;height:26px;margin:-4px -6px -4px 4px;padding:0;border:0;border-radius:6px;background:none;color:var(--ak-muted);cursor:pointer}
+.ac-pop__plus::before{content:"";border-style:solid;border-width:5px 0 5px 7px;border-color:transparent transparent transparent currentColor;transition:transform .2s ease}
+.ac-pop.is-ouvert .ac-pop__plus::before{transform:rotate(90deg)} .ac-pop__plus:hover{color:var(--ak-ink)}
+.ac-pop__plus[hidden]{display:none}
+.ac-pop__n{display:inline-block}
 @media (max-width:899px){.ac-pop{left:50%;top:var(--pop-top,112px);transform:translateX(-50%);max-width:calc(100% - 32px);width:max-content;padding:3px 10px 4px;text-align:center}
  .ac-pop__lbl,.ac-pop__n{display:inline}.ac-pop__lbl{font-size:10px}.ac-pop__n,.ac-pop.is-vide .ac-pop__n{margin:0 0 0 6px;font:500 14px/1.2 var(--ak-f-body)}.ac-pop__note{margin-top:1px;font-size:12px;line-height:1.25;max-width:330px;text-wrap:balance}}
 .ac-vitesse{min-width:46px;padding:0 8px;font:500 13px var(--ak-f-mono)}
@@ -464,7 +471,7 @@ html,body{margin:0;height:100%;background:#05070d;overflow:hidden}
  .lbl{font-size:15px} .dlb{font-size:14px}
  .ac-carton.is-court .ak-card__text{font-size:16px;line-height:1.45}
  /* le message d'aide ne recouvre pas le carton : il se place sous l'horloge */
- .ak-toast{bottom:auto;top:150px}
+ .ak-toast{bottom:auto;top:148px;padding:6px 12px 6px 10px;font-size:13.5px;white-space:nowrap}
  .ac-voile--o{background:linear-gradient(180deg,rgba(5,7,13,.92) 0%,rgba(5,7,13,.7) 46%,rgba(5,7,13,.25) 74%,rgba(5,7,13,.5) 100%)}
  .ac-voile--e{background:linear-gradient(180deg,rgba(5,7,13,.2) 0,rgba(5,7,13,.5) 30%)}
  .ac-ouverture{left:20px;right:20px;top:74px;transform:none;width:auto;gap:15px}
@@ -474,6 +481,8 @@ html,body{margin:0;height:100%;background:#05070d;overflow:hidden}
  .ac-large{display:none}
  .ac-etroit{display:inline}
  .ac-horloge{top:62px}
+ .is-paysage .ac-carton{left:auto;right:10px;top:62px;width:calc(50% - 16px);max-height:none}
+ .is-paysage .ac-pop{left:var(--gx)} .is-paysage .ac-horloge{max-width:calc(50% - 16px)}
  .ac-carton{left:10px;right:10px;top:auto;bottom:calc(98px + env(safe-area-inset-bottom,0px));transform:none;width:auto;max-height:min(41%,340px)}
  .ac-carton .ak-card__body{padding:12px 15px 13px}
  .ac-carton .ak-card__title{font-size:20px}
@@ -498,6 +507,8 @@ html,body{margin:0;height:100%;background:#05070d;overflow:hidden}
 @media (min-width:900px) and (max-height:640px){.ac-ouverture{gap:14px}.ac-ouverture .ak-display{font-size:clamp(38px,9.5vh,64px)}}
 @media (pointer:coarse){.ac-zoom .ac-fin{display:none}}
 @media (prefers-reduced-motion:reduce){.mk .pulse{animation:none}.ac-carte,.ac-carte__img canvas{transition:none}.ac-carte:hover,.ac-carte:hover canvas{transform:none}.ac-dialogue{animation:none}}
+/* téléphone : pas de pause aux étapes, donc pas de flèche « Continuer » (le lecteur garde ses boutons) */
+@media (max-width:899px){#bContinuer.ak-btn--icon{display:none}}
 </style>
 
 <div class="ak-scene ak-stage ac" id="scene" data-mode="ouverture" data-lecture="0">
@@ -528,7 +539,7 @@ html,body{margin:0;height:100%;background:#05070d;overflow:hidden}
  </section>
 
  <div class="ak-clock ac-horloge ac-si-film" aria-hidden="true"><span class="ak-clock__era">Le peuplement de la Terre</span><output class="ak-clock__year" id="hDate"></output></div>
- <div class="ac-pop ak-glass ac-si-film" id="pop" hidden><span class="ac-pop__lbl" id="popLbl">Humains vivants</span><b class="ac-pop__n" id="popN"></b><span class="ac-pop__note" id="popNote"></span></div>
+ <div class="ac-pop ak-glass ac-si-film" id="pop" hidden><span class="ac-pop__lbl" id="popLbl">Humains vivants</span><b class="ac-pop__n" id="popN"></b><button type="button" class="ac-pop__plus" id="popPlus" aria-expanded="false" aria-controls="popNote" aria-label="Précisions sur cette estimation"></button><span class="ac-pop__note" id="popNote"></span></div>
 
  <article class="ak-card ak-glass ak-glass--strong ac-carton ac-si-film" id="carton" aria-label="Étape du film">
   <div class="ak-card__body ak-scroll" id="cCorps">
@@ -648,6 +659,7 @@ const AK_ICONS={
 "pause":'<path d="M8.5 6v12M15.5 6v12" stroke-width="3"/>',
 "precedent":'<path d="M6.5 6v12M18 6.5v11L9.5 12z"/>',
 "suivant":'<path d="M17.5 6v12M6 6.5v11l8.5-5.5z"/>',
+"fin":'<path d="M19.5 6v12M3.5 7v10l7-5zM11 7v10l7-5z"/>',
 "vitesse":'<path d="M5 17a8.5 8.5 0 1 1 14 0M12 13.5l4-5"/><circle cx="12" cy="13.5" r="1.2"/>',
 "recherche":'<circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/>',
 "calques":'<path d="M12 4l9 4.5-9 4.5-9-4.5zM3.5 12.5l8.5 4.2 8.5-4.2M3.5 16.3l8.5 4.2 8.5-4.2"/>',
@@ -2062,9 +2074,11 @@ const land=topojson.feature(LAND,LAND.objects.land);
 const cam={lon:14,lat:9,z:1}, lay={cx:0,cy:0,R:1};
 let MINUTES_OK=false, W=0,H=0,tel=false,mode="ouverture",layA=null,layB=null,layT=1,tw=null,force=true,auto=true;
 /* place de la planète à l'écran, selon l'état et la fenêtre (pixels CSS) */
+let paysage=false;
 function cible(m){
  if(tel){
   if(m==="ouverture") return {cx:W*.5,cy:H*.93,R:Math.min(W*.82,H*.42)};
+  if(m==="film"&&paysage){ const R=Math.min(H*.33,W*.22); return {cx:W*.25+4,cy:Math.max(130+R*.55,H*.58),R}; } // téléphone couché : globe à gauche, carton à droite
   if(m==="film"){ const R=Math.max(70,Math.min(W*.46,(H*.6-118)/2)); return {cx:W*.5,cy:118+R,R}; }
   return {cx:W*.5,cy:H*.17,R:Math.min(W*.36,H*.15)};
  }
@@ -2072,7 +2086,7 @@ function cible(m){
  if(m==="film") return {cx:(W-440)/2+12,cy:H*.48,R:Math.min(H*.39,(W-440)*.44)};
  const lw=W-Math.min(W*.62,900); return {cx:lw*.5+8,cy:H*.5,R:Math.min(H*.37,lw*.44)};
 }
-function fit(){ const r=scene.getBoundingClientRect(); if(!r.width||!r.height) return; W=r.width; H=r.height; const t0=tel; tel=W<900; if(tel!==t0||!MINUTES_OK){ MINUTES_OK=true; majDurees(); if(typeof majInfo==="function") try{ majInfo(); }catch(e){} if(cur>=0) carton(cur,true); }
+function fit(){ const r=scene.getBoundingClientRect(); if(!r.width||!r.height) return; W=r.width; H=r.height; const t0=tel; tel=W<900; paysage=tel&&W>H*1.3&&H<520; scene.classList.toggle("is-paysage",paysage); if(tel!==t0||!MINUTES_OK){ MINUTES_OK=true; majDurees(); if(typeof majInfo==="function") try{ majInfo(); }catch(e){} if(cur>=0) carton(cur,true); }
  ov.setAttribute("viewBox","0 0 "+W+" "+H); Object.assign(lay,cible(mode)); layT=1;
  scene.style.setProperty("--gx",cible("film").cx+"px"); force=true; }
 function disposer(m){ layA={cx:lay.cx,cy:lay.cy,R:lay.R}; layB=cible(m); layT=RM?1:0; if(RM) Object.assign(lay,layB); force=true; }
@@ -2168,10 +2182,11 @@ function majPop(st){ const p=POP_ETAPES[st.t]; popEl.hidden=!p; if(!p) return; $
  let t=p.t||"", src=p.s||"";
  if(p.an!=null){ t="≈ "+popTexte(popMoyenne(p.an)); src=POP_SOURCE; }
  else if(p.de!=null){ const b=popTexte(popMoyenne(p.a)); t="≈ "+popTexte(popMoyenne(p.de)).replace(/ millions?$/,"")+" – "+b; src=POP_SOURCE; }
- popEl.classList.toggle("is-vide",!t); popN.textContent=t||"non estimé";
+ popEl.classList.toggle("is-vide",!t); $("#popPlus").hidden=!p.n&&!src; popN.textContent=t||"non estimé";
  popNote.innerHTML=esc(p.n||"")+(src?' · <a href="'+esc(src)+'" target="_blank" rel="noopener">source</a>':"");
  popEl.title=t?(p.an!=null||p.de!=null?"Moyenne de trois estimations publiées (PRB, HYDE, McEvedy et Jones)":"Estimation publiée")+(p.n?" — "+p.n:""):"";
  placerPop(); }
+$("#popPlus").onclick=e=>{ e.stopPropagation(); const o=!popEl.classList.contains("is-ouvert"); popEl.classList.toggle("is-ouvert",o); $("#popPlus").setAttribute("aria-expanded",o); placerPop(); };
 function placerPop(){ if(!matchMedia("(max-width:899px)").matches){ popEl.style.removeProperty("--pop-top"); return; }
  const h=document.querySelector(".ac-horloge").getBoundingClientRect(), r=scene.getBoundingClientRect(); popEl.style.setProperty("--pop-top",Math.round(h.bottom-r.top+4)+"px"); }
 addEventListener("resize",()=>{ if(cur>=0) placerPop(); });
@@ -2236,7 +2251,7 @@ function precedent(){ if(mode==="film"&&cur>0) afficher(cur-1); }
 function continuer(e){ const t=e&&e.timeStamp>0?Math.min(e.timeStamp,performance.now()):performance.now(); if(t-tChange<350) return; suivant(); }   // heure du geste, pas celle de son traitement
 function liberer(){ if(libre) return; libre=true; majEtat(); }
 function recentrer(){ if(mode==="film"&&cur>=0){ libre=false; voler(STEPS[cur].view,900,zEtape(cur)); majEtat(); } else if(mode==="explorer"){ voler([cam.lon,12],900,1); auto=true; } }
-function astuce(){ if(P.get("accueil.astuce")) return; P.set("accueil.astuce",1); akToast("En pause, explorez : faites glisser la planète, zoomez à la molette ou en pinçant.",5200); }
+function astuce(){ if(P.get("accueil.astuce")) return; P.set("accueil.astuce",1); akToast(tel?"En pause : glissez ou pincez la planète":"En pause, explorez : faites glisser la planète, zoomez à la molette ou en pinçant.",tel?3800:5200); } // téléphone : une ligne courte, qui masque peu le globe
 /* reprise et progression (stockage local du kit) */
 function repriseIdx(){ const m=/^etape=(\d+)$/.exec(String(P.get("reprise.accueil")||"")), n=m?+m[1]-1:0; return n>0&&n<FIN?n:0; }
 function memoriser(){ if(cur>0&&cur<FIN) P.set("reprise.accueil","etape="+(cur+1)); else if(cur===0) P.set("reprise.accueil",null); }

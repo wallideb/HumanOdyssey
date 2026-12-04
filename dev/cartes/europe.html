@@ -1362,6 +1362,12 @@ body.intro header.top .search,body.intro .ctrls,body.intro footer.timebar,body.i
 .icine-carton .ak-card__bar i{transition:width .12s linear}
 .icine-pied{flex:none;padding:12px 18px 14px;border-top:1px solid var(--ak-line);align-items:center}
 .icine-pied .icine-sig{margin-left:auto}
+.icine-pied[hidden]{display:none}
+.icine-tete{flex:none;display:flex;align-items:center;gap:2px;padding:12px 14px 0 20px}
+.icine-tete .ak-card__date{flex:1;margin:0}
+.icine-tete #icSuite.ak-btn--icon{width:42px;height:42px;border-radius:999px;margin-left:4px}
+.icine-tete #icPasser{min-height:36px;padding:0 10px;font-size:13.5px}
+.icine-tete~.ak-card__body{padding-top:8px}
 .icine-cles p{margin:0 0 8px;font-size:14px;line-height:1.5}
 .icine-cles b{font-weight:600}
 .icine-carton .ileg{display:flex;flex-wrap:wrap;gap:6px 14px;margin:8px 0;font-size:13px;color:var(--ak-muted)}
@@ -1400,6 +1406,7 @@ body.intro .yearbig.icine-date{animation:icineDate .9s cubic-bezier(.2,.7,.2,1)}
  .icine-carton{left:10px;right:10px;top:auto;bottom:calc(76px + env(safe-area-inset-bottom,0px));transform:none;width:auto;max-height:min(42%,360px)}
  .icine-carton .ak-card__body{padding:12px 15px 13px}
  .icine-pied{padding:9px 12px 10px}
+ .icine-tete{padding:10px 10px 0 15px}
  .icine-frise{left:8px;right:8px;bottom:calc(8px + env(safe-area-inset-bottom,0px));padding:6px 10px 6px 6px;gap:6px 8px}
  .icine-scenes{gap:2px}
  .icine-vit{min-width:40px;padding:0 4px}
@@ -1415,6 +1422,9 @@ body.intro .yearbig.icine-date{animation:icineDate .9s cubic-bezier(.2,.7,.2,1)}
 /* film « avant l'an 1000 » sur téléphone : la date s'affiche sous l'en-tête au lieu d'être masquée */
 @media (max-width:820px){body.intro .yearbig{display:block;top:calc(58px - var(--m2-it,0px));font-size:22px;max-width:88vw}
  body.intro .yearbig small{font-size:9px}}
+
+/* film d'introduction, téléphone : la lecture n'attend pas, pas de flèche « Continuer » dans le carton ; « Passer le film » = #ifFin dans la frise */
+@media (max-width:820px){.icine-tete #icSuite.ak-btn--icon{display:none}}
 
 </style>
 
@@ -1484,6 +1494,7 @@ const AK_ICONS={
 "pause":'<path d="M8.5 6v12M15.5 6v12" stroke-width="3"/>',
 "precedent":'<path d="M6.5 6v12M18 6.5v11L9.5 12z"/>',
 "suivant":'<path d="M17.5 6v12M6 6.5v11l8.5-5.5z"/>',
+"fin":'<path d="M19.5 6v12M3.5 7v10l7-5zM11 7v10l7-5z"/>',
 "vitesse":'<path d="M5 17a8.5 8.5 0 1 1 14 0M12 13.5l4-5"/><circle cx="12" cy="13.5" r="1.2"/>',
 "recherche":'<circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/>',
 "calques":'<path d="M12 4l9 4.5-9 4.5-9-4.5zM3.5 12.5l8.5 4.2 8.5-4.2M3.5 16.3l8.5 4.2 8.5-4.2"/>',
@@ -6500,19 +6511,22 @@ const iel=(()=>{ const c=document.createElement("article"); c.className="ak-card
   <div class="ak-card__actions icine-pied"><button type="button" class="ak-btn ak-btn--pri" id="icSuite">Continuer</button><button type="button" class="ak-btn ak-btn--ghost" id="icPasser">Passer le film</button><button type="button" class="ak-btn ak-btn--icon ak-btn--ghost icine-sig" data-sig="intro" aria-label="Signaler une erreur dans cette scène" data-ak-tip="Signaler une erreur" data-ak-tip-pos="top-end">${typeof akIcon==="function"?akIcon("drapeau",18):"⚑"}</button></div>
   <div class="ak-card__bar"><i id="icBar"></i></div>`;
  const f=document.createElement("div"); f.className="ak-frise ak-glass icine-frise"; f.id="ifrise"; f.hidden=true; f.setAttribute("role","group"); f.setAttribute("aria-label","Film : avant l'an 1000");
- f.innerHTML=`<div class="ak-frise__ctl"><button type="button" class="ak-btn ak-btn--icon ak-btn--ghost" id="ifPrec" aria-label="Scène précédente" data-ak-tip="Scène précédente (←)"></button><button type="button" class="ak-btn ak-btn--icon ak-btn--pri ak-btn--round" id="ifLect" aria-label="Pause"></button><button type="button" class="ak-btn ak-btn--icon ak-btn--ghost" id="ifSuiv" aria-label="Scène suivante" data-ak-tip="Scène suivante (→)"></button></div>
+ f.innerHTML=`<div class="ak-frise__ctl"><button type="button" class="ak-btn ak-btn--icon ak-btn--ghost" id="ifPrec" aria-label="Scène précédente" data-ak-tip="Scène précédente (←)"></button><button type="button" class="ak-btn ak-btn--icon ak-btn--pri ak-btn--round" id="ifLect" aria-label="Pause"></button><button type="button" class="ak-btn ak-btn--icon ak-btn--ghost" id="ifSuiv" aria-label="Scène suivante" data-ak-tip="Scène suivante (→)"></button><button type="button" class="ak-btn ak-btn--icon ak-btn--ghost" id="ifFin" aria-label="Passer le film (aller à l'an 1000)" data-ak-tip="Passer le film"></button></div>
   <div class="icine-scenes" id="ifScenes" role="group" aria-label="Scènes du film"></div>
   <div class="ak-frise__end"><button type="button" class="ak-btn ak-btn--ghost icine-vit" id="ifVit" data-ak-tip="Vitesse du film" data-ak-tip-pos="top-end">×1</button><span class="icine-compte ak-num" id="ifCompte" aria-hidden="true"></span></div>`;
  const tip=document.createElement("div"); tip.className="ak-tip icine-apercu"; tip.id="ifApercu"; tip.setAttribute("aria-hidden","true");
+ /* en-tête du carton : numéro de scène, puis « Passer », drapeau et flèche « Continuer » (carton moins haut, bouton à position fixe ;
+    décembre 2026, demande de l'utilisateur) ; le pied complet ne sert qu'à la dernière scène (« Entrer dans l'an 1000 ») */
+ const tete=document.createElement("div"); tete.className="icine-tete"; tete.append(c.querySelector("#icNum")); c.querySelector("#icCorps").before(tete);
  const mw=$("#mapwrap"); (mw.parentNode||document.body).append(c,f,tip);
- if(typeof akIcon==="function"){ $("#ifPrec").innerHTML=akIcon("precedent"); $("#ifSuiv").innerHTML=akIcon("suivant"); }
+ if(typeof akIcon==="function"){ $("#ifPrec").innerHTML=akIcon("precedent"); $("#ifSuiv").innerHTML=akIcon("suivant"); $("#ifFin").innerHTML=akIcon("fin"); }
  return {c,f,tip}; })();
 const icomplet=()=>typeof MODE==="undefined"||MODE==="complet";
 const idur=S=>Math.min(110000,Math.max(11000,(S.x.length+(icomplet()?(S.k||[]).reduce((n,q)=>n+q[0].length+q[1].length,0):0))*55))/IVIT[ivit];
 function introCard(){ if(!intro) return;
  const S=SCENES[intro.i], N=SCENES.length, used=[...new Set(S.ar.map(a=>a[0]))], der=intro.i===N-1;
  iel.c.hidden=false; iel.f.hidden=false; panel.classList.add("shut");
- $("#icNum").textContent=`Scène ${intro.i+1} / ${N} · ${S.d}`; $("#icTitre").textContent=S.t.replace(/ ([:;?!»])/g,"\u00a0$1").replace(/« /g,"«\u00a0"); $("#icTexte").textContent=S.x;
+ $("#icNum").textContent=`Scène ${intro.i+1} / ${N}`; $("#icNum").setAttribute("aria-label",`Scène ${intro.i+1} sur ${N}, ${S.d}`); /* la période est déjà affichée en grand en haut de l'écran */ $("#icTitre").textContent=S.t.replace(/ ([:;?!»])/g,"\u00a0$1").replace(/« /g,"«\u00a0"); $("#icTexte").textContent=S.x;
  let plus="";
  if(S.k&&S.k.length) plus+=`<div class="icine-cles">${S.k.map(q=>`<p><b>${q[0]}</b> ${q[1]}</p>`).join("")}</div>`;
  if(icomplet()){
@@ -6526,8 +6540,11 @@ function introCard(){ if(!intro) return;
  if(der) plus+=`<p class="icine-film">${atlasA("antiquite","Voir aussi le film « Le monde antique »","","")}</p>`;
  if(icomplet()) plus+=`<p class="note">Frontières indicatives (jeu historical-basemaps), dénominations anachroniques corrigées ou masquées. Flèches schématiques.</p>`;
  $("#icPlus").innerHTML=plus; $("#icCorps").scrollTop=0;
- $("#icSuite").innerHTML=der?`Entrer dans l'an 1000${typeof akIcon==="function"?akIcon("fleche-suite",18):" →"}`:"Continuer";
- $("#icPasser").hidden=der;
+ const su=$("#icSuite"), pa=$("#icPasser"), sg=iel.c.querySelector(".icine-sig"), pied=iel.c.querySelector(".icine-pied"), tete=iel.c.querySelector(".icine-tete");
+ su.innerHTML=der?`Entrer dans l'an 1000${typeof akIcon==="function"?akIcon("fleche-suite",18):" →"}`:(typeof akIcon==="function"?akIcon("fleche-suite",20):"→");
+ su.classList.toggle("ak-btn--icon",!der); su.setAttribute("aria-label",der?"Entrer dans l'an 1000":"Continuer");
+ pa.hidden=true; // « Passer le film » : bouton fixe #ifFin de la frise
+ if(der){ pied.append(su,sg); pied.hidden=false; } else { tete.append(sg,su); pied.hidden=true; }
  $("#icSuite").onclick=()=>{ if(intro) introGo(intro.i+1); }; $("#icPasser").onclick=introEnd;
  ifriseMaj(); }
 /* frise : un segment par scène ; clic = aller à la scène (y compris revenir en arrière) ; survol = aperçu */
@@ -6549,7 +6566,7 @@ function ifriseMaj(){ const box=$("#ifScenes"), N=SCENES.length;
  $("#ifCompte").textContent=`${intro.i+1} / ${N}`;
  const L=$("#ifLect"); L.innerHTML=typeof akIcon==="function"?akIcon(intro.paused?"lecture":"pause"):(intro.paused?"▶":"⏸"); L.setAttribute("aria-label",intro.paused?"Lecture":"Pause"); L.dataset.akTip=intro.paused?"Lecture (espace)":"Pause (espace)";
  $("#ifVit").textContent="×"+String(IVIT[ivit]).replace(".",","); $("#ifVit").setAttribute("aria-label","Vitesse du film : ×"+String(IVIT[ivit]).replace(".",",")); }
-$("#ifPrec").onclick=()=>{ if(intro) introGo(Math.max(0,intro.i-1)); }; $("#ifSuiv").onclick=()=>{ if(intro) introGo(intro.i+1); };
+$("#ifPrec").onclick=()=>{ if(intro) introGo(Math.max(0,intro.i-1)); }; $("#ifSuiv").onclick=()=>{ if(intro) introGo(intro.i+1); }; $("#ifFin").onclick=()=>{ if(intro) introEnd(); };
 $("#ifLect").onclick=()=>introPause(!intro.paused);
 $("#ifVit").onclick=()=>{ ivit=(ivit+1)%IVIT.length; try{ localStorage.setItem("atlas-intro-vitesse",IVIT[ivit]); }catch(e){} if(intro){ ifriseMaj(); if(!intro.paused) introTick(true); } };
 function introPause(p){ if(!intro) return; intro.paused=p; cancelAnimationFrame(intro.raf); if(p) intro.used=(intro.used||0)+(performance.now()-intro.t0); else { intro.t0=performance.now(); introTick(false); } ifriseMaj(); }

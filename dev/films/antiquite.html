@@ -1963,7 +1963,7 @@ function update(st){
  const sec=Math.floor(g); if(sec!==uSec){ uSec=sec; tmA.textContent=mmss(g); if(!scrub) range.value=g; range.setAttribute("aria-valuetext",mmss(g)+" sur "+mmss(TOTAL)+", "+fmtYear(st.year,1)); }
  if(p.act!==uAct){ uAct=p.act; SEGB.forEach((b,k)=>b.classList.toggle("is-on",k===p.act)); }
  if(p.i!==uPlan){ uPlan=p.i; cardVu=-1; onPlan(p); }
- const sg=ACTSEG[p.act], sk=SUITE[p.act]&&atlasPubliee(SUITE[p.act])&&g>=sg.t1-9&&g<sg.t1-.4?p.act:-1;   // pastille seulement vers une carte publiée
+ const sg=ACTSEG[p.act], sk=!TEL&&SUITE[p.act]&&atlasPubliee(SUITE[p.act])&&g>=sg.t1-9&&g<sg.t1-.4?p.act:-1;   // pastille seulement vers une carte publiée, et jamais sur téléphone (place perdue : retour de l'utilisateur, 5 décembre)
  if(sk!==uSuite){ uSuite=sk; if(sk>=0){ const k=SUITE[sk]; suite.dataset.atlas=k; suite.innerHTML="<span>La suite après le film : <b>carte "+DE[k]+"</b>, à partir de l'an 1000</span>"+akIcon("fleche-suite",16); try{ atlasLinks(suite.parentNode); }catch(e){} } suite.classList.toggle("on",sk>=0); }
 }
 function render(){

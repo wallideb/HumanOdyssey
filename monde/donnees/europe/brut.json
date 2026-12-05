@@ -1,0 +1,3965 @@
+{
+ "scenes": [
+  {
+   "d": "Il y a environ 46 000 – 35 000 ans",
+   "t": "Les premiers Homo sapiens en Europe de l'Est",
+   "x": "La grotte de Bacho Kiro, en Bulgarie, livre des restes humains d'Homo sapiens datés d'environ 45 000 ans (jusqu'à environ 46 000 ans selon les estimations). La couche dite du Paléolithique supérieur initial (IUP) est datée au radiocarbone d'environ 45 800 à 43 700 ans (ou 44 000 à 40 000 ans selon d'autres estimations), et un individu plus récent, nommé BK1653, est daté d'environ 35 000 ans. La grotte sert donc de repère pour l'arrivée d'Homo sapiens en Europe vers 45 000 ans.",
+   "snap": "none",
+   "blank": true,
+   "ar": [],
+   "pins": [
+    [
+     "Grotte de Bacho Kiro (Bulgarie)",
+     25.43028,
+     42.94667
+    ]
+   ],
+   "hl": [],
+   "src": [
+    "e:Bacho Kiro Cave"
+   ],
+   "k": null,
+   "ents": []
+  },
+  {
+   "d": "Vers 6500 – 4000 av. J.-C. (diffusion néolithique)",
+   "t": "L'agriculture gagne l'Europe depuis l'Anatolie",
+   "x": "L'agriculture apparaît au Proche-Orient, dans le Croissant fertile, vers 10 000 à 8 000 av. J.-C.. La culture néolithique entre en Europe par l'Anatolie occidentale, et les données génétiques suggèrent une voie maritime : les premiers agriculteurs passent par Chypre et les îles de la mer Égée. Des sites égéens (Cnossos, Franchthi, Thessalie) sont datés vers 6500 av. J.-C. La progression jusqu'à la Grande-Bretagne prend environ 2 500 ans, soit une vitesse estimée entre 0,6 et 1,3 km par an. Çatalhöyük, sur le plateau de Konya, est occupé d'environ 7500 à 5600 av. J.-C.",
+   "snap": "none",
+   "blank": true,
+   "ar": [
+    [
+     "mig",
+     [
+      [
+       32.82806,
+       37.66667
+      ],
+      [
+       27.5,
+       38.5
+      ],
+      [
+       22.417,
+       39.6417
+      ]
+     ]
+    ],
+    [
+     "mig",
+     [
+      [
+       22.417,
+       39.6417
+      ],
+      [
+       21.2,
+       44.5
+      ],
+      [
+       16.5,
+       47.5
+      ],
+      [
+       9,
+       49
+      ],
+      [
+       3,
+       50.8
+      ],
+      [
+       -1.2,
+       51.2
+      ]
+     ]
+    ]
+   ],
+   "pins": [
+    [
+     "Çatalhöyük (plateau de Konya)",
+     32.82806,
+     37.66667
+    ],
+    [
+     "Thessalie (repère : Larissa)",
+     22.417,
+     39.6417
+    ],
+    [
+     "Cnossos",
+     25.163,
+     35.298
+    ],
+    [
+     "Franchthi",
+     23.132,
+     37.423
+    ]
+   ],
+   "hl": [],
+   "src": [
+    "e:Neolithic Revolution",
+    "e:Çatalhöyük"
+   ],
+   "k": null,
+   "ents": []
+  },
+  {
+   "d": "Vers 3200 – 600 av. J.-C.",
+   "t": "L'âge du bronze : Égée, steppes et Europe centrale",
+   "x": "La période commence en Égée vers 3200 av. J.-C. ; en Grande-Bretagne elle s'étend d'environ 2100 à 750 av. J.-C., et dans le nord de l'Europe jusque vers 600 av. J.-C. Des cultures ont leurs propres dates : Yamna, dans la steppe pontique, vers 3300 à 2600 av. J.-C. ; Unětice, en Europe centrale, vers 2300 à 1600 av. J.-C. Les Mycéniens entrent dans l'histoire vers 1600 av. J.-C. ; une tablette en linéaire B trouvée en Messénie date de 1450 à 1350 av. J.-C. Une conquête mycénienne de Cnossos a lieu vers 1450 av. J.-C., et des attaques contre Troie vers 1250 av. J.-C.",
+   "snap": "bc3000",
+   "blank": false,
+   "ar": [
+    [
+     "inf",
+     [
+      [
+       22.7575,
+       37.73028
+      ],
+      [
+       24,
+       36.5
+      ],
+      [
+       25.16306,
+       35.29806
+      ]
+     ]
+    ],
+    [
+     "inf",
+     [
+      [
+       22.7575,
+       37.73028
+      ],
+      [
+       24.5,
+       38.8
+      ],
+      [
+       26.23889,
+       39.9575
+      ]
+     ]
+    ]
+   ],
+   "pins": [
+    [
+     "Mycènes",
+     22.7575,
+     37.73028
+    ],
+    [
+     "Cnossos (Crète)",
+     25.16306,
+     35.29806
+    ],
+    [
+     "Troie (repère : Hisarlik)",
+     26.23889,
+     39.9575
+    ]
+   ],
+   "hl": [
+    "Minoan",
+    "Yamnaya culture",
+    "Hurrian Kingdoms"
+   ],
+   "src": [
+    "e:Bronze Age",
+    "e:Mycenae",
+    "e:Knossos",
+    "e:Troy"
+   ],
+   "k": null,
+   "ents": [
+    {
+     "raw": "city-states",
+     "nom": "Cités-États",
+     "desc": "Cités-États : villes indépendantes et leur territoire, forme politique fréquente en Méditerranée orientale.",
+     "ppl": false,
+     "hl": false,
+     "col": "#6b889a",
+     "a": 41089
+    },
+    {
+     "raw": "Hurrian Kingdoms",
+     "nom": "Royaumes hourrites",
+     "desc": "Royaumes hourrites d'Anatolie orientale et de haute Mésopotamie, dont le Mitanni au IIe millénaire av. J.-C.",
+     "ppl": false,
+     "hl": true,
+     "col": "#9a8768",
+     "a": 22614
+    },
+    {
+     "raw": "Hunters-gatherers",
+     "nom": "Chasseurs-cueilleurs",
+     "desc": "Chasseurs-cueilleurs : populations vivant de chasse, de pêche et de cueillette, encore nombreuses dans le nord de l'Europe à l'âge du bronze.",
+     "ppl": true,
+     "hl": false,
+     "col": "#c08d3c",
+     "a": 21570
+    },
+    {
+     "raw": "Minoan",
+     "nom": "Crète minoenne",
+     "desc": "Civilisation minoenne (Crète, vers 3000–1100 av. J.-C.) : palais de Cnossos et de Phaistos, écriture linéaire A non déchiffrée.",
+     "ppl": false,
+     "hl": true,
+     "col": "#b78a5b",
+     "a": 7329
+    },
+    {
+     "raw": "Yamnaya culture",
+     "nom": "Culture Yamna",
+     "desc": "Culture Yamna : éleveurs des steppes pontiques (vers 3300–2600 av. J.-C.), souvent associés par les généticiens et linguistes à la diffusion des langues indo-européennes, hypothèse encore discutée.",
+     "ppl": true,
+     "hl": true,
+     "col": "#5d7d8c",
+     "a": 1358057
+    }
+   ]
+  },
+  {
+   "d": "Du VIIIe au VIe siècle av. J.-C.",
+   "t": "Colonies grecques et phéniciennes",
+   "x": "Les Grecs commencent à fonder des colonies à partir du milieu du VIIIe siècle av. J.-C., surtout en Italie du Sud et en Sicile, puis sur les rives de la mer Noire et de la Propontide. Syracuse est fondée par des Corinthiens, en 733 selon Thucydide ; Tarente, par des Spartiates exilés, en 706 selon Jérôme. Massalia (Marseille), fondée par des Phocéens, et Cyrène, en Libye, sont aussi citées. Les dates varient selon les auteurs. Pour les Phéniciens, la reine Élissa ou Didon est présentée comme fondatrice légendaire de Carthage, et le premier noyau urbain archéologique date du VIIe siècle av. J.-C. Carthage et Utique sont citées comme comptoirs phéniciens en Méditerranée occidentale. La tradition date Cadix vers 1100 av. J.-C., alors que l'archéologie ne trouve pas de strates antérieures au IXe siècle av. J.-C.",
+   "snap": "bc500",
+   "blank": false,
+   "ar": [
+    [
+     "mig",
+     [
+      [
+       22.88019,
+       37.90535
+      ],
+      [
+       19,
+       37.8
+      ],
+      [
+       15.2875,
+       37.06917
+      ]
+     ]
+    ],
+    [
+     "trade",
+     [
+      [
+       10.3233,
+       36.8528
+      ],
+      [
+       2,
+       37
+      ],
+      [
+       -2,
+       36.6
+      ],
+      [
+       -6.2975,
+       36.535
+      ]
+     ]
+    ]
+   ],
+   "pins": [
+    [
+     "Corinthe (repère : Corinthe antique)",
+     22.88019,
+     37.90535
+    ],
+    [
+     "Syracuse",
+     15.2875,
+     37.06917
+    ],
+    [
+     "Marseille (Massalia)",
+     5.37,
+     43.2964
+    ],
+    [
+     "Carthage",
+     10.3233,
+     36.8528
+    ],
+    [
+     "Tarente",
+     17.243,
+     40.471
+    ],
+    [
+     "Cyrène",
+     21.863,
+     32.822
+    ],
+    [
+     "Utique",
+     10.062,
+     37.057
+    ],
+    [
+     "Cadix (Gadès)",
+     -6.2975,
+     36.535
+    ]
+   ],
+   "hl": [
+    "Greek city-states",
+    "Carthaginian Empire",
+    "Etrurians",
+    "Achaemenid Empire"
+   ],
+   "src": [
+    "e:Greek colonisation",
+    "e:Carthage",
+    "e:Cádiz",
+    "e:Ancient Corinth",
+    "e:Syracuse, Sicily",
+    "e:Marseille"
+   ],
+   "k": null,
+   "ents": [
+    {
+     "raw": "Carthaginian Empire",
+     "nom": "Carthage",
+     "desc": "Carthage : cité phénicienne d'Afrique du Nord qui contrôle comptoirs et territoires en Méditerranée occidentale, jusqu'à sa destruction par Rome en 146 av. J.-C.",
+     "ppl": false,
+     "hl": true,
+     "col": "#9a8768",
+     "a": 99341
+    },
+    {
+     "raw": "Greek city-states",
+     "nom": "Cités grecques",
+     "desc": "Cités grecques (poleis) : Athènes, Sparte, Corinthe… et leurs colonies du pourtour de la Méditerranée et de la mer Noire.",
+     "ppl": false,
+     "hl": true,
+     "col": "#6c8f88",
+     "a": 53528
+    },
+    {
+     "raw": "Achaemenid Empire",
+     "nom": "Empire perse achéménide",
+     "desc": "Empire perse achéménide (550–330 av. J.-C.) : de l'Indus à l'Égée ; il affronte les cités grecques lors des guerres médiques.",
+     "ppl": false,
+     "hl": true,
+     "col": "#9d6b45",
+     "a": 829030
+    },
+    {
+     "raw": "Greek city-states",
+     "nom": "Cités grecques",
+     "desc": "Cités grecques (poleis) : Athènes, Sparte, Corinthe… et leurs colonies du pourtour de la Méditerranée et de la mer Noire.",
+     "ppl": false,
+     "hl": true,
+     "col": "#6c8f88",
+     "a": 40002
+    },
+    {
+     "raw": "Saami",
+     "nom": "Sâmes",
+     "desc": "Sâmes : peuple autochtone du nord de la Scandinavie et de la péninsule de Kola, éleveurs de rennes, chasseurs et pêcheurs.",
+     "ppl": true,
+     "hl": false,
+     "col": "#ab8778",
+     "a": 622203
+    },
+    {
+     "raw": "Finno-Ugric taiga hunter-gatherers",
+     "nom": "Peuples finno-ougriens",
+     "desc": "Peuples finno-ougriens de la forêt boréale (Finnois, Estes, Caréliens, Vepses, Maris, Mordves…), chasseurs, pêcheurs et agriculteurs.",
+     "ppl": true,
+     "hl": false,
+     "col": "#a59a58",
+     "a": 1469332
+    },
+    {
+     "raw": "Greek city-states",
+     "nom": "Cités grecques",
+     "desc": "Cités grecques (poleis) : Athènes, Sparte, Corinthe… et leurs colonies du pourtour de la Méditerranée et de la mer Noire.",
+     "ppl": false,
+     "hl": true,
+     "col": "#6c8f88",
+     "a": 138155
+    },
+    {
+     "raw": "Sabini",
+     "nom": "Sabins",
+     "desc": "Sabins : peuple de l'Italie centrale, voisin et rival des premiers Romains, puis intégré à Rome.",
+     "ppl": false,
+     "hl": false,
+     "col": "#5f8064",
+     "a": 9336
+    },
+    {
+     "raw": "Boii",
+     "nom": "Boïens",
+     "desc": "Boïens : peuple celte d'Europe centrale, qui a donné son nom à la Bohême.",
+     "ppl": true,
+     "hl": false,
+     "col": "#a59a58",
+     "a": 36244
+    },
+    {
+     "raw": "Etrurians",
+     "nom": "Étrusques",
+     "desc": "Étrusques : peuple de l'Italie centrale (Toscane actuelle), organisé en cités, dont la culture influence Rome.",
+     "ppl": false,
+     "hl": true,
+     "col": "#c08d3c",
+     "a": 31203
+    },
+    {
+     "raw": "Samnites",
+     "nom": "Samnites",
+     "desc": "Samnites : peuple des Apennins du Sud, vaincu par Rome au terme de trois guerres (IVe–IIIe s. av. J.-C.).",
+     "ppl": false,
+     "hl": false,
+     "col": "#8a7aa0",
+     "a": 9147
+    },
+    {
+     "raw": "Pomeranian culture ",
+     "nom": "Culture poméranienne",
+     "desc": "Cultures archéologiques de l'âge du fer d'Europe du Nord-Est, définies par leur céramique ou leurs tombes ; les peuples correspondants sont mal connus.",
+     "ppl": true,
+     "hl": false,
+     "col": "#5d7d8c",
+     "a": 43926
+    },
+    {
+     "raw": "Sambian-Nothangian culture",
+     "nom": "Culture sambienne",
+     "desc": "Peuples baltes (Prussiens, Coures, Lituaniens, Lettons…), restés païens jusqu'aux XIIIe–XIVe siècles.",
+     "ppl": true,
+     "hl": false,
+     "col": "#9a8768",
+     "a": 8185
+    },
+    {
+     "raw": "Bell-shaped burials culture",
+     "nom": "Culture des tombes en cloche",
+     "desc": "Cultures archéologiques de l'âge du fer d'Europe du Nord-Est, définies par leur céramique ou leurs tombes ; les peuples correspondants sont mal connus.",
+     "ppl": true,
+     "hl": false,
+     "col": "#a59a58",
+     "a": 158682
+    },
+    {
+     "raw": "Western Masurian culture",
+     "nom": "Culture de Mazurie occidentale",
+     "desc": "Cultures archéologiques de l'âge du fer d'Europe du Nord-Est, définies par leur céramique ou leurs tombes ; les peuples correspondants sont mal connus.",
+     "ppl": true,
+     "hl": false,
+     "col": "#b78a5b",
+     "a": 32541
+    },
+    {
+     "raw": "Eastern Masurian culture",
+     "nom": "Culture de Mazurie orientale",
+     "desc": "Cultures archéologiques de l'âge du fer d'Europe du Nord-Est, définies par leur céramique ou leurs tombes ; les peuples correspondants sont mal connus.",
+     "ppl": true,
+     "hl": false,
+     "col": "#6c8f88",
+     "a": 74543
+    },
+    {
+     "raw": "Curonians",
+     "nom": "Coures",
+     "desc": "Peuples baltes (Prussiens, Coures, Lituaniens, Lettons…), restés païens jusqu'aux XIIIe–XIVe siècles.",
+     "ppl": true,
+     "hl": false,
+     "col": "#8a7aa0",
+     "a": 21191
+    },
+    {
+     "raw": "Brushed Pottery culture",
+     "nom": "Culture de la céramique brossée",
+     "desc": "Cultures archéologiques de l'âge du fer d'Europe du Nord-Est, définies par leur céramique ou leurs tombes ; les peuples correspondants sont mal connus.",
+     "ppl": true,
+     "hl": false,
+     "col": "#b78a5b",
+     "a": 183721
+    },
+    {
+     "raw": "Milograd culture",
+     "nom": "Culture de Milograd",
+     "desc": "Cultures archéologiques de l'âge du fer d'Europe du Nord-Est, définies par leur céramique ou leurs tombes ; les peuples correspondants sont mal connus.",
+     "ppl": true,
+     "hl": false,
+     "col": "#8f9e5b",
+     "a": 97739
+    },
+    {
+     "raw": "Plain-Pottery culture",
+     "nom": "Culture de la céramique lisse",
+     "desc": "Cultures archéologiques de l'âge du fer d'Europe du Nord-Est, définies par leur céramique ou leurs tombes ; les peuples correspondants sont mal connus.",
+     "ppl": true,
+     "hl": false,
+     "col": "#86705a",
+     "a": 257366
+    },
+    {
+     "raw": "Illyrians",
+     "nom": "Illyriens",
+     "desc": "Illyriens : peuples de la côte orientale de l'Adriatique, intégrés à l'Empire romain au Ier siècle av. J.-C.",
+     "ppl": true,
+     "hl": false,
+     "col": "#9d6b45",
+     "a": 195689
+    }
+   ]
+  },
+  {
+   "d": "264 – 146 av. J.-C.",
+   "t": "Rome contre Carthage : les guerres puniques",
+   "x": "La première guerre dure de 264 à 241 av. J.-C., la deuxième de 218 à 201 av. J.-C. (bataille de Zama en 202, traité en 201), et la troisième de 149 à 146 av. J.-C. Après la victoire romaine d'Ilipa (206 av. J.-C.), le sort de Carthage est scellé dans la péninsule ; son dernier comptoir d'Ibérie, Gadès (Cadix), fait ensuite défection au profit des Romains. Le traité de 201 av. J.-C., imposé par Rome, prive Carthage de ses territoires d'outre-mer et de certains territoires africains. En 146 av. J.-C., Rome prend Carthage.",
+   "snap": "bc200",
+   "blank": false,
+   "ar": [
+    [
+     "inf",
+     [
+      [
+       12.48278,
+       41.89333
+      ],
+      [
+       11,
+       39.4
+      ],
+      [
+       10.3233,
+       36.8528
+      ]
+     ]
+    ],
+    [
+     "inf",
+     [
+      [
+       12.48278,
+       41.89333
+      ],
+      [
+       2,
+       38.5
+      ],
+      [
+       -2.5,
+       37.5
+      ],
+      [
+       -6.2975,
+       36.535
+      ]
+     ]
+    ]
+   ],
+   "pins": [
+    [
+     "Rome",
+     12.48278,
+     41.89333
+    ],
+    [
+     "Carthage",
+     10.3233,
+     36.8528
+    ],
+    [
+     "Cadix (Gadès)",
+     -6.2975,
+     36.535
+    ],
+    [
+     "Zama",
+     9.449,
+     36.299
+    ],
+    [
+     "Ilipa",
+     -5.936,
+     37.549
+    ]
+   ],
+   "hl": [
+    "Rome",
+    "Macedon and Hellenic League",
+    "Seleucid Kingdom",
+    "Celts"
+   ],
+   "src": [
+    "e:Punic Wars",
+    "e:Rome",
+    "e:Carthage"
+   ],
+   "k": null,
+   "ents": [
+    {
+     "raw": "?",
+     "nom": "?",
+     "desc": "",
+     "ppl": false,
+     "hl": false,
+     "col": "#a59a58",
+     "a": 40677
+    },
+    {
+     "raw": "minor states",
+     "nom": "Petits États",
+     "desc": "",
+     "ppl": false,
+     "hl": false,
+     "col": "#8f9e5b",
+     "a": 553489
+    },
+    {
+     "raw": "Bosporan Kingdom",
+     "nom": "Royaume du Bosphore",
+     "desc": "Royaume du Bosphore cimmérien : royaume gréco-scythe de Crimée orientale et de la péninsule de Taman.",
+     "ppl": false,
+     "hl": false,
+     "col": "#b36a6a",
+     "a": 81388
+    },
+    {
+     "raw": "Ptolemaic Kingdom",
+     "nom": "Égypte lagide",
+     "desc": "Égypte lagide (ptolémaïque) : royaume grec d'Égypte fondé par Ptolémée Ier, jusqu'à la conquête romaine (30 av. J.-C.).",
+     "ppl": false,
+     "hl": false,
+     "col": "#a86e55",
+     "a": 8923
+    },
+    {
+     "raw": "Rome",
+     "nom": "Rome",
+     "desc": "République romaine : cité-État devenue maîtresse de l'Italie puis de la Méditerranée occidentale après les guerres puniques.",
+     "ppl": false,
+     "hl": true,
+     "col": "#8f9e5b",
+     "a": 510378
+    },
+    {
+     "raw": "Macedon and Hellenic League",
+     "nom": "Macédoine et Ligue hellénique",
+     "desc": "Royaume de Macédoine et Ligue hellénique : la Grèce sous domination macédonienne après Philippe II et Alexandre.",
+     "ppl": false,
+     "hl": true,
+     "col": "#9a8768",
+     "a": 139900
+    },
+    {
+     "raw": "Dardania",
+     "nom": "Dardanie",
+     "desc": "Dardanie : région et peuple du centre des Balkans, intégrés à la province romaine de Mésie.",
+     "ppl": false,
+     "hl": false,
+     "col": "#6c8f88",
+     "a": 36284
+    },
+    {
+     "raw": "Pergamon",
+     "nom": "Pergame",
+     "desc": "Royaume de Pergame (Anatolie occidentale), allié de Rome, légué à celle-ci en 133 av. J.-C.",
+     "ppl": false,
+     "hl": false,
+     "col": "#a59a58",
+     "a": 17226
+    },
+    {
+     "raw": "Saami",
+     "nom": "Sâmes",
+     "desc": "Sâmes : peuple autochtone du nord de la Scandinavie et de la péninsule de Kola, éleveurs de rennes, chasseurs et pêcheurs.",
+     "ppl": true,
+     "hl": false,
+     "col": "#ab8778",
+     "a": 622285
+    },
+    {
+     "raw": "Finno-Ugric taiga hunter-gatherers",
+     "nom": "Peuples finno-ougriens",
+     "desc": "Peuples finno-ougriens de la forêt boréale (Finnois, Estes, Caréliens, Vepses, Maris, Mordves…), chasseurs, pêcheurs et agriculteurs.",
+     "ppl": true,
+     "hl": false,
+     "col": "#a59a58",
+     "a": 1471211
+    },
+    {
+     "raw": "Norsemen",
+     "nom": "Scandinaves",
+     "desc": "Peuples scandinaves de l'âge du fer puis de l'époque viking.",
+     "ppl": true,
+     "hl": false,
+     "col": "#b36a6a",
+     "a": 359780
+    },
+    {
+     "raw": "Celts",
+     "nom": "Celtes",
+     "desc": "Celtes : peuples de langues celtiques, de la Gaule et des îles Britanniques à l'Europe centrale (culture de La Tène).",
+     "ppl": true,
+     "hl": true,
+     "col": "#a86e55",
+     "a": 346676
+    },
+    {
+     "raw": "Seleucid Kingdom",
+     "nom": "Royaume séleucide",
+     "desc": "Royaume séleucide : l'un des États nés du partage de l'empire d'Alexandre, centré sur la Syrie et la Mésopotamie.",
+     "ppl": false,
+     "hl": true,
+     "col": "#ab8778",
+     "a": 294536
+    },
+    {
+     "raw": "Pomeranian culture ",
+     "nom": "Culture poméranienne",
+     "desc": "Cultures archéologiques de l'âge du fer d'Europe du Nord-Est, définies par leur céramique ou leurs tombes ; les peuples correspondants sont mal connus.",
+     "ppl": true,
+     "hl": false,
+     "col": "#5d7d8c",
+     "a": 43926
+    },
+    {
+     "raw": "Sambian-Nothangian culture",
+     "nom": "Culture sambienne",
+     "desc": "Peuples baltes (Prussiens, Coures, Lituaniens, Lettons…), restés païens jusqu'aux XIIIe–XIVe siècles.",
+     "ppl": true,
+     "hl": false,
+     "col": "#9a8768",
+     "a": 8185
+    },
+    {
+     "raw": "Bell-shaped burials culture",
+     "nom": "Culture des tombes en cloche",
+     "desc": "Cultures archéologiques de l'âge du fer d'Europe du Nord-Est, définies par leur céramique ou leurs tombes ; les peuples correspondants sont mal connus.",
+     "ppl": true,
+     "hl": false,
+     "col": "#a59a58",
+     "a": 158682
+    },
+    {
+     "raw": "Western Masurian culture",
+     "nom": "Culture de Mazurie occidentale",
+     "desc": "Cultures archéologiques de l'âge du fer d'Europe du Nord-Est, définies par leur céramique ou leurs tombes ; les peuples correspondants sont mal connus.",
+     "ppl": true,
+     "hl": false,
+     "col": "#b78a5b",
+     "a": 32541
+    },
+    {
+     "raw": "Eastern Masurian culture",
+     "nom": "Culture de Mazurie orientale",
+     "desc": "Cultures archéologiques de l'âge du fer d'Europe du Nord-Est, définies par leur céramique ou leurs tombes ; les peuples correspondants sont mal connus.",
+     "ppl": true,
+     "hl": false,
+     "col": "#6c8f88",
+     "a": 74543
+    },
+    {
+     "raw": "Curonians",
+     "nom": "Coures",
+     "desc": "Peuples baltes (Prussiens, Coures, Lituaniens, Lettons…), restés païens jusqu'aux XIIIe–XIVe siècles.",
+     "ppl": true,
+     "hl": false,
+     "col": "#8a7aa0",
+     "a": 21191
+    },
+    {
+     "raw": "Brushed Pottery culture",
+     "nom": "Culture de la céramique brossée",
+     "desc": "Cultures archéologiques de l'âge du fer d'Europe du Nord-Est, définies par leur céramique ou leurs tombes ; les peuples correspondants sont mal connus.",
+     "ppl": true,
+     "hl": false,
+     "col": "#b78a5b",
+     "a": 183721
+    },
+    {
+     "raw": "Milograd culture",
+     "nom": "Culture de Milograd",
+     "desc": "Cultures archéologiques de l'âge du fer d'Europe du Nord-Est, définies par leur céramique ou leurs tombes ; les peuples correspondants sont mal connus.",
+     "ppl": true,
+     "hl": false,
+     "col": "#8f9e5b",
+     "a": 97805
+    },
+    {
+     "raw": "Plain-Pottery culture",
+     "nom": "Culture de la céramique lisse",
+     "desc": "Cultures archéologiques de l'âge du fer d'Europe du Nord-Est, définies par leur céramique ou leurs tombes ; les peuples correspondants sont mal connus.",
+     "ppl": true,
+     "hl": false,
+     "col": "#86705a",
+     "a": 257357
+    },
+    {
+     "raw": "Scythians",
+     "nom": "Scythes",
+     "desc": "Scythes : nomades cavaliers iraniens des steppes au nord de la mer Noire.",
+     "ppl": true,
+     "hl": false,
+     "col": "#8a7aa0",
+     "a": 1868248
+    }
+   ]
+  },
+  {
+   "d": "27 av. J.-C. – 395 apr. J.-C.",
+   "t": "L'Empire romain : d'Auguste à Théodose",
+   "x": "Le Sénat accorde à Octave, en 27 av. J.-C., un pouvoir militaire étendu ; il est reconnu comme le premier empereur. L'Empire atteint sa plus grande étendue sous Trajan (98–117), avec environ 5 millions de km². Théodose Ier, mort en 395, est présenté comme le dernier empereur à avoir régné sur l'Est et l'Ouest. La division entre empire d'Orient et d'Occident n'a pas de date unique : l'historiographie en discute les étapes.",
+   "snap": "1",
+   "blank": false,
+   "ar": [],
+   "pins": [
+    [
+     "Rome",
+     12.48278,
+     41.89333
+    ]
+   ],
+   "hl": [
+    "Roman Empire",
+    "Parthian Empire",
+    "Dacia"
+   ],
+   "src": [
+    "e:Roman Empire"
+   ],
+   "k": null,
+   "ents": [
+    {
+     "raw": "Armenia",
+     "nom": "Arménie",
+     "desc": "Arménie : royaume entre Rome et la Perse ; il adopte le christianisme comme religion officielle au début du IVe siècle.",
+     "ppl": false,
+     "hl": false,
+     "col": "#a86e55",
+     "a": 189519
+    },
+    {
+     "raw": "Dumonii",
+     "nom": "Dumnonii",
+     "desc": "Dumnonée : territoire et royaume brittonique du sud-ouest de la Grande-Bretagne (Cornouailles, Devon).",
+     "ppl": false,
+     "hl": false,
+     "col": "#b36a6a",
+     "a": 10197
+    },
+    {
+     "raw": "Dacia",
+     "nom": "Dacie",
+     "desc": "Dacie : royaume des Daces (Roumanie actuelle), conquis par Trajan en 106.",
+     "ppl": false,
+     "hl": true,
+     "col": "#c3a067",
+     "a": 117099
+    },
+    {
+     "raw": "Boihaenum",
+     "nom": "Boïohaemum (Bohême)",
+     "desc": "Boïohaemum : région de Bohême, alors occupée par les Marcomans germaniques.",
+     "ppl": false,
+     "hl": false,
+     "col": "#86705a",
+     "a": 65363
+    },
+    {
+     "raw": "Bosporian Kingdom",
+     "nom": "Royaume du Bosphore",
+     "desc": "Royaume du Bosphore cimmérien : royaume gréco-scythe de Crimée orientale et de la péninsule de Taman.",
+     "ppl": false,
+     "hl": false,
+     "col": "#c3a067",
+     "a": 17009
+    },
+    {
+     "raw": "Parthian Empire",
+     "nom": "Empire parthe",
+     "desc": "Empire parthe (vers 247 av. J.-C. – 224 apr. J.-C.) : principal rival de Rome à l'est.",
+     "ppl": false,
+     "hl": true,
+     "col": "#c08d3c",
+     "a": 15355
+    },
+    {
+     "raw": "Odrysian Kingdom",
+     "nom": "Royaume odryse",
+     "desc": "Royaume odryse : principal royaume thrace, client puis province de Rome (46 apr. J.-C.).",
+     "ppl": false,
+     "hl": false,
+     "col": "#c3a067",
+     "a": 66373
+    },
+    {
+     "raw": "Roman Empire",
+     "nom": "Empire romain",
+     "desc": "Empire romain : sous Auguste et ses successeurs, de la Bretagne à la Mésopotamie ; la Méditerranée est une mer intérieure romaine.",
+     "ppl": false,
+     "hl": true,
+     "col": "#b36a6a",
+     "a": 2994716
+    },
+    {
+     "raw": "Saami",
+     "nom": "Sâmes",
+     "desc": "Sâmes : peuple autochtone du nord de la Scandinavie et de la péninsule de Kola, éleveurs de rennes, chasseurs et pêcheurs.",
+     "ppl": true,
+     "hl": false,
+     "col": "#ab8778",
+     "a": 623024
+    },
+    {
+     "raw": "Finno-Ugric taiga hunter-gatherers",
+     "nom": "Peuples finno-ougriens",
+     "desc": "Peuples finno-ougriens de la forêt boréale (Finnois, Estes, Caréliens, Vepses, Maris, Mordves…), chasseurs, pêcheurs et agriculteurs.",
+     "ppl": true,
+     "hl": false,
+     "col": "#a59a58",
+     "a": 1483502
+    },
+    {
+     "raw": "Pomeranian culture ",
+     "nom": "Culture poméranienne",
+     "desc": "Cultures archéologiques de l'âge du fer d'Europe du Nord-Est, définies par leur céramique ou leurs tombes ; les peuples correspondants sont mal connus.",
+     "ppl": true,
+     "hl": false,
+     "col": "#5d7d8c",
+     "a": 43926
+    },
+    {
+     "raw": "Sambian-Nothangian culture",
+     "nom": "Culture sambienne",
+     "desc": "Peuples baltes (Prussiens, Coures, Lituaniens, Lettons…), restés païens jusqu'aux XIIIe–XIVe siècles.",
+     "ppl": true,
+     "hl": false,
+     "col": "#9a8768",
+     "a": 8185
+    },
+    {
+     "raw": "Bell-shaped burials culture",
+     "nom": "Culture des tombes en cloche",
+     "desc": "Cultures archéologiques de l'âge du fer d'Europe du Nord-Est, définies par leur céramique ou leurs tombes ; les peuples correspondants sont mal connus.",
+     "ppl": true,
+     "hl": false,
+     "col": "#a59a58",
+     "a": 154780
+    },
+    {
+     "raw": "Western Masurian culture",
+     "nom": "Culture de Mazurie occidentale",
+     "desc": "Cultures archéologiques de l'âge du fer d'Europe du Nord-Est, définies par leur céramique ou leurs tombes ; les peuples correspondants sont mal connus.",
+     "ppl": true,
+     "hl": false,
+     "col": "#b78a5b",
+     "a": 32541
+    },
+    {
+     "raw": "Eastern Masurian culture",
+     "nom": "Culture de Mazurie orientale",
+     "desc": "Cultures archéologiques de l'âge du fer d'Europe du Nord-Est, définies par leur céramique ou leurs tombes ; les peuples correspondants sont mal connus.",
+     "ppl": true,
+     "hl": false,
+     "col": "#6c8f88",
+     "a": 74543
+    },
+    {
+     "raw": "Curonians",
+     "nom": "Coures",
+     "desc": "Peuples baltes (Prussiens, Coures, Lituaniens, Lettons…), restés païens jusqu'aux XIIIe–XIVe siècles.",
+     "ppl": true,
+     "hl": false,
+     "col": "#8a7aa0",
+     "a": 21191
+    },
+    {
+     "raw": "Brushed Pottery culture",
+     "nom": "Culture de la céramique brossée",
+     "desc": "Cultures archéologiques de l'âge du fer d'Europe du Nord-Est, définies par leur céramique ou leurs tombes ; les peuples correspondants sont mal connus.",
+     "ppl": true,
+     "hl": false,
+     "col": "#b78a5b",
+     "a": 183721
+    },
+    {
+     "raw": "Milograd culture",
+     "nom": "Culture de Milograd",
+     "desc": "Cultures archéologiques de l'âge du fer d'Europe du Nord-Est, définies par leur céramique ou leurs tombes ; les peuples correspondants sont mal connus.",
+     "ppl": true,
+     "hl": false,
+     "col": "#8f9e5b",
+     "a": 97739
+    },
+    {
+     "raw": "Plain-Pottery culture",
+     "nom": "Culture de la céramique lisse",
+     "desc": "Cultures archéologiques de l'âge du fer d'Europe du Nord-Est, définies par leur céramique ou leurs tombes ; les peuples correspondants sont mal connus.",
+     "ppl": true,
+     "hl": false,
+     "col": "#86705a",
+     "a": 257366
+    }
+   ]
+  },
+  {
+   "d": "De 376 à 568 apr. J.-C. (selon les découpages)",
+   "t": "Migrations des IVe–VIe siècles",
+   "x": "L'historiographie fait commencer la période vers 375 apr. J.-C. (parfois vers 300) et la termine en 568. Les peuples cités comprennent Huns, Goths, Vandales, Francs, Lombards et Angles-Saxons. En 376, des Goths, déplacés par les Huns, traversent le Danube et demandent à s'établir dans l'Empire romain d'Orient ; la révolte éclate après des abus de commandants romains. Le 9 août 378, près d'Andrinople (Edirne), les Goths remportent une victoire, et l'empereur Valens est tué. Les Wisigoths prennent Rome en 410. En 476, la confédération d'Odoacre dépose Romulus Augustule, date souvent retenue pour la chute de l'Empire d'Occident, sans être la seule. Des désaccords subsistent sur les causes, sur les termes (« migrations » ou « invasions ») et sur les chiffres, estimés entre 500 000 et plus d'un million de personnes.",
+   "snap": "400",
+   "blank": false,
+   "ar": [
+    [
+     "mig",
+     [
+      [
+       27.26056,
+       44.11722
+      ],
+      [
+       27,
+       43
+      ],
+      [
+       26.55556,
+       41.67694
+      ]
+     ]
+    ],
+    [
+     "mig",
+     [
+      [
+       26.55556,
+       41.67694
+      ],
+      [
+       22,
+       41.5
+      ],
+      [
+       17,
+       42.5
+      ],
+      [
+       12.48278,
+       41.89333
+      ]
+     ]
+    ]
+   ],
+   "pins": [
+    [
+     "Danube inférieur (repère : Silistra)",
+     27.26056,
+     44.11722
+    ],
+    [
+     "Andrinople (Edirne), 378",
+     26.55556,
+     41.67694
+    ],
+    [
+     "Rome, 410",
+     12.48278,
+     41.89333
+    ]
+   ],
+   "hl": [
+    "Western Roman Empire",
+    "Eastern Roman Empire",
+    "Hunnic Empire",
+    "Visigoths",
+    "Ostrogoths",
+    "Franks"
+   ],
+   "src": [
+    "e:Migration Period",
+    "e:Battle of Adrianople",
+    "e:Silistra"
+   ],
+   "k": null,
+   "ents": [
+    {
+     "raw": "Dumonii",
+     "nom": "Dumnonii",
+     "desc": "Dumnonée : territoire et royaume brittonique du sud-ouest de la Grande-Bretagne (Cornouailles, Devon).",
+     "ppl": false,
+     "hl": false,
+     "col": "#b36a6a",
+     "a": 10197
+    },
+    {
+     "raw": "Visigoths",
+     "nom": "Wisigoths",
+     "desc": "Wisigoths : peuple goth qui franchit le Danube en 376, prend Rome en 410 et s'installe en Gaule puis en Hispanie.",
+     "ppl": true,
+     "hl": true,
+     "col": "#5f8064",
+     "a": 52956
+    },
+    {
+     "raw": "Persia",
+     "nom": "Empire sassanide",
+     "desc": "Empire sassanide (224–651) : Perse rivale de Rome puis de Byzance, conquise par les Arabes au VIIe siècle.",
+     "ppl": false,
+     "hl": false,
+     "col": "#5d7d8c",
+     "a": 305178
+    },
+    {
+     "raw": "Western Roman Empire",
+     "nom": "Empire romain d'Occident",
+     "desc": "Empire romain d'Occident : partie occidentale de l'Empire après 395 ; la déposition de son dernier empereur en 476 marque traditionnellement sa fin.",
+     "ppl": false,
+     "hl": true,
+     "col": "#8f9e5b",
+     "a": 1909731
+    },
+    {
+     "raw": "Eastern Roman Empire",
+     "nom": "Empire romain d'Orient",
+     "desc": "Empire romain d'Orient, capitale Constantinople, appelé plus tard Empire byzantin ; il dure jusqu'en 1453.",
+     "ppl": false,
+     "hl": true,
+     "col": "#9a8768",
+     "a": 885422
+    },
+    {
+     "raw": "Caucasian Alans",
+     "nom": "Alains du Caucase",
+     "desc": "Alains : peuple iranien de cavaliers des steppes et du Caucase du Nord ; une partie migre vers l'ouest au Ve siècle.",
+     "ppl": true,
+     "hl": false,
+     "col": "#ab8778",
+     "a": 268645
+    },
+    {
+     "raw": "Alamans",
+     "nom": "Alamans",
+     "desc": "Alamans : confédération germanique du Rhin supérieur, soumise par les Francs vers 500.",
+     "ppl": true,
+     "hl": false,
+     "col": "#a86e55",
+     "a": 15003
+    },
+    {
+     "raw": "Ostrogoths",
+     "nom": "Ostrogoths",
+     "desc": "Ostrogoths : peuple goth qui fonde un royaume en Italie (493–553) sous Théodoric.",
+     "ppl": true,
+     "hl": true,
+     "col": "#6c8f88",
+     "a": 44574
+    },
+    {
+     "raw": "Akatziri",
+     "nom": "Akatzires",
+     "desc": "Akatzires : peuple nomade des steppes pontiques, soumis aux Huns.",
+     "ppl": true,
+     "hl": false,
+     "col": "#ab8778",
+     "a": 15631
+    },
+    {
+     "raw": "Hunnic Empire",
+     "nom": "Empire hunnique",
+     "desc": "Empire hunnique : confédération nomade dominante en Europe centrale et orientale au Ve siècle, apogée sous Attila (mort en 453).",
+     "ppl": false,
+     "hl": true,
+     "col": "#9a8768",
+     "a": 853652
+    },
+    {
+     "raw": "Skirii",
+     "nom": "Skires",
+     "desc": "Skires : peuple germanique, allié des Huns au Ve siècle.",
+     "ppl": true,
+     "hl": false,
+     "col": "#c08d3c",
+     "a": 9699
+    },
+    {
+     "raw": "Gepids",
+     "nom": "Gépides",
+     "desc": "Gépides : peuple germanique du bassin des Carpates, vaincu par les Lombards et les Avars en 567.",
+     "ppl": true,
+     "hl": false,
+     "col": "#c3a067",
+     "a": 25145
+    },
+    {
+     "raw": "Saami",
+     "nom": "Sâmes",
+     "desc": "Sâmes : peuple autochtone du nord de la Scandinavie et de la péninsule de Kola, éleveurs de rennes, chasseurs et pêcheurs.",
+     "ppl": true,
+     "hl": false,
+     "col": "#ab8778",
+     "a": 622395
+    },
+    {
+     "raw": "Finno-Ugric taiga hunter-gatherers",
+     "nom": "Peuples finno-ougriens",
+     "desc": "Peuples finno-ougriens de la forêt boréale (Finnois, Estes, Caréliens, Vepses, Maris, Mordves…), chasseurs, pêcheurs et agriculteurs.",
+     "ppl": true,
+     "hl": false,
+     "col": "#a59a58",
+     "a": 1483443
+    },
+    {
+     "raw": "Franks",
+     "nom": "Francs",
+     "desc": "Francs : peuple germanique ; sous Clovis (vers 481–511), leur royaume s'étend sur la majeure partie de la Gaule.",
+     "ppl": true,
+     "hl": true,
+     "col": "#ad7d4c",
+     "a": 7655
+    },
+    {
+     "raw": "Burgundians",
+     "nom": "Burgondes",
+     "desc": "Burgondes : peuple germanique installé dans la vallée du Rhône, intégré au royaume franc en 534.",
+     "ppl": true,
+     "hl": false,
+     "col": "#6c8f88",
+     "a": 9385
+    },
+    {
+     "raw": "Swedes",
+     "nom": "Suédois (Svear)",
+     "desc": "Svear et Götar : peuples de la Suède actuelle, unifiés progressivement en un royaume.",
+     "ppl": true,
+     "hl": false,
+     "col": "#a86e55",
+     "a": 24528
+    },
+    {
+     "raw": "Geats",
+     "nom": "Gètes (Götar)",
+     "desc": "Götar : peuple du sud de la Suède actuelle.",
+     "ppl": true,
+     "hl": false,
+     "col": "#8a7aa0",
+     "a": 27200
+    }
+   ]
+  },
+  {
+   "d": "Vers 527 – 565 (règne de Justinien Ier)",
+   "t": "Byzance : Justinien et les reconquêtes",
+   "x": "L'Empire romain d'Orient, ou Empire byzantin, n'a pas de date de fondation qui fasse consensus : certains historiens, notamment en Grèce et dans la tradition orthodoxe, la placent au début du IVe siècle, avec la fondation de Constantinople, qui en reste la capitale jusqu'à sa prise le 29 mai 1453. Justinien Ier (527–565) reconquiert brièvement une grande partie de l'Italie et de la côte méditerranéenne occidentale : le royaume vandale d'Afrique du Nord est soumis fin 533, et le royaume ostrogoth d'Italie prend fin, pour l'essentiel, en 554.",
+   "snap": "600",
+   "blank": false,
+   "ar": [
+    [
+     "inf",
+     [
+      [
+       28.955,
+       41.01361
+      ],
+      [
+       18,
+       39
+      ],
+      [
+       10.3233,
+       36.8528
+      ]
+     ]
+    ],
+    [
+     "inf",
+     [
+      [
+       28.955,
+       41.01361
+      ],
+      [
+       20,
+       41.2
+      ],
+      [
+       12.48278,
+       41.89333
+      ]
+     ]
+    ]
+   ],
+   "pins": [
+    [
+     "Constantinople (Istanbul)",
+     28.955,
+     41.01361
+    ]
+   ],
+   "hl": [
+    "Eastern Roman Empire",
+    "Frankish Kingdom",
+    "Visigothic Kingdom",
+    "Avars",
+    "Lombard principalities"
+   ],
+   "src": [
+    "e:Byzantine Empire",
+    "e:Istanbul"
+   ],
+   "k": null,
+   "ents": [
+    {
+     "raw": "Visigothic Kingdom",
+     "nom": "Royaume wisigoth",
+     "desc": "Royaume wisigoth de Tolède : il domine la péninsule Ibérique de la fin du Ve siècle à la conquête arabe (711).",
+     "ppl": false,
+     "hl": true,
+     "col": "#6c8f88",
+     "a": 475380
+    },
+    {
+     "raw": "Broërec",
+     "nom": "Bro Waroch",
+     "desc": "Bretagne armoricaine : royaumes et comtés bretons, peuplés en partie de Bretons venus de Grande-Bretagne aux Ve–VIe siècles.",
+     "ppl": false,
+     "hl": false,
+     "col": "#5d7d8c",
+     "a": 13899
+    },
+    {
+     "raw": "Sasanian Empire",
+     "nom": "Empire sassanide",
+     "desc": "Empire sassanide (224–651) : Perse rivale de Rome puis de Byzance, conquise par les Arabes au VIIe siècle.",
+     "ppl": false,
+     "hl": false,
+     "col": "#6c8f88",
+     "a": 211466
+    },
+    {
+     "raw": "Bulgars",
+     "nom": "Bulgares",
+     "desc": "Bulgares : peuple turc des steppes ; une branche fonde en 681 un khanat sur le Danube, une autre la Bulgarie de la Volga.",
+     "ppl": true,
+     "hl": false,
+     "col": "#c3a067",
+     "a": 28702
+    },
+    {
+     "raw": "Guta",
+     "nom": "Gutes (Gotland)",
+     "desc": "Gutes : habitants de l'île de Gotland.",
+     "ppl": true,
+     "hl": false,
+     "col": "#ab8778",
+     "a": 2736
+    },
+    {
+     "raw": "Cantia",
+     "nom": "Cantia (Kent)",
+     "desc": "Kent : royaume anglo-saxon du sud-est de l'Angleterre, christianisé en 597.",
+     "ppl": false,
+     "hl": false,
+     "col": "#6b889a",
+     "a": 68076
+    },
+    {
+     "raw": "Dumnonia",
+     "nom": "Dumnonée",
+     "desc": "Dumnonée : territoire et royaume brittonique du sud-ouest de la Grande-Bretagne (Cornouailles, Devon).",
+     "ppl": false,
+     "hl": false,
+     "col": "#c08d3c",
+     "a": 10432
+    },
+    {
+     "raw": "Vasconia",
+     "nom": "Vasconie",
+     "desc": "Vasconie : territoire des Vascons (Basques), de part et d'autre des Pyrénées occidentales.",
+     "ppl": false,
+     "hl": false,
+     "col": "#c3a067",
+     "a": 14522
+    },
+    {
+     "raw": "Neustria",
+     "nom": "Neustrie",
+     "desc": "Neustrie : royaume franc de l'ouest (Paris, Soissons), rival de l'Austrasie à l'époque mérovingienne.",
+     "ppl": false,
+     "hl": false,
+     "col": "#b36a6a",
+     "a": 99177
+    },
+    {
+     "raw": "Avars",
+     "nom": "Avars",
+     "desc": "Avars : nomades venus d'Asie, maîtres du bassin des Carpates de 567 à leur défaite face à Charlemagne (791–796).",
+     "ppl": false,
+     "hl": true,
+     "col": "#9d6b45",
+     "a": 287419
+    },
+    {
+     "raw": "Frisians",
+     "nom": "Frisons",
+     "desc": "Frisons : peuple des côtes de la mer du Nord, entre Rhin et Weser.",
+     "ppl": true,
+     "hl": false,
+     "col": "#9d6b45",
+     "a": 39143
+    },
+    {
+     "raw": "Danes",
+     "nom": "Danois",
+     "desc": "Danois : peuple du Jutland et des îles danoises.",
+     "ppl": true,
+     "hl": false,
+     "col": "#ab8778",
+     "a": 14968
+    },
+    {
+     "raw": "Saxons",
+     "nom": "Saxons",
+     "desc": "Saxons : peuple germanique du nord de l'Allemagne actuelle ; une partie s'installe en Grande-Bretagne.",
+     "ppl": true,
+     "hl": false,
+     "col": "#c3a067",
+     "a": 52498
+    },
+    {
+     "raw": "Frankish Kingdom",
+     "nom": "Royaume franc",
+     "desc": "Francs : peuple germanique ; sous Clovis (vers 481–511), leur royaume s'étend sur la majeure partie de la Gaule.",
+     "ppl": false,
+     "hl": true,
+     "col": "#ad7d4c",
+     "a": 611938
+    },
+    {
+     "raw": "Slavs",
+     "nom": "Slaves",
+     "desc": "Peuples slaves : ils se répandent en Europe centrale et orientale et dans les Balkans aux VIe–VIIe siècles.",
+     "ppl": true,
+     "hl": false,
+     "col": "#9a8768",
+     "a": 32111
+    },
+    {
+     "raw": "Saami",
+     "nom": "Sâmes",
+     "desc": "Sâmes : peuple autochtone du nord de la Scandinavie et de la péninsule de Kola, éleveurs de rennes, chasseurs et pêcheurs.",
+     "ppl": true,
+     "hl": false,
+     "col": "#ab8778",
+     "a": 622285
+    },
+    {
+     "raw": "Finno-Ugric taiga hunter-gatherers",
+     "nom": "Peuples finno-ougriens",
+     "desc": "Peuples finno-ougriens de la forêt boréale (Finnois, Estes, Caréliens, Vepses, Maris, Mordves…), chasseurs, pêcheurs et agriculteurs.",
+     "ppl": true,
+     "hl": false,
+     "col": "#a59a58",
+     "a": 1483413
+    },
+    {
+     "raw": "Swedes",
+     "nom": "Suédois (Svear)",
+     "desc": "Svear et Götar : peuples de la Suède actuelle, unifiés progressivement en un royaume.",
+     "ppl": true,
+     "hl": false,
+     "col": "#a86e55",
+     "a": 24634
+    },
+    {
+     "raw": "Ostrogoths",
+     "nom": "Ostrogoths",
+     "desc": "Ostrogoths : peuple goth qui fonde un royaume en Italie (493–553) sous Théodoric.",
+     "ppl": true,
+     "hl": false,
+     "col": "#6c8f88",
+     "a": 28385
+    },
+    {
+     "raw": "Ostrogoths",
+     "nom": "Ostrogoths",
+     "desc": "Ostrogoths : peuple goth qui fonde un royaume en Italie (493–553) sous Théodoric.",
+     "ppl": true,
+     "hl": false,
+     "col": "#6c8f88",
+     "a": 2898
+    },
+    {
+     "raw": "Eastern Roman Empire",
+     "nom": "Empire romain d'Orient",
+     "desc": "Empire romain d'Orient, capitale Constantinople, appelé plus tard Empire byzantin ; il dure jusqu'en 1453.",
+     "ppl": false,
+     "hl": true,
+     "col": "#9a8768",
+     "a": 1491149
+    }
+   ]
+  },
+  {
+   "d": "711 – 781",
+   "t": "Expansion arabe et Al-Andalus",
+   "x": "Tariq ibn Ziyad franchit le détroit de Gibraltar en 711. En juillet 711, à la bataille du Guadalete, l'armée du roi wisigoth Rodrigue est mise en déroute. Abd al-Aziz est nommé gouverneur en 715, avec Séville pour capitale. Narbonne tombe vers 720. Cordoue devient capitale d'un émirat en 756 ; Abd al-Rahman Ier passe son règne à réprimer les révoltes pour imposer son autorité sur al-Andalus. La domination musulmane prend fin avec la chute de Grenade en 1492.",
+   "snap": "800",
+   "blank": false,
+   "ar": [
+    [
+     "mig",
+     [
+      [
+       -5.80389,
+       35.77667
+      ],
+      [
+       -5.343111,
+       36.124472
+      ]
+     ]
+    ],
+    [
+     "mig",
+     [
+      [
+       -5.343111,
+       36.124472
+      ],
+      [
+       -3.5,
+       38.5
+      ],
+      [
+       -1.5,
+       41
+      ],
+      [
+       1.5,
+       42.5
+      ],
+      [
+       3.0042,
+       43.1836
+      ]
+     ]
+    ]
+   ],
+   "pins": [
+    [
+     "Rocher de Gibraltar",
+     -5.343111,
+     36.124472
+    ],
+    [
+     "Cordoue (émirat, 756)",
+     -4.78,
+     37.89
+    ],
+    [
+     "Narbonne",
+     3.0042,
+     43.1836
+    ],
+    [
+     "Séville",
+     -5.995,
+     37.389
+    ],
+    [
+     "Grenade",
+     -3.6,
+     37.175
+    ]
+   ],
+   "hl": [
+    "Emirate of Córdoba",
+    "Asturias",
+    "Abbasid Caliphate"
+   ],
+   "src": [
+    "e:Umayyad conquest of Hispania",
+    "e:Córdoba, Spain",
+    "e:Rock of Gibraltar",
+    "e:Narbonne"
+   ],
+   "k": null,
+   "ents": [
+    {
+     "raw": "Cyprus",
+     "nom": "Chypre",
+     "desc": "Chypre : île byzantine, disputée avec le califat aux VIIe–Xe siècles.",
+     "ppl": false,
+     "hl": false,
+     "col": "#5d7d8c",
+     "a": 7652
+    },
+    {
+     "raw": "Wessex",
+     "nom": "Wessex",
+     "desc": "Royaume anglo-saxon d'Angleterre ; le Wessex d'Alfred le Grand et de ses successeurs unifie l'Angleterre au Xe siècle.",
+     "ppl": false,
+     "hl": false,
+     "col": "#b36a6a",
+     "a": 11472
+    },
+    {
+     "raw": "Asturias",
+     "nom": "Asturies",
+     "desc": "Royaume des Asturies : royaume chrétien du nord de l'Espagne, point de départ de l'expansion des royaumes chrétiens vers le sud ; il devient le royaume de León au Xe siècle.",
+     "ppl": false,
+     "hl": true,
+     "col": "#86705a",
+     "a": 71923
+    },
+    {
+     "raw": "Lombard duchies",
+     "nom": "Duchés lombards",
+     "desc": "Lombards : peuple germanique entré en Italie en 568 ; royaume au nord (conquis par Charlemagne en 774) et duchés de Spolète et de Bénévent au sud.",
+     "ppl": false,
+     "hl": false,
+     "col": "#6c8f88",
+     "a": 46313
+    },
+    {
+     "raw": "Emirate of Córdoba",
+     "nom": "Émirat de Cordoue",
+     "desc": "Émirat de Cordoue (756–929) : al-Andalus sous la dynastie omeyyade, indépendant de Bagdad.",
+     "ppl": false,
+     "hl": true,
+     "col": "#5d7d8c",
+     "a": 482932
+    },
+    {
+     "raw": "Welsh",
+     "nom": "Gallois",
+     "desc": "Gallois : royaumes brittoniques du pays de Galles.",
+     "ppl": true,
+     "hl": false,
+     "col": "#9a8768",
+     "a": 19941
+    },
+    {
+     "raw": "Abbasid Caliphate",
+     "nom": "Califat abbasside",
+     "desc": "Califat abbasside (750–1258), capitale Bagdad.",
+     "ppl": false,
+     "hl": true,
+     "col": "#8f9e5b",
+     "a": 327673
+    },
+    {
+     "raw": "Bulgars",
+     "nom": "Bulgares",
+     "desc": "Bulgares : peuple turc des steppes ; une branche fonde en 681 un khanat sur le Danube, une autre la Bulgarie de la Volga.",
+     "ppl": true,
+     "hl": false,
+     "col": "#c3a067",
+     "a": 127950
+    },
+    {
+     "raw": "Northumbria",
+     "nom": "Northumbrie",
+     "desc": "Royaume anglo-saxon d'Angleterre ; le Wessex d'Alfred le Grand et de ses successeurs unifie l'Angleterre au Xe siècle.",
+     "ppl": false,
+     "hl": false,
+     "col": "#a59a58",
+     "a": 10962
+    },
+    {
+     "raw": "Kent",
+     "nom": "Kent",
+     "desc": "Kent : royaume anglo-saxon du sud-est de l'Angleterre, christianisé en 597.",
+     "ppl": false,
+     "hl": false,
+     "col": "#5f8064",
+     "a": 3546
+    },
+    {
+     "raw": "Essex",
+     "nom": "Essex",
+     "desc": "Royaume anglo-saxon d'Angleterre ; le Wessex d'Alfred le Grand et de ses successeurs unifie l'Angleterre au Xe siècle.",
+     "ppl": false,
+     "hl": false,
+     "col": "#6b889a",
+     "a": 6883
+    },
+    {
+     "raw": "Mercia",
+     "nom": "Mercie",
+     "desc": "Royaume anglo-saxon d'Angleterre ; le Wessex d'Alfred le Grand et de ses successeurs unifie l'Angleterre au Xe siècle.",
+     "ppl": false,
+     "hl": false,
+     "col": "#9a8768",
+     "a": 77437
+    },
+    {
+     "raw": "Magyars",
+     "nom": "Magyars",
+     "desc": "Magyars (Hongrois) : peuple ougrien qui s'installe dans le bassin des Carpates vers 895 ; royaume de Hongrie à partir de 1000–1001.",
+     "ppl": true,
+     "hl": false,
+     "col": "#c3a067",
+     "a": 210487
+    },
+    {
+     "raw": "Swedes and Goths",
+     "nom": "Svear et Götar",
+     "desc": "Svear et Götar : peuples de la Suède actuelle, unifiés progressivement en un royaume.",
+     "ppl": true,
+     "hl": false,
+     "col": "#a59a58",
+     "a": 95251
+    },
+    {
+     "raw": "Danes",
+     "nom": "Danois",
+     "desc": "Danois : peuple du Jutland et des îles danoises.",
+     "ppl": true,
+     "hl": false,
+     "col": "#ab8778",
+     "a": 95763
+    },
+    {
+     "raw": "Celtic kingdoms",
+     "nom": "Irlande",
+     "desc": "Royaumes gaéliques d'Irlande, christianisés au Ve siècle.",
+     "ppl": false,
+     "hl": false,
+     "col": "#5f8064",
+     "a": 27260
+    },
+    {
+     "raw": "Picts",
+     "nom": "Pictes",
+     "desc": "Pictes : peuple du nord de l'Écosse actuelle, fondu avec les Scots dans le royaume d'Alba au IXe siècle.",
+     "ppl": true,
+     "hl": false,
+     "col": "#9a8768",
+     "a": 30049
+    },
+    {
+     "raw": "Scots",
+     "nom": "Scots",
+     "desc": "Scots : peuple de langue gaélique ; le royaume d'Alba devient l'Écosse.",
+     "ppl": true,
+     "hl": false,
+     "col": "#8a7aa0",
+     "a": 11846
+    },
+    {
+     "raw": "Irlanda",
+     "nom": "Irlande",
+     "desc": "Royaumes gaéliques d'Irlande, christianisés au Ve siècle.",
+     "ppl": false,
+     "hl": false,
+     "col": "#ad7d4c",
+     "a": 79936
+    },
+    {
+     "raw": "Baltic tribes",
+     "nom": "Peuples baltes",
+     "desc": "Peuples baltes (Prussiens, Coures, Lituaniens, Lettons…), restés païens jusqu'aux XIIIe–XIVe siècles.",
+     "ppl": true,
+     "hl": false,
+     "col": "#5f8064",
+     "a": 143968
+    },
+    {
+     "raw": "Avars",
+     "nom": "Avars",
+     "desc": "Avars : nomades venus d'Asie, maîtres du bassin des Carpates de 567 à leur défaite face à Charlemagne (791–796).",
+     "ppl": false,
+     "hl": false,
+     "col": "#9d6b45",
+     "a": 618691
+    },
+    {
+     "raw": "Khazars",
+     "nom": "Khazars",
+     "desc": "Khaganat khazar : État turc des steppes entre Volga et Caucase (VIIe–Xe s.), dont une partie de l'élite adopte le judaïsme.",
+     "ppl": false,
+     "hl": false,
+     "col": "#5f8064",
+     "a": 1328899
+    },
+    {
+     "raw": "Northmen",
+     "nom": "Scandinaves",
+     "desc": "Peuples scandinaves de l'âge du fer puis de l'époque viking.",
+     "ppl": true,
+     "hl": false,
+     "col": "#ab8778",
+     "a": 91996
+    },
+    {
+     "raw": "Czechs",
+     "nom": "Tchèques",
+     "desc": "Tchèques : peuple slave de Bohême ; duché des Přemyslides.",
+     "ppl": true,
+     "hl": false,
+     "col": "#8a7aa0",
+     "a": 48213
+    },
+    {
+     "raw": "Carolingian Empire",
+     "nom": "Royaume franc",
+     "desc": "Royaume des Francs, gouverné par les Carolingiens à partir de 751.",
+     "ppl": false,
+     "hl": false,
+     "col": "#a59a58",
+     "a": 1158933
+    },
+    {
+     "raw": "Byzantine Empire",
+     "nom": "Empire byzantin",
+     "desc": "Empire byzantin : l'Empire romain d'Orient, de langue grecque et de religion chrétienne orthodoxe, capitale Constantinople.",
+     "ppl": false,
+     "hl": false,
+     "col": "#8a7aa0",
+     "a": 804070
+    },
+    {
+     "raw": "Britany",
+     "nom": "Bretagne",
+     "desc": "Bretagne armoricaine : royaumes et comtés bretons, peuplés en partie de Bretons venus de Grande-Bretagne aux Ve–VIe siècles.",
+     "ppl": false,
+     "hl": false,
+     "col": "#8f9e5b",
+     "a": 21295
+    },
+    {
+     "raw": "Sámi",
+     "nom": "Sâmes",
+     "desc": "Sâmes : peuple autochtone du nord de la Scandinavie et de la péninsule de Kola, éleveurs de rennes, chasseurs et pêcheurs.",
+     "ppl": true,
+     "hl": false,
+     "col": "#7e9472",
+     "a": 629403
+    },
+    {
+     "raw": "Slavonic tribes",
+     "nom": "Peuples slaves",
+     "desc": "Peuples slaves : ils se répandent en Europe centrale et orientale et dans les Balkans aux VIe–VIIe siècles.",
+     "ppl": true,
+     "hl": false,
+     "col": "#6b889a",
+     "a": 2073301
+    },
+    {
+     "raw": "Volga Bulgars",
+     "nom": "Bulgares de la Volga",
+     "desc": "Bulgarie de la Volga : État des Bulgares sur la moyenne Volga, convertis à l'islam en 922 ; carrefour commercial.",
+     "ppl": false,
+     "hl": false,
+     "col": "#8f9e5b",
+     "a": 253273
+    },
+    {
+     "raw": "Bashkirs",
+     "nom": "Bachkirs",
+     "desc": "Bachkirs : peuple turc du sud de l'Oural.",
+     "ppl": true,
+     "hl": false,
+     "col": "#9a8768",
+     "a": 87855
+    },
+    {
+     "raw": "Mordvinians",
+     "nom": "Mordves",
+     "desc": "Peuples finno-ougriens de la forêt boréale (Finnois, Estes, Caréliens, Vepses, Maris, Mordves…), chasseurs, pêcheurs et agriculteurs.",
+     "ppl": true,
+     "hl": false,
+     "col": "#86705a",
+     "a": 153021
+    },
+    {
+     "raw": "Ests",
+     "nom": "Estes",
+     "desc": "Peuples finno-ougriens de la forêt boréale (Finnois, Estes, Caréliens, Vepses, Maris, Mordves…), chasseurs, pêcheurs et agriculteurs.",
+     "ppl": true,
+     "hl": false,
+     "col": "#b36a6a",
+     "a": 46168
+    },
+    {
+     "raw": "Finns",
+     "nom": "Finnois",
+     "desc": "Peuples finno-ougriens de la forêt boréale (Finnois, Estes, Caréliens, Vepses, Maris, Mordves…), chasseurs, pêcheurs et agriculteurs.",
+     "ppl": true,
+     "hl": false,
+     "col": "#b78a5b",
+     "a": 218334
+    },
+    {
+     "raw": "Mari",
+     "nom": "Maris",
+     "desc": "Peuples finno-ougriens de la forêt boréale (Finnois, Estes, Caréliens, Vepses, Maris, Mordves…), chasseurs, pêcheurs et agriculteurs.",
+     "ppl": true,
+     "hl": false,
+     "col": "#a86e55",
+     "a": 55550
+    },
+    {
+     "raw": "Permians",
+     "nom": "Permiens",
+     "desc": "Peuples finno-ougriens de la forêt boréale (Finnois, Estes, Caréliens, Vepses, Maris, Mordves…), chasseurs, pêcheurs et agriculteurs.",
+     "ppl": true,
+     "hl": false,
+     "col": "#a86e55",
+     "a": 988936
+    },
+    {
+     "raw": "Finno-Ugric taiga hunter-gatherers",
+     "nom": "Peuples finno-ougriens",
+     "desc": "Peuples finno-ougriens de la forêt boréale (Finnois, Estes, Caréliens, Vepses, Maris, Mordves…), chasseurs, pêcheurs et agriculteurs.",
+     "ppl": true,
+     "hl": false,
+     "col": "#a59a58",
+     "a": 67581
+    },
+    {
+     "raw": "Karelians",
+     "nom": "Caréliens",
+     "desc": "Peuples finno-ougriens de la forêt boréale (Finnois, Estes, Caréliens, Vepses, Maris, Mordves…), chasseurs, pêcheurs et agriculteurs.",
+     "ppl": true,
+     "hl": false,
+     "col": "#6c8f88",
+     "a": 123324
+    },
+    {
+     "raw": "Veps",
+     "nom": "Vepses",
+     "desc": "Peuples finno-ougriens de la forêt boréale (Finnois, Estes, Caréliens, Vepses, Maris, Mordves…), chasseurs, pêcheurs et agriculteurs.",
+     "ppl": true,
+     "hl": false,
+     "col": "#5f8064",
+     "a": 152478
+    },
+    {
+     "raw": "Northmen",
+     "nom": "Scandinaves",
+     "desc": "Peuples scandinaves de l'âge du fer puis de l'époque viking.",
+     "ppl": true,
+     "hl": false,
+     "col": "#ab8778",
+     "a": 211783
+    },
+    {
+     "raw": "Carolingian Empire",
+     "nom": "Royaume franc",
+     "desc": "Royaume des Francs, gouverné par les Carolingiens à partir de 751.",
+     "ppl": false,
+     "hl": false,
+     "col": "#a59a58",
+     "a": 21979
+    },
+    {
+     "raw": "Papal States",
+     "nom": "États pontificaux",
+     "desc": "États pontificaux : territoires d'Italie centrale gouvernés par le pape, constitués avec l'appui des rois francs (756).",
+     "ppl": false,
+     "hl": false,
+     "col": "#7e9472",
+     "a": 28239
+    }
+   ]
+  },
+  {
+   "d": "751 – 843",
+   "t": "Francs et Carolingiens : Charlemagne",
+   "x": "La dynastie carolingienne règne sur les Francs depuis 751 : Pépin III est élu roi avec l'accord du pape Zacharie. Charlemagne est couronné empereur le 25 décembre 800 par le pape Léon III. L'empire couvre environ 1,1 à 1,2 million de km². Aix-la-Chapelle, sa résidence principale à partir des années 790, n'est pas une capitale permanente. Le traité de Verdun partage l'empire en trois royaumes en 843.",
+   "snap": "800",
+   "blank": false,
+   "ar": [],
+   "pins": [
+    [
+     "Aix-la-Chapelle (Aachen)",
+     6.08361,
+     50.77556
+    ],
+    [
+     "Verdun",
+     5.3876,
+     49.162
+    ]
+   ],
+   "hl": [
+    "Carolingian Empire",
+    "Papal States",
+    "Byzantine Empire"
+   ],
+   "src": [
+    "e:Carolingian Empire",
+    "e:Aachen",
+    "e:Verdun"
+   ],
+   "k": null,
+   "ents": [
+    {
+     "raw": "Cyprus",
+     "nom": "Chypre",
+     "desc": "Chypre : île byzantine, disputée avec le califat aux VIIe–Xe siècles.",
+     "ppl": false,
+     "hl": false,
+     "col": "#5d7d8c",
+     "a": 7652
+    },
+    {
+     "raw": "Wessex",
+     "nom": "Wessex",
+     "desc": "Royaume anglo-saxon d'Angleterre ; le Wessex d'Alfred le Grand et de ses successeurs unifie l'Angleterre au Xe siècle.",
+     "ppl": false,
+     "hl": false,
+     "col": "#b36a6a",
+     "a": 11472
+    },
+    {
+     "raw": "Asturias",
+     "nom": "Asturies",
+     "desc": "Royaume des Asturies : royaume chrétien du nord de l'Espagne, point de départ de l'expansion des royaumes chrétiens vers le sud ; il devient le royaume de León au Xe siècle.",
+     "ppl": false,
+     "hl": false,
+     "col": "#86705a",
+     "a": 71923
+    },
+    {
+     "raw": "Lombard duchies",
+     "nom": "Duchés lombards",
+     "desc": "Lombards : peuple germanique entré en Italie en 568 ; royaume au nord (conquis par Charlemagne en 774) et duchés de Spolète et de Bénévent au sud.",
+     "ppl": false,
+     "hl": false,
+     "col": "#6c8f88",
+     "a": 46313
+    },
+    {
+     "raw": "Emirate of Córdoba",
+     "nom": "Émirat de Cordoue",
+     "desc": "Émirat de Cordoue (756–929) : al-Andalus sous la dynastie omeyyade, indépendant de Bagdad.",
+     "ppl": false,
+     "hl": false,
+     "col": "#5d7d8c",
+     "a": 482932
+    },
+    {
+     "raw": "Welsh",
+     "nom": "Gallois",
+     "desc": "Gallois : royaumes brittoniques du pays de Galles.",
+     "ppl": true,
+     "hl": false,
+     "col": "#9a8768",
+     "a": 19941
+    },
+    {
+     "raw": "Abbasid Caliphate",
+     "nom": "Califat abbasside",
+     "desc": "Califat abbasside (750–1258), capitale Bagdad.",
+     "ppl": false,
+     "hl": false,
+     "col": "#8f9e5b",
+     "a": 327673
+    },
+    {
+     "raw": "Bulgars",
+     "nom": "Bulgares",
+     "desc": "Bulgares : peuple turc des steppes ; une branche fonde en 681 un khanat sur le Danube, une autre la Bulgarie de la Volga.",
+     "ppl": true,
+     "hl": false,
+     "col": "#c3a067",
+     "a": 127950
+    },
+    {
+     "raw": "Northumbria",
+     "nom": "Northumbrie",
+     "desc": "Royaume anglo-saxon d'Angleterre ; le Wessex d'Alfred le Grand et de ses successeurs unifie l'Angleterre au Xe siècle.",
+     "ppl": false,
+     "hl": false,
+     "col": "#a59a58",
+     "a": 10962
+    },
+    {
+     "raw": "Kent",
+     "nom": "Kent",
+     "desc": "Kent : royaume anglo-saxon du sud-est de l'Angleterre, christianisé en 597.",
+     "ppl": false,
+     "hl": false,
+     "col": "#5f8064",
+     "a": 3546
+    },
+    {
+     "raw": "Essex",
+     "nom": "Essex",
+     "desc": "Royaume anglo-saxon d'Angleterre ; le Wessex d'Alfred le Grand et de ses successeurs unifie l'Angleterre au Xe siècle.",
+     "ppl": false,
+     "hl": false,
+     "col": "#6b889a",
+     "a": 6883
+    },
+    {
+     "raw": "Mercia",
+     "nom": "Mercie",
+     "desc": "Royaume anglo-saxon d'Angleterre ; le Wessex d'Alfred le Grand et de ses successeurs unifie l'Angleterre au Xe siècle.",
+     "ppl": false,
+     "hl": false,
+     "col": "#9a8768",
+     "a": 77437
+    },
+    {
+     "raw": "Magyars",
+     "nom": "Magyars",
+     "desc": "Magyars (Hongrois) : peuple ougrien qui s'installe dans le bassin des Carpates vers 895 ; royaume de Hongrie à partir de 1000–1001.",
+     "ppl": true,
+     "hl": false,
+     "col": "#c3a067",
+     "a": 210487
+    },
+    {
+     "raw": "Swedes and Goths",
+     "nom": "Svear et Götar",
+     "desc": "Svear et Götar : peuples de la Suède actuelle, unifiés progressivement en un royaume.",
+     "ppl": true,
+     "hl": false,
+     "col": "#a59a58",
+     "a": 95251
+    },
+    {
+     "raw": "Danes",
+     "nom": "Danois",
+     "desc": "Danois : peuple du Jutland et des îles danoises.",
+     "ppl": true,
+     "hl": false,
+     "col": "#ab8778",
+     "a": 95763
+    },
+    {
+     "raw": "Celtic kingdoms",
+     "nom": "Irlande",
+     "desc": "Royaumes gaéliques d'Irlande, christianisés au Ve siècle.",
+     "ppl": false,
+     "hl": false,
+     "col": "#5f8064",
+     "a": 27260
+    },
+    {
+     "raw": "Picts",
+     "nom": "Pictes",
+     "desc": "Pictes : peuple du nord de l'Écosse actuelle, fondu avec les Scots dans le royaume d'Alba au IXe siècle.",
+     "ppl": true,
+     "hl": false,
+     "col": "#9a8768",
+     "a": 30049
+    },
+    {
+     "raw": "Scots",
+     "nom": "Scots",
+     "desc": "Scots : peuple de langue gaélique ; le royaume d'Alba devient l'Écosse.",
+     "ppl": true,
+     "hl": false,
+     "col": "#8a7aa0",
+     "a": 11846
+    },
+    {
+     "raw": "Irlanda",
+     "nom": "Irlande",
+     "desc": "Royaumes gaéliques d'Irlande, christianisés au Ve siècle.",
+     "ppl": false,
+     "hl": false,
+     "col": "#ad7d4c",
+     "a": 79936
+    },
+    {
+     "raw": "Baltic tribes",
+     "nom": "Peuples baltes",
+     "desc": "Peuples baltes (Prussiens, Coures, Lituaniens, Lettons…), restés païens jusqu'aux XIIIe–XIVe siècles.",
+     "ppl": true,
+     "hl": false,
+     "col": "#5f8064",
+     "a": 143968
+    },
+    {
+     "raw": "Avars",
+     "nom": "Avars",
+     "desc": "Avars : nomades venus d'Asie, maîtres du bassin des Carpates de 567 à leur défaite face à Charlemagne (791–796).",
+     "ppl": false,
+     "hl": false,
+     "col": "#9d6b45",
+     "a": 618691
+    },
+    {
+     "raw": "Khazars",
+     "nom": "Khazars",
+     "desc": "Khaganat khazar : État turc des steppes entre Volga et Caucase (VIIe–Xe s.), dont une partie de l'élite adopte le judaïsme.",
+     "ppl": false,
+     "hl": false,
+     "col": "#5f8064",
+     "a": 1328899
+    },
+    {
+     "raw": "Northmen",
+     "nom": "Scandinaves",
+     "desc": "Peuples scandinaves de l'âge du fer puis de l'époque viking.",
+     "ppl": true,
+     "hl": false,
+     "col": "#ab8778",
+     "a": 91996
+    },
+    {
+     "raw": "Czechs",
+     "nom": "Tchèques",
+     "desc": "Tchèques : peuple slave de Bohême ; duché des Přemyslides.",
+     "ppl": true,
+     "hl": false,
+     "col": "#8a7aa0",
+     "a": 48213
+    },
+    {
+     "raw": "Carolingian Empire",
+     "nom": "Empire carolingien",
+     "desc": "Empire carolingien : Charlemagne, roi des Francs, est couronné empereur à Rome en 800 ; l'empire est partagé en 843 (traité de Verdun).",
+     "ppl": false,
+     "hl": true,
+     "col": "#a59a58",
+     "a": 1158933
+    },
+    {
+     "raw": "Byzantine Empire",
+     "nom": "Empire byzantin",
+     "desc": "Empire byzantin : l'Empire romain d'Orient, de langue grecque et de religion chrétienne orthodoxe, capitale Constantinople.",
+     "ppl": false,
+     "hl": true,
+     "col": "#8a7aa0",
+     "a": 804070
+    },
+    {
+     "raw": "Britany",
+     "nom": "Bretagne",
+     "desc": "Bretagne armoricaine : royaumes et comtés bretons, peuplés en partie de Bretons venus de Grande-Bretagne aux Ve–VIe siècles.",
+     "ppl": false,
+     "hl": false,
+     "col": "#8f9e5b",
+     "a": 21295
+    },
+    {
+     "raw": "Sámi",
+     "nom": "Sâmes",
+     "desc": "Sâmes : peuple autochtone du nord de la Scandinavie et de la péninsule de Kola, éleveurs de rennes, chasseurs et pêcheurs.",
+     "ppl": true,
+     "hl": false,
+     "col": "#7e9472",
+     "a": 629403
+    },
+    {
+     "raw": "Rus' Khaganate",
+     "nom": "Khaganat de la Rus'",
+     "desc": "Khaganat de la Rus' : première organisation politique des Rus' (IXe s.), connue par quelques sources ; sa localisation est discutée.",
+     "ppl": false,
+     "hl": false,
+     "col": "#ad7d4c",
+     "a": 121846
+    },
+    {
+     "raw": "Slavonic tribes",
+     "nom": "Peuples slaves",
+     "desc": "Peuples slaves : ils se répandent en Europe centrale et orientale et dans les Balkans aux VIe–VIIe siècles.",
+     "ppl": true,
+     "hl": false,
+     "col": "#6b889a",
+     "a": 2073301
+    },
+    {
+     "raw": "Volga Bulgars",
+     "nom": "Bulgares de la Volga",
+     "desc": "Bulgarie de la Volga : État des Bulgares sur la moyenne Volga, convertis à l'islam en 922 ; carrefour commercial.",
+     "ppl": false,
+     "hl": false,
+     "col": "#8f9e5b",
+     "a": 253273
+    },
+    {
+     "raw": "Bashkirs",
+     "nom": "Bachkirs",
+     "desc": "Bachkirs : peuple turc du sud de l'Oural.",
+     "ppl": true,
+     "hl": false,
+     "col": "#9a8768",
+     "a": 87855
+    },
+    {
+     "raw": "Mordvinians",
+     "nom": "Mordves",
+     "desc": "Peuples finno-ougriens de la forêt boréale (Finnois, Estes, Caréliens, Vepses, Maris, Mordves…), chasseurs, pêcheurs et agriculteurs.",
+     "ppl": true,
+     "hl": false,
+     "col": "#86705a",
+     "a": 153021
+    },
+    {
+     "raw": "Ests",
+     "nom": "Estes",
+     "desc": "Peuples finno-ougriens de la forêt boréale (Finnois, Estes, Caréliens, Vepses, Maris, Mordves…), chasseurs, pêcheurs et agriculteurs.",
+     "ppl": true,
+     "hl": false,
+     "col": "#b36a6a",
+     "a": 46168
+    },
+    {
+     "raw": "Finns",
+     "nom": "Finnois",
+     "desc": "Peuples finno-ougriens de la forêt boréale (Finnois, Estes, Caréliens, Vepses, Maris, Mordves…), chasseurs, pêcheurs et agriculteurs.",
+     "ppl": true,
+     "hl": false,
+     "col": "#b78a5b",
+     "a": 218334
+    },
+    {
+     "raw": "Mari",
+     "nom": "Maris",
+     "desc": "Peuples finno-ougriens de la forêt boréale (Finnois, Estes, Caréliens, Vepses, Maris, Mordves…), chasseurs, pêcheurs et agriculteurs.",
+     "ppl": true,
+     "hl": false,
+     "col": "#a86e55",
+     "a": 55550
+    },
+    {
+     "raw": "Permians",
+     "nom": "Permiens",
+     "desc": "Peuples finno-ougriens de la forêt boréale (Finnois, Estes, Caréliens, Vepses, Maris, Mordves…), chasseurs, pêcheurs et agriculteurs.",
+     "ppl": true,
+     "hl": false,
+     "col": "#a86e55",
+     "a": 988936
+    },
+    {
+     "raw": "Finno-Ugric taiga hunter-gatherers",
+     "nom": "Peuples finno-ougriens",
+     "desc": "Peuples finno-ougriens de la forêt boréale (Finnois, Estes, Caréliens, Vepses, Maris, Mordves…), chasseurs, pêcheurs et agriculteurs.",
+     "ppl": true,
+     "hl": false,
+     "col": "#a59a58",
+     "a": 67581
+    },
+    {
+     "raw": "Karelians",
+     "nom": "Caréliens",
+     "desc": "Peuples finno-ougriens de la forêt boréale (Finnois, Estes, Caréliens, Vepses, Maris, Mordves…), chasseurs, pêcheurs et agriculteurs.",
+     "ppl": true,
+     "hl": false,
+     "col": "#6c8f88",
+     "a": 123324
+    },
+    {
+     "raw": "Veps",
+     "nom": "Vepses",
+     "desc": "Peuples finno-ougriens de la forêt boréale (Finnois, Estes, Caréliens, Vepses, Maris, Mordves…), chasseurs, pêcheurs et agriculteurs.",
+     "ppl": true,
+     "hl": false,
+     "col": "#5f8064",
+     "a": 152478
+    },
+    {
+     "raw": "Northmen",
+     "nom": "Scandinaves",
+     "desc": "Peuples scandinaves de l'âge du fer puis de l'époque viking.",
+     "ppl": true,
+     "hl": false,
+     "col": "#ab8778",
+     "a": 211783
+    },
+    {
+     "raw": "Carolingian Empire",
+     "nom": "Empire carolingien",
+     "desc": "Empire carolingien : Charlemagne, roi des Francs, est couronné empereur à Rome en 800 ; l'empire est partagé en 843 (traité de Verdun).",
+     "ppl": false,
+     "hl": true,
+     "col": "#a59a58",
+     "a": 21979
+    },
+    {
+     "raw": "Papal States",
+     "nom": "États pontificaux",
+     "desc": "États pontificaux : territoires d'Italie centrale gouvernés par le pape, constitués avec l'appui des rois francs (756).",
+     "ppl": false,
+     "hl": true,
+     "col": "#7e9472",
+     "a": 28239
+    }
+   ]
+  },
+  {
+   "d": "Vers 793 – 1050 (selon les découpages)",
+   "t": "Les Vikings : raids, colonies et Rus'",
+   "x": "La période est datée d'environ 800 à 1050 ; son début est fixé au raid du 8 juin 793 sur Lindisfarne. La conquête scandinave de la région de Normandie est datée de 911 ; les Normands atteignent Rouen en 841, et la ville est capitale du duché à partir de 912. La colonisation de l'Islande commence vers 870 (874 pour l'installation d'Ingólfr Arnarson), par des Norvégiens en majorité, d'après les sagas. Au Nord-Est, Rurik règne à Novgorod dès 859 selon certaines sources, tandis que la chronique primitive place l'appel des Varègues en 860-862. Oleg prend Kiev en 882, selon la chronique primitive.",
+   "snap": "900",
+   "blank": false,
+   "ar": [
+    [
+     "mig",
+     [
+      [
+       5.33,
+       60.38944
+      ],
+      [
+       -8,
+       62.8
+      ],
+      [
+       -21,
+       64.1
+      ]
+     ]
+    ],
+    [
+     "mig",
+     [
+      [
+       31.267,
+       58.55
+      ],
+      [
+       31,
+       54.5
+      ],
+      [
+       30.52333,
+       50.45
+      ]
+     ]
+    ]
+   ],
+   "pins": [
+    [
+     "Rouen (Normandie)",
+     1.08861,
+     49.44278
+    ],
+    [
+     "Novgorod",
+     31.267,
+     58.55
+    ],
+    [
+     "Kiev",
+     30.52333,
+     50.45
+    ],
+    [
+     "Lindisfarne",
+     -1.802,
+     55.68
+    ]
+   ],
+   "hl": [
+    "Kingdom of Norway",
+    "Danes",
+    "Swedes and Goths",
+    "Kyivan Rus"
+   ],
+   "src": [
+    "e:Viking Age",
+    "e:Rouen",
+    "e:Veliky Novgorod",
+    "e:Kyiv"
+   ],
+   "k": null,
+   "ents": [
+    {
+     "raw": "Cyprus",
+     "nom": "Chypre",
+     "desc": "Chypre : île byzantine, disputée avec le califat aux VIIe–Xe siècles.",
+     "ppl": false,
+     "hl": false,
+     "col": "#5d7d8c",
+     "a": 7652
+    },
+    {
+     "raw": "Wessex",
+     "nom": "Wessex",
+     "desc": "Royaume anglo-saxon d'Angleterre ; le Wessex d'Alfred le Grand et de ses successeurs unifie l'Angleterre au Xe siècle.",
+     "ppl": false,
+     "hl": false,
+     "col": "#b36a6a",
+     "a": 11472
+    },
+    {
+     "raw": "Asturias",
+     "nom": "Asturies",
+     "desc": "Royaume des Asturies : royaume chrétien du nord de l'Espagne, point de départ de l'expansion des royaumes chrétiens vers le sud ; il devient le royaume de León au Xe siècle.",
+     "ppl": false,
+     "hl": false,
+     "col": "#86705a",
+     "a": 71923
+    },
+    {
+     "raw": "Lombard duchies",
+     "nom": "Duchés lombards",
+     "desc": "Lombards : peuple germanique entré en Italie en 568 ; royaume au nord (conquis par Charlemagne en 774) et duchés de Spolète et de Bénévent au sud.",
+     "ppl": false,
+     "hl": false,
+     "col": "#6c8f88",
+     "a": 46313
+    },
+    {
+     "raw": "Emirate of Córdoba",
+     "nom": "Émirat de Cordoue",
+     "desc": "Émirat de Cordoue (756–929) : al-Andalus sous la dynastie omeyyade, indépendant de Bagdad.",
+     "ppl": false,
+     "hl": false,
+     "col": "#5d7d8c",
+     "a": 482932
+    },
+    {
+     "raw": "West Francia",
+     "nom": "Francie occidentale",
+     "desc": "Francie occidentale : royaume issu du partage de 843, futur royaume de France.",
+     "ppl": false,
+     "hl": false,
+     "col": "#ad7d4c",
+     "a": 396784
+    },
+    {
+     "raw": "Welsh",
+     "nom": "Gallois",
+     "desc": "Gallois : royaumes brittoniques du pays de Galles.",
+     "ppl": true,
+     "hl": false,
+     "col": "#9a8768",
+     "a": 19941
+    },
+    {
+     "raw": "Northumbria",
+     "nom": "Northumbrie",
+     "desc": "Royaume anglo-saxon d'Angleterre ; le Wessex d'Alfred le Grand et de ses successeurs unifie l'Angleterre au Xe siècle.",
+     "ppl": false,
+     "hl": false,
+     "col": "#a59a58",
+     "a": 10962
+    },
+    {
+     "raw": "Kent",
+     "nom": "Kent",
+     "desc": "Kent : royaume anglo-saxon du sud-est de l'Angleterre, christianisé en 597.",
+     "ppl": false,
+     "hl": false,
+     "col": "#5f8064",
+     "a": 3546
+    },
+    {
+     "raw": "Essex",
+     "nom": "Essex",
+     "desc": "Royaume anglo-saxon d'Angleterre ; le Wessex d'Alfred le Grand et de ses successeurs unifie l'Angleterre au Xe siècle.",
+     "ppl": false,
+     "hl": false,
+     "col": "#6b889a",
+     "a": 6883
+    },
+    {
+     "raw": "Mercia",
+     "nom": "Mercie",
+     "desc": "Royaume anglo-saxon d'Angleterre ; le Wessex d'Alfred le Grand et de ses successeurs unifie l'Angleterre au Xe siècle.",
+     "ppl": false,
+     "hl": false,
+     "col": "#9a8768",
+     "a": 77437
+    },
+    {
+     "raw": "Magyars",
+     "nom": "Magyars",
+     "desc": "Magyars (Hongrois) : peuple ougrien qui s'installe dans le bassin des Carpates vers 895 ; royaume de Hongrie à partir de 1000–1001.",
+     "ppl": true,
+     "hl": false,
+     "col": "#c3a067",
+     "a": 193658
+    },
+    {
+     "raw": "Swedes and Goths",
+     "nom": "Svear et Götar",
+     "desc": "Svear et Götar : peuples de la Suède actuelle, unifiés progressivement en un royaume.",
+     "ppl": true,
+     "hl": true,
+     "col": "#a59a58",
+     "a": 95252
+    },
+    {
+     "raw": "Danes",
+     "nom": "Danois",
+     "desc": "Danois : peuple du Jutland et des îles danoises.",
+     "ppl": true,
+     "hl": true,
+     "col": "#ab8778",
+     "a": 78062
+    },
+    {
+     "raw": "Celtic kingdoms",
+     "nom": "Irlande",
+     "desc": "Royaumes gaéliques d'Irlande, christianisés au Ve siècle.",
+     "ppl": false,
+     "hl": false,
+     "col": "#5f8064",
+     "a": 27260
+    },
+    {
+     "raw": "Picts",
+     "nom": "Pictes",
+     "desc": "Pictes : peuple du nord de l'Écosse actuelle, fondu avec les Scots dans le royaume d'Alba au IXe siècle.",
+     "ppl": true,
+     "hl": false,
+     "col": "#9a8768",
+     "a": 30049
+    },
+    {
+     "raw": "Scots",
+     "nom": "Scots",
+     "desc": "Scots : peuple de langue gaélique ; le royaume d'Alba devient l'Écosse.",
+     "ppl": true,
+     "hl": false,
+     "col": "#8a7aa0",
+     "a": 11846
+    },
+    {
+     "raw": "Irlanda",
+     "nom": "Irlande",
+     "desc": "Royaumes gaéliques d'Irlande, christianisés au Ve siècle.",
+     "ppl": false,
+     "hl": false,
+     "col": "#ad7d4c",
+     "a": 79936
+    },
+    {
+     "raw": "Baltic tribes",
+     "nom": "Peuples baltes",
+     "desc": "Peuples baltes (Prussiens, Coures, Lituaniens, Lettons…), restés païens jusqu'aux XIIIe–XIVe siècles.",
+     "ppl": true,
+     "hl": false,
+     "col": "#5f8064",
+     "a": 138698
+    },
+    {
+     "raw": "Slavic tribes",
+     "nom": "Peuples slaves",
+     "desc": "Peuples slaves : ils se répandent en Europe centrale et orientale et dans les Balkans aux VIe–VIIe siècles.",
+     "ppl": true,
+     "hl": false,
+     "col": "#9d6b45",
+     "a": 632137
+    },
+    {
+     "raw": "Kingdom of Norway",
+     "nom": "Royaume de Norvège",
+     "desc": "Royaume de Norvège : unifié selon la tradition par Harald à la Belle Chevelure vers 872.",
+     "ppl": false,
+     "hl": true,
+     "col": "#86705a",
+     "a": 213194
+    },
+    {
+     "raw": "Britany",
+     "nom": "Bretagne",
+     "desc": "Bretagne armoricaine : royaumes et comtés bretons, peuplés en partie de Bretons venus de Grande-Bretagne aux Ve–VIe siècles.",
+     "ppl": false,
+     "hl": false,
+     "col": "#8f9e5b",
+     "a": 21114
+    },
+    {
+     "raw": "Sami",
+     "nom": "Sâmes",
+     "desc": "Sâmes : peuple autochtone du nord de la Scandinavie et de la péninsule de Kola, éleveurs de rennes, chasseurs et pêcheurs.",
+     "ppl": true,
+     "hl": false,
+     "col": "#5d7d8c",
+     "a": 607288
+    },
+    {
+     "raw": "Emirate of Sicily",
+     "nom": "Émirat de Sicile",
+     "desc": "Émirat de Sicile : la Sicile sous domination musulmane (827–1091).",
+     "ppl": false,
+     "hl": false,
+     "col": "#ab8778",
+     "a": 23548
+    },
+    {
+     "raw": "Byzantine Empire",
+     "nom": "Empire byzantin",
+     "desc": "Empire byzantin : l'Empire romain d'Orient, de langue grecque et de religion chrétienne orthodoxe, capitale Constantinople.",
+     "ppl": false,
+     "hl": false,
+     "col": "#8a7aa0",
+     "a": 723569
+    },
+    {
+     "raw": "Finno-Ugric taiga hunter-gatherers",
+     "nom": "Peuples finno-ougriens",
+     "desc": "Peuples finno-ougriens de la forêt boréale (Finnois, Estes, Caréliens, Vepses, Maris, Mordves…), chasseurs, pêcheurs et agriculteurs.",
+     "ppl": true,
+     "hl": false,
+     "col": "#a59a58",
+     "a": 1517127
+    },
+    {
+     "raw": "Great Moravia",
+     "nom": "Grande-Moravie",
+     "desc": "Grande-Moravie : principauté slave (IXe s.) où Cyrille et Méthode diffusent la liturgie slave ; elle s'effondre entre 902 et 906.",
+     "ppl": false,
+     "hl": false,
+     "col": "#c3a067",
+     "a": 159509
+    },
+    {
+     "raw": "Bulgars",
+     "nom": "Bulgares",
+     "desc": "Bulgares : peuple turc des steppes ; une branche fonde en 681 un khanat sur le Danube, une autre la Bulgarie de la Volga.",
+     "ppl": true,
+     "hl": false,
+     "col": "#c3a067",
+     "a": 168803
+    },
+    {
+     "raw": "Serbia",
+     "nom": "Serbie",
+     "desc": "Principauté serbe : principauté slave des Balkans, sous influence byzantine.",
+     "ppl": false,
+     "hl": false,
+     "col": "#5f8064",
+     "a": 68695
+    },
+    {
+     "raw": "Croatian kingdom",
+     "nom": "Royaume de Croatie",
+     "desc": "Royaume de Croatie : Tomislav est considéré comme son premier roi (vers 925).",
+     "ppl": false,
+     "hl": false,
+     "col": "#5d7d8c",
+     "a": 107628
+    },
+    {
+     "raw": "Chelmia",
+     "nom": "Chelmia",
+     "desc": "",
+     "ppl": false,
+     "hl": false,
+     "col": "#ab8778",
+     "a": 10618
+    },
+    {
+     "raw": "Volga Bulgars",
+     "nom": "Bulgares de la Volga",
+     "desc": "Bulgarie de la Volga : État des Bulgares sur la moyenne Volga, convertis à l'islam en 922 ; carrefour commercial.",
+     "ppl": false,
+     "hl": false,
+     "col": "#8f9e5b",
+     "a": 288266
+    },
+    {
+     "raw": "Carolingian Empire",
+     "nom": "Empire carolingien",
+     "desc": "Empire carolingien : Charlemagne, roi des Francs, est couronné empereur à Rome en 800 ; l'empire est partagé en 843 (traité de Verdun).",
+     "ppl": false,
+     "hl": false,
+     "col": "#a59a58",
+     "a": 397266
+    },
+    {
+     "raw": "Carolingian Empire",
+     "nom": "Empire carolingien",
+     "desc": "Empire carolingien : Charlemagne, roi des Francs, est couronné empereur à Rome en 800 ; l'empire est partagé en 843 (traité de Verdun).",
+     "ppl": false,
+     "hl": false,
+     "col": "#a59a58",
+     "a": 7376
+    },
+    {
+     "raw": "East Francia",
+     "nom": "Francie orientale",
+     "desc": "Francie orientale : royaume issu du partage de 843, futur royaume de Germanie.",
+     "ppl": false,
+     "hl": false,
+     "col": "#ad7d4c",
+     "a": 443910
+    },
+    {
+     "raw": "Chuds",
+     "nom": "Tchoudes",
+     "desc": "Peuples finno-ougriens de la forêt boréale (Finnois, Estes, Caréliens, Vepses, Maris, Mordves…), chasseurs, pêcheurs et agriculteurs.",
+     "ppl": true,
+     "hl": false,
+     "col": "#9a8768",
+     "a": 44571
+    },
+    {
+     "raw": "Oghuz Turks",
+     "nom": "Turcs oghouzes",
+     "desc": "Turcs oghouzes : confédération nomade d'Asie centrale, dont sont issus les Seldjoukides.",
+     "ppl": true,
+     "hl": false,
+     "col": "#6b889a",
+     "a": 89857
+    },
+    {
+     "raw": "Abbasid Caliphate",
+     "nom": "Califat abbasside",
+     "desc": "Califat abbasside (750–1258), capitale Bagdad.",
+     "ppl": false,
+     "hl": false,
+     "col": "#8f9e5b",
+     "a": 327673
+    },
+    {
+     "raw": "Khazars",
+     "nom": "Khazars",
+     "desc": "Khaganat khazar : État turc des steppes entre Volga et Caucase (VIIe–Xe s.), dont une partie de l'élite adopte le judaïsme.",
+     "ppl": false,
+     "hl": false,
+     "col": "#5f8064",
+     "a": 1805502
+    },
+    {
+     "raw": "Polyanians",
+     "nom": "Polianes",
+     "desc": "Polianes : peuple slave de la région de Kiev.",
+     "ppl": true,
+     "hl": false,
+     "col": "#b78a5b",
+     "a": 31434
+    },
+    {
+     "raw": "Kyivan Rus",
+     "nom": "Rus' de Kiev",
+     "desc": "Rus' de Kiev : État des princes riourikides de Kiev ; christianisé en 988 sous Vladimir.",
+     "ppl": false,
+     "hl": true,
+     "col": "#6b889a",
+     "a": 800281
+    },
+    {
+     "raw": "Pechenegs",
+     "nom": "Petchénègues",
+     "desc": "Petchénègues : nomades turcs des steppes pontiques, adversaires de la Rus' et de Byzance aux Xe–XIe siècles.",
+     "ppl": true,
+     "hl": false,
+     "col": "#86705a",
+     "a": 44178
+    }
+   ]
+  },
+  {
+   "d": "Vers 862 – 906",
+   "t": "Les Magyars dans le bassin des Carpates",
+   "x": "Les Hongrois apparaissent dans les sources dès 862, par un raid en Francie orientale. En 895–896, sous la conduite d'Árpád, ils franchissent les Carpates, puis s'installent progressivement dans le bassin des Carpates. En 900, ils occupent la Pannonie, à l'ouest du Danube ; entre 902 et 906, ils détruisent la Grande-Moravie. Le prince Álmos, père d'Árpád, meurt avant d'atteindre la Pannonie.",
+   "snap": "900",
+   "blank": false,
+   "ar": [
+    [
+     "mig",
+     [
+      [
+       35,
+       47
+      ],
+      [
+       29,
+       48.5
+      ],
+      [
+       24,
+       48.2
+      ],
+      [
+       19.05139,
+       47.4925
+      ]
+     ]
+    ]
+   ],
+   "pins": [
+    [
+     "Bassin des Carpates",
+     19.05139,
+     47.4925
+    ]
+   ],
+   "hl": [
+    "Magyars",
+    "Great Moravia",
+    "East Francia",
+    "Bulgars"
+   ],
+   "src": [
+    "e:Hungarians",
+    "e:Budapest"
+   ],
+   "k": null,
+   "ents": [
+    {
+     "raw": "Cyprus",
+     "nom": "Chypre",
+     "desc": "Chypre : île byzantine, disputée avec le califat aux VIIe–Xe siècles.",
+     "ppl": false,
+     "hl": false,
+     "col": "#5d7d8c",
+     "a": 7652
+    },
+    {
+     "raw": "Wessex",
+     "nom": "Wessex",
+     "desc": "Royaume anglo-saxon d'Angleterre ; le Wessex d'Alfred le Grand et de ses successeurs unifie l'Angleterre au Xe siècle.",
+     "ppl": false,
+     "hl": false,
+     "col": "#b36a6a",
+     "a": 11472
+    },
+    {
+     "raw": "Asturias",
+     "nom": "Asturies",
+     "desc": "Royaume des Asturies : royaume chrétien du nord de l'Espagne, point de départ de l'expansion des royaumes chrétiens vers le sud ; il devient le royaume de León au Xe siècle.",
+     "ppl": false,
+     "hl": false,
+     "col": "#86705a",
+     "a": 71923
+    },
+    {
+     "raw": "Lombard duchies",
+     "nom": "Duchés lombards",
+     "desc": "Lombards : peuple germanique entré en Italie en 568 ; royaume au nord (conquis par Charlemagne en 774) et duchés de Spolète et de Bénévent au sud.",
+     "ppl": false,
+     "hl": false,
+     "col": "#6c8f88",
+     "a": 46313
+    },
+    {
+     "raw": "Emirate of Córdoba",
+     "nom": "Émirat de Cordoue",
+     "desc": "Émirat de Cordoue (756–929) : al-Andalus sous la dynastie omeyyade, indépendant de Bagdad.",
+     "ppl": false,
+     "hl": false,
+     "col": "#5d7d8c",
+     "a": 482932
+    },
+    {
+     "raw": "West Francia",
+     "nom": "Francie occidentale",
+     "desc": "Francie occidentale : royaume issu du partage de 843, futur royaume de France.",
+     "ppl": false,
+     "hl": false,
+     "col": "#ad7d4c",
+     "a": 396784
+    },
+    {
+     "raw": "Welsh",
+     "nom": "Gallois",
+     "desc": "Gallois : royaumes brittoniques du pays de Galles.",
+     "ppl": true,
+     "hl": false,
+     "col": "#9a8768",
+     "a": 19941
+    },
+    {
+     "raw": "Northumbria",
+     "nom": "Northumbrie",
+     "desc": "Royaume anglo-saxon d'Angleterre ; le Wessex d'Alfred le Grand et de ses successeurs unifie l'Angleterre au Xe siècle.",
+     "ppl": false,
+     "hl": false,
+     "col": "#a59a58",
+     "a": 10962
+    },
+    {
+     "raw": "Kent",
+     "nom": "Kent",
+     "desc": "Kent : royaume anglo-saxon du sud-est de l'Angleterre, christianisé en 597.",
+     "ppl": false,
+     "hl": false,
+     "col": "#5f8064",
+     "a": 3546
+    },
+    {
+     "raw": "Essex",
+     "nom": "Essex",
+     "desc": "Royaume anglo-saxon d'Angleterre ; le Wessex d'Alfred le Grand et de ses successeurs unifie l'Angleterre au Xe siècle.",
+     "ppl": false,
+     "hl": false,
+     "col": "#6b889a",
+     "a": 6883
+    },
+    {
+     "raw": "Mercia",
+     "nom": "Mercie",
+     "desc": "Royaume anglo-saxon d'Angleterre ; le Wessex d'Alfred le Grand et de ses successeurs unifie l'Angleterre au Xe siècle.",
+     "ppl": false,
+     "hl": false,
+     "col": "#9a8768",
+     "a": 77437
+    },
+    {
+     "raw": "Magyars",
+     "nom": "Magyars",
+     "desc": "Magyars (Hongrois) : peuple ougrien qui s'installe dans le bassin des Carpates vers 895 ; royaume de Hongrie à partir de 1000–1001.",
+     "ppl": true,
+     "hl": true,
+     "col": "#c3a067",
+     "a": 193658
+    },
+    {
+     "raw": "Swedes and Goths",
+     "nom": "Svear et Götar",
+     "desc": "Svear et Götar : peuples de la Suède actuelle, unifiés progressivement en un royaume.",
+     "ppl": true,
+     "hl": false,
+     "col": "#a59a58",
+     "a": 95252
+    },
+    {
+     "raw": "Danes",
+     "nom": "Danois",
+     "desc": "Danois : peuple du Jutland et des îles danoises.",
+     "ppl": true,
+     "hl": false,
+     "col": "#ab8778",
+     "a": 78062
+    },
+    {
+     "raw": "Celtic kingdoms",
+     "nom": "Irlande",
+     "desc": "Royaumes gaéliques d'Irlande, christianisés au Ve siècle.",
+     "ppl": false,
+     "hl": false,
+     "col": "#5f8064",
+     "a": 27260
+    },
+    {
+     "raw": "Picts",
+     "nom": "Pictes",
+     "desc": "Pictes : peuple du nord de l'Écosse actuelle, fondu avec les Scots dans le royaume d'Alba au IXe siècle.",
+     "ppl": true,
+     "hl": false,
+     "col": "#9a8768",
+     "a": 30049
+    },
+    {
+     "raw": "Scots",
+     "nom": "Scots",
+     "desc": "Scots : peuple de langue gaélique ; le royaume d'Alba devient l'Écosse.",
+     "ppl": true,
+     "hl": false,
+     "col": "#8a7aa0",
+     "a": 11846
+    },
+    {
+     "raw": "Irlanda",
+     "nom": "Irlande",
+     "desc": "Royaumes gaéliques d'Irlande, christianisés au Ve siècle.",
+     "ppl": false,
+     "hl": false,
+     "col": "#ad7d4c",
+     "a": 79936
+    },
+    {
+     "raw": "Baltic tribes",
+     "nom": "Peuples baltes",
+     "desc": "Peuples baltes (Prussiens, Coures, Lituaniens, Lettons…), restés païens jusqu'aux XIIIe–XIVe siècles.",
+     "ppl": true,
+     "hl": false,
+     "col": "#5f8064",
+     "a": 138698
+    },
+    {
+     "raw": "Slavic tribes",
+     "nom": "Peuples slaves",
+     "desc": "Peuples slaves : ils se répandent en Europe centrale et orientale et dans les Balkans aux VIe–VIIe siècles.",
+     "ppl": true,
+     "hl": false,
+     "col": "#9d6b45",
+     "a": 632137
+    },
+    {
+     "raw": "Kingdom of Norway",
+     "nom": "Royaume de Norvège",
+     "desc": "Royaume de Norvège : unifié selon la tradition par Harald à la Belle Chevelure vers 872.",
+     "ppl": false,
+     "hl": false,
+     "col": "#86705a",
+     "a": 213194
+    },
+    {
+     "raw": "Britany",
+     "nom": "Bretagne",
+     "desc": "Bretagne armoricaine : royaumes et comtés bretons, peuplés en partie de Bretons venus de Grande-Bretagne aux Ve–VIe siècles.",
+     "ppl": false,
+     "hl": false,
+     "col": "#8f9e5b",
+     "a": 21114
+    },
+    {
+     "raw": "Sami",
+     "nom": "Sâmes",
+     "desc": "Sâmes : peuple autochtone du nord de la Scandinavie et de la péninsule de Kola, éleveurs de rennes, chasseurs et pêcheurs.",
+     "ppl": true,
+     "hl": false,
+     "col": "#5d7d8c",
+     "a": 607288
+    },
+    {
+     "raw": "Emirate of Sicily",
+     "nom": "Émirat de Sicile",
+     "desc": "Émirat de Sicile : la Sicile sous domination musulmane (827–1091).",
+     "ppl": false,
+     "hl": false,
+     "col": "#ab8778",
+     "a": 23548
+    },
+    {
+     "raw": "Byzantine Empire",
+     "nom": "Empire byzantin",
+     "desc": "Empire byzantin : l'Empire romain d'Orient, de langue grecque et de religion chrétienne orthodoxe, capitale Constantinople.",
+     "ppl": false,
+     "hl": false,
+     "col": "#8a7aa0",
+     "a": 723569
+    },
+    {
+     "raw": "Finno-Ugric taiga hunter-gatherers",
+     "nom": "Peuples finno-ougriens",
+     "desc": "Peuples finno-ougriens de la forêt boréale (Finnois, Estes, Caréliens, Vepses, Maris, Mordves…), chasseurs, pêcheurs et agriculteurs.",
+     "ppl": true,
+     "hl": false,
+     "col": "#a59a58",
+     "a": 1517127
+    },
+    {
+     "raw": "Great Moravia",
+     "nom": "Grande-Moravie",
+     "desc": "Grande-Moravie : principauté slave (IXe s.) où Cyrille et Méthode diffusent la liturgie slave ; elle s'effondre entre 902 et 906.",
+     "ppl": false,
+     "hl": true,
+     "col": "#c3a067",
+     "a": 159509
+    },
+    {
+     "raw": "Bulgars",
+     "nom": "Bulgares",
+     "desc": "Bulgares : peuple turc des steppes ; une branche fonde en 681 un khanat sur le Danube, une autre la Bulgarie de la Volga.",
+     "ppl": true,
+     "hl": true,
+     "col": "#c3a067",
+     "a": 168803
+    },
+    {
+     "raw": "Serbia",
+     "nom": "Serbie",
+     "desc": "Principauté serbe : principauté slave des Balkans, sous influence byzantine.",
+     "ppl": false,
+     "hl": false,
+     "col": "#5f8064",
+     "a": 68695
+    },
+    {
+     "raw": "Croatian kingdom",
+     "nom": "Duché de Croatie",
+     "desc": "Royaume de Croatie : Tomislav est considéré comme son premier roi (vers 925).",
+     "ppl": false,
+     "hl": false,
+     "col": "#5d7d8c",
+     "a": 107628
+    },
+    {
+     "raw": "Chelmia",
+     "nom": "Chelmia",
+     "desc": "",
+     "ppl": false,
+     "hl": false,
+     "col": "#ab8778",
+     "a": 10618
+    },
+    {
+     "raw": "Volga Bulgars",
+     "nom": "Bulgares de la Volga",
+     "desc": "Bulgarie de la Volga : État des Bulgares sur la moyenne Volga, convertis à l'islam en 922 ; carrefour commercial.",
+     "ppl": false,
+     "hl": false,
+     "col": "#8f9e5b",
+     "a": 288266
+    },
+    {
+     "raw": "Carolingian Empire",
+     "nom": "Empire carolingien",
+     "desc": "Empire carolingien : Charlemagne, roi des Francs, est couronné empereur à Rome en 800 ; l'empire est partagé en 843 (traité de Verdun).",
+     "ppl": false,
+     "hl": false,
+     "col": "#a59a58",
+     "a": 397266
+    },
+    {
+     "raw": "Carolingian Empire",
+     "nom": "Empire carolingien",
+     "desc": "Empire carolingien : Charlemagne, roi des Francs, est couronné empereur à Rome en 800 ; l'empire est partagé en 843 (traité de Verdun).",
+     "ppl": false,
+     "hl": false,
+     "col": "#a59a58",
+     "a": 7376
+    },
+    {
+     "raw": "East Francia",
+     "nom": "Francie orientale",
+     "desc": "Francie orientale : royaume issu du partage de 843, futur royaume de Germanie.",
+     "ppl": false,
+     "hl": true,
+     "col": "#ad7d4c",
+     "a": 443910
+    },
+    {
+     "raw": "Chuds",
+     "nom": "Tchoudes",
+     "desc": "Peuples finno-ougriens de la forêt boréale (Finnois, Estes, Caréliens, Vepses, Maris, Mordves…), chasseurs, pêcheurs et agriculteurs.",
+     "ppl": true,
+     "hl": false,
+     "col": "#9a8768",
+     "a": 44571
+    },
+    {
+     "raw": "Oghuz Turks",
+     "nom": "Turcs oghouzes",
+     "desc": "Turcs oghouzes : confédération nomade d'Asie centrale, dont sont issus les Seldjoukides.",
+     "ppl": true,
+     "hl": false,
+     "col": "#6b889a",
+     "a": 89857
+    },
+    {
+     "raw": "Abbasid Caliphate",
+     "nom": "Califat abbasside",
+     "desc": "Califat abbasside (750–1258), capitale Bagdad.",
+     "ppl": false,
+     "hl": false,
+     "col": "#8f9e5b",
+     "a": 327673
+    },
+    {
+     "raw": "Khazars",
+     "nom": "Khazars",
+     "desc": "Khaganat khazar : État turc des steppes entre Volga et Caucase (VIIe–Xe s.), dont une partie de l'élite adopte le judaïsme.",
+     "ppl": false,
+     "hl": false,
+     "col": "#5f8064",
+     "a": 1805502
+    },
+    {
+     "raw": "Polyanians",
+     "nom": "Polianes",
+     "desc": "Polianes : peuple slave de la région de Kiev.",
+     "ppl": true,
+     "hl": false,
+     "col": "#b78a5b",
+     "a": 31434
+    },
+    {
+     "raw": "Kyivan Rus",
+     "nom": "Rus' de Kiev",
+     "desc": "Rus' de Kiev : État des princes riourikides de Kiev ; christianisé en 988 sous Vladimir.",
+     "ppl": false,
+     "hl": false,
+     "col": "#6b889a",
+     "a": 800281
+    },
+    {
+     "raw": "Pechenegs",
+     "nom": "Petchénègues",
+     "desc": "Petchénègues : nomades turcs des steppes pontiques, adversaires de la Rus' et de Byzance aux Xe–XIe siècles.",
+     "ppl": true,
+     "hl": false,
+     "col": "#86705a",
+     "a": 44178
+    }
+   ]
+  },
+  {
+   "d": "988 – 1001",
+   "t": "La Rus' de Kiev et la christianisation",
+   "x": "Selon la Chronique primitive, Vladimir est baptisé vers 987, et le baptême de la population de Kiev a lieu en août 988 ; la christianisation est datée vers 988. Kiev, dont la fondation est traditionnellement fixée à 482, est le centre de la Rus'. En Hongrie, Étienne Ier est couronné roi à Noël 1000 ou le 1er janvier 1001, avec une couronne envoyée par le pape Sylvestre II.",
+   "snap": "1000",
+   "blank": false,
+   "ar": [],
+   "pins": [
+    [
+     "Kiev",
+     30.52333,
+     50.45
+    ]
+   ],
+   "hl": [
+    "Kyivan Rus",
+    "Byzantine Empire",
+    "Poland",
+    "Holy Roman Empire",
+    "Magyars"
+   ],
+   "src": [
+    "e:Kievan Rus'",
+    "e:Kyiv",
+    "e:Hungarians"
+   ],
+   "k": null,
+   "ents": [
+    {
+     "raw": "Cyprus",
+     "nom": "Chypre",
+     "desc": "Chypre : île byzantine, disputée avec le califat aux VIIe–Xe siècles.",
+     "ppl": false,
+     "hl": false,
+     "col": "#5d7d8c",
+     "a": 7652
+    },
+    {
+     "raw": "Sardinia",
+     "nom": "Sardaigne",
+     "desc": "",
+     "ppl": false,
+     "hl": false,
+     "col": "#a86e55",
+     "a": 21570
+    },
+    {
+     "raw": "Magyars",
+     "nom": "Royaume de Hongrie",
+     "desc": "Royaume de Hongrie : Étienne Ier est couronné à Noël 1000 ou le 1er janvier 1001.",
+     "ppl": true,
+     "hl": true,
+     "col": "#c3a067",
+     "a": 360437
+    },
+    {
+     "raw": "Venice",
+     "nom": "Venise",
+     "desc": "Venise : duché sous suzeraineté byzantine nominale, puissance maritime de l'Adriatique.",
+     "ppl": false,
+     "hl": false,
+     "col": "#8a7aa0",
+     "a": 5206
+    },
+    {
+     "raw": "Corsica",
+     "nom": "Corse",
+     "desc": "",
+     "ppl": false,
+     "hl": false,
+     "col": "#b78a5b",
+     "a": 7502
+    },
+    {
+     "raw": "Armenia",
+     "nom": "Arménie",
+     "desc": "Arménie : royaume entre Rome et la Perse ; il adopte le christianisme comme religion officielle au début du IVe siècle.",
+     "ppl": false,
+     "hl": false,
+     "col": "#a86e55",
+     "a": 104889
+    },
+    {
+     "raw": "Buwayhid Emirates",
+     "nom": "Émirats",
+     "desc": "",
+     "ppl": false,
+     "hl": false,
+     "col": "#a86e55",
+     "a": 91007
+    },
+    {
+     "raw": "Duchy of Benevento",
+     "nom": "Duché de Bénévent",
+     "desc": "",
+     "ppl": false,
+     "hl": false,
+     "col": "#8a7aa0",
+     "a": 25600
+    },
+    {
+     "raw": "Burgandy",
+     "nom": "Bourgogne",
+     "desc": "",
+     "ppl": false,
+     "hl": false,
+     "col": "#6b889a",
+     "a": 68076
+    },
+    {
+     "raw": "Croatia",
+     "nom": "Croatie",
+     "desc": "Royaume de Croatie : Tomislav est considéré comme son premier roi (vers 925).",
+     "ppl": false,
+     "hl": false,
+     "col": "#ad7d4c",
+     "a": 28541
+    },
+    {
+     "raw": "Celtic kingdoms",
+     "nom": "Irlande",
+     "desc": "Royaumes gaéliques d'Irlande, christianisés au Ve siècle.",
+     "ppl": false,
+     "hl": false,
+     "col": "#5f8064",
+     "a": 98733
+    },
+    {
+     "raw": "England",
+     "nom": "Angleterre",
+     "desc": "Angleterre : royaume anglo-saxon unifié au Xe siècle, confronté aux invasions danoises.",
+     "ppl": false,
+     "hl": false,
+     "col": "#ad7d4c",
+     "a": 110103
+    },
+    {
+     "raw": "Scotland",
+     "nom": "Écosse",
+     "desc": "Scots : peuple de langue gaélique ; le royaume d'Alba devient l'Écosse.",
+     "ppl": false,
+     "hl": false,
+     "col": "#8a7aa0",
+     "a": 48246
+    },
+    {
+     "raw": "Navarre",
+     "nom": "Navarre",
+     "desc": "",
+     "ppl": false,
+     "hl": false,
+     "col": "#c08d3c",
+     "a": 31862
+    },
+    {
+     "raw": "León",
+     "nom": "León",
+     "desc": "",
+     "ppl": false,
+     "hl": false,
+     "col": "#6c8f88",
+     "a": 105035
+    },
+    {
+     "raw": "Castilla",
+     "nom": "Castille",
+     "desc": "",
+     "ppl": false,
+     "hl": false,
+     "col": "#a59a58",
+     "a": 40156
+    },
+    {
+     "raw": "Kingdom of France",
+     "nom": "Royaume de France",
+     "desc": "Royaume de France : la dynastie capétienne règne depuis 987.",
+     "ppl": false,
+     "hl": false,
+     "col": "#a59a58",
+     "a": 486646
+    },
+    {
+     "raw": "Aragón",
+     "nom": "Aragon",
+     "desc": "",
+     "ppl": false,
+     "hl": false,
+     "col": "#7e9472",
+     "a": 13113
+    },
+    {
+     "raw": "Caliphate of Córdoba",
+     "nom": "Califat de Cordoue",
+     "desc": "Califat de Cordoue (929–1031) : al-Andalus à son apogée, sous Abd al-Rahman III et ses successeurs.",
+     "ppl": false,
+     "hl": false,
+     "col": "#c3a067",
+     "a": 371100
+    },
+    {
+     "raw": "Karelians",
+     "nom": "Caréliens",
+     "desc": "Peuples finno-ougriens de la forêt boréale (Finnois, Estes, Caréliens, Vepses, Maris, Mordves…), chasseurs, pêcheurs et agriculteurs.",
+     "ppl": true,
+     "hl": false,
+     "col": "#6c8f88",
+     "a": 167122
+    },
+    {
+     "raw": "Britany",
+     "nom": "Bretagne",
+     "desc": "Bretagne armoricaine : royaumes et comtés bretons, peuplés en partie de Bretons venus de Grande-Bretagne aux Ve–VIe siècles.",
+     "ppl": false,
+     "hl": false,
+     "col": "#8f9e5b",
+     "a": 21295
+    },
+    {
+     "raw": "Emirate of Sicily",
+     "nom": "Émirat de Sicile",
+     "desc": "Émirat de Sicile : la Sicile sous domination musulmane (827–1091).",
+     "ppl": false,
+     "hl": false,
+     "col": "#ab8778",
+     "a": 23548
+    },
+    {
+     "raw": "Suomi",
+     "nom": "Finnois (Suomi)",
+     "desc": "Peuples finno-ougriens de la forêt boréale (Finnois, Estes, Caréliens, Vepses, Maris, Mordves…), chasseurs, pêcheurs et agriculteurs.",
+     "ppl": true,
+     "hl": false,
+     "col": "#a86e55",
+     "a": 85301
+    },
+    {
+     "raw": "Chuds",
+     "nom": "Tchoudes",
+     "desc": "Peuples finno-ougriens de la forêt boréale (Finnois, Estes, Caréliens, Vepses, Maris, Mordves…), chasseurs, pêcheurs et agriculteurs.",
+     "ppl": true,
+     "hl": false,
+     "col": "#9a8768",
+     "a": 9382
+    },
+    {
+     "raw": "Finno-Ugric taiga hunter-gatherers",
+     "nom": "Peuples finno-ougriens",
+     "desc": "Peuples finno-ougriens de la forêt boréale (Finnois, Estes, Caréliens, Vepses, Maris, Mordves…), chasseurs, pêcheurs et agriculteurs.",
+     "ppl": true,
+     "hl": false,
+     "col": "#a59a58",
+     "a": 1172031
+    },
+    {
+     "raw": "Kurs",
+     "nom": "Coures",
+     "desc": "Peuples baltes (Prussiens, Coures, Lituaniens, Lettons…), restés païens jusqu'aux XIIIe–XIVe siècles.",
+     "ppl": true,
+     "hl": false,
+     "col": "#ad7d4c",
+     "a": 15757
+    },
+    {
+     "raw": "Pomerania",
+     "nom": "Poméranie",
+     "desc": "",
+     "ppl": false,
+     "hl": false,
+     "col": "#c3a067",
+     "a": 37115
+    },
+    {
+     "raw": "Kimek-Kipchak khaganate",
+     "nom": "Khaganat kimek-kiptchak",
+     "desc": "Kimeks et Kiptchaks : confédération turque des steppes, d'où sont issus les Coumans.",
+     "ppl": false,
+     "hl": false,
+     "col": "#c08d3c",
+     "a": 168562
+    },
+    {
+     "raw": "Byzantine Empire",
+     "nom": "Empire byzantin",
+     "desc": "Empire byzantin : l'Empire romain d'Orient, de langue grecque et de religion chrétienne orthodoxe, capitale Constantinople.",
+     "ppl": false,
+     "hl": true,
+     "col": "#8a7aa0",
+     "a": 803587
+    },
+    {
+     "raw": "Volga Bulgars",
+     "nom": "Bulgares de la Volga",
+     "desc": "Bulgarie de la Volga : État des Bulgares sur la moyenne Volga, convertis à l'islam en 922 ; carrefour commercial.",
+     "ppl": false,
+     "hl": false,
+     "col": "#8f9e5b",
+     "a": 633127
+    },
+    {
+     "raw": "Duchy of Swabia",
+     "nom": "Duché de Souabe",
+     "desc": "",
+     "ppl": false,
+     "hl": false,
+     "col": "#9d6b45",
+     "a": 39869
+    },
+    {
+     "raw": "Poland",
+     "nom": "Pologne",
+     "desc": "Pologne : sous les Piast, Mieszko Ier reçoit le baptême en 966 ; archevêché de Gniezno en l'an 1000.",
+     "ppl": false,
+     "hl": true,
+     "col": "#c3a067",
+     "a": 327721
+    },
+    {
+     "raw": "Prussians",
+     "nom": "Prussiens (Baltes)",
+     "desc": "Peuples baltes (Prussiens, Coures, Lituaniens, Lettons…), restés païens jusqu'aux XIIIe–XIVe siècles.",
+     "ppl": true,
+     "hl": false,
+     "col": "#6c8f88",
+     "a": 44309
+    },
+    {
+     "raw": "Baltic tribes",
+     "nom": "Peuples baltes",
+     "desc": "Peuples baltes (Prussiens, Coures, Lituaniens, Lettons…), restés païens jusqu'aux XIIIe–XIVe siècles.",
+     "ppl": true,
+     "hl": false,
+     "col": "#5f8064",
+     "a": 119150
+    },
+    {
+     "raw": "Samis",
+     "nom": "Sâmes",
+     "desc": "Sâmes : peuple autochtone du nord de la Scandinavie et de la péninsule de Kola, éleveurs de rennes, chasseurs et pêcheurs.",
+     "ppl": true,
+     "hl": false,
+     "col": "#9d6b45",
+     "a": 555222
+    },
+    {
+     "raw": "Kyivan Rus",
+     "nom": "Rus' de Kiev",
+     "desc": "Rus' de Kiev : État des princes riourikides de Kiev ; christianisé en 988 sous Vladimir.",
+     "ppl": false,
+     "hl": true,
+     "col": "#6b889a",
+     "a": 1200560
+    },
+    {
+     "raw": "Sweden",
+     "nom": "Suède",
+     "desc": "Suède : royaume en formation, christianisé progressivement aux XIe–XIIe siècles.",
+     "ppl": false,
+     "hl": false,
+     "col": "#86705a",
+     "a": 181580
+    },
+    {
+     "raw": "Kingdom of Georgia",
+     "nom": "Royaumes géorgiens",
+     "desc": "Royaumes géorgiens, unifiés sous Bagrat III vers 1008.",
+     "ppl": false,
+     "hl": false,
+     "col": "#86705a",
+     "a": 72042
+    },
+    {
+     "raw": "Arran",
+     "nom": "Arran (Albanie du Caucase)",
+     "desc": "",
+     "ppl": false,
+     "hl": false,
+     "col": "#8a7aa0",
+     "a": 9248
+    },
+    {
+     "raw": "Shirvan",
+     "nom": "Chirvan",
+     "desc": "",
+     "ppl": false,
+     "hl": false,
+     "col": "#b36a6a",
+     "a": 21744
+    },
+    {
+     "raw": "Alans",
+     "nom": "Alains",
+     "desc": "Alains : peuple iranien du Caucase du Nord.",
+     "ppl": true,
+     "hl": false,
+     "col": "#a59a58",
+     "a": 74691
+    },
+    {
+     "raw": "Serbia",
+     "nom": "Serbie",
+     "desc": "Principauté serbe : principauté slave des Balkans, sous influence byzantine.",
+     "ppl": false,
+     "hl": false,
+     "col": "#5f8064",
+     "a": 37748
+    },
+    {
+     "raw": "Holy Roman Empire",
+     "nom": "Saint-Empire",
+     "desc": "Saint-Empire : Otton Ier est couronné empereur à Rome en 962 ; l'empire réunit la Germanie et le nord de l'Italie.",
+     "ppl": false,
+     "hl": true,
+     "col": "#a59a58",
+     "a": 698546
+    },
+    {
+     "raw": "Bulgar Khanate",
+     "nom": "Premier Empire bulgare",
+     "desc": "Premier Empire bulgare, sur le Danube et dans les Balkans ; il est soumis par Byzance en 1018.",
+     "ppl": false,
+     "hl": false,
+     "col": "#b36a6a",
+     "a": 365746
+    },
+    {
+     "raw": "Icelandic Commonwealth",
+     "nom": "État libre islandais",
+     "desc": "État libre islandais : colonie norroise gouvernée par l'Althing, fondé en 930 ; le christianisme y est adopté vers l'an 1000.",
+     "ppl": false,
+     "hl": false,
+     "col": "#c3a067",
+     "a": 91876
+    },
+    {
+     "raw": "Denmark-Norway",
+     "nom": "Danemark",
+     "desc": "Danemark : royaume des Jelling, christianisé sous Harald à la Dent bleue (vers 965).",
+     "ppl": false,
+     "hl": false,
+     "col": "#ad7d4c",
+     "a": 359927
+    },
+    {
+     "raw": "Peshemegs",
+     "nom": "Petchénègues",
+     "desc": "Petchénègues : nomades turcs des steppes pontiques, adversaires de la Rus' et de Byzance aux Xe–XIe siècles.",
+     "ppl": true,
+     "hl": false,
+     "col": "#ab8778",
+     "a": 602569
+    }
+   ]
+  }
+ ],
+ "arrow": {
+  "mig": [
+   "Migration, peuplement",
+   "#2c7a4b",
+   ""
+  ],
+  "hyp": [
+   "Route supposée ou discutée",
+   "#2c7a4b",
+   "5 4"
+  ],
+  "trade": [
+   "Échanges, comptoirs",
+   "#a77b12",
+   "5 4"
+  ],
+  "inf": [
+   "Influence, intervention, conquête",
+   "#8a4b2c",
+   "2 3"
+  ]
+ },
+ "notes": [
+  [
+   [
+    "Grotte de Bacho Kiro (Bulgarie)",
+    "Coordonnées de la grotte, 42°56′48″ N, 25°25′49″ E. Les restes humains sont datés d'environ 46 000 ans, les couches IUP d'environ 44 000 à 40 000 ans."
+   ]
+  ],
+  [
+   [
+    "Çatalhöyük (plateau de Konya)",
+    "Site néolithique au sud-est de Konya, coordonnées 37°40′ N, 32°49′41″ E ; occupé d'environ 7500 à 5600 av. J.-C."
+   ],
+   [
+    "Thessalie (repère : Larissa)",
+    "Repère sur la carte : Larissa, 39°38,5′ N, 22°25′ E. Des sites néolithiques de Thessalie sont datés vers 6500 av. J.-C."
+   ],
+   [
+    "Flèche pleine (Anatolie vers l'Égée)",
+    "Diffusion néolithique par l'Anatolie occidentale ; tracé schématique, sans date propre."
+   ],
+   [
+    "Flèche pleine (Égée vers l'Atlantique)",
+    "Progression de l'agriculture vers la Grande-Bretagne, environ 2 500 ans ; tracé schématique, via les Balkans et l'Europe centrale."
+   ]
+  ],
+  [
+   [
+    "Mycènes",
+    "Site mycénien du Péloponnèse, coordonnées 37°43′49″ N, 22°45′27″ E ; les Mycéniens entrent dans l'histoire vers 1600 av. J.-C."
+   ],
+   [
+    "Cnossos (Crète)",
+    "Site minoen, coordonnées 35°17′53″ N, 25°9′47″ E ; conquête mycénienne vers 1450 av. J.-C."
+   ],
+   [
+    "Troie (repère : Hisarlik)",
+    "Site de Troie, coordonnées 39°57′27″ N, 26°14′20″ E ; attaques datées vers 1250 av. J.-C."
+   ],
+   [
+    "Flèche en pointillés (Mycènes vers Cnossos)",
+    "Conquête mycénienne de Cnossos, vers 1450 av. J.-C. ; tracé schématique."
+   ],
+   [
+    "Flèche en pointillés (Mycènes vers Troie)",
+    "Attaques contre Troie, vers 1250 av. J.-C. ; tracé schématique."
+   ]
+  ],
+  [
+   [
+    "Corinthe (repère : Corinthe antique)",
+    "Corinthe antique, coordonnées 37°54′19″ N, 22°52′49″ E ; source de la fondation de Syracuse selon Thucydide."
+   ],
+   [
+    "Syracuse",
+    "Colonie corinthienne, fondée en 733 selon Thucydide ; coordonnées 37°04′09″ N, 15°17′15″ E."
+   ],
+   [
+    "Marseille (Massalia)",
+    "Fondée par des Phocéens ; coordonnées 43°17′47″ N, 5°22′12″ E."
+   ],
+   [
+    "Carthage",
+    "Comptoir phénicien, puis cité-État ; coordonnées 36°51′10″ N, 10°19′24″ E."
+   ],
+   [
+    "Flèche pleine (Corinthe vers Syracuse)",
+    "Fondation de colonies grecques ; tracé schématique."
+   ],
+   [
+    "Flèche en pointillés (Carthage vers Cadix)",
+    "Comptoirs phéniciens puis carthaginois ; tracé schématique."
+   ]
+  ],
+  [
+   [
+    "Rome",
+    "Coordonnées 41°53′36″ N, 12°28′58″ E."
+   ],
+   [
+    "Carthage",
+    "Adversaire de Rome ; la troisième guerre aboutit à la prise de la ville en 146 av. J.-C."
+   ],
+   [
+    "Cadix (Gadès)",
+    "Dernière ville carthaginoise d'Ibérie, qui fait défection aux Romains ; coordonnées 36°32′06″ N, 6°17′51″ O."
+   ],
+   [
+    "Flèche en pointillés (Rome vers Carthage)",
+    "Guerres puniques, 264–146 av. J.-C. ; tracé schématique."
+   ],
+   [
+    "Flèche en pointillés (Rome vers Cadix)",
+    "Emprise romaine en Ibérie après la deuxième guerre punique ; tracé schématique."
+   ]
+  ],
+  [
+   [
+    "Rome",
+    "Capitale de l'Empire romain ; coordonnées 41°53′36″ N, 12°28′58″ E."
+   ]
+  ],
+  [
+   [
+    "Danube inférieur (repère : Silistra)",
+    "Ville de la rive sud du Danube inférieur ; coordonnées 44°07′02″ N, 27°15′38″ E."
+   ],
+   [
+    "Andrinople (Edirne), 378",
+    "Bataille du 9 août 378, victoire des Goths et mort de l'empereur Valens ; coordonnées 41°40′37″ N, 26°33′20″ E."
+   ],
+   [
+    "Rome, 410",
+    "Prise de Rome par les Wisigoths en 410."
+   ],
+   [
+    "Flèche pleine (Danube vers Andrinople)",
+    "Déplacements des Goths après 376 ; tracé schématique."
+   ],
+   [
+    "Flèche pleine (Andrinople vers Rome)",
+    "Route schématique vers Rome, 410 ; tracé non exact."
+   ]
+  ],
+  [
+   [
+    "Constantinople (Istanbul)",
+    "Capitale de l'Empire byzantin, prise par les Ottomans le 29 mai 1453 ; coordonnées 41°00′49″ N, 28°57′18″ E."
+   ],
+   [
+    "Flèche en pointillés (Constantinople vers Carthage)",
+    "Reconquête de Justinien : royaume vandale soumis fin 533 ; tracé schématique."
+   ],
+   [
+    "Flèche en pointillés (Constantinople vers Rome)",
+    "Reconquête de l'Italie, achevée pour l'essentiel en 554 ; tracé schématique."
+   ]
+  ],
+  [
+   [
+    "Rocher de Gibraltar",
+    "Franchissement du détroit en 711 ; coordonnées du point culminant, 36°07′28″ N, 5°20′35″ O."
+   ],
+   [
+    "Cordoue (émirat, 756)",
+    "Capitale de l'émirat ; coordonnées 37°53′24″ N, 4°46′48″ O."
+   ],
+   [
+    "Narbonne",
+    "Prise en 719 ou 720 ; coordonnées 43°11′01″ N, 3°00′15″ E."
+   ],
+   [
+    "Flèche pleine (Tanger vers Gibraltar)",
+    "Passage de Tariq ibn Ziyad, 711 ; tracé schématique. Tanger : 35°46′36″ N, 5°48′14″ O."
+   ],
+   [
+    "Flèche pleine (Gibraltar vers Narbonne)",
+    "Avancée vers le nord, jusqu'à Narbonne ; tracé schématique."
+   ]
+  ],
+  [
+   [
+    "Aix-la-Chapelle (Aachen)",
+    "Capitale de l'empire de Charlemagne à la fin du VIIIe siècle ; coordonnées 50°46′32″ N, 6°05′01″ E."
+   ],
+   [
+    "Verdun",
+    "Traité de Verdun, 843 ; coordonnées 49°09′43″ N, 5°23′15″ E."
+   ]
+  ],
+  [
+   [
+    "Rouen (Normandie)",
+    "Ville attaquée par les Normands à partir de 841 ; capitale du duché à partir de 912 ; coordonnées 49°26′34″ N, 1°05′19″ E."
+   ],
+   [
+    "Novgorod",
+    "Selon la chronique, Rurik devient souverain de Novgorod en 859 (conquête ou invitation) ; coordonnées 58°33′ N, 31°16′ E."
+   ],
+   [
+    "Kiev",
+    "Repère de la Rus' de Kiev ; coordonnées 50°27′ N, 30°31′24″ E."
+   ],
+   [
+    "Flèche pleine (Bergen vers l'Islande)",
+    "Colonisation de l'Islande à partir de vers 870 (874, arrivée d'Ingólfr Arnarson selon le Landnámabók) ; tracé schématique. Bergen : 60°23′22″ N, 5°19′48″ E."
+   ],
+   [
+    "Flèche pleine (Novgorod vers Kiev)",
+    "Route varègue vers Kiev, prise de Kiev en 882 selon la chronique ; tracé schématique."
+   ]
+  ],
+  [
+   [
+    "Budapest (bassin des Carpates)",
+    "Repère dans le bassin des Carpates ; coordonnées 47°29′33″ N, 19°03′05″ E."
+   ],
+   [
+    "Flèche pleine (steppe vers les Carpates)",
+    "Arrivée des Hongrois dans le bassin des Carpates en 895–896 ; tracé schématique."
+   ]
+  ],
+  [
+   [
+    "Kiev",
+    "Fondation traditionnellement datée de 482 ; baptême de la population en août 988 selon la Chronique primitive ; coordonnées 50°27′ N, 30°31′24″ E."
+   ]
+  ]
+ ]
+}

@@ -818,6 +818,17 @@ function atlasHref(cle,hash){
  if(!window.ATLAS_SAME_TAB){const v=Object.keys(atlasProgress.get("vu")).filter(k=>ATLAS_LINKS[k]);if(v.length)h+=(h?"&":"")+"vu="+v.join(".")}
  return(ATLAS_LINKS[cle]||"")+(h?"#"+h:"");
 }
+/* préchargement (5 décembre 2026) : chaque page est un fichier entier ; la télécharger d'avance (cache HTTP, 10 min sur GitHub Pages)
+   évite l'écran noir au changement de page. Une fois par page, seulement les pages publiées, jamais en mode économie de données. */
+const atlasPrecharges=new Set();
+function atlasPrefetch(cle){
+ try{ if(!window.ATLAS_SAME_TAB||!ATLAS_LINKS[cle]||!atlasPubliee(cle)||atlasPrecharges.has(cle))return;
+  const c=navigator.connection; if(c&&(c.saveData||/(^|-)2g$/.test(c.effectiveType||"")))return;
+  const u=new URL(atlasHref(cle),location.href); if(u.protocol==="file:"||u.href.split("#")[0]===location.href.split("#")[0])return;
+  atlasPrecharges.add(cle); fetch(u.href.split("#")[0],{credentials:"same-origin",priority:"low"}).catch(()=>{});
+ }catch(e){} }
+document.addEventListener("pointerover",e=>{ const a=e.target.closest&&e.target.closest("a[data-atlas]"); if(a) atlasPrefetch(a.getAttribute("data-atlas")); },{passive:true});
+document.addEventListener("touchstart",e=>{ const a=e.target.closest&&e.target.closest("a[data-atlas]"); if(a) atlasPrefetch(a.getAttribute("data-atlas")); },{passive:true});
 function atlasGo(cle,hash){
  if(!atlasPubliee(cle)){if(typeof akToast==="function")akToast(((ATLAS_PAGES.find(p=>p[0]===cle)||[])[1]||"Cette page")+" : "+ATLAS_AVENIR.toLowerCase()+".");return}
  const u=atlasHref(cle,hash);
@@ -2306,7 +2317,7 @@ function changerMode(m){ if(mode===m) return false;
  else if(m==="ouverture"){ shown=[]; auto=true; voler([cam.lon,10],1300,1); majOuverture(); }
  majEtat(); majHaut(); adresse(); return true; }
 function versFilm(i,lire){ changerMode("film"); afficher(i); playing=!!lire&&!RM&&cur<FIN; majEtat(); if(lire) sonJouer(); }   // mouvement réduit : pas d'avance automatique d'office
-function versExplorer(focus){ if(!changerMode("explorer")) return; majCartes(); vignettes(); if(focus!==false){ const t=$("#exTitre"); try{ t.focus({preventScroll:true}); }catch(e){} } $("#explorer").scrollTop=0; }
+function versExplorer(focus){ if(!changerMode("explorer")) return; majCartes(); vignettes(); try{ atlasPrefetch("antiquite"); }catch(e){} if(focus!==false){ const t=$("#exTitre"); try{ t.focus({preventScroll:true}); }catch(e){} } $("#explorer").scrollTop=0; }
 function majHaut(){ const r=repriseIdx(); $("#bFilmTxt").textContent=r?"Reprendre le film":"Revoir le film"; }
 function majOuverture(){ const r=repriseIdx(), vu=!!P.get("accueil.film"), un=$("#bUn"), deux=$("#bDeux"), trois=$("#bTrois");
  const ic=(n,t)=>akIcon(n,18)+"<span>"+t+"</span>";
@@ -2367,7 +2378,9 @@ ov.addEventListener("pointerleave",()=>{ if(hoverK){ hoverK=null; force=true; } 
 ov.addEventListener("wheel",e=>{ if(mode==="ouverture") return; e.preventDefault(); zoomer(cam.z*Math.exp(-e.deltaY*(e.deltaMode?.05:.0015))); },{passive:false});
 /* départ vers une carte ou le film (même onglet) : plongée vers la région, l'écran passe au noir, puis la page s'ouvre
    après environ une seconde de noir (demande du 3 décembre 2026) */
-window.atlasPlongee=(k,partir)=>{ const ll=k==="antiquite"?[38,36]:CONT[k]&&CONT[k].c; if(!ll||RM) return false;
+/* plongée supprimée (5 décembre 2026, demande de l'utilisateur) : elle ajoutait 2,5 s de noir avant même le chargement du film ;
+   le globe unique (plan vue monde) rendra toute transition inutile. Code gardé pour mémoire, non branché. */
+const atlasPlongeeAncienne=(k,partir)=>{ const ll=k==="antiquite"?[38,36]:CONT[k]&&CONT[k].c; if(!ll||RM) return false;
  auto=false; tw=null; voler(ll,1300,3.2);
  let v=document.querySelector(".ak-veil"); if(!v){ v=document.createElement("div"); v.className="ak-veil"; document.body.appendChild(v); }
  v.style.transition="opacity 1.4s cubic-bezier(.55,0,.9,.6)"; v.offsetWidth; v.classList.add("is-on");

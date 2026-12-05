@@ -421,13 +421,13 @@ html,body{margin:0;height:100%;background:#05070d;overflow:hidden;overscroll-beh
  .f-turn .ak-card__body{grid-column:2;grid-row:1;padding:10px 12px 8px}
  .f-turn:not(:has(img)) .ak-card__body{grid-column:1/-1}
  .f-turn .ak-card__bar{grid-column:1/-1}
- .f-turn .ak-card__title{font-size:19px}
+ .f-turn .ak-card__title{font-size:18px}
  .f-turn .ak-card__text{margin-bottom:6px;font-size:13.5px}
  .f-turn-go{top:6px;right:6px;transform:none;width:42px;height:42px}
  .f-turn .ak-card__body{padding-right:12px} .f-turn .ak-card__title,.f-turn .ak-card__date{padding-right:40px}
  .f-turn-s{font-size:15.5px}
- /* le carton prend la place des sous-titres, en bas : le lieu de l'événement reste visible au centre */
- .f-turn{top:auto;bottom:calc(var(--fh) + 30px + env(safe-area-inset-bottom,0px));max-height:calc(100% - var(--fh) - 190px);overflow:auto}
+ /* le carton se pose juste au-dessus des sous-titres (deux lignes réservées), qui restent visibles : retour de l'utilisateur, 4 décembre */
+ .f-turn{top:auto;bottom:calc(var(--fh) + 94px + env(safe-area-inset-bottom,0px));max-height:calc(100% - var(--fh) - 254px);overflow:auto}
  .f-subs p{font-size:15.5px;padding:3px 9px}
  #start{background:linear-gradient(180deg,rgba(5,7,13,.3) 0%,rgba(5,7,13,.12) 20%,rgba(5,7,13,.88) 42%,#05070d 62%)}
  .f-title{padding:0 18px 20px;margin-top:max(300px,38vh)}
@@ -435,10 +435,13 @@ html,body{margin:0;height:100%;background:#05070d;overflow:hidden;overscroll-beh
  .f-chaps{grid-template-columns:1fr}
  .f-end{padding-top:68px}
 }
-/* mode téléphone (classe tel) : le carton porte la phrase en cours, les sous-titres s'effacent pendant qu'il est affiché */
-.f-turn-s{margin:0 0 8px;font-size:15px;line-height:1.45;color:var(--ak-text,#f2ead6)}
-.film.tel:has(#card.on) .f-low{visibility:hidden}
-@media (max-height:560px) and (min-width:721px){.film.tel .f-turn{left:auto;right:max(16px,env(safe-area-inset-right,0px));top:64px;width:min(460px,52vw);transform:translate(14px,0);max-height:calc(100% - var(--fh) - 96px);overflow:auto}.film.tel .f-turn.on{transform:none}.film.tel .f-turn .ak-card__img{display:none}}
+/* téléphone : les sous-titres restent affichés pendant les cartons (la phrase n'est plus recopiée dans le carton) */
+.f-turn-s{display:none}
+/* téléphone couché : carton à droite ; la date, les sous-titres et la scène se décalent dans la partie gauche (retour de l'utilisateur, 5 décembre) */
+@media (max-height:560px) and (min-width:721px){.film.tel{--cw:min(400px,46vw)}.film.tel .f-clock,.film.tel .f-low{transition:left .5s var(--ak-ease),width .5s var(--ak-ease),transform .5s var(--ak-ease),opacity .5s ease}
+ .film.tel:has(.f-turn.on) .f-clock{left:calc((100% - var(--cw) - 16px)/2)}.film.tel:has(.f-turn.on) .f-low{left:calc((100% - var(--cw) - 16px)/2);width:calc(100% - var(--cw) - 48px)}
+ .film.tel:has(.f-turn.on) .f-pop{opacity:0}}
+@media (max-height:560px) and (min-width:721px){.film.tel .f-turn{left:auto;right:max(16px,env(safe-area-inset-right,0px));top:64px;width:var(--cw);transform:translate(14px,0);max-height:calc(100% - var(--fh) - 96px);overflow:auto}.film.tel .f-turn.on{transform:none}.film.tel .f-turn .ak-card__img{display:none}.film.tel .f-turn .ak-card__title{font-size:17px;margin-bottom:4px}}
 @media (max-height:560px) and (min-width:721px){.f-title{padding-top:64px}.f-title .ak-display{font-size:clamp(34px,5vw,56px);margin:6px 0 10px}.f-turn{max-height:calc(100% - 150px)}}
 @media (prefers-reduced-motion:reduce){.f-banner,.f-turn,.f-suite,.f-low{transition:opacity .2s!important}.f-banner,.f-banner.on{transform:translate(-50%,0)}.f-turn,.f-turn.on{transform:translate(0,-50%)}}
 @media (prefers-reduced-motion:reduce) and (max-width:720px){.f-turn,.f-turn.on{transform:none}}
@@ -485,6 +488,7 @@ html,body{margin:0;height:100%;background:#05070d;overflow:hidden;overscroll-beh
    <button class="ak-btn ak-btn--icon ak-btn--ghost" id="prev" type="button" aria-label="Plan précédent" data-ak-tip="Plan précédent (←)"><span data-ak-icon="precedent"></span></button>
    <button class="ak-btn ak-btn--icon ak-btn--pri ak-btn--round" id="play" type="button" aria-label="Lecture" data-ak-tip="Lecture ou pause (Espace)"></button>
    <button class="ak-btn ak-btn--icon ak-btn--ghost" id="next" type="button" aria-label="Plan suivant" data-ak-tip="Plan suivant (→)"><span data-ak-icon="suivant"></span></button>
+   <button class="ak-btn ak-btn--icon ak-btn--ghost" id="toEnd" type="button" aria-label="Aller à la fin du film" data-ak-tip="Aller à la fin"><span data-ak-icon="fin"></span></button>
   </div>
   <div class="ak-frise__track" id="track">
    <div class="ak-frise__segs" id="segs" role="group" aria-label="Actes du film"></div>
@@ -1593,7 +1597,7 @@ function anchor(R){ if(R.anc) return R.anc; const g=R.f.geometry; let best=null,
 /* téléphone (écran étroit au chargement) : durée de chaque plan = temps de lecture de son texte (≈ 19 signes/s + 0,6 s par phrase),
    déplacements plus courts, carton de tournant le temps de lire son titre et sa phrase (décembre 2026, demande de l'utilisateur) */
 const TEL=matchMedia("(max-width:720px), (pointer:coarse) and (max-height:500px)").matches; // téléphone, debout ou couché
-let cardVu=-1, cardH=300; // téléphone : plan dont le carton a été fermé par la flèche ; hauteur du carton
+let cardVu=-1, cardH=300, cardW=400; // téléphone : plan dont le carton a été fermé par la flèche ; hauteur du carton
 const lecture=s=>(s.match(/[^.!?]+[.!?]+(\s|$)/g)||[s]).reduce((a,x)=>a+.6+x.trim().length/19,0);
 const PLANS=FILM.plans.map((p,i)=>{ const raw=Array.isArray(p[4])?[[p[4][0],p[4][1]]]:p[4].path, z=Array.isArray(p[4])?p[4][2]:p[4].z;
  const mv=i===0?0:(RM?1.0:TEL?1.6:2.2);
@@ -1917,6 +1921,7 @@ function begin(t,auto){ if(auto!==false) audio(); const from=titlePose(), wasTit
  if(RM||!wasTitle){ play(); return; }
  intro={t0:performance.now(),dur:1900,from}; stage.dataset.play="1"; dirty=true; }
 function finish(){ playing=false; setPlayUI(); setMode("end"); mem.set("reprise.antiquite",null); LOG.push({e:"fin"}); }
+$("#toEnd").onclick=()=>{ doSeek(TOTAL); finish(); };   // bouton ⏭ du lecteur : écran de fin (demande de l'utilisateur, 4 décembre)
 function advance(d){ const g0=g; g+=d; if(g>=TOTAL-.01){ g=TOTAL-.01; finish(); return; } for(const S of SPARK) if(S.g!=null&&g0<S.g&&g>=S.g) chime(); }
 function bannerAt(st){ const p=st.p; if(st.t>=4.2||st.card) return null; const prev=PLANS[p.i-1], newAct=!prev||prev.act!==p.act, a=FILM.acts[p.act];
  if(p.back>=20&&prev) return [p.kind==="bascule"?"Pendant ce temps, "+p.where+"…":"Retour "+p.where,"On remonte à "+fmtYear(p.y0,1)];
@@ -1947,7 +1952,7 @@ function update(st){
  if(bk!==uBan){ uBan=bk; if(ban){ banner.textContent=""; if(ban[1]) banner.appendChild(el("small",null,ban[1])); banner.appendChild(el("b",null,ban[0])); } banner.classList.toggle("on",!!ban); }
  const sub=subsOn&&!st.bare?st.sub:""; if(sub!==uSub){ uSub=sub; subP.textContent=sub; subP.hidden=!sub; }
  const ck=st.card&&p.turn&&!st.bare?p.i:-1;
- if(ck>=0&&TEL) cardH=cardEl.offsetHeight;
+ if(ck>=0&&TEL){ cardH=cardEl.offsetHeight; cardW=cardEl.offsetWidth; }
  if(ck!==uCard){ uCard=ck; uCardS=null; if(ck>=0){ fillCard(p); LOG.push({e:"carton",plan:p.i,g:+g.toFixed(2)}); } cardEl.classList.toggle("on",ck>=0); }
  if(ck>=0) cardBar.style.width=clamp((st.t-p.move-p.tc)/(p.vu||p.card)*100,0,100).toFixed(1)+"%";
  if(ck>=0&&p.vu&&st.sub!==uCardS){ uCardS=st.sub; $("#cardS").textContent=st.sub||""; $("#cardS").hidden=!st.sub; } // la phrase en cours s'affiche dans le carton
@@ -1962,7 +1967,7 @@ function render(){
  if(mode==="title"&&!intro){ const st=stateAt(0), q=titlePose(); st.ll=q.ll; st.z=q.z; st.cx=q.cx; st.cy=q.cy; st.bare=true; st.g=0; draw(st); return; }
  const st=stateAt(g); st.g=g;
  if(intro){ const u=ease(clamp((performance.now()-intro.t0)/intro.dur,0,1)), a=intro.from; st.ll=d3.geoInterpolate(a.ll,st.ll)(u); st.z=Math.exp(lerp(Math.log(a.z),Math.log(st.z),u)); st.cx=lerp(a.cx,W/2,u); st.cy=lerp(a.cy,H/2,u); st.bare=u<.7; }
- else { st.ll=[st.ll[0]+off.dl,clamp(st.ll[1]+off.dp,-80,80)]; st.z=clamp(st.z*off.dz,.8,9); if(st.cf&&narrow) st.cy=H/2-st.cf*clamp(cardH/2,0,H*.22); } // téléphone : la scène remonte au-dessus du carton
+ else { st.ll=[st.ll[0]+off.dl,clamp(st.ll[1]+off.dp,-80,80)]; st.z=clamp(st.z*off.dz,.8,9); if(st.cf&&narrow) st.cy=H/2-st.cf*clamp((cardH+64)/2,0,H*.25); else if(st.cf&&TEL) st.cx=W/2-st.cf*(cardW+16)/2; } // téléphone : la scène remonte au-dessus du carton (debout) ou passe à sa gauche (couché)
  if(mode==="end") st.bare=true; // écran de fin : la Terre et les tracés, sans étiquettes
  draw(st); update(st);
 }

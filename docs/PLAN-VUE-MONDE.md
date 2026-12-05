@@ -245,8 +245,8 @@ Chaque étape est commitée, testée et vérifiée sur les planches de captures,
 ---
 
 ## 8. Questions encore ouvertes
-1. **Quel continent pour le premier jalon ?** Proposition : l'**Europe**. C'est la carte la plus fournie, et elle permet de tester
-   le brouillard sur la Méditerranée : Afrique du Nord et Proche-Orient visibles en pénombre. Autre candidat : l'**Afrique**, plus
-   légère, pour valider d'abord le moteur à moindre poids.
+1. ~~Quel continent pour le premier jalon ?~~ **Décidé par l'utilisateur (5 décembre 2026) : l'Europe en premier.** C'est la carte
+   la plus fournie, et elle permet de tester le brouillard sur la Méditerranée : Afrique du Nord et Proche-Orient visibles en
+   pénombre. Le travail commence sur `dev`, puisque `main` est publié (accueil et film antique) depuis le 5 décembre 2026.
 2. Le résumé « avant l'an 1000 » sur rail : faut-il garder les mêmes scènes et textes qu'aujourd'hui, seulement transposés sur le
    globe, ou les retravailler (rythme, sous-titres) ?

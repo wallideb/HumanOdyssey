@@ -670,7 +670,7 @@ function begin(t,auto){ if(auto!==false) audio(); const from=titlePose(), wasTit
  if(auto===false){ playing=false; setPlayUI(); return; }
  if(RM||!wasTitle){ play(); return; }
  intro={t0:performance.now(),dur:1900,from}; stage.dataset.play="1"; dirty=true; }
-function finish(){ playing=false; setPlayUI(); setMode("end"); mem.set("reprise.antiquite",null); LOG.push({e:"fin"}); }
+function finish(){ playing=false; setPlayUI(); setMode("end"); try{ atlasPrefetch("accueil"); }catch(e){} mem.set("reprise.antiquite",null); LOG.push({e:"fin"}); }
 $("#toEnd").onclick=()=>{ doSeek(TOTAL); finish(); };   // bouton ⏭ du lecteur : écran de fin (demande de l'utilisateur, 4 décembre)
 function advance(d){ const g0=g; g+=d; if(g>=TOTAL-.01){ g=TOTAL-.01; finish(); return; } for(const S of SPARK) if(S.g!=null&&g0<S.g&&g>=S.g) chime(); }
 function bannerAt(st){ const p=st.p; if(st.t>=4.2||st.card) return null; const prev=PLANS[p.i-1], newAct=!prev||prev.act!==p.act, a=FILM.acts[p.act];

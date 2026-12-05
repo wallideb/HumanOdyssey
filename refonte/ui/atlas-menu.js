@@ -82,6 +82,17 @@ function atlasHref(cle,hash){
  if(!window.ATLAS_SAME_TAB){const v=Object.keys(atlasProgress.get("vu")).filter(k=>ATLAS_LINKS[k]);if(v.length)h+=(h?"&":"")+"vu="+v.join(".")}
  return(ATLAS_LINKS[cle]||"")+(h?"#"+h:"");
 }
+/* préchargement (5 décembre 2026) : chaque page est un fichier entier ; la télécharger d'avance (cache HTTP, 10 min sur GitHub Pages)
+   évite l'écran noir au changement de page. Une fois par page, seulement les pages publiées, jamais en mode économie de données. */
+const atlasPrecharges=new Set();
+function atlasPrefetch(cle){
+ try{ if(!window.ATLAS_SAME_TAB||!ATLAS_LINKS[cle]||!atlasPubliee(cle)||atlasPrecharges.has(cle))return;
+  const c=navigator.connection; if(c&&(c.saveData||/(^|-)2g$/.test(c.effectiveType||"")))return;
+  const u=new URL(atlasHref(cle),location.href); if(u.protocol==="file:"||u.href.split("#")[0]===location.href.split("#")[0])return;
+  atlasPrecharges.add(cle); fetch(u.href.split("#")[0],{credentials:"same-origin",priority:"low"}).catch(()=>{});
+ }catch(e){} }
+document.addEventListener("pointerover",e=>{ const a=e.target.closest&&e.target.closest("a[data-atlas]"); if(a) atlasPrefetch(a.getAttribute("data-atlas")); },{passive:true});
+document.addEventListener("touchstart",e=>{ const a=e.target.closest&&e.target.closest("a[data-atlas]"); if(a) atlasPrefetch(a.getAttribute("data-atlas")); },{passive:true});
 function atlasGo(cle,hash){
  if(!atlasPubliee(cle)){if(typeof akToast==="function")akToast(((ATLAS_PAGES.find(p=>p[0]===cle)||[])[1]||"Cette page")+" : "+ATLAS_AVENIR.toLowerCase()+".");return}
  const u=atlasHref(cle,hash);

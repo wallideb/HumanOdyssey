@@ -512,3 +512,6 @@ Audit par clics réels (`AUDIT_BASE=https://wallideb.github.io/HumanOdyssey/dev/
   - accueil couché : le carton s'ajuste à son texte (il restait un grand vide en bas). Les boîtes des étiquettes ont la hauteur
     réelle du texte (15 px sur téléphone), et quand aucune place n'est libre, c'est la moins gênante qui est retenue (« Bacho Kiro »
     chevauchait la date du trajet).
+- **Film antique, téléphone (5 décembre 2026, demande de l'utilisateur)** : plus de pastille « La suite après le film : carte… »
+  sur téléphone, debout ou couché (place perdue, peu utile) ; elle reste sur ordinateur. Les cartes restent proposées à
+  l'écran de fin.

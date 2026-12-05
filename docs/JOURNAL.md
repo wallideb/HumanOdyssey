@@ -519,6 +519,14 @@ Audit par clics réels (`AUDIT_BASE=https://wallideb.github.io/HumanOdyssey/dev/
   `main`. La publication a réussi. En ligne, à la racine : accueil (film du peuplement), film antique, crédits et mentions. Les
   six cartes sont absentes de la racine (404), grisées « À venir prochainement » dans les menus et au choix des explorations.
   `dev/` reste complet. Vérifié en ligne : codes de réponse et captures téléphone.
+- **Écran noir entre l'accueil et le film antique (5 décembre 2026, retour de l'utilisateur sur `main`)** : chaque page est un
+  fichier entier ; passer de l'une à l'autre recharge tout, globe compris. Mesures (téléphone simulé, processeur ÷4) : page de
+  659 Ko compressés (2 Mo une fois décompressée, avec les tracés), analyse ≈ 1,1 s, textures ≈ 0,4 s. Avant cela, l'accueil
+  jouait une plongée de 2,5 s qui finissait au noir. Corrections :
+  - plongée supprimée (code gardé, non branché), départ par le voile court du kit (0,3 s) ;
+  - préchargement des pages publiées (`atlasPrefetch`, kit) : au survol ou au toucher d'un lien, au choix des explorations (film
+    antique), à l'écran de fin du film (accueil). Vérifié dans Chromium avec les en-têtes de cache de GitHub Pages : la
+    navigation est servie depuis le cache (0 octet transféré). Non vérifié sous Safari.
 - **Vue monde, premier jalon : l'Europe (5 décembre 2026, demande de l'utilisateur)**, branche `claude/eloquent-wozniak-hfmuhc`,
   plan `docs/PLAN-VUE-MONDE.md` (état des étapes ajouté au plan). Réponse de l'utilisateur à la question ouverte : garder les
   scènes, voir si retravailler le rythme suffit ; ne rien inventer ; respecter l'aspect et la fluidité des films.

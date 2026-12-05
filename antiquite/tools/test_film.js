@@ -116,7 +116,7 @@ const check=(nom,cond,detail)=>{ if(cond){ ok++; console.log('ok   '+nom); } els
  // fin
  await p.evaluate(()=>{ __film.seek(__film.TOTAL-.4); __film.play(); }); await p.waitForTimeout(1500);
  r=await p.evaluate(()=>({mode:__film.mode(),liens:[...document.querySelectorAll('#nextGrid a')].map(a=>a.getAttribute('href')||''),reprise:atlasProgress.get('reprise.antiquite')}));
- check('fin : écran « La suite », six cartes avec lien profond #annee=1000, reprise effacée',r.mode==='end'&&r.liens.length===6&&r.liens.every(h=>/#annee=1000/.test(h))&&!r.reprise,r);
+ check('fin : écran « La suite », six continents (cartes : lien profond #annee=1000 ; Europe : vue monde #continent=europe), reprise effacée',r.mode==='end'&&r.liens.length===6&&r.liens.every(h=>/monde\/europe\.html/.test(h)?/#continent=europe/.test(h):/#annee=1000/.test(h))&&r.liens.filter(h=>/#continent=europe/.test(h)).length===1&&!r.reprise,r);
  await p.click('#again'); await p.waitForTimeout(300);
  check('« Revoir le film » repart du début',await p.evaluate(()=>__film.mode()==='film'&&__film.playing()&&__film.g()<2));
  await p.context().close();

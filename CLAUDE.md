@@ -8,7 +8,9 @@ L'historique complet du projet est dans `docs/JOURNAL.md` (à compléter à la f
 Site statique, en français, publié sur GitHub Pages :
 - **accueil** : le peuplement de la Terre (`accueil/`) → `site/index.html` ;
 - **six cartes interactives « Royaumes et empires »**, de l'an 1000 à 2026 : Asie, Afrique, Europe, Amérique du Nord, Amérique du Sud, Océanie → `site/cartes/*.html` ;
-- **film** « Le monde antique, de l'écriture à 476 » (`antiquite/`) → `site/films/antiquite.html`.
+- **film** « Le monde antique, de l'écriture à 476 » (`antiquite/`) → `site/films/antiquite.html` ;
+- **vue monde** (essai, `docs/PLAN-VUE-MONDE.md`), premier jalon : résumé de l'Europe avant l'an 1000 sur le globe (`monde/`) →
+  `site/monde/europe.html`, ouverte depuis la fin du film antique quand elle est publiée.
 Chaque page est un fichier HTML autonome (données et code intégrés). Dans `site/`, polices et bibliothèques sont copiées dans
 `assets/` par `tools/build_site.py` ; seule ressource externe : les images des événements servies par Wikimedia Commons.
 Pages annexes : `credits.html` et `mentions-legales.html` (source `pages/`).
@@ -38,6 +40,7 @@ Pages annexes : `credits.html` et `mentions-legales.html` (source `pages/`).
 | `asie/`, `src/` (= Afrique), `europe/`, `amnord/`, `amsud/`, `oceanie/` | Données d'une carte : fichiers `d*.js` (dans `data/` pour Europe, Amériques, Océanie), `out/` (géométrie, drapeaux, projection), `x_major.js` (événements majeurs = mode Essentiel), `x_images.js` (images Commons), scripts de géométrie `*.mjs` |
 | `tours_<carte>.json` | Visites guidées |
 | `accueil/`, `antiquite/` | Accueil et film : sources, `build.py`, tests |
+| `monde/` | Vue monde : `src.html` (moteur dérivé du film antique), `build.py`, `donnees/<carte>/` (`brut.json` scènes relues, `topo.json` tracés en lon/lat, `film.json` plans), `outils/` (extraction, contrôle par points, plans, captures ; chaîne décrite en tête de `build.py`) |
 | `refonte/ui/` | Kit d'interface commun (menu de l'atlas, icônes, styles) |
 | `refonte/globe/` | Texture et module de la Terre (accueil, film) |
 | `refonte/tests/`, `tools/` | Tests et outils (voir plus bas) ; `tools/ponctuels/` : scripts de mise au point anciens, non adaptés au dépôt |
@@ -54,7 +57,8 @@ npm install                                   # une fois : d3-geo, d3-array, top
 python3 moteur/build.py toutes --silencieux   # six cartes → <dossier>/<carte>.html
 (cd accueil && python3 build.py)              # accueil
 (cd antiquite && python3 film_data.py && python3 build.py)   # film
-python3 tools/build_site.py                   # site/ + site.zip ; doit afficher 8 lignes « restantes: 0 »
+python3 monde/build.py europe                 # vue monde → monde/europe.html (+ monde/build/europe-test.html)
+python3 tools/build_site.py                   # site/ + site.zip ; doit afficher 11 lignes « restantes: 0 » (dev)
 ATLAS_CIBLE=main python3 tools/build_site.py # version publiée sur main : pages de publication.json seulement
 ```
 `moteur/build.py <carte> --donnees <dossier> --sortie <fichier> --charset` construit une page d'essai ouvrable en `file://`.
@@ -70,7 +74,9 @@ RAPIDE=1 node refonte/tests/pauses.js          # pauses sur tous les événement
 node tools/test_images.js                      # cartons illustrés, bureau + téléphone (VP=1280x720 pour un portable)
 node tools/test_signal.js                      # drapeau de signalement (carton et fiche), images bloquées
 (cd accueil && node tests/parcours.js)         # accueil : 71 contrôles
-(cd antiquite && node tools/test_film.js)      # film : 67 contrôles
+(cd antiquite && node tools/test_film.js)      # film : 69 contrôles
+node monde/outils/captures.js europe tous      # vue monde : parcours complet bureau + téléphone (≈ 16 min), « TOUT PASSE »
+python3 tools/planche.py monde/build/captures tel 4 390   # planches de la vue monde (bureau : « bureau 2 900 »)
 bash tools/ux_tout.sh                          # audit par clics réels, 8 pages × bureau/téléphone, ≈ 40 min, 16 lignes « FIN »
 node tools/ux_bilan.js refonte/audit           # bilan de l'audit
 python3 tools/planche.py refonte/audit <page>-<bureau|tel> 2 1000   # planches de captures à relire à l'œil

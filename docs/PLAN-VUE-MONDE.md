@@ -242,11 +242,34 @@ Chaque étape est commitée, testée et vérifiée sur les planches de captures,
 | 6. Vérification | Scénarios `tools/ux_scenarios.js`, audit complet, budget de poids et de performance | « FIN » sur tous les scénarios, défauts corrigés |
 | 7. Intégration | Lien depuis l'accueil et le menu ; les six cartes restent accessibles | Mise en ligne sur `dev`, puis décision de l'utilisateur pour `main` et pour le retrait éventuel des cartes |
 
+### État des étapes (5 décembre 2026, Europe)
+- **Étape 1 faite** : `monde/outils/extraire.js` relit les 13 scènes de la carte d'Europe et ramène leurs tracés en longitude et
+  latitude (segments densifiés avant l'inversion de la projection) ; TopoJSON quantifié par mapshaper : 127 Ko (41 Ko compressé).
+  Contrôle par points (`monde/outils/controle.mjs`, une grille de 6 px sur chaque scène) : 211 923 points, 33 écarts, tous
+  expliqués (bords de tracés, à moins de 1,5 px), 0 non expliqué.
+- **Étape 2 en partie** : le moteur A (celui du film antique) est repris pour le résumé ; **le moteur B n'a pas été prototypé** et
+  le prototype prévu (Méditerranée 1000 → 1500, ~100 entités) reste à faire avant l'exploration libre (étape 4), où le nombre de
+  polygones sera bien plus grand. Mesures faites dans le bac à sable (rendu WebGL logiciel, sans carte graphique, donc sans valeur
+  absolue) : la vue monde tourne au même rythme que le film antique dans les mêmes conditions (bureau 21 à 24 images/s contre 17 à
+  27 ; téléphone émulé, processeur ralenti ×4 : 5 à 6 contre 5 à 7). L'objectif 60 / 30 images/s n'est **pas vérifié** : il faut
+  une mesure sur un vrai ordinateur et un vrai téléphone.
+- **Étape 3 faite sur `dev`** (page `monde/europe.html`, source `monde/src.html`, construction `monde/build.py`) : fin du film
+  antique → carte « Europe » → la caméra vole vers l'Europe → question « Voulez-vous voir le résumé avant l'an 1000… » → résumé
+  sur rail (13 scènes, 8 min 51 s sur ordinateur, 7 min 3 s sur téléphone) → écran de fin vers la carte d'Europe à partir de l'an
+  1000 (l'exploration libre n'existe pas encore). Rythme retravaillé sans texte nouveau : sous-titres phrase par phrase,
+  horloge qui suit les années citées, caméra qui s'approche du lieu nommé par la phrase, flèches de migration qui se tracent,
+  lieux cités en surbrillance, brouillard avec portée réglable (500 à 4 000 km, 1 800 par défaut sur ordinateur, 1 200 sur
+  téléphone, gardée dans le navigateur). Les autres continents mènent à leur carte actuelle (an 1000).
+  Parcours contrôlé par `monde/outils/captures.js` (bureau et téléphone, planches relues).
+
 ---
 
 ## 8. Questions encore ouvertes
 1. ~~Quel continent pour le premier jalon ?~~ **Décidé par l'utilisateur (5 décembre 2026) : l'Europe en premier.** C'est la carte
    la plus fournie, et elle permet de tester le brouillard sur la Méditerranée : Afrique du Nord et Proche-Orient visibles en
    pénombre. Le travail commence sur `dev`, puisque `main` est publié (accueil et film antique) depuis le 5 décembre 2026.
-2. Le résumé « avant l'an 1000 » sur rail : faut-il garder les mêmes scènes et textes qu'aujourd'hui, seulement transposés sur le
-   globe, ou les retravailler (rythme, sous-titres) ?
+2. ~~Le résumé « avant l'an 1000 » sur rail : garder les scènes ou les retravailler ?~~ **Décidé par l'utilisateur (5 décembre
+   2026)** : « les scènes actuelles sont importantes, voir si retravailler le rythme suffit à en faire un film intéressant. N'invente
+   rien. Tout doit être sourcé ; en l'absence de sources multiples, Wikipédia fait foi. Respecter l'aspect graphique et la fluidité
+   des films initiaux. » Appliqué au premier jalon : textes, titres, dates, lieux et flèches des 13 scènes de l'Europe repris tels
+   quels ; seul le rythme est retravaillé (voir l'état des étapes ci-dessous).

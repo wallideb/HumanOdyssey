@@ -519,3 +519,24 @@ Audit par clics réels (`AUDIT_BASE=https://wallideb.github.io/HumanOdyssey/dev/
   `main`. La publication a réussi. En ligne, à la racine : accueil (film du peuplement), film antique, crédits et mentions. Les
   six cartes sont absentes de la racine (404), grisées « À venir prochainement » dans les menus et au choix des explorations.
   `dev/` reste complet. Vérifié en ligne : codes de réponse et captures téléphone.
+- **Vue monde, premier jalon : l'Europe (5 décembre 2026, demande de l'utilisateur)**, branche `claude/eloquent-wozniak-hfmuhc`,
+  plan `docs/PLAN-VUE-MONDE.md` (état des étapes ajouté au plan). Réponse de l'utilisateur à la question ouverte : garder les
+  scènes, voir si retravailler le rythme suffit ; ne rien inventer ; respecter l'aspect et la fluidité des films.
+  - étape 1 : les 13 scènes « avant l'an 1000 » de la carte d'Europe relues dans la page construite et ramenées en longitude et
+    latitude (`monde/outils/extraire.js`), TopoJSON quantifié 127 Ko (41 Ko compressé), contrôle par points sans écart non
+    expliqué (`monde/outils/controle.mjs` : 211 923 points, 33 écarts de bord) ;
+  - page `monde/europe.html` (source `monde/src.html`, dérivée du moteur du film antique) : choix du continent, vol de la caméra,
+    question, résumé sur rail, écran de fin ; brouillard et portée réglable ; aucun texte nouveau (sous-titres = phrases des
+    scènes ; horloge = années citées ; caméra = lieux cités ; flèches = flèches des scènes) ;
+  - relecture des planches (bureau et téléphone) : chevauchements corrigés (points des lieux, symboles de thème, sous-titres et
+    bandeau évités par les étiquettes ; étiquettes des lieux cités placées avant celles des entités), horloge qui restait bloquée
+    quand une phrase citait plusieurs années, scène 9 trop dézoomée (califat abbasside écarté du cadrage), libellés « Rome » ou
+    « Carthage » doublés, « J.-C. » coupé en fin de ligne ;
+  - intégration : page publiée sur `dev` seulement ; fin du film antique : la carte « Europe » mène à la vue monde quand elle est
+    publiée ; lien `monde` du kit (11 liens) ; action de publication et crédits complétés ; `docs/site.md5` régénéré (41 fichiers,
+    construction déterministe) ; `europe/data/d11_intro.js` : « av. J.-C.. » corrigé ;
+  - tests : site (dev et main) TOUT PASSE ; fonctions des cartes 12 [OK] ; film antique 69/69 ; vue monde
+    (`monde/outils/captures.js`) bureau 8 min 51 s et téléphone 7 min 3 s sans erreur ; audit par clics du film antique
+    (bureau, téléphone) : signalements habituels seulement ;
+  - non fait : moteur B, mesure de fluidité sur vrai matériel (dans le bac à sable, rendu logiciel : même rythme que le film
+    antique), Safari.

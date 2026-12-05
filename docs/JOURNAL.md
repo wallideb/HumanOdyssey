@@ -515,3 +515,7 @@ Audit par clics réels (`AUDIT_BASE=https://wallideb.github.io/HumanOdyssey/dev/
 - **Film antique, téléphone (5 décembre 2026, demande de l'utilisateur)** : plus de pastille « La suite après le film : carte… »
   sur téléphone, debout ou couché (place perdue, peu utile) ; elle reste sur ordinateur. Les cartes restent proposées à
   l'écran de fin.
+- **Première publication de `main` (5 décembre 2026, demande de l'utilisateur)** : `dev` (1fbcc34) poussé en avance rapide sur
+  `main`. La publication a réussi. En ligne, à la racine : accueil (film du peuplement), film antique, crédits et mentions. Les
+  six cartes sont absentes de la racine (404), grisées « À venir prochainement » dans les menus et au choix des explorations.
+  `dev/` reste complet. Vérifié en ligne : codes de réponse et captures téléphone.

@@ -491,3 +491,15 @@ Audit par clics réels (`AUDIT_BASE=https://wallideb.github.io/HumanOdyssey/dev/
     étroits, outils sous la fiche) ;
   - reste à voir : sur téléphone, la scène 2 de l'Europe recule beaucoup (Grande-Bretagne → Anatolie), et l'on voit le bord des
     données de la carte. Safari n'est pas testé.
+- **Retours téléphone, suite (5 décembre 2026)** :
+  - accueil, choix des explorations : sur iPhone, la liste ne défilait pas. Le panneau défilant était en `pointer-events:none`, et
+    WebKit ne fait pas défiler un tel conteneur. Il commence maintenant sous le globe et reçoit le doigt (Chromium défilait
+    déjà ; la correction n'a pas pu être vérifiée sous WebKit) ;
+  - **téléphone couché** (essais à 844×390 et 932×430) :
+    - film antique : le carton du tournant est à droite ; la date, les sous-titres et la scène passent à sa gauche ; la pastille
+      « humains vivants » s'efface le temps du carton ;
+    - accueil : un écran bas et tactile (moins de 520 px de haut) compte comme téléphone. Le carton tient entre la barre du haut
+      et le lecteur, son texte défile ; les noms de lieux restent à gauche du carton ; la pastille suit la hauteur du titre de
+      l'horloge ;
+    - récit avant l'an 1000 des cartes : carton court en haut à droite, au-dessus de la frise ; date dans la partie libre ;
+  - titres des cartons plus petits sur téléphone : 18 px debout, 17 px couché.

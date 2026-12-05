@@ -60,7 +60,7 @@ const iel=(()=>{ const c=document.createElement("article"); c.className="ak-card
  if(typeof akIcon==="function"){ $("#ifPrec").innerHTML=akIcon("precedent"); $("#ifSuiv").innerHTML=akIcon("suivant"); $("#ifFin").innerHTML=akIcon("fin"); }
  return {c,f,tip}; })();
 const icomplet=()=>typeof MODE==="undefined"||MODE==="complet";
-const itel=()=>innerWidth<=820;   // téléphone : carton court (titre + trois lignes), texte complet sur demande
+const itel=()=>innerWidth<=820||innerHeight<=500;   // téléphone (debout ou couché) : carton court (titre + trois lignes), texte complet sur demande
 const idur=S=>itel()&&!(intro&&intro.lire)?Math.max(11000,Math.min(S.x.length,240)*55)/IVIT[ivit]:Math.min(110000,Math.max(11000,(S.x.length+(icomplet()?(S.k||[]).reduce((n,q)=>n+q[0].length+q[1].length,0):0))*55))/IVIT[ivit];
 function introCard(){ if(!intro) return;
  const S=SCENES[intro.i], N=SCENES.length, used=[...new Set(S.ar.map(a=>a[0]))], der=intro.i===N-1;

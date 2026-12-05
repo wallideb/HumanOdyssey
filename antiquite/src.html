@@ -126,7 +126,7 @@ html,body{margin:0;height:100%;background:#05070d;overflow:hidden;overscroll-beh
  .f-turn .ak-card__body{grid-column:2;grid-row:1;padding:10px 12px 8px}
  .f-turn:not(:has(img)) .ak-card__body{grid-column:1/-1}
  .f-turn .ak-card__bar{grid-column:1/-1}
- .f-turn .ak-card__title{font-size:19px}
+ .f-turn .ak-card__title{font-size:18px}
  .f-turn .ak-card__text{margin-bottom:6px;font-size:13.5px}
  .f-turn-go{top:6px;right:6px;transform:none;width:42px;height:42px}
  .f-turn .ak-card__body{padding-right:12px} .f-turn .ak-card__title,.f-turn .ak-card__date{padding-right:40px}
@@ -142,7 +142,11 @@ html,body{margin:0;height:100%;background:#05070d;overflow:hidden;overscroll-beh
 }
 /* téléphone : les sous-titres restent affichés pendant les cartons (la phrase n'est plus recopiée dans le carton) */
 .f-turn-s{display:none}
-@media (max-height:560px) and (min-width:721px){.film.tel .f-turn{left:auto;right:max(16px,env(safe-area-inset-right,0px));top:64px;width:min(460px,52vw);transform:translate(14px,0);max-height:calc(100% - var(--fh) - 96px);overflow:auto}.film.tel .f-turn.on{transform:none}.film.tel .f-turn .ak-card__img{display:none}}
+/* téléphone couché : carton à droite ; la date, les sous-titres et la scène se décalent dans la partie gauche (retour de l'utilisateur, 5 décembre) */
+@media (max-height:560px) and (min-width:721px){.film.tel{--cw:min(400px,46vw)}.film.tel .f-clock,.film.tel .f-low{transition:left .5s var(--ak-ease),width .5s var(--ak-ease),transform .5s var(--ak-ease),opacity .5s ease}
+ .film.tel:has(.f-turn.on) .f-clock{left:calc((100% - var(--cw) - 16px)/2)}.film.tel:has(.f-turn.on) .f-low{left:calc((100% - var(--cw) - 16px)/2);width:calc(100% - var(--cw) - 48px)}
+ .film.tel:has(.f-turn.on) .f-pop{opacity:0}}
+@media (max-height:560px) and (min-width:721px){.film.tel .f-turn{left:auto;right:max(16px,env(safe-area-inset-right,0px));top:64px;width:var(--cw);transform:translate(14px,0);max-height:calc(100% - var(--fh) - 96px);overflow:auto}.film.tel .f-turn.on{transform:none}.film.tel .f-turn .ak-card__img{display:none}.film.tel .f-turn .ak-card__title{font-size:17px;margin-bottom:4px}}
 @media (max-height:560px) and (min-width:721px){.f-title{padding-top:64px}.f-title .ak-display{font-size:clamp(34px,5vw,56px);margin:6px 0 10px}.f-turn{max-height:calc(100% - 150px)}}
 @media (prefers-reduced-motion:reduce){.f-banner,.f-turn,.f-suite,.f-low{transition:opacity .2s!important}.f-banner,.f-banner.on{transform:translate(-50%,0)}.f-turn,.f-turn.on{transform:translate(0,-50%)}}
 @media (prefers-reduced-motion:reduce) and (max-width:720px){.f-turn,.f-turn.on{transform:none}}
@@ -340,7 +344,7 @@ function anchor(R){ if(R.anc) return R.anc; const g=R.f.geometry; let best=null,
 /* téléphone (écran étroit au chargement) : durée de chaque plan = temps de lecture de son texte (≈ 19 signes/s + 0,6 s par phrase),
    déplacements plus courts, carton de tournant le temps de lire son titre et sa phrase (décembre 2026, demande de l'utilisateur) */
 const TEL=matchMedia("(max-width:720px), (pointer:coarse) and (max-height:500px)").matches; // téléphone, debout ou couché
-let cardVu=-1, cardH=300; // téléphone : plan dont le carton a été fermé par la flèche ; hauteur du carton
+let cardVu=-1, cardH=300, cardW=400; // téléphone : plan dont le carton a été fermé par la flèche ; hauteur du carton
 const lecture=s=>(s.match(/[^.!?]+[.!?]+(\s|$)/g)||[s]).reduce((a,x)=>a+.6+x.trim().length/19,0);
 const PLANS=FILM.plans.map((p,i)=>{ const raw=Array.isArray(p[4])?[[p[4][0],p[4][1]]]:p[4].path, z=Array.isArray(p[4])?p[4][2]:p[4].z;
  const mv=i===0?0:(RM?1.0:TEL?1.6:2.2);
@@ -695,7 +699,7 @@ function update(st){
  if(bk!==uBan){ uBan=bk; if(ban){ banner.textContent=""; if(ban[1]) banner.appendChild(el("small",null,ban[1])); banner.appendChild(el("b",null,ban[0])); } banner.classList.toggle("on",!!ban); }
  const sub=subsOn&&!st.bare?st.sub:""; if(sub!==uSub){ uSub=sub; subP.textContent=sub; subP.hidden=!sub; }
  const ck=st.card&&p.turn&&!st.bare?p.i:-1;
- if(ck>=0&&TEL) cardH=cardEl.offsetHeight;
+ if(ck>=0&&TEL){ cardH=cardEl.offsetHeight; cardW=cardEl.offsetWidth; }
  if(ck!==uCard){ uCard=ck; uCardS=null; if(ck>=0){ fillCard(p); LOG.push({e:"carton",plan:p.i,g:+g.toFixed(2)}); } cardEl.classList.toggle("on",ck>=0); }
  if(ck>=0) cardBar.style.width=clamp((st.t-p.move-p.tc)/(p.vu||p.card)*100,0,100).toFixed(1)+"%";
  if(ck>=0&&p.vu&&st.sub!==uCardS){ uCardS=st.sub; $("#cardS").textContent=st.sub||""; $("#cardS").hidden=!st.sub; } // la phrase en cours s'affiche dans le carton
@@ -710,7 +714,7 @@ function render(){
  if(mode==="title"&&!intro){ const st=stateAt(0), q=titlePose(); st.ll=q.ll; st.z=q.z; st.cx=q.cx; st.cy=q.cy; st.bare=true; st.g=0; draw(st); return; }
  const st=stateAt(g); st.g=g;
  if(intro){ const u=ease(clamp((performance.now()-intro.t0)/intro.dur,0,1)), a=intro.from; st.ll=d3.geoInterpolate(a.ll,st.ll)(u); st.z=Math.exp(lerp(Math.log(a.z),Math.log(st.z),u)); st.cx=lerp(a.cx,W/2,u); st.cy=lerp(a.cy,H/2,u); st.bare=u<.7; }
- else { st.ll=[st.ll[0]+off.dl,clamp(st.ll[1]+off.dp,-80,80)]; st.z=clamp(st.z*off.dz,.8,9); if(st.cf&&narrow) st.cy=H/2-st.cf*clamp((cardH+64)/2,0,H*.25); } // téléphone : la scène remonte au-dessus du carton
+ else { st.ll=[st.ll[0]+off.dl,clamp(st.ll[1]+off.dp,-80,80)]; st.z=clamp(st.z*off.dz,.8,9); if(st.cf&&narrow) st.cy=H/2-st.cf*clamp((cardH+64)/2,0,H*.25); else if(st.cf&&TEL) st.cx=W/2-st.cf*(cardW+16)/2; } // téléphone : la scène remonte au-dessus du carton (debout) ou passe à sa gauche (couché)
  if(mode==="end") st.bare=true; // écran de fin : la Terre et les tracés, sans étiquettes
  draw(st); update(st);
 }

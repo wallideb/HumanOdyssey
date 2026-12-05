@@ -612,7 +612,18 @@ body.intro .yearbig.icine-date{animation:icineDate .9s cubic-bezier(.2,.7,.2,1)}
  .icine-carton.is-court #icTexte{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;line-clamp:3;overflow:hidden;margin-bottom:0}
  .icine-carton.is-court .icine-lire{display:inline-block}
  .icine-carton.is-court #icPlus{display:none}
- .icine-carton.is-court .ak-card__title{font-size:19px;margin-bottom:4px}
+ .icine-carton.is-court .ak-card__title{font-size:18px;margin-bottom:4px}
  .icine-carton:not(.is-court){max-height:calc(100% - 170px)}
 }
 @media (max-width:820px){.icine-carton.is-court .icine-tete~.ak-card__body{padding-top:4px}.icine-carton.is-court .ak-card__body{padding-bottom:8px}}
+/* film d'introduction, téléphone couché (retour de l'utilisateur, 5 décembre 2026) : le carton tient entre l'en-tête et la frise,
+   en version courte comme sur téléphone debout ; la date reste centrée dans la partie libre, à gauche */
+@media (max-height:500px) and (min-width:821px){
+ .icine-carton{top:calc(60px + env(safe-area-inset-top,0px));bottom:auto;transform:none;width:min(400px,46vw);max-height:calc(100% - 160px - env(safe-area-inset-bottom,0px))}
+ .icine-carton.is-court #icTexte{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;line-clamp:3;overflow:hidden;margin-bottom:0}
+ .icine-carton.is-court .icine-lire{display:inline-block}
+ .icine-carton.is-court #icPlus{display:none}
+ .icine-carton .ak-card__title{font-size:17px;margin-bottom:4px}
+ .icine-carton.is-court .icine-tete~.ak-card__body{padding-top:4px}.icine-carton.is-court .ak-card__body{padding-bottom:8px}
+ body.intro .yearbig{left:calc((100% - min(400px,46vw) - 24px)/2);max-width:calc(100% - min(400px,46vw) - 64px)}
+}

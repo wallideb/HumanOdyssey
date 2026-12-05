@@ -503,3 +503,12 @@ Audit par clics réels (`AUDIT_BASE=https://wallideb.github.io/HumanOdyssey/dev/
       l'horloge ;
     - récit avant l'an 1000 des cartes : carton court en haut à droite, au-dessus de la frise ; date dans la partie libre ;
   - titres des cartons plus petits sur téléphone : 18 px debout, 17 px couché.
+- **Dernière repasse mobile et films (5 décembre 2026)** : audit complet par clics réels (16 lignes « FIN », planches de l'accueil et
+  du film relues, bureau et téléphone) et captures en téléphone couché à 667×375, 844×390 et 932×430 :
+  - film antique, petit téléphone couché (667×375) : il prenait la mise en page « téléphone debout » (titre coupé, carton du
+    tournant invisible) ; il prend maintenant la mise en page couchée ;
+  - film antique couché : la date s'efface quand les commandes s'affichent, la barre du haut la recouvrait ;
+  - film antique debout : le carton réserve trois lignes de sous-titres au lieu de deux ;
+  - accueil couché : le carton s'ajuste à son texte (il restait un grand vide en bas). Les boîtes des étiquettes ont la hauteur
+    réelle du texte (15 px sur téléphone), et quand aucune place n'est libre, c'est la moins gênante qui est retenue (« Bacho Kiro »
+    chevauchait la date du trajet).

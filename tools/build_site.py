@@ -29,11 +29,35 @@ CDN = re.compile(r'<script src="https://cdn\.jsdelivr\.net/npm/([a-z0-9-]+)@[0-9
 NOINDEX = os.environ.get('ATLAS_NOINDEX') == '1'  # version de travail (dev) : pages exclues des moteurs de recherche
 # Pages publiées (publication.json, décision du 4 décembre 2026) : ATLAS_CIBLE=main → accueil et film antique ; dev (défaut) → tout.
 CIBLE = os.environ.get('ATLAS_CIBLE') or 'dev'
-PUBLIEES = json.load(open(R + '/publication.json', encoding='utf-8')).get(CIBLE)
+_PUB = json.load(open(R + '/publication.json', encoding='utf-8'))
+if CIBLE not in _PUB: sys.exit('ATLAS_CIBLE inconnue : %r (attendu : main ou dev)' % CIBLE)   # une cible inconnue ne doit pas tout publier
+PUBLIEES = _PUB[CIBLE]
 def publiee(k): return PUBLIEES is None or k in PUBLIEES
 shutil.rmtree(S, ignore_errors=True)
 os.makedirs(S + '/assets'); bilan = []
 for a, src in ASSETS.items(): shutil.copy(R + '/' + src, S + '/assets/' + a)
+import hashlib
+# Code et texture communs à plusieurs pages : intégrés par les constructions, sortis ici en fichiers partagés (cache du navigateur
+# d'une page à l'autre). ?v= : empreinte du contenu, pour qu'une page ne reçoive jamais une ancienne version en cache.
+PARTAGES = []
+for nom, src in (('atlas-kit.css', 'refonte/ui/atlas-kit.css'), ('atlas-icons.js', 'refonte/ui/atlas-icons.js'),
+                 ('terre.js', 'refonte/globe/terre.js'), ('terre_2048.jpg', 'refonte/globe/terre_2048.jpg')):
+    b = open(R + '/' + src, 'rb').read(); shutil.copy(R + '/' + src, S + '/assets/' + nom)
+    PARTAGES.append((nom, nom + '?v=' + hashlib.md5(b).hexdigest()[:8]))
+TEXTE = {n: open(R + '/' + f, encoding='utf-8').read().strip() for n, f in (('atlas-kit.css', 'refonte/ui/atlas-kit.css'),
+         ('atlas-icons.js', 'refonte/ui/atlas-icons.js'), ('terre.js', 'refonte/globe/terre.js'), ('terre_2048.jpg', 'refonte/globe/terre_2048.js'))}
+def partager(h, up):
+    for nom, url in PARTAGES:
+        t = TEXTE[nom]
+        if t not in h: continue
+        if nom.endswith('.css'):
+            h = h.replace(t, '', 1).replace('<style>', '<link rel="stylesheet" href="' + up + 'assets/' + url + '">\n<style>', 1)
+        else:
+            rem = ('<script>createTerre.fournir(2048,"' + up + 'assets/' + url + '")</script>') if nom.endswith('.jpg') else ('<script src="' + up + 'assets/' + url + '"></script>')
+            if nom.endswith('.jpg') and t in h:   # la texture se télécharge dès l'en-tête, pas seulement à l'exécution du script
+                h = h.replace('<style>', '<link rel="preload" as="image" href="' + up + 'assets/' + url + '">\n<style>', 1)
+            h = re.sub(r'<script>\s*' + re.escape(t) + r'\s*</script>', lambda m: rem, h, count=1)   # sinon (cartes : icônes et menu d'un bloc) reste intégré
+    return h
 os.makedirs(S + '/assets/polices'); os.makedirs(S + '/assets/lib'); css = []
 for pq, poids in POLICES:
     d = NM + '/@fontsource/' + pq
@@ -88,7 +112,9 @@ for dst, h in SOURCES:
         if n == 0: manq.append(k2)
         h = h.replace(u2, os.path.relpath(S + '/' + d2, os.path.dirname(S + '/' + dst)))
     if PUBLIEES is not None:   # interrupteur du kit (refonte/ui/atlas-menu.js)
+        assert 'const ATLAS_PUBLIEES=null;' in h, dst + ' : interrupteur ATLAS_PUBLIEES introuvable'
         h = h.replace('const ATLAS_PUBLIEES=null;', 'const ATLAS_PUBLIEES=' + json.dumps(PUBLIEES) + ';')
+    h = partager(h, up)
     h = re.sub(r'"@site/([^"]+)"', lambda m: '"' + up + m.group(1) + '"', h)   # liens vers les pages annexes (ATLAS_LINKS)
     for a in ASSETS:
         h = re.sub(r'(["\'])' + re.escape(a) + r'\1', lambda m: m.group(1) + up + 'assets/' + a + m.group(1), h)
@@ -114,3 +140,5 @@ open(S + '/.nojekyll', 'w').write('')
 print('version visée :', CIBLE, '— pages publiées :', 'toutes' if PUBLIEES is None else ', '.join(PUBLIEES))
 print('\n'.join(bilan))
 shutil.make_archive(R + '/site', 'zip', S); print('archive', os.path.getsize(R + '/site.zip') // 1024, 'Ko')
+if any(not l.endswith('restantes: 0') or "restantes: 0  r" not in l for l in bilan):
+    sys.exit('ÉCHEC : URL d\'artefact ou ressources externes restantes (voir ci-dessus)')

@@ -10,7 +10,8 @@ Site statique, en français, publié sur GitHub Pages :
 - **six cartes interactives « Royaumes et empires »**, de l'an 1000 à 2026 : Asie, Afrique, Europe, Amérique du Nord, Amérique du Sud, Océanie → `site/cartes/*.html` ;
 - **film** « Le monde antique, de l'écriture à 476 » (`antiquite/`) → `site/films/antiquite.html`.
 Chaque page est un fichier HTML autonome (données et code intégrés). Dans `site/`, polices et bibliothèques sont copiées dans
-`assets/` par `tools/build_site.py` ; seule ressource externe : les images des événements servies par Wikimedia Commons.
+`assets/` par `tools/build_site.py`, qui en sort aussi le code et la texture communs (kit, `terre.js`, `terre_2048.jpg`, avec `?v=`
+empreinte) pour le cache d'une page à l'autre ; seule ressource externe : les images des événements servies par Wikimedia Commons.
 Pages annexes : `credits.html` et `mentions-legales.html` (source `pages/`).
 
 ## Règles de travail (demandes permanentes de l'utilisateur)
@@ -54,7 +55,7 @@ npm install                                   # une fois : d3-geo, d3-array, top
 python3 moteur/build.py toutes --silencieux   # six cartes → <dossier>/<carte>.html
 (cd accueil && python3 build.py)              # accueil
 (cd antiquite && python3 film_data.py && python3 build.py)   # film
-python3 tools/build_site.py                   # site/ + site.zip ; doit afficher 8 lignes « restantes: 0 »
+python3 tools/build_site.py                   # site/ + site.zip ; s'arrête en erreur s'il reste une URL d'artefact ou une ressource externe
 ATLAS_CIBLE=main python3 tools/build_site.py # version publiée sur main : pages de publication.json seulement
 ```
 `moteur/build.py <carte> --donnees <dossier> --sortie <fichier> --charset` construit une page d'essai ouvrable en `file://`.
@@ -69,8 +70,8 @@ node refonte/tests/continuer.js refonte/vivant/<carte>.html --limite=900   # lec
 RAPIDE=1 node refonte/tests/pauses.js          # pauses sur tous les événements majeurs (oracle : x_major.js)
 node tools/test_images.js                      # cartons illustrés, bureau + téléphone (VP=1280x720 pour un portable)
 node tools/test_signal.js                      # drapeau de signalement (carton et fiche), images bloquées
-(cd accueil && node tests/parcours.js)         # accueil : 71 contrôles
-(cd antiquite && node tools/test_film.js)      # film : 67 contrôles
+(cd accueil && node tests/parcours.js)         # accueil : 77 lignes
+(cd antiquite && node tools/test_film.js)      # film : 69 contrôles
 bash tools/ux_tout.sh                          # audit par clics réels, 8 pages × bureau/téléphone, ≈ 40 min, 16 lignes « FIN »
 node tools/ux_bilan.js refonte/audit           # bilan de l'audit
 python3 tools/planche.py refonte/audit <page>-<bureau|tel> 2 1000   # planches de captures à relire à l'œil
@@ -87,6 +88,8 @@ Crochet de test dans les cartes : `window.__atlas` (setMode, setYear, start, sto
 - **Pages publiées** : `publication.json` (main : accueil et film antique ; dev : tout), appliqué par `tools/build_site.py`
   (`ATLAS_CIBLE`, posé par l'action de publication) à `ATLAS_PUBLIEES` du kit. Une page non publiée n'est pas copiée dans `site/` et
   reste grisée dans les menus avec « À venir prochainement ».
+- **Téléphone** : une seule règle, `atlasTel()` / `ATLAS_TEL` du kit (`refonte/ui/atlas-menu.js`), utilisée par l'accueil et le film ;
+  les cartes gardent encore leur seuil de 820 px (à harmoniser avec le nettoyage de leur CSS).
 - Les liens entre pages sont dans `ATLAS_LINKS` (`refonte/ui/atlas-menu.js`) : URL d'artefacts claude.ai, remplacées par des chemins
   relatifs par `tools/build_site.py`.
 - Signalement d'une erreur : drapeau (`data-sig`) dans chaque carton et chaque fiche des cartes, dans le carton d'étape de l'accueil

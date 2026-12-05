@@ -114,4 +114,3 @@ const INOTES=[
  ["Japon (Heian)","Régence des Fujiwara ; Murasaki Shikibu écrit le Dit du Genji (années 1000–1010).","Imperial Japan (Fujiwara)"],
  ["Rus' de Kiev","Christianisée en 988 sous Vladimir ; elle commerce avec Byzance par le Dniepr.","Kyivan Rus"]]
 ];
-SCENES.forEach((s,i)=>{ if(INOTES[i]) s.k=INOTES[i]; });

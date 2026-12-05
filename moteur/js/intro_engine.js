@@ -1,3 +1,5 @@
+// notes « Sur la carte » de chaque scène (dNN_notes.js : INOTES[index] = [[lieu, note], …]) rattachées ici, pour toutes les cartes
+if(typeof INOTES!=="undefined") SCENES.forEach((s,i)=>{ if(INOTES[i]&&INOTES[i].length) s.k=INOTES[i]; });
 /* Corrections propres à une scène (dNN_intro_corr.js : INTRO_CORR[index] = {fix:{nom brut: nom affiché | null}, desc:{nom brut: légende}}) :
    plusieurs scènes partagent le même fond de carte, une zone peut donc y être renommée, masquée ou recommentée scène par scène. */
 function icorr(S){ return (typeof INTRO_CORR!=="undefined"&&INTRO_CORR[SCENES.indexOf(S)])||{}; }

@@ -28,6 +28,9 @@ const ATLAS_LINKS={
    pour la version visée (main : accueil et film antique pour l'instant). Une page absente de la liste reste dans le dépôt et
    dans les menus, grisée, avec « À venir prochainement » ; ses liens ne mènent nulle part. Crédits et mentions : toujours publiés. */
 const ATLAS_PUBLIEES=null;
+/* Une seule règle « téléphone » pour toutes les pages (debout : largeur < 900 px ; couché : hauteur ≤ 560 px sur écran tactile) */
+const ATLAS_TEL="(max-width:899px), (max-height:560px) and (pointer:coarse)";
+function atlasTel(){ return matchMedia(ATLAS_TEL).matches; }
 function atlasPubliee(cle){return !ATLAS_PUBLIEES||ATLAS_PUBLIEES.indexOf(cle)>=0||cle==="credits"||cle==="mentions"}
 const ATLAS_AVENIR="À venir prochainement";
 /* Vrai = navigation dans le même onglet, avec fondu de sortie (site final). Faux = nouvel onglet (artefacts). */
@@ -100,7 +103,6 @@ function atlasGo(cle,hash){
  let memePage=false;try{memePage=new URL(u,location.href).href.split("#")[0]===location.href.split("#")[0]}catch(e){}
  if(memePage){location.href=u;return}
  /* une page peut mettre en scène le départ (accueil : plongée vers le continent) ; elle appelle partir() à la fin */
- if(typeof window.atlasPlongee==="function"&&window.atlasPlongee(cle,()=>{location.href=u}))return;
  let v=document.querySelector(".ak-veil");
  if(!v){v=document.createElement("div");v.className="ak-veil";document.body.appendChild(v);v.offsetWidth}
  v.classList.add("is-on");

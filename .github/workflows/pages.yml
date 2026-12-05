@@ -22,6 +22,10 @@ jobs:
   publier:
     runs-on: ubuntu-latest
     steps:
+      - name: Branche autorisée (main ou dev seulement)
+        if: github.ref_name != 'main' && github.ref_name != 'dev'
+        run: echo "::error::Publication réservée à main et dev (branche ${{ github.ref_name }})" && exit 1
+
       - uses: actions/checkout@v4
 
       - uses: actions/setup-python@v5
@@ -36,7 +40,7 @@ jobs:
       - name: Dépendances
         run: |
           npm ci
-          npm install --no-save playwright
+          npm install --no-save playwright@1.63.0   # version fixe (celle des tests locaux)
           npx playwright install --with-deps chromium
 
       - name: Construction
@@ -44,17 +48,16 @@ jobs:
           ATLAS_NOINDEX: ${{ github.ref_name == 'dev' && '1' || '' }}
           ATLAS_CIBLE: ${{ github.ref_name }}   # pages publiées selon publication.json (main : accueil et film antique)
         run: |
-          python3 moteur/build.py toutes --silencieux
+          if [ "$ATLAS_CIBLE" != main ]; then python3 moteur/build.py toutes --silencieux; fi   # main ne publie pas les cartes
           (cd accueil && python3 build.py)
           (cd antiquite && python3 film_data.py && python3 build.py)
           python3 tools/build_site.py
 
-      - name: Empreinte (main seulement, version de référence)
-        if: github.ref_name == 'main'
-        run: cd site && md5sum -c --quiet ../docs/site.md5 || echo "::warning::site/ diffère de docs/site.md5 (normal si les sources ont changé depuis la remise ; mettre l'empreinte à jour)"
-
       - name: Test du site assemblé
-        run: node tools/test_site.js
+        run: |
+          node tools/test_site.js
+          (cd accueil && node tests/parcours.js)
+          (cd antiquite && node tools/test_film.js)
 
       - name: Publication sur gh-pages
         env:

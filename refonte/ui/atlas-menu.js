@@ -21,6 +21,8 @@ const ATLAS_LINKS={
  amsud:"https://claude.ai/artifact/Mu3Lo1ydZZ2ZeGQKLF84AK",
  oceanie:"https://claude.ai/artifact/DpAzkgXb9Zzs41vGkLNpNR",
  /* pages annexes du site : « @site/ » est remplacé par un chemin relatif par tools/build_site.py */
+ /* vue monde (essai, docs/PLAN-VUE-MONDE.md) : pas d'artefact, page du site seulement */
+ monde:"@site/monde/europe.html",
  credits:"@site/credits.html",
  mentions:"@site/mentions-legales.html"
 };

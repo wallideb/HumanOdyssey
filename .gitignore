@@ -40,3 +40,7 @@ refonte/terre/*.tif
 monde/donnees/*/geo_ll.json
 monde/donnees/*/projete.json
 monde/build/
+/monde/*.html
+!/monde/src.html
+/monde/terre_*.jpg
+/monde/peuplement-musique.mp3

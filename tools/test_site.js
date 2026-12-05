@@ -10,7 +10,7 @@ const srv=http.createServer((q,s)=>{let p=path.join(R,decodeURIComponent(q.url.s
  await ctx.route(/(commons|upload)\.wikimedia\.org/,r=>{const u=r.request().url();let h=0;for(const c of u)h=(h*31+c.charCodeAt(0))>>>0;r.fulfill({status:200,contentType:'image/jpeg',body:fs.readFileSync(ROOT+'/refonte/terre/'+(h%3?'apercu':'portrait')+'.jpg')})});
  await ctx.route(/fonts\.(googleapis|gstatic)\.com/,r=>r.fulfill({status:200,contentType:'text/css',body:''}));
  await ctx.route(/cdn\.jsdelivr\.net\/npm\//,r=>{const m=r.request().url().match(/npm\/([a-z0-9-]+)@[^/]+\/(.*)$/);r.fulfill({status:200,contentType:'application/javascript',body:fs.readFileSync(ROOT+'/node_modules/'+m[1]+'/'+m[2])})});
- const pages=['index.html','films/antiquite.html','cartes/afrique.html','cartes/asie.html','cartes/europe.html','cartes/amerique-du-nord.html','cartes/amerique-du-sud.html','cartes/oceanie.html','credits.html','mentions-legales.html'];
+ const pages=['index.html','films/antiquite.html','cartes/afrique.html','cartes/asie.html','cartes/europe.html','cartes/amerique-du-nord.html','cartes/amerique-du-sud.html','cartes/oceanie.html','monde/europe.html','credits.html','mentions-legales.html'];
  // version restreinte (ATLAS_CIBLE=main) : seules les pages présentes dans site/ sont testées ; les autres doivent être grisées
  const presentes=pages.filter(pg=>fs.existsSync(R+'/'+pg)), restreint=presentes.length<pages.length;
  let ko=0;const say=(ok,m)=>{if(!ok)ko++;console.log((ok?'ok  ':'KO  ')+m)};
@@ -19,7 +19,7 @@ const srv=http.createServer((q,s)=>{let p=path.join(R,decodeURIComponent(q.url.s
   p.on('response',r=>{if(r.status()>=400)bad.push(r.url().replace(B,''))});
   await p.goto(B+pg+(pg.startsWith('cartes')?'#annee=1453':''),{waitUntil:'load'});await p.waitForTimeout(2500);
   const L=await p.evaluate(()=>typeof ATLAS_LINKS==='object'?ATLAS_LINKS:null);
-  say(!!L&&Object.keys(L).length===10,pg+' : ATLAS_LINKS '+(L?Object.keys(L).length:0)+' liens');
+  say(!!L&&Object.keys(L).length===11,pg+' : ATLAS_LINKS '+(L?Object.keys(L).length:0)+' liens');
   const PUB=await p.evaluate(()=>typeof ATLAS_PUBLIEES==='undefined'?null:ATLAS_PUBLIEES);
   if(restreint)say(Array.isArray(PUB),pg+' : liste des pages publiées présente ('+JSON.stringify(PUB)+')');
   if(L)for(const k in L){if(PUB&&!PUB.includes(k)&&k!=='credits'&&k!=='mentions')continue;const u=new URL(L[k],B+pg).href;const r=await p.request.get(u);if(r.status()!==200)say(false,pg+' → '+k+' '+L[k]+' : '+r.status())}

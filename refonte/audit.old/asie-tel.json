@@ -1,0 +1,1144 @@
+[
+ {
+  "etape": "chargement",
+  "capture": "asie-tel-01-chargement.png",
+  "etat": {
+   "an": "Avant notre ère",
+   "ere": "Avant l'an 1000",
+   "carton": null,
+   "lecture": "Lecture",
+   "fiche": false,
+   "classes": "mode-essentiel intro",
+   "url": "#mode=essentiel"
+  },
+  "defauts": [
+   [
+    "cible trop petite",
+    "16 élément(s), ex. #icLire «Lire la suite» 77×29 ; button «Scène 1 : Avant notre ère» 8×34 ; button «Scène 2 : Vers l'an 1» 8×34"
+   ],
+   [
+    "texte tronqué",
+    "1 : div.disc «Atlas gratuit, fait pour i»"
+   ]
+  ]
+ },
+ {
+  "etape": "intro-scene-2",
+  "capture": "asie-tel-02-intro-scene-2.png",
+  "etat": {
+   "an": "Vers l'an 1",
+   "ere": "Avant l'an 1000",
+   "carton": null,
+   "lecture": "Lecture",
+   "fiche": false,
+   "classes": "mode-essentiel intro",
+   "url": "#mode=essentiel"
+  },
+  "defauts": [
+   [
+    "cible trop petite",
+    "16 élément(s), ex. #icLire «Lire la suite» 77×29 ; button.is-fait «Scène 1 : Avant notre ère» 8×34 ; button «Scène 2 : Vers l'an 1» 8×34"
+   ],
+   [
+    "texte tronqué",
+    "1 : div.disc «Atlas gratuit, fait pour i»"
+   ]
+  ]
+ },
+ {
+  "etape": "intro-scene-4",
+  "capture": "asie-tel-03-intro-scene-4.png",
+  "etat": {
+   "an": "220 – 589",
+   "ere": "Avant l'an 1000",
+   "carton": null,
+   "lecture": "Lecture",
+   "fiche": false,
+   "classes": "mode-essentiel intro",
+   "url": "#mode=essentiel"
+  },
+  "defauts": [
+   [
+    "cible trop petite",
+    "16 élément(s), ex. #icLire «Lire la suite» 77×29 ; button.is-fait «Scène 1 : Avant notre ère» 8×34 ; button.is-fait «Scène 2 : Vers l'an 1» 8×34"
+   ],
+   [
+    "texte tronqué",
+    "1 : div.disc «Atlas gratuit, fait pour i»"
+   ]
+  ]
+ },
+ {
+  "etape": "intro-retour-frise",
+  "capture": "asie-tel-04-intro-retour-frise.png",
+  "etat": {
+   "an": "Avant notre ère",
+   "ere": "Avant l'an 1000",
+   "carton": null,
+   "lecture": "Lecture",
+   "fiche": false,
+   "classes": "mode-essentiel intro",
+   "url": "#mode=essentiel"
+  },
+  "defauts": [
+   [
+    "cible trop petite",
+    "16 élément(s), ex. #icLire «Lire la suite» 77×29 ; button «Scène 1 : Avant notre ère» 8×34 ; button «Scène 2 : Vers l'an 1» 8×34"
+   ],
+   [
+    "texte tronqué",
+    "1 : div.disc «Atlas gratuit, fait pour i»"
+   ]
+  ]
+ },
+ {
+  "etape": "apres-intro",
+  "capture": "asie-tel-05-apres-intro.png",
+  "etat": {
+   "an": "1000",
+   "ere": "Royaumes, califats et Song · frontières de 1000",
+   "carton": null,
+   "lecture": "Lecture",
+   "fiche": false,
+   "classes": "mode-essentiel",
+   "url": "#mode=essentiel"
+  },
+  "defauts": [
+   [
+    "recouvert",
+    "61 élément(s) sous div.uxhelp «La frise du tempsAppuyez s» : #m2hubb «Explorer : tout ce que la » ; #m2tourb «Visites guidées» ; #lay «Calques d'affichage»"
+   ],
+   [
+    "cible trop petite",
+    "9 élément(s), ex. button.on «Aller à l'ère : Royaumes, » 69×24 ; button «Aller à l'ère : Empire mon» 54×24 ; button «Aller à l'ère : Ming, Timo» 78×24"
+   ],
+   [
+    "texte tronqué",
+    "4 : span «Royaumes, califats et Song» ; span «Ming, Timourides, empires » ; span «Qing, Moghols, compagnies » ; div.disc «Atlas gratuit, fait pour i»"
+   ]
+  ]
+ },
+ {
+  "etape": "tutoriel-2",
+  "capture": "asie-tel-06-tutoriel-2.png",
+  "etat": {
+   "an": "1000",
+   "ere": "Royaumes, califats et Song · frontières de 1000",
+   "carton": null,
+   "lecture": "Lecture",
+   "fiche": false,
+   "classes": "mode-essentiel",
+   "url": "#mode=essentiel"
+  },
+  "defauts": [
+   [
+    "recouvert",
+    "61 élément(s) sous div.uxhelp «Explorer la carteLe premie» : #m2hubb «Explorer : tout ce que la » ; #m2tourb «Visites guidées» ; #lay «Calques d'affichage»"
+   ],
+   [
+    "cible trop petite",
+    "9 élément(s), ex. button.on «Aller à l'ère : Royaumes, » 69×24 ; button «Aller à l'ère : Empire mon» 54×24 ; button «Aller à l'ère : Ming, Timo» 78×24"
+   ],
+   [
+    "texte tronqué",
+    "4 : span «Royaumes, califats et Song» ; span «Ming, Timourides, empires » ; span «Qing, Moghols, compagnies » ; div.disc «Atlas gratuit, fait pour i»"
+   ]
+  ]
+ },
+ {
+  "etape": "tutoriel-3",
+  "capture": "asie-tel-07-tutoriel-3.png",
+  "etat": {
+   "an": "1000",
+   "ere": "Royaumes, califats et Song · frontières de 1000",
+   "carton": null,
+   "lecture": "Lecture",
+   "fiche": false,
+   "classes": "mode-essentiel",
+   "url": "#mode=essentiel"
+  },
+  "defauts": [
+   [
+    "recouvert",
+    "61 élément(s) sous div.uxhelp «Essentiel ou CompletEssent» : #m2hubb «Explorer : tout ce que la » ; #m2tourb «Visites guidées» ; #lay «Calques d'affichage»"
+   ],
+   [
+    "cible trop petite",
+    "9 élément(s), ex. button.on «Aller à l'ère : Royaumes, » 69×24 ; button «Aller à l'ère : Empire mon» 54×24 ; button «Aller à l'ère : Ming, Timo» 78×24"
+   ],
+   [
+    "texte tronqué",
+    "4 : span «Royaumes, califats et Song» ; span «Ming, Timourides, empires » ; span «Qing, Moghols, compagnies » ; div.disc «Atlas gratuit, fait pour i»"
+   ]
+  ]
+ },
+ {
+  "etape": "tutoriel-fini",
+  "capture": "asie-tel-08-tutoriel-fini.png",
+  "etat": {
+   "an": "1000",
+   "ere": "Royaumes, califats et Song · frontières de 1000",
+   "carton": null,
+   "lecture": "Lecture",
+   "fiche": false,
+   "classes": "mode-essentiel",
+   "url": "#mode=essentiel"
+  },
+  "defauts": [
+   [
+    "recouvert",
+    "26 élément(s) sous #ticks : button «1099 : Les croisés prennen» ; button «1206 : Gengis Khan» ; button «1258 : Sac de Bagdad»"
+   ],
+   [
+    "cible trop petite",
+    "9 élément(s), ex. button.on «Aller à l'ère : Royaumes, » 69×24 ; button «Aller à l'ère : Empire mon» 54×24 ; button «Aller à l'ère : Ming, Timo» 78×24"
+   ],
+   [
+    "texte tronqué",
+    "4 : span «Royaumes, califats et Song» ; span «Ming, Timourides, empires » ; span «Qing, Moghols, compagnies » ; div.disc «Atlas gratuit, fait pour i»"
+   ]
+  ]
+ },
+ {
+  "etape": "pause-1",
+  "capture": "asie-tel-09-pause-1.png",
+  "etat": {
+   "an": "1005",
+   "ere": "Royaumes, califats et Song · frontières de 1000",
+   "carton": "1005|Traité de Shanyuan",
+   "lecture": "Pause",
+   "fiche": false,
+   "classes": "mode-essentiel playing uxcard",
+   "url": "#annee=1005&evenement=1005-traite-de-shanyuan&mode=essentiel"
+  },
+  "defauts": [
+   [
+    "recouvert",
+    "26 élément(s) sous #ticks : button «1099 : Les croisés prennen» ; button «1206 : Gengis Khan» ; button «1258 : Sac de Bagdad»"
+   ],
+   [
+    "cible trop petite",
+    "9 élément(s), ex. button.on «Aller à l'ère : Royaumes, » 69×24 ; button «Aller à l'ère : Empire mon» 54×24 ; button «Aller à l'ère : Ming, Timo» 78×24"
+   ],
+   [
+    "texte tronqué",
+    "4 : span «Royaumes, califats et Song» ; span «Ming, Timourides, empires » ; span «Qing, Moghols, compagnies » ; div.disc «Atlas gratuit, fait pour i»"
+   ]
+  ]
+ },
+ {
+  "etape": "pause-2",
+  "capture": "asie-tel-10-pause-2.png",
+  "etat": {
+   "an": "1025",
+   "ere": "Royaumes, califats et Song · frontières de 1000",
+   "carton": "1025|Raid naval chola contre Srivijaya",
+   "lecture": "Pause",
+   "fiche": false,
+   "classes": "mode-essentiel playing uxcard",
+   "url": "#annee=1025&evenement=1025-raid-naval-chola-contre-srivijaya&mode=essentiel"
+  },
+  "defauts": [
+   [
+    "recouvert",
+    "26 élément(s) sous #ticks : button «1099 : Les croisés prennen» ; button «1206 : Gengis Khan» ; button «1258 : Sac de Bagdad»"
+   ],
+   [
+    "cible trop petite",
+    "9 élément(s), ex. button.on «Aller à l'ère : Royaumes, » 69×24 ; button «Aller à l'ère : Empire mon» 54×24 ; button «Aller à l'ère : Ming, Timo» 78×24"
+   ],
+   [
+    "texte tronqué",
+    "4 : span «Royaumes, califats et Song» ; span «Ming, Timourides, empires » ; span «Qing, Moghols, compagnies » ; div.disc «Atlas gratuit, fait pour i»"
+   ]
+  ]
+ },
+ {
+  "etape": "fiche-depuis-carton",
+  "capture": "asie-tel-11-fiche-depuis-carton.png",
+  "etat": {
+   "an": "1025",
+   "ere": "Royaumes, califats et Song · frontières de 1000",
+   "carton": "1025|Raid naval chola contre Srivijaya",
+   "lecture": "Pause",
+   "fiche": true,
+   "classes": "mode-essentiel playing uxcard uxsheet",
+   "url": "#annee=1025&fiche=chola&evenement=1025-raid-naval-chola-contre-srivijaya&mode=essentiel"
+  },
+  "defauts": [
+   [
+    "recouvert",
+    "7 élément(s) sous #panel «Empire cholavers 848 – 127» : #m2hubb «Explorer : tout ce que la » ; #m2tourb «Visites guidées» ; #lay «Calques d'affichage»"
+   ],
+   [
+    "recouvert",
+    "26 élément(s) sous #ticks : button «1099 : Les croisés prennen» ; button «1206 : Gengis Khan» ; button «1258 : Sac de Bagdad»"
+   ],
+   [
+    "cible trop petite",
+    "9 élément(s), ex. button.on «Aller à l'ère : Royaumes, » 69×24 ; button «Aller à l'ère : Empire mon» 54×24 ; button «Aller à l'ère : Ming, Timo» 78×24"
+   ],
+   [
+    "texte tronqué",
+    "4 : span «Royaumes, califats et Song» ; span «Ming, Timourides, empires » ; span «Qing, Moghols, compagnies » ; div.disc «Atlas gratuit, fait pour i»"
+   ]
+  ]
+ },
+ {
+  "etape": "fiche-fermee",
+  "capture": "asie-tel-12-fiche-fermee.png",
+  "etat": {
+   "an": "1025",
+   "ere": "Royaumes, califats et Song · frontières de 1000",
+   "carton": "1025|Raid naval chola contre Srivijaya",
+   "lecture": "Pause",
+   "fiche": false,
+   "classes": "mode-essentiel playing uxcard",
+   "url": "#annee=1025&evenement=1025-raid-naval-chola-contre-srivijaya&mode=essentiel"
+  },
+  "defauts": [
+   [
+    "recouvert",
+    "26 élément(s) sous #ticks : button «1099 : Les croisés prennen» ; button «1206 : Gengis Khan» ; button «1258 : Sac de Bagdad»"
+   ],
+   [
+    "cible trop petite",
+    "9 élément(s), ex. button.on «Aller à l'ère : Royaumes, » 69×24 ; button «Aller à l'ère : Empire mon» 54×24 ; button «Aller à l'ère : Ming, Timo» 78×24"
+   ],
+   [
+    "texte tronqué",
+    "4 : span «Royaumes, califats et Song» ; span «Ming, Timourides, empires » ; span «Qing, Moghols, compagnies » ; div.disc «Atlas gratuit, fait pour i»"
+   ]
+  ]
+ },
+ {
+  "etape": "pause-3",
+  "capture": "asie-tel-13-pause-3.png",
+  "etat": {
+   "an": "1071",
+   "ere": "Royaumes, califats et Song · frontières de 1000",
+   "carton": "1071|Bataille de Manzikert",
+   "lecture": "Pause",
+   "fiche": false,
+   "classes": "mode-essentiel playing uxcard",
+   "url": "#annee=1071&evenement=1071-bataille-de-manzikert&mode=essentiel"
+  },
+  "defauts": [
+   [
+    "recouvert",
+    "26 élément(s) sous #ticks : button «1099 : Les croisés prennen» ; button «1206 : Gengis Khan» ; button «1258 : Sac de Bagdad»"
+   ],
+   [
+    "cible trop petite",
+    "9 élément(s), ex. button.on «Aller à l'ère : Royaumes, » 69×24 ; button «Aller à l'ère : Empire mon» 54×24 ; button «Aller à l'ère : Ming, Timo» 78×24"
+   ],
+   [
+    "texte tronqué",
+    "5 : p.imgcr «Image : Rohan Master · Dom» ; span «Royaumes, califats et Song» ; span «Ming, Timourides, empires » ; span «Qing, Moghols, compagnies »"
+   ]
+  ]
+ },
+ {
+  "etape": "evenement-suivant",
+  "capture": "asie-tel-14-evenement-suivant.png",
+  "etat": {
+   "an": "1099",
+   "ere": "Royaumes, califats et Song · frontières de 1000",
+   "carton": "1099|Les croisés prennent Jérusalem",
+   "lecture": "Lecture",
+   "fiche": false,
+   "classes": "mode-essentiel uxcard",
+   "url": "#annee=1099&evenement=1099-les-croises-prennent-jerusalem&mode=essentiel"
+  },
+  "defauts": [
+   [
+    "recouvert",
+    "26 élément(s) sous #ticks : button «1113 : Angkor Vat» ; button «1206 : Gengis Khan» ; button «1258 : Sac de Bagdad»"
+   ],
+   [
+    "cible trop petite",
+    "9 élément(s), ex. button.on «Aller à l'ère : Royaumes, » 69×24 ; button «Aller à l'ère : Empire mon» 54×24 ; button «Aller à l'ère : Ming, Timo» 78×24"
+   ],
+   [
+    "texte tronqué",
+    "5 : p.imgcr «Image : Auteur inconnu · D» ; span «Royaumes, califats et Song» ; span «Ming, Timourides, empires » ; span «Qing, Moghols, compagnies »"
+   ]
+  ]
+ },
+ {
+  "etape": "repos-pendant-pause",
+  "capture": "asie-tel-15-repos-pendant-pause.png",
+  "etat": {
+   "an": "1113",
+   "ere": "Royaumes, califats et Song · frontières de 1100",
+   "carton": "1113|Angkor Vat",
+   "lecture": "Pause",
+   "fiche": false,
+   "classes": "mode-essentiel playing uxcard",
+   "url": "#annee=1113&evenement=1113-angkor-vat&mode=essentiel"
+  },
+  "defauts": []
+ },
+ {
+  "etape": "pause-par-bouton",
+  "capture": "asie-tel-16-pause-par-bouton.png",
+  "etat": {
+   "an": "1113",
+   "ere": "Royaumes, califats et Song · frontières de 1100",
+   "carton": "1113|Angkor Vat",
+   "lecture": "Lecture",
+   "fiche": false,
+   "classes": "mode-essentiel uxcard",
+   "url": "#annee=1113&evenement=1113-angkor-vat&mode=essentiel"
+  },
+  "defauts": [
+   [
+    "recouvert",
+    "26 élément(s) sous #ticks : button.done «1099 : Les croisés prennen» ; button «1206 : Gengis Khan» ; button «1258 : Sac de Bagdad»"
+   ],
+   [
+    "cible trop petite",
+    "9 élément(s), ex. button.on «Aller à l'ère : Royaumes, » 69×24 ; button «Aller à l'ère : Empire mon» 54×24 ; button «Aller à l'ère : Ming, Timo» 78×24"
+   ],
+   [
+    "texte tronqué",
+    "4 : span «Royaumes, califats et Song» ; span «Ming, Timourides, empires » ; span «Qing, Moghols, compagnies » ; div.disc «Atlas gratuit, fait pour i»"
+   ]
+  ]
+ },
+ {
+  "etape": "clic-ere",
+  "capture": "asie-tel-17-clic-ere.png",
+  "etat": {
+   "an": "1368",
+   "ere": "Ming, Timourides, empires de la poudre · frontières de 1279",
+   "carton": null,
+   "lecture": "Lecture",
+   "fiche": false,
+   "classes": "mode-essentiel",
+   "url": "#annee=1368&mode=essentiel"
+  },
+  "defauts": [
+   [
+    "recouvert",
+    "26 élément(s) sous #ticks : button.done «1099 : Les croisés prennen» ; button.done «1206 : Gengis Khan» ; button.done «1258 : Sac de Bagdad»"
+   ],
+   [
+    "cible trop petite",
+    "10 élément(s), ex. button.tx «Fermer» 24×24 ; button «Aller à l'ère : Royaumes, » 69×24 ; button «Aller à l'ère : Empire mon» 54×24"
+   ],
+   [
+    "texte tronqué",
+    "4 : span «Royaumes, califats et Song» ; span «Ming, Timourides, empires » ; span «Qing, Moghols, compagnies » ; div.disc «Atlas gratuit, fait pour i»"
+   ]
+  ]
+ },
+ {
+  "etape": "clic-repere",
+  "capture": "asie-tel-18-clic-repere.png",
+  "etat": {
+   "an": "1839",
+   "ere": "Impérialismes · frontières de 1815",
+   "carton": "1839|Première guerre de l'opium",
+   "lecture": "Lecture",
+   "fiche": false,
+   "classes": "mode-essentiel uxcard",
+   "url": "#annee=1839&evenement=1839-premiere-guerre-de-l-opium&mode=essentiel"
+  },
+  "defauts": [
+   [
+    "recouvert",
+    "25 élément(s) sous #ticks : button.done «1099 : Les croisés prennen» ; button.done «1206 : Gengis Khan» ; button.done «1258 : Sac de Bagdad»"
+   ],
+   [
+    "cible trop petite",
+    "9 élément(s), ex. button «Aller à l'ère : Royaumes, » 69×24 ; button «Aller à l'ère : Empire mon» 54×24 ; button «Aller à l'ère : Ming, Timo» 78×24"
+   ],
+   [
+    "texte tronqué",
+    "5 : p.imgcr «Image : Edward Duncan · Do» ; span «Royaumes, califats et Song» ; span «Ming, Timourides, empires » ; span «Qing, Moghols, compagnies »"
+   ]
+  ]
+ },
+ {
+  "etape": "fiche-essentiel",
+  "capture": "asie-tel-19-fiche-essentiel.png",
+  "etat": {
+   "an": "1839",
+   "ere": "Impérialismes · frontières de 1815",
+   "carton": null,
+   "lecture": "Lecture",
+   "fiche": true,
+   "classes": "mode-essentiel uxsheet",
+   "url": "#annee=1839&fiche=britain&mode=essentiel"
+  },
+  "defauts": [
+   [
+    "recouvert",
+    "7 élément(s) sous #panel «Territoire : Inde britanni» : #m2hubb «Explorer : tout ce que la » ; #m2tourb «Visites guidées» ; #lay «Calques d'affichage»"
+   ],
+   [
+    "recouvert",
+    "26 élément(s) sous #ticks : button.done «1099 : Les croisés prennen» ; button.done «1206 : Gengis Khan» ; button.done «1258 : Sac de Bagdad»"
+   ],
+   [
+    "cible trop petite",
+    "9 élément(s), ex. button «Aller à l'ère : Royaumes, » 69×24 ; button «Aller à l'ère : Empire mon» 54×24 ; button «Aller à l'ère : Ming, Timo» 78×24"
+   ],
+   [
+    "chevauchement",
+    "div.ctrls.ak-autohide «Outils de la carte» × #panel «Territoire : Inde britanni» : 374×50 px"
+   ],
+   [
+    "texte tronqué",
+    "4 : span «Royaumes, califats et Song» ; span «Ming, Timourides, empires » ; span «Qing, Moghols, compagnies » ; div.disc «Atlas gratuit, fait pour i»"
+   ]
+  ]
+ },
+ {
+  "etape": "fiche-complet",
+  "capture": "asie-tel-20-fiche-complet.png",
+  "etat": {
+   "an": "1839",
+   "ere": "Impérialismes · frontières de 1815",
+   "carton": null,
+   "lecture": "Lecture",
+   "fiche": true,
+   "classes": "uxsheet mode-complet",
+   "url": "#annee=1839&fiche=britain&mode=complet"
+  },
+  "defauts": [
+   [
+    "recouvert",
+    "8 élément(s) sous #panel «Territoire : Inde britanni» : #m2hubb «Explorer : tout ce que la » ; #m2tourb «Visites guidées» ; #langbtn «Calque des langues»"
+   ],
+   [
+    "recouvert",
+    "2 élément(s) sous div.uxgrab «Redimensionner la fiche» : #uxprev «◀ État précédent» ; #uxnext «État suivant ▶»"
+   ],
+   [
+    "recouvert",
+    "154 élément(s) sous #ticks : button.done «1005 : Traité de Shanyuan» ; button.done «1010 : Thăng Long, capital» ; button.done «1025 : Mahmud de Ghazni pi»"
+   ],
+   [
+    "cible trop petite",
+    "12 élément(s), ex. button «Frontières et statut» 137×27 ; button «Culture et religion» 130×27 ; button «Langues» 75×27"
+   ],
+   [
+    "chevauchement",
+    "div.ctrls.ak-autohide «Outils de la carte» × #panel «Territoire : Inde britanni» : 374×50 px"
+   ],
+   [
+    "texte tronqué",
+    "4 : span «Royaumes, califats et Song» ; span «Ming, Timourides, empires » ; span «Qing, Moghols, compagnies » ; div.disc «Atlas gratuit, fait pour i»"
+   ]
+  ]
+ },
+ {
+  "etape": "fiche-bas",
+  "capture": "asie-tel-21-fiche-bas.png",
+  "etat": {
+   "an": "1839",
+   "ere": "Impérialismes · frontières de 1815",
+   "carton": null,
+   "lecture": "Lecture",
+   "fiche": true,
+   "classes": "uxsheet mode-complet",
+   "url": "#annee=1839&fiche=britain&mode=complet"
+  },
+  "defauts": [
+   [
+    "recouvert",
+    "8 élément(s) sous #s-src «SourcesWikipédia : Compagn» : #m2hubb «Explorer : tout ce que la » ; #m2tourb «Visites guidées» ; #langbtn «Calque des langues»"
+   ],
+   [
+    "recouvert",
+    "1 élément(s) sous #panel «Territoire : Inde britanni» : a «Wikipédia : Compagnie angl»"
+   ],
+   [
+    "recouvert",
+    "154 élément(s) sous #ticks : button.done «1005 : Traité de Shanyuan» ; button.done «1010 : Thăng Long, capital» ; button.done «1025 : Mahmud de Ghazni pi»"
+   ],
+   [
+    "cible trop petite",
+    "12 élément(s), ex. button «Frontières et statut» 137×27 ; button «Culture et religion» 130×27 ; button «Langues» 75×27"
+   ],
+   [
+    "chevauchement",
+    "div.ctrls.ak-autohide «Outils de la carte» × #panel «Territoire : Inde britanni» : 374×50 px"
+   ],
+   [
+    "texte tronqué",
+    "4 : span «Royaumes, califats et Song» ; span «Ming, Timourides, empires » ; span «Qing, Moghols, compagnies » ; div.disc «Atlas gratuit, fait pour i»"
+   ]
+  ]
+ },
+ {
+  "etape": "centre",
+  "capture": "asie-tel-22-centre.png",
+  "etat": {
+   "an": "1839",
+   "ere": "Impérialismes · frontières de 1815",
+   "carton": null,
+   "lecture": "Lecture",
+   "fiche": false,
+   "classes": "mode-complet",
+   "url": "#annee=1839&mode=complet"
+  },
+  "defauts": [
+   [
+    "recouvert",
+    "180 élément(s) sous #m2hub «Explorer : AsieNiveau de d» : #m2hubb «Explorer : tout ce que la » ; #m2tourb «Visites guidées» ; #langbtn «Calque des langues»"
+   ],
+   [
+    "cible trop petite",
+    "10 élément(s), ex. button.tx «Fermer» 24×24 ; button «Aller à l'ère : Royaumes, » 69×24 ; button «Aller à l'ère : Empire mon» 54×24"
+   ],
+   [
+    "texte tronqué",
+    "4 : span «Royaumes, califats et Song» ; span «Ming, Timourides, empires » ; span «Qing, Moghols, compagnies » ; div.disc «Atlas gratuit, fait pour i»"
+   ]
+  ]
+ },
+ {
+  "etape": "visites",
+  "capture": "asie-tel-23-visites.png",
+  "etat": {
+   "an": "1839",
+   "ere": "Impérialismes · frontières de 1815",
+   "carton": null,
+   "lecture": "Lecture",
+   "fiche": false,
+   "classes": "mode-complet",
+   "url": "#annee=1839&mode=complet"
+  },
+  "defauts": [
+   [
+    "recouvert",
+    "180 élément(s) sous #m2hub «Visites guidées0 sur 5 ter» : #m2hubb «Explorer : tout ce que la » ; #m2tourb «Visites guidées» ; #langbtn «Calque des langues»"
+   ],
+   [
+    "cible trop petite",
+    "10 élément(s), ex. button.tx «Fermer» 24×24 ; button «Aller à l'ère : Royaumes, » 69×24 ; button «Aller à l'ère : Empire mon» 54×24"
+   ],
+   [
+    "texte tronqué",
+    "4 : span «Royaumes, califats et Song» ; span «Ming, Timourides, empires » ; span «Qing, Moghols, compagnies » ; div.disc «Atlas gratuit, fait pour i»"
+   ]
+  ]
+ },
+ {
+  "etape": "visite-etape-1",
+  "capture": "asie-tel-24-visite-etape-1.png",
+  "etat": {
+   "an": "1006",
+   "ere": "Royaumes, califats et Song · frontières de 1000",
+   "carton": null,
+   "lecture": "Lecture",
+   "fiche": false,
+   "classes": "mode-complet",
+   "url": "#annee=1006&visite=soie&etape=1&mode=complet&z=1.7&x=-162&y=-764"
+  },
+  "defauts": [
+   [
+    "recouvert",
+    "154 élément(s) sous #ticks : button.done «1005 : Traité de Shanyuan» ; button «1010 : Thăng Long, capital» ; button «1025 : Mahmud de Ghazni pi»"
+   ],
+   [
+    "cible trop petite",
+    "9 élément(s), ex. button.on «Aller à l'ère : Royaumes, » 69×24 ; button «Aller à l'ère : Empire mon» 54×24 ; button «Aller à l'ère : Ming, Timo» 78×24"
+   ],
+   [
+    "texte tronqué",
+    "4 : span «Royaumes, califats et Song» ; span «Ming, Timourides, empires » ; span «Qing, Moghols, compagnies » ; div.disc «Atlas gratuit, fait pour i»"
+   ]
+  ]
+ },
+ {
+  "etape": "visite-etape-2",
+  "capture": "asie-tel-25-visite-etape-2.png",
+  "etat": {
+   "an": "1220",
+   "ere": "Empire mongol · frontières de 1200",
+   "carton": null,
+   "lecture": "Lecture",
+   "fiche": false,
+   "classes": "mode-complet",
+   "url": "#annee=1220&visite=soie&etape=2&mode=complet&z=1.7&x=-253&y=-676"
+  },
+  "defauts": [
+   [
+    "recouvert",
+    "154 élément(s) sous #ticks : button.done «1005 : Traité de Shanyuan» ; button.done «1010 : Thăng Long, capital» ; button.done «1025 : Mahmud de Ghazni pi»"
+   ],
+   [
+    "cible trop petite",
+    "9 élément(s), ex. button «Aller à l'ère : Royaumes, » 69×24 ; button.on «Aller à l'ère : Empire mon» 54×24 ; button «Aller à l'ère : Ming, Timo» 78×24"
+   ],
+   [
+    "texte tronqué",
+    "4 : span «Royaumes, califats et Song» ; span «Ming, Timourides, empires » ; span «Qing, Moghols, compagnies » ; div.disc «Atlas gratuit, fait pour i»"
+   ]
+  ]
+ },
+ {
+  "etape": "visite-etape-3",
+  "capture": "asie-tel-26-visite-etape-3.png",
+  "etat": {
+   "an": "1275",
+   "ere": "Empire mongol · frontières de 1200",
+   "carton": null,
+   "lecture": "Lecture",
+   "fiche": false,
+   "classes": "mode-complet",
+   "url": "#annee=1275&visite=soie&etape=3&mode=complet&z=1.2&x=-18&y=-534"
+  },
+  "defauts": [
+   [
+    "recouvert",
+    "1 élément(s) sous #mapwrap «Océan IndienMer d'ArabieGo» : a «Wikipédia (EN) : Marco Pol»"
+   ],
+   [
+    "recouvert",
+    "154 élément(s) sous #ticks : button.done «1005 : Traité de Shanyuan» ; button.done «1010 : Thăng Long, capital» ; button.done «1025 : Mahmud de Ghazni pi»"
+   ],
+   [
+    "cible trop petite",
+    "9 élément(s), ex. button «Aller à l'ère : Royaumes, » 69×24 ; button.on «Aller à l'ère : Empire mon» 54×24 ; button «Aller à l'ère : Ming, Timo» 78×24"
+   ],
+   [
+    "texte tronqué",
+    "4 : span «Royaumes, califats et Song» ; span «Ming, Timourides, empires » ; span «Qing, Moghols, compagnies » ; div.disc «Atlas gratuit, fait pour i»"
+   ]
+  ]
+ },
+ {
+  "etape": "visite-quittee",
+  "capture": "asie-tel-27-visite-quittee.png",
+  "etat": {
+   "an": "1275",
+   "ere": "Empire mongol · frontières de 1200",
+   "carton": null,
+   "lecture": "Lecture",
+   "fiche": false,
+   "classes": "mode-complet",
+   "url": "#annee=1275&mode=complet"
+  },
+  "defauts": [
+   [
+    "recouvert",
+    "154 élément(s) sous #ticks : button.done «1005 : Traité de Shanyuan» ; button.done «1010 : Thăng Long, capital» ; button.done «1025 : Mahmud de Ghazni pi»"
+   ],
+   [
+    "cible trop petite",
+    "9 élément(s), ex. button «Aller à l'ère : Royaumes, » 69×24 ; button.on «Aller à l'ère : Empire mon» 54×24 ; button «Aller à l'ère : Ming, Timo» 78×24"
+   ],
+   [
+    "texte tronqué",
+    "4 : span «Royaumes, califats et Song» ; span «Ming, Timourides, empires » ; span «Qing, Moghols, compagnies » ; div.disc «Atlas gratuit, fait pour i»"
+   ]
+  ]
+ },
+ {
+  "etape": "langues",
+  "capture": "asie-tel-28-langues.png",
+  "etat": {
+   "an": "1275",
+   "ere": "Empire mongol · frontières de 1200",
+   "carton": null,
+   "lecture": "Lecture",
+   "fiche": false,
+   "classes": "mode-complet langmode",
+   "url": "#annee=1275&mode=complet"
+  },
+  "defauts": [
+   [
+    "recouvert",
+    "154 élément(s) sous #ticks : button.done «1005 : Traité de Shanyuan» ; button.done «1010 : Thăng Long, capital» ; button.done «1025 : Mahmud de Ghazni pi»"
+   ],
+   [
+    "cible trop petite",
+    "9 élément(s), ex. button «Aller à l'ère : Royaumes, » 69×24 ; button.on «Aller à l'ère : Empire mon» 54×24 ; button «Aller à l'ère : Ming, Timo» 78×24"
+   ],
+   [
+    "texte tronqué",
+    "4 : span «Royaumes, califats et Song» ; span «Ming, Timourides, empires » ; span «Qing, Moghols, compagnies » ; div.disc «Atlas gratuit, fait pour i»"
+   ]
+  ]
+ },
+ {
+  "etape": "langues-off",
+  "capture": "asie-tel-29-langues-off.png",
+  "etat": {
+   "an": "1275",
+   "ere": "Empire mongol · frontières de 1200",
+   "carton": null,
+   "lecture": "Lecture",
+   "fiche": false,
+   "classes": "mode-complet",
+   "url": "#annee=1275&mode=complet"
+  },
+  "defauts": [
+   [
+    "recouvert",
+    "154 élément(s) sous #ticks : button.done «1005 : Traité de Shanyuan» ; button.done «1010 : Thăng Long, capital» ; button.done «1025 : Mahmud de Ghazni pi»"
+   ],
+   [
+    "cible trop petite",
+    "9 élément(s), ex. button «Aller à l'ère : Royaumes, » 69×24 ; button.on «Aller à l'ère : Empire mon» 54×24 ; button «Aller à l'ère : Ming, Timo» 78×24"
+   ],
+   [
+    "texte tronqué",
+    "4 : span «Royaumes, califats et Song» ; span «Ming, Timourides, empires » ; span «Qing, Moghols, compagnies » ; div.disc «Atlas gratuit, fait pour i»"
+   ]
+  ]
+ },
+ {
+  "etape": "calques",
+  "capture": "asie-tel-30-calques.png",
+  "etat": {
+   "an": "1275",
+   "ere": "Empire mongol · frontières de 1200",
+   "carton": null,
+   "lecture": "Lecture",
+   "fiche": false,
+   "classes": "mode-complet",
+   "url": "#annee=1275&mode=complet"
+  },
+  "defauts": [
+   [
+    "recouvert",
+    "154 élément(s) sous #ticks : button.done «1005 : Traité de Shanyuan» ; button.done «1010 : Thăng Long, capital» ; button.done «1025 : Mahmud de Ghazni pi»"
+   ],
+   [
+    "cible trop petite",
+    "9 élément(s), ex. button «Aller à l'ère : Royaumes, » 69×24 ; button.on «Aller à l'ère : Empire mon» 54×24 ; button «Aller à l'ère : Ming, Timo» 78×24"
+   ],
+   [
+    "texte tronqué",
+    "4 : span «Royaumes, califats et Song» ; span «Ming, Timourides, empires » ; span «Qing, Moghols, compagnies » ; div.disc «Atlas gratuit, fait pour i»"
+   ]
+  ]
+ },
+ {
+  "etape": "legende",
+  "capture": "asie-tel-31-legende.png",
+  "etat": {
+   "an": "1275",
+   "ere": "Empire mongol · frontières de 1200",
+   "carton": null,
+   "lecture": "Lecture",
+   "fiche": false,
+   "classes": "mode-complet",
+   "url": "#annee=1275&mode=complet"
+  },
+  "defauts": [
+   [
+    "recouvert",
+    "154 élément(s) sous #ticks : button.done «1005 : Traité de Shanyuan» ; button.done «1010 : Thăng Long, capital» ; button.done «1025 : Mahmud de Ghazni pi»"
+   ],
+   [
+    "cible trop petite",
+    "9 élément(s), ex. button «Aller à l'ère : Royaumes, » 69×24 ; button.on «Aller à l'ère : Empire mon» 54×24 ; button «Aller à l'ère : Ming, Timo» 78×24"
+   ],
+   [
+    "texte tronqué",
+    "4 : span «Royaumes, califats et Song» ; span «Ming, Timourides, empires » ; span «Qing, Moghols, compagnies » ; div.disc «Atlas gratuit, fait pour i»"
+   ]
+  ]
+ },
+ {
+  "etape": "recherche",
+  "capture": "asie-tel-32-recherche.png",
+  "etat": {
+   "an": "1275",
+   "ere": "Empire mongol · frontières de 1200",
+   "carton": null,
+   "lecture": "Lecture",
+   "fiche": false,
+   "classes": "mode-complet m2-q",
+   "url": "#annee=1275&mode=complet"
+  },
+  "defauts": [
+   [
+    "recouvert",
+    "154 élément(s) sous #ticks : button.done «1005 : Traité de Shanyuan» ; button.done «1010 : Thăng Long, capital» ; button.done «1025 : Mahmud de Ghazni pi»"
+   ],
+   [
+    "cible trop petite",
+    "9 élément(s), ex. button «Aller à l'ère : Royaumes, » 69×24 ; button.on «Aller à l'ère : Empire mon» 54×24 ; button «Aller à l'ère : Ming, Timo» 78×24"
+   ],
+   [
+    "texte tronqué",
+    "5 : span.hk «Royaume / entité · 1206 – » ; span «Royaumes, califats et Song» ; span «Ming, Timourides, empires » ; span «Qing, Moghols, compagnies »"
+   ]
+  ]
+ },
+ {
+  "etape": "recherche-resultat",
+  "capture": "asie-tel-33-recherche-resultat.png",
+  "etat": {
+   "an": "1275",
+   "ere": "Empire mongol · frontières de 1200",
+   "carton": null,
+   "lecture": "Lecture",
+   "fiche": true,
+   "classes": "mode-complet uxsheet",
+   "url": "#annee=1275&fiche=mongol&mode=complet"
+  },
+  "defauts": [
+   [
+    "recouvert",
+    "8 élément(s) sous #panel «Empire mongol1206 – 1260 (» : #m2hubb «Explorer : tout ce que la » ; #m2tourb «Visites guidées» ; #langbtn «Calque des langues»"
+   ],
+   [
+    "recouvert",
+    "154 élément(s) sous #ticks : button.done «1005 : Traité de Shanyuan» ; button.done «1010 : Thăng Long, capital» ; button.done «1025 : Mahmud de Ghazni pi»"
+   ],
+   [
+    "cible trop petite",
+    "12 élément(s), ex. button «Frontières et statut» 137×27 ; button «Culture et religion» 130×27 ; button «Langues» 75×27"
+   ],
+   [
+    "chevauchement",
+    "div.ctrls.ak-autohide «Outils de la carte» × #panel «Empire mongol1206 – 1260 (» : 374×50 px"
+   ],
+   [
+    "texte tronqué",
+    "4 : span «Royaumes, califats et Song» ; span «Ming, Timourides, empires » ; span «Qing, Moghols, compagnies » ; div.disc «Atlas gratuit, fait pour i»"
+   ]
+  ]
+ },
+ {
+  "etape": "recherche-depuis-1000",
+  "capture": "asie-tel-34-recherche-depuis-1000.png",
+  "etat": {
+   "an": "1000",
+   "ere": "Royaumes, califats et Song · frontières de 1000",
+   "carton": null,
+   "lecture": "Lecture",
+   "fiche": true,
+   "classes": "mode-complet uxsheet",
+   "url": "#annee=1000&fiche=liao&mode=complet"
+  },
+  "defauts": [
+   [
+    "recouvert",
+    "8 élément(s) sous #panel «Empire Liao (Khitan)916 – » : #m2hubb «Explorer : tout ce que la » ; #m2tourb «Visites guidées» ; #langbtn «Calque des langues»"
+   ],
+   [
+    "recouvert",
+    "154 élément(s) sous #ticks : button «1005 : Traité de Shanyuan» ; button «1010 : Thăng Long, capital» ; button «1025 : Mahmud de Ghazni pi»"
+   ],
+   [
+    "cible trop petite",
+    "12 élément(s), ex. button «Frontières et statut» 137×27 ; button «Culture et religion» 130×27 ; button «Langues» 75×27"
+   ],
+   [
+    "chevauchement",
+    "div.ctrls.ak-autohide «Outils de la carte» × #panel «Empire Liao (Khitan)916 – » : 374×50 px"
+   ],
+   [
+    "texte tronqué",
+    "4 : span «Royaumes, califats et Song» ; span «Ming, Timourides, empires » ; span «Qing, Moghols, compagnies » ; div.disc «Atlas gratuit, fait pour i»"
+   ]
+  ]
+ },
+ {
+  "etape": "sombre",
+  "capture": "asie-tel-35-sombre.png",
+  "etat": {
+   "an": "1000",
+   "ere": "Royaumes, califats et Song · frontières de 1000",
+   "carton": null,
+   "lecture": "Lecture",
+   "fiche": false,
+   "classes": "mode-complet",
+   "url": "#mode=complet"
+  },
+  "defauts": [
+   [
+    "recouvert",
+    "154 élément(s) sous #ticks : button «1005 : Traité de Shanyuan» ; button «1010 : Thăng Long, capital» ; button «1025 : Mahmud de Ghazni pi»"
+   ],
+   [
+    "cible trop petite",
+    "10 élément(s), ex. button.tx «Fermer» 24×24 ; button.on «Aller à l'ère : Royaumes, » 69×24 ; button «Aller à l'ère : Empire mon» 54×24"
+   ],
+   [
+    "texte tronqué",
+    "4 : span «Royaumes, califats et Song» ; span «Ming, Timourides, empires » ; span «Qing, Moghols, compagnies » ; div.disc «Atlas gratuit, fait pour i»"
+   ]
+  ]
+ },
+ {
+  "etape": "sombre-carton",
+  "capture": "asie-tel-36-sombre-carton.png",
+  "etat": {
+   "an": "1005",
+   "ere": "Royaumes, califats et Song · frontières de 1000",
+   "carton": "1005|Traité de Shanyuan",
+   "lecture": "Lecture",
+   "fiche": false,
+   "classes": "mode-complet uxcard",
+   "url": "#annee=1005&evenement=1005-traite-de-shanyuan&mode=complet"
+  },
+  "defauts": [
+   [
+    "recouvert",
+    "153 élément(s) sous #ticks : button «1010 : Thăng Long, capital» ; button «1025 : Mahmud de Ghazni pi» ; button «1025 : Raid naval chola co»"
+   ],
+   [
+    "cible trop petite",
+    "9 élément(s), ex. button.on «Aller à l'ère : Royaumes, » 69×24 ; button «Aller à l'ère : Empire mon» 54×24 ; button «Aller à l'ère : Ming, Timo» 78×24"
+   ],
+   [
+    "texte tronqué",
+    "4 : span «Royaumes, califats et Song» ; span «Ming, Timourides, empires » ; span «Qing, Moghols, compagnies » ; div.disc «Atlas gratuit, fait pour i»"
+   ]
+  ]
+ },
+ {
+  "etape": "sombre-fiche",
+  "capture": "asie-tel-37-sombre-fiche.png",
+  "etat": {
+   "an": "1005",
+   "ere": "Royaumes, califats et Song · frontières de 1000",
+   "carton": "1005|Traité de Shanyuan",
+   "lecture": "Lecture",
+   "fiche": true,
+   "classes": "mode-complet uxcard uxsheet",
+   "url": "#annee=1005&fiche=song&evenement=1005-traite-de-shanyuan&mode=complet"
+  },
+  "defauts": [
+   [
+    "recouvert",
+    "8 élément(s) sous #panel «Chine des Song960 – 1279 (» : #m2hubb «Explorer : tout ce que la » ; #m2tourb «Visites guidées» ; #langbtn «Calque des langues»"
+   ],
+   [
+    "recouvert",
+    "153 élément(s) sous #ticks : button «1010 : Thăng Long, capital» ; button «1025 : Mahmud de Ghazni pi» ; button «1025 : Raid naval chola co»"
+   ],
+   [
+    "cible trop petite",
+    "12 élément(s), ex. button «Frontières et statut» 137×27 ; button «Culture et religion» 130×27 ; button «Langues» 75×27"
+   ],
+   [
+    "chevauchement",
+    "div.ctrls.ak-autohide «Outils de la carte» × #panel «Chine des Song960 – 1279 (» : 374×50 px"
+   ],
+   [
+    "texte tronqué",
+    "4 : span «Royaumes, califats et Song» ; span «Ming, Timourides, empires » ; span «Qing, Moghols, compagnies » ; div.disc «Atlas gratuit, fait pour i»"
+   ]
+  ]
+ },
+ {
+  "etape": "fin-de-frise",
+  "capture": "asie-tel-38-fin-de-frise.png",
+  "etat": {
+   "an": "2026",
+   "ere": "Asie contemporaine · frontières actuelles",
+   "carton": null,
+   "lecture": "Lecture",
+   "fiche": false,
+   "classes": "mode-complet",
+   "url": "#annee=2026&mode=complet"
+  },
+  "defauts": [
+   [
+    "recouvert",
+    "179 élément(s) sous #m2fin «La suiteLa frise est arriv» : #m2hubb «Explorer : tout ce que la » ; #m2tourb «Visites guidées» ; #langbtn «Calque des langues»"
+   ],
+   [
+    "cible trop petite",
+    "9 élément(s), ex. button «Aller à l'ère : Royaumes, » 69×24 ; button «Aller à l'ère : Empire mon» 54×24 ; button «Aller à l'ère : Ming, Timo» 78×24"
+   ],
+   [
+    "texte tronqué",
+    "4 : span «Royaumes, califats et Song» ; span «Ming, Timourides, empires » ; span «Qing, Moghols, compagnies » ; div.disc «Atlas gratuit, fait pour i»"
+   ]
+  ]
+ },
+ {
+  "etape": "menu-atlas",
+  "capture": "asie-tel-39-menu-atlas.png",
+  "etat": {
+   "an": "2026",
+   "ere": "Asie contemporaine · frontières actuelles",
+   "carton": null,
+   "lecture": "Lecture",
+   "fiche": false,
+   "classes": "mode-complet",
+   "url": "#annee=2026&mode=complet"
+  },
+  "defauts": [
+   [
+    "recouvert",
+    "179 élément(s) sous div.ak-menu__scrim : #m2hubb «Explorer : tout ce que la » ; #m2tourb «Visites guidées» ; #langbtn «Calque des langues»"
+   ],
+   [
+    "cible trop petite",
+    "9 élément(s), ex. button «Aller à l'ère : Royaumes, » 69×24 ; button «Aller à l'ère : Empire mon» 54×24 ; button «Aller à l'ère : Ming, Timo» 78×24"
+   ],
+   [
+    "texte tronqué",
+    "4 : span «Royaumes, califats et Song» ; span «Ming, Timourides, empires » ; span «Qing, Moghols, compagnies » ; div.disc «Atlas gratuit, fait pour i»"
+   ]
+  ]
+ },
+ {
+  "etape": "autre-carte",
+  "capture": "asie-tel-40-autre-carte.png",
+  "etat": {
+   "an": "2026",
+   "ere": "Guerre froide, construction européenne et après 1989 · frontières actuelles",
+   "carton": null,
+   "lecture": "Lecture",
+   "fiche": false,
+   "classes": "mode-complet",
+   "url": "#annee=2026&mode=complet"
+  },
+  "defauts": [
+   [
+    "recouvert",
+    "249 élément(s) sous #ticks : button.done «1000 : Congrès de Gniezno» ; button.done «1000 : Étienne Ier couronn» ; button.done «1014 : Victoire byzantine »"
+   ],
+   [
+    "cible trop petite",
+    "9 élément(s), ex. button «Aller à l'ère : Royaumes f» 67×24 ; button «Aller à l'ère : Croisades,» 50×24 ; button «Aller à l'ère : Peste noir» 48×24"
+   ],
+   [
+    "texte tronqué",
+    "2 : span «Royaumes féodaux, Byzance » ; div.disc «Atlas gratuit, fait pour i»"
+   ]
+  ]
+ },
+ {
+  "etape": "retour-navigateur",
+  "capture": "asie-tel-41-retour-navigateur.png",
+  "etat": {
+   "an": "2026",
+   "ere": "Asie contemporaine · frontières actuelles",
+   "carton": null,
+   "lecture": "Lecture",
+   "fiche": false,
+   "classes": "mode-complet",
+   "url": "#annee=2026&mode=complet"
+  },
+  "defauts": [
+   [
+    "recouvert",
+    "154 élément(s) sous #ticks : button.done «1005 : Traité de Shanyuan» ; button.done «1010 : Thăng Long, capital» ; button.done «1025 : Mahmud de Ghazni pi»"
+   ],
+   [
+    "cible trop petite",
+    "9 élément(s), ex. button «Aller à l'ère : Royaumes, » 69×24 ; button «Aller à l'ère : Empire mon» 54×24 ; button «Aller à l'ère : Ming, Timo» 78×24"
+   ],
+   [
+    "texte tronqué",
+    "4 : span «Royaumes, califats et Song» ; span «Ming, Timourides, empires » ; span «Qing, Moghols, compagnies » ; div.disc «Atlas gratuit, fait pour i»"
+   ]
+  ]
+ }
+]

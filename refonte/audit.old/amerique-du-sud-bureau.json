@@ -1,0 +1,1082 @@
+[
+ {
+  "etape": "chargement",
+  "capture": "amerique-du-sud-bureau-01-chargement.png",
+  "etat": {
+   "an": "Avant 8000 av. J.‑C.",
+   "ere": "Avant l'an 1000",
+   "carton": null,
+   "lecture": "Lecture",
+   "fiche": false,
+   "classes": "mode-essentiel intro",
+   "url": "#mode=essentiel"
+  },
+  "defauts": [
+   [
+    "texte tronqué",
+    "1 : div.disc «Atlas gratuit, fait pour i»"
+   ]
+  ]
+ },
+ {
+  "etape": "intro-scene-2",
+  "capture": "amerique-du-sud-bureau-02-intro-scene-2.png",
+  "etat": {
+   "an": "Vers 9000 – 3000 av. J.‑C.",
+   "ere": "Avant l'an 1000",
+   "carton": null,
+   "lecture": "Lecture",
+   "fiche": false,
+   "classes": "mode-essentiel intro",
+   "url": "#mode=essentiel"
+  },
+  "defauts": [
+   [
+    "texte tronqué",
+    "1 : div.disc «Atlas gratuit, fait pour i»"
+   ]
+  ]
+ },
+ {
+  "etape": "intro-scene-4",
+  "capture": "amerique-du-sud-bureau-03-intro-scene-4.png",
+  "etat": {
+   "an": "Vers 1500 – 250 av. J.‑C.",
+   "ere": "Avant l'an 1000",
+   "carton": null,
+   "lecture": "Lecture",
+   "fiche": false,
+   "classes": "mode-essentiel intro",
+   "url": "#mode=essentiel"
+  },
+  "defauts": [
+   [
+    "texte tronqué",
+    "1 : div.disc «Atlas gratuit, fait pour i»"
+   ]
+  ]
+ },
+ {
+  "etape": "intro-retour-frise",
+  "capture": "amerique-du-sud-bureau-04-intro-retour-frise.png",
+  "etat": {
+   "an": "Avant 8000 av. J.‑C.",
+   "ere": "Avant l'an 1000",
+   "carton": null,
+   "lecture": "Lecture",
+   "fiche": false,
+   "classes": "mode-essentiel intro",
+   "url": "#mode=essentiel"
+  },
+  "defauts": [
+   [
+    "texte tronqué",
+    "1 : div.disc «Atlas gratuit, fait pour i»"
+   ]
+  ]
+ },
+ {
+  "etape": "apres-intro",
+  "capture": "amerique-du-sud-bureau-05-apres-intro.png",
+  "etat": {
+   "an": "1000",
+   "ere": "Royaumes andins et peuples autonomes · frontières de 1000",
+   "carton": null,
+   "lecture": "Lecture",
+   "fiche": false,
+   "classes": "mode-essentiel",
+   "url": "#mode=essentiel"
+  },
+  "defauts": [
+   [
+    "recouvert",
+    "85 élément(s) sous div.uxhelp «La frise du tempsAppuyez s» : #m2hubb «Explorer : tout ce que la » ; #m2tourb «Visites guidées» ; #m2twb «Deux mondes»"
+   ],
+   [
+    "texte tronqué",
+    "6 : span «Tawantinsuyu, l'empire inc» ; span «Conquête et colonies ibéri» ; span «Réformes et révoltes colon» ; span «Nations, caudillos et fron»"
+   ]
+  ]
+ },
+ {
+  "etape": "tutoriel-2",
+  "capture": "amerique-du-sud-bureau-06-tutoriel-2.png",
+  "etat": {
+   "an": "1000",
+   "ere": "Royaumes andins et peuples autonomes · frontières de 1000",
+   "carton": null,
+   "lecture": "Lecture",
+   "fiche": false,
+   "classes": "mode-essentiel",
+   "url": "#mode=essentiel"
+  },
+  "defauts": [
+   [
+    "recouvert",
+    "85 élément(s) sous div.uxhelp «Explorer la carteLe premie» : #m2hubb «Explorer : tout ce que la » ; #m2tourb «Visites guidées» ; #m2twb «Deux mondes»"
+   ],
+   [
+    "texte tronqué",
+    "6 : span «Tawantinsuyu, l'empire inc» ; span «Conquête et colonies ibéri» ; span «Réformes et révoltes colon» ; span «Nations, caudillos et fron»"
+   ]
+  ]
+ },
+ {
+  "etape": "tutoriel-3",
+  "capture": "amerique-du-sud-bureau-07-tutoriel-3.png",
+  "etat": {
+   "an": "1000",
+   "ere": "Royaumes andins et peuples autonomes · frontières de 1000",
+   "carton": null,
+   "lecture": "Lecture",
+   "fiche": false,
+   "classes": "mode-essentiel",
+   "url": "#mode=essentiel"
+  },
+  "defauts": [
+   [
+    "recouvert",
+    "85 élément(s) sous div.uxhelp «Essentiel ou CompletEssent» : #m2hubb «Explorer : tout ce que la » ; #m2tourb «Visites guidées» ; #m2twb «Deux mondes»"
+   ],
+   [
+    "texte tronqué",
+    "6 : span «Tawantinsuyu, l'empire inc» ; span «Conquête et colonies ibéri» ; span «Réformes et révoltes colon» ; span «Nations, caudillos et fron»"
+   ]
+  ]
+ },
+ {
+  "etape": "tutoriel-fini",
+  "capture": "amerique-du-sud-bureau-08-tutoriel-fini.png",
+  "etat": {
+   "an": "1000",
+   "ere": "Royaumes andins et peuples autonomes · frontières de 1000",
+   "carton": null,
+   "lecture": "Lecture",
+   "fiche": false,
+   "classes": "mode-essentiel",
+   "url": "#mode=essentiel"
+  },
+  "defauts": [
+   [
+    "recouvert",
+    "15 élément(s) sous #ticks : button.nr «1494 : Traité de Tordesill» ; button.nr «1529 : Guerre civile inca» ; button.nr «1532 : Cajamarca : capture»"
+   ],
+   [
+    "texte tronqué",
+    "6 : span «Tawantinsuyu, l'empire inc» ; span «Conquête et colonies ibéri» ; span «Réformes et révoltes colon» ; span «Nations, caudillos et fron»"
+   ]
+  ]
+ },
+ {
+  "etape": "pause-1",
+  "capture": "amerique-du-sud-bureau-09-pause-1.png",
+  "etat": {
+   "an": "1000",
+   "ere": "Royaumes andins et peuples autonomes · frontières de 1000",
+   "carton": "1000|Déclin de Tiwanaku",
+   "lecture": "Pause",
+   "fiche": false,
+   "classes": "mode-essentiel playing uxcard",
+   "url": "#annee=1000&evenement=1000-declin-de-tiwanaku&mode=essentiel"
+  },
+  "defauts": [
+   [
+    "recouvert",
+    "15 élément(s) sous #ticks : button.nr «1494 : Traité de Tordesill» ; button.nr «1529 : Guerre civile inca» ; button.nr «1532 : Cajamarca : capture»"
+   ],
+   [
+    "texte tronqué",
+    "6 : span «Tawantinsuyu, l'empire inc» ; span «Conquête et colonies ibéri» ; span «Réformes et révoltes colon» ; span «Nations, caudillos et fron»"
+   ]
+  ]
+ },
+ {
+  "etape": "pause-2",
+  "capture": "amerique-du-sud-bureau-10-pause-2.png",
+  "etat": {
+   "an": "1438",
+   "ere": "Tawantinsuyu, l'empire inca · frontières de 1400",
+   "carton": "1438|Pachacutec et l'expansion inca",
+   "lecture": "Pause",
+   "fiche": false,
+   "classes": "mode-essentiel playing uxcard",
+   "url": "#annee=1438&evenement=1438-pachacutec-et-l-expansion-inca&mode=essentiel"
+  },
+  "defauts": [
+   [
+    "recouvert",
+    "15 élément(s) sous #ticks : button.nr «1494 : Traité de Tordesill» ; button.nr «1529 : Guerre civile inca» ; button.nr «1532 : Cajamarca : capture»"
+   ],
+   [
+    "texte tronqué",
+    "6 : span «Tawantinsuyu, l'empire inc» ; span «Conquête et colonies ibéri» ; span «Réformes et révoltes colon» ; span «Nations, caudillos et fron»"
+   ]
+  ]
+ },
+ {
+  "etape": "fiche-depuis-carton",
+  "capture": "amerique-du-sud-bureau-11-fiche-depuis-carton.png",
+  "etat": {
+   "an": "1438",
+   "ere": "Tawantinsuyu, l'empire inca · frontières de 1400",
+   "carton": "1438|Pachacutec et l'expansion inca",
+   "lecture": "Pause",
+   "fiche": true,
+   "classes": "mode-essentiel playing uxcard",
+   "url": "#annee=1438&fiche=inca&evenement=1438-pachacutec-et-l-expansion-inca&mode=essentiel"
+  },
+  "defauts": [
+   [
+    "recouvert",
+    "15 élément(s) sous #ticks : button.nr «1494 : Traité de Tordesill» ; button.nr «1529 : Guerre civile inca» ; button.nr «1532 : Cajamarca : capture»"
+   ],
+   [
+    "texte tronqué",
+    "6 : span «Tawantinsuyu, l'empire inc» ; span «Conquête et colonies ibéri» ; span «Réformes et révoltes colon» ; span «Nations, caudillos et fron»"
+   ]
+  ]
+ },
+ {
+  "etape": "fiche-fermee",
+  "capture": "amerique-du-sud-bureau-12-fiche-fermee.png",
+  "etat": {
+   "an": "1438",
+   "ere": "Tawantinsuyu, l'empire inca · frontières de 1400",
+   "carton": "1438|Pachacutec et l'expansion inca",
+   "lecture": "Pause",
+   "fiche": false,
+   "classes": "mode-essentiel playing uxcard",
+   "url": "#annee=1438&evenement=1438-pachacutec-et-l-expansion-inca&mode=essentiel"
+  },
+  "defauts": [
+   [
+    "recouvert",
+    "15 élément(s) sous #ticks : button.nr «1494 : Traité de Tordesill» ; button.nr «1529 : Guerre civile inca» ; button.nr «1532 : Cajamarca : capture»"
+   ],
+   [
+    "texte tronqué",
+    "6 : span «Tawantinsuyu, l'empire inc» ; span «Conquête et colonies ibéri» ; span «Réformes et révoltes colon» ; span «Nations, caudillos et fron»"
+   ]
+  ]
+ },
+ {
+  "etape": "pause-3",
+  "capture": "amerique-du-sud-bureau-13-pause-3.png",
+  "etat": {
+   "an": "1450",
+   "ere": "Tawantinsuyu, l'empire inca · frontières de 1400",
+   "carton": "1450|Le Qhapaq Ñan, réseau routier inca",
+   "lecture": "Pause",
+   "fiche": false,
+   "classes": "mode-essentiel playing uxcard",
+   "url": "#annee=1450&evenement=1450-le-qhapaq-nan-reseau-routier-inca&mode=essentiel"
+  },
+  "defauts": [
+   [
+    "recouvert",
+    "15 élément(s) sous #ticks : button.nr «1494 : Traité de Tordesill» ; button.nr «1529 : Guerre civile inca» ; button.nr «1532 : Cajamarca : capture»"
+   ],
+   [
+    "texte tronqué",
+    "6 : span «Tawantinsuyu, l'empire inc» ; span «Conquête et colonies ibéri» ; span «Réformes et révoltes colon» ; span «Nations, caudillos et fron»"
+   ]
+  ]
+ },
+ {
+  "etape": "evenement-suivant",
+  "capture": "amerique-du-sud-bureau-14-evenement-suivant.png",
+  "etat": {
+   "an": "1470",
+   "ere": "Tawantinsuyu, l'empire inca · frontières de 1470",
+   "carton": "1470|Conquête inca de Chimor",
+   "lecture": "Lecture",
+   "fiche": false,
+   "classes": "mode-essentiel uxcard",
+   "url": "#annee=1470&evenement=1470-conquete-inca-de-chimor&mode=essentiel"
+  },
+  "defauts": [
+   [
+    "recouvert",
+    "15 élément(s) sous #ticks : button.nr «1494 : Traité de Tordesill» ; button.nr «1529 : Guerre civile inca» ; button.nr «1532 : Cajamarca : capture»"
+   ],
+   [
+    "texte tronqué",
+    "6 : span «Tawantinsuyu, l'empire inc» ; span «Conquête et colonies ibéri» ; span «Réformes et révoltes colon» ; span «Nations, caudillos et fron»"
+   ]
+  ]
+ },
+ {
+  "etape": "repos-pendant-pause",
+  "capture": "amerique-du-sud-bureau-15-repos-pendant-pause.png",
+  "etat": {
+   "an": "1494",
+   "ere": "Tawantinsuyu, l'empire inca · frontières de 1470",
+   "carton": "1494|Traité de Tordesillas",
+   "lecture": "Pause",
+   "fiche": false,
+   "classes": "mode-essentiel playing uxcard",
+   "url": "#annee=1494&evenement=1494-traite-de-tordesillas&mode=essentiel"
+  },
+  "defauts": []
+ },
+ {
+  "etape": "pause-par-bouton",
+  "capture": "amerique-du-sud-bureau-16-pause-par-bouton.png",
+  "etat": {
+   "an": "1494",
+   "ere": "Tawantinsuyu, l'empire inca · frontières de 1470",
+   "carton": "1494|Traité de Tordesillas",
+   "lecture": "Lecture",
+   "fiche": false,
+   "classes": "mode-essentiel uxcard",
+   "url": "#annee=1494&evenement=1494-traite-de-tordesillas&mode=essentiel"
+  },
+  "defauts": [
+   [
+    "recouvert",
+    "14 élément(s) sous #ticks : button.nr «1529 : Guerre civile inca» ; button.nr «1532 : Cajamarca : capture» ; button.nr «1536 : Siège de Cuzco»"
+   ],
+   [
+    "texte tronqué",
+    "6 : span «Tawantinsuyu, l'empire inc» ; span «Conquête et colonies ibéri» ; span «Réformes et révoltes colon» ; span «Nations, caudillos et fron»"
+   ]
+  ]
+ },
+ {
+  "etape": "clic-ere",
+  "capture": "amerique-du-sud-bureau-17-clic-ere.png",
+  "etat": {
+   "an": "1533",
+   "ere": "Conquête et colonies ibériques · frontières de 1530",
+   "carton": null,
+   "lecture": "Lecture",
+   "fiche": false,
+   "classes": "mode-essentiel",
+   "url": "#annee=1533&mode=essentiel"
+  },
+  "defauts": [
+   [
+    "recouvert",
+    "15 élément(s) sous #ticks : button.nr.done «1494 : Traité de Tordesill» ; button.nr.done «1529 : Guerre civile inca» ; button.nr.done «1532 : Cajamarca : capture»"
+   ],
+   [
+    "texte tronqué",
+    "6 : span «Tawantinsuyu, l'empire inc» ; span «Conquête et colonies ibéri» ; span «Réformes et révoltes colon» ; span «Nations, caudillos et fron»"
+   ]
+  ]
+ },
+ {
+  "etape": "clic-repere",
+  "capture": "amerique-du-sud-bureau-18-clic-repere.png",
+  "etat": {
+   "an": "1824",
+   "ere": "Indépendances · frontières de 1815",
+   "carton": "1824|Ayacucho",
+   "lecture": "Lecture",
+   "fiche": false,
+   "classes": "mode-essentiel uxcard",
+   "url": "#annee=1824&evenement=1824-ayacucho&mode=essentiel"
+  },
+  "defauts": [
+   [
+    "recouvert",
+    "15 élément(s) sous #ticks : button.nr.done «1494 : Traité de Tordesill» ; button.nr.done «1529 : Guerre civile inca» ; button.nr.done «1532 : Cajamarca : capture»"
+   ],
+   [
+    "texte tronqué",
+    "6 : span «Tawantinsuyu, l'empire inc» ; span «Conquête et colonies ibéri» ; span «Réformes et révoltes colon» ; span «Nations, caudillos et fron»"
+   ]
+  ]
+ },
+ {
+  "etape": "fiche-essentiel",
+  "capture": "amerique-du-sud-bureau-19-fiche-essentiel.png",
+  "etat": {
+   "an": "1824",
+   "ere": "Indépendances · frontières de 1815",
+   "carton": null,
+   "lecture": "Lecture",
+   "fiche": true,
+   "classes": "mode-essentiel",
+   "url": "#annee=1824&fiche=brazil_emp&mode=essentiel"
+  },
+  "defauts": [
+   [
+    "recouvert",
+    "15 élément(s) sous #ticks : button.nr.done «1494 : Traité de Tordesill» ; button.nr.done «1529 : Guerre civile inca» ; button.nr.done «1532 : Cajamarca : capture»"
+   ],
+   [
+    "texte tronqué",
+    "6 : span «Tawantinsuyu, l'empire inc» ; span «Conquête et colonies ibéri» ; span «Réformes et révoltes colon» ; span «Nations, caudillos et fron»"
+   ]
+  ]
+ },
+ {
+  "etape": "fiche-complet",
+  "capture": "amerique-du-sud-bureau-20-fiche-complet.png",
+  "etat": {
+   "an": "1824",
+   "ere": "Indépendances · frontières de 1815",
+   "carton": null,
+   "lecture": "Lecture",
+   "fiche": true,
+   "classes": "mode-complet",
+   "url": "#annee=1824&fiche=brazil_emp&mode=complet"
+  },
+  "defauts": [
+   [
+    "recouvert",
+    "113 élément(s) sous #ticks : button.nr.done «1000 : Déclin de Tiwanaku» ; button.nr.done «1493 : Règne de Huayna Cáp» ; button.nr.done «1494 : Traité de Tordesill»"
+   ],
+   [
+    "texte tronqué",
+    "6 : span «Tawantinsuyu, l'empire inc» ; span «Conquête et colonies ibéri» ; span «Réformes et révoltes colon» ; span «Nations, caudillos et fron»"
+   ]
+  ]
+ },
+ {
+  "etape": "fiche-bas",
+  "capture": "amerique-du-sud-bureau-21-fiche-bas.png",
+  "etat": {
+   "an": "1824",
+   "ere": "Indépendances · frontières de 1815",
+   "carton": null,
+   "lecture": "Lecture",
+   "fiche": true,
+   "classes": "mode-complet",
+   "url": "#annee=1824&fiche=brazil_emp&mode=complet"
+  },
+  "defauts": [
+   [
+    "recouvert",
+    "1 élément(s) sous #panel «Empire du Brésil1822 – 188» : a «Wikipedia (en) : Empire of»"
+   ],
+   [
+    "recouvert",
+    "113 élément(s) sous #ticks : button.nr.done «1000 : Déclin de Tiwanaku» ; button.nr.done «1493 : Règne de Huayna Cáp» ; button.nr.done «1494 : Traité de Tordesill»"
+   ],
+   [
+    "texte tronqué",
+    "6 : span «Tawantinsuyu, l'empire inc» ; span «Conquête et colonies ibéri» ; span «Réformes et révoltes colon» ; span «Nations, caudillos et fron»"
+   ]
+  ]
+ },
+ {
+  "etape": "centre",
+  "capture": "amerique-du-sud-bureau-22-centre.png",
+  "etat": {
+   "an": "1824",
+   "ere": "Indépendances · frontières de 1815",
+   "carton": null,
+   "lecture": "Lecture",
+   "fiche": false,
+   "classes": "mode-complet",
+   "url": "#annee=1824&mode=complet"
+  },
+  "defauts": [
+   [
+    "recouvert",
+    "180 élément(s) sous #m2hub «Explorer : Amérique du Sud» : #m2hubb «Explorer : tout ce que la » ; #m2tourb «Visites guidées» ; #m2twb «Deux mondes»"
+   ],
+   [
+    "texte tronqué",
+    "6 : span «Tawantinsuyu, l'empire inc» ; span «Conquête et colonies ibéri» ; span «Réformes et révoltes colon» ; span «Nations, caudillos et fron»"
+   ]
+  ]
+ },
+ {
+  "etape": "visites",
+  "capture": "amerique-du-sud-bureau-23-visites.png",
+  "etat": {
+   "an": "1824",
+   "ere": "Indépendances · frontières de 1815",
+   "carton": null,
+   "lecture": "Lecture",
+   "fiche": false,
+   "classes": "mode-complet",
+   "url": "#annee=1824&mode=complet"
+  },
+  "defauts": [
+   [
+    "recouvert",
+    "180 élément(s) sous #m2hub «Visites guidées0 sur 5 ter» : #m2hubb «Explorer : tout ce que la » ; #m2tourb «Visites guidées» ; #m2twb «Deux mondes»"
+   ],
+   [
+    "texte tronqué",
+    "6 : span «Tawantinsuyu, l'empire inc» ; span «Conquête et colonies ibéri» ; span «Réformes et révoltes colon» ; span «Nations, caudillos et fron»"
+   ]
+  ]
+ },
+ {
+  "etape": "visite-etape-1",
+  "capture": "amerique-du-sud-bureau-24-visite-etape-1.png",
+  "etat": {
+   "an": "1438",
+   "ere": "Tawantinsuyu, l'empire inca · frontières de 1400",
+   "carton": null,
+   "lecture": "Lecture",
+   "fiche": false,
+   "classes": "mode-complet",
+   "url": "#annee=1438&visite=inca&etape=1&mode=complet&z=5.9&x=-1877&y=-2250"
+  },
+  "defauts": [
+   [
+    "recouvert",
+    "113 élément(s) sous #ticks : button.nr.done «1000 : Déclin de Tiwanaku» ; button.nr «1493 : Règne de Huayna Cáp» ; button.nr «1494 : Traité de Tordesill»"
+   ],
+   [
+    "texte tronqué",
+    "6 : span «Tawantinsuyu, l'empire inc» ; span «Conquête et colonies ibéri» ; span «Réformes et révoltes colon» ; span «Nations, caudillos et fron»"
+   ]
+  ]
+ },
+ {
+  "etape": "visite-etape-2",
+  "capture": "amerique-du-sud-bureau-25-visite-etape-2.png",
+  "etat": {
+   "an": "1450",
+   "ere": "Tawantinsuyu, l'empire inca · frontières de 1400",
+   "carton": null,
+   "lecture": "Lecture",
+   "fiche": false,
+   "classes": "mode-complet",
+   "url": "#annee=1450&visite=inca&etape=2&mode=complet&z=5.2&x=-1657&y=-1941"
+  },
+  "defauts": [
+   [
+    "recouvert",
+    "113 élément(s) sous #ticks : button.nr.done «1000 : Déclin de Tiwanaku» ; button.nr «1493 : Règne de Huayna Cáp» ; button.nr «1494 : Traité de Tordesill»"
+   ],
+   [
+    "texte tronqué",
+    "6 : span «Tawantinsuyu, l'empire inc» ; span «Conquête et colonies ibéri» ; span «Réformes et révoltes colon» ; span «Nations, caudillos et fron»"
+   ]
+  ]
+ },
+ {
+  "etape": "visite-etape-3",
+  "capture": "amerique-du-sud-bureau-26-visite-etape-3.png",
+  "etat": {
+   "an": "1470",
+   "ere": "Tawantinsuyu, l'empire inca · frontières de 1470",
+   "carton": null,
+   "lecture": "Lecture",
+   "fiche": false,
+   "classes": "mode-complet",
+   "url": "#annee=1470&visite=inca&etape=3&mode=complet&z=3.6&x=-820&y=-1096"
+  },
+  "defauts": [
+   [
+    "recouvert",
+    "113 élément(s) sous #ticks : button.nr.done «1000 : Déclin de Tiwanaku» ; button.nr «1493 : Règne de Huayna Cáp» ; button.nr «1494 : Traité de Tordesill»"
+   ],
+   [
+    "texte tronqué",
+    "6 : span «Tawantinsuyu, l'empire inc» ; span «Conquête et colonies ibéri» ; span «Réformes et révoltes colon» ; span «Nations, caudillos et fron»"
+   ]
+  ]
+ },
+ {
+  "etape": "visite-quittee",
+  "capture": "amerique-du-sud-bureau-27-visite-quittee.png",
+  "etat": {
+   "an": "1470",
+   "ere": "Tawantinsuyu, l'empire inca · frontières de 1470",
+   "carton": null,
+   "lecture": "Lecture",
+   "fiche": false,
+   "classes": "mode-complet",
+   "url": "#annee=1470&mode=complet"
+  },
+  "defauts": [
+   [
+    "recouvert",
+    "113 élément(s) sous #ticks : button.nr.done «1000 : Déclin de Tiwanaku» ; button.nr «1493 : Règne de Huayna Cáp» ; button.nr «1494 : Traité de Tordesill»"
+   ],
+   [
+    "texte tronqué",
+    "6 : span «Tawantinsuyu, l'empire inc» ; span «Conquête et colonies ibéri» ; span «Réformes et révoltes colon» ; span «Nations, caudillos et fron»"
+   ]
+  ]
+ },
+ {
+  "etape": "deux-mondes",
+  "capture": "amerique-du-sud-bureau-28-deux-mondes.png",
+  "etat": {
+   "an": "1470",
+   "ere": "Tawantinsuyu, l'empire inca · frontières de 1470",
+   "carton": null,
+   "lecture": "Lecture",
+   "fiche": false,
+   "classes": "mode-complet twon",
+   "url": "#annee=1470&mode=complet"
+  },
+  "defauts": [
+   [
+    "recouvert",
+    "98 élément(s) sous i : button.a «1000 : Déclin de Tiwanaku» ; button.b «1513 : Balboa et la mer du» ; button.x «1520 : Magellan dans le dé»"
+   ],
+   [
+    "cible trop petite",
+    "144 élément(s), ex. button.a «1000 : Déclin de Tiwanaku» 10×10 ; button.a «1000 : Dépeuplement de War» 10×10 ; button.a «1200 : Royaume de Cuzco» 10×10"
+   ],
+   [
+    "texte tronqué",
+    "6 : span «Tawantinsuyu, l'empire inc» ; span «Conquête et colonies ibéri» ; span «Réformes et révoltes colon» ; span «Nations, caudillos et fron»"
+   ]
+  ]
+ },
+ {
+  "etape": "deux-mondes-ere",
+  "capture": "amerique-du-sud-bureau-29-deux-mondes-ere.png",
+  "etat": {
+   "an": "1700",
+   "ere": "Réformes et révoltes coloniales · frontières de 1650",
+   "carton": null,
+   "lecture": "Lecture",
+   "fiche": false,
+   "classes": "mode-complet twon",
+   "url": "#annee=1700&mode=complet"
+  },
+  "defauts": [
+   [
+    "recouvert",
+    "98 élément(s) sous i : button.a «1000 : Déclin de Tiwanaku» ; button.b «1513 : Balboa et la mer du» ; button.x «1520 : Magellan dans le dé»"
+   ],
+   [
+    "cible trop petite",
+    "144 élément(s), ex. button.a «1000 : Déclin de Tiwanaku» 10×10 ; button.a «1000 : Dépeuplement de War» 10×10 ; button.a «1200 : Royaume de Cuzco» 10×10"
+   ],
+   [
+    "texte tronqué",
+    "6 : span «Tawantinsuyu, l'empire inc» ; span «Conquête et colonies ibéri» ; span «Réformes et révoltes colon» ; span «Nations, caudillos et fron»"
+   ]
+  ]
+ },
+ {
+  "etape": "deux-mondes-pause",
+  "capture": "amerique-du-sud-bureau-30-deux-mondes-pause.png",
+  "etat": {
+   "an": "1742",
+   "ere": "Réformes et révoltes coloniales · frontières de 1715",
+   "carton": "1742|Rébellion de Juan Santos Atahualpa",
+   "lecture": "Pause",
+   "fiche": false,
+   "classes": "mode-complet twon playing uxcard",
+   "url": "#annee=1742&evenement=1742-rebellion-de-juan-santos-atahualpa&mode=complet"
+  },
+  "defauts": [
+   [
+    "recouvert",
+    "98 élément(s) sous i : button.a «1000 : Déclin de Tiwanaku» ; button.b «1513 : Balboa et la mer du» ; button.x «1520 : Magellan dans le dé»"
+   ],
+   [
+    "cible trop petite",
+    "144 élément(s), ex. button.a «1000 : Déclin de Tiwanaku» 10×10 ; button.a «1000 : Dépeuplement de War» 10×10 ; button.a «1200 : Royaume de Cuzco» 10×10"
+   ],
+   [
+    "texte tronqué",
+    "6 : span «Tawantinsuyu, l'empire inc» ; span «Conquête et colonies ibéri» ; span «Réformes et révoltes colon» ; span «Nations, caudillos et fron»"
+   ]
+  ]
+ },
+ {
+  "etape": "deux-mondes-off",
+  "capture": "amerique-du-sud-bureau-31-deux-mondes-off.png",
+  "etat": {
+   "an": "1742",
+   "ere": "Réformes et révoltes coloniales · frontières de 1715",
+   "carton": "1742|Rébellion de Juan Santos Atahualpa",
+   "lecture": "Lecture",
+   "fiche": false,
+   "classes": "mode-complet uxcard",
+   "url": "#annee=1742&evenement=1742-rebellion-de-juan-santos-atahualpa&mode=complet"
+  },
+  "defauts": [
+   [
+    "recouvert",
+    "113 élément(s) sous #ticks : button.nr.done «1000 : Déclin de Tiwanaku» ; button.nr.done «1493 : Règne de Huayna Cáp» ; button.nr.done «1494 : Traité de Tordesill»"
+   ],
+   [
+    "texte tronqué",
+    "6 : span «Tawantinsuyu, l'empire inc» ; span «Conquête et colonies ibéri» ; span «Réformes et révoltes colon» ; span «Nations, caudillos et fron»"
+   ]
+  ]
+ },
+ {
+  "etape": "langues",
+  "capture": "amerique-du-sud-bureau-32-langues.png",
+  "etat": {
+   "an": "1742",
+   "ere": "Réformes et révoltes coloniales · frontières de 1715",
+   "carton": null,
+   "lecture": "Lecture",
+   "fiche": false,
+   "classes": "mode-complet langmode",
+   "url": "#annee=1742&mode=complet"
+  },
+  "defauts": [
+   [
+    "recouvert",
+    "113 élément(s) sous #ticks : button.nr.done «1000 : Déclin de Tiwanaku» ; button.nr.done «1493 : Règne de Huayna Cáp» ; button.nr.done «1494 : Traité de Tordesill»"
+   ],
+   [
+    "texte tronqué",
+    "6 : span «Tawantinsuyu, l'empire inc» ; span «Conquête et colonies ibéri» ; span «Réformes et révoltes colon» ; span «Nations, caudillos et fron»"
+   ]
+  ]
+ },
+ {
+  "etape": "langues-off",
+  "capture": "amerique-du-sud-bureau-33-langues-off.png",
+  "etat": {
+   "an": "1742",
+   "ere": "Réformes et révoltes coloniales · frontières de 1715",
+   "carton": null,
+   "lecture": "Lecture",
+   "fiche": false,
+   "classes": "mode-complet",
+   "url": "#annee=1742&mode=complet"
+  },
+  "defauts": [
+   [
+    "recouvert",
+    "113 élément(s) sous #ticks : button.nr.done «1000 : Déclin de Tiwanaku» ; button.nr.done «1493 : Règne de Huayna Cáp» ; button.nr.done «1494 : Traité de Tordesill»"
+   ],
+   [
+    "texte tronqué",
+    "6 : span «Tawantinsuyu, l'empire inc» ; span «Conquête et colonies ibéri» ; span «Réformes et révoltes colon» ; span «Nations, caudillos et fron»"
+   ]
+  ]
+ },
+ {
+  "etape": "calques",
+  "capture": "amerique-du-sud-bureau-34-calques.png",
+  "etat": {
+   "an": "1742",
+   "ere": "Réformes et révoltes coloniales · frontières de 1715",
+   "carton": null,
+   "lecture": "Lecture",
+   "fiche": false,
+   "classes": "mode-complet",
+   "url": "#annee=1742&mode=complet"
+  },
+  "defauts": [
+   [
+    "recouvert",
+    "113 élément(s) sous #ticks : button.nr.done «1000 : Déclin de Tiwanaku» ; button.nr.done «1493 : Règne de Huayna Cáp» ; button.nr.done «1494 : Traité de Tordesill»"
+   ],
+   [
+    "texte tronqué",
+    "6 : span «Tawantinsuyu, l'empire inc» ; span «Conquête et colonies ibéri» ; span «Réformes et révoltes colon» ; span «Nations, caudillos et fron»"
+   ]
+  ]
+ },
+ {
+  "etape": "legende",
+  "capture": "amerique-du-sud-bureau-35-legende.png",
+  "etat": {
+   "an": "1742",
+   "ere": "Réformes et révoltes coloniales · frontières de 1715",
+   "carton": null,
+   "lecture": "Lecture",
+   "fiche": false,
+   "classes": "mode-complet",
+   "url": "#annee=1742&mode=complet"
+  },
+  "defauts": [
+   [
+    "recouvert",
+    "113 élément(s) sous #ticks : button.nr.done «1000 : Déclin de Tiwanaku» ; button.nr.done «1493 : Règne de Huayna Cáp» ; button.nr.done «1494 : Traité de Tordesill»"
+   ],
+   [
+    "texte tronqué",
+    "6 : span «Tawantinsuyu, l'empire inc» ; span «Conquête et colonies ibéri» ; span «Réformes et révoltes colon» ; span «Nations, caudillos et fron»"
+   ]
+  ]
+ },
+ {
+  "etape": "ce-qui-change-survole",
+  "capture": "amerique-du-sud-bureau-36-ce-qui-change-survole.png",
+  "etat": {
+   "an": "1822",
+   "ere": "Indépendances · frontières de 1815",
+   "carton": null,
+   "lecture": "Lecture",
+   "fiche": false,
+   "classes": "mode-complet",
+   "url": "#annee=1822&mode=complet"
+  },
+  "defauts": [
+   [
+    "recouvert",
+    "113 élément(s) sous #ticks : button.nr.done «1000 : Déclin de Tiwanaku» ; button.nr.done «1493 : Règne de Huayna Cáp» ; button.nr.done «1494 : Traité de Tordesill»"
+   ],
+   [
+    "texte tronqué",
+    "6 : span «Tawantinsuyu, l'empire inc» ; span «Conquête et colonies ibéri» ; span «Réformes et révoltes colon» ; span «Nations, caudillos et fron»"
+   ]
+  ]
+ },
+ {
+  "etape": "infobulle-pendant-carton",
+  "capture": "amerique-du-sud-bureau-37-infobulle-pendant-carton.png",
+  "etat": {
+   "an": "1816",
+   "ere": "Indépendances · frontières de 1815",
+   "carton": "1816|Déclaration d'indépendance de Tucumán",
+   "lecture": "Lecture",
+   "fiche": false,
+   "classes": "mode-complet uxcard",
+   "url": "#annee=1816&evenement=1816-declaration-d-independance-de-tucuman&mode=complet"
+  },
+  "defauts": [
+   [
+    "recouvert",
+    "112 élément(s) sous #ticks : button.nr.done «1000 : Déclin de Tiwanaku» ; button.nr.done «1493 : Règne de Huayna Cáp» ; button.nr.done «1494 : Traité de Tordesill»"
+   ],
+   [
+    "texte tronqué",
+    "6 : span «Tawantinsuyu, l'empire inc» ; span «Conquête et colonies ibéri» ; span «Réformes et révoltes colon» ; span «Nations, caudillos et fron»"
+   ]
+  ]
+ },
+ {
+  "etape": "recherche",
+  "capture": "amerique-du-sud-bureau-38-recherche.png",
+  "etat": {
+   "an": "1816",
+   "ere": "Indépendances · frontières de 1815",
+   "carton": null,
+   "lecture": "Lecture",
+   "fiche": false,
+   "classes": "mode-complet",
+   "url": "#annee=1816&mode=complet"
+  },
+  "defauts": [
+   [
+    "recouvert",
+    "113 élément(s) sous #ticks : button.nr.done «1000 : Déclin de Tiwanaku» ; button.nr.done «1493 : Règne de Huayna Cáp» ; button.nr.done «1494 : Traité de Tordesill»"
+   ],
+   [
+    "texte tronqué",
+    "9 : span.hk «Royaume / entité · vers 60» ; span.hk «Royaume / entité · vers 10» ; span.hk «Royaume / entité · 1438 – » ; span «Tawantinsuyu, l'empire inc»"
+   ]
+  ]
+ },
+ {
+  "etape": "recherche-resultat",
+  "capture": "amerique-du-sud-bureau-39-recherche-resultat.png",
+  "etat": {
+   "an": "1000",
+   "ere": "Royaumes andins et peuples autonomes · frontières de 1000",
+   "carton": null,
+   "lecture": "Lecture",
+   "fiche": true,
+   "classes": "mode-complet",
+   "url": "#annee=1000&fiche=wari&mode=complet&z=2.9&x=-608&y=-665"
+  },
+  "defauts": [
+   [
+    "recouvert",
+    "113 élément(s) sous #ticks : button.nr.done «1000 : Déclin de Tiwanaku» ; button.nr «1493 : Règne de Huayna Cáp» ; button.nr «1494 : Traité de Tordesill»"
+   ],
+   [
+    "texte tronqué",
+    "6 : span «Tawantinsuyu, l'empire inc» ; span «Conquête et colonies ibéri» ; span «Réformes et révoltes colon» ; span «Nations, caudillos et fron»"
+   ]
+  ]
+ },
+ {
+  "etape": "recherche-depuis-1000",
+  "capture": "amerique-du-sud-bureau-40-recherche-depuis-1000.png",
+  "etat": {
+   "an": "1000",
+   "ere": "Royaumes andins et peuples autonomes · frontières de 1000",
+   "carton": null,
+   "lecture": "Lecture",
+   "fiche": true,
+   "classes": "mode-complet",
+   "url": "#annee=1000&fiche=wari&mode=complet&z=2.3&x=-397&y=-422"
+  },
+  "defauts": [
+   [
+    "recouvert",
+    "113 élément(s) sous #ticks : button.nr.done «1000 : Déclin de Tiwanaku» ; button.nr «1493 : Règne de Huayna Cáp» ; button.nr «1494 : Traité de Tordesill»"
+   ],
+   [
+    "texte tronqué",
+    "6 : span «Tawantinsuyu, l'empire inc» ; span «Conquête et colonies ibéri» ; span «Réformes et révoltes colon» ; span «Nations, caudillos et fron»"
+   ]
+  ]
+ },
+ {
+  "etape": "sombre",
+  "capture": "amerique-du-sud-bureau-41-sombre.png",
+  "etat": {
+   "an": "1000",
+   "ere": "Royaumes andins et peuples autonomes · frontières de 1000",
+   "carton": null,
+   "lecture": "Lecture",
+   "fiche": false,
+   "classes": "mode-complet",
+   "url": "#mode=complet"
+  },
+  "defauts": [
+   [
+    "recouvert",
+    "113 élément(s) sous #ticks : button.nr.done «1000 : Déclin de Tiwanaku» ; button.nr «1493 : Règne de Huayna Cáp» ; button.nr «1494 : Traité de Tordesill»"
+   ],
+   [
+    "texte tronqué",
+    "6 : span «Tawantinsuyu, l'empire inc» ; span «Conquête et colonies ibéri» ; span «Réformes et révoltes colon» ; span «Nations, caudillos et fron»"
+   ]
+  ]
+ },
+ {
+  "etape": "sombre-carton",
+  "capture": "amerique-du-sud-bureau-42-sombre-carton.png",
+  "etat": {
+   "an": "1200",
+   "ere": "Royaumes andins et peuples autonomes · frontières de 1200",
+   "carton": "1200|Royaume de Cuzco",
+   "lecture": "Lecture",
+   "fiche": false,
+   "classes": "mode-complet uxcard",
+   "url": "#annee=1200&evenement=1200-royaume-de-cuzco&mode=complet"
+  },
+  "defauts": [
+   [
+    "recouvert",
+    "113 élément(s) sous #ticks : button.nr.done «1000 : Déclin de Tiwanaku» ; button.nr «1493 : Règne de Huayna Cáp» ; button.nr «1494 : Traité de Tordesill»"
+   ],
+   [
+    "texte tronqué",
+    "6 : span «Tawantinsuyu, l'empire inc» ; span «Conquête et colonies ibéri» ; span «Réformes et révoltes colon» ; span «Nations, caudillos et fron»"
+   ]
+  ]
+ },
+ {
+  "etape": "sombre-fiche",
+  "capture": "amerique-du-sud-bureau-43-sombre-fiche.png",
+  "etat": {
+   "an": "1200",
+   "ere": "Royaumes andins et peuples autonomes · frontières de 1200",
+   "carton": "1200|Royaume de Cuzco",
+   "lecture": "Lecture",
+   "fiche": true,
+   "classes": "mode-complet uxcard",
+   "url": "#annee=1200&fiche=andean_ch&evenement=1200-royaume-de-cuzco&mode=complet"
+  },
+  "defauts": [
+   [
+    "recouvert",
+    "113 élément(s) sous #ticks : button.nr.done «1000 : Déclin de Tiwanaku» ; button.nr «1493 : Règne de Huayna Cáp» ; button.nr «1494 : Traité de Tordesill»"
+   ],
+   [
+    "texte tronqué",
+    "6 : span «Tawantinsuyu, l'empire inc» ; span «Conquête et colonies ibéri» ; span «Réformes et révoltes colon» ; span «Nations, caudillos et fron»"
+   ]
+  ]
+ },
+ {
+  "etape": "fin-de-frise",
+  "capture": "amerique-du-sud-bureau-44-fin-de-frise.png",
+  "etat": {
+   "an": "2026",
+   "ere": "Démocraties contemporaines · frontières actuelles",
+   "carton": null,
+   "lecture": "Lecture",
+   "fiche": false,
+   "classes": "mode-complet",
+   "url": "#annee=2026&mode=complet"
+  },
+  "defauts": [
+   [
+    "recouvert",
+    "190 élément(s) sous #m2fin «La suiteLa frise est arriv» : #m2hubb «Explorer : tout ce que la » ; #m2tourb «Visites guidées» ; #m2twb «Deux mondes»"
+   ],
+   [
+    "texte tronqué",
+    "6 : span «Tawantinsuyu, l'empire inc» ; span «Conquête et colonies ibéri» ; span «Réformes et révoltes colon» ; span «Nations, caudillos et fron»"
+   ]
+  ]
+ },
+ {
+  "etape": "menu-atlas",
+  "capture": "amerique-du-sud-bureau-45-menu-atlas.png",
+  "etat": {
+   "an": "2026",
+   "ere": "Démocraties contemporaines · frontières actuelles",
+   "carton": null,
+   "lecture": "Lecture",
+   "fiche": false,
+   "classes": "mode-complet",
+   "url": "#annee=2026&mode=complet"
+  },
+  "defauts": [
+   [
+    "recouvert",
+    "9 élément(s) sous #atlasmenu «Menu de l'atlas» : #m2hubb «Explorer : tout ce que la » ; #m2tourb «Visites guidées» ; #m2twb «Deux mondes»"
+   ],
+   [
+    "recouvert",
+    "172 élément(s) sous div.ak-menu__scrim : #info «Liste des États et fiche» ; a «Mercosur (Wikipédia EN)» ; a «Andean Community (Wikipédi»"
+   ],
+   [
+    "chevauchement",
+    "#atlasmenu «Menu de l'atlas» × div.ctrls.ak-autohide «Outils de la carte» : 54×409 px"
+   ],
+   [
+    "texte tronqué",
+    "6 : span «Tawantinsuyu, l'empire inc» ; span «Conquête et colonies ibéri» ; span «Réformes et révoltes colon» ; span «Nations, caudillos et fron»"
+   ]
+  ]
+ },
+ {
+  "etape": "autre-carte",
+  "capture": "amerique-du-sud-bureau-46-autre-carte.png",
+  "etat": {
+   "an": "2026",
+   "ere": "Guerre froide, construction européenne et après 1989 · frontières actuelles",
+   "carton": null,
+   "lecture": "Lecture",
+   "fiche": false,
+   "classes": "mode-complet",
+   "url": "#annee=2026&mode=complet"
+  },
+  "defauts": [
+   [
+    "recouvert",
+    "208 élément(s) sous #ticks : button.done «1000 : Congrès de Gniezno» ; button.done «1014 : Victoire byzantine » ; button.done «1066 : Bataille de Hasting»"
+   ],
+   [
+    "texte tronqué",
+    "9 : span «Royaumes féodaux, Byzance » ; span «Croisades, Mongols et mona» ; span «Peste noire, guerre de Cen» ; span «Renaissance, Réformes et g»"
+   ]
+  ]
+ },
+ {
+  "etape": "retour-navigateur",
+  "capture": "amerique-du-sud-bureau-47-retour-navigateur.png",
+  "etat": {
+   "an": "2026",
+   "ere": "Démocraties contemporaines · frontières actuelles",
+   "carton": null,
+   "lecture": "Lecture",
+   "fiche": false,
+   "classes": "mode-complet",
+   "url": "#annee=2026&mode=complet"
+  },
+  "defauts": [
+   [
+    "recouvert",
+    "113 élément(s) sous #ticks : button.nr.done «1000 : Déclin de Tiwanaku» ; button.nr.done «1493 : Règne de Huayna Cáp» ; button.nr.done «1494 : Traité de Tordesill»"
+   ],
+   [
+    "texte tronqué",
+    "6 : span «Tawantinsuyu, l'empire inc» ; span «Conquête et colonies ibéri» ; span «Réformes et révoltes colon» ; span «Nations, caudillos et fron»"
+   ]
+  ]
+ }
+]

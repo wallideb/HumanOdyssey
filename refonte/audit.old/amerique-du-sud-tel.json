@@ -1,0 +1,1317 @@
+[
+ {
+  "etape": "chargement",
+  "capture": "amerique-du-sud-tel-01-chargement.png",
+  "etat": {
+   "an": "Avant 8000 av. J.‑C.",
+   "ere": "Avant l'an 1000",
+   "carton": null,
+   "lecture": "Lecture",
+   "fiche": false,
+   "classes": "mode-essentiel intro",
+   "url": "#mode=essentiel"
+  },
+  "defauts": [
+   [
+    "cible trop petite",
+    "13 élément(s), ex. #icLire «Lire la suite» 77×29 ; button «Scène 1 : Avant 8000 av. J» 11×34 ; button «Scène 2 : Vers 9000 – 3000» 11×34"
+   ],
+   [
+    "texte tronqué",
+    "1 : div.disc «Atlas gratuit, fait pour i»"
+   ]
+  ]
+ },
+ {
+  "etape": "intro-scene-2",
+  "capture": "amerique-du-sud-tel-02-intro-scene-2.png",
+  "etat": {
+   "an": "Vers 9000 – 3000 av. J.‑C.",
+   "ere": "Avant l'an 1000",
+   "carton": null,
+   "lecture": "Lecture",
+   "fiche": false,
+   "classes": "mode-essentiel intro",
+   "url": "#mode=essentiel"
+  },
+  "defauts": [
+   [
+    "cible trop petite",
+    "13 élément(s), ex. #icLire «Lire la suite» 77×29 ; button.is-fait «Scène 1 : Avant 8000 av. J» 11×34 ; button «Scène 2 : Vers 9000 – 3000» 11×34"
+   ],
+   [
+    "texte tronqué",
+    "1 : div.disc «Atlas gratuit, fait pour i»"
+   ]
+  ]
+ },
+ {
+  "etape": "intro-scene-4",
+  "capture": "amerique-du-sud-tel-03-intro-scene-4.png",
+  "etat": {
+   "an": "Vers 1500 – 250 av. J.‑C.",
+   "ere": "Avant l'an 1000",
+   "carton": null,
+   "lecture": "Lecture",
+   "fiche": false,
+   "classes": "mode-essentiel intro",
+   "url": "#mode=essentiel"
+  },
+  "defauts": [
+   [
+    "cible trop petite",
+    "13 élément(s), ex. #icLire «Lire la suite» 77×29 ; button.is-fait «Scène 1 : Avant 8000 av. J» 11×34 ; button.is-fait «Scène 2 : Vers 9000 – 3000» 11×34"
+   ],
+   [
+    "texte tronqué",
+    "1 : div.disc «Atlas gratuit, fait pour i»"
+   ]
+  ]
+ },
+ {
+  "etape": "intro-retour-frise",
+  "capture": "amerique-du-sud-tel-04-intro-retour-frise.png",
+  "etat": {
+   "an": "Avant 8000 av. J.‑C.",
+   "ere": "Avant l'an 1000",
+   "carton": null,
+   "lecture": "Lecture",
+   "fiche": false,
+   "classes": "mode-essentiel intro",
+   "url": "#mode=essentiel"
+  },
+  "defauts": [
+   [
+    "cible trop petite",
+    "13 élément(s), ex. #icLire «Lire la suite» 77×29 ; button «Scène 1 : Avant 8000 av. J» 11×34 ; button «Scène 2 : Vers 9000 – 3000» 11×34"
+   ],
+   [
+    "texte tronqué",
+    "1 : div.disc «Atlas gratuit, fait pour i»"
+   ]
+  ]
+ },
+ {
+  "etape": "apres-intro",
+  "capture": "amerique-du-sud-tel-05-apres-intro.png",
+  "etat": {
+   "an": "1000",
+   "ere": "Royaumes andins et peuples autonomes · frontières de 1000",
+   "carton": null,
+   "lecture": "Lecture",
+   "fiche": false,
+   "classes": "mode-essentiel",
+   "url": "#mode=essentiel"
+  },
+  "defauts": [
+   [
+    "recouvert",
+    "62 élément(s) sous div.uxhelp «La frise du tempsAppuyez s» : #m2hubb «Explorer : tout ce que la » ; #m2tourb «Visites guidées» ; #m2twb «Deux mondes»"
+   ],
+   [
+    "cible trop petite",
+    "9 élément(s), ex. button.on «Aller à l'ère : Royaumes a» 147×24 ; button «Aller à l'ère : Tawantinsu» 32×24 ; button «Aller à l'ère : Conquête e» 56×24"
+   ],
+   [
+    "texte tronqué",
+    "2 : span «Royaumes andins et peuples» ; div.disc «Atlas gratuit, fait pour i»"
+   ]
+  ]
+ },
+ {
+  "etape": "tutoriel-2",
+  "capture": "amerique-du-sud-tel-06-tutoriel-2.png",
+  "etat": {
+   "an": "1000",
+   "ere": "Royaumes andins et peuples autonomes · frontières de 1000",
+   "carton": null,
+   "lecture": "Lecture",
+   "fiche": false,
+   "classes": "mode-essentiel",
+   "url": "#mode=essentiel"
+  },
+  "defauts": [
+   [
+    "recouvert",
+    "62 élément(s) sous div.uxhelp «Explorer la carteLe premie» : #m2hubb «Explorer : tout ce que la » ; #m2tourb «Visites guidées» ; #m2twb «Deux mondes»"
+   ],
+   [
+    "cible trop petite",
+    "9 élément(s), ex. button.on «Aller à l'ère : Royaumes a» 147×24 ; button «Aller à l'ère : Tawantinsu» 32×24 ; button «Aller à l'ère : Conquête e» 56×24"
+   ],
+   [
+    "texte tronqué",
+    "2 : span «Royaumes andins et peuples» ; div.disc «Atlas gratuit, fait pour i»"
+   ]
+  ]
+ },
+ {
+  "etape": "tutoriel-3",
+  "capture": "amerique-du-sud-tel-07-tutoriel-3.png",
+  "etat": {
+   "an": "1000",
+   "ere": "Royaumes andins et peuples autonomes · frontières de 1000",
+   "carton": null,
+   "lecture": "Lecture",
+   "fiche": false,
+   "classes": "mode-essentiel",
+   "url": "#mode=essentiel"
+  },
+  "defauts": [
+   [
+    "recouvert",
+    "62 élément(s) sous div.uxhelp «Essentiel ou CompletEssent» : #m2hubb «Explorer : tout ce que la » ; #m2tourb «Visites guidées» ; #m2twb «Deux mondes»"
+   ],
+   [
+    "cible trop petite",
+    "9 élément(s), ex. button.on «Aller à l'ère : Royaumes a» 147×24 ; button «Aller à l'ère : Tawantinsu» 32×24 ; button «Aller à l'ère : Conquête e» 56×24"
+   ],
+   [
+    "texte tronqué",
+    "2 : span «Royaumes andins et peuples» ; div.disc «Atlas gratuit, fait pour i»"
+   ]
+  ]
+ },
+ {
+  "etape": "tutoriel-fini",
+  "capture": "amerique-du-sud-tel-08-tutoriel-fini.png",
+  "etat": {
+   "an": "1000",
+   "ere": "Royaumes andins et peuples autonomes · frontières de 1000",
+   "carton": null,
+   "lecture": "Lecture",
+   "fiche": false,
+   "classes": "mode-essentiel",
+   "url": "#mode=essentiel"
+  },
+  "defauts": [
+   [
+    "recouvert",
+    "32 élément(s) sous #ticks : button «1438 : Pachacutec et l'exp» ; button.nr «1494 : Traité de Tordesill» ; button.nr «1529 : Guerre civile inca»"
+   ],
+   [
+    "cible trop petite",
+    "9 élément(s), ex. button.on «Aller à l'ère : Royaumes a» 147×24 ; button «Aller à l'ère : Tawantinsu» 32×24 ; button «Aller à l'ère : Conquête e» 56×24"
+   ],
+   [
+    "texte tronqué",
+    "2 : span «Royaumes andins et peuples» ; div.disc «Atlas gratuit, fait pour i»"
+   ]
+  ]
+ },
+ {
+  "etape": "pause-1",
+  "capture": "amerique-du-sud-tel-09-pause-1.png",
+  "etat": {
+   "an": "1000",
+   "ere": "Royaumes andins et peuples autonomes · frontières de 1000",
+   "carton": "1000|Déclin de Tiwanaku",
+   "lecture": "Pause",
+   "fiche": false,
+   "classes": "mode-essentiel playing uxcard",
+   "url": "#annee=1000&evenement=1000-declin-de-tiwanaku&mode=essentiel"
+  },
+  "defauts": [
+   [
+    "recouvert",
+    "32 élément(s) sous #ticks : button «1438 : Pachacutec et l'exp» ; button.nr «1494 : Traité de Tordesill» ; button.nr «1529 : Guerre civile inca»"
+   ],
+   [
+    "cible trop petite",
+    "9 élément(s), ex. button.on «Aller à l'ère : Royaumes a» 147×24 ; button «Aller à l'ère : Tawantinsu» 32×24 ; button «Aller à l'ère : Conquête e» 56×24"
+   ],
+   [
+    "texte tronqué",
+    "3 : p.imgcr «Image : CLAUDIOLD · CC BY-» ; span «Royaumes andins et peuples» ; div.disc «Atlas gratuit, fait pour i»"
+   ]
+  ]
+ },
+ {
+  "etape": "pause-2",
+  "capture": "amerique-du-sud-tel-10-pause-2.png",
+  "etat": {
+   "an": "1438",
+   "ere": "Tawantinsuyu, l'empire inca · frontières de 1400",
+   "carton": "1438|Pachacutec et l'expansion inca",
+   "lecture": "Pause",
+   "fiche": false,
+   "classes": "mode-essentiel playing uxcard",
+   "url": "#annee=1438&evenement=1438-pachacutec-et-l-expansion-inca&mode=essentiel"
+  },
+  "defauts": [
+   [
+    "recouvert",
+    "32 élément(s) sous #ticks : button.nr «1450 : Le Qhapaq Ñan, rése» ; button.nr «1494 : Traité de Tordesill» ; button.nr «1529 : Guerre civile inca»"
+   ],
+   [
+    "cible trop petite",
+    "9 élément(s), ex. button «Aller à l'ère : Royaumes a» 147×24 ; button.on «Aller à l'ère : Tawantinsu» 32×24 ; button «Aller à l'ère : Conquête e» 56×24"
+   ],
+   [
+    "texte tronqué",
+    "3 : p.imgcr «Image : Auteur inconnu · D» ; span «Royaumes andins et peuples» ; div.disc «Atlas gratuit, fait pour i»"
+   ]
+  ]
+ },
+ {
+  "etape": "fiche-depuis-carton",
+  "capture": "amerique-du-sud-tel-11-fiche-depuis-carton.png",
+  "etat": {
+   "an": "1438",
+   "ere": "Tawantinsuyu, l'empire inca · frontières de 1400",
+   "carton": "1438|Pachacutec et l'expansion inca",
+   "lecture": "Pause",
+   "fiche": true,
+   "classes": "mode-essentiel playing uxcard uxsheet",
+   "url": "#annee=1438&fiche=inca&evenement=1438-pachacutec-et-l-expansion-inca&mode=essentiel"
+  },
+  "defauts": [
+   [
+    "recouvert",
+    "8 élément(s) sous #panel «Tawantinsuyu (empire inca)» : #m2hubb «Explorer : tout ce que la » ; #m2tourb «Visites guidées» ; #m2twb «Deux mondes»"
+   ],
+   [
+    "recouvert",
+    "32 élément(s) sous #ticks : button.nr «1450 : Le Qhapaq Ñan, rése» ; button.nr «1494 : Traité de Tordesill» ; button.nr «1529 : Guerre civile inca»"
+   ],
+   [
+    "cible trop petite",
+    "9 élément(s), ex. button «Aller à l'ère : Royaumes a» 147×24 ; button.on «Aller à l'ère : Tawantinsu» 32×24 ; button «Aller à l'ère : Conquête e» 56×24"
+   ],
+   [
+    "texte tronqué",
+    "2 : span «Royaumes andins et peuples» ; div.disc «Atlas gratuit, fait pour i»"
+   ]
+  ]
+ },
+ {
+  "etape": "fiche-fermee",
+  "capture": "amerique-du-sud-tel-12-fiche-fermee.png",
+  "etat": {
+   "an": "1438",
+   "ere": "Tawantinsuyu, l'empire inca · frontières de 1400",
+   "carton": "1438|Pachacutec et l'expansion inca",
+   "lecture": "Pause",
+   "fiche": false,
+   "classes": "mode-essentiel playing uxcard",
+   "url": "#annee=1438&evenement=1438-pachacutec-et-l-expansion-inca&mode=essentiel"
+  },
+  "defauts": [
+   [
+    "recouvert",
+    "32 élément(s) sous #ticks : button.nr «1450 : Le Qhapaq Ñan, rése» ; button.nr «1494 : Traité de Tordesill» ; button.nr «1529 : Guerre civile inca»"
+   ],
+   [
+    "cible trop petite",
+    "9 élément(s), ex. button «Aller à l'ère : Royaumes a» 147×24 ; button.on «Aller à l'ère : Tawantinsu» 32×24 ; button «Aller à l'ère : Conquête e» 56×24"
+   ],
+   [
+    "texte tronqué",
+    "3 : p.imgcr «Image : Auteur inconnu · D» ; span «Royaumes andins et peuples» ; div.disc «Atlas gratuit, fait pour i»"
+   ]
+  ]
+ },
+ {
+  "etape": "pause-3",
+  "capture": "amerique-du-sud-tel-13-pause-3.png",
+  "etat": {
+   "an": "1450",
+   "ere": "Tawantinsuyu, l'empire inca · frontières de 1400",
+   "carton": "1450|Le Qhapaq Ñan, réseau routier inca",
+   "lecture": "Pause",
+   "fiche": false,
+   "classes": "mode-essentiel playing uxcard",
+   "url": "#annee=1450&evenement=1450-le-qhapaq-nan-reseau-routier-inca&mode=essentiel"
+  },
+  "defauts": [
+   [
+    "recouvert",
+    "32 élément(s) sous #ticks : button.done «1438 : Pachacutec et l'exp» ; button.nr «1494 : Traité de Tordesill» ; button.nr «1529 : Guerre civile inca»"
+   ],
+   [
+    "cible trop petite",
+    "9 élément(s), ex. button «Aller à l'ère : Royaumes a» 147×24 ; button.on «Aller à l'ère : Tawantinsu» 32×24 ; button «Aller à l'ère : Conquête e» 56×24"
+   ],
+   [
+    "texte tronqué",
+    "3 : p.imgcr «Image : Koen Adams · CC BY» ; span «Royaumes andins et peuples» ; div.disc «Atlas gratuit, fait pour i»"
+   ]
+  ]
+ },
+ {
+  "etape": "evenement-suivant",
+  "capture": "amerique-du-sud-tel-14-evenement-suivant.png",
+  "etat": {
+   "an": "1470",
+   "ere": "Tawantinsuyu, l'empire inca · frontières de 1470",
+   "carton": "1470|Conquête inca de Chimor",
+   "lecture": "Lecture",
+   "fiche": false,
+   "classes": "mode-essentiel uxcard",
+   "url": "#annee=1470&evenement=1470-conquete-inca-de-chimor&mode=essentiel"
+  },
+  "defauts": [
+   [
+    "recouvert",
+    "32 élément(s) sous #ticks : button.done «1438 : Pachacutec et l'exp» ; button.nr «1494 : Traité de Tordesill» ; button.nr «1529 : Guerre civile inca»"
+   ],
+   [
+    "cible trop petite",
+    "9 élément(s), ex. button «Aller à l'ère : Royaumes a» 147×24 ; button.on «Aller à l'ère : Tawantinsu» 32×24 ; button «Aller à l'ère : Conquête e» 56×24"
+   ],
+   [
+    "texte tronqué",
+    "3 : p.imgcr «Image : Trustsongs · CC BY» ; span «Royaumes andins et peuples» ; div.disc «Atlas gratuit, fait pour i»"
+   ]
+  ]
+ },
+ {
+  "etape": "repos-pendant-pause",
+  "capture": "amerique-du-sud-tel-15-repos-pendant-pause.png",
+  "etat": {
+   "an": "1494",
+   "ere": "Tawantinsuyu, l'empire inca · frontières de 1470",
+   "carton": "1494|Traité de Tordesillas",
+   "lecture": "Pause",
+   "fiche": false,
+   "classes": "mode-essentiel playing uxcard",
+   "url": "#annee=1494&evenement=1494-traite-de-tordesillas&mode=essentiel"
+  },
+  "defauts": [
+   [
+    "texte tronqué",
+    "1 : p.imgcr «Image : Original: Bibliote»"
+   ]
+  ]
+ },
+ {
+  "etape": "pause-par-bouton",
+  "capture": "amerique-du-sud-tel-16-pause-par-bouton.png",
+  "etat": {
+   "an": "1494",
+   "ere": "Tawantinsuyu, l'empire inca · frontières de 1470",
+   "carton": "1494|Traité de Tordesillas",
+   "lecture": "Lecture",
+   "fiche": false,
+   "classes": "mode-essentiel uxcard",
+   "url": "#annee=1494&evenement=1494-traite-de-tordesillas&mode=essentiel"
+  },
+  "defauts": [
+   [
+    "recouvert",
+    "32 élément(s) sous #ticks : button.done «1438 : Pachacutec et l'exp» ; button «1500 : Cabral aborde le Br» ; button.nr «1529 : Guerre civile inca»"
+   ],
+   [
+    "cible trop petite",
+    "9 élément(s), ex. button «Aller à l'ère : Royaumes a» 147×24 ; button.on «Aller à l'ère : Tawantinsu» 32×24 ; button «Aller à l'ère : Conquête e» 56×24"
+   ],
+   [
+    "texte tronqué",
+    "3 : p.imgcr «Image : Original: Bibliote» ; span «Royaumes andins et peuples» ; div.disc «Atlas gratuit, fait pour i»"
+   ]
+  ]
+ },
+ {
+  "etape": "clic-ere",
+  "capture": "amerique-du-sud-tel-17-clic-ere.png",
+  "etat": {
+   "an": "1533",
+   "ere": "Conquête et colonies ibériques · frontières de 1530",
+   "carton": null,
+   "lecture": "Lecture",
+   "fiche": false,
+   "classes": "mode-essentiel",
+   "url": "#annee=1533&mode=essentiel"
+  },
+  "defauts": [
+   [
+    "recouvert",
+    "32 élément(s) sous #ticks : button.done «1438 : Pachacutec et l'exp» ; button.nr.done «1494 : Traité de Tordesill» ; button.nr.done «1529 : Guerre civile inca»"
+   ],
+   [
+    "cible trop petite",
+    "10 élément(s), ex. button.tx «Fermer» 24×24 ; button «Aller à l'ère : Royaumes a» 147×24 ; button «Aller à l'ère : Tawantinsu» 32×24"
+   ],
+   [
+    "texte tronqué",
+    "2 : span «Royaumes andins et peuples» ; div.disc «Atlas gratuit, fait pour i»"
+   ]
+  ]
+ },
+ {
+  "etape": "clic-repere",
+  "capture": "amerique-du-sud-tel-18-clic-repere.png",
+  "etat": {
+   "an": "1822",
+   "ere": "Indépendances · frontières de 1815",
+   "carton": "1822|Indépendance du Brésil",
+   "lecture": "Lecture",
+   "fiche": false,
+   "classes": "mode-essentiel uxcard",
+   "url": "#annee=1822&evenement=1822-independance-du-bresil&mode=essentiel"
+  },
+  "defauts": [
+   [
+    "recouvert",
+    "32 élément(s) sous #ticks : button.done «1438 : Pachacutec et l'exp» ; button.nr.done «1494 : Traité de Tordesill» ; button.nr.done «1529 : Guerre civile inca»"
+   ],
+   [
+    "cible trop petite",
+    "9 élément(s), ex. button «Aller à l'ère : Royaumes a» 147×24 ; button «Aller à l'ère : Tawantinsu» 32×24 ; button «Aller à l'ère : Conquête e» 56×24"
+   ],
+   [
+    "texte tronqué",
+    "3 : p.imgcr «Image : Pedro Américo · Do» ; span «Royaumes andins et peuples» ; div.disc «Atlas gratuit, fait pour i»"
+   ]
+  ]
+ },
+ {
+  "etape": "fiche-essentiel",
+  "capture": "amerique-du-sud-tel-19-fiche-essentiel.png",
+  "etat": {
+   "an": "1822",
+   "ere": "Indépendances · frontières de 1815",
+   "carton": null,
+   "lecture": "Lecture",
+   "fiche": true,
+   "classes": "mode-essentiel uxsheet",
+   "url": "#annee=1822&fiche=pampa_pat&mode=essentiel"
+  },
+  "defauts": [
+   [
+    "recouvert",
+    "8 élément(s) sous #panel «Peuples de la Pampa et de » : #m2hubb «Explorer : tout ce que la » ; #m2tourb «Visites guidées» ; #m2twb «Deux mondes»"
+   ],
+   [
+    "recouvert",
+    "32 élément(s) sous #ticks : button.done «1438 : Pachacutec et l'exp» ; button.nr.done «1494 : Traité de Tordesill» ; button.nr.done «1529 : Guerre civile inca»"
+   ],
+   [
+    "cible trop petite",
+    "9 élément(s), ex. button «Aller à l'ère : Royaumes a» 147×24 ; button «Aller à l'ère : Tawantinsu» 32×24 ; button «Aller à l'ère : Conquête e» 56×24"
+   ],
+   [
+    "chevauchement",
+    "div.ctrls.ak-autohide «Outils de la carte» × #panel «Peuples de la Pampa et de » : 374×50 px"
+   ],
+   [
+    "texte tronqué",
+    "2 : span «Royaumes andins et peuples» ; div.disc «Atlas gratuit, fait pour i»"
+   ]
+  ]
+ },
+ {
+  "etape": "fiche-complet",
+  "capture": "amerique-du-sud-tel-20-fiche-complet.png",
+  "etat": {
+   "an": "1822",
+   "ere": "Indépendances · frontières de 1815",
+   "carton": null,
+   "lecture": "Lecture",
+   "fiche": true,
+   "classes": "uxsheet mode-complet",
+   "url": "#annee=1822&fiche=pampa_pat&mode=complet"
+  },
+  "defauts": [
+   [
+    "recouvert",
+    "9 élément(s) sous #panel «Peuples de la Pampa et de » : #m2hubb «Explorer : tout ce que la » ; #m2tourb «Visites guidées» ; #m2twb «Deux mondes»"
+   ],
+   [
+    "recouvert",
+    "136 élément(s) sous #ticks : button.nr.done «1000 : Déclin de Tiwanaku» ; button.done «1438 : Pachacutec et l'exp» ; button.nr.done «1493 : Règne de Huayna Cáp»"
+   ],
+   [
+    "cible trop petite",
+    "12 élément(s), ex. button «Frontières et statut» 137×27 ; button «Culture et religion» 130×27 ; button «Langues» 75×27"
+   ],
+   [
+    "chevauchement",
+    "div.ctrls.ak-autohide «Outils de la carte» × #panel «Peuples de la Pampa et de » : 374×50 px"
+   ],
+   [
+    "texte tronqué",
+    "2 : span «Royaumes andins et peuples» ; div.disc «Atlas gratuit, fait pour i»"
+   ]
+  ]
+ },
+ {
+  "etape": "fiche-bas",
+  "capture": "amerique-du-sud-tel-21-fiche-bas.png",
+  "etat": {
+   "an": "1822",
+   "ere": "Indépendances · frontières de 1815",
+   "carton": null,
+   "lecture": "Lecture",
+   "fiche": true,
+   "classes": "uxsheet mode-complet",
+   "url": "#annee=1822&fiche=pampa_pat&mode=complet"
+  },
+  "defauts": [
+   [
+    "recouvert",
+    "9 élément(s) sous #s-src «SourcesWikipedia (en) : Te» : #m2hubb «Explorer : tout ce que la » ; #m2tourb «Visites guidées» ; #m2twb «Deux mondes»"
+   ],
+   [
+    "recouvert",
+    "1 élément(s) sous #panel «Peuples de la Pampa et de » : a «Wikipedia (en) : Tehuelche»"
+   ],
+   [
+    "recouvert",
+    "136 élément(s) sous #ticks : button.nr.done «1000 : Déclin de Tiwanaku» ; button.done «1438 : Pachacutec et l'exp» ; button.nr.done «1493 : Règne de Huayna Cáp»"
+   ],
+   [
+    "cible trop petite",
+    "12 élément(s), ex. button «Frontières et statut» 137×27 ; button «Culture et religion» 130×27 ; button «Langues» 75×27"
+   ],
+   [
+    "chevauchement",
+    "div.ctrls.ak-autohide «Outils de la carte» × #panel «Peuples de la Pampa et de » : 374×50 px"
+   ],
+   [
+    "texte tronqué",
+    "2 : span «Royaumes andins et peuples» ; div.disc «Atlas gratuit, fait pour i»"
+   ]
+  ]
+ },
+ {
+  "etape": "centre",
+  "capture": "amerique-du-sud-tel-22-centre.png",
+  "etat": {
+   "an": "1822",
+   "ere": "Indépendances · frontières de 1815",
+   "carton": null,
+   "lecture": "Lecture",
+   "fiche": false,
+   "classes": "mode-complet",
+   "url": "#annee=1822&mode=complet"
+  },
+  "defauts": [
+   [
+    "recouvert",
+    "163 élément(s) sous #m2hub «Explorer : Amérique du Sud» : #m2hubb «Explorer : tout ce que la » ; #m2tourb «Visites guidées» ; #m2twb «Deux mondes»"
+   ],
+   [
+    "cible trop petite",
+    "10 élément(s), ex. button.tx «Fermer» 24×24 ; button «Aller à l'ère : Royaumes a» 147×24 ; button «Aller à l'ère : Tawantinsu» 32×24"
+   ],
+   [
+    "texte tronqué",
+    "2 : span «Royaumes andins et peuples» ; div.disc «Atlas gratuit, fait pour i»"
+   ]
+  ]
+ },
+ {
+  "etape": "visites",
+  "capture": "amerique-du-sud-tel-23-visites.png",
+  "etat": {
+   "an": "1822",
+   "ere": "Indépendances · frontières de 1815",
+   "carton": null,
+   "lecture": "Lecture",
+   "fiche": false,
+   "classes": "mode-complet",
+   "url": "#annee=1822&mode=complet"
+  },
+  "defauts": [
+   [
+    "recouvert",
+    "163 élément(s) sous #m2hub «Visites guidées0 sur 5 ter» : #m2hubb «Explorer : tout ce que la » ; #m2tourb «Visites guidées» ; #m2twb «Deux mondes»"
+   ],
+   [
+    "cible trop petite",
+    "10 élément(s), ex. button.tx «Fermer» 24×24 ; button «Aller à l'ère : Royaumes a» 147×24 ; button «Aller à l'ère : Tawantinsu» 32×24"
+   ],
+   [
+    "texte tronqué",
+    "2 : span «Royaumes andins et peuples» ; div.disc «Atlas gratuit, fait pour i»"
+   ]
+  ]
+ },
+ {
+  "etape": "visite-etape-1",
+  "capture": "amerique-du-sud-tel-24-visite-etape-1.png",
+  "etat": {
+   "an": "1438",
+   "ere": "Tawantinsuyu, l'empire inca · frontières de 1400",
+   "carton": null,
+   "lecture": "Lecture",
+   "fiche": false,
+   "classes": "mode-complet",
+   "url": "#annee=1438&visite=inca&etape=1&mode=complet&z=2.9&x=-679&y=-1013"
+  },
+  "defauts": [
+   [
+    "recouvert",
+    "136 élément(s) sous #ticks : button.nr.done «1000 : Déclin de Tiwanaku» ; button.done «1438 : Pachacutec et l'exp» ; button.nr «1493 : Règne de Huayna Cáp»"
+   ],
+   [
+    "cible trop petite",
+    "10 élément(s), ex. button.tx «Quitter la visite» 29×32 ; button «Aller à l'ère : Royaumes a» 147×24 ; button.on «Aller à l'ère : Tawantinsu» 32×24"
+   ],
+   [
+    "texte tronqué",
+    "2 : span «Royaumes andins et peuples» ; div.disc «Atlas gratuit, fait pour i»"
+   ]
+  ]
+ },
+ {
+  "etape": "visite-etape-2",
+  "capture": "amerique-du-sud-tel-25-visite-etape-2.png",
+  "etat": {
+   "an": "1450",
+   "ere": "Tawantinsuyu, l'empire inca · frontières de 1400",
+   "carton": null,
+   "lecture": "Lecture",
+   "fiche": false,
+   "classes": "mode-complet",
+   "url": "#annee=1450&visite=inca&etape=2&mode=complet&z=2.5&x=-574&y=-865"
+  },
+  "defauts": [
+   [
+    "recouvert",
+    "136 élément(s) sous #ticks : button.nr.done «1000 : Déclin de Tiwanaku» ; button.done «1438 : Pachacutec et l'exp» ; button.nr «1493 : Règne de Huayna Cáp»"
+   ],
+   [
+    "cible trop petite",
+    "10 élément(s), ex. button.tx «Quitter la visite» 29×32 ; button «Aller à l'ère : Royaumes a» 147×24 ; button.on «Aller à l'ère : Tawantinsu» 32×24"
+   ],
+   [
+    "texte tronqué",
+    "2 : span «Royaumes andins et peuples» ; div.disc «Atlas gratuit, fait pour i»"
+   ]
+  ]
+ },
+ {
+  "etape": "visite-etape-3",
+  "capture": "amerique-du-sud-tel-26-visite-etape-3.png",
+  "etat": {
+   "an": "1470",
+   "ere": "Tawantinsuyu, l'empire inca · frontières de 1470",
+   "carton": null,
+   "lecture": "Lecture",
+   "fiche": false,
+   "classes": "mode-complet",
+   "url": "#annee=1470&visite=inca&etape=3&mode=complet&z=1.7&x=-171&y=-459"
+  },
+  "defauts": [
+   [
+    "recouvert",
+    "1 élément(s) sous #mapwrap «Océan PacifiqueOcéan Atlan» : a «Wikipedia EN, Chimor»"
+   ],
+   [
+    "recouvert",
+    "136 élément(s) sous #ticks : button.nr.done «1000 : Déclin de Tiwanaku» ; button.done «1438 : Pachacutec et l'exp» ; button.nr «1493 : Règne de Huayna Cáp»"
+   ],
+   [
+    "cible trop petite",
+    "10 élément(s), ex. button.tx «Quitter la visite» 29×32 ; button «Aller à l'ère : Royaumes a» 147×24 ; button.on «Aller à l'ère : Tawantinsu» 32×24"
+   ],
+   [
+    "texte tronqué",
+    "2 : span «Royaumes andins et peuples» ; div.disc «Atlas gratuit, fait pour i»"
+   ]
+  ]
+ },
+ {
+  "etape": "visite-quittee",
+  "capture": "amerique-du-sud-tel-27-visite-quittee.png",
+  "etat": {
+   "an": "1470",
+   "ere": "Tawantinsuyu, l'empire inca · frontières de 1470",
+   "carton": null,
+   "lecture": "Lecture",
+   "fiche": false,
+   "classes": "mode-complet",
+   "url": "#annee=1470&mode=complet"
+  },
+  "defauts": [
+   [
+    "recouvert",
+    "136 élément(s) sous #ticks : button.nr.done «1000 : Déclin de Tiwanaku» ; button.done «1438 : Pachacutec et l'exp» ; button.nr «1493 : Règne de Huayna Cáp»"
+   ],
+   [
+    "cible trop petite",
+    "9 élément(s), ex. button «Aller à l'ère : Royaumes a» 147×24 ; button.on «Aller à l'ère : Tawantinsu» 32×24 ; button «Aller à l'ère : Conquête e» 56×24"
+   ],
+   [
+    "texte tronqué",
+    "2 : span «Royaumes andins et peuples» ; div.disc «Atlas gratuit, fait pour i»"
+   ]
+  ]
+ },
+ {
+  "etape": "deux-mondes",
+  "capture": "amerique-du-sud-tel-28-deux-mondes.png",
+  "etat": {
+   "an": "1470",
+   "ere": "Tawantinsuyu, l'empire inca · frontières de 1470",
+   "carton": null,
+   "lecture": "Lecture",
+   "fiche": false,
+   "classes": "mode-complet twon",
+   "url": "#annee=1470&mode=complet"
+  },
+  "defauts": [
+   [
+    "recouvert",
+    "112 élément(s) sous i : button.a «1000 : Déclin de Tiwanaku» ; button.a «1438 : Pachacutec et l'exp» ; button.b «1513 : Balboa et la mer du»"
+   ],
+   [
+    "recouvert",
+    "1 élément(s) sous button.b «1542 : Vice-royauté du Pér» : button.x «1528 : Les Welser au Venez»"
+   ],
+   [
+    "recouvert",
+    "2 élément(s) sous button.x «1545 : Potosí et l'argent » : button.x «1532 : Cajamarca : capture» ; button.x «1533 : Les Espagnols à Cuz»"
+   ],
+   [
+    "recouvert",
+    "2 élément(s) sous button.x «1554 : Confédération des T» : button.x «1541 : Fondation de Santia» ; button.x «1542 : Orellana descend l'»"
+   ],
+   [
+    "recouvert",
+    "1 élément(s) sous button.x «1560 : Guerres calchaquíes» : button.x «1549 : Salvador de Bahia»"
+   ],
+   [
+    "recouvert",
+    "3 élément(s) sous button.x «1892 : Bataille de Kuruyuk» : button.x «1878 : Campagne militaire » ; button.x «1879 : Le cycle du caoutch» ; button.x «1880 : Génocide des Selk'n»"
+   ],
+   [
+    "cible trop petite",
+    "153 élément(s), ex. button «Aller à l'ère : Royaumes a» 147×24 ; button.on «Aller à l'ère : Tawantinsu» 32×24 ; button «Aller à l'ère : Conquête e» 56×24"
+   ],
+   [
+    "texte tronqué",
+    "2 : span «Royaumes andins et peuples» ; div.disc «Atlas gratuit, fait pour i»"
+   ]
+  ]
+ },
+ {
+  "etape": "deux-mondes-ere",
+  "capture": "amerique-du-sud-tel-29-deux-mondes-ere.png",
+  "etat": {
+   "an": "1700",
+   "ere": "Réformes et révoltes coloniales · frontières de 1650",
+   "carton": null,
+   "lecture": "Lecture",
+   "fiche": false,
+   "classes": "mode-complet twon",
+   "url": "#annee=1700&mode=complet"
+  },
+  "defauts": [
+   [
+    "recouvert",
+    "112 élément(s) sous i : button.a «1000 : Déclin de Tiwanaku» ; button.a «1438 : Pachacutec et l'exp» ; button.b «1513 : Balboa et la mer du»"
+   ],
+   [
+    "recouvert",
+    "1 élément(s) sous button.b «1542 : Vice-royauté du Pér» : button.x «1528 : Les Welser au Venez»"
+   ],
+   [
+    "recouvert",
+    "2 élément(s) sous button.x «1545 : Potosí et l'argent » : button.x «1532 : Cajamarca : capture» ; button.x «1533 : Les Espagnols à Cuz»"
+   ],
+   [
+    "recouvert",
+    "2 élément(s) sous button.x «1554 : Confédération des T» : button.x «1541 : Fondation de Santia» ; button.x «1542 : Orellana descend l'»"
+   ],
+   [
+    "recouvert",
+    "1 élément(s) sous button.x «1560 : Guerres calchaquíes» : button.x «1549 : Salvador de Bahia»"
+   ],
+   [
+    "recouvert",
+    "3 élément(s) sous button.x «1892 : Bataille de Kuruyuk» : button.x «1878 : Campagne militaire » ; button.x «1879 : Le cycle du caoutch» ; button.x «1880 : Génocide des Selk'n»"
+   ],
+   [
+    "cible trop petite",
+    "153 élément(s), ex. button «Aller à l'ère : Royaumes a» 147×24 ; button «Aller à l'ère : Tawantinsu» 32×24 ; button «Aller à l'ère : Conquête e» 56×24"
+   ],
+   [
+    "texte tronqué",
+    "2 : span «Royaumes andins et peuples» ; div.disc «Atlas gratuit, fait pour i»"
+   ]
+  ]
+ },
+ {
+  "etape": "deux-mondes-pause",
+  "capture": "amerique-du-sud-tel-30-deux-mondes-pause.png",
+  "etat": {
+   "an": "1742",
+   "ere": "Réformes et révoltes coloniales · frontières de 1715",
+   "carton": "1742|Rébellion de Juan Santos Atahualpa",
+   "lecture": "Pause",
+   "fiche": false,
+   "classes": "mode-complet twon playing uxcard",
+   "url": "#annee=1742&evenement=1742-rebellion-de-juan-santos-atahualpa&mode=complet"
+  },
+  "defauts": [
+   [
+    "recouvert",
+    "112 élément(s) sous i : button.a «1000 : Déclin de Tiwanaku» ; button.a «1438 : Pachacutec et l'exp» ; button.b «1513 : Balboa et la mer du»"
+   ],
+   [
+    "recouvert",
+    "1 élément(s) sous button.b «1542 : Vice-royauté du Pér» : button.x «1528 : Les Welser au Venez»"
+   ],
+   [
+    "recouvert",
+    "2 élément(s) sous button.x «1545 : Potosí et l'argent » : button.x «1532 : Cajamarca : capture» ; button.x «1533 : Les Espagnols à Cuz»"
+   ],
+   [
+    "recouvert",
+    "2 élément(s) sous button.x «1554 : Confédération des T» : button.x «1541 : Fondation de Santia» ; button.x «1542 : Orellana descend l'»"
+   ],
+   [
+    "recouvert",
+    "1 élément(s) sous button.x «1560 : Guerres calchaquíes» : button.x «1549 : Salvador de Bahia»"
+   ],
+   [
+    "recouvert",
+    "3 élément(s) sous button.x «1892 : Bataille de Kuruyuk» : button.x «1878 : Campagne militaire » ; button.x «1879 : Le cycle du caoutch» ; button.x «1880 : Génocide des Selk'n»"
+   ],
+   [
+    "cible trop petite",
+    "153 élément(s), ex. button «Aller à l'ère : Royaumes a» 147×24 ; button «Aller à l'ère : Tawantinsu» 32×24 ; button «Aller à l'ère : Conquête e» 56×24"
+   ],
+   [
+    "texte tronqué",
+    "3 : p.imgcr «Image : Fmurillo26 · CC BY» ; span «Royaumes andins et peuples» ; div.disc «Atlas gratuit, fait pour i»"
+   ]
+  ]
+ },
+ {
+  "etape": "deux-mondes-off",
+  "capture": "amerique-du-sud-tel-31-deux-mondes-off.png",
+  "etat": {
+   "an": "1742",
+   "ere": "Réformes et révoltes coloniales · frontières de 1715",
+   "carton": "1742|Rébellion de Juan Santos Atahualpa",
+   "lecture": "Lecture",
+   "fiche": false,
+   "classes": "mode-complet uxcard",
+   "url": "#annee=1742&evenement=1742-rebellion-de-juan-santos-atahualpa&mode=complet"
+  },
+  "defauts": [
+   [
+    "recouvert",
+    "135 élément(s) sous #ticks : button.nr.done «1000 : Déclin de Tiwanaku» ; button.done «1438 : Pachacutec et l'exp» ; button.nr.done «1493 : Règne de Huayna Cáp»"
+   ],
+   [
+    "cible trop petite",
+    "9 élément(s), ex. button «Aller à l'ère : Royaumes a» 147×24 ; button «Aller à l'ère : Tawantinsu» 32×24 ; button «Aller à l'ère : Conquête e» 56×24"
+   ],
+   [
+    "texte tronqué",
+    "3 : p.imgcr «Image : Fmurillo26 · CC BY» ; span «Royaumes andins et peuples» ; div.disc «Atlas gratuit, fait pour i»"
+   ]
+  ]
+ },
+ {
+  "etape": "langues",
+  "capture": "amerique-du-sud-tel-32-langues.png",
+  "etat": {
+   "an": "1742",
+   "ere": "Réformes et révoltes coloniales · frontières de 1715",
+   "carton": null,
+   "lecture": "Lecture",
+   "fiche": false,
+   "classes": "mode-complet langmode",
+   "url": "#annee=1742&mode=complet"
+  },
+  "defauts": [
+   [
+    "recouvert",
+    "136 élément(s) sous #ticks : button.nr.done «1000 : Déclin de Tiwanaku» ; button.done «1438 : Pachacutec et l'exp» ; button.nr.done «1493 : Règne de Huayna Cáp»"
+   ],
+   [
+    "cible trop petite",
+    "10 élément(s), ex. button.tx «Fermer» 24×24 ; button «Aller à l'ère : Royaumes a» 147×24 ; button «Aller à l'ère : Tawantinsu» 32×24"
+   ],
+   [
+    "texte tronqué",
+    "2 : span «Royaumes andins et peuples» ; div.disc «Atlas gratuit, fait pour i»"
+   ]
+  ]
+ },
+ {
+  "etape": "langues-off",
+  "capture": "amerique-du-sud-tel-33-langues-off.png",
+  "etat": {
+   "an": "1742",
+   "ere": "Réformes et révoltes coloniales · frontières de 1715",
+   "carton": null,
+   "lecture": "Lecture",
+   "fiche": false,
+   "classes": "mode-complet",
+   "url": "#annee=1742&mode=complet"
+  },
+  "defauts": [
+   [
+    "recouvert",
+    "136 élément(s) sous #ticks : button.nr.done «1000 : Déclin de Tiwanaku» ; button.done «1438 : Pachacutec et l'exp» ; button.nr.done «1493 : Règne de Huayna Cáp»"
+   ],
+   [
+    "cible trop petite",
+    "9 élément(s), ex. button «Aller à l'ère : Royaumes a» 147×24 ; button «Aller à l'ère : Tawantinsu» 32×24 ; button «Aller à l'ère : Conquête e» 56×24"
+   ],
+   [
+    "texte tronqué",
+    "2 : span «Royaumes andins et peuples» ; div.disc «Atlas gratuit, fait pour i»"
+   ]
+  ]
+ },
+ {
+  "etape": "calques",
+  "capture": "amerique-du-sud-tel-34-calques.png",
+  "etat": {
+   "an": "1742",
+   "ere": "Réformes et révoltes coloniales · frontières de 1715",
+   "carton": null,
+   "lecture": "Lecture",
+   "fiche": false,
+   "classes": "mode-complet",
+   "url": "#annee=1742&mode=complet"
+  },
+  "defauts": [
+   [
+    "recouvert",
+    "136 élément(s) sous #ticks : button.nr.done «1000 : Déclin de Tiwanaku» ; button.done «1438 : Pachacutec et l'exp» ; button.nr.done «1493 : Règne de Huayna Cáp»"
+   ],
+   [
+    "cible trop petite",
+    "9 élément(s), ex. button «Aller à l'ère : Royaumes a» 147×24 ; button «Aller à l'ère : Tawantinsu» 32×24 ; button «Aller à l'ère : Conquête e» 56×24"
+   ],
+   [
+    "texte tronqué",
+    "2 : span «Royaumes andins et peuples» ; div.disc «Atlas gratuit, fait pour i»"
+   ]
+  ]
+ },
+ {
+  "etape": "legende",
+  "capture": "amerique-du-sud-tel-35-legende.png",
+  "etat": {
+   "an": "1742",
+   "ere": "Réformes et révoltes coloniales · frontières de 1715",
+   "carton": null,
+   "lecture": "Lecture",
+   "fiche": false,
+   "classes": "mode-complet",
+   "url": "#annee=1742&mode=complet"
+  },
+  "defauts": [
+   [
+    "recouvert",
+    "136 élément(s) sous #ticks : button.nr.done «1000 : Déclin de Tiwanaku» ; button.done «1438 : Pachacutec et l'exp» ; button.nr.done «1493 : Règne de Huayna Cáp»"
+   ],
+   [
+    "cible trop petite",
+    "9 élément(s), ex. button «Aller à l'ère : Royaumes a» 147×24 ; button «Aller à l'ère : Tawantinsu» 32×24 ; button «Aller à l'ère : Conquête e» 56×24"
+   ],
+   [
+    "texte tronqué",
+    "2 : span «Royaumes andins et peuples» ; div.disc «Atlas gratuit, fait pour i»"
+   ]
+  ]
+ },
+ {
+  "etape": "recherche",
+  "capture": "amerique-du-sud-tel-36-recherche.png",
+  "etat": {
+   "an": "1742",
+   "ere": "Réformes et révoltes coloniales · frontières de 1715",
+   "carton": null,
+   "lecture": "Lecture",
+   "fiche": false,
+   "classes": "mode-complet m2-q",
+   "url": "#annee=1742&mode=complet"
+  },
+  "defauts": [
+   [
+    "recouvert",
+    "136 élément(s) sous #ticks : button.nr.done «1000 : Déclin de Tiwanaku» ; button.done «1438 : Pachacutec et l'exp» ; button.nr.done «1493 : Règne de Huayna Cáp»"
+   ],
+   [
+    "cible trop petite",
+    "9 élément(s), ex. button «Aller à l'ère : Royaumes a» 147×24 ; button «Aller à l'ère : Tawantinsu» 32×24 ; button «Aller à l'ère : Conquête e» 56×24"
+   ],
+   [
+    "texte tronqué",
+    "4 : span.hk «Royaume / entité · vers 10» ; span.hk «Royaume / entité · 1438 – » ; span «Royaumes andins et peuples» ; div.disc «Atlas gratuit, fait pour i»"
+   ]
+  ]
+ },
+ {
+  "etape": "recherche-resultat",
+  "capture": "amerique-du-sud-tel-37-recherche-resultat.png",
+  "etat": {
+   "an": "1000",
+   "ere": "Royaumes andins et peuples autonomes · frontières de 1000",
+   "carton": null,
+   "lecture": "Lecture",
+   "fiche": true,
+   "classes": "mode-complet uxsheet",
+   "url": "#annee=1000&fiche=wari&mode=complet"
+  },
+  "defauts": [
+   [
+    "recouvert",
+    "9 élément(s) sous #panel «Empire wari (Huari)vers 60» : #m2hubb «Explorer : tout ce que la » ; #m2tourb «Visites guidées» ; #m2twb «Deux mondes»"
+   ],
+   [
+    "recouvert",
+    "136 élément(s) sous #ticks : button.nr.done «1000 : Déclin de Tiwanaku» ; button «1438 : Pachacutec et l'exp» ; button.nr «1493 : Règne de Huayna Cáp»"
+   ],
+   [
+    "cible trop petite",
+    "12 élément(s), ex. button «Frontières et statut» 137×27 ; button «Culture et religion» 130×27 ; button «Langues» 75×27"
+   ],
+   [
+    "chevauchement",
+    "div.ctrls.ak-autohide «Outils de la carte» × #panel «Empire wari (Huari)vers 60» : 374×50 px"
+   ],
+   [
+    "texte tronqué",
+    "2 : span «Royaumes andins et peuples» ; div.disc «Atlas gratuit, fait pour i»"
+   ]
+  ]
+ },
+ {
+  "etape": "recherche-depuis-1000",
+  "capture": "amerique-du-sud-tel-38-recherche-depuis-1000.png",
+  "etat": {
+   "an": "1000",
+   "ere": "Royaumes andins et peuples autonomes · frontières de 1000",
+   "carton": null,
+   "lecture": "Lecture",
+   "fiche": true,
+   "classes": "mode-complet uxsheet",
+   "url": "#annee=1000&fiche=wari&mode=complet"
+  },
+  "defauts": [
+   [
+    "recouvert",
+    "9 élément(s) sous #panel «Empire wari (Huari)vers 60» : #m2hubb «Explorer : tout ce que la » ; #m2tourb «Visites guidées» ; #m2twb «Deux mondes»"
+   ],
+   [
+    "recouvert",
+    "136 élément(s) sous #ticks : button.nr.done «1000 : Déclin de Tiwanaku» ; button «1438 : Pachacutec et l'exp» ; button.nr «1493 : Règne de Huayna Cáp»"
+   ],
+   [
+    "cible trop petite",
+    "12 élément(s), ex. button «Frontières et statut» 137×27 ; button «Culture et religion» 130×27 ; button «Langues» 75×27"
+   ],
+   [
+    "chevauchement",
+    "div.ctrls.ak-autohide «Outils de la carte» × #panel «Empire wari (Huari)vers 60» : 374×50 px"
+   ],
+   [
+    "texte tronqué",
+    "2 : span «Royaumes andins et peuples» ; div.disc «Atlas gratuit, fait pour i»"
+   ]
+  ]
+ },
+ {
+  "etape": "sombre",
+  "capture": "amerique-du-sud-tel-39-sombre.png",
+  "etat": {
+   "an": "1000",
+   "ere": "Royaumes andins et peuples autonomes · frontières de 1000",
+   "carton": null,
+   "lecture": "Lecture",
+   "fiche": false,
+   "classes": "mode-complet",
+   "url": "#mode=complet"
+  },
+  "defauts": [
+   [
+    "recouvert",
+    "136 élément(s) sous #ticks : button.nr.done «1000 : Déclin de Tiwanaku» ; button «1438 : Pachacutec et l'exp» ; button.nr «1493 : Règne de Huayna Cáp»"
+   ],
+   [
+    "cible trop petite",
+    "10 élément(s), ex. button.tx «Fermer» 24×24 ; button.on «Aller à l'ère : Royaumes a» 147×24 ; button «Aller à l'ère : Tawantinsu» 32×24"
+   ],
+   [
+    "texte tronqué",
+    "2 : span «Royaumes andins et peuples» ; div.disc «Atlas gratuit, fait pour i»"
+   ]
+  ]
+ },
+ {
+  "etape": "sombre-carton",
+  "capture": "amerique-du-sud-tel-40-sombre-carton.png",
+  "etat": {
+   "an": "1200",
+   "ere": "Royaumes andins et peuples autonomes · frontières de 1200",
+   "carton": "1200|Royaume de Cuzco",
+   "lecture": "Lecture",
+   "fiche": false,
+   "classes": "mode-complet uxcard",
+   "url": "#annee=1200&evenement=1200-royaume-de-cuzco&mode=complet"
+  },
+  "defauts": [
+   [
+    "recouvert",
+    "136 élément(s) sous #ticks : button.nr.done «1000 : Déclin de Tiwanaku» ; button «1438 : Pachacutec et l'exp» ; button.nr «1493 : Règne de Huayna Cáp»"
+   ],
+   [
+    "cible trop petite",
+    "9 élément(s), ex. button.on «Aller à l'ère : Royaumes a» 147×24 ; button «Aller à l'ère : Tawantinsu» 32×24 ; button «Aller à l'ère : Conquête e» 56×24"
+   ],
+   [
+    "texte tronqué",
+    "2 : span «Royaumes andins et peuples» ; div.disc «Atlas gratuit, fait pour i»"
+   ]
+  ]
+ },
+ {
+  "etape": "sombre-fiche",
+  "capture": "amerique-du-sud-tel-41-sombre-fiche.png",
+  "etat": {
+   "an": "1200",
+   "ere": "Royaumes andins et peuples autonomes · frontières de 1200",
+   "carton": "1200|Royaume de Cuzco",
+   "lecture": "Lecture",
+   "fiche": true,
+   "classes": "mode-complet uxcard uxsheet",
+   "url": "#annee=1200&fiche=andean_ch&evenement=1200-royaume-de-cuzco&mode=complet"
+  },
+  "defauts": [
+   [
+    "recouvert",
+    "9 élément(s) sous #panel «États et chefferies andins» : #m2hubb «Explorer : tout ce que la » ; #m2tourb «Visites guidées» ; #m2twb «Deux mondes»"
+   ],
+   [
+    "recouvert",
+    "136 élément(s) sous #ticks : button.nr.done «1000 : Déclin de Tiwanaku» ; button «1438 : Pachacutec et l'exp» ; button.nr «1493 : Règne de Huayna Cáp»"
+   ],
+   [
+    "cible trop petite",
+    "12 élément(s), ex. button «Frontières et statut» 137×27 ; button «Culture et religion» 130×27 ; button «Langues» 75×27"
+   ],
+   [
+    "chevauchement",
+    "div.ctrls.ak-autohide «Outils de la carte» × #panel «États et chefferies andins» : 374×50 px"
+   ],
+   [
+    "texte tronqué",
+    "2 : span «Royaumes andins et peuples» ; div.disc «Atlas gratuit, fait pour i»"
+   ]
+  ]
+ },
+ {
+  "etape": "fin-de-frise",
+  "capture": "amerique-du-sud-tel-42-fin-de-frise.png",
+  "etat": {
+   "an": "2026",
+   "ere": "Démocraties contemporaines · frontières actuelles",
+   "carton": null,
+   "lecture": "Lecture",
+   "fiche": false,
+   "classes": "mode-complet",
+   "url": "#annee=2026&mode=complet"
+  },
+  "defauts": [
+   [
+    "recouvert",
+    "167 élément(s) sous #m2fin «La suiteLa frise est arriv» : #m2hubb «Explorer : tout ce que la » ; #m2tourb «Visites guidées» ; #m2twb «Deux mondes»"
+   ],
+   [
+    "cible trop petite",
+    "14 élément(s), ex. button.tx «Fermer» 22×19 ; button «Venezuela» 79×23 ; button «Uruguay» 68×23"
+   ],
+   [
+    "texte tronqué",
+    "2 : span «Royaumes andins et peuples» ; div.disc «Atlas gratuit, fait pour i»"
+   ]
+  ]
+ },
+ {
+  "etape": "menu-atlas",
+  "capture": "amerique-du-sud-tel-43-menu-atlas.png",
+  "etat": {
+   "an": "2026",
+   "ere": "Démocraties contemporaines · frontières actuelles",
+   "carton": null,
+   "lecture": "Lecture",
+   "fiche": false,
+   "classes": "mode-complet",
+   "url": "#annee=2026&mode=complet"
+  },
+  "defauts": [
+   [
+    "recouvert",
+    "162 élément(s) sous div.ak-menu__scrim : #m2hubb «Explorer : tout ce que la » ; #m2tourb «Visites guidées» ; #m2twb «Deux mondes»"
+   ],
+   [
+    "recouvert",
+    "5 élément(s) sous #atlasmenu «Menu de l'atlas» : button.tx «Fermer» ; button «Venezuela» ; button «Uruguay»"
+   ],
+   [
+    "cible trop petite",
+    "14 élément(s), ex. button.tx «Fermer» 22×19 ; button «Venezuela» 79×23 ; button «Uruguay» 68×23"
+   ],
+   [
+    "texte tronqué",
+    "2 : span «Royaumes andins et peuples» ; div.disc «Atlas gratuit, fait pour i»"
+   ]
+  ]
+ },
+ {
+  "etape": "autre-carte",
+  "capture": "amerique-du-sud-tel-44-autre-carte.png",
+  "etat": {
+   "an": "2026",
+   "ere": "Guerre froide, construction européenne et après 1989 · frontières actuelles",
+   "carton": null,
+   "lecture": "Lecture",
+   "fiche": false,
+   "classes": "mode-complet",
+   "url": "#annee=2026&mode=complet"
+  },
+  "defauts": [
+   [
+    "recouvert",
+    "249 élément(s) sous #ticks : button.done «1000 : Congrès de Gniezno» ; button.done «1000 : Étienne Ier couronn» ; button.done «1014 : Victoire byzantine »"
+   ],
+   [
+    "cible trop petite",
+    "9 élément(s), ex. button «Aller à l'ère : Royaumes f» 67×24 ; button «Aller à l'ère : Croisades,» 50×24 ; button «Aller à l'ère : Peste noir» 48×24"
+   ],
+   [
+    "texte tronqué",
+    "2 : span «Royaumes féodaux, Byzance » ; div.disc «Atlas gratuit, fait pour i»"
+   ]
+  ]
+ },
+ {
+  "etape": "retour-navigateur",
+  "capture": "amerique-du-sud-tel-45-retour-navigateur.png",
+  "etat": {
+   "an": "2026",
+   "ere": "Démocraties contemporaines · frontières actuelles",
+   "carton": null,
+   "lecture": "Lecture",
+   "fiche": false,
+   "classes": "mode-complet",
+   "url": "#annee=2026&mode=complet"
+  },
+  "defauts": [
+   [
+    "recouvert",
+    "136 élément(s) sous #ticks : button.nr.done «1000 : Déclin de Tiwanaku» ; button.done «1438 : Pachacutec et l'exp» ; button.nr.done «1493 : Règne de Huayna Cáp»"
+   ],
+   [
+    "cible trop petite",
+    "9 élément(s), ex. button «Aller à l'ère : Royaumes a» 147×24 ; button «Aller à l'ère : Tawantinsu» 32×24 ; button «Aller à l'ère : Conquête e» 56×24"
+   ],
+   [
+    "texte tronqué",
+    "2 : span «Royaumes andins et peuples» ; div.disc «Atlas gratuit, fait pour i»"
+   ]
+  ]
+ }
+]

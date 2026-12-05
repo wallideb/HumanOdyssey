@@ -1,0 +1,288 @@
+[
+ {
+  "etape": "titre",
+  "capture": "index-tel-01-titre.png",
+  "etat": {
+   "an": "",
+   "ere": "",
+   "carton": null,
+   "fiche": false,
+   "classes": "",
+   "url": ""
+  },
+  "defauts": []
+ },
+ {
+  "etape": "preambule",
+  "capture": "index-tel-02-preambule.png",
+  "etat": {
+   "an": "",
+   "ere": "",
+   "carton": null,
+   "fiche": false,
+   "classes": "",
+   "url": ""
+  },
+  "defauts": [
+   [
+    "recouvert",
+    "3 élément(s) sous #prTexte «Cet atlas vise à mettre en» : #bUn «Commencer» ; #bDeux «Passer le film» ; button.ac-lien «Lire le préambule»"
+   ]
+  ]
+ },
+ {
+  "etape": "film-etape-1",
+  "capture": "index-tel-03-film-etape-1.png",
+  "etat": {
+   "an": "",
+   "ere": "",
+   "carton": null,
+   "fiche": false,
+   "classes": "",
+   "url": "#etape=1"
+  },
+  "defauts": [
+   [
+    "cible trop petite",
+    "25 élément(s), ex. #popPlus «Précisions sur cette estim» 26×26 ; button «Étape 1 : Les premiers out» 17×24 ; button «Étape 2 : Les premiers hum» 9×24"
+   ],
+   [
+    "texte tronqué",
+    "1 : figcaption «José-Manuel Benito Álvarez»"
+   ],
+   [
+    "texte < 12 px",
+    "1 : #popLbl «Hominidés (Afrique)» 10px"
+   ]
+  ]
+ },
+ {
+  "etape": "film-etape-2",
+  "capture": "index-tel-04-film-etape-2.png",
+  "etat": {
+   "an": "",
+   "ere": "",
+   "carton": null,
+   "fiche": false,
+   "classes": "",
+   "url": "#etape=3"
+  },
+  "defauts": [
+   [
+    "cible trop petite",
+    "25 élément(s), ex. #popPlus «Précisions sur cette estim» 26×26 ; button.is-fait «Étape 1 : Les premiers out» 17×24 ; button.is-fait «Étape 2 : Les premiers hum» 9×24"
+   ],
+   [
+    "texte < 12 px",
+    "1 : #popLbl «Hominidés (Afrique)» 10px"
+   ]
+  ]
+ },
+ {
+  "etape": "film-suivant",
+  "capture": "index-tel-05-film-suivant.png",
+  "etat": {
+   "an": "",
+   "ere": "",
+   "carton": null,
+   "fiche": false,
+   "classes": "",
+   "url": "#etape=4"
+  },
+  "defauts": [
+   [
+    "cible trop petite",
+    "25 élément(s), ex. #popPlus «Précisions sur cette estim» 26×26 ; button.is-fait «Étape 1 : Les premiers out» 17×24 ; button.is-fait «Étape 2 : Les premiers hum» 9×24"
+   ],
+   [
+    "texte < 12 px",
+    "1 : #popLbl «Hominidés (Afrique)» 10px"
+   ]
+  ]
+ },
+ {
+  "etape": "film-etape-10",
+  "capture": "index-tel-06-film-etape-10.png",
+  "etat": {
+   "an": "",
+   "ere": "",
+   "carton": null,
+   "fiche": false,
+   "classes": "",
+   "url": "#etape=11"
+  },
+  "defauts": [
+   [
+    "cible trop petite",
+    "25 élément(s), ex. #popPlus «Précisions sur cette estim» 26×26 ; button.is-fait «Étape 1 : Les premiers out» 17×24 ; button.is-fait «Étape 2 : Les premiers hum» 9×24"
+   ],
+   [
+    "texte < 12 px",
+    "1 : #popLbl «Homo sapiens» 10px"
+   ]
+  ]
+ },
+ {
+  "etape": "film-pause",
+  "capture": "index-tel-07-film-pause.png",
+  "etat": {
+   "an": "",
+   "ere": "",
+   "carton": null,
+   "fiche": false,
+   "classes": "",
+   "url": "#etape=11"
+  },
+  "defauts": [
+   [
+    "cible trop petite",
+    "25 élément(s), ex. #popPlus «Précisions sur cette estim» 26×26 ; button.is-fait «Étape 1 : Les premiers out» 17×24 ; button.is-fait «Étape 2 : Les premiers hum» 9×24"
+   ],
+   [
+    "texte < 12 px",
+    "1 : #popLbl «Homo sapiens» 10px"
+   ]
+  ]
+ },
+ {
+  "etape": "film-zoom",
+  "capture": "index-tel-08-film-zoom.png",
+  "etat": {
+   "an": "",
+   "ere": "",
+   "carton": null,
+   "fiche": false,
+   "classes": "",
+   "url": "#etape=11"
+  },
+  "defauts": [
+   [
+    "cible trop petite",
+    "25 élément(s), ex. #popPlus «Précisions sur cette estim» 26×26 ; button.is-fait «Étape 1 : Les premiers out» 17×24 ; button.is-fait «Étape 2 : Les premiers hum» 9×24"
+   ],
+   [
+    "texte < 12 px",
+    "1 : #popLbl «Homo sapiens» 10px"
+   ]
+  ]
+ },
+ {
+  "etape": "film-repos-lecture",
+  "capture": "index-tel-09-film-repos-lecture.png",
+  "etat": {
+   "an": "",
+   "ere": "",
+   "carton": null,
+   "fiche": false,
+   "classes": "",
+   "url": "#etape=12"
+  },
+  "defauts": [
+   [
+    "cible trop petite",
+    "25 élément(s), ex. #popPlus «Précisions sur cette estim» 26×26 ; button.is-fait «Étape 1 : Les premiers out» 17×24 ; button.is-fait «Étape 2 : Les premiers hum» 9×24"
+   ],
+   [
+    "texte < 12 px",
+    "1 : #popLbl «Homo sapiens» 10px"
+   ]
+  ]
+ },
+ {
+  "etape": "film-fin",
+  "capture": "index-tel-10-film-fin.png",
+  "etat": {
+   "an": "",
+   "ere": "",
+   "carton": null,
+   "fiche": false,
+   "classes": "",
+   "url": "#etape=16"
+  },
+  "defauts": [
+   [
+    "cible trop petite",
+    "25 élément(s), ex. #popPlus «Précisions sur cette estim» 26×26 ; button.is-fait «Étape 1 : Les premiers out» 17×24 ; button.is-fait «Étape 2 : Les premiers hum» 9×24"
+   ],
+   [
+    "texte < 12 px",
+    "1 : #popLbl «Homo sapiens» 10px"
+   ]
+  ]
+ },
+ {
+  "etape": "explorer",
+  "capture": "index-tel-11-explorer.png",
+  "etat": {
+   "an": "",
+   "ere": "",
+   "carton": null,
+   "fiche": false,
+   "classes": "",
+   "url": "#explorer"
+  },
+  "defauts": []
+ },
+ {
+  "etape": "explorer-bas",
+  "capture": "index-tel-12-explorer-bas.png",
+  "etat": {
+   "an": "",
+   "ere": "",
+   "carton": null,
+   "fiche": false,
+   "classes": "",
+   "url": "#explorer"
+  },
+  "defauts": []
+ },
+ {
+  "etape": "menu-atlas",
+  "capture": "index-tel-13-menu-atlas.png",
+  "etat": {
+   "an": "",
+   "ere": "",
+   "carton": null,
+   "fiche": false,
+   "classes": "",
+   "url": "#explorer"
+  },
+  "defauts": []
+ },
+ {
+  "etape": "vers-carte",
+  "capture": "index-tel-14-vers-carte.png",
+  "etat": {
+   "an": "Il y a 3,3 millions – 50 000 ans",
+   "ere": "Avant l'an 1000",
+   "carton": null,
+   "lecture": "Lecture",
+   "fiche": false,
+   "classes": "mode-essentiel intro",
+   "url": "#mode=essentiel"
+  },
+  "defauts": [
+   [
+    "cible trop petite",
+    "15 élément(s), ex. #icLire «Lire la suite» 77×29 ; button «Scène 1 : Il y a 3,3 milli» 9×34 ; button «Scène 2 : 10 000 – 3000 av» 9×34"
+   ],
+   [
+    "texte tronqué",
+    "1 : div.disc «Atlas gratuit, fait pour i»"
+   ]
+  ]
+ },
+ {
+  "etape": "retour-accueil",
+  "capture": "index-tel-15-retour-accueil.png",
+  "etat": {
+   "an": "",
+   "ere": "",
+   "carton": null,
+   "fiche": false,
+   "classes": "",
+   "url": "#explorer"
+  },
+  "defauts": []
+ }
+]

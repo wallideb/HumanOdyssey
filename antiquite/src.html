@@ -113,7 +113,8 @@ html,body{margin:0;height:100%;background:#05070d;overflow:hidden;overscroll-beh
 .f-pop.alerte b{color:#ff6b5b}
 .film:not([data-mode="film"]) .f-pop{opacity:0;visibility:hidden}
 @media (max-width:900px){.f-legend{display:none}}
-@media (max-width:720px){
+/* téléphone debout seulement : un petit téléphone couché (667×375) prend la mise en page couchée (5 décembre 2026) */
+@media (max-width:720px) and (min-height:561px), (max-width:720px) and (orientation:portrait){
  .f-clock{top:58px} .f-era-t{display:none}
  .f-pop{left:50%;top:var(--pop-top,124px);transform:translateX(-50%);width:max-content;padding:3px 10px 4px}
  .f-pop small,.f-pop b{display:inline}.f-pop small{font-size:10px}.f-pop b{margin-left:6px;font:500 14px/1.2 var(--ak-f-body)}
@@ -143,11 +144,13 @@ html,body{margin:0;height:100%;background:#05070d;overflow:hidden;overscroll-beh
 /* téléphone : les sous-titres restent affichés pendant les cartons (la phrase n'est plus recopiée dans le carton) */
 .f-turn-s{display:none}
 /* téléphone couché : carton à droite ; la date, les sous-titres et la scène se décalent dans la partie gauche (retour de l'utilisateur, 5 décembre) */
-@media (max-height:560px) and (min-width:721px){.film.tel{--cw:min(400px,46vw)}.film.tel .f-clock,.film.tel .f-low{transition:left .5s var(--ak-ease),width .5s var(--ak-ease),transform .5s var(--ak-ease),opacity .5s ease}
+@media (max-height:560px) and (orientation:landscape){.film.tel{--cw:min(400px,46vw)}.film.tel .f-clock,.film.tel .f-low{transition:left .5s var(--ak-ease),width .5s var(--ak-ease),transform .5s var(--ak-ease),opacity .5s ease}
  .film.tel:has(.f-turn.on) .f-clock{left:calc((100% - var(--cw) - 16px)/2)}.film.tel:has(.f-turn.on) .f-low{left:calc((100% - var(--cw) - 16px)/2);width:calc(100% - var(--cw) - 48px)}
- .film.tel:has(.f-turn.on) .f-pop{opacity:0}}
-@media (max-height:560px) and (min-width:721px){.film.tel .f-turn{left:auto;right:max(16px,env(safe-area-inset-right,0px));top:64px;width:var(--cw);transform:translate(14px,0);max-height:calc(100% - var(--fh) - 96px);overflow:auto}.film.tel .f-turn.on{transform:none}.film.tel .f-turn .ak-card__img{display:none}.film.tel .f-turn .ak-card__title{font-size:17px;margin-bottom:4px}}
-@media (max-height:560px) and (min-width:721px){.f-title{padding-top:64px}.f-title .ak-display{font-size:clamp(34px,5vw,56px);margin:6px 0 10px}.f-turn{max-height:calc(100% - 150px)}}
+ .film.tel:has(.f-turn.on) .f-pop{opacity:0}
+ /* commandes affichées : la barre du haut recouvrirait la date ; la frise donne déjà le temps et l'acte */
+ .film.tel:not(.ak-idle) .f-clock{opacity:0}}
+@media (max-height:560px) and (orientation:landscape){.film.tel .f-turn{left:auto;right:max(16px,env(safe-area-inset-right,0px));top:64px;width:var(--cw);transform:translate(14px,0);max-height:calc(100% - var(--fh) - 96px);overflow:auto}.film.tel .f-turn.on{transform:none}.film.tel .f-turn .ak-card__img{display:none}.film.tel .f-turn .ak-card__title{font-size:17px;margin-bottom:4px}}
+@media (max-height:560px) and (orientation:landscape){.f-title{padding-top:64px}.f-title .ak-display{font-size:clamp(34px,5vw,56px);margin:6px 0 10px}.f-turn{max-height:calc(100% - 150px)}}
 @media (prefers-reduced-motion:reduce){.f-banner,.f-turn,.f-suite,.f-low{transition:opacity .2s!important}.f-banner,.f-banner.on{transform:translate(-50%,0)}.f-turn,.f-turn.on{transform:translate(0,-50%)}}
 @media (prefers-reduced-motion:reduce) and (max-width:720px){.f-turn,.f-turn.on{transform:none}}
 /* téléphone : le film ne s'arrête pas aux cartons, la flèche « Continuer » n'a pas lieu d'être */
@@ -497,7 +500,7 @@ const terre=createTerre($("#terre"),{adaptive:!/[?&]gl=force/.test(location.sear
 let W=0,H=0,dpr=1,R0=1,narrow=false,clockBox=[0,0,0,0],popBox=[0,0,0,0];
 const ortho=d3.geoOrthographic().clipAngle(90).precision(0), flat=d3.geoEquirectangular().precision(0); // pas de rééchantillonnage : les tracés sont déjà denses (gain ≈ un tiers du temps de projection)
 const pathO=d3.geoPath(ortho,ctx), pathF=d3.geoPath(flat,ctx), GRAT=d3.geoGraticule10();
-function fit(){ const r=stage.getBoundingClientRect(); dpr=Math.min(2,devicePixelRatio||1); W=r.width; H=r.height; cv.width=Math.round(W*dpr); cv.height=Math.round(H*dpr); R0=Math.min(W,H)*.43; narrow=W<=720;
+function fit(){ const r=stage.getBoundingClientRect(); dpr=Math.min(2,devicePixelRatio||1); W=r.width; H=r.height; cv.width=Math.round(W*dpr); cv.height=Math.round(H*dpr); R0=Math.min(W,H)*.43; narrow=W<=720&&(H>560||H>=W);
  stage.style.setProperty("--fh",$("#frise").offsetHeight+"px"); const c=clockEl.getBoundingClientRect(), cw=Math.min(W,narrow?300:460); clockBox=[W/2-cw/2,0,cw,c.bottom-r.top+6]; { const q=$("#pop").getBoundingClientRect(); popBox=[q.left-r.left-4,q.top-r.top-4,q.width+8,q.height+8]; }
  try{ terre.resize(); }catch(e){} dirty=true; }
 let VIEW={ll:[45,32],z:4,year:-3400,yps:0};
@@ -620,7 +623,7 @@ const yNum=document.createTextNode(""), ySuf=el("small"); yearEl.append(yNum,ySu
 const popEl=$("#pop"), popN=$("#popN"), POP_REF=Math.log(popMoyenne(476)/popMoyenne(-3300))/3776; let uPop="", uAl=null;
 function majPop(y){ const r=Math.round(y/10)*10, t="≈ "+popTexte(popMoyenne(r)); if(t!==uPop){ uPop=t; popN.textContent=t; }
  const k=popTaux(r), al=k!=null&&(k<0.0001||k>2*POP_REF); if(al!==uAl){ uAl=al; popEl.classList.toggle("alerte",al); } }
-function placerPop(){ if(!matchMedia("(max-width:720px)").matches){ popEl.style.removeProperty("--pop-top"); return; } const c=clockEl.getBoundingClientRect(), r=popEl.offsetParent.getBoundingClientRect(); popEl.style.setProperty("--pop-top",Math.round(c.bottom-r.top+2)+"px"); }
+function placerPop(){ if(!matchMedia("(max-width:720px) and (min-height:561px), (max-width:720px) and (orientation:portrait)").matches){ popEl.style.removeProperty("--pop-top"); return; } const c=clockEl.getBoundingClientRect(), r=popEl.offsetParent.getBoundingClientRect(); popEl.style.setProperty("--pop-top",Math.round(c.bottom-r.top+2)+"px"); }
 addEventListener("resize",placerPop);
 const cardBar=$("#cardBar"), tmA=$("#tmA"), track=$("#track"), range=$("#range"), peek=$("#peek"), rule=$("#rule"), suite=$("#suite");
 /* tintement : deux cloches douces synthétisées (aucun fichier son), hauteur prise dans une gamme pentatonique */

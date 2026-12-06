@@ -25,6 +25,8 @@ Ce document est un plan : rien n'est codé.
 | Phrases de liaison entre continents | **Oui** | Écrites puis relues selon la règle des sources de `CLAUDE.md` |
 | Volume de téléchargement | Aucun téléchargement à faire par l'utilisateur ; **données au poids le plus faible possible** | Tout ce qui peut l'être devient nombres et vecteurs compacts (voir 6.1) ; seuls les textures et les textes restent tels quels |
 | Calendrier | Ce travail se fera **sur `dev`, après la publication du travail actuel sur `main`**, pour que les films « Le peuplement de la Terre » et « Le monde antique » soient explorables en attendant | Étape préalable : terminer l'ordre de travail de `docs/DECISIONS-2026-12-01.md` (section 2) et publier `main` |
+| Films modèles (6 décembre 2026) | Les films « avant l'an 1000 » construits sur les **événements du mode Essentiel** (`x_major.js`) servent de **modèle pour chaque pays** | Un film de pays = le même moteur et la même mise en scène que le film antique, seules les données changent |
+| Menu (6 décembre 2026) | **Le même menu, graphiquement, pour toutes les pages** : celui de l'accueil et des films sert de référence ; celui des cartes de continent, moins abouti, disparaît | Réglé par construction quand le globe est la base unique et que époques et continents ne sont que des informations affichées dessus |
 
 Précision sur la « séance » de la question 6 : il s'agissait d'une visite du site. Le navigateur récupère des données au fil de la
 visite ; l'utilisateur n'a rien à installer ni à télécharger lui-même. L'objectif retenu est que ce volume soit minimal.

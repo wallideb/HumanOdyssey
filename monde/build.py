@@ -11,10 +11,14 @@ ICI = os.path.dirname(os.path.abspath(__file__)); RAC = os.path.dirname(ICI); R 
 carte = sys.argv[1] if len(sys.argv) > 1 else 'europe'
 rd = lambda f: open(f, encoding='utf-8').read()
 D = ICI + '/donnees/' + carte + '/'
-s = rd(ICI + '/src.html')
+def textes(s, f):   # textes d'écran de l'exploration (blocs <!--T:nom-->) dans le moteur unique monde/src.html
+    for n, v in re.findall(r'<!--T:(\w+)-->\n(.*?)\n(?=<!--T:\w+-->\n|\Z)', open(f, encoding='utf-8').read(), re.S):
+        assert s.count('<!--T:%s-->' % n) == 1, n; s = s.replace('<!--T:%s-->' % n, v)
+    assert '<!--T:' not in s, 'bloc de texte manquant'; return s
+s = textes(rd(ICI + '/src.html'), D + 'textes.html')
 for k, v in [('/*AKCSS*/', rd(R + 'ui/atlas-kit.css')), ('/*AKICONS*/', rd(R + 'ui/atlas-icons.js')), ('/*AKMENU*/', rd(R + 'ui/atlas-menu.js')),
              ('/*TERRE*/', rd(R + 'globe/terre.js')), ('/*TERRE2048*/', rd(R + 'globe/terre_2048.js')),
-             ('/*TOPO*/', rd(D + 'topo.json').strip()), ('/*FILM*/', json.dumps(json.load(open(D + 'film.json', encoding='utf-8')), ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/'))]:
+             ('/*TOPO*/', rd(D + 'topo.json').strip()), ('/*POPULATION*/', ''), ('/*IMAGES*/', '{}'), ('/*LIEUX*/', '{}'), ('/*META*/', 'null'), ('/*ANC*/', '[]'), ('/*FILM*/', json.dumps(json.load(open(D + 'film.json', encoding='utf-8')), ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/'))]:
     assert s.count(k) == 1, k
     s = s.replace(k, v)
 open(ICI + '/' + carte + '.html', 'w', encoding='utf-8').write(s)

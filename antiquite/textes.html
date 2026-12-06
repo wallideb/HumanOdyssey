@@ -1,0 +1,89 @@
+<!--T:aria-->
+Globe animé : États et civilisations de l'Antiquité, année par année
+<!--T:outils-->
+   <button class="ak-btn ak-btn--icon ak-btn--ghost" id="chapBtn" type="button" aria-label="Chapitres" data-ak-tip="Chapitres" data-ak-tip-pos="bottom"><span data-ak-icon="film"></span></button>
+
+<!--T:legende-->
+ <div class="f-legend ak-glass ak-autohide" aria-hidden="true"><div><i class="f-leg-st"></i>État, tracé de frontières</div><div><i class="f-leg-cu"></i>Aire culturelle sans frontière connue</div><div><i class="f-leg-wr"></i>Foyer d'écriture</div><div class="f-leg-sym"><svg class="f-leg-ic" viewBox="-12 -12 24 24" aria-hidden="true"><circle r="11.5" fill="rgba(5,7,13,.72)"/><g fill="none" stroke="#ffd36b" stroke-width="1.8" stroke-linecap="round"><path d="M-7 7 7-7M7 7-7-7M-6.5 1.5l3 3M6.5 1.5l-3 3"/></g></svg>guerre <svg class="f-leg-ic" viewBox="-12 -12 24 24" aria-hidden="true"><circle r="11.5" fill="rgba(5,7,13,.72)"/><g fill="none" stroke="#ffd36b" stroke-width="1.8" stroke-linecap="round"><circle cx="-2.7" r="4.4"/><circle cx="2.7" r="4.4"/></g></svg>union <svg class="f-leg-ic" viewBox="-12 -12 24 24" aria-hidden="true"><circle r="11.5" fill="rgba(5,7,13,.72)"/><g fill="none" stroke="#ffd36b" stroke-width="1.8" stroke-linecap="round"><path d="M-7 2.7h14M4 0.5l3 2.2-3 2.2M7-2.7h-14M-4-4.9l-3 2.2 3 2.2"/></g></svg>commerce</div><div class="f-leg-sym"><svg class="f-leg-ic" viewBox="-12 -12 24 24" aria-hidden="true"><circle r="11.5" fill="rgba(5,7,13,.72)"/><g fill="none" stroke="#ffd36b" stroke-width="1.8" stroke-linecap="round"><path d="M-7 7 5-5"/><path d="M7-7 2-4 4-2z" fill="#ffd36b"/></g></svg>chasse, cueillette <svg class="f-leg-ic" viewBox="-12 -12 24 24" aria-hidden="true"><circle r="11.5" fill="rgba(5,7,13,.72)"/><g fill="none" stroke="#ffd36b" stroke-width="1.8" stroke-linecap="round"><path d="M0 7V-6"/><g fill="#ffd36b" stroke="none"><ellipse cx="2.3" cy="-4" rx="1.5" ry="2.3"/><ellipse cx="-2.3" cy="-4" rx="1.5" ry="2.3"/><ellipse cx="2.3" cy="0" rx="1.5" ry="2.3"/><ellipse cx="-2.3" cy="0" rx="1.5" ry="2.3"/><ellipse cx="2.3" cy="4" rx="1.5" ry="2.3"/><ellipse cx="-2.3" cy="4" rx="1.5" ry="2.3"/></g></g></svg>agriculture <svg class="f-leg-ic" viewBox="-12 -12 24 24" aria-hidden="true"><circle r="11.5" fill="rgba(5,7,13,.72)"/><g fill="none" stroke="#ffd36b" stroke-width="1.8" stroke-linecap="round"><path d="M1 7V-2.5A2.6 2.6 0 0 0-4.2-2.5"/></g></svg>élevage</div></div>
+
+<!--T:ecrans-->
+ <section class="f-screen" id="start" aria-labelledby="f-h1">
+  <div class="f-title">
+   <p class="ak-label">Human Odyssey · film</p>
+   <h1 class="ak-display" id="f-h1">Le monde antique</h1>
+   <p class="ak-lead">De la naissance de l'écriture, il y a plus de cinq mille ans, à la fin de l'Empire romain d'Occident en 476 : les États et les civilisations du monde entier, leurs frontières qui bougent, et les tournants qui les ont transformés.</p>
+   <p class="f-meta"><span><i data-ak-icon="temps" data-ak-size="16"></i><span id="durT">Environ 12 minutes</span></span><span>8 actes et un épilogue</span><span>Sous-titré</span></p>
+   <div class="f-cta">
+    <button class="ak-btn ak-btn--pri ak-btn--lg" id="go" type="button"><span data-ak-icon="lecture" data-ak-size="18"></span>Commencer</button>
+    <button class="ak-btn ak-btn--lg" id="resume" type="button" hidden></button>
+   </div>
+   <details class="f-fold" id="chapFold"><summary>Choisir un chapitre</summary><ol class="f-chaps" id="chaps1"></ol></details>
+   <details class="f-fold"><summary>À savoir : sources inégales, frontières reconstruites</summary>
+    <p>Les tracés d'États et les sources écrites sont abondants pour la Méditerranée, le Proche-Orient, l'Inde et la Chine. Ailleurs (Afrique subsaharienne, Amériques, Europe du Nord, Océanie), la plupart des sociétés n'avaient ni État ni écriture : elles sont connues par l'archéologie et apparaissent en halos, sans frontières. Le film en dit moins sur elles faute de sources comparables, pas faute d'histoire.</p>
+    <p>Les frontières anciennes sont des reconstructions : une version parmi d'autres, souvent incertaine. Les dates et les tracés viennent de sources citées dans « À propos et sources » ; vérifiez-les avant toute réutilisation.</p>
+   </details>
+  </div>
+ </section>
+
+ <section class="f-screen" id="end" aria-labelledby="f-h2">
+  <div class="f-end">
+   <p class="ak-label">Fin du film · 476</p>
+   <h2 class="ak-display" id="f-h2">La suite</h2>
+   <p class="ak-lead">L'atlas des royaumes et empires, de l'an 1000 à nos jours, continue l'histoire continent par continent.</p>
+   <div class="ak-next" id="nextGrid"></div>
+   <div class="f-cta">
+    <button class="ak-btn ak-btn--lg" id="again" type="button"><span data-ak-icon="reprise" data-ak-size="18"></span>Revoir le film</button>
+    <a class="ak-btn ak-btn--lg ak-btn--ghost" data-atlas="accueil"><span data-ak-icon="accueil" data-ak-size="18"></span>Accueil de l'atlas</a>
+   </div>
+  </div>
+ </section>
+
+<!--T:chapitres-->
+Chapitres
+<!--T:aide-->
+   <dt><kbd>←</kbd> <kbd>→</kbd></dt><dd>Plan précédent, plan suivant</dd>
+   <dt><kbd>F</kbd></dt><dd>Plein écran</dd>
+   <dt><kbd>M</kbd></dt><dd>Couper ou remettre le son</dd>
+   <dt><kbd>C</kbd></dt><dd>Afficher ou masquer les sous-titres</dd>
+   <dt><kbd>Échap</kbd></dt><dd>Fermer la fiche ou la fenêtre ouverte</dd>
+   <dt><kbd>?</kbd></dt><dd>Cette aide</dd>
+  </dl>
+  <h3>Souris et écran tactile</h3>
+  <ul>
+   <li>Cliquez ou touchez l'image pour mettre en pause ou reprendre ; les commandes s'effacent pendant la lecture et reviennent au moindre geste.</li>
+   <li>Glissez pour tourner le globe, molette ou pincement pour zoomer : le film se met en pause, le bouton de lecture ramène la caméra.</li>
+   <li>Sur téléphone, les cartons des tournants accompagnent la lecture sans l'arrêter ; la flèche les ferme.</li>
+   <li>Cliquez un État ou un halo pour ouvrir sa fiche.</li>
+   <li>Barre du bas : cliquez ou glissez pour aller n'importe où ; les repères rouges sont les tournants.</li>
+  </ul>
+  <h3>Ce que l'on voit</h3>
+  <ul class="f-leglist"><li><i class="f-leg-st"></i>État, tracé de frontières</li><li><i class="f-leg-cu"></i>Aire culturelle sans frontière connue</li><li><i class="f-leg-wr"></i>Foyer d'écriture</li></ul>
+
+<!--T:apropos-->
+ <h2 id="aboutH">À propos et sources</h2>
+ <p>Ce film montre, sur un globe, les États et les civilisations entre la naissance de l'écriture (vers 3300 av. J.-C.) et 476. L'horloge avance plus vite dans les périodes stables et ralentit aux tournants : naissance ou fin d'un État majeur, changement d'échelle (de la cité à l'empire), nouvelle écriture ou nouvelle religion d'État, rencontre durable entre deux mondes.</p>
+ <h3>Ce que l'on voit</h3>
+ <ul>
+  <li><b>États aux frontières tracées</b> : tracés de Cliopatria, base ouverte du Seshat Global History Databank (version 0.2.1, licence CC BY 4.0), simplifiés pour l'affichage. Entre deux tracés, la frontière passe de l'un à l'autre par un fondu. Cliopatria précise que ses cartes ne sont « qu'une version » du territoire des entités passées.</li>
+  <li><b>Aires culturelles</b> (halos) : cultures connues par l'archéologie, sans frontière établie. Elles comblent les régions où Cliopatria n'a pas d'État pour cette période (Andes, Afrique de l'Ouest, Pacifique, Europe hors Méditerranée…). Le halo est centré sur le site principal ; sa taille est indicative.</li>
+  <li><b>Foyers d'écriture</b> : premières attestations connues dans chaque région.</li>
+  <li>Le fond de carte (relief et côtes actuelles) vient de Natural Earth, dans le domaine public (« Made with Natural Earth ») ; les côtes de l'Antiquité étaient parfois différentes (golfe Persique, deltas).</li>
+ </ul>
+ <h3>Sources et limites</h3>
+ <p><b>Ce film est gratuit et fait pour informer : il peut contenir des erreurs.</b> Le film et l'atlas ont été rédigés principalement à partir de Wikipédia (en français et en anglais), complétée par des sources de référence : encyclopédies, UNESCO, musées, institutions, travaux universitaires. L'ensemble des faits affichés a été relu systématiquement en novembre 2026 : chaque fait a été confronté à au moins une page de référence, et les dates précises à une seconde page lorsque c'était possible. Quand Wikipédia est la seule source d'un fait, elle a été jugée suffisante. Cette relecture ne vaut pas validation par des historiens : vérifiez toute information de manière indépendante avant de vous en servir. Les États encore existants en 476 restent affichés jusqu'à la fin du film, même s'ils durent ensuite. Les chiffres et les datations par le radiocarbone sont des estimations. Toute erreur peut être signalée.</p>
+ <h3>Dates</h3>
+ <p>Les dates des tournants et les bornes d'affichage de plusieurs entités (Akkad, Indus, Shang et Zhou, Han, Olmèques, Teotihuacan, Égypte thinite, Carthage) suivent une synthèse critique des repères chronologiques vérifiée le 19 novembre 2026. Mésopotamie : chronologie moyenne. Carthage (814) et Rome (753) : dates de tradition. Une date « vers » est une datation archéologique ou une estimation.</p>
+ <h3>Sources principales</h3>
+ <ul>
+  <li><a href="https://github.com/Seshat-Global-History-Databank/cliopatria" target="_blank" rel="noopener">Cliopatria (Seshat Global History Databank)</a>, CC BY 4.0 ; <a href="https://doi.org/10.1038/s41597-025-04516-9" target="_blank" rel="noopener">article de description</a>.</li>
+  <li><a href="https://www.livius.org/articles/misc/mesopotamian-chronology/" target="_blank" rel="noopener">Livius, chronologies mésopotamiennes</a> ; <a href="https://www.metmuseum.org/fr/essays/the-akkadian-period-ca-2350-2150-b-c" target="_blank" rel="noopener">Metropolitan Museum, période akkadienne</a> ; <a href="https://www.ucl.ac.uk/museums-static/digitalegypt/chronology/index.html" target="_blank" rel="noopener">UCL Digital Egypt, chronologie</a>.</li>
+  <li><a href="https://www.sciencedirect.com/science/article/pii/S1040618220306212" target="_blank" rel="noopener">Erlitou, étude de 2021</a> ; <a href="https://www.harappa.com/sites/default/files/pdf/Kenoyer2006_The%20Origin%2C%20Context%20and%20Function%20of%20the%20Indus%20Sc.pdf" target="_blank" rel="noopener">Kenoyer 2006, Indus</a> ; <a href="https://www.cambridge.org/core/journals/antiquity/article/getting-closer-to-the-late-bronze-age-collapse-in-the-aegean-and-eastern-mediterranean-c-1200-bc/482564326A668899FF183DD949FC520F" target="_blank" rel="noopener">Antiquity 2024, fin de l'âge du bronze</a>.</li>
+  <li><a href="https://whc.unesco.org/fr/list/1269/" target="_blank" rel="noopener">UNESCO, Caral-Supe</a> ; <a href="https://www.metmuseum.org/de/essays/inland-niger-delta" target="_blank" rel="noopener">Metropolitan Museum, delta intérieur du Niger</a> ; <a href="https://doi.org/10.1007/s00334-022-00902-0" target="_blank" rel="noopener">Breunig et al. 2022, Nok</a> ; <a href="https://link.springer.com/article/10.1007/s10437-014-9172-5" target="_blank" rel="noopener">Aksoum et Ezana</a>.</li>
+  <li><a href="https://en.wikipedia.org/wiki/History_of_writing" target="_blank" rel="noopener">History of writing</a> et les articles Wikipédia cités dans chaque fiche (cliquez sur un État ou un halo).</li>
+ </ul>
+ <p style="color:var(--ak-muted);font-size:13px">Vérifiez les données et consultez les sources avant toute réutilisation. Signalez les erreurs : elles seront corrigées.</p>
+ </dialog>
+
+<!--T:pop-->
+ <div class="f-pop ak-glass" id="pop" title="Nombre estimé d'humains vivants : moyenne de trois estimations publiées (PRB, HYDE, McEvedy et Jones). En rouge : stagnation ou recul (croissance inférieure à 0,01 % par an), ou très forte croissance (plus du double de la croissance moyenne de 3300 av. J.-C. à 476)."><small>Humains vivants</small><b id="popN"></b></div>
+

@@ -1,0 +1,96 @@
+<!--T:aria-->
+Globe animé : l'Europe avant l'an 1000, scène par scène
+<!--T:outils-->
+   <button class="ak-btn ak-btn--icon ak-btn--ghost" id="chapBtn" type="button" aria-label="Scènes" data-ak-tip="Scènes" data-ak-tip-pos="bottom"><span data-ak-icon="film"></span></button>
+   <button class="ak-btn ak-btn--icon ak-btn--ghost" id="porteeBtn" type="button" aria-label="Portée de vue" data-ak-tip="Portée de vue" data-ak-tip-pos="bottom"><span data-ak-icon="reglages"></span></button>
+
+<!--T:legende-->
+ <div class="f-legend ak-glass ak-autohide" aria-hidden="true" id="legende"></div>
+
+<!--T:ecrans-->
+ <section class="f-screen" id="start" aria-labelledby="f-h1">
+  <div class="f-title">
+   <p class="ak-label">Human Odyssey · vue monde (essai)</p>
+   <h1 class="ak-display" id="f-h1">Après le monde antique</h1>
+   <p class="ak-lead">Choisissez un continent : la caméra s'y rend, puis vous pourrez voir son histoire avant l'an 1000 avant de l'explorer à partir de l'an 1000.</p>
+   <div class="ak-next" id="conts"></div>
+   <p class="f-meta"><span>Premier essai de la vue monde : seule l'Europe s'y trouve pour l'instant. Les autres continents ouvrent leur carte actuelle.</span></p>
+  </div>
+ </section>
+
+ <section class="f-screen" id="ask" aria-labelledby="f-h3">
+  <div class="f-ask">
+   <p class="ak-label">Vue monde · Europe</p>
+   <h2 class="ak-display" id="f-h3">L'Europe</h2>
+   <p class="ak-lead">Voulez-vous voir le résumé avant l'an 1000, restreint à l'Europe, avant de poursuivre l'exploration librement ?</p>
+   <p class="f-meta"><span><i data-ak-icon="temps" data-ak-size="16"></i><span id="durT">Environ 8 minutes</span></span><span id="nbS">13 scènes</span><span>Sous-titré</span></p>
+   <div class="f-cta">
+    <button class="ak-btn ak-btn--pri ak-btn--lg" id="go" type="button"><span data-ak-icon="lecture" data-ak-size="18"></span>Voir le résumé</button>
+    <button class="ak-btn ak-btn--lg" id="resume" type="button" hidden></button>
+    <a class="ak-btn ak-btn--lg" data-atlas="europe" data-atlas-hash="annee=1000"><span data-ak-icon="carte" data-ak-size="18"></span>Explorer à partir de l'an 1000</a>
+    <button class="ak-btn ak-btn--lg ak-btn--ghost" id="back" type="button"><span data-ak-icon="globe" data-ak-size="18"></span>Autre continent</button>
+   </div>
+   <details class="f-fold" id="chapFold"><summary>Choisir une scène</summary><ol class="f-chaps" id="chaps1"></ol></details>
+  </div>
+ </section>
+
+ <section class="f-screen" id="end" aria-labelledby="f-h2">
+  <div class="f-end">
+   <p class="ak-label">Fin du résumé · l'an 1000</p>
+   <h2 class="ak-display" id="f-h2">L'Europe, à partir de l'an 1000</h2>
+   <p class="ak-lead">La suite se poursuit en exploration libre. En attendant qu'elle rejoigne la vue monde, la carte des royaumes et empires d'Europe s'ouvre à l'an 1000.</p>
+   <div class="f-cta">
+    <a class="ak-btn ak-btn--pri ak-btn--lg" data-atlas="europe" data-atlas-hash="annee=1000"><span data-ak-icon="carte" data-ak-size="18"></span>Explorer l'Europe à partir de l'an 1000</a>
+    <button class="ak-btn ak-btn--lg" id="again" type="button"><span data-ak-icon="reprise" data-ak-size="18"></span>Revoir le résumé</button>
+    <button class="ak-btn ak-btn--lg ak-btn--ghost" id="back2" type="button"><span data-ak-icon="globe" data-ak-size="18"></span>Autre continent</button>
+    <a class="ak-btn ak-btn--lg ak-btn--ghost" data-atlas="accueil"><span data-ak-icon="accueil" data-ak-size="18"></span>Accueil de l'atlas</a>
+   </div>
+  </div>
+ </section>
+
+<!--T:chapitres-->
+Scènes
+<!--T:aide-->
+   <dt><kbd>←</kbd> <kbd>→</kbd></dt><dd>Scène précédente, scène suivante</dd>
+   <dt><kbd>F</kbd></dt><dd>Plein écran</dd>
+   <dt><kbd>M</kbd></dt><dd>Couper ou remettre le son</dd>
+   <dt><kbd>C</kbd></dt><dd>Afficher ou masquer les sous-titres</dd>
+   <dt><kbd>Échap</kbd></dt><dd>Fermer la fiche ou la fenêtre ouverte</dd>
+   <dt><kbd>?</kbd></dt><dd>Cette aide</dd>
+  </dl>
+  <h3>Souris et écran tactile</h3>
+  <ul>
+   <li>Cliquez ou touchez l'image pour mettre en pause ou reprendre ; les commandes s'effacent pendant la lecture et reviennent au moindre geste.</li>
+   <li>Glissez pour tourner le globe, molette ou pincement pour zoomer : le film se met en pause, le bouton de lecture ramène la caméra.</li>
+      <li>Cliquez une entité pour ouvrir sa fiche ; en pause, survolez un lieu pour sa note.</li>
+   <li>Portée de vue (bouton des réglages) : au-delà, la Terre passe sous un voile, comme un brouillard.</li>
+   <li>Barre du bas : cliquez ou glissez pour aller n'importe où.</li>
+  </ul>
+  <h3>Ce que l'on voit</h3>
+  <ul class="f-leglist f-legend2" id="legende2"></ul>
+
+<!--T:apropos-->
+ <h2 id="aboutH">À propos et sources</h2>
+ <p>Premier essai de la vue monde : le résumé « avant l'an 1000 » de l'Europe, joué sur le globe du film « Le monde antique ». Les scènes, leurs textes, leurs dates, leurs lieux et leurs flèches sont ceux du film d'introduction de la carte d'Europe, relus en novembre et décembre 2026 ; seul le rythme change : le texte défile en sous-titres, phrase par phrase, l'horloge atteint chaque année citée quand la phrase la prononce, et la caméra s'approche des lieux nommés.</p>
+ <h3>Ce que l'on voit</h3>
+ <ul>
+  <li><b>Entités</b> : tracés de <a href="https://github.com/aourednik/historical-basemaps" target="_blank" rel="noopener">historical-basemaps</a> (GPL-3.0), ceux de la carte d'Europe, reconvertis en longitude et latitude. Ce sont des reconstructions : une version parmi d'autres des territoires. Les tracés en pointillés sont des peuples sans frontière établie.</li>
+  <li><b>Flèches</b> : schématiques ; seuls leurs points de départ et d'arrivée sont sourcés.</li>
+  <li><b>Brouillard</b> : au-delà de la portée de vue (réglable), la Terre passe sous un voile ; les tracés n'y sont pas dessinés au-delà du cadre de la carte d'Europe.</li>
+  <li>Fond de carte (relief et côtes actuelles) : Natural Earth, domaine public (« Made with Natural Earth »).</li>
+ </ul>
+ <h3>Sources et limites</h3>
+ <p><b>Cet essai est gratuit et fait pour informer : il peut contenir des erreurs.</b> Les textes ont été rédigés principalement à partir de Wikipédia (en français et en anglais) ; quand Wikipédia est la seule source d'un fait, elle a été jugée suffisante. Les datations de la préhistoire sont des fourchettes ; « avant le présent » compte à partir de 1950. Vérifiez toute information avant de vous en servir. Toute erreur peut être signalée.</p>
+ <h3>Sources des scènes</h3>
+ <ul id="srcList"></ul>
+ </dialog>
+
+ <dialog id="portee" aria-labelledby="porteeH">
+  <button class="ak-btn ak-btn--icon ak-btn--ghost f-x" type="button" data-close aria-label="Fermer"><span data-ak-icon="fermer"></span></button>
+  <h2 id="porteeH">Portée de vue</h2>
+  <p>Au-delà de cette distance du centre de l'image, la Terre passe sous un voile. Pendant le résumé, la portée s'élargit d'elle-même pour couvrir toute la scène.</p>
+  <p><label for="porteeR">Distance : <output id="porteeV"></output></label><input id="porteeR" type="range" min="500" max="4000" step="100"></p>
+ </dialog>
+
+<!--T:pop-->
+

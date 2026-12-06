@@ -4,7 +4,11 @@
 import base64, json, re, os, glob, sys, filecmp
 R = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'refonte') + '/'
 rd = lambda f: open(f, encoding='utf-8').read()
-s = rd('src.html')
+def textes(s, f):   # textes d'écran de l'exploration (blocs <!--T:nom-->) dans le moteur unique monde/src.html
+    for n, v in re.findall(r'<!--T:(\w+)-->\n(.*?)\n(?=<!--T:\w+-->\n|\Z)', open(f, encoding='utf-8').read(), re.S):
+        assert s.count('<!--T:%s-->' % n) == 1, n; s = s.replace('<!--T:%s-->' % n, v)
+    assert '<!--T:' not in s, 'bloc de texte manquant'; return s
+s = textes(rd('../monde/src.html'), 'textes.html')   # moteur unique (docs/REGLES-MOTEUR.md)
 img = '{}'
 if os.path.exists('film_images.json'):
     try: img = json.dumps(json.loads(rd('film_images.json')) or {}, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/')

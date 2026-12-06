@@ -1,0 +1,100 @@
+{
+ "_": "Liens entre événements de cartes différentes, vérifiés (monde/outils/fusion.mjs). Clé : « carte|année|titre » (monde/donnees/<carte>/evenements.json). meme : même fait raconté par deux cartes (fusionné, chaque version gardée) ; partie : le premier est un épisode du second ; suite : le second continue l'histoire du premier sur une autre carte (même voyage, même campagne) ; distinct : rapprochement automatique refusé ; etapes : étape de visite guidée (« visite|année|titre ») → événement qu'elle raconte, quand les titres diffèrent.",
+ "meme": [
+  [
+   "europe|1480|Sur l'Ougra",
+   "asie|1480|Fin de la domination mongole"
+  ],
+  [
+   "europe|1861|Émancipation des serfs en Russie",
+   "asie|1861|Abolition du servage en Russie"
+  ],
+  [
+   "europe|1941|Opération Barbarossa",
+   "asie|1941|Invasion allemande de l'URSS"
+  ]
+ ],
+ "partie": [
+  [
+   "europe|1917|Révolution de février en Russie",
+   "asie|1917|Révolutions russes"
+  ],
+  [
+   "europe|1917|Révolution d'Octobre",
+   "asie|1917|Révolutions russes"
+  ],
+  [
+   "europe|1238|Moscou brûlée par Batou Khan",
+   "asie|1237|Invasion mongole de la Rus'"
+  ]
+ ],
+ "suite": [
+  [
+   "afrique|1498|Vasco de Gama à Malindi",
+   "asie|1498|Vasco de Gama à Calicut"
+  ]
+ ],
+ "distinct": [
+  [
+   "afrique|1498|Vasco de Gama à Malindi",
+   "asie|1498|Vasco de Gama à Calicut"
+  ],
+  [
+   "europe|1347|Peste noire en Europe",
+   "afrique|1347|Peste noire en Égypte"
+  ]
+ ],
+ "etapes": {
+  "europe-mediterranee-medievale|1204|Prise de Constantinople par les croisés": "europe|1204|Quatrième croisade et Empire latin",
+  "europe-reformes-guerres-religion|1562|Massacre de Wassy": "europe|1562|Massacre de Vassy",
+  "europe-revolutions-napoleon|1812|Entrée dans Moscou": "europe|1812|Campagne de Russie",
+  "europe-nations-unifications|1830|Révolution belge": "europe|1830|Insurrection à Bruxelles",
+  "europe-nations-unifications|1848|Assemblée nationale de Francfort": "europe|1848|Parlement de Francfort",
+  "europe-nations-unifications|1859|Bataille de Solferino": "europe|1859|Solferino et armistice de Villafranca",
+  "europe-nations-unifications|1870|Bataille de Sedan": "europe|1870|Guerre franco-prussienne",
+  "europe-guerres-mondiales|1918|Armistice du 11 novembre 1918": "europe|1918|Armistice de Rethondes",
+  "europe-construction-europeenne|2022|Invasion russe de l'Ukraine": "europe|2022|Attaque à grande échelle de l'Ukraine par la Russie",
+  "asie-soie|1220|Gengis Khan prend Samarcande": "asie|1219|Les Mongols détruisent le Khwarezm",
+  "asie-soie|1370|Samarcande, capitale de Tamerlan": "asie|1370|Tamerlan",
+  "asie-soie|1498|Vasco de Gama atteint l'Inde par la mer": "asie|1498|Vasco de Gama à Calicut",
+  "asie-islam|1071|Les Seldjoukides battent les Byzantins à Manzikert": "europe|1071|Bataille de Manzikert",
+  "asie-croisades|1260|Les Mamelouks arrêtent les Mongols": "asie|1260|Aïn Djalout",
+  "asie-epices|1405|Premier voyage de Zheng He": "asie|1405|Expéditions de Zheng He",
+  "asie-epices|1619|Fondation de Batavia par la VOC": "asie|1619|Batavia",
+  "asie-resistances|1916|L'Ürkün": "asie|1916|Révolte de 1916 en Asie centrale (Ürkün)",
+  "asie-resistances|1928|Une nation, une langue : l'Indonésie": "asie|1928|Serment de la jeunesse indonésienne",
+  "afrique-or|1054|Un marché d'or et de sel pris par les Almoravides": "afrique|1054|Prise d'Aoudaghost",
+  "afrique-or|1468|Tombouctou intégrée à l'empire songhaï": "afrique|1468|Sonni Ali prend Tombouctou",
+  "afrique-islam|1009|Un roi de Gao se convertit": "afrique|1010|Gao, capitale musulmane",
+  "afrique-islam|1070|Les Almoravides fondent Marrakech": "afrique|1070|Fondation de Marrakech",
+  "afrique-traite|1482|Les Portugais construisent Elmina": "afrique|1482|Fort d'Elmina",
+  "afrique-swahili|1840|La cour omanaise s'installe à Zanzibar": "afrique|1840|Zanzibar, capitale d'Oman",
+  "afrique-resister|1837|Abd el-Kader négocie la Tafna": "afrique|1837|Traité de la Tafna",
+  "amnord-ouest|1887|Le Dawes Act et l'allotissement": "amnord|1887|Loi Dawes",
+  "amnord-mexique|1428|La Triple Alliance se forme après la chute d'Azcapotzalco": "amnord|1428|Formation de la Triple Alliance",
+  "amnord-mexique|1519|Moctezuma II reçoit Cortés": "amnord|1519|Cortés entre à Tenochtitlan",
+  "amnord-caraibes|1492|Colomb touche terre aux Bahamas": "amnord|1492|Colomb aborde les Bahamas",
+  "amnord-caraibes|1791|Le soulèvement d'août 1791": "amnord|1791|Insurrection de Saint-Domingue",
+  "amnord-caraibes|1793|L'émancipation de 1793-1794": "amnord|1793|Sonthonax proclame la liberté des esclaves du Nord",
+  "amnord-caraibes|1834|L'abolition britannique et l'apprentissage": "europe|1833|Abolition de l'esclavage dans l'Empire britannique",
+  "amsud-argent|1776|Buenos Aires, l'autre sortie de l'argent": "amsud|1776|Vice-royauté du Río de la Plata",
+  "amsud-bresil|1549|Salvador, première capitale": "amsud|1549|Salvador de Bahia",
+  "amsud-bresil|1694|La chute du quilombo de Palmares": "amsud|1694|Destruction de Palmares",
+  "amsud-bresil|1888|La Lei Áurea": "amsud|1888|Abolition de l'esclavage au Brésil",
+  "amsud-libertadores|1810|Le cabildo de Caracas dépose le capitaine général": "amsud|1810|Junte suprême de Caracas",
+  "amsud-autochtones|1536|Manco Inca assiège Cuzco": "amsud|1536|Siège de Cuzco",
+  "amsud-autochtones|1691|Le palenque de Benkos Biohó": "amsud|1691|San Basilio de Palenque",
+  "amsud-autochtones|1762|Le traité des Saramaka": "amsud|1762|Paix des Saramaka",
+  "amsud-autochtones|1781|Túpac Katari et Bartolina Sisa assiègent La Paz": "amsud|1781|Túpac Katari assiège La Paz",
+  "amsud-autochtones|1990|Le soulèvement de la CONAIE": "amsud|1990|Soulèvement autochtone en Équateur",
+  "oceanie-souverainetes|1840|Te Tiriti o Waitangi : deux textes": "oceanie|1840|Traité de Waitangi",
+  "oceanie-souverainetes|1843|Le royaume d'Hawaï reconnu par le Royaume-Uni et la France": "oceanie|1843|Reconnaissance internationale du royaume d'Hawaï",
+  "oceanie-souverainetes|2025|Des étudiants du Pacifique devant la Cour internationale de justice": "oceanie|2025|Avis de la Cour internationale de justice sur le climat",
+  "oceanie-premieres-nations|1770|Les Gweagal face à l'Endeavour": "oceanie|1770|Cook à Botany Bay",
+  "oceanie-premieres-nations|1967|Le référendum de 1967": "oceanie|1967|Référendum australien sur les Aborigènes",
+  "oceanie-premieres-nations|2008|Les excuses aux générations volées": "oceanie|2008|Excuses nationales australiennes",
+  "oceanie-terres|1853|La prise de possession française": "oceanie|1853|Annexion de la Nouvelle-Calédonie",
+  "oceanie-terres|1878|L'insurrection d'Ataï": "oceanie|1878|Insurrection kanak de 1878",
+  "oceanie-terres|2018|Les référendums d'autodétermination": "oceanie|2018|Référendums en Nouvelle-Calédonie"
+ }
+}

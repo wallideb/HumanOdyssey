@@ -1,0 +1,63 @@
+# Événements racontés par plusieurs cartes (produit par monde/outils/fusion.mjs)
+
+1113 événements des six cartes → 1094 événements sur le globe ; 19 sont racontés par plusieurs cartes.
+Écarts à relire : 2 de date, 11 de lieu (plus de 300 km). Liens « partie de » : 3, « suite » : 1.
+Un écart de lieu est souvent voulu : chaque carte place le fait là où il touche son continent (traité signé en Europe, ligne de partage en Amérique).
+
+- **1833-abolition-de-l-esclavage-dans-l-empire-britannique** — écart de date : 1 an(s) — écart de lieu : 7535 km
+  - europe · 1833 · Abolition de l'esclavage dans l'Empire britannique · (-0.1, 51.5) · Essentiel
+  - amnord · 1834–1838 · Abolition de l'esclavage dans l'Empire britannique · (-76.8, 18.0)
+- **1884-conference-de-berlin** — écart de date : 1 an(s) — écart de lieu : 6489 km
+  - europe · 1884–1885 · Conférence de Berlin · (13.4, 52.5) · Essentiel
+  - afrique · 1885 · Conférence de Berlin · (13.1, -5.8) · Essentiel
+- **2020-pandemie-de-covid-19** — écart de lieu : 8645 km
+  - europe · 2020–2022 · Pandémie de Covid-19 · (9.7, 45.7)
+  - asie · 2020 · Pandémie de Covid-19 · (114.3, 30.6)
+- **1494-traite-de-tordesillas** — écart de lieu : 6476 km
+  - europe · 1494 · Traité de Tordesillas · (-5.0, 41.5)
+  - amsud · 1494 · Traité de Tordesillas · (-48.5, -1.4) · Essentiel
+- **1941-operation-barbarossa** — écart de lieu : 756 km
+  - europe · 1941–1945 · Opération Barbarossa · (30.5, 50.5)
+  - asie · 1941–1945 · Invasion allemande de l'URSS · (37.6, 55.8)
+- **1861-emancipation-des-serfs-en-russie** — écart de lieu : 635 km
+  - europe · 1861 · Émancipation des serfs en Russie · (37.6, 55.8)
+  - asie · 1861 · Abolition du servage en Russie · (30.3, 59.9)
+- **1517-les-ottomans-conquierent-les-mamelouks** — écart de lieu : 614 km
+  - asie · 1517 · Les Ottomans conquièrent les Mamelouks · (36.3, 33.5)
+  - afrique · 1517 · Les Ottomans conquièrent l'Égypte · (31.2, 30.0) · Essentiel
+- **1915-genocide-des-armeniens-arrestations-et-deportations-1915** — écart de lieu : 538 km
+  - europe · 1915–1916 · Génocide des Arméniens : arrestations et déportations (1915) · (33.0, 39.0) · Essentiel
+  - asie · 1915–1916 · Génocide des Arméniens · (39.2, 38.7)
+- **1260-ain-djalout** — écart de lieu : 480 km
+  - asie · 1260 · Aïn Djalout · (35.4, 32.5) · Essentiel
+  - afrique · 1260 · Aïn Djalout · (31.2, 30.0)
+- **1954-guerre-d-algerie** — écart de lieu : 309 km
+  - europe · 1954–1962 · Guerre d'Algérie · (3.1, 36.8) · Essentiel
+  - afrique · 1954–1962 · Guerre d'Algérie · (6.2, 35.6) · Essentiel
+- **1613-election-de-michel-romanov** — écart de lieu : 302 km
+  - europe · 1613 · Élection de Michel Romanov · (40.9, 57.8)
+  - asie · 1613 · Les Romanov · (37.6, 55.8)
+- **1380-bataille-de-koulikovo**
+  - europe · 1380 · Bataille de Koulikovo · (37.6, 54.0)
+  - asie · 1380 · Bataille de Koulikovo · (38.7, 53.7)
+- **1480-sur-l-ougra**
+  - europe · 1480 · Sur l'Ougra · (36.3, 54.7)
+  - asie · 1480 · Fin de la domination mongole · (35.6, 54.6)
+- **1071-bataille-de-manzikert**
+  - europe · 1071 · Bataille de Manzikert · (42.5, 39.1)
+  - asie · 1071 · Bataille de Manzikert · (42.5, 39.1) · Essentiel
+- **1402-bataille-d-ankara**
+  - europe · 1402 · Bataille d'Ankara · (32.9, 39.9)
+  - asie · 1402 · Bataille d'Ankara · (32.9, 39.9)
+- **1552-prise-de-kazan**
+  - europe · 1552 · Prise de Kazan · (49.1, 55.8)
+  - asie · 1552 · Prise de Kazan · (49.1, 55.8)
+- **1941-attaque-de-pearl-harbor**
+  - amnord · 1941 · Attaque de Pearl Harbor · (-158.0, 21.4)
+  - oceanie · 1941 · Pearl Harbor · (-158.0, 21.4)
+- **1453-prise-de-constantinople-par-mehmed-ii**
+  - europe · 1453 · Prise de Constantinople par Mehmed II · (29.0, 41.0) · Essentiel
+  - asie · 1453 · Prise de Constantinople · (29.0, 41.0) · Essentiel
+- **1703-fondation-de-saint-petersbourg**
+  - europe · 1703 · Fondation de Saint-Pétersbourg · (30.3, 59.9)
+  - asie · 1703 · Saint-Pétersbourg · (30.3, 59.9)

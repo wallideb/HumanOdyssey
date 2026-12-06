@@ -2,10 +2,10 @@
 // d'origine ; chaque point doit tomber dans la même entité dans le tracé projeté d'origine et dans le tracé reconverti (lon/lat, quantifié).
 // Un écart à moins de TOL pixels d'une frontière d'origine est expliqué par l'arrondi ; tout autre écart est signalé.
 // Usage : node monde/outils/controle.mjs europe [pas en px]
-import fs from 'fs'; import {geoAzimuthalEqualArea,geoContains,geoArea} from 'd3-geo'; import {feature} from 'topojson-client';
+import fs from 'fs'; import {geoAzimuthalEqualArea,geoMercator,geoContains,geoArea} from 'd3-geo'; import {feature} from 'topojson-client';
 const carte=process.argv[2]||'europe', PAS=+(process.argv[3]||6), TOL=1.5, ROOT=new URL('../..',import.meta.url).pathname;
-const CFG=JSON.parse(fs.readFileSync(ROOT+'moteur/cartes/'+carte+'.json')), P=JSON.parse(fs.readFileSync(ROOT+CFG.dossier+'/out/proj.json'));
-const pr=geoAzimuthalEqualArea().rotate(P.r).scale(P.s).translate(P.t), D=ROOT+'monde/donnees/'+carte+'/';
+const D=ROOT+'monde/donnees/'+carte+'/', P=JSON.parse(fs.readFileSync(D+'brut.json')).proj; // projection de la page de la carte (extraire.js)
+const pr=P.m?geoMercator().rotate([-P.lon0,0]).scale(P.s).translate(P.t):geoAzimuthalEqualArea().rotate(P.r||P.rot).scale(P.s).translate(P.t);
 const ORIG=JSON.parse(fs.readFileSync(D+'projete.json')), TOPO=JSON.parse(fs.readFileSync(D+'topo.json'));
 const feats=feature(TOPO,TOPO.objects[Object.keys(TOPO.objects)[0]]).features;
 for(const f of feats) if(geoArea(f)>2*Math.PI){ const rv=p=>p.map(r=>r.slice().reverse()); const g=f.geometry; g.coordinates=g.type==='Polygon'?rv(g.coordinates):g.coordinates.map(rv); }

@@ -1,0 +1,2063 @@
+{
+ "scenes": [
+  {
+   "d": "Il y a 65 000 – 50 000 ans (datation discutée)",
+   "t": "Le peuplement du Sahul",
+   "x": "À la dernière période de bas niveau marin (plus de 100 m sous l'actuel), l'Australie, la Nouvelle-Guinée et la Tasmanie formaient un seul continent, le Sahul. La plupart des données placent l'arrivée des premiers humains entre 50 000 et 65 000 ans avant le présent ; le minimum largement admis est d'au moins 48 000 ans, et des études génomiques proposent 43 000 à 60 000 ans. Madjedbebe, abri sous roche de la Terre d'Arnhem à environ 50 km de la côte, a été daté en 2017 de 65 000 ± 6 000 ans (Clarkson et al.), et d'au moins 50 000 ans ; l'âge de 65 000 ans est contesté (stratigraphie, perturbation possible par des termites selon une étude de 2020), alors que celui de 50 000 ans est largement accepté depuis les années 1990. Les plus anciens restes humains connus, au lac Mungo (Nouvelle-Galles du Sud), ont environ 41 000 ans. La route reste débattue : traversée île par île par Timor ou par Sulawesi et la Nouvelle-Guinée, ou colonisation accidentelle portée par un tsunami ; une ou plusieurs vagues de peuplement.",
+   "snap": "1000",
+   "blank": true,
+   "ar": [
+    [
+     "hyp",
+     [
+      [
+       124,
+       -9
+      ],
+      [
+       128,
+       -11
+      ],
+      [
+       132.883,
+       -12.5
+      ]
+     ]
+    ],
+    [
+     "hyp",
+     [
+      [
+       121,
+       -1.5
+      ],
+      [
+       126,
+       -3.5
+      ],
+      [
+       131,
+       -3.5
+      ],
+      [
+       136,
+       -4.5
+      ],
+      [
+       141,
+       -5.5
+      ]
+     ]
+    ]
+   ],
+   "pins": [
+    [
+     "Madjedbebe",
+     132.883,
+     -12.5
+    ],
+    [
+     "Mungo",
+     143.083,
+     -33.75
+    ],
+    [
+     "Timor",
+     124.933,
+     -9.233
+    ],
+    [
+     "Sulawesi",
+     121,
+     -2
+    ]
+   ],
+   "hl": [],
+   "src": [
+    "e:Prehistory of Australia",
+    "e:Madjedbebe"
+   ],
+   "k": [
+    [
+     "Madjedbebe",
+     "Abri sous roche de la Terre d'Arnhem (12°30′ S, 132°53′ E) : occupation estimée à environ 65 000 ans (2017), datation contestée ; au moins 48 000 ans, minimum largement admis."
+    ],
+    [
+     "Flèches vertes en pointillés",
+     "Deux routes supposées vers le Sahul, l'une par Timor, l'autre par Sulawesi et la Nouvelle-Guinée ; tracées de manière schématique, la route réelle est débattue."
+    ]
+   ],
+   "ents": [
+    {
+     "raw": "Australie",
+     "nom": "Aborigènes",
+     "desc": "",
+     "ppl": false,
+     "hl": false,
+     "col": "#b78a5b",
+     "a": 7635781
+    },
+    {
+     "raw": "Nouvelle-Guinée",
+     "nom": "Nouvelle-Guinée",
+     "desc": "",
+     "ppl": false,
+     "hl": false,
+     "col": "#6c8f88",
+     "a": 831428
+    },
+    {
+     "raw": "Tasmanie",
+     "nom": "Palawa (Tasmanie)",
+     "desc": "",
+     "ppl": false,
+     "hl": false,
+     "col": "#6c8f88",
+     "a": 70000
+    },
+    {
+     "raw": "Détroit de Torres",
+     "nom": "Détroit de Torres",
+     "desc": "",
+     "ppl": false,
+     "hl": false,
+     "col": "#ab8778",
+     "a": 70000
+    }
+   ]
+  },
+  {
+   "d": "Il y a 40 000 – 6 000 ans",
+   "t": "La montée des mers : Tasmanie et détroit de Torres",
+   "x": "Des humains gagnent la Tasmanie, alors reliée au continent, il y a environ 40 000 ans (entre 42 000 et 39 000 ans) ; la grotte de Warreen, dans le sud-ouest, est datée d'environ 40 000 ans. La montée des mers, qui forme le détroit de Bass, l'isole ensuite du continent il y a environ 14 000 à 12 000 ans ; le détroit achève de s'élargir vers 8 000 ans. Les Aborigènes de Tasmanie (Palawa) restent isolés jusqu'au contact européen de la fin du XVIIIe siècle ; leur nombre avant le contact est estimé entre 3 000 et 15 000, les études génétiques suggérant des chiffres plus élevés. Entre la Nouvelle-Guinée et l'Australie, l'isthme du détroit de Torres est inondé il y a environ 8 000 ans, et des milliers d'îles se forment entre 8 000 et 6 000 ans. Les Insulaires du détroit de Torres, marins mélanésiens, vivent notamment sur Mer (Murray), où l'on parle le meriam mir.",
+   "snap": "1000",
+   "blank": true,
+   "ar": [
+    [
+     "mig",
+     [
+      [
+       145.5,
+       -38.4
+      ],
+      [
+       146.5,
+       -40.2
+      ],
+      [
+       146.8,
+       -41.6
+      ]
+     ]
+    ]
+   ],
+   "pins": [
+    [
+     "Tasmanie (repère : Hobart)",
+     147.325,
+     -42.88056
+    ],
+    [
+     "Détroit de Torres (repère : île Thursday)",
+     142.2205,
+     -10.585
+    ],
+    [
+     "Détroit de Bass",
+     146,
+     -40
+    ]
+   ],
+   "hl": [],
+   "src": [
+    "e:Prehistory of Australia",
+    "e:Aboriginal Tasmanians",
+    "e:Torres Strait Islanders"
+   ],
+   "k": [
+    [
+     "Tasmanie (repère : Hobart)",
+     "Occupée il y a environ 40 000 ans ; isolée par la montée des mers il y a environ 14 000 à 12 000 ans. Le repère moderne est la ville de Hobart."
+    ],
+    [
+     "Détroit de Torres (repère : île Thursday)",
+     "Isthme inondé il y a environ 8 000 ans ; des milliers d'îles se forment entre 8 000 et 6 000 ans. Le repère est l'île Thursday."
+    ],
+    [
+     "Flèche verte",
+     "Passage schématique du continent vers la Tasmanie à l'époque du pont terrestre."
+    ]
+   ],
+   "ents": [
+    {
+     "raw": "Australie",
+     "nom": "Aborigènes",
+     "desc": "",
+     "ppl": false,
+     "hl": false,
+     "col": "#b78a5b",
+     "a": 7635781
+    },
+    {
+     "raw": "Nouvelle-Guinée",
+     "nom": "Nouvelle-Guinée",
+     "desc": "",
+     "ppl": false,
+     "hl": false,
+     "col": "#6c8f88",
+     "a": 831428
+    },
+    {
+     "raw": "Îles Salomon",
+     "nom": "Mélanésie insulaire",
+     "desc": "",
+     "ppl": false,
+     "hl": false,
+     "col": "#b36a6a",
+     "a": 70000
+    },
+    {
+     "raw": "Bougainville",
+     "nom": "Mélanésie insulaire",
+     "desc": "",
+     "ppl": false,
+     "hl": false,
+     "col": "#ab8778",
+     "a": 70000
+    },
+    {
+     "raw": "Archipel Bismarck",
+     "nom": "Mélanésie insulaire",
+     "desc": "",
+     "ppl": false,
+     "hl": false,
+     "col": "#8a7aa0",
+     "a": 70000
+    },
+    {
+     "raw": "Tasmanie",
+     "nom": "Palawa (Tasmanie)",
+     "desc": "",
+     "ppl": false,
+     "hl": false,
+     "col": "#6c8f88",
+     "a": 70000
+    },
+    {
+     "raw": "Détroit de Torres",
+     "nom": "Détroit de Torres",
+     "desc": "",
+     "ppl": false,
+     "hl": false,
+     "col": "#ab8778",
+     "a": 70000
+    }
+   ]
+  },
+  {
+   "d": "Il y a environ 9 000 – 6 400 ans",
+   "t": "Nouvelle-Guinée : drainage des marais, plantes cultivées et langues papoues",
+   "x": "Dans les hautes terres de Papouasie-Nouvelle-Guinée, le marais de Kuk (vallée de la Wahgi, inscrit à l'UNESCO en 2008) conserve des fossés de drainage creusés à partir d'environ 9 000 ans ; la culture de la banane et de la canne à sucre y est estimée entre 6 900 et 6 400 ans, le taro étant la plante indigène cultivée. La Nouvelle-Guinée compte environ 800 langues dites papoues (862 dans un recensement de 2018) : le terme, strictement géographique, désigne les langues non austronésiennes de la région et n'implique pas de parenté. La Trans–Nouvelle-Guinée est la plus grande famille proposée ; les classifications divergent : Ross (2005) retient 23 familles, Glottolog 4.0 (2019) en compte 70 plus 55 langues isolées. Les langues austronésiennes sont parlées sur les côtes et les îles voisines.",
+   "snap": "1000",
+   "blank": true,
+   "ar": [],
+   "pins": [
+    [
+     "Kuk (marais)",
+     144.33,
+     -5.7825
+    ]
+   ],
+   "hl": [],
+   "src": [
+    "e:Kuk Swamp",
+    "e:Papuan languages"
+   ],
+   "k": [
+    [
+     "Kuk (marais)",
+     "Site des hautes terres (5°46′57″ S, 144°19′48″ E) : fossés de drainage d'environ 9 000 ans, banane et canne à sucre estimées à 6 900–6 400 ans, UNESCO 2008."
+    ]
+   ],
+   "ents": [
+    {
+     "raw": "Australie",
+     "nom": "Aborigènes",
+     "desc": "",
+     "ppl": false,
+     "hl": false,
+     "col": "#b78a5b",
+     "a": 7635781
+    },
+    {
+     "raw": "Nouvelle-Guinée",
+     "nom": "Nouvelle-Guinée",
+     "desc": "",
+     "ppl": false,
+     "hl": false,
+     "col": "#6c8f88",
+     "a": 831428
+    },
+    {
+     "raw": "Îles Salomon",
+     "nom": "Mélanésie insulaire",
+     "desc": "",
+     "ppl": false,
+     "hl": false,
+     "col": "#b36a6a",
+     "a": 70000
+    },
+    {
+     "raw": "Bougainville",
+     "nom": "Mélanésie insulaire",
+     "desc": "",
+     "ppl": false,
+     "hl": false,
+     "col": "#ab8778",
+     "a": 70000
+    },
+    {
+     "raw": "Archipel Bismarck",
+     "nom": "Mélanésie insulaire",
+     "desc": "",
+     "ppl": false,
+     "hl": false,
+     "col": "#8a7aa0",
+     "a": 70000
+    },
+    {
+     "raw": "Tasmanie",
+     "nom": "Palawa (Tasmanie)",
+     "desc": "",
+     "ppl": false,
+     "hl": false,
+     "col": "#6c8f88",
+     "a": 70000
+    },
+    {
+     "raw": "Détroit de Torres",
+     "nom": "Détroit de Torres",
+     "desc": "",
+     "ppl": false,
+     "hl": false,
+     "col": "#ab8778",
+     "a": 70000
+    }
+   ]
+  },
+  {
+   "d": "Vers 3000 – 1000 av. J.-C.",
+   "t": "Les Austronésiens atteignent les Mariannes, Palaos et Yap",
+   "x": "Les locuteurs austronésiens partent de Taïwan pendant l'expansion d'environ 3000 à 1500 av. J.-C. ; ils atteignent les Batanes vers 2200 av. J.-C. Les Mariannes sont colonisées vers 1500 av. J.-C. ou avant (entre 1500 et 1400 av. J.-C. selon une autre estimation), à partir des Philippines : leurs habitants sont les premiers à atteindre l'Océanie lointaine. La poterie de la période dite pré-latte rappelle celle des Philippines du nord et du centre, et les squelettes pré-latte de Guam ne montrent pas d'ascendance australo-mélanésienne. Palaos et Yap sont peuplées par des voyages distincts au plus tard vers 1000 av. J.-C. L'origine des colons des Mariannes et des premiers Lapita (Philippines directement, ou Mariannes puis Bismarck) est débattue.",
+   "snap": "1000",
+   "blank": true,
+   "ar": [
+    [
+     "hyp",
+     [
+      [
+       121.5,
+       18.5
+      ],
+      [
+       130,
+       15
+      ],
+      [
+       144.75,
+       13.48
+      ]
+     ]
+    ],
+    [
+     "hyp",
+     [
+      [
+       122,
+       14
+      ],
+      [
+       128,
+       10
+      ],
+      [
+       134.48,
+       7.34
+      ]
+     ]
+    ],
+    [
+     "hyp",
+     [
+      [
+       128,
+       10
+      ],
+      [
+       133,
+       9.7
+      ],
+      [
+       138.12,
+       9.5
+      ]
+     ]
+    ]
+   ],
+   "pins": [
+    [
+     "Mariannes (repère : Hagåtña)",
+     144.75,
+     13.47917
+    ],
+    [
+     "Palaos (repère : Koror)",
+     134.47722,
+     7.34222
+    ],
+    [
+     "Yap",
+     138.117,
+     9.5
+    ],
+    [
+     "Batanes",
+     121.9,
+     20.58
+    ]
+   ],
+   "hl": [],
+   "src": [
+    "e:Austronesian peoples",
+    "e:History of the Mariana Islands",
+    "e:Lapita culture"
+   ],
+   "k": [
+    [
+     "Mariannes (repère : Hagåtña)",
+     "Colonisées vers 1500 av. J.-C. ou avant, premières îles de l'Océanie lointaine. Le repère est Hagåtña (Guam)."
+    ],
+    [
+     "Palaos (repère : Koror)",
+     "Peuplées vers 1000 av. J.-C. par un voyage distinct selon la synthèse sur les Austronésiens."
+    ],
+    [
+     "Yap",
+     "Peuplée vers 1000 av. J.-C. comme Palaos ; coordonnées de l'île."
+    ],
+    [
+     "Flèches en pointillés",
+     "Routes supposées depuis les Philippines ; origine des colons débattue (Philippines directement ou autres voies)."
+    ]
+   ],
+   "ents": [
+    {
+     "raw": "Australie",
+     "nom": "Aborigènes",
+     "desc": "",
+     "ppl": false,
+     "hl": false,
+     "col": "#b78a5b",
+     "a": 7635781
+    },
+    {
+     "raw": "Nouvelle-Guinée",
+     "nom": "Nouvelle-Guinée",
+     "desc": "",
+     "ppl": false,
+     "hl": false,
+     "col": "#6c8f88",
+     "a": 831428
+    },
+    {
+     "raw": "Îles Salomon",
+     "nom": "Mélanésie insulaire",
+     "desc": "",
+     "ppl": false,
+     "hl": false,
+     "col": "#b36a6a",
+     "a": 70000
+    },
+    {
+     "raw": "Palaos",
+     "nom": "Palaos",
+     "desc": "",
+     "ppl": false,
+     "hl": false,
+     "col": "#8a7aa0",
+     "a": 70000
+    },
+    {
+     "raw": "Guam",
+     "nom": "Mariannes",
+     "desc": "",
+     "ppl": false,
+     "hl": false,
+     "col": "#6b889a",
+     "a": 70000
+    },
+    {
+     "raw": "Mariannes du Nord",
+     "nom": "Mariannes",
+     "desc": "",
+     "ppl": false,
+     "hl": false,
+     "col": "#8a7aa0",
+     "a": 70000
+    },
+    {
+     "raw": "Yap",
+     "nom": "Yap",
+     "desc": "",
+     "ppl": false,
+     "hl": false,
+     "col": "#5d7d8c",
+     "a": 70000
+    },
+    {
+     "raw": "Bougainville",
+     "nom": "Mélanésie insulaire",
+     "desc": "",
+     "ppl": false,
+     "hl": false,
+     "col": "#ab8778",
+     "a": 70000
+    },
+    {
+     "raw": "Archipel Bismarck",
+     "nom": "Mélanésie insulaire",
+     "desc": "",
+     "ppl": false,
+     "hl": false,
+     "col": "#8a7aa0",
+     "a": 70000
+    },
+    {
+     "raw": "Tasmanie",
+     "nom": "Palawa (Tasmanie)",
+     "desc": "",
+     "ppl": false,
+     "hl": false,
+     "col": "#6c8f88",
+     "a": 70000
+    },
+    {
+     "raw": "Détroit de Torres",
+     "nom": "Détroit de Torres",
+     "desc": "",
+     "ppl": false,
+     "hl": false,
+     "col": "#ab8778",
+     "a": 70000
+    }
+   ]
+  },
+  {
+   "d": "Vers 1600 – 500 av. J.-C.",
+   "t": "Les Lapita en Mélanésie insulaire",
+   "x": "Les Lapita colonisent la Mélanésie insulaire par voie maritime entre environ 1600 et 500 av. J.-C. La poterie lapita classique, estampée à la dent, est datée d'environ 1600–1200 av. J.-C. dans l'archipel Bismarck, où la culture apparaît déjà pleinement développée : celui-ci est donc le plus ancien horizon connu, pas forcément l'origine. Les Lapita atteignent les îles proches de la Nouvelle-Guinée du nord et les Salomon vers 1200–1100 av. J.-C. (le site de Nenumbo, îles Reef, marque l'expansion vers les Salomon), puis le Vanuatu : à Teouma, un cimetière de 25 tombes contient 36 squelettes sans tête, dont les crânes ont été remplacés par des anneaux en coquillage (vers 1000 av. J.-C.). La langue lapita, inconnue, est inférée comme du proto-océanien. Les débats portent sur l'origine (émergence locale ou migration, le modèle dit « Triple-I » favorisant la migration), le métissage avec des populations papoues (nul dans les échantillons d'une étude de 2020) et la route (Philippines, Mariannes ou les deux).",
+   "snap": "1000",
+   "blank": true,
+   "ar": [
+    [
+     "mig",
+     [
+      [
+       152.2,
+       -4.2
+      ],
+      [
+       156,
+       -6.8
+      ],
+      [
+       159.95,
+       -9.43
+      ]
+     ]
+    ],
+    [
+     "mig",
+     [
+      [
+       159.95,
+       -9.43
+      ],
+      [
+       164,
+       -13.5
+      ],
+      [
+       168.3,
+       -17.7
+      ]
+     ]
+    ],
+    [
+     "mig",
+     [
+      [
+       168.3,
+       -17.7
+      ],
+      [
+       173.5,
+       -17.8
+      ],
+      [
+       178.8,
+       -17.7
+      ]
+     ]
+    ]
+   ],
+   "pins": [
+    [
+     "Bismarck (repère : Rabaul)",
+     152.183,
+     -4.2
+    ],
+    [
+     "Salomon (repère : Honiara)",
+     159.95556,
+     -9.43194
+    ],
+    [
+     "Vanuatu (repère : Port-Vila)",
+     168.317,
+     -17.733
+    ],
+    [
+     "Fidji (repère : Levuka)",
+     178.840127,
+     -17.684014
+    ],
+    [
+     "Teouma",
+     168.386,
+     -17.786
+    ],
+    [
+     "Îles Reef (Nenumbo)",
+     166.167,
+     -10.25
+    ]
+   ],
+   "hl": [],
+   "src": [
+    "e:Lapita culture",
+    "e:Austronesian peoples"
+   ],
+   "k": [
+    [
+     "Bismarck (repère : Rabaul)",
+     "Archipel où la poterie lapita classique est la plus ancienne connue (vers 1600–1200 av. J.-C.). Le repère est Rabaul."
+    ],
+    [
+     "Salomon (repère : Honiara)",
+     "Atteintes vers 1200 av. J.-C. ; le site de Nenumbo (îles Reef) marque l'expansion vers les Salomon. Le repère est Honiara."
+    ],
+    [
+     "Vanuatu (repère : Port-Vila)",
+     "Cimetière lapita de Teouma, vers 1000 av. J.-C. : 25 tombes, 36 squelettes sans tête. Le repère est Port-Vila."
+    ],
+    [
+     "Fidji (repère : Levuka)",
+     "Poterie de style lapita dès 1000 av. J.-C. environ ; squelette de Mana vers 800 av. J.-C. Le repère est Levuka."
+    ],
+    [
+     "Flèches vertes",
+     "Progression d'ouest en est de la culture lapita, tracée de manière schématique."
+    ]
+   ],
+   "ents": [
+    {
+     "raw": "Australie",
+     "nom": "Aborigènes",
+     "desc": "",
+     "ppl": false,
+     "hl": false,
+     "col": "#b78a5b",
+     "a": 7635781
+    },
+    {
+     "raw": "Nouvelle-Guinée",
+     "nom": "Nouvelle-Guinée",
+     "desc": "",
+     "ppl": false,
+     "hl": false,
+     "col": "#6c8f88",
+     "a": 831428
+    },
+    {
+     "raw": "Îles Salomon",
+     "nom": "Mélanésie insulaire",
+     "desc": "",
+     "ppl": false,
+     "hl": false,
+     "col": "#b36a6a",
+     "a": 70000
+    },
+    {
+     "raw": "Vanuatu",
+     "nom": "Mélanésie insulaire",
+     "desc": "",
+     "ppl": false,
+     "hl": false,
+     "col": "#86705a",
+     "a": 70000
+    },
+    {
+     "raw": "Nouvelle-Calédonie",
+     "nom": "Nouvelle-Calédonie",
+     "desc": "",
+     "ppl": false,
+     "hl": false,
+     "col": "#a86e55",
+     "a": 70000
+    },
+    {
+     "raw": "Fidji",
+     "nom": "Fidji",
+     "desc": "",
+     "ppl": false,
+     "hl": false,
+     "col": "#7e9472",
+     "a": 70000
+    },
+    {
+     "raw": "Tonga",
+     "nom": "Tonga",
+     "desc": "",
+     "ppl": false,
+     "hl": false,
+     "col": "#ad7d4c",
+     "a": 70000
+    },
+    {
+     "raw": "Samoa occidentales",
+     "nom": "Samoa",
+     "desc": "",
+     "ppl": false,
+     "hl": false,
+     "col": "#a86e55",
+     "a": 70000
+    },
+    {
+     "raw": "Samoa orientales",
+     "nom": "Samoa",
+     "desc": "",
+     "ppl": false,
+     "hl": false,
+     "col": "#b36a6a",
+     "a": 70000
+    },
+    {
+     "raw": "Palaos",
+     "nom": "Palaos",
+     "desc": "",
+     "ppl": false,
+     "hl": false,
+     "col": "#8a7aa0",
+     "a": 70000
+    },
+    {
+     "raw": "Guam",
+     "nom": "Mariannes",
+     "desc": "",
+     "ppl": false,
+     "hl": false,
+     "col": "#6b889a",
+     "a": 70000
+    },
+    {
+     "raw": "Mariannes du Nord",
+     "nom": "Mariannes",
+     "desc": "",
+     "ppl": false,
+     "hl": false,
+     "col": "#8a7aa0",
+     "a": 70000
+    },
+    {
+     "raw": "Yap",
+     "nom": "Yap",
+     "desc": "",
+     "ppl": false,
+     "hl": false,
+     "col": "#5d7d8c",
+     "a": 70000
+    },
+    {
+     "raw": "Bougainville",
+     "nom": "Mélanésie insulaire",
+     "desc": "",
+     "ppl": false,
+     "hl": false,
+     "col": "#ab8778",
+     "a": 70000
+    },
+    {
+     "raw": "Archipel Bismarck",
+     "nom": "Mélanésie insulaire",
+     "desc": "",
+     "ppl": false,
+     "hl": false,
+     "col": "#8a7aa0",
+     "a": 70000
+    },
+    {
+     "raw": "Tasmanie",
+     "nom": "Palawa (Tasmanie)",
+     "desc": "",
+     "ppl": false,
+     "hl": false,
+     "col": "#6c8f88",
+     "a": 70000
+    },
+    {
+     "raw": "Détroit de Torres",
+     "nom": "Détroit de Torres",
+     "desc": "",
+     "ppl": false,
+     "hl": false,
+     "col": "#ab8778",
+     "a": 70000
+    }
+   ]
+  },
+  {
+   "d": "Vers 1000 – 800 av. J.-C. et après",
+   "t": "Fidji, Tonga et Samoa : la Polynésie occidentale",
+   "x": "La poterie de style lapita apparaît aux Fidji et en Polynésie occidentale vers 1000 av. J.-C. : Mulifanua (Samoa) date d'environ 1000 av. J.-C. et les premiers sites tongiens d'environ 900 av. J.-C., les dates exactes restant débattues ; la première installation des Fidji remonterait à 1500–1000 av. J.-C. ; à Mana (Fidji), un squelette de femme lapita est daté d'environ 800 av. J.-C. ou plus tôt. La poterie disparaît à Samoa et à Tonga il y a environ 2 800 et 2 000 ans ; l'expansion vers l'est marque alors une longue pause, pour des raisons inconnues. Selon la tradition orale, la dynastie des Tuʻi Tonga est fondée vers 950 apr. J.-C. ; son influence s'étend sur les Fidji du Xe au XIIIe siècle (déclin au XIIIe). Les sens de circulation entre les trois archipels sont schématiques.",
+   "snap": "1000",
+   "blank": true,
+   "ar": [
+    [
+     "hyp",
+     [
+      [
+       178.8,
+       -17.7
+      ],
+      [
+       -177.5,
+       -19.6
+      ],
+      [
+       -175.2,
+       -21.1
+      ]
+     ]
+    ],
+    [
+     "hyp",
+     [
+      [
+       -175.2,
+       -21.1
+      ],
+      [
+       -173.2,
+       -17.5
+      ],
+      [
+       -171.75,
+       -13.83
+      ]
+     ]
+    ]
+   ],
+   "pins": [
+    [
+     "Fidji (repère : Levuka)",
+     178.840127,
+     -17.684014
+    ],
+    [
+     "Tonga (repère : Nukuʻalofa)",
+     -175.2,
+     -21.13333
+    ],
+    [
+     "Samoa (repère : Apia)",
+     -171.75,
+     -13.833
+    ],
+    [
+     "Mulifanua",
+     -171.983,
+     -13.833
+    ]
+   ],
+   "hl": [],
+   "src": [
+    "e:Lapita culture",
+    "e:History of Fiji",
+    "e:History of Tonga",
+    "e:Polynesians"
+   ],
+   "k": [
+    [
+     "Fidji (repère : Levuka)",
+     "Première installation à 1500–1000 av. J.-C. selon une synthèse ; Moturiki vers 600 av. J.-C., peut-être 900 av. J.-C."
+    ],
+    [
+     "Tonga (repère : Nukuʻalofa)",
+     "Lapita vers 900 av. J.-C. (dates débattues) ; fondation des Tuʻi Tonga vers 950 apr. J.-C. selon la tradition orale."
+    ],
+    [
+     "Samoa (repère : Apia)",
+     "Mulifanua (Samoa) daté d'environ 1000–900 av. J.-C. ; le mound de Pulemelei (Savaiʻi) est bâti vers 1100–1400 apr. J.-C."
+    ],
+    [
+     "Flèches en pointillés",
+     "Liaisons supposées entre archipels ; sens schématique."
+    ]
+   ],
+   "ents": [
+    {
+     "raw": "Australie",
+     "nom": "Aborigènes",
+     "desc": "",
+     "ppl": false,
+     "hl": false,
+     "col": "#b78a5b",
+     "a": 7635781
+    },
+    {
+     "raw": "Nouvelle-Guinée",
+     "nom": "Nouvelle-Guinée",
+     "desc": "",
+     "ppl": false,
+     "hl": false,
+     "col": "#6c8f88",
+     "a": 831428
+    },
+    {
+     "raw": "Îles Salomon",
+     "nom": "Mélanésie insulaire",
+     "desc": "",
+     "ppl": false,
+     "hl": false,
+     "col": "#b36a6a",
+     "a": 70000
+    },
+    {
+     "raw": "Vanuatu",
+     "nom": "Mélanésie insulaire",
+     "desc": "",
+     "ppl": false,
+     "hl": false,
+     "col": "#86705a",
+     "a": 70000
+    },
+    {
+     "raw": "Nouvelle-Calédonie",
+     "nom": "Nouvelle-Calédonie",
+     "desc": "",
+     "ppl": false,
+     "hl": false,
+     "col": "#a86e55",
+     "a": 70000
+    },
+    {
+     "raw": "Fidji",
+     "nom": "Fidji",
+     "desc": "",
+     "ppl": false,
+     "hl": false,
+     "col": "#7e9472",
+     "a": 70000
+    },
+    {
+     "raw": "Tonga",
+     "nom": "Tonga",
+     "desc": "",
+     "ppl": false,
+     "hl": false,
+     "col": "#ad7d4c",
+     "a": 70000
+    },
+    {
+     "raw": "Samoa occidentales",
+     "nom": "Samoa",
+     "desc": "",
+     "ppl": false,
+     "hl": false,
+     "col": "#a86e55",
+     "a": 70000
+    },
+    {
+     "raw": "Samoa orientales",
+     "nom": "Samoa",
+     "desc": "",
+     "ppl": false,
+     "hl": false,
+     "col": "#b36a6a",
+     "a": 70000
+    },
+    {
+     "raw": "Palaos",
+     "nom": "Palaos",
+     "desc": "",
+     "ppl": false,
+     "hl": false,
+     "col": "#8a7aa0",
+     "a": 70000
+    },
+    {
+     "raw": "Guam",
+     "nom": "Mariannes",
+     "desc": "",
+     "ppl": false,
+     "hl": false,
+     "col": "#6b889a",
+     "a": 70000
+    },
+    {
+     "raw": "Mariannes du Nord",
+     "nom": "Mariannes",
+     "desc": "",
+     "ppl": false,
+     "hl": false,
+     "col": "#8a7aa0",
+     "a": 70000
+    },
+    {
+     "raw": "Yap",
+     "nom": "Yap",
+     "desc": "",
+     "ppl": false,
+     "hl": false,
+     "col": "#5d7d8c",
+     "a": 70000
+    },
+    {
+     "raw": "Bougainville",
+     "nom": "Mélanésie insulaire",
+     "desc": "",
+     "ppl": false,
+     "hl": false,
+     "col": "#ab8778",
+     "a": 70000
+    },
+    {
+     "raw": "Archipel Bismarck",
+     "nom": "Mélanésie insulaire",
+     "desc": "",
+     "ppl": false,
+     "hl": false,
+     "col": "#8a7aa0",
+     "a": 70000
+    },
+    {
+     "raw": "Tasmanie",
+     "nom": "Palawa (Tasmanie)",
+     "desc": "",
+     "ppl": false,
+     "hl": false,
+     "col": "#6c8f88",
+     "a": 70000
+    },
+    {
+     "raw": "Détroit de Torres",
+     "nom": "Détroit de Torres",
+     "desc": "",
+     "ppl": false,
+     "hl": false,
+     "col": "#ab8778",
+     "a": 70000
+    }
+   ]
+  },
+  {
+   "d": "Ier millénaire apr. J.-C. – an 1000",
+   "t": "Micronésie : période latte, Carolines et premiers centres monumentaux",
+   "x": "Au cours du Ier millénaire apr. J.-C., des migrants des Carolines apportent aux Mariannes poterie, langues et arbre à pain. La période latte (vers 900–1700 apr. J.-C.) voit apparaître de grands piliers de pierre calcaire (latte) qui portent des édifices en bois, et la riziculture, rare dans le Pacifique avant le contact ; les causes de ces changements restent « peu claires » (une troisième vague venue des Philippines ou de l'est de l'Indonésie est proposée). Plus à l'est, à Pohnpei, des traces d'activité à Nan Madol sont datées d'environ 80–200 apr. J.-C. ; la construction des îlots artificiels commence au VIIIe ou IXe siècle, les mégalithes vers 1180–1200 : le site, capitale des Saudeleur, sert jusque vers 1628 selon les archéologues, la légende situant leur chute au XVIe siècle. Ces développements se prolongent après l'an 1000 (voir la carte principale).",
+   "snap": "1000",
+   "blank": true,
+   "ar": [
+    [
+     "hyp",
+     [
+      [
+       151.735,
+       7.415
+      ],
+      [
+       148,
+       11
+      ],
+      [
+       144.75,
+       13.48
+      ]
+     ]
+    ]
+   ],
+   "pins": [
+    [
+     "Carolines (repère : Chuuk)",
+     151.735,
+     7.415
+    ],
+    [
+     "Mariannes (repère : Hagåtña)",
+     144.75,
+     13.47917
+    ],
+    [
+     "Nan Madol",
+     158.33222,
+     6.84194
+    ],
+    [
+     "Pohnpei",
+     158.225,
+     6.9
+    ]
+   ],
+   "hl": [],
+   "src": [
+    "e:History of the Mariana Islands",
+    "e:Nan Madol",
+    "e:Chuuk Lagoon"
+   ],
+   "k": [
+    [
+     "Carolines (repère : Chuuk)",
+     "Origine, au Ier millénaire apr. J.-C., de migrants qui apportent aux Mariannes poterie, langues et arbre à pain. Le repère est le lagon de Chuuk."
+    ],
+    [
+     "Mariannes (repère : Hagåtña)",
+     "Période latte vers 900–1700 apr. J.-C. : piliers de pierre et riziculture."
+    ],
+    [
+     "Nan Madol",
+     "Îlots artificiels de Temwen (Pohnpei) : palais, temples et tombes construits entre 1200 et 1500 apr. J.-C., centre cérémonial de la dynastie saudeleur, jusque vers 1628 selon la tradition."
+    ],
+    [
+     "Flèche en pointillés",
+     "Migration supposée des Carolines vers les Mariannes."
+    ]
+   ],
+   "ents": [
+    {
+     "raw": "Australie",
+     "nom": "Aborigènes",
+     "desc": "",
+     "ppl": false,
+     "hl": false,
+     "col": "#b78a5b",
+     "a": 7635781
+    },
+    {
+     "raw": "Nouvelle-Guinée",
+     "nom": "Nouvelle-Guinée",
+     "desc": "",
+     "ppl": false,
+     "hl": false,
+     "col": "#6c8f88",
+     "a": 831428
+    },
+    {
+     "raw": "Îles Salomon",
+     "nom": "Mélanésie insulaire",
+     "desc": "",
+     "ppl": false,
+     "hl": false,
+     "col": "#b36a6a",
+     "a": 70000
+    },
+    {
+     "raw": "Vanuatu",
+     "nom": "Mélanésie insulaire",
+     "desc": "",
+     "ppl": false,
+     "hl": false,
+     "col": "#86705a",
+     "a": 70000
+    },
+    {
+     "raw": "Nouvelle-Calédonie",
+     "nom": "Kanak",
+     "desc": "",
+     "ppl": false,
+     "hl": false,
+     "col": "#a86e55",
+     "a": 70000
+    },
+    {
+     "raw": "Fidji",
+     "nom": "Chefferies fidjiennes",
+     "desc": "",
+     "ppl": false,
+     "hl": false,
+     "col": "#7e9472",
+     "a": 70000
+    },
+    {
+     "raw": "Tonga",
+     "nom": "Tuʻi Tonga",
+     "desc": "",
+     "ppl": false,
+     "hl": false,
+     "col": "#ad7d4c",
+     "a": 70000
+    },
+    {
+     "raw": "Samoa occidentales",
+     "nom": "Chefferies samoanes",
+     "desc": "",
+     "ppl": false,
+     "hl": false,
+     "col": "#a86e55",
+     "a": 70000
+    },
+    {
+     "raw": "Samoa orientales",
+     "nom": "Chefferies samoanes",
+     "desc": "",
+     "ppl": false,
+     "hl": false,
+     "col": "#b36a6a",
+     "a": 70000
+    },
+    {
+     "raw": "Wallis-et-Futuna",
+     "nom": "Uvea et Futuna",
+     "desc": "",
+     "ppl": false,
+     "hl": false,
+     "col": "#6b889a",
+     "a": 70000
+    },
+    {
+     "raw": "Tuvalu",
+     "nom": "Tuvalu",
+     "desc": "",
+     "ppl": false,
+     "hl": false,
+     "col": "#9a8768",
+     "a": 70000
+    },
+    {
+     "raw": "Nauru",
+     "nom": "Nauru",
+     "desc": "",
+     "ppl": false,
+     "hl": false,
+     "col": "#8f9e5b",
+     "a": 70000
+    },
+    {
+     "raw": "Îles Marshall",
+     "nom": "Îles Marshall",
+     "desc": "",
+     "ppl": false,
+     "hl": false,
+     "col": "#5f8064",
+     "a": 70000
+    },
+    {
+     "raw": "Palaos",
+     "nom": "Palaos",
+     "desc": "",
+     "ppl": false,
+     "hl": false,
+     "col": "#8a7aa0",
+     "a": 70000
+    },
+    {
+     "raw": "Guam",
+     "nom": "Chamorros",
+     "desc": "",
+     "ppl": false,
+     "hl": false,
+     "col": "#6b889a",
+     "a": 70000
+    },
+    {
+     "raw": "Mariannes du Nord",
+     "nom": "Chamorros",
+     "desc": "",
+     "ppl": false,
+     "hl": false,
+     "col": "#8a7aa0",
+     "a": 70000
+    },
+    {
+     "raw": "Îles Cook",
+     "nom": "Îles Cook",
+     "desc": "",
+     "ppl": false,
+     "hl": false,
+     "col": "#6b889a",
+     "a": 70000
+    },
+    {
+     "raw": "Niue",
+     "nom": "Niue",
+     "desc": "",
+     "ppl": false,
+     "hl": false,
+     "col": "#9a8768",
+     "a": 70000
+    },
+    {
+     "raw": "Pitcairn",
+     "nom": "Pitcairn",
+     "desc": "",
+     "ppl": false,
+     "hl": false,
+     "col": "#b78a5b",
+     "a": 70000
+    },
+    {
+     "raw": "Norfolk",
+     "nom": "Norfolk",
+     "desc": "",
+     "ppl": false,
+     "hl": false,
+     "col": "#a86e55",
+     "a": 70000
+    },
+    {
+     "raw": "Phoenix et Line",
+     "nom": "Phoenix et Line",
+     "desc": "",
+     "ppl": false,
+     "hl": false,
+     "col": "#7e9472",
+     "a": 70000
+    },
+    {
+     "raw": "Kosrae",
+     "nom": "Kosrae",
+     "desc": "",
+     "ppl": false,
+     "hl": false,
+     "col": "#a59a58",
+     "a": 70000
+    },
+    {
+     "raw": "Pohnpei",
+     "nom": "Pohnpei (avant les Saudeleur)",
+     "desc": "",
+     "ppl": false,
+     "hl": false,
+     "col": "#ad7d4c",
+     "a": 70000
+    },
+    {
+     "raw": "Yap",
+     "nom": "Yap",
+     "desc": "",
+     "ppl": false,
+     "hl": false,
+     "col": "#5d7d8c",
+     "a": 70000
+    },
+    {
+     "raw": "Tuamotu-Gambier",
+     "nom": "Tuamotu-Gambier",
+     "desc": "",
+     "ppl": false,
+     "hl": false,
+     "col": "#9d6b45",
+     "a": 70000
+    },
+    {
+     "raw": "Société (Tahiti)",
+     "nom": "Société (Tahiti)",
+     "desc": "",
+     "ppl": false,
+     "hl": false,
+     "col": "#c3a067",
+     "a": 70000
+    },
+    {
+     "raw": "Marquises",
+     "nom": "Marquises",
+     "desc": "",
+     "ppl": false,
+     "hl": false,
+     "col": "#5f8064",
+     "a": 70000
+    },
+    {
+     "raw": "Hawaï",
+     "nom": "Hawaï (peuplement daté entre 940 et 1266 selon les études)",
+     "desc": "",
+     "ppl": false,
+     "hl": false,
+     "col": "#b78a5b",
+     "a": 70000
+    },
+    {
+     "raw": "Rapa Nui",
+     "nom": "Rapa Nui (date de peuplement très discutée)",
+     "desc": "",
+     "ppl": false,
+     "hl": false,
+     "col": "#5f8064",
+     "a": 70000
+    },
+    {
+     "raw": "Bougainville",
+     "nom": "Mélanésie insulaire",
+     "desc": "",
+     "ppl": false,
+     "hl": false,
+     "col": "#ab8778",
+     "a": 70000
+    },
+    {
+     "raw": "Archipel Bismarck",
+     "nom": "Mélanésie insulaire",
+     "desc": "",
+     "ppl": false,
+     "hl": false,
+     "col": "#8a7aa0",
+     "a": 70000
+    },
+    {
+     "raw": "Tasmanie",
+     "nom": "Palawa (Tasmanie)",
+     "desc": "",
+     "ppl": false,
+     "hl": false,
+     "col": "#6c8f88",
+     "a": 70000
+    },
+    {
+     "raw": "Détroit de Torres",
+     "nom": "Détroit de Torres",
+     "desc": "",
+     "ppl": false,
+     "hl": false,
+     "col": "#ab8778",
+     "a": 70000
+    }
+   ]
+  },
+  {
+   "d": "Vers 700 – 1200 apr. J.-C. (chronologie débattue)",
+   "t": "Le peuplement de la Polynésie orientale",
+   "x": "Les dates du peuplement de la Polynésie orientale sont disputées. Une chronologie plus ancienne fait reprendre la migration vers l'est vers 700 apr. J.-C. (îles Cook, Polynésie française dont les îles de la Société, Marquises), atteint Hawaï vers 900, Rapa Nui vers 1000 et la Nouvelle-Zélande vers 1200. Une étude au radiocarbone à haute précision (Wilmshurst et al., 2011) conclut à une colonisation récente et rapide (dates calibrées) : îles de la Société en 1025–1120 apr. J.-C., soit environ quatre siècles plus tard qu'on ne le supposait, puis une seule dispersion majeure vers la Nouvelle-Zélande, Hawaï et Rapa Nui en 1190–1290. Le marae de Taputapuātea (Raiatea), inscrit à l'UNESCO, témoigne de mille ans de civilisation māʻohi ; les marae de cette période datent surtout du XIVe au XVIIIe siècle. Les routes ci-contre sont supposées ; la suite de l'histoire se lit sur la carte principale, à partir de l'an 1000.",
+   "snap": "1000",
+   "blank": true,
+   "ar": [
+    [
+     "hyp",
+     [
+      [
+       -175.2,
+       -21.1
+      ],
+      [
+       -165,
+       -19
+      ],
+      [
+       -151.36,
+       -16.84
+      ]
+     ]
+    ],
+    [
+     "hyp",
+     [
+      [
+       -151.36,
+       -16.84
+      ],
+      [
+       -153.5,
+       -3
+      ],
+      [
+       -155.93,
+       19.48
+      ]
+     ]
+    ],
+    [
+     "hyp",
+     [
+      [
+       -151.36,
+       -16.84
+      ],
+      [
+       -130,
+       -22
+      ],
+      [
+       -109.4,
+       -27.13
+      ]
+     ]
+    ],
+    [
+     "hyp",
+     [
+      [
+       -151.36,
+       -16.84
+      ],
+      [
+       -176,
+       -30
+      ],
+      [
+       174.77,
+       -36.85
+      ]
+     ]
+    ]
+   ],
+   "pins": [
+    [
+     "Taputapuātea (Raiatea)",
+     -151.3592,
+     -16.8361
+    ],
+    [
+     "Hawaï (repère : Kealakekua)",
+     -155.927,
+     19.476
+    ],
+    [
+     "Rapa Nui (repère : Hanga Roa)",
+     -109.417,
+     -27.133
+    ],
+    [
+     "Nouvelle-Zélande (repère : Auckland)",
+     174.7653,
+     -36.8492
+    ]
+   ],
+   "hl": [],
+   "src": [
+    "e:Polynesians",
+    "e:Austronesian peoples",
+    [
+     "Université d'Hawaï — East Polynesia colonized faster and more recently than previously thought",
+     "https://www.hawaii.edu/news/article.php?aId=4097"
+    ],
+    "e:Polynesian navigation"
+   ],
+   "k": [
+    [
+     "Taputapuātea (Raiatea)",
+     "Marae de Raiatea, établi peut-être dès l'an 1000 environ ; inscrit à l'UNESCO en 2017."
+    ],
+    [
+     "Hawaï (repère : Kealakekua)",
+     "Atteinte vers 900 selon la chronologie traditionnelle, en 1190–1290 selon l'étude de 2011. Le repère est la baie de Kealakekua."
+    ],
+    [
+     "Rapa Nui (repère : Hanga Roa)",
+     "Atteinte vers 1000 selon la chronologie traditionnelle, en 1190–1290 selon l'étude de 2011 ; coordonnées de l'île."
+    ],
+    [
+     "Nouvelle-Zélande (repère : Auckland)",
+     "Atteinte vers 1200 selon la chronologie traditionnelle, en 1190–1290 selon l'étude de 2011. Le repère est Auckland."
+    ],
+    [
+     "Flèches en pointillés",
+     "Routes supposées d'après les reconstitutions publiées, tracées de manière schématique."
+    ]
+   ],
+   "ents": [
+    {
+     "raw": "Australie",
+     "nom": "Aborigènes",
+     "desc": "",
+     "ppl": false,
+     "hl": false,
+     "col": "#b78a5b",
+     "a": 7635781
+    },
+    {
+     "raw": "Nouvelle-Guinée",
+     "nom": "Nouvelle-Guinée",
+     "desc": "",
+     "ppl": false,
+     "hl": false,
+     "col": "#6c8f88",
+     "a": 831428
+    },
+    {
+     "raw": "Îles Salomon",
+     "nom": "Mélanésie insulaire",
+     "desc": "",
+     "ppl": false,
+     "hl": false,
+     "col": "#b36a6a",
+     "a": 70000
+    },
+    {
+     "raw": "Vanuatu",
+     "nom": "Mélanésie insulaire",
+     "desc": "",
+     "ppl": false,
+     "hl": false,
+     "col": "#86705a",
+     "a": 70000
+    },
+    {
+     "raw": "Nouvelle-Calédonie",
+     "nom": "Kanak",
+     "desc": "",
+     "ppl": false,
+     "hl": false,
+     "col": "#a86e55",
+     "a": 70000
+    },
+    {
+     "raw": "Fidji",
+     "nom": "Chefferies fidjiennes",
+     "desc": "",
+     "ppl": false,
+     "hl": false,
+     "col": "#7e9472",
+     "a": 70000
+    },
+    {
+     "raw": "Tonga",
+     "nom": "Tuʻi Tonga",
+     "desc": "",
+     "ppl": false,
+     "hl": false,
+     "col": "#ad7d4c",
+     "a": 70000
+    },
+    {
+     "raw": "Samoa occidentales",
+     "nom": "Chefferies samoanes",
+     "desc": "",
+     "ppl": false,
+     "hl": false,
+     "col": "#a86e55",
+     "a": 70000
+    },
+    {
+     "raw": "Samoa orientales",
+     "nom": "Chefferies samoanes",
+     "desc": "",
+     "ppl": false,
+     "hl": false,
+     "col": "#b36a6a",
+     "a": 70000
+    },
+    {
+     "raw": "Wallis-et-Futuna",
+     "nom": "Uvea et Futuna",
+     "desc": "",
+     "ppl": false,
+     "hl": false,
+     "col": "#6b889a",
+     "a": 70000
+    },
+    {
+     "raw": "Tuvalu",
+     "nom": "Tuvalu",
+     "desc": "",
+     "ppl": false,
+     "hl": false,
+     "col": "#9a8768",
+     "a": 70000
+    },
+    {
+     "raw": "Nauru",
+     "nom": "Nauru",
+     "desc": "",
+     "ppl": false,
+     "hl": false,
+     "col": "#8f9e5b",
+     "a": 70000
+    },
+    {
+     "raw": "Îles Marshall",
+     "nom": "Îles Marshall",
+     "desc": "",
+     "ppl": false,
+     "hl": false,
+     "col": "#5f8064",
+     "a": 70000
+    },
+    {
+     "raw": "Palaos",
+     "nom": "Palaos",
+     "desc": "",
+     "ppl": false,
+     "hl": false,
+     "col": "#8a7aa0",
+     "a": 70000
+    },
+    {
+     "raw": "Guam",
+     "nom": "Chamorros",
+     "desc": "",
+     "ppl": false,
+     "hl": false,
+     "col": "#6b889a",
+     "a": 70000
+    },
+    {
+     "raw": "Mariannes du Nord",
+     "nom": "Chamorros",
+     "desc": "",
+     "ppl": false,
+     "hl": false,
+     "col": "#8a7aa0",
+     "a": 70000
+    },
+    {
+     "raw": "Îles Cook",
+     "nom": "Îles Cook",
+     "desc": "",
+     "ppl": false,
+     "hl": false,
+     "col": "#6b889a",
+     "a": 70000
+    },
+    {
+     "raw": "Niue",
+     "nom": "Niue",
+     "desc": "",
+     "ppl": false,
+     "hl": false,
+     "col": "#9a8768",
+     "a": 70000
+    },
+    {
+     "raw": "Pitcairn",
+     "nom": "Pitcairn",
+     "desc": "",
+     "ppl": false,
+     "hl": false,
+     "col": "#b78a5b",
+     "a": 70000
+    },
+    {
+     "raw": "Norfolk",
+     "nom": "Norfolk",
+     "desc": "",
+     "ppl": false,
+     "hl": false,
+     "col": "#a86e55",
+     "a": 70000
+    },
+    {
+     "raw": "Phoenix et Line",
+     "nom": "Phoenix et Line",
+     "desc": "",
+     "ppl": false,
+     "hl": false,
+     "col": "#7e9472",
+     "a": 70000
+    },
+    {
+     "raw": "Kosrae",
+     "nom": "Kosrae",
+     "desc": "",
+     "ppl": false,
+     "hl": false,
+     "col": "#a59a58",
+     "a": 70000
+    },
+    {
+     "raw": "Pohnpei",
+     "nom": "Pohnpei (avant les Saudeleur)",
+     "desc": "",
+     "ppl": false,
+     "hl": false,
+     "col": "#ad7d4c",
+     "a": 70000
+    },
+    {
+     "raw": "Yap",
+     "nom": "Yap",
+     "desc": "",
+     "ppl": false,
+     "hl": false,
+     "col": "#5d7d8c",
+     "a": 70000
+    },
+    {
+     "raw": "Tuamotu-Gambier",
+     "nom": "Tuamotu-Gambier",
+     "desc": "",
+     "ppl": false,
+     "hl": false,
+     "col": "#9d6b45",
+     "a": 70000
+    },
+    {
+     "raw": "Société (Tahiti)",
+     "nom": "Société (Tahiti)",
+     "desc": "",
+     "ppl": false,
+     "hl": false,
+     "col": "#c3a067",
+     "a": 70000
+    },
+    {
+     "raw": "Marquises",
+     "nom": "Marquises",
+     "desc": "",
+     "ppl": false,
+     "hl": false,
+     "col": "#5f8064",
+     "a": 70000
+    },
+    {
+     "raw": "Nouvelle-Zélande (île du Sud)",
+     "nom": "Nouvelle-Zélande (île du Sud)",
+     "desc": "",
+     "ppl": false,
+     "hl": false,
+     "col": "#ab8778",
+     "a": 153061
+    },
+    {
+     "raw": "Chatham",
+     "nom": "Chatham",
+     "desc": "",
+     "ppl": false,
+     "hl": false,
+     "col": "#6c8f88",
+     "a": 70000
+    },
+    {
+     "raw": "Nouvelle-Zélande (île du Nord)",
+     "nom": "Nouvelle-Zélande (île du Nord)",
+     "desc": "",
+     "ppl": false,
+     "hl": false,
+     "col": "#b78a5b",
+     "a": 114641
+    },
+    {
+     "raw": "Hawaï",
+     "nom": "Hawaï (peuplement daté entre 940 et 1266 selon les études)",
+     "desc": "",
+     "ppl": false,
+     "hl": false,
+     "col": "#b78a5b",
+     "a": 70000
+    },
+    {
+     "raw": "Rapa Nui",
+     "nom": "Rapa Nui (date de peuplement très discutée)",
+     "desc": "",
+     "ppl": false,
+     "hl": false,
+     "col": "#5f8064",
+     "a": 70000
+    },
+    {
+     "raw": "Bougainville",
+     "nom": "Mélanésie insulaire",
+     "desc": "",
+     "ppl": false,
+     "hl": false,
+     "col": "#ab8778",
+     "a": 70000
+    },
+    {
+     "raw": "Archipel Bismarck",
+     "nom": "Mélanésie insulaire",
+     "desc": "",
+     "ppl": false,
+     "hl": false,
+     "col": "#8a7aa0",
+     "a": 70000
+    },
+    {
+     "raw": "Tasmanie",
+     "nom": "Palawa (Tasmanie)",
+     "desc": "",
+     "ppl": false,
+     "hl": false,
+     "col": "#6c8f88",
+     "a": 70000
+    },
+    {
+     "raw": "Détroit de Torres",
+     "nom": "Détroit de Torres",
+     "desc": "",
+     "ppl": false,
+     "hl": false,
+     "col": "#ab8778",
+     "a": 70000
+    }
+   ]
+  }
+ ],
+ "arrow": {
+  "mig": [
+   "Migration, peuplement",
+   "#2c7a4b",
+   ""
+  ],
+  "hyp": [
+   "Route supposée ou discutée",
+   "#2c7a4b",
+   "5 4"
+  ],
+  "trade": [
+   "Échanges",
+   "#a77b12",
+   "5 4"
+  ]
+ },
+ "notes": [
+  [
+   [
+    "Madjedbebe",
+    "Abri sous roche de la Terre d'Arnhem (12°30′ S, 132°53′ E) : occupation estimée à environ 65 000 ans (2017), datation contestée ; au moins 48 000 ans, minimum largement admis."
+   ],
+   [
+    "Flèches vertes en pointillés",
+    "Deux routes supposées vers le Sahul, l'une par Timor, l'autre par Sulawesi et la Nouvelle-Guinée ; tracées de manière schématique, la route réelle est débattue."
+   ]
+  ],
+  [
+   [
+    "Tasmanie (repère : Hobart)",
+    "Occupée il y a environ 40 000 ans ; isolée par la montée des mers il y a environ 14 000 à 12 000 ans. Le repère moderne est la ville de Hobart."
+   ],
+   [
+    "Détroit de Torres (repère : île Thursday)",
+    "Isthme inondé il y a environ 8 000 ans ; des milliers d'îles se forment entre 8 000 et 6 000 ans. Le repère est l'île Thursday."
+   ],
+   [
+    "Flèche verte",
+    "Passage schématique du continent vers la Tasmanie à l'époque du pont terrestre."
+   ]
+  ],
+  [
+   [
+    "Kuk (marais)",
+    "Site des hautes terres (5°46′57″ S, 144°19′48″ E) : fossés de drainage d'environ 9 000 ans, banane et canne à sucre estimées à 6 900–6 400 ans, UNESCO 2008."
+   ]
+  ],
+  [
+   [
+    "Mariannes (repère : Hagåtña)",
+    "Colonisées vers 1500 av. J.-C. ou avant, premières îles de l'Océanie lointaine. Le repère est Hagåtña (Guam)."
+   ],
+   [
+    "Palaos (repère : Koror)",
+    "Peuplées vers 1000 av. J.-C. par un voyage distinct selon la synthèse sur les Austronésiens."
+   ],
+   [
+    "Yap",
+    "Peuplée vers 1000 av. J.-C. comme Palaos ; coordonnées de l'île."
+   ],
+   [
+    "Flèches en pointillés",
+    "Routes supposées depuis les Philippines ; origine des colons débattue (Philippines directement ou autres voies)."
+   ]
+  ],
+  [
+   [
+    "Bismarck (repère : Rabaul)",
+    "Archipel où la poterie lapita classique est la plus ancienne connue (vers 1600–1200 av. J.-C.). Le repère est Rabaul."
+   ],
+   [
+    "Salomon (repère : Honiara)",
+    "Atteintes vers 1200 av. J.-C. ; le site de Nenumbo (îles Reef) marque l'expansion vers les Salomon. Le repère est Honiara."
+   ],
+   [
+    "Vanuatu (repère : Port-Vila)",
+    "Cimetière lapita de Teouma, vers 1000 av. J.-C. : 25 tombes, 36 squelettes sans tête. Le repère est Port-Vila."
+   ],
+   [
+    "Fidji (repère : Levuka)",
+    "Poterie de style lapita dès 1000 av. J.-C. environ ; squelette de Mana vers 800 av. J.-C. Le repère est Levuka."
+   ],
+   [
+    "Flèches vertes",
+    "Progression d'ouest en est de la culture lapita, tracée de manière schématique."
+   ]
+  ],
+  [
+   [
+    "Fidji (repère : Levuka)",
+    "Première installation à 1500–1000 av. J.-C. selon une synthèse ; Moturiki vers 600 av. J.-C., peut-être 900 av. J.-C."
+   ],
+   [
+    "Tonga (repère : Nukuʻalofa)",
+    "Lapita vers 900 av. J.-C. (dates débattues) ; fondation des Tuʻi Tonga vers 950 apr. J.-C. selon la tradition orale."
+   ],
+   [
+    "Samoa (repère : Apia)",
+    "Mulifanua (Samoa) daté d'environ 1000–900 av. J.-C. ; le mound de Pulemelei (Savaiʻi) est bâti vers 1100–1400 apr. J.-C."
+   ],
+   [
+    "Flèches en pointillés",
+    "Liaisons supposées entre archipels ; sens schématique."
+   ]
+  ],
+  [
+   [
+    "Carolines (repère : Chuuk)",
+    "Origine, au Ier millénaire apr. J.-C., de migrants qui apportent aux Mariannes poterie, langues et arbre à pain. Le repère est le lagon de Chuuk."
+   ],
+   [
+    "Mariannes (repère : Hagåtña)",
+    "Période latte vers 900–1700 apr. J.-C. : piliers de pierre et riziculture."
+   ],
+   [
+    "Nan Madol",
+    "Îlots artificiels de Temwen (Pohnpei) : palais, temples et tombes construits entre 1200 et 1500 apr. J.-C., centre cérémonial de la dynastie saudeleur, jusque vers 1628 selon la tradition."
+   ],
+   [
+    "Flèche en pointillés",
+    "Migration supposée des Carolines vers les Mariannes."
+   ]
+  ],
+  [
+   [
+    "Taputapuātea (Raiatea)",
+    "Marae de Raiatea, établi peut-être dès l'an 1000 environ ; inscrit à l'UNESCO en 2017."
+   ],
+   [
+    "Hawaï (repère : Kealakekua)",
+    "Atteinte vers 900 selon la chronologie traditionnelle, en 1190–1290 selon l'étude de 2011. Le repère est la baie de Kealakekua."
+   ],
+   [
+    "Rapa Nui (repère : Hanga Roa)",
+    "Atteinte vers 1000 selon la chronologie traditionnelle, en 1190–1290 selon l'étude de 2011 ; coordonnées de l'île."
+   ],
+   [
+    "Nouvelle-Zélande (repère : Auckland)",
+    "Atteinte vers 1200 selon la chronologie traditionnelle, en 1190–1290 selon l'étude de 2011. Le repère est Auckland."
+   ],
+   [
+    "Flèches en pointillés",
+    "Routes supposées d'après les reconstitutions publiées, tracées de manière schématique."
+   ]
+  ]
+ ],
+ "proj": {
+  "s": 488.92398517830253,
+  "t": [
+   539.0666666666668,
+   298.7328078040191
+  ],
+  "m": 1,
+  "lon0": 170,
+  "rot": [
+   0,
+   0
+  ]
+ }
+}

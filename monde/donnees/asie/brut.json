@@ -1,0 +1,7128 @@
+{
+ "scenes": [
+  {
+   "d": "Avant notre ère",
+   "t": "Prologue : les grandes civilisations",
+   "x": "La civilisation de l'Indus (phase mature vers 2600–1900 av. J.-C., ou vers 2500–1700 selon les auteurs) et les premières dynasties chinoises (Shang, vers 1600–1046 av. J.-C.) fondent des traditions urbaines et, pour la Chine, écrites : l'écriture de l'Indus reste indéchiffrée. L'Empire perse achéménide (550–330 av. J.-C.) unit l'Asie occidentale jusqu'à l'Indus, avant la conquête d'Alexandre (334–323 av. J.-C.). En Inde, l'empire maurya d'Ashoka (vers 268–232 av. J.-C.) diffuse le bouddhisme ; en Chine, le premier empereur Qin unifie le pays en 221 av. J.-C.",
+   "snap": "1",
+   "blank": false,
+   "ar": [
+    [
+     "conq",
+     [
+      [
+       26,
+       40
+      ],
+      [
+       30,
+       40.5
+      ],
+      [
+       36,
+       37
+      ],
+      [
+       44,
+       33
+      ],
+      [
+       52,
+       30
+      ],
+      [
+       60,
+       34
+      ],
+      [
+       69,
+       34.5
+      ],
+      [
+       73,
+       32
+      ]
+     ]
+    ]
+   ],
+   "pins": [
+    [
+     "Mohenjo-daro",
+     68.14,
+     27.33
+    ],
+    [
+     "Anyang",
+     114.35,
+     36.1
+    ],
+    [
+     "Persépolis",
+     52.89,
+     29.93
+    ],
+    [
+     "Pataliputra",
+     85.14,
+     25.6
+    ]
+   ],
+   "hl": [
+    "Han",
+    "Parthian Empire"
+   ],
+   "src": [
+    "w:Civilisation de la vallée de l'Indus",
+    "w:Dynastie Shang",
+    "w:Empire achéménide",
+    "w:Empire maurya",
+    "w:Dynastie Qin"
+   ],
+   "k": [
+    [
+     "Mohenjo-daro",
+     "Grande ville de la civilisation de l'Indus (vers 2600–1900 av. J.-C.) : rues en damier, égouts, sceaux à écriture encore non déchiffrée."
+    ],
+    [
+     "Anyang",
+     "Dernière capitale des Shang (vers 1300–1046 av. J.-C.) : les inscriptions sur os et carapaces y forment le plus ancien corpus d'écriture chinoise attesté à ce jour."
+    ],
+    [
+     "Persépolis",
+     "Capitale cérémonielle des Achéménides (fondée vers 518 av. J.-C.), en grande partie détruite par un incendie après sa prise par Alexandre en 330 av. J.-C."
+    ],
+    [
+     "Pataliputra",
+     "Capitale de l'empire maurya ; Ashoka y règne et fait graver ses édits bouddhiques sur rochers et colonnes dans toute l'Inde."
+    ],
+    [
+     "Flèche violette",
+     "Conquête d'Alexandre le Grand (334–323 av. J.-C.), de la Macédoine jusqu'à l'Indus ; ses successeurs séleucides puis gréco-bactriens diffusent l'hellénisme en Asie."
+    ]
+   ],
+   "ents": []
+  },
+  {
+   "d": "Vers l'an 1",
+   "t": "Han, Parthes et routes de la soie",
+   "x": "L'empire Han (206 av. J.-C. – 220 apr. J.-C.) repousse les nomades xiongnu et étend son contrôle jusqu'au bassin du Tarim après les missions de Zhang Qian (139–126 av. J.-C.). La soie chinoise traverse l'empire parthe vers le monde romain ; par la mer, la mousson porte navires et marchands entre la mer Rouge et l'Inde.",
+   "snap": "1",
+   "blank": false,
+   "ar": [
+    [
+     "trade",
+     [
+      [
+       108.9,
+       34.3
+      ],
+      [
+       103.8,
+       36
+      ],
+      [
+       94.7,
+       40.1
+      ],
+      [
+       82,
+       41.5
+      ],
+      [
+       75.98,
+       39.47
+      ],
+      [
+       69,
+       40
+      ],
+      [
+       66.96,
+       39.65
+      ],
+      [
+       61.8,
+       37.6
+      ],
+      [
+       52,
+       35.5
+      ],
+      [
+       44.4,
+       33.1
+      ],
+      [
+       36.3,
+       33.5
+      ]
+     ]
+    ],
+    [
+     "sea",
+     [
+      [
+       43,
+       12.5
+      ],
+      [
+       60,
+       15
+      ],
+      [
+       72,
+       13
+      ],
+      [
+       75.8,
+       11
+      ]
+     ]
+    ]
+   ],
+   "pins": [
+    [
+     "Chang'an",
+     108.94,
+     34.34
+    ],
+    [
+     "Ctésiphon",
+     44.58,
+     33.09
+    ],
+    [
+     "Taxila",
+     72.83,
+     33.75
+    ],
+    [
+     "Kachgar",
+     75.99,
+     39.47
+    ]
+   ],
+   "hl": [
+    "Han",
+    "Parthian Empire",
+    "Xiongnu"
+   ],
+   "src": [
+    "w:Dynastie Han",
+    "w:Route de la soie",
+    "w:Zhang Qian",
+    "w:Empire parthe"
+   ],
+   "k": [
+    [
+     "Empire Han",
+     "Capitale Chang'an ; près de 58 millions d'habitants au recensement de l'an 2, administration de fonctionnaires lettrés et monopole d'État du sel et du fer.",
+     "Han"
+    ],
+    [
+     "Xiongnu",
+     "Confédération nomade de Mongolie qui rançonne les Han ; divisée en 48 apr. J.-C., sa branche méridionale se soumet à la Chine.",
+     "Xiongnu"
+    ],
+    [
+     "Empire parthe",
+     "Dynastie arsacide (247 av. J.-C. – 224 apr. J.-C.), capitale Ctésiphon ; elle arrête Rome à Carrhes (53 av. J.-C.) et tire des revenus du transit de la soie.",
+     "Parthian Empire"
+    ],
+    [
+     "Royaumes saka et indo-parthes",
+     "Des peuples iraniens venus des steppes gouvernent l'Afghanistan et le nord-ouest de l'Inde ; Taxila en est la grande ville.",
+     "Saka Kingdom"
+    ],
+    [
+     "Empire romain",
+     "Il atteint la Syrie et l'Égypte ; ses marchands achètent soie, poivre et épices payés en or et en argent.",
+     "Roman Empire"
+    ],
+    [
+     "Arabie du Sud",
+     "Royaumes himyarite et du Hadramaout : l'encens et la myrrhe y sont récoltés et exportés par caravanes et par mer.",
+     "Himyarite Kingdom"
+    ],
+    [
+     "Kachgar et Taxila",
+     "Étapes caravanières : Kachgar, carrefour des routes au débouché du Tarim ; Taxila, ville de marchands."
+    ],
+    [
+     "Pointillés jaunes et bleus",
+     "Routes de la soie terrestres (oasis du Tarim, Iran) et route maritime de la mousson (mer Rouge – côte de Malabar)."
+    ],
+    [
+     "Corée et Japon",
+     "Koguryo et Silla apparaissent dans la péninsule ; l'archipel japonais est encore morcelé en chefferies (époque Yayoi).",
+     "Koguryo"
+    ]
+   ],
+   "ents": [
+    {
+     "raw": "Saka Kingdom",
+     "nom": "Royaumes saka (Indo-Scythes)",
+     "desc": "Royaumes des Saka (Scythes d'Asie) au nord-ouest de l'Inde.",
+     "ppl": false,
+     "hl": false,
+     "col": "#a59a58",
+     "a": 1200651
+    },
+    {
+     "raw": "Satavahanihara",
+     "nom": "Satavahana",
+     "desc": "Dynastie satavahana du Deccan (Ier s. av. – IIIe s. apr. J.-C.).",
+     "ppl": false,
+     "hl": false,
+     "col": "#6c8f88",
+     "a": 644898
+    },
+    {
+     "raw": "Hadramaut",
+     "nom": "Hadramaout",
+     "desc": "Royaume d'Arabie du Sud, producteur d'encens.",
+     "ppl": false,
+     "hl": false,
+     "col": "#a59a58",
+     "a": 114995
+    },
+    {
+     "raw": "Himyarite Kingdom",
+     "nom": "Royaume himyarite",
+     "desc": "Royaume du Yémen antique (vers 110 av. J.-C. – 575/578 apr. J.-C.).",
+     "ppl": false,
+     "hl": false,
+     "col": "#8f9e5b",
+     "a": 471249
+    },
+    {
+     "raw": "Armenia",
+     "nom": "Arménie",
+     "desc": "Royaume d'Arménie, entre Rome (puis Byzance) et la Perse ; chrétien depuis 301.",
+     "ppl": false,
+     "hl": false,
+     "col": "#a86e55",
+     "a": 200126
+    },
+    {
+     "raw": "Hindu kingdoms",
+     "nom": "Royaumes indiens",
+     "desc": "Royaumes hindous régionaux de l'Inde.",
+     "ppl": false,
+     "hl": false,
+     "col": "#c3a067",
+     "a": 964880
+    },
+    {
+     "raw": "Hainan",
+     "nom": "Hainan",
+     "desc": "",
+     "ppl": false,
+     "hl": false,
+     "col": "#ad7d4c",
+     "a": 28570
+    },
+    {
+     "raw": "Simhala",
+     "nom": "Anuradhapura",
+     "desc": "Royaume cinghalais d'Anuradhapura (Sri Lanka), foyer du bouddhisme theravada.",
+     "ppl": false,
+     "hl": false,
+     "col": "#9d6b45",
+     "a": 59317
+    },
+    {
+     "raw": "Suren Kingdom",
+     "nom": "Royaume indo-parthe",
+     "desc": "Royaume indo-parthe puis domaine kouchan, de l'Afghanistan au Pendjab.",
+     "ppl": false,
+     "hl": false,
+     "col": "#c3a067",
+     "a": 918777
+    },
+    {
+     "raw": "Kalinga",
+     "nom": "Kalinga",
+     "desc": "Royaume de la côte de l'Odisha.",
+     "ppl": false,
+     "hl": false,
+     "col": "#b36a6a",
+     "a": 313225
+    },
+    {
+     "raw": "Hindu kingdoms",
+     "nom": "Royaumes indiens",
+     "desc": "Royaumes hindous régionaux de l'Inde.",
+     "ppl": false,
+     "hl": false,
+     "col": "#c3a067",
+     "a": 205904
+    },
+    {
+     "raw": "Bosporian Kingdom",
+     "nom": "Bosporian Kingdom",
+     "desc": "",
+     "ppl": false,
+     "hl": false,
+     "col": "#c3a067",
+     "a": 6939
+    },
+    {
+     "raw": "Parthian Empire",
+     "nom": "Empire parthe",
+     "desc": "Empire iranien des Arsacides (247 av. J.-C. – 224 apr. J.-C.).",
+     "ppl": false,
+     "hl": true,
+     "col": "#c08d3c",
+     "a": 1916156
+    },
+    {
+     "raw": "Odrysian Kingdom",
+     "nom": "Odrysian Kingdom",
+     "desc": "",
+     "ppl": false,
+     "hl": false,
+     "col": "#c3a067",
+     "a": 22922
+    },
+    {
+     "raw": "Judea",
+     "nom": "Judée",
+     "desc": "Royaume client puis province de Rome.",
+     "ppl": false,
+     "hl": false,
+     "col": "#a86e55",
+     "a": 49003
+    },
+    {
+     "raw": "Roman Empire",
+     "nom": "Empire romain",
+     "desc": "Rome gouverne l'Anatolie, la Syrie et l'Égypte.",
+     "ppl": false,
+     "hl": false,
+     "col": "#b36a6a",
+     "a": 848553
+    },
+    {
+     "raw": "Xiongnu",
+     "nom": "Xiongnu",
+     "desc": "Confédération nomade de Mongolie, rivale des Han.",
+     "ppl": false,
+     "hl": true,
+     "col": "#c3a067",
+     "a": 3636390
+    },
+    {
+     "raw": "Ainu",
+     "nom": "Aïnous",
+     "desc": "Peuple de chasseurs-pêcheurs du nord du Japon, de Sakhaline et des Kouriles.",
+     "ppl": true,
+     "hl": false,
+     "col": "#ad7d4c",
+     "a": 135050
+    },
+    {
+     "raw": "Paleo-Siberian hunter-gatherers",
+     "nom": "Peuples paléo-sibériens",
+     "desc": "Chasseurs, pêcheurs et éleveurs de rennes de Sibérie orientale (Tchouktches, Koriaks, Ioukaguirs).",
+     "ppl": true,
+     "hl": false,
+     "col": "#c08d3c",
+     "a": 7215934
+    },
+    {
+     "raw": "Saami",
+     "nom": "Sames",
+     "desc": "Éleveurs de rennes et pêcheurs du nord de la Fennoscandie.",
+     "ppl": true,
+     "hl": false,
+     "col": "#ab8778",
+     "a": 156237
+    },
+    {
+     "raw": "Finno-Ugric taiga hunter-gatherers",
+     "nom": "Peuples ouraliens",
+     "desc": "Peuples ouraliens de la taïga (ancêtres des Khantys, Mansis, Samoyèdes).",
+     "ppl": true,
+     "hl": false,
+     "col": "#a59a58",
+     "a": 3228952
+    },
+    {
+     "raw": "Arctic marine mammal hunters",
+     "nom": "Chasseurs arctiques",
+     "desc": "Chasseurs de mammifères marins des côtes arctiques (cultures esquimaudes anciennes).",
+     "ppl": true,
+     "hl": false,
+     "col": "#7e9472",
+     "a": 828798
+    },
+    {
+     "raw": "Silla",
+     "nom": "Silla",
+     "desc": "Royaume coréen du sud-est, qui unifie la péninsule en 668–676.",
+     "ppl": false,
+     "hl": false,
+     "col": "#a86e55",
+     "a": 72108
+    },
+    {
+     "raw": "Mascat",
+     "nom": "Oman",
+     "desc": "Oman, province maritime (Mazun) sous influence perse puis imamat ibadite.",
+     "ppl": false,
+     "hl": false,
+     "col": "#c08d3c",
+     "a": 272893
+    },
+    {
+     "raw": "Sambian-Nothangian culture",
+     "nom": "Sambian-Nothangian culture",
+     "desc": "",
+     "ppl": false,
+     "hl": false,
+     "col": "#9a8768",
+     "a": 5273
+    },
+    {
+     "raw": "Eastern Masurian culture",
+     "nom": "Eastern Masurian culture",
+     "desc": "",
+     "ppl": false,
+     "hl": false,
+     "col": "#6c8f88",
+     "a": 6037
+    },
+    {
+     "raw": "Arakan",
+     "nom": "Arakan",
+     "desc": "Royaume côtier de l'ouest de la Birmanie.",
+     "ppl": false,
+     "hl": false,
+     "col": "#8a7aa0",
+     "a": 21855
+    },
+    {
+     "raw": "Nabatean Kingdom",
+     "nom": "Royaume nabatéen",
+     "desc": "Royaume caravanier de Pétra, annexé par Rome en 106.",
+     "ppl": false,
+     "hl": false,
+     "col": "#a59a58",
+     "a": 108316
+    },
+    {
+     "raw": "Han",
+     "nom": "Empire Han",
+     "desc": "Empire chinois des Han (206 av. J.-C. – 220 apr. J.-C.).",
+     "ppl": false,
+     "hl": true,
+     "col": "#a86e55",
+     "a": 4009595
+    },
+    {
+     "raw": "Koguryo",
+     "nom": "Koguryo",
+     "desc": "Royaume du nord de la Corée et de Mandchourie (Ier s. av. J.-C. – 668).",
+     "ppl": false,
+     "hl": false,
+     "col": "#6b889a",
+     "a": 171932
+    }
+   ]
+  },
+  {
+   "d": "Ier – IIIe siècles",
+   "t": "Les Kouchans et l'essor du bouddhisme",
+   "x": "De la Bactriane au Gange, l'empire kouchan (apogée sous Kanishka, IIe s.) protège le bouddhisme mahayana et l'art du Gandhara, où le Bouddha est représenté sous forme humaine. Moines et marchands portent le bouddhisme vers la Chine des Han par les oasis. Au sud, les Satavahana et les royaumes tamouls commercent avec Rome ; en Asie du Sud-Est, le Funan devient un port actif.",
+   "snap": "200",
+   "blank": false,
+   "ar": [
+    [
+     "relig",
+     [
+      [
+       71.6,
+       34
+      ],
+      [
+       69,
+       36
+      ],
+      [
+       67,
+       37.5
+      ],
+      [
+       75.98,
+       39.47
+      ],
+      [
+       89,
+       42.9
+      ],
+      [
+       94.7,
+       40.1
+      ],
+      [
+       108.9,
+       34.3
+      ],
+      [
+       112.4,
+       34.6
+      ]
+     ]
+    ]
+   ],
+   "pins": [
+    [
+     "Purushapura (Peshawar)",
+     71.58,
+     34.01
+    ],
+    [
+     "Mathura",
+     77.67,
+     27.49
+    ],
+    [
+     "Luoyang",
+     112.45,
+     34.62
+    ]
+   ],
+   "hl": [
+    "Suren Kingdom",
+    "Han"
+   ],
+   "src": [
+    "w:Empire kouchan",
+    "w:Art du Gandhara",
+    "w:Transmission du bouddhisme par la route de la soie"
+   ],
+   "k": [
+    [
+     "Empire kouchan",
+     "Issu des Yuezhi chassés de Chine ; sous Kanishka (IIe s.) il va de la mer d'Aral au moyen Gange, avec Purushapura (Peshawar) et Mathura pour capitales.",
+     "Suren Kingdom"
+    ],
+    [
+     "Purushapura et Mathura",
+     "Deux foyers de l'art bouddhique : au Gandhara des statues de style gréco-romain, à Mathura un style indien en grès rose."
+    ],
+    [
+     "Luoyang",
+     "Capitale des Han orientaux ; le temple du Cheval blanc y est traditionnellement l'un des premiers temples bouddhiques de Chine (Ier s.)."
+    ],
+    [
+     "Flèche rouge",
+     "Diffusion du bouddhisme du Gandhara vers la Chine par les oasis ; moines traducteurs comme An Shigao (IIe s.)."
+    ],
+    [
+     "Empire Han (fin)",
+     "Les Han orientaux s'affaiblissent : révolte des Turbans jaunes (184), puis disparition en 220.",
+     "Han"
+    ],
+    [
+     "Satavahana et Satrapes",
+     "Les Satavahana disputent le Deccan aux Satrapes occidentaux (saka) du Gujarat ; ports actifs avec Rome.",
+     "Satavahanihara"
+    ],
+    [
+     "Royaumes tamouls",
+     "Chola, Pandya et Chera du sud de l'Inde exportent poivre et perles ; la poésie du Sangam date de cette époque.",
+     "Chola"
+    ],
+    [
+     "Empire parthe (fin)",
+     "Affaibli par les guerres contre Rome et par des luttes internes, il est renversé par les Sassanides en 224.",
+     "Parthian Empire"
+    ]
+   ],
+   "ents": [
+    {
+     "raw": "Saka Kingdom",
+     "nom": "Satrapes occidentaux (Saka)",
+     "desc": "Royaumes des Saka (Scythes d'Asie) au nord-ouest de l'Inde.",
+     "ppl": false,
+     "hl": false,
+     "col": "#a59a58",
+     "a": 1200651
+    },
+    {
+     "raw": "Satavahanihara",
+     "nom": "Satavahana",
+     "desc": "Dynastie satavahana du Deccan (Ier s. av. – IIIe s. apr. J.-C.).",
+     "ppl": false,
+     "hl": false,
+     "col": "#6c8f88",
+     "a": 644898
+    },
+    {
+     "raw": "Hadramaut",
+     "nom": "Hadramaout",
+     "desc": "Royaume d'Arabie du Sud, producteur d'encens.",
+     "ppl": false,
+     "hl": false,
+     "col": "#a59a58",
+     "a": 115002
+    },
+    {
+     "raw": "Himyarite Kingdom",
+     "nom": "Royaume himyarite",
+     "desc": "Royaume du Yémen antique (vers 110 av. J.-C. – 575/578 apr. J.-C.).",
+     "ppl": false,
+     "hl": false,
+     "col": "#8f9e5b",
+     "a": 471249
+    },
+    {
+     "raw": "Han",
+     "nom": "Empire Han",
+     "desc": "Empire chinois des Han (206 av. J.-C. – 220 apr. J.-C.).",
+     "ppl": false,
+     "hl": true,
+     "col": "#a86e55",
+     "a": 4050782
+    },
+    {
+     "raw": "Magadha",
+     "nom": "Royaumes du Gange",
+     "desc": "Royaume de la plaine du Gange, berceau des empires maurya et gupta.",
+     "ppl": false,
+     "hl": false,
+     "col": "#ab8778",
+     "a": 964942
+    },
+    {
+     "raw": "Hainan",
+     "nom": "Hainan",
+     "desc": "",
+     "ppl": false,
+     "hl": false,
+     "col": "#ad7d4c",
+     "a": 28570
+    },
+    {
+     "raw": "Simhala",
+     "nom": "Anuradhapura",
+     "desc": "Royaume cinghalais d'Anuradhapura (Sri Lanka), foyer du bouddhisme theravada.",
+     "ppl": false,
+     "hl": false,
+     "col": "#9d6b45",
+     "a": 59317
+    },
+    {
+     "raw": "Suren Kingdom",
+     "nom": "Empire kouchan",
+     "desc": "Royaume indo-parthe puis domaine kouchan, de l'Afghanistan au Pendjab.",
+     "ppl": false,
+     "hl": true,
+     "col": "#c3a067",
+     "a": 918777
+    },
+    {
+     "raw": "Kalinga",
+     "nom": "Kalinga",
+     "desc": "Royaume de la côte de l'Odisha.",
+     "ppl": false,
+     "hl": false,
+     "col": "#b36a6a",
+     "a": 313225
+    },
+    {
+     "raw": "Chola",
+     "nom": "Chola",
+     "desc": "Royaume tamoul du delta de la Kaveri, puissance navale aux Xe–XIe s.",
+     "ppl": false,
+     "hl": false,
+     "col": "#b36a6a",
+     "a": 205904
+    },
+    {
+     "raw": "Parthian Empire",
+     "nom": "Empire parthe",
+     "desc": "Empire iranien des Arsacides (247 av. J.-C. – 224 apr. J.-C.).",
+     "ppl": false,
+     "hl": false,
+     "col": "#c08d3c",
+     "a": 1663001
+    },
+    {
+     "raw": "Roman Empire",
+     "nom": "Empire romain",
+     "desc": "Rome gouverne l'Anatolie, la Syrie et l'Égypte.",
+     "ppl": false,
+     "hl": false,
+     "col": "#b36a6a",
+     "a": 1312557
+    },
+    {
+     "raw": "Armenia",
+     "nom": "Arménie",
+     "desc": "Royaume d'Arménie, entre Rome (puis Byzance) et la Perse ; chrétien depuis 301.",
+     "ppl": false,
+     "hl": false,
+     "col": "#a86e55",
+     "a": 218999
+    },
+    {
+     "raw": "Southern Xiongnu",
+     "nom": "Xiongnu du Sud",
+     "desc": "Branche méridionale des Xiongnu, soumise aux Han en 50 et installée sur leur frontière nord.",
+     "ppl": false,
+     "hl": false,
+     "col": "#6c8f88",
+     "a": 185912
+    },
+    {
+     "raw": "Yueban",
+     "nom": "Yueban",
+     "desc": "Royaume des Xiongnu « faibles » au nord du Tian Shan (IIe–Ve s.).",
+     "ppl": false,
+     "hl": false,
+     "col": "#c3a067",
+     "a": 69536
+    },
+    {
+     "raw": "Ainu",
+     "nom": "Aïnous",
+     "desc": "Peuple de chasseurs-pêcheurs du nord du Japon, de Sakhaline et des Kouriles.",
+     "ppl": true,
+     "hl": false,
+     "col": "#ad7d4c",
+     "a": 135050
+    },
+    {
+     "raw": "Koguryo",
+     "nom": "Koguryo",
+     "desc": "Royaume du nord de la Corée et de Mandchourie (Ier s. av. J.-C. – 668).",
+     "ppl": false,
+     "hl": false,
+     "col": "#6b889a",
+     "a": 123791
+    },
+    {
+     "raw": "Silla",
+     "nom": "Silla",
+     "desc": "Royaume coréen du sud-est, qui unifie la péninsule en 668–676.",
+     "ppl": false,
+     "hl": false,
+     "col": "#a86e55",
+     "a": 35150
+    },
+    {
+     "raw": "Paekche",
+     "nom": "Baekje",
+     "desc": "",
+     "ppl": false,
+     "hl": false,
+     "col": "#a59a58",
+     "a": 37501
+    },
+    {
+     "raw": "Paleo-Siberian hunter-gatherers",
+     "nom": "Peuples paléo-sibériens",
+     "desc": "Chasseurs, pêcheurs et éleveurs de rennes de Sibérie orientale (Tchouktches, Koriaks, Ioukaguirs).",
+     "ppl": true,
+     "hl": false,
+     "col": "#c08d3c",
+     "a": 7264271
+    },
+    {
+     "raw": "Sámi",
+     "nom": "Sames",
+     "desc": "Éleveurs de rennes et pêcheurs du nord de la Fennoscandie.",
+     "ppl": true,
+     "hl": false,
+     "col": "#7e9472",
+     "a": 156280
+    },
+    {
+     "raw": "Finno-Ugric taiga hunter-gatherers",
+     "nom": "Peuples ouraliens",
+     "desc": "Peuples ouraliens de la taïga (ancêtres des Khantys, Mansis, Samoyèdes).",
+     "ppl": true,
+     "hl": false,
+     "col": "#a59a58",
+     "a": 3229086
+    },
+    {
+     "raw": "Arctic marine mammal hunters",
+     "nom": "Chasseurs arctiques",
+     "desc": "Chasseurs de mammifères marins des côtes arctiques (cultures esquimaudes anciennes).",
+     "ppl": true,
+     "hl": false,
+     "col": "#7e9472",
+     "a": 828848
+    }
+   ]
+  },
+  {
+   "d": "220 – 589",
+   "t": "Chine divisée, Sassanides et Gupta",
+   "x": "Après la chute des Han (220), la Chine se divise ; des peuples non han, pour la plupart venus des marges nord et ouest, fondent les Seize Royaumes au nord (à partir de 304), tandis que des dynasties chinoises règnent depuis Nankin. L'Iran sassanide (224–651) fait du zoroastrisme une religion d'État. En Inde, l'âge des Gupta (vers 320–550) voit l'essor des mathématiques (notation décimale), de la littérature sanskrite et des monastères bouddhistes comme Nalanda ; les invasions des Alchons l'ébranlent à la fin du Ve siècle.",
+   "snap": "400",
+   "blank": false,
+   "ar": [
+    [
+     "mig",
+     [
+      [
+       105,
+       45
+      ],
+      [
+       110,
+       41
+      ],
+      [
+       112,
+       37
+      ]
+     ]
+    ],
+    [
+     "conq",
+     [
+      [
+       75,
+       44
+      ],
+      [
+       70,
+       38
+      ],
+      [
+       68,
+       34
+      ],
+      [
+       73,
+       31
+      ]
+     ]
+    ]
+   ],
+   "pins": [
+    [
+     "Ctésiphon",
+     44.58,
+     33.09
+    ],
+    [
+     "Pataliputra",
+     85.14,
+     25.6
+    ],
+    [
+     "Jiankang (Nankin)",
+     118.8,
+     32.06
+    ],
+    [
+     "Luoyang",
+     112.45,
+     34.62
+    ],
+    [
+     "Nalanda",
+     85.44,
+     25.14
+    ],
+    [
+     "Ayodhya",
+     82.2044,
+     26.7992
+    ]
+   ],
+   "hl": [
+    "Gupta Empire",
+    "Persia",
+    "Jin",
+    "Sixteen Kingdoms"
+   ],
+   "src": [
+    "w:Période des Seize Royaumes",
+    "w:Empire sassanide",
+    "w:Empire gupta",
+    "w:Hephtalites"
+   ],
+   "k": [
+    [
+     "Seize Royaumes",
+     "Royaumes fondés au nord de la Chine par des peuples xiongnu, xianbei, di, qiang et jie (304–439), réunis ensuite par les Wei du Nord.",
+     "Sixteen Kingdoms"
+    ],
+    [
+     "Jin orientaux",
+     "Dynastie chinoise réfugiée au sud du Yangzi, capitale Jiankang (Nankin) ; le Sud se peuple et se développe.",
+     "Jin"
+    ],
+    [
+     "Empire sassanide",
+     "Capitale Ctésiphon ; le zoroastrisme est religion d'État, les guerres contre Rome puis Byzance durent quatre siècles.",
+     "Persia"
+    ],
+    [
+     "Empire gupta",
+     "Capitale Pataliputra (puis Ayodhya au Ve s.) ; Chandragupta II (vers 375–415) domine l'Inde du Nord ; la notation décimale positionnelle apparaît dans les mathématiques indiennes.",
+     "Gupta Empire"
+    ],
+    [
+     "Rouran",
+     "Khaganat des steppes mongoles (vers 330–555), rival des Wei du Nord, détruit par ses vassaux türk.",
+     "Ruanruan"
+    ],
+    [
+     "Kidarites et Kouchans tardifs",
+     "Héritiers des Kouchans en Bactriane, bientôt supplantés par les Huns hephtalites.",
+     "Suren Kingdom"
+    ],
+    [
+     "Flèches vertes et violettes",
+     "Mouvements des peuples des steppes vers la Chine du Nord, poussée des Huns hephtalites vers l'Iran et des Alchons vers l'Inde (Ve s.)."
+    ],
+    [
+     "Koguryo",
+     "Royaume du nord de la Corée et de la Mandchourie, à son apogée sous Gwanggaeto (391–412 ou 413).",
+     "Koguryo"
+    ]
+   ],
+   "ents": [
+    {
+     "raw": "Satavahanihara",
+     "nom": "Vakataka",
+     "desc": "Dynastie du Deccan (vers 250–510), qui succède aux Satavahana.",
+     "ppl": false,
+     "hl": false,
+     "col": "#6c8f88",
+     "a": 489423
+    },
+    {
+     "raw": "Hadramaut",
+     "nom": "Hadramaout",
+     "desc": "Royaume d'Arabie du Sud, producteur d'encens, annexé par Himyar vers 290.",
+     "ppl": false,
+     "hl": false,
+     "col": "#a59a58",
+     "a": 115002
+    },
+    {
+     "raw": "Himyarite Kingdom",
+     "nom": "Royaume himyarite",
+     "desc": "Royaume du Yémen antique (vers 110 av. J.-C. – 575/578 apr. J.-C.).",
+     "ppl": false,
+     "hl": false,
+     "col": "#8f9e5b",
+     "a": 471249
+    },
+    {
+     "raw": "Jin",
+     "nom": "Jin orientaux",
+     "desc": "Dynastie chinoise des Jin (265–420), repliée au sud du Yangzi après 317.",
+     "ppl": false,
+     "hl": true,
+     "col": "#b36a6a",
+     "a": 2828308
+    },
+    {
+     "raw": "Hainan",
+     "nom": "Hainan",
+     "desc": "",
+     "ppl": false,
+     "hl": false,
+     "col": "#ad7d4c",
+     "a": 28570
+    },
+    {
+     "raw": "Simhala",
+     "nom": "Anuradhapura",
+     "desc": "Royaume cinghalais d'Anuradhapura (Sri Lanka), foyer du bouddhisme theravada.",
+     "ppl": false,
+     "hl": false,
+     "col": "#9d6b45",
+     "a": 59317
+    },
+    {
+     "raw": "Hindu kingdoms",
+     "nom": "Royaumes indiens",
+     "desc": "Royaumes hindous régionaux de l'Inde.",
+     "ppl": false,
+     "hl": false,
+     "col": "#c3a067",
+     "a": 206062
+    },
+    {
+     "raw": "Persia",
+     "nom": "Empire sassanide",
+     "desc": "Empire perse sassanide (224–651).",
+     "ppl": false,
+     "hl": true,
+     "col": "#5d7d8c",
+     "a": 2269055
+    },
+    {
+     "raw": "Eastern Roman Empire",
+     "nom": "Empire romain d'Orient",
+     "desc": "Empire romain d'Orient, capitale Constantinople.",
+     "ppl": false,
+     "hl": false,
+     "col": "#9a8768",
+     "a": 802917
+    },
+    {
+     "raw": "Caucasian Alans",
+     "nom": "Alains",
+     "desc": "Peuple iranien du Caucase du Nord, ancêtre des Ossètes.",
+     "ppl": false,
+     "hl": false,
+     "col": "#ab8778",
+     "a": 268349
+    },
+    {
+     "raw": "Hunnic Empire",
+     "nom": "Huns",
+     "desc": "Confédération des Huns, des steppes pontiques à l'Europe centrale (Ve s.).",
+     "ppl": false,
+     "hl": false,
+     "col": "#9a8768",
+     "a": 444057
+    },
+    {
+     "raw": "Yueban",
+     "nom": "Yueban",
+     "desc": "Royaume des Xiongnu « faibles » au nord du Tian Shan (IIe–Ve s.).",
+     "ppl": false,
+     "hl": false,
+     "col": "#c3a067",
+     "a": 69536
+    },
+    {
+     "raw": "Northern Liang",
+     "nom": "Liang du Nord",
+     "desc": "L'un des Seize Royaumes, au Gansu (397–439).",
+     "ppl": false,
+     "hl": false,
+     "col": "#b36a6a",
+     "a": 161303
+    },
+    {
+     "raw": "Ainu",
+     "nom": "Aïnous",
+     "desc": "Peuple de chasseurs-pêcheurs du nord du Japon, de Sakhaline et des Kouriles.",
+     "ppl": true,
+     "hl": false,
+     "col": "#ad7d4c",
+     "a": 135050
+    },
+    {
+     "raw": "Koguryo",
+     "nom": "Koguryo",
+     "desc": "Royaume du nord de la Corée et de Mandchourie (Ier s. av. J.-C. – 668).",
+     "ppl": false,
+     "hl": false,
+     "col": "#6b889a",
+     "a": 123791
+    },
+    {
+     "raw": "Silla",
+     "nom": "Silla",
+     "desc": "Royaume coréen du sud-est, qui unifie la péninsule en 668–676.",
+     "ppl": false,
+     "hl": false,
+     "col": "#a86e55",
+     "a": 35150
+    },
+    {
+     "raw": "Paekche",
+     "nom": "Baekje",
+     "desc": "",
+     "ppl": false,
+     "hl": false,
+     "col": "#a59a58",
+     "a": 37501
+    },
+    {
+     "raw": "Sixteen Kingdoms",
+     "nom": "Seize Royaumes (Chine du Nord)",
+     "desc": "Royaumes fondés en Chine du Nord par des peuples non han (304–439).",
+     "ppl": false,
+     "hl": true,
+     "col": "#5d7d8c",
+     "a": 1061295
+    },
+    {
+     "raw": "Ruanruan",
+     "nom": "Rouran",
+     "desc": "Khaganat rouran des steppes mongoles (vers 330–555).",
+     "ppl": false,
+     "hl": false,
+     "col": "#7e9472",
+     "a": 2933616
+    },
+    {
+     "raw": "Paleo-Siberian hunter-gatherers",
+     "nom": "Peuples paléo-sibériens",
+     "desc": "Chasseurs, pêcheurs et éleveurs de rennes de Sibérie orientale (Tchouktches, Koriaks, Ioukaguirs).",
+     "ppl": true,
+     "hl": false,
+     "col": "#c08d3c",
+     "a": 7261493
+    },
+    {
+     "raw": "Saami",
+     "nom": "Sames",
+     "desc": "Éleveurs de rennes et pêcheurs du nord de la Fennoscandie.",
+     "ppl": true,
+     "hl": false,
+     "col": "#ab8778",
+     "a": 155807
+    },
+    {
+     "raw": "Finno-Ugric taiga hunter-gatherers",
+     "nom": "Peuples ouraliens",
+     "desc": "Peuples ouraliens de la taïga (ancêtres des Khantys, Mansis, Samoyèdes).",
+     "ppl": true,
+     "hl": false,
+     "col": "#a59a58",
+     "a": 3227686
+    },
+    {
+     "raw": "Arctic marine mammal hunters",
+     "nom": "Chasseurs arctiques",
+     "desc": "Chasseurs de mammifères marins des côtes arctiques (cultures esquimaudes anciennes).",
+     "ppl": true,
+     "hl": false,
+     "col": "#7e9472",
+     "a": 828281
+    },
+    {
+     "raw": "Gupta Empire",
+     "nom": "Empire gupta",
+     "desc": "Empire de l'Inde du Nord (vers 320–550), « âge classique » indien.",
+     "ppl": false,
+     "hl": true,
+     "col": "#8f9e5b",
+     "a": 2469355
+    },
+    {
+     "raw": "Suren Kingdom",
+     "nom": "Kidarites et Kouchans tardifs",
+     "desc": "Royaume indo-parthe puis domaine kouchan, de l'Afghanistan au Pendjab.",
+     "ppl": false,
+     "hl": false,
+     "col": "#c3a067",
+     "a": 1082847
+    }
+   ]
+  },
+  {
+   "d": "IVe – VIe siècles",
+   "t": "Le bouddhisme gagne la Corée et le Japon",
+   "x": "Le bouddhisme arrive au Koguryo (372), puis au Baekje et au Silla (religion d'État en 528) ; depuis le Baekje, il atteint le Japon du Yamato (538 ou 552 selon les traditions). L'écriture chinoise, le confucianisme et les techniques continentales l'accompagnent.",
+   "snap": "600",
+   "blank": false,
+   "ar": [
+    [
+     "relig",
+     [
+      [
+       112.4,
+       34.6
+      ],
+      [
+       118.8,
+       32.06
+      ],
+      [
+       126.9,
+       37
+      ],
+      [
+       127.1,
+       36.5
+      ],
+      [
+       130.5,
+       33.6
+      ],
+      [
+       135.8,
+       34.7
+      ]
+     ]
+    ]
+   ],
+   "pins": [
+    [
+     "Gyeongju",
+     129.21,
+     35.84
+    ],
+    [
+     "Asuka",
+     135.82,
+     34.47
+    ],
+    [
+     "Hōryū-ji",
+     135.7342,
+     34.6144
+    ],
+    [
+     "Sabi (Baekje)",
+     126.9125,
+     36.2819
+    ]
+   ],
+   "hl": [
+    "Koguryo",
+    "Silla",
+    "Yamato"
+   ],
+   "src": [
+    "w:Bouddhisme en Corée",
+    "w:Bouddhisme au Japon",
+    "w:Période Asuka"
+   ],
+   "k": [
+    [
+     "Koguryo",
+     "Premier royaume coréen à adopter le bouddhisme (372), venu de Chine du Nord.",
+     "Koguryo"
+    ],
+    [
+     "Silla",
+     "Royaume du sud-est, capitale Gyeongju ; il adopte le bouddhisme comme religion d'État en 528 et unifiera la péninsule (668–676).",
+     "Silla"
+    ],
+    [
+     "Baekje",
+     "Royaume du sud-ouest, capitale Sabi à partir de 538, relais du bouddhisme, de l'écriture et des artisans vers le Japon."
+    ],
+    [
+     "Yamato",
+     "Pouvoir central du Japon ; le prince Shōtoku (574–622) promeut le bouddhisme et fonde le Hōryū-ji, l'un des plus anciens édifices en bois du monde.",
+     "Yamato"
+    ],
+    [
+     "Asuka",
+     "Région-capitale du Yamato aux VIe–VIIe s., qui donne son nom à l'époque Asuka."
+    ],
+    [
+     "Flèche rouge",
+     "Chemin du bouddhisme : Chine → Koguryo → Baekje → Japon."
+    ],
+    [
+     "Fond de carte (600)",
+     "On voit aussi l'Inde morcelée après les Gupta (royaume de Harsha de Kannauj au début du VIIe s., Chalukya, Pallava) et les royaumes indianisés d'Asie du Sud-Est (Funan, Chenla, Champa).",
+     "Kanauj"
+    ]
+   ],
+   "ents": [
+    {
+     "raw": "Champa",
+     "nom": "Champa",
+     "desc": "Royaume cham hindouisé du centre du Viêt Nam.",
+     "ppl": false,
+     "hl": false,
+     "col": "#c3a067",
+     "a": 114045
+    },
+    {
+     "raw": "Simhala",
+     "nom": "Anuradhapura",
+     "desc": "Royaume cinghalais d'Anuradhapura (Sri Lanka), foyer du bouddhisme theravada.",
+     "ppl": false,
+     "hl": false,
+     "col": "#9d6b45",
+     "a": 59360
+    },
+    {
+     "raw": "Thai Kingdoms",
+     "nom": "Peuples du nord de l'Asie du Sud-Est",
+     "desc": "Peuples du nord de l'Asie du Sud-Est ; les groupes taï n'y arrivent qu'entre le VIIIe et le Xe s.",
+     "ppl": false,
+     "hl": false,
+     "col": "#86705a",
+     "a": 299360
+    },
+    {
+     "raw": "Chen-La",
+     "nom": "Chenla",
+     "desc": "Royaume khmer du Mékong, prédécesseur d'Angkor.",
+     "ppl": false,
+     "hl": false,
+     "col": "#5f8064",
+     "a": 160625
+    },
+    {
+     "raw": "Kanauj",
+     "nom": "Kannauj (Harsha)",
+     "desc": "Royaume de Harsha (606–647) dans la plaine du Gange.",
+     "ppl": false,
+     "hl": false,
+     "col": "#8a7aa0",
+     "a": 514399
+    },
+    {
+     "raw": "Kamarupa",
+     "nom": "Kamarupa",
+     "desc": "Royaume de l'Assam (IVe–XIIe s.).",
+     "ppl": false,
+     "hl": false,
+     "col": "#8a7aa0",
+     "a": 154720
+    },
+    {
+     "raw": "Hindu kingdoms",
+     "nom": "Royaumes indiens",
+     "desc": "Royaumes hindous régionaux de l'Inde.",
+     "ppl": false,
+     "hl": false,
+     "col": "#c3a067",
+     "a": 1955506
+    },
+    {
+     "raw": "Shaskanka",
+     "nom": "Gauda (Shashanka)",
+     "desc": "Royaume de Gauda (Bengale) du roi Shashanka, vers 600.",
+     "ppl": false,
+     "hl": false,
+     "col": "#9a8768",
+     "a": 336383
+    },
+    {
+     "raw": "Hindu kingdoms",
+     "nom": "Royaumes indiens",
+     "desc": "Royaumes hindous régionaux de l'Inde.",
+     "ppl": false,
+     "hl": false,
+     "col": "#c3a067",
+     "a": 149264
+    },
+    {
+     "raw": "Pallavas",
+     "nom": "Pallava",
+     "desc": "Dynastie tamoule de Kanchipuram (temples de Mahabalipuram).",
+     "ppl": false,
+     "hl": false,
+     "col": "#86705a",
+     "a": 237207
+    },
+    {
+     "raw": "Chalukyas",
+     "nom": "Chalukya",
+     "desc": "Dynastie du Deccan (Badami, puis Kalyani).",
+     "ppl": false,
+     "hl": false,
+     "col": "#c08d3c",
+     "a": 550777
+    },
+    {
+     "raw": "Koguryo",
+     "nom": "Koguryo",
+     "desc": "Royaume du nord de la Corée et de Mandchourie (Ier s. av. J.-C. – 668).",
+     "ppl": false,
+     "hl": true,
+     "col": "#6b889a",
+     "a": 286410
+    },
+    {
+     "raw": "Paekche",
+     "nom": "Baekje",
+     "desc": "",
+     "ppl": false,
+     "hl": false,
+     "col": "#a59a58",
+     "a": 39294
+    },
+    {
+     "raw": "Silla",
+     "nom": "Silla",
+     "desc": "Royaume coréen du sud-est, qui unifie la péninsule en 668–676.",
+     "ppl": false,
+     "hl": true,
+     "col": "#a86e55",
+     "a": 71623
+    },
+    {
+     "raw": "Yamato",
+     "nom": "Yamato",
+     "desc": "État japonais centralisé autour de la cour impériale.",
+     "ppl": false,
+     "hl": true,
+     "col": "#c08d3c",
+     "a": 210016
+    },
+    {
+     "raw": "minor states under Indian influence",
+     "nom": "États indianisés",
+     "desc": "Petits États indianisés d'Asie du Sud-Est insulaire.",
+     "ppl": false,
+     "hl": false,
+     "col": "#ad7d4c",
+     "a": 147837
+    },
+    {
+     "raw": "minor states under Indian influence",
+     "nom": "États indianisés",
+     "desc": "Petits États indianisés d'Asie du Sud-Est insulaire.",
+     "ppl": false,
+     "hl": false,
+     "col": "#ad7d4c",
+     "a": 202114
+    },
+    {
+     "raw": "Sasanian Empire",
+     "nom": "Empire sassanide",
+     "desc": "Empire perse sassanide (224–651) et ses territoires vassaux.",
+     "ppl": false,
+     "hl": false,
+     "col": "#6c8f88",
+     "a": 3186090
+    },
+    {
+     "raw": "Mazun",
+     "nom": "Oman sassanide",
+     "desc": "Oman, province maritime (Mazun) sous influence perse puis imamat ibadite.",
+     "ppl": false,
+     "hl": false,
+     "col": "#8f9e5b",
+     "a": 58227
+    },
+    {
+     "raw": "Sasanian dependencies",
+     "nom": "Yémen sassanide",
+     "desc": "Empire perse sassanide (224–651) et ses territoires vassaux.",
+     "ppl": false,
+     "hl": false,
+     "col": "#b36a6a",
+     "a": 338580
+    },
+    {
+     "raw": "Hejaz",
+     "nom": "Hedjaz",
+     "desc": "Région de La Mecque et de Médine.",
+     "ppl": false,
+     "hl": false,
+     "col": "#7e9472",
+     "a": 221665
+    },
+    {
+     "raw": "Bulgars",
+     "nom": "Bulgars",
+     "desc": "",
+     "ppl": false,
+     "hl": false,
+     "col": "#c3a067",
+     "a": 28558
+    },
+    {
+     "raw": "Khazars",
+     "nom": "Khazars",
+     "desc": "Khaganat turc de la basse Volga et du Caucase du Nord (VIIe–Xe s.).",
+     "ppl": false,
+     "hl": false,
+     "col": "#5f8064",
+     "a": 93239
+    },
+    {
+     "raw": "Ainu",
+     "nom": "Aïnous",
+     "desc": "Peuple de chasseurs-pêcheurs du nord du Japon, de Sakhaline et des Kouriles.",
+     "ppl": true,
+     "hl": false,
+     "col": "#ad7d4c",
+     "a": 133945
+    },
+    {
+     "raw": "Paleo-Siberian hunter-gatherers",
+     "nom": "Peuples paléo-sibériens",
+     "desc": "Chasseurs, pêcheurs et éleveurs de rennes de Sibérie orientale (Tchouktches, Koriaks, Ioukaguirs).",
+     "ppl": true,
+     "hl": false,
+     "col": "#c08d3c",
+     "a": 7260387
+    },
+    {
+     "raw": "Saami",
+     "nom": "Sames",
+     "desc": "Éleveurs de rennes et pêcheurs du nord de la Fennoscandie.",
+     "ppl": true,
+     "hl": false,
+     "col": "#ab8778",
+     "a": 155807
+    },
+    {
+     "raw": "Finno-Ugric taiga hunter-gatherers",
+     "nom": "Peuples ouraliens",
+     "desc": "Peuples ouraliens de la taïga (ancêtres des Khantys, Mansis, Samoyèdes).",
+     "ppl": true,
+     "hl": false,
+     "col": "#a59a58",
+     "a": 3227686
+    },
+    {
+     "raw": "Arctic marine mammal hunters",
+     "nom": "Chasseurs arctiques",
+     "desc": "Chasseurs de mammifères marins des côtes arctiques (cultures esquimaudes anciennes).",
+     "ppl": true,
+     "hl": false,
+     "col": "#7e9472",
+     "a": 828581
+    },
+    {
+     "raw": "Göktürks",
+     "nom": "Khaganat türk",
+     "desc": "Khaganat türk (552–744), premier empire à porter le nom de Turc.",
+     "ppl": false,
+     "hl": false,
+     "col": "#5d7d8c",
+     "a": 3437154
+    },
+    {
+     "raw": "Funan",
+     "nom": "Funan",
+     "desc": "Premier royaume indianisé du delta du Mékong (Ier–VIe s.).",
+     "ppl": false,
+     "hl": false,
+     "col": "#b78a5b",
+     "a": 124443
+    },
+    {
+     "raw": "Eastern Roman Empire",
+     "nom": "Empire romain d'Orient",
+     "desc": "Empire romain d'Orient, capitale Constantinople.",
+     "ppl": false,
+     "hl": false,
+     "col": "#9a8768",
+     "a": 966283
+    },
+    {
+     "raw": "Chauhans",
+     "nom": "Chauhan",
+     "desc": "Clan rajpoute du Rajasthan (Ajmer, Delhi), futur adversaire des Ghurides.",
+     "ppl": false,
+     "hl": false,
+     "col": "#a59a58",
+     "a": 103199
+    },
+    {
+     "raw": "Sui Empire",
+     "nom": "Empire Sui",
+     "desc": "Dynastie qui réunifie la Chine (581–618).",
+     "ppl": false,
+     "hl": false,
+     "col": "#8f9e5b",
+     "a": 3894652
+    },
+    {
+     "raw": "Arakan",
+     "nom": "Arakan",
+     "desc": "Royaume côtier de l'ouest de la Birmanie.",
+     "ppl": false,
+     "hl": false,
+     "col": "#8a7aa0",
+     "a": 21927
+    },
+    {
+     "raw": "Dvaravati",
+     "nom": "Dvaravati",
+     "desc": "Cités-États mônes bouddhistes du bassin du Chao Phraya et de basse Birmanie.",
+     "ppl": false,
+     "hl": false,
+     "col": "#b78a5b",
+     "a": 129600
+    }
+   ]
+  },
+  {
+   "d": "552 – 618",
+   "t": "Les Türk et la réunification de la Chine",
+   "x": "Le khaganat türk (552) domine les steppes de la Mandchourie à la mer Noire ; ses successeurs du second khaganat laissent les inscriptions de l'Orkhon (VIIIe s.), parmi les plus anciens textes turcs. La dynastie Sui réunifie la Chine (589) et fait creuser le Grand Canal entre le Yangzi et le Nord (605–609).",
+   "snap": "600",
+   "blank": false,
+   "ar": [
+    [
+     "conq",
+     [
+      [
+       106,
+       47
+      ],
+      [
+       90,
+       45
+      ],
+      [
+       75,
+       44
+      ],
+      [
+       65,
+       42
+      ]
+     ]
+    ],
+    [
+     "trade",
+     [
+      [
+       120.15,
+       30.25
+      ],
+      [
+       119.4,
+       32.4
+      ],
+      [
+       116.5,
+       34.5
+      ],
+      [
+       114.3,
+       34.8
+      ],
+      [
+       112.45,
+       34.62
+      ],
+      [
+       116.4,
+       39.9
+      ]
+     ]
+    ]
+   ],
+   "pins": [
+    [
+     "Chang'an",
+     108.94,
+     34.34
+    ],
+    [
+     "Luoyang",
+     112.45,
+     34.62
+    ],
+    [
+     "Inscriptions de l'Orkhon",
+     102.8411,
+     47.5606
+    ]
+   ],
+   "hl": [
+    "Göktürks",
+    "Sui Empire"
+   ],
+   "src": [
+    "w:Khaganat turc",
+    "w:Dynastie Sui",
+    "w:Grand Canal (Chine)"
+   ],
+   "k": [
+    [
+     "Khaganat türk",
+     "Fondé en 552 par Bumin ; une guerre civile dès 581 aboutit à la scission en khaganats oriental et occidental (vers 603) ; il contrôle les routes de la soie et s'allie à Byzance contre les Sassanides.",
+     "Göktürks"
+    ],
+    [
+     "Empire Sui",
+     "Réunifie la Chine en 589 ; recensement, examens de recrutement et Grand Canal ; les guerres ruineuses contre le Koguryo provoquent sa chute (618).",
+     "Sui Empire"
+    ],
+    [
+     "Chang'an et Luoyang",
+     "Les deux capitales des Sui, reliées au Yangzi par le Grand Canal (achevé vers 609)."
+    ],
+    [
+     "Flèche violette",
+     "Campagnes des Sui contre le Koguryo (598–614), toutes repoussées."
+    ],
+    [
+     "Pointillés jaunes",
+     "Routes caravanières des steppes, contrôlées par les Türk et les marchands sogdiens."
+    ],
+    [
+     "Empires sassanide et byzantin",
+     "À l'ouest, guerre de 602–628 qui épuise les deux empires juste avant l'expansion arabe.",
+     "Sasanian Empire"
+    ]
+   ],
+   "ents": [
+    {
+     "raw": "Champa",
+     "nom": "Champa",
+     "desc": "Royaume cham hindouisé du centre du Viêt Nam.",
+     "ppl": false,
+     "hl": false,
+     "col": "#c3a067",
+     "a": 114045
+    },
+    {
+     "raw": "Simhala",
+     "nom": "Anuradhapura",
+     "desc": "Royaume cinghalais d'Anuradhapura (Sri Lanka), foyer du bouddhisme theravada.",
+     "ppl": false,
+     "hl": false,
+     "col": "#9d6b45",
+     "a": 59360
+    },
+    {
+     "raw": "Thai Kingdoms",
+     "nom": "Peuples du nord de l'Asie du Sud-Est",
+     "desc": "Peuples du nord de l'Asie du Sud-Est ; les groupes taï n'y arrivent qu'entre le VIIIe et le Xe s.",
+     "ppl": false,
+     "hl": false,
+     "col": "#86705a",
+     "a": 299360
+    },
+    {
+     "raw": "Chen-La",
+     "nom": "Chenla",
+     "desc": "Royaume khmer du Mékong, prédécesseur d'Angkor.",
+     "ppl": false,
+     "hl": false,
+     "col": "#5f8064",
+     "a": 160625
+    },
+    {
+     "raw": "Kanauj",
+     "nom": "Kannauj (Harsha)",
+     "desc": "Royaume de Harsha (606–647) dans la plaine du Gange.",
+     "ppl": false,
+     "hl": false,
+     "col": "#8a7aa0",
+     "a": 514399
+    },
+    {
+     "raw": "Kamarupa",
+     "nom": "Kamarupa",
+     "desc": "Royaume de l'Assam (IVe–XIIe s.).",
+     "ppl": false,
+     "hl": false,
+     "col": "#8a7aa0",
+     "a": 154720
+    },
+    {
+     "raw": "Hindu kingdoms",
+     "nom": "Royaumes indiens",
+     "desc": "Royaumes hindous régionaux de l'Inde.",
+     "ppl": false,
+     "hl": false,
+     "col": "#c3a067",
+     "a": 1955506
+    },
+    {
+     "raw": "Shaskanka",
+     "nom": "Gauda (Shashanka)",
+     "desc": "Royaume de Gauda (Bengale) du roi Shashanka, vers 600.",
+     "ppl": false,
+     "hl": false,
+     "col": "#9a8768",
+     "a": 336383
+    },
+    {
+     "raw": "Hindu kingdoms",
+     "nom": "Royaumes indiens",
+     "desc": "Royaumes hindous régionaux de l'Inde.",
+     "ppl": false,
+     "hl": false,
+     "col": "#c3a067",
+     "a": 149264
+    },
+    {
+     "raw": "Pallavas",
+     "nom": "Pallava",
+     "desc": "Dynastie tamoule de Kanchipuram (temples de Mahabalipuram).",
+     "ppl": false,
+     "hl": false,
+     "col": "#86705a",
+     "a": 237207
+    },
+    {
+     "raw": "Chalukyas",
+     "nom": "Chalukya",
+     "desc": "Dynastie du Deccan (Badami, puis Kalyani).",
+     "ppl": false,
+     "hl": false,
+     "col": "#c08d3c",
+     "a": 550777
+    },
+    {
+     "raw": "Koguryo",
+     "nom": "Koguryo",
+     "desc": "Royaume du nord de la Corée et de Mandchourie (Ier s. av. J.-C. – 668).",
+     "ppl": false,
+     "hl": false,
+     "col": "#6b889a",
+     "a": 286410
+    },
+    {
+     "raw": "Paekche",
+     "nom": "Baekje",
+     "desc": "",
+     "ppl": false,
+     "hl": false,
+     "col": "#a59a58",
+     "a": 39294
+    },
+    {
+     "raw": "Silla",
+     "nom": "Silla",
+     "desc": "Royaume coréen du sud-est, qui unifie la péninsule en 668–676.",
+     "ppl": false,
+     "hl": false,
+     "col": "#a86e55",
+     "a": 71623
+    },
+    {
+     "raw": "Yamato",
+     "nom": "Yamato",
+     "desc": "État japonais centralisé autour de la cour impériale.",
+     "ppl": false,
+     "hl": false,
+     "col": "#c08d3c",
+     "a": 210016
+    },
+    {
+     "raw": "minor states under Indian influence",
+     "nom": "États indianisés",
+     "desc": "Petits États indianisés d'Asie du Sud-Est insulaire.",
+     "ppl": false,
+     "hl": false,
+     "col": "#ad7d4c",
+     "a": 147837
+    },
+    {
+     "raw": "minor states under Indian influence",
+     "nom": "États indianisés",
+     "desc": "Petits États indianisés d'Asie du Sud-Est insulaire.",
+     "ppl": false,
+     "hl": false,
+     "col": "#ad7d4c",
+     "a": 202114
+    },
+    {
+     "raw": "Sasanian Empire",
+     "nom": "Empire sassanide",
+     "desc": "Empire perse sassanide (224–651) et ses territoires vassaux.",
+     "ppl": false,
+     "hl": false,
+     "col": "#6c8f88",
+     "a": 3186090
+    },
+    {
+     "raw": "Mazun",
+     "nom": "Oman sassanide",
+     "desc": "Oman, province maritime (Mazun) sous influence perse puis imamat ibadite.",
+     "ppl": false,
+     "hl": false,
+     "col": "#8f9e5b",
+     "a": 58227
+    },
+    {
+     "raw": "Sasanian dependencies",
+     "nom": "Yémen sassanide",
+     "desc": "Empire perse sassanide (224–651) et ses territoires vassaux.",
+     "ppl": false,
+     "hl": false,
+     "col": "#b36a6a",
+     "a": 338580
+    },
+    {
+     "raw": "Hejaz",
+     "nom": "Hedjaz",
+     "desc": "Région de La Mecque et de Médine.",
+     "ppl": false,
+     "hl": false,
+     "col": "#7e9472",
+     "a": 221665
+    },
+    {
+     "raw": "Bulgars",
+     "nom": "Bulgars",
+     "desc": "",
+     "ppl": false,
+     "hl": false,
+     "col": "#c3a067",
+     "a": 28558
+    },
+    {
+     "raw": "Khazars",
+     "nom": "Khazars",
+     "desc": "Khaganat turc de la basse Volga et du Caucase du Nord (VIIe–Xe s.).",
+     "ppl": false,
+     "hl": false,
+     "col": "#5f8064",
+     "a": 93239
+    },
+    {
+     "raw": "Ainu",
+     "nom": "Aïnous",
+     "desc": "Peuple de chasseurs-pêcheurs du nord du Japon, de Sakhaline et des Kouriles.",
+     "ppl": true,
+     "hl": false,
+     "col": "#ad7d4c",
+     "a": 133945
+    },
+    {
+     "raw": "Paleo-Siberian hunter-gatherers",
+     "nom": "Peuples paléo-sibériens",
+     "desc": "Chasseurs, pêcheurs et éleveurs de rennes de Sibérie orientale (Tchouktches, Koriaks, Ioukaguirs).",
+     "ppl": true,
+     "hl": false,
+     "col": "#c08d3c",
+     "a": 7260387
+    },
+    {
+     "raw": "Saami",
+     "nom": "Sames",
+     "desc": "Éleveurs de rennes et pêcheurs du nord de la Fennoscandie.",
+     "ppl": true,
+     "hl": false,
+     "col": "#ab8778",
+     "a": 155807
+    },
+    {
+     "raw": "Finno-Ugric taiga hunter-gatherers",
+     "nom": "Peuples ouraliens",
+     "desc": "Peuples ouraliens de la taïga (ancêtres des Khantys, Mansis, Samoyèdes).",
+     "ppl": true,
+     "hl": false,
+     "col": "#a59a58",
+     "a": 3227686
+    },
+    {
+     "raw": "Arctic marine mammal hunters",
+     "nom": "Chasseurs arctiques",
+     "desc": "Chasseurs de mammifères marins des côtes arctiques (cultures esquimaudes anciennes).",
+     "ppl": true,
+     "hl": false,
+     "col": "#7e9472",
+     "a": 828581
+    },
+    {
+     "raw": "Göktürks",
+     "nom": "Khaganat türk",
+     "desc": "Khaganat türk (552–744), premier empire à porter le nom de Turc.",
+     "ppl": false,
+     "hl": true,
+     "col": "#5d7d8c",
+     "a": 3437154
+    },
+    {
+     "raw": "Funan",
+     "nom": "Funan",
+     "desc": "Premier royaume indianisé du delta du Mékong (Ier–VIe s.).",
+     "ppl": false,
+     "hl": false,
+     "col": "#b78a5b",
+     "a": 124443
+    },
+    {
+     "raw": "Eastern Roman Empire",
+     "nom": "Empire romain d'Orient",
+     "desc": "Empire romain d'Orient, capitale Constantinople.",
+     "ppl": false,
+     "hl": false,
+     "col": "#9a8768",
+     "a": 966283
+    },
+    {
+     "raw": "Chauhans",
+     "nom": "Chauhan",
+     "desc": "Clan rajpoute du Rajasthan (Ajmer, Delhi), futur adversaire des Ghurides.",
+     "ppl": false,
+     "hl": false,
+     "col": "#a59a58",
+     "a": 103199
+    },
+    {
+     "raw": "Sui Empire",
+     "nom": "Empire Sui",
+     "desc": "Dynastie qui réunifie la Chine (581–618).",
+     "ppl": false,
+     "hl": true,
+     "col": "#8f9e5b",
+     "a": 3894652
+    },
+    {
+     "raw": "Arakan",
+     "nom": "Arakan",
+     "desc": "Royaume côtier de l'ouest de la Birmanie.",
+     "ppl": false,
+     "hl": false,
+     "col": "#8a7aa0",
+     "a": 21927
+    },
+    {
+     "raw": "Dvaravati",
+     "nom": "Dvaravati",
+     "desc": "Cités-États mônes bouddhistes du bassin du Chao Phraya et de basse Birmanie.",
+     "ppl": false,
+     "hl": false,
+     "col": "#b78a5b",
+     "a": 129600
+    }
+   ]
+  },
+  {
+   "d": "622 – 751",
+   "t": "L'expansion de l'islam",
+   "x": "Après l'hégire (622) et la mort de Mahomet (632), les armées arabes conquièrent l'Iran sassanide (Qadisiyya 636, Nahavand 642), le Sind (711–714) et la Transoxiane. Les Omeyyades règnent depuis Damas (661–750), puis les Abbassides fondent Bagdad (762). En 751, à Talas, les Arabes battent une armée Tang.",
+   "snap": "800",
+   "blank": false,
+   "ar": [
+    [
+     "conq",
+     [
+      [
+       39.6,
+       24.5
+      ],
+      [
+       44,
+       31
+      ],
+      [
+       51,
+       34
+      ],
+      [
+       59,
+       36
+      ],
+      [
+       66.96,
+       39.65
+      ],
+      [
+       71,
+       42.5
+      ]
+     ]
+    ],
+    [
+     "conq",
+     [
+      [
+       39.6,
+       24.5
+      ],
+      [
+       36.3,
+       33.5
+      ]
+     ]
+    ],
+    [
+     "conq",
+     [
+      [
+       44,
+       31
+      ],
+      [
+       52,
+       29
+      ],
+      [
+       60,
+       26
+      ],
+      [
+       67.9,
+       24.8
+      ]
+     ]
+    ]
+   ],
+   "pins": [
+    [
+     "La Mecque",
+     39.83,
+     21.42
+    ],
+    [
+     "Médine",
+     39.61,
+     24.47
+    ],
+    [
+     "Damas",
+     36.3,
+     33.5
+    ],
+    [
+     "Bagdad",
+     44.36,
+     33.31
+    ],
+    [
+     "Talas",
+     72.2,
+     42.5
+    ],
+    [
+     "Qadisiyya",
+     44.5,
+     31.583
+    ],
+    [
+     "Nahavand",
+     48.373,
+     34.193
+    ],
+    [
+     "Samarcande",
+     66.9758,
+     39.6547
+    ],
+    [
+     "Ctésiphon",
+     44.58,
+     33.09
+    ]
+   ],
+   "hl": [
+    "Abbasid Caliphate"
+   ],
+   "src": [
+    "w:Expansion de l'islam",
+    "w:Conquête musulmane de la Perse",
+    "w:Bataille de Talas",
+    "w:Abbassides"
+   ],
+   "k": [
+    [
+     "La Mecque et Médine",
+     "Prédication de Mahomet à La Mecque, puis hégire vers Médine (622), début du calendrier musulman."
+    ],
+    [
+     "Damas",
+     "Capitale du califat omeyyade (661–750), qui s'étend de l'Espagne au Sind."
+    ],
+    [
+     "Bagdad",
+     "Fondée en 762 par le calife abbasside al-Mansur, sur le Tigre, près de l'ancienne Ctésiphon."
+    ],
+    [
+     "Talas",
+     "Bataille de 751 : victoire arabe sur les Tang ; selon la tradition, des prisonniers chinois apportent le papier à Samarcande."
+    ],
+    [
+     "Flèches violettes",
+     "Trois axes de conquête : Iran et Asie centrale, Sind (711–714), Caucase."
+    ],
+    [
+     "Califat abbasside",
+     "État de 750 à 1258 ; son territoire dessiné ici est celui de 800, sous Harun al-Rachid.",
+     "Abbasid Caliphate"
+    ],
+    [
+     "Khazars",
+     "Khaganat turc du nord du Caucase qui arrête l'avancée arabe ; une partie de son élite adopte le judaïsme.",
+     "Khazars"
+    ]
+   ],
+   "ents": [
+    {
+     "raw": "Cyprus",
+     "nom": "Byzance",
+     "desc": "",
+     "ppl": false,
+     "hl": false,
+     "col": "#5d7d8c",
+     "a": 7782
+    },
+    {
+     "raw": "Hainan",
+     "nom": "Hainan",
+     "desc": "",
+     "ppl": false,
+     "hl": false,
+     "col": "#ad7d4c",
+     "a": 28570
+    },
+    {
+     "raw": "Champa",
+     "nom": "Champa",
+     "desc": "Royaume cham hindouisé du centre du Viêt Nam.",
+     "ppl": false,
+     "hl": false,
+     "col": "#c3a067",
+     "a": 105968
+    },
+    {
+     "raw": "Mon state",
+     "nom": "Pays môn",
+     "desc": "Cités-États mônes bouddhistes du bassin du Chao Phraya et de basse Birmanie.",
+     "ppl": false,
+     "hl": false,
+     "col": "#c08d3c",
+     "a": 94653
+    },
+    {
+     "raw": "Pyu state",
+     "nom": "Cités pyu",
+     "desc": "Cités-États pyu de haute Birmanie (Sri Ksetra), bouddhistes.",
+     "ppl": false,
+     "hl": false,
+     "col": "#9d6b45",
+     "a": 103695
+    },
+    {
+     "raw": "Abbasid Caliphate",
+     "nom": "Califat abbasside",
+     "desc": "Califat de Bagdad (750–1258).",
+     "ppl": false,
+     "hl": true,
+     "col": "#8f9e5b",
+     "a": 7447087
+    },
+    {
+     "raw": "Hindu states",
+     "nom": "Royaumes hindous",
+     "desc": "Royaumes hindous régionaux de l'Inde.",
+     "ppl": false,
+     "hl": false,
+     "col": "#5d7d8c",
+     "a": 495342
+    },
+    {
+     "raw": "Vallabhi",
+     "nom": "Maitraka (Valabhi)",
+     "desc": "Royaume des Maitraka au Gujarat (Ve–VIIIe s.), grand centre d'étude bouddhique.",
+     "ppl": false,
+     "hl": false,
+     "col": "#a86e55",
+     "a": 90025
+    },
+    {
+     "raw": "Hindu states",
+     "nom": "Royaumes hindous",
+     "desc": "Royaumes hindous régionaux de l'Inde.",
+     "ppl": false,
+     "hl": false,
+     "col": "#5d7d8c",
+     "a": 374780
+    },
+    {
+     "raw": "Rashtrakuta state",
+     "nom": "Rashtrakuta",
+     "desc": "Dynastie du Deccan (753–982), bâtisseuse du temple d'Ellora.",
+     "ppl": false,
+     "hl": false,
+     "col": "#a59a58",
+     "a": 501819
+    },
+    {
+     "raw": "Nan Chao",
+     "nom": "Nanzhao",
+     "desc": "Royaume du Yunnan (738–902), entre Tang et Tibet.",
+     "ppl": false,
+     "hl": false,
+     "col": "#86705a",
+     "a": 395783
+    },
+    {
+     "raw": "Dvaravati",
+     "nom": "Dvaravati",
+     "desc": "Cités-États mônes bouddhistes du bassin du Chao Phraya et de basse Birmanie.",
+     "ppl": false,
+     "hl": false,
+     "col": "#b78a5b",
+     "a": 60995
+    },
+    {
+     "raw": "Chen-La",
+     "nom": "Chenla",
+     "desc": "Royaume khmer du Mékong, prédécesseur d'Angkor.",
+     "ppl": false,
+     "hl": false,
+     "col": "#5f8064",
+     "a": 249967
+    },
+    {
+     "raw": "Rajput Clans and Small States",
+     "nom": "Principautés taï et môn",
+     "desc": "Cités mônes et principautés du nord de l'Asie du Sud-Est, où les groupes taï arrivent entre le VIIIe et le Xe s.",
+     "ppl": false,
+     "hl": false,
+     "col": "#ab8778",
+     "a": 850164
+    },
+    {
+     "raw": "Silia",
+     "nom": "Silla unifié",
+     "desc": "Royaume coréen du sud-est, qui unifie la péninsule en 668–676.",
+     "ppl": false,
+     "hl": false,
+     "col": "#b78a5b",
+     "a": 133613
+    },
+    {
+     "raw": "Parhae",
+     "nom": "Balhae",
+     "desc": "Royaume de Mandchourie et du nord de la Corée (698–926).",
+     "ppl": false,
+     "hl": false,
+     "col": "#ab8778",
+     "a": 226989
+    },
+    {
+     "raw": "Tang Empire",
+     "nom": "Empire Tang",
+     "desc": "Empire chinois des Tang (618–907).",
+     "ppl": false,
+     "hl": false,
+     "col": "#7e9472",
+     "a": 3204879
+    },
+    {
+     "raw": "Pallava state",
+     "nom": "Pallava",
+     "desc": "Dynastie tamoule de Kanchipuram (temples de Mahabalipuram).",
+     "ppl": false,
+     "hl": false,
+     "col": "#c3a067",
+     "a": 127490
+    },
+    {
+     "raw": "Pandya state",
+     "nom": "Pandya",
+     "desc": "",
+     "ppl": false,
+     "hl": false,
+     "col": "#8a7aa0",
+     "a": 37902
+    },
+    {
+     "raw": "Sinhalese kingdoms",
+     "nom": "Anuradhapura",
+     "desc": "Royaume cinghalais d'Anuradhapura (Sri Lanka), foyer du bouddhisme theravada.",
+     "ppl": false,
+     "hl": false,
+     "col": "#8a7aa0",
+     "a": 59360
+    },
+    {
+     "raw": "Japan",
+     "nom": "Japon",
+     "desc": "État japonais centralisé autour de la cour impériale.",
+     "ppl": false,
+     "hl": false,
+     "col": "#6b889a",
+     "a": 247720
+    },
+    {
+     "raw": "Ainu",
+     "nom": "Aïnous",
+     "desc": "Peuple de chasseurs-pêcheurs du nord du Japon, de Sakhaline et des Kouriles.",
+     "ppl": true,
+     "hl": false,
+     "col": "#ad7d4c",
+     "a": 142863
+    },
+    {
+     "raw": "Srivijaya Empire",
+     "nom": "Srivijaya",
+     "desc": "Thalassocratie de Sumatra, maîtresse du détroit de Malacca.",
+     "ppl": false,
+     "hl": false,
+     "col": "#6c8f88",
+     "a": 506543
+    },
+    {
+     "raw": "minor Hindu and Buddhist states",
+     "nom": "États hindous et bouddhistes",
+     "desc": "Petits États indianisés d'Asie du Sud-Est insulaire.",
+     "ppl": false,
+     "hl": false,
+     "col": "#b36a6a",
+     "a": 223966
+    },
+    {
+     "raw": "Mataram",
+     "nom": "Mataram (Java)",
+     "desc": "Royaume javanais, bâtisseur de Borobudur et Prambanan, déplacé vers l'est de Java au Xe s.",
+     "ppl": false,
+     "hl": false,
+     "col": "#a86e55",
+     "a": 117279
+    },
+    {
+     "raw": "Papuans",
+     "nom": "Papous",
+     "desc": "Peuples de Nouvelle-Guinée, horticulteurs depuis plus de 7 000 ans.",
+     "ppl": true,
+     "hl": false,
+     "col": "#5f8064",
+     "a": 361714
+    },
+    {
+     "raw": "Malay",
+     "nom": "Peuples malais",
+     "desc": "Peuples austronésiens de l'archipel, navigateurs et riziculteurs.",
+     "ppl": true,
+     "hl": false,
+     "col": "#8a7aa0",
+     "a": 912772
+    },
+    {
+     "raw": "Uyghurs",
+     "nom": "Khaganat ouïghour",
+     "desc": "Khaganat ouïghour de Mongolie (744–840), puis royaumes du Gansu et de Tourfan.",
+     "ppl": false,
+     "hl": false,
+     "col": "#a86e55",
+     "a": 3785698
+    },
+    {
+     "raw": "Tungus",
+     "nom": "Toungouses",
+     "desc": "Peuples toungouses de Mandchourie et de Sibérie orientale, chasseurs et éleveurs.",
+     "ppl": true,
+     "hl": false,
+     "col": "#b78a5b",
+     "a": 2071878
+    },
+    {
+     "raw": "Gurjara Pratihara",
+     "nom": "Gurjara-Pratihara",
+     "desc": "Dynastie du nord de l'Inde (VIIIe–XIe s.), qui arrête l'avancée arabe au Sind.",
+     "ppl": false,
+     "hl": false,
+     "col": "#6b889a",
+     "a": 680042
+    },
+    {
+     "raw": "Baltic tribes",
+     "nom": "Baltic tribes",
+     "desc": "",
+     "ppl": false,
+     "hl": false,
+     "col": "#5f8064",
+     "a": 22082
+    },
+    {
+     "raw": "Khazars",
+     "nom": "Khazars",
+     "desc": "Khaganat turc de la basse Volga et du Caucase du Nord (VIIe–Xe s.).",
+     "ppl": false,
+     "hl": false,
+     "col": "#5f8064",
+     "a": 1288763
+    },
+    {
+     "raw": "Arctic marine mammal hunters",
+     "nom": "Chasseurs arctiques",
+     "desc": "Chasseurs de mammifères marins des côtes arctiques (cultures esquimaudes anciennes).",
+     "ppl": true,
+     "hl": false,
+     "col": "#7e9472",
+     "a": 828581
+    },
+    {
+     "raw": "Tibetan Empire",
+     "nom": "Empire tibétain",
+     "desc": "Empire tibétain (VIIe–IXe s.), puis principautés après 842.",
+     "ppl": false,
+     "hl": false,
+     "col": "#ab8778",
+     "a": 4472884
+    },
+    {
+     "raw": "Byzantine Empire",
+     "nom": "Empire byzantin",
+     "desc": "Empire romain d'Orient, capitale Constantinople.",
+     "ppl": false,
+     "hl": false,
+     "col": "#8a7aa0",
+     "a": 522020
+    },
+    {
+     "raw": "Sámi",
+     "nom": "Sames",
+     "desc": "Éleveurs de rennes et pêcheurs du nord de la Fennoscandie.",
+     "ppl": true,
+     "hl": false,
+     "col": "#7e9472",
+     "a": 155684
+    },
+    {
+     "raw": "Rus' Khaganate",
+     "nom": "Khaganat de la Rus'",
+     "desc": "Premier État des Rus', sur les routes fluviales entre Baltique et mer Noire.",
+     "ppl": false,
+     "hl": false,
+     "col": "#ad7d4c",
+     "a": 121864
+    },
+    {
+     "raw": "Paleo-Siberian hunter-gatherers",
+     "nom": "Peuples paléo-sibériens",
+     "desc": "Chasseurs, pêcheurs et éleveurs de rennes de Sibérie orientale (Tchouktches, Koriaks, Ioukaguirs).",
+     "ppl": true,
+     "hl": false,
+     "col": "#c08d3c",
+     "a": 5660715
+    },
+    {
+     "raw": "Slavonic tribes",
+     "nom": "Peuples slaves",
+     "desc": "Peuples slaves orientaux, avant la formation de la Rus' de Kiev.",
+     "ppl": true,
+     "hl": false,
+     "col": "#6b889a",
+     "a": 551272
+    },
+    {
+     "raw": "Volga Bulgars",
+     "nom": "Bulgares de la Volga",
+     "desc": "État turc de la moyenne Volga, converti à l'islam en 922.",
+     "ppl": false,
+     "hl": false,
+     "col": "#8f9e5b",
+     "a": 263583
+    },
+    {
+     "raw": "Bashkirs",
+     "nom": "Bachkirs",
+     "desc": "Peuple turc de l'Oural méridional.",
+     "ppl": true,
+     "hl": false,
+     "col": "#9a8768",
+     "a": 410086
+    },
+    {
+     "raw": "Mordvinians",
+     "nom": "Mordves",
+     "desc": "Peuples finno-ougriens de la Volga et de l'Oural.",
+     "ppl": true,
+     "hl": false,
+     "col": "#86705a",
+     "a": 154637
+    },
+    {
+     "raw": "Finns",
+     "nom": "Finns",
+     "desc": "",
+     "ppl": false,
+     "hl": false,
+     "col": "#b78a5b",
+     "a": 10709
+    },
+    {
+     "raw": "Mari",
+     "nom": "Maris",
+     "desc": "Peuples finno-ougriens de la Volga et de l'Oural.",
+     "ppl": true,
+     "hl": false,
+     "col": "#a86e55",
+     "a": 55550
+    },
+    {
+     "raw": "Permians",
+     "nom": "Permiens",
+     "desc": "Peuples finno-ougriens de la Volga et de l'Oural.",
+     "ppl": true,
+     "hl": false,
+     "col": "#a86e55",
+     "a": 1031466
+    },
+    {
+     "raw": "Finno-Ugric taiga hunter-gatherers",
+     "nom": "Peuples ouraliens",
+     "desc": "Peuples ouraliens de la taïga (ancêtres des Khantys, Mansis, Samoyèdes).",
+     "ppl": true,
+     "hl": false,
+     "col": "#a59a58",
+     "a": 1911926
+    },
+    {
+     "raw": "Karelians",
+     "nom": "Caréliens",
+     "desc": "Peuples finniques des forêts du nord-ouest de la Russie.",
+     "ppl": true,
+     "hl": false,
+     "col": "#6c8f88",
+     "a": 113487
+    },
+    {
+     "raw": "Veps",
+     "nom": "Vepses",
+     "desc": "Peuples finniques des forêts du nord-ouest de la Russie.",
+     "ppl": true,
+     "hl": false,
+     "col": "#5f8064",
+     "a": 152576
+    },
+    {
+     "raw": "Palas",
+     "nom": "Pala",
+     "desc": "Dynastie bouddhiste du Bengale et du Bihar (VIIIe–XIIe s.).",
+     "ppl": false,
+     "hl": false,
+     "col": "#ab8778",
+     "a": 436531
+    },
+    {
+     "raw": "Chauhans",
+     "nom": "Chauhan",
+     "desc": "Clan rajpoute du Rajasthan (Ajmer, Delhi), futur adversaire des Ghurides.",
+     "ppl": false,
+     "hl": false,
+     "col": "#a59a58",
+     "a": 121478
+    }
+   ]
+  },
+  {
+   "d": "618 – 763",
+   "t": "L'apogée des Tang",
+   "x": "La dynastie Tang (618–907) gouverne depuis Chang'an, sans doute la plus grande ville du monde, par une administration de lettrés et un code de lois imité dans toute l'Asie orientale. Le moine Xuanzang rapporte d'Inde des textes bouddhiques (voyage d'environ 629 à 645). La révolte d'An Lushan (755–763) brise cet élan.",
+   "snap": "800",
+   "blank": false,
+   "ar": [
+    [
+     "relig",
+     [
+      [
+       108.9,
+       34.3
+      ],
+      [
+       94.7,
+       40.1
+      ],
+      [
+       89,
+       42.9
+      ],
+      [
+       75.98,
+       39.47
+      ],
+      [
+       69,
+       40
+      ],
+      [
+       67,
+       37
+      ],
+      [
+       71.58,
+       34.01
+      ],
+      [
+       85.44,
+       25.14
+      ]
+     ]
+    ]
+   ],
+   "pins": [
+    [
+     "Chang'an",
+     108.94,
+     34.34
+    ],
+    [
+     "Dunhuang",
+     94.66,
+     40.14
+    ],
+    [
+     "Nalanda",
+     85.44,
+     25.14
+    ],
+    [
+     "Nara",
+     135.83,
+     34.68
+    ],
+    [
+     "Heian-kyō",
+     135.77,
+     35.01
+    ],
+    [
+     "Ordu-Baliq",
+     102.6594,
+     47.4311
+    ]
+   ],
+   "hl": [
+    "Tang Empire",
+    "Uyghurs"
+   ],
+   "src": [
+    "w:Dynastie Tang",
+    "w:Xuanzang",
+    "w:Révolte d'An Lushan"
+   ],
+   "k": [
+    [
+     "Empire Tang",
+     "Gouverné depuis Chang'an ; son influence s'étend jusqu'au Pamir avant 751 ; poésie de Li Bai et Du Fu, imprimerie xylographique.",
+     "Tang Empire"
+    ],
+    [
+     "Chang'an",
+     "Peut-être un million d'habitants ; plan en damier copié à Nara et Heian-kyō."
+    ],
+    [
+     "Dunhuang",
+     "Oasis des grottes de Mogao ; on y a retrouvé le Sutra du Diamant (868), plus ancien livre imprimé daté."
+    ],
+    [
+     "Nalanda",
+     "Grande université bouddhique de l'Inde où étudie Xuanzang ; détruite vers 1200."
+    ],
+    [
+     "Flèche rouge",
+     "Voyage aller-retour de Xuanzang (629–645) par les oasis et l'Afghanistan."
+    ],
+    [
+     "Khaganat ouïghour",
+     "Allié des Tang qui les aide à écraser la révolte d'An Lushan ; capitale Ordu-Baliq (Karabalghasun).",
+     "Uyghurs"
+    ]
+   ],
+   "ents": [
+    {
+     "raw": "Cyprus",
+     "nom": "Byzance",
+     "desc": "",
+     "ppl": false,
+     "hl": false,
+     "col": "#5d7d8c",
+     "a": 7782
+    },
+    {
+     "raw": "Hainan",
+     "nom": "Hainan",
+     "desc": "",
+     "ppl": false,
+     "hl": false,
+     "col": "#ad7d4c",
+     "a": 28570
+    },
+    {
+     "raw": "Champa",
+     "nom": "Champa",
+     "desc": "Royaume cham hindouisé du centre du Viêt Nam.",
+     "ppl": false,
+     "hl": false,
+     "col": "#c3a067",
+     "a": 105968
+    },
+    {
+     "raw": "Mon state",
+     "nom": "Pays môn",
+     "desc": "Cités-États mônes bouddhistes du bassin du Chao Phraya et de basse Birmanie.",
+     "ppl": false,
+     "hl": false,
+     "col": "#c08d3c",
+     "a": 94653
+    },
+    {
+     "raw": "Pyu state",
+     "nom": "Cités pyu",
+     "desc": "Cités-États pyu de haute Birmanie (Sri Ksetra), bouddhistes.",
+     "ppl": false,
+     "hl": false,
+     "col": "#9d6b45",
+     "a": 103695
+    },
+    {
+     "raw": "Abbasid Caliphate",
+     "nom": "Califat abbasside",
+     "desc": "Califat de Bagdad (750–1258).",
+     "ppl": false,
+     "hl": false,
+     "col": "#8f9e5b",
+     "a": 7447087
+    },
+    {
+     "raw": "Hindu states",
+     "nom": "Royaumes hindous",
+     "desc": "Royaumes hindous régionaux de l'Inde.",
+     "ppl": false,
+     "hl": false,
+     "col": "#5d7d8c",
+     "a": 495342
+    },
+    {
+     "raw": "Vallabhi",
+     "nom": "Maitraka (Valabhi)",
+     "desc": "Royaume des Maitraka au Gujarat (Ve–VIIIe s.), grand centre d'étude bouddhique.",
+     "ppl": false,
+     "hl": false,
+     "col": "#a86e55",
+     "a": 90025
+    },
+    {
+     "raw": "Hindu states",
+     "nom": "Royaumes hindous",
+     "desc": "Royaumes hindous régionaux de l'Inde.",
+     "ppl": false,
+     "hl": false,
+     "col": "#5d7d8c",
+     "a": 374780
+    },
+    {
+     "raw": "Rashtrakuta state",
+     "nom": "Rashtrakuta",
+     "desc": "Dynastie du Deccan (753–982), bâtisseuse du temple d'Ellora.",
+     "ppl": false,
+     "hl": false,
+     "col": "#a59a58",
+     "a": 501819
+    },
+    {
+     "raw": "Nan Chao",
+     "nom": "Nanzhao",
+     "desc": "Royaume du Yunnan (738–902), entre Tang et Tibet.",
+     "ppl": false,
+     "hl": false,
+     "col": "#86705a",
+     "a": 395783
+    },
+    {
+     "raw": "Dvaravati",
+     "nom": "Dvaravati",
+     "desc": "Cités-États mônes bouddhistes du bassin du Chao Phraya et de basse Birmanie.",
+     "ppl": false,
+     "hl": false,
+     "col": "#b78a5b",
+     "a": 60995
+    },
+    {
+     "raw": "Chen-La",
+     "nom": "Chenla",
+     "desc": "Royaume khmer du Mékong, prédécesseur d'Angkor.",
+     "ppl": false,
+     "hl": false,
+     "col": "#5f8064",
+     "a": 249967
+    },
+    {
+     "raw": "Rajput Clans and Small States",
+     "nom": "Principautés taï et môn",
+     "desc": "Cités mônes et principautés du nord de l'Asie du Sud-Est, où les groupes taï arrivent entre le VIIIe et le Xe s.",
+     "ppl": false,
+     "hl": false,
+     "col": "#ab8778",
+     "a": 850164
+    },
+    {
+     "raw": "Silia",
+     "nom": "Silla unifié",
+     "desc": "Royaume coréen du sud-est, qui unifie la péninsule en 668–676.",
+     "ppl": false,
+     "hl": false,
+     "col": "#b78a5b",
+     "a": 133613
+    },
+    {
+     "raw": "Parhae",
+     "nom": "Balhae",
+     "desc": "Royaume de Mandchourie et du nord de la Corée (698–926).",
+     "ppl": false,
+     "hl": false,
+     "col": "#ab8778",
+     "a": 226989
+    },
+    {
+     "raw": "Tang Empire",
+     "nom": "Empire Tang",
+     "desc": "Empire chinois des Tang (618–907).",
+     "ppl": false,
+     "hl": true,
+     "col": "#7e9472",
+     "a": 3204879
+    },
+    {
+     "raw": "Pallava state",
+     "nom": "Pallava",
+     "desc": "Dynastie tamoule de Kanchipuram (temples de Mahabalipuram).",
+     "ppl": false,
+     "hl": false,
+     "col": "#c3a067",
+     "a": 127490
+    },
+    {
+     "raw": "Pandya state",
+     "nom": "Pandya",
+     "desc": "",
+     "ppl": false,
+     "hl": false,
+     "col": "#8a7aa0",
+     "a": 37902
+    },
+    {
+     "raw": "Sinhalese kingdoms",
+     "nom": "Anuradhapura",
+     "desc": "Royaume cinghalais d'Anuradhapura (Sri Lanka), foyer du bouddhisme theravada.",
+     "ppl": false,
+     "hl": false,
+     "col": "#8a7aa0",
+     "a": 59360
+    },
+    {
+     "raw": "Japan",
+     "nom": "Japon",
+     "desc": "État japonais centralisé autour de la cour impériale.",
+     "ppl": false,
+     "hl": false,
+     "col": "#6b889a",
+     "a": 247720
+    },
+    {
+     "raw": "Ainu",
+     "nom": "Aïnous",
+     "desc": "Peuple de chasseurs-pêcheurs du nord du Japon, de Sakhaline et des Kouriles.",
+     "ppl": true,
+     "hl": false,
+     "col": "#ad7d4c",
+     "a": 142863
+    },
+    {
+     "raw": "Srivijaya Empire",
+     "nom": "Srivijaya",
+     "desc": "Thalassocratie de Sumatra, maîtresse du détroit de Malacca.",
+     "ppl": false,
+     "hl": false,
+     "col": "#6c8f88",
+     "a": 506543
+    },
+    {
+     "raw": "minor Hindu and Buddhist states",
+     "nom": "États hindous et bouddhistes",
+     "desc": "Petits États indianisés d'Asie du Sud-Est insulaire.",
+     "ppl": false,
+     "hl": false,
+     "col": "#b36a6a",
+     "a": 223966
+    },
+    {
+     "raw": "Mataram",
+     "nom": "Mataram (Java)",
+     "desc": "Royaume javanais, bâtisseur de Borobudur et Prambanan, déplacé vers l'est de Java au Xe s.",
+     "ppl": false,
+     "hl": false,
+     "col": "#a86e55",
+     "a": 117279
+    },
+    {
+     "raw": "Papuans",
+     "nom": "Papous",
+     "desc": "Peuples de Nouvelle-Guinée, horticulteurs depuis plus de 7 000 ans.",
+     "ppl": true,
+     "hl": false,
+     "col": "#5f8064",
+     "a": 361714
+    },
+    {
+     "raw": "Malay",
+     "nom": "Peuples malais",
+     "desc": "Peuples austronésiens de l'archipel, navigateurs et riziculteurs.",
+     "ppl": true,
+     "hl": false,
+     "col": "#8a7aa0",
+     "a": 912772
+    },
+    {
+     "raw": "Uyghurs",
+     "nom": "Khaganat ouïghour",
+     "desc": "Khaganat ouïghour de Mongolie (744–840), puis royaumes du Gansu et de Tourfan.",
+     "ppl": false,
+     "hl": true,
+     "col": "#a86e55",
+     "a": 3785698
+    },
+    {
+     "raw": "Tungus",
+     "nom": "Toungouses",
+     "desc": "Peuples toungouses de Mandchourie et de Sibérie orientale, chasseurs et éleveurs.",
+     "ppl": true,
+     "hl": false,
+     "col": "#b78a5b",
+     "a": 2071878
+    },
+    {
+     "raw": "Gurjara Pratihara",
+     "nom": "Gurjara-Pratihara",
+     "desc": "Dynastie du nord de l'Inde (VIIIe–XIe s.), qui arrête l'avancée arabe au Sind.",
+     "ppl": false,
+     "hl": false,
+     "col": "#6b889a",
+     "a": 680042
+    },
+    {
+     "raw": "Baltic tribes",
+     "nom": "Baltic tribes",
+     "desc": "",
+     "ppl": false,
+     "hl": false,
+     "col": "#5f8064",
+     "a": 22082
+    },
+    {
+     "raw": "Khazars",
+     "nom": "Khazars",
+     "desc": "Khaganat turc de la basse Volga et du Caucase du Nord (VIIe–Xe s.).",
+     "ppl": false,
+     "hl": false,
+     "col": "#5f8064",
+     "a": 1288763
+    },
+    {
+     "raw": "Arctic marine mammal hunters",
+     "nom": "Chasseurs arctiques",
+     "desc": "Chasseurs de mammifères marins des côtes arctiques (cultures esquimaudes anciennes).",
+     "ppl": true,
+     "hl": false,
+     "col": "#7e9472",
+     "a": 828581
+    },
+    {
+     "raw": "Tibetan Empire",
+     "nom": "Empire tibétain",
+     "desc": "Empire tibétain (VIIe–IXe s.), puis principautés après 842.",
+     "ppl": false,
+     "hl": false,
+     "col": "#ab8778",
+     "a": 4472884
+    },
+    {
+     "raw": "Byzantine Empire",
+     "nom": "Empire byzantin",
+     "desc": "Empire romain d'Orient, capitale Constantinople.",
+     "ppl": false,
+     "hl": false,
+     "col": "#8a7aa0",
+     "a": 522020
+    },
+    {
+     "raw": "Sámi",
+     "nom": "Sames",
+     "desc": "Éleveurs de rennes et pêcheurs du nord de la Fennoscandie.",
+     "ppl": true,
+     "hl": false,
+     "col": "#7e9472",
+     "a": 155684
+    },
+    {
+     "raw": "Rus' Khaganate",
+     "nom": "Khaganat de la Rus'",
+     "desc": "Premier État des Rus', sur les routes fluviales entre Baltique et mer Noire.",
+     "ppl": false,
+     "hl": false,
+     "col": "#ad7d4c",
+     "a": 121864
+    },
+    {
+     "raw": "Paleo-Siberian hunter-gatherers",
+     "nom": "Peuples paléo-sibériens",
+     "desc": "Chasseurs, pêcheurs et éleveurs de rennes de Sibérie orientale (Tchouktches, Koriaks, Ioukaguirs).",
+     "ppl": true,
+     "hl": false,
+     "col": "#c08d3c",
+     "a": 5660715
+    },
+    {
+     "raw": "Slavonic tribes",
+     "nom": "Peuples slaves",
+     "desc": "Peuples slaves orientaux, avant la formation de la Rus' de Kiev.",
+     "ppl": true,
+     "hl": false,
+     "col": "#6b889a",
+     "a": 551272
+    },
+    {
+     "raw": "Volga Bulgars",
+     "nom": "Bulgares de la Volga",
+     "desc": "État turc de la moyenne Volga, converti à l'islam en 922.",
+     "ppl": false,
+     "hl": false,
+     "col": "#8f9e5b",
+     "a": 263583
+    },
+    {
+     "raw": "Bashkirs",
+     "nom": "Bachkirs",
+     "desc": "Peuple turc de l'Oural méridional.",
+     "ppl": true,
+     "hl": false,
+     "col": "#9a8768",
+     "a": 410086
+    },
+    {
+     "raw": "Mordvinians",
+     "nom": "Mordves",
+     "desc": "Peuples finno-ougriens de la Volga et de l'Oural.",
+     "ppl": true,
+     "hl": false,
+     "col": "#86705a",
+     "a": 154637
+    },
+    {
+     "raw": "Finns",
+     "nom": "Finns",
+     "desc": "",
+     "ppl": false,
+     "hl": false,
+     "col": "#b78a5b",
+     "a": 10709
+    },
+    {
+     "raw": "Mari",
+     "nom": "Maris",
+     "desc": "Peuples finno-ougriens de la Volga et de l'Oural.",
+     "ppl": true,
+     "hl": false,
+     "col": "#a86e55",
+     "a": 55550
+    },
+    {
+     "raw": "Permians",
+     "nom": "Permiens",
+     "desc": "Peuples finno-ougriens de la Volga et de l'Oural.",
+     "ppl": true,
+     "hl": false,
+     "col": "#a86e55",
+     "a": 1031466
+    },
+    {
+     "raw": "Finno-Ugric taiga hunter-gatherers",
+     "nom": "Peuples ouraliens",
+     "desc": "Peuples ouraliens de la taïga (ancêtres des Khantys, Mansis, Samoyèdes).",
+     "ppl": true,
+     "hl": false,
+     "col": "#a59a58",
+     "a": 1911926
+    },
+    {
+     "raw": "Karelians",
+     "nom": "Caréliens",
+     "desc": "Peuples finniques des forêts du nord-ouest de la Russie.",
+     "ppl": true,
+     "hl": false,
+     "col": "#6c8f88",
+     "a": 113487
+    },
+    {
+     "raw": "Veps",
+     "nom": "Vepses",
+     "desc": "Peuples finniques des forêts du nord-ouest de la Russie.",
+     "ppl": true,
+     "hl": false,
+     "col": "#5f8064",
+     "a": 152576
+    },
+    {
+     "raw": "Palas",
+     "nom": "Pala",
+     "desc": "Dynastie bouddhiste du Bengale et du Bihar (VIIIe–XIIe s.).",
+     "ppl": false,
+     "hl": false,
+     "col": "#ab8778",
+     "a": 436531
+    },
+    {
+     "raw": "Chauhans",
+     "nom": "Chauhan",
+     "desc": "Clan rajpoute du Rajasthan (Ajmer, Delhi), futur adversaire des Ghurides.",
+     "ppl": false,
+     "hl": false,
+     "col": "#a59a58",
+     "a": 121478
+    }
+   ]
+  },
+  {
+   "d": "VIIe – IXe siècles",
+   "t": "L'empire tibétain",
+   "x": "Unifié par Songtsen Gampo (VIIe s.), le Tibet devient une grande puissance : il dispute le Tarim aux Tang et occupe brièvement Chang'an (763). Le bouddhisme y est adopté. Un traité de paix est gravé à Lhassa (821–823) ; l'empire s'effondre en 842.",
+   "snap": "800",
+   "blank": false,
+   "ar": [
+    [
+     "conq",
+     [
+      [
+       91.1,
+       29.65
+      ],
+      [
+       95,
+       35
+      ],
+      [
+       100,
+       37
+      ],
+      [
+       103,
+       36
+      ],
+      [
+       108.9,
+       34.3
+      ]
+     ]
+    ],
+    [
+     "conq",
+     [
+      [
+       91.1,
+       29.65
+      ],
+      [
+       85,
+       33
+      ],
+      [
+       80,
+       37
+      ],
+      [
+       78,
+       39.5
+      ]
+     ]
+    ]
+   ],
+   "pins": [
+    [
+     "Lhassa",
+     91.12,
+     29.65
+    ],
+    [
+     "Chang'an",
+     108.94,
+     34.34
+    ]
+   ],
+   "hl": [
+    "Tibetan Empire"
+   ],
+   "src": [
+    "w:Empire tibétain",
+    "w:Songtsen Gampo"
+   ],
+   "k": [
+    [
+     "Empire tibétain",
+     "De 618 à 842 ; il contrôle le Tarim, le Gansu et des parties du Népal et du Bengale à son apogée.",
+     "Tibetan Empire"
+    ],
+    [
+     "Lhassa",
+     "Capitale du Tibet à partir de Songtsen Gampo, qui y déplace sa capitale ; le temple du Jokhang, bâti au VIIe siècle, abrite la statue apportée, selon la tradition, par la princesse chinoise Wencheng."
+    ],
+    [
+     "Chang'an",
+     "Occupée quinze jours par les Tibétains en 763."
+    ],
+    [
+     "Flèches violettes",
+     "Expansion tibétaine vers le Tarim et vers la Chine."
+    ],
+    [
+     "Nanzhao",
+     "Royaume du Yunnan (738–902), allié tantôt du Tibet, tantôt des Tang.",
+     "Nan Chao"
+    ]
+   ],
+   "ents": [
+    {
+     "raw": "Cyprus",
+     "nom": "Byzance",
+     "desc": "",
+     "ppl": false,
+     "hl": false,
+     "col": "#5d7d8c",
+     "a": 7782
+    },
+    {
+     "raw": "Hainan",
+     "nom": "Hainan",
+     "desc": "",
+     "ppl": false,
+     "hl": false,
+     "col": "#ad7d4c",
+     "a": 28570
+    },
+    {
+     "raw": "Champa",
+     "nom": "Champa",
+     "desc": "Royaume cham hindouisé du centre du Viêt Nam.",
+     "ppl": false,
+     "hl": false,
+     "col": "#c3a067",
+     "a": 105968
+    },
+    {
+     "raw": "Mon state",
+     "nom": "Pays môn",
+     "desc": "Cités-États mônes bouddhistes du bassin du Chao Phraya et de basse Birmanie.",
+     "ppl": false,
+     "hl": false,
+     "col": "#c08d3c",
+     "a": 94653
+    },
+    {
+     "raw": "Pyu state",
+     "nom": "Cités pyu",
+     "desc": "Cités-États pyu de haute Birmanie (Sri Ksetra), bouddhistes.",
+     "ppl": false,
+     "hl": false,
+     "col": "#9d6b45",
+     "a": 103695
+    },
+    {
+     "raw": "Abbasid Caliphate",
+     "nom": "Califat abbasside",
+     "desc": "Califat de Bagdad (750–1258).",
+     "ppl": false,
+     "hl": false,
+     "col": "#8f9e5b",
+     "a": 7447087
+    },
+    {
+     "raw": "Hindu states",
+     "nom": "Royaumes hindous",
+     "desc": "Royaumes hindous régionaux de l'Inde.",
+     "ppl": false,
+     "hl": false,
+     "col": "#5d7d8c",
+     "a": 495342
+    },
+    {
+     "raw": "Vallabhi",
+     "nom": "Maitraka (Valabhi)",
+     "desc": "Royaume des Maitraka au Gujarat (Ve–VIIIe s.), grand centre d'étude bouddhique.",
+     "ppl": false,
+     "hl": false,
+     "col": "#a86e55",
+     "a": 90025
+    },
+    {
+     "raw": "Hindu states",
+     "nom": "Royaumes hindous",
+     "desc": "Royaumes hindous régionaux de l'Inde.",
+     "ppl": false,
+     "hl": false,
+     "col": "#5d7d8c",
+     "a": 374780
+    },
+    {
+     "raw": "Rashtrakuta state",
+     "nom": "Rashtrakuta",
+     "desc": "Dynastie du Deccan (753–982), bâtisseuse du temple d'Ellora.",
+     "ppl": false,
+     "hl": false,
+     "col": "#a59a58",
+     "a": 501819
+    },
+    {
+     "raw": "Nan Chao",
+     "nom": "Nanzhao",
+     "desc": "Royaume du Yunnan (738–902), entre Tang et Tibet.",
+     "ppl": false,
+     "hl": false,
+     "col": "#86705a",
+     "a": 395783
+    },
+    {
+     "raw": "Dvaravati",
+     "nom": "Dvaravati",
+     "desc": "Cités-États mônes bouddhistes du bassin du Chao Phraya et de basse Birmanie.",
+     "ppl": false,
+     "hl": false,
+     "col": "#b78a5b",
+     "a": 60995
+    },
+    {
+     "raw": "Chen-La",
+     "nom": "Chenla",
+     "desc": "Royaume khmer du Mékong, prédécesseur d'Angkor.",
+     "ppl": false,
+     "hl": false,
+     "col": "#5f8064",
+     "a": 249967
+    },
+    {
+     "raw": "Rajput Clans and Small States",
+     "nom": "Principautés taï et môn",
+     "desc": "Cités mônes et principautés du nord de l'Asie du Sud-Est, où les groupes taï arrivent entre le VIIIe et le Xe s.",
+     "ppl": false,
+     "hl": false,
+     "col": "#ab8778",
+     "a": 850164
+    },
+    {
+     "raw": "Silia",
+     "nom": "Silla unifié",
+     "desc": "Royaume coréen du sud-est, qui unifie la péninsule en 668–676.",
+     "ppl": false,
+     "hl": false,
+     "col": "#b78a5b",
+     "a": 133613
+    },
+    {
+     "raw": "Parhae",
+     "nom": "Balhae",
+     "desc": "Royaume de Mandchourie et du nord de la Corée (698–926).",
+     "ppl": false,
+     "hl": false,
+     "col": "#ab8778",
+     "a": 226989
+    },
+    {
+     "raw": "Tang Empire",
+     "nom": "Empire Tang",
+     "desc": "Empire chinois des Tang (618–907).",
+     "ppl": false,
+     "hl": false,
+     "col": "#7e9472",
+     "a": 3204879
+    },
+    {
+     "raw": "Pallava state",
+     "nom": "Pallava",
+     "desc": "Dynastie tamoule de Kanchipuram (temples de Mahabalipuram).",
+     "ppl": false,
+     "hl": false,
+     "col": "#c3a067",
+     "a": 127490
+    },
+    {
+     "raw": "Pandya state",
+     "nom": "Pandya",
+     "desc": "",
+     "ppl": false,
+     "hl": false,
+     "col": "#8a7aa0",
+     "a": 37902
+    },
+    {
+     "raw": "Sinhalese kingdoms",
+     "nom": "Anuradhapura",
+     "desc": "Royaume cinghalais d'Anuradhapura (Sri Lanka), foyer du bouddhisme theravada.",
+     "ppl": false,
+     "hl": false,
+     "col": "#8a7aa0",
+     "a": 59360
+    },
+    {
+     "raw": "Japan",
+     "nom": "Japon",
+     "desc": "État japonais centralisé autour de la cour impériale.",
+     "ppl": false,
+     "hl": false,
+     "col": "#6b889a",
+     "a": 247720
+    },
+    {
+     "raw": "Ainu",
+     "nom": "Aïnous",
+     "desc": "Peuple de chasseurs-pêcheurs du nord du Japon, de Sakhaline et des Kouriles.",
+     "ppl": true,
+     "hl": false,
+     "col": "#ad7d4c",
+     "a": 142863
+    },
+    {
+     "raw": "Srivijaya Empire",
+     "nom": "Srivijaya",
+     "desc": "Thalassocratie de Sumatra, maîtresse du détroit de Malacca.",
+     "ppl": false,
+     "hl": false,
+     "col": "#6c8f88",
+     "a": 506543
+    },
+    {
+     "raw": "minor Hindu and Buddhist states",
+     "nom": "États hindous et bouddhistes",
+     "desc": "Petits États indianisés d'Asie du Sud-Est insulaire.",
+     "ppl": false,
+     "hl": false,
+     "col": "#b36a6a",
+     "a": 223966
+    },
+    {
+     "raw": "Mataram",
+     "nom": "Mataram (Java)",
+     "desc": "Royaume javanais, bâtisseur de Borobudur et Prambanan, déplacé vers l'est de Java au Xe s.",
+     "ppl": false,
+     "hl": false,
+     "col": "#a86e55",
+     "a": 117279
+    },
+    {
+     "raw": "Papuans",
+     "nom": "Papous",
+     "desc": "Peuples de Nouvelle-Guinée, horticulteurs depuis plus de 7 000 ans.",
+     "ppl": true,
+     "hl": false,
+     "col": "#5f8064",
+     "a": 361714
+    },
+    {
+     "raw": "Malay",
+     "nom": "Peuples malais",
+     "desc": "Peuples austronésiens de l'archipel, navigateurs et riziculteurs.",
+     "ppl": true,
+     "hl": false,
+     "col": "#8a7aa0",
+     "a": 912772
+    },
+    {
+     "raw": "Uyghurs",
+     "nom": "Khaganat ouïghour",
+     "desc": "Khaganat ouïghour de Mongolie (744–840), puis royaumes du Gansu et de Tourfan.",
+     "ppl": false,
+     "hl": false,
+     "col": "#a86e55",
+     "a": 3785698
+    },
+    {
+     "raw": "Tungus",
+     "nom": "Toungouses",
+     "desc": "Peuples toungouses de Mandchourie et de Sibérie orientale, chasseurs et éleveurs.",
+     "ppl": true,
+     "hl": false,
+     "col": "#b78a5b",
+     "a": 2071878
+    },
+    {
+     "raw": "Gurjara Pratihara",
+     "nom": "Gurjara-Pratihara",
+     "desc": "Dynastie du nord de l'Inde (VIIIe–XIe s.), qui arrête l'avancée arabe au Sind.",
+     "ppl": false,
+     "hl": false,
+     "col": "#6b889a",
+     "a": 680042
+    },
+    {
+     "raw": "Baltic tribes",
+     "nom": "Baltic tribes",
+     "desc": "",
+     "ppl": false,
+     "hl": false,
+     "col": "#5f8064",
+     "a": 22082
+    },
+    {
+     "raw": "Khazars",
+     "nom": "Khazars",
+     "desc": "Khaganat turc de la basse Volga et du Caucase du Nord (VIIe–Xe s.).",
+     "ppl": false,
+     "hl": false,
+     "col": "#5f8064",
+     "a": 1288763
+    },
+    {
+     "raw": "Arctic marine mammal hunters",
+     "nom": "Chasseurs arctiques",
+     "desc": "Chasseurs de mammifères marins des côtes arctiques (cultures esquimaudes anciennes).",
+     "ppl": true,
+     "hl": false,
+     "col": "#7e9472",
+     "a": 828581
+    },
+    {
+     "raw": "Tibetan Empire",
+     "nom": "Empire tibétain",
+     "desc": "Empire tibétain (VIIe–IXe s.), puis principautés après 842.",
+     "ppl": false,
+     "hl": true,
+     "col": "#ab8778",
+     "a": 4472884
+    },
+    {
+     "raw": "Byzantine Empire",
+     "nom": "Empire byzantin",
+     "desc": "Empire romain d'Orient, capitale Constantinople.",
+     "ppl": false,
+     "hl": false,
+     "col": "#8a7aa0",
+     "a": 522020
+    },
+    {
+     "raw": "Sámi",
+     "nom": "Sames",
+     "desc": "Éleveurs de rennes et pêcheurs du nord de la Fennoscandie.",
+     "ppl": true,
+     "hl": false,
+     "col": "#7e9472",
+     "a": 155684
+    },
+    {
+     "raw": "Rus' Khaganate",
+     "nom": "Khaganat de la Rus'",
+     "desc": "Premier État des Rus', sur les routes fluviales entre Baltique et mer Noire.",
+     "ppl": false,
+     "hl": false,
+     "col": "#ad7d4c",
+     "a": 121864
+    },
+    {
+     "raw": "Paleo-Siberian hunter-gatherers",
+     "nom": "Peuples paléo-sibériens",
+     "desc": "Chasseurs, pêcheurs et éleveurs de rennes de Sibérie orientale (Tchouktches, Koriaks, Ioukaguirs).",
+     "ppl": true,
+     "hl": false,
+     "col": "#c08d3c",
+     "a": 5660715
+    },
+    {
+     "raw": "Slavonic tribes",
+     "nom": "Peuples slaves",
+     "desc": "Peuples slaves orientaux, avant la formation de la Rus' de Kiev.",
+     "ppl": true,
+     "hl": false,
+     "col": "#6b889a",
+     "a": 551272
+    },
+    {
+     "raw": "Volga Bulgars",
+     "nom": "Bulgares de la Volga",
+     "desc": "État turc de la moyenne Volga, converti à l'islam en 922.",
+     "ppl": false,
+     "hl": false,
+     "col": "#8f9e5b",
+     "a": 263583
+    },
+    {
+     "raw": "Bashkirs",
+     "nom": "Bachkirs",
+     "desc": "Peuple turc de l'Oural méridional.",
+     "ppl": true,
+     "hl": false,
+     "col": "#9a8768",
+     "a": 410086
+    },
+    {
+     "raw": "Mordvinians",
+     "nom": "Mordves",
+     "desc": "Peuples finno-ougriens de la Volga et de l'Oural.",
+     "ppl": true,
+     "hl": false,
+     "col": "#86705a",
+     "a": 154637
+    },
+    {
+     "raw": "Finns",
+     "nom": "Finns",
+     "desc": "",
+     "ppl": false,
+     "hl": false,
+     "col": "#b78a5b",
+     "a": 10709
+    },
+    {
+     "raw": "Mari",
+     "nom": "Maris",
+     "desc": "Peuples finno-ougriens de la Volga et de l'Oural.",
+     "ppl": true,
+     "hl": false,
+     "col": "#a86e55",
+     "a": 55550
+    },
+    {
+     "raw": "Permians",
+     "nom": "Permiens",
+     "desc": "Peuples finno-ougriens de la Volga et de l'Oural.",
+     "ppl": true,
+     "hl": false,
+     "col": "#a86e55",
+     "a": 1031466
+    },
+    {
+     "raw": "Finno-Ugric taiga hunter-gatherers",
+     "nom": "Peuples ouraliens",
+     "desc": "Peuples ouraliens de la taïga (ancêtres des Khantys, Mansis, Samoyèdes).",
+     "ppl": true,
+     "hl": false,
+     "col": "#a59a58",
+     "a": 1911926
+    },
+    {
+     "raw": "Karelians",
+     "nom": "Caréliens",
+     "desc": "Peuples finniques des forêts du nord-ouest de la Russie.",
+     "ppl": true,
+     "hl": false,
+     "col": "#6c8f88",
+     "a": 113487
+    },
+    {
+     "raw": "Veps",
+     "nom": "Vepses",
+     "desc": "Peuples finniques des forêts du nord-ouest de la Russie.",
+     "ppl": true,
+     "hl": false,
+     "col": "#5f8064",
+     "a": 152576
+    },
+    {
+     "raw": "Palas",
+     "nom": "Pala",
+     "desc": "Dynastie bouddhiste du Bengale et du Bihar (VIIIe–XIIe s.).",
+     "ppl": false,
+     "hl": false,
+     "col": "#ab8778",
+     "a": 436531
+    },
+    {
+     "raw": "Chauhans",
+     "nom": "Chauhan",
+     "desc": "Clan rajpoute du Rajasthan (Ajmer, Delhi), futur adversaire des Ghurides.",
+     "ppl": false,
+     "hl": false,
+     "col": "#a59a58",
+     "a": 121478
+    }
+   ]
+  },
+  {
+   "d": "VIIe – Xe siècles",
+   "t": "Thalassocraties et royaumes indianisés",
+   "x": "Par la route maritime entre l'Inde et la Chine, Srivijaya (Sumatra) contrôle par moments le détroit de Malacca. À Java, les Shailendra élèvent Borobudur (achevé en 825). Le Champa et le Chenla adoptent écritures, cultes hindous et bouddhistes venus de l'Inde ; en 802, Jayavarman II proclame l'indépendance du pays khmer vis-à-vis de Java.",
+   "snap": "800",
+   "blank": false,
+   "ar": [
+    [
+     "sea",
+     [
+      [
+       80.3,
+       13
+      ],
+      [
+       95,
+       6
+      ],
+      [
+       100,
+       4
+      ],
+      [
+       104.75,
+       -2.99
+      ],
+      [
+       107,
+       10
+      ],
+      [
+       110,
+       16
+      ],
+      [
+       113.26,
+       23.13
+      ]
+     ]
+    ]
+   ],
+   "pins": [
+    [
+     "Palembang",
+     104.75,
+     -2.99
+    ],
+    [
+     "Borobudur",
+     110.2,
+     -7.61
+    ],
+    [
+     "Kanchipuram",
+     79.7,
+     12.83
+    ],
+    [
+     "Canton",
+     113.26,
+     23.13
+    ],
+    [
+     "Kannauj",
+     79.919,
+     27.0564
+    ],
+    [
+     "Prambanan",
+     110.4917,
+     -7.7522
+    ]
+   ],
+   "hl": [
+    "Srivijaya Empire",
+    "Chen-La",
+    "Champa",
+    "Mataram"
+   ],
+   "src": [
+    "w:Srivijaya",
+    "w:Borobudur",
+    "w:Indianisation de l'Asie du Sud-Est"
+   ],
+   "k": [
+    [
+     "Srivijaya",
+     "Thalassocratie de Palembang qui taxe le passage du détroit de Malacca ; centre d'étude bouddhique visité par le moine Yijing (671).",
+     "Srivijaya Empire"
+    ],
+    [
+     "Borobudur",
+     "Considéré comme le plus grand temple bouddhique du monde, élevé par les Shailendra (vers 780–830)."
+    ],
+    [
+     "Mataram (Java)",
+     "Royaume javanais des Shailendra (bouddhistes) et des Sanjaya (hindous), qui bâtissent aussi Prambanan.",
+     "Mataram"
+    ],
+    [
+     "Chenla et Khmers",
+     "Le Chenla succède au Funan ; en 802, Jayavarman II proclame l'indépendance du pays khmer vis-à-vis de Java, début de l'empire khmer.",
+     "Chen-La"
+    ],
+    [
+     "Champa",
+     "Royaume côtier du centre du Viêt Nam, de culture hindoue, peuplé de Chams austronésiens.",
+     "Champa"
+    ],
+    [
+     "Kanchipuram et Canton",
+     "Ports et capitales aux deux bouts de la route : Kanchipuram des Pallava, Canton où vivent des marchands arabes et persans."
+    ],
+    [
+     "Pointillés bleus",
+     "Route maritime Inde – Asie du Sud-Est – Chine, rythmée par les moussons."
+    ],
+    [
+     "Inde vers 800",
+     "Trois puissances se disputent Kannauj : Pala (Bengale), Gurjara-Pratihara (nord-ouest), Rashtrakuta (Deccan).",
+     "Palas"
+    ]
+   ],
+   "ents": [
+    {
+     "raw": "Cyprus",
+     "nom": "Byzance",
+     "desc": "",
+     "ppl": false,
+     "hl": false,
+     "col": "#5d7d8c",
+     "a": 7782
+    },
+    {
+     "raw": "Hainan",
+     "nom": "Hainan",
+     "desc": "",
+     "ppl": false,
+     "hl": false,
+     "col": "#ad7d4c",
+     "a": 28570
+    },
+    {
+     "raw": "Champa",
+     "nom": "Champa",
+     "desc": "Royaume cham hindouisé du centre du Viêt Nam.",
+     "ppl": false,
+     "hl": true,
+     "col": "#c3a067",
+     "a": 105968
+    },
+    {
+     "raw": "Mon state",
+     "nom": "Pays môn",
+     "desc": "Cités-États mônes bouddhistes du bassin du Chao Phraya et de basse Birmanie.",
+     "ppl": false,
+     "hl": false,
+     "col": "#c08d3c",
+     "a": 94653
+    },
+    {
+     "raw": "Pyu state",
+     "nom": "Cités pyu",
+     "desc": "Cités-États pyu de haute Birmanie (Sri Ksetra), bouddhistes.",
+     "ppl": false,
+     "hl": false,
+     "col": "#9d6b45",
+     "a": 103695
+    },
+    {
+     "raw": "Abbasid Caliphate",
+     "nom": "Califat abbasside",
+     "desc": "Califat de Bagdad (750–1258).",
+     "ppl": false,
+     "hl": false,
+     "col": "#8f9e5b",
+     "a": 7447087
+    },
+    {
+     "raw": "Hindu states",
+     "nom": "Royaumes hindous",
+     "desc": "Royaumes hindous régionaux de l'Inde.",
+     "ppl": false,
+     "hl": false,
+     "col": "#5d7d8c",
+     "a": 495342
+    },
+    {
+     "raw": "Vallabhi",
+     "nom": "Maitraka (Valabhi)",
+     "desc": "Royaume des Maitraka au Gujarat (Ve–VIIIe s.), grand centre d'étude bouddhique.",
+     "ppl": false,
+     "hl": false,
+     "col": "#a86e55",
+     "a": 90025
+    },
+    {
+     "raw": "Hindu states",
+     "nom": "Royaumes hindous",
+     "desc": "Royaumes hindous régionaux de l'Inde.",
+     "ppl": false,
+     "hl": false,
+     "col": "#5d7d8c",
+     "a": 374780
+    },
+    {
+     "raw": "Rashtrakuta state",
+     "nom": "Rashtrakuta",
+     "desc": "Dynastie du Deccan (753–982), bâtisseuse du temple d'Ellora.",
+     "ppl": false,
+     "hl": false,
+     "col": "#a59a58",
+     "a": 501819
+    },
+    {
+     "raw": "Nan Chao",
+     "nom": "Nanzhao",
+     "desc": "Royaume du Yunnan (738–902), entre Tang et Tibet.",
+     "ppl": false,
+     "hl": false,
+     "col": "#86705a",
+     "a": 395783
+    },
+    {
+     "raw": "Dvaravati",
+     "nom": "Dvaravati",
+     "desc": "Cités-États mônes bouddhistes du bassin du Chao Phraya et de basse Birmanie.",
+     "ppl": false,
+     "hl": false,
+     "col": "#b78a5b",
+     "a": 60995
+    },
+    {
+     "raw": "Chen-La",
+     "nom": "Chenla",
+     "desc": "Royaume khmer du Mékong, prédécesseur d'Angkor.",
+     "ppl": false,
+     "hl": true,
+     "col": "#5f8064",
+     "a": 249967
+    },
+    {
+     "raw": "Rajput Clans and Small States",
+     "nom": "Principautés taï et môn",
+     "desc": "Cités mônes et principautés du nord de l'Asie du Sud-Est, où les groupes taï arrivent entre le VIIIe et le Xe s.",
+     "ppl": false,
+     "hl": false,
+     "col": "#ab8778",
+     "a": 850164
+    },
+    {
+     "raw": "Silia",
+     "nom": "Silla unifié",
+     "desc": "Royaume coréen du sud-est, qui unifie la péninsule en 668–676.",
+     "ppl": false,
+     "hl": false,
+     "col": "#b78a5b",
+     "a": 133613
+    },
+    {
+     "raw": "Parhae",
+     "nom": "Balhae",
+     "desc": "Royaume de Mandchourie et du nord de la Corée (698–926).",
+     "ppl": false,
+     "hl": false,
+     "col": "#ab8778",
+     "a": 226989
+    },
+    {
+     "raw": "Tang Empire",
+     "nom": "Empire Tang",
+     "desc": "Empire chinois des Tang (618–907).",
+     "ppl": false,
+     "hl": false,
+     "col": "#7e9472",
+     "a": 3204879
+    },
+    {
+     "raw": "Pallava state",
+     "nom": "Pallava",
+     "desc": "Dynastie tamoule de Kanchipuram (temples de Mahabalipuram).",
+     "ppl": false,
+     "hl": false,
+     "col": "#c3a067",
+     "a": 127490
+    },
+    {
+     "raw": "Pandya state",
+     "nom": "Pandya",
+     "desc": "",
+     "ppl": false,
+     "hl": false,
+     "col": "#8a7aa0",
+     "a": 37902
+    },
+    {
+     "raw": "Sinhalese kingdoms",
+     "nom": "Anuradhapura",
+     "desc": "Royaume cinghalais d'Anuradhapura (Sri Lanka), foyer du bouddhisme theravada.",
+     "ppl": false,
+     "hl": false,
+     "col": "#8a7aa0",
+     "a": 59360
+    },
+    {
+     "raw": "Japan",
+     "nom": "Japon",
+     "desc": "État japonais centralisé autour de la cour impériale.",
+     "ppl": false,
+     "hl": false,
+     "col": "#6b889a",
+     "a": 247720
+    },
+    {
+     "raw": "Ainu",
+     "nom": "Aïnous",
+     "desc": "Peuple de chasseurs-pêcheurs du nord du Japon, de Sakhaline et des Kouriles.",
+     "ppl": true,
+     "hl": false,
+     "col": "#ad7d4c",
+     "a": 142863
+    },
+    {
+     "raw": "Srivijaya Empire",
+     "nom": "Srivijaya",
+     "desc": "Thalassocratie de Sumatra, maîtresse du détroit de Malacca.",
+     "ppl": false,
+     "hl": true,
+     "col": "#6c8f88",
+     "a": 506543
+    },
+    {
+     "raw": "minor Hindu and Buddhist states",
+     "nom": "États hindous et bouddhistes",
+     "desc": "Petits États indianisés d'Asie du Sud-Est insulaire.",
+     "ppl": false,
+     "hl": false,
+     "col": "#b36a6a",
+     "a": 223966
+    },
+    {
+     "raw": "Mataram",
+     "nom": "Mataram (Java)",
+     "desc": "Royaume javanais, bâtisseur de Borobudur et Prambanan, déplacé vers l'est de Java au Xe s.",
+     "ppl": false,
+     "hl": true,
+     "col": "#a86e55",
+     "a": 117279
+    },
+    {
+     "raw": "Papuans",
+     "nom": "Papous",
+     "desc": "Peuples de Nouvelle-Guinée, horticulteurs depuis plus de 7 000 ans.",
+     "ppl": true,
+     "hl": false,
+     "col": "#5f8064",
+     "a": 361714
+    },
+    {
+     "raw": "Malay",
+     "nom": "Peuples malais",
+     "desc": "Peuples austronésiens de l'archipel, navigateurs et riziculteurs.",
+     "ppl": true,
+     "hl": false,
+     "col": "#8a7aa0",
+     "a": 912772
+    },
+    {
+     "raw": "Uyghurs",
+     "nom": "Khaganat ouïghour",
+     "desc": "Khaganat ouïghour de Mongolie (744–840), puis royaumes du Gansu et de Tourfan.",
+     "ppl": false,
+     "hl": false,
+     "col": "#a86e55",
+     "a": 3785698
+    },
+    {
+     "raw": "Tungus",
+     "nom": "Toungouses",
+     "desc": "Peuples toungouses de Mandchourie et de Sibérie orientale, chasseurs et éleveurs.",
+     "ppl": true,
+     "hl": false,
+     "col": "#b78a5b",
+     "a": 2071878
+    },
+    {
+     "raw": "Gurjara Pratihara",
+     "nom": "Gurjara-Pratihara",
+     "desc": "Dynastie du nord de l'Inde (VIIIe–XIe s.), qui arrête l'avancée arabe au Sind.",
+     "ppl": false,
+     "hl": false,
+     "col": "#6b889a",
+     "a": 680042
+    },
+    {
+     "raw": "Baltic tribes",
+     "nom": "Baltic tribes",
+     "desc": "",
+     "ppl": false,
+     "hl": false,
+     "col": "#5f8064",
+     "a": 22082
+    },
+    {
+     "raw": "Khazars",
+     "nom": "Khazars",
+     "desc": "Khaganat turc de la basse Volga et du Caucase du Nord (VIIe–Xe s.).",
+     "ppl": false,
+     "hl": false,
+     "col": "#5f8064",
+     "a": 1288763
+    },
+    {
+     "raw": "Arctic marine mammal hunters",
+     "nom": "Chasseurs arctiques",
+     "desc": "Chasseurs de mammifères marins des côtes arctiques (cultures esquimaudes anciennes).",
+     "ppl": true,
+     "hl": false,
+     "col": "#7e9472",
+     "a": 828581
+    },
+    {
+     "raw": "Tibetan Empire",
+     "nom": "Empire tibétain",
+     "desc": "Empire tibétain (VIIe–IXe s.), puis principautés après 842.",
+     "ppl": false,
+     "hl": false,
+     "col": "#ab8778",
+     "a": 4472884
+    },
+    {
+     "raw": "Byzantine Empire",
+     "nom": "Empire byzantin",
+     "desc": "Empire romain d'Orient, capitale Constantinople.",
+     "ppl": false,
+     "hl": false,
+     "col": "#8a7aa0",
+     "a": 522020
+    },
+    {
+     "raw": "Sámi",
+     "nom": "Sames",
+     "desc": "Éleveurs de rennes et pêcheurs du nord de la Fennoscandie.",
+     "ppl": true,
+     "hl": false,
+     "col": "#7e9472",
+     "a": 155684
+    },
+    {
+     "raw": "Rus' Khaganate",
+     "nom": "Khaganat de la Rus'",
+     "desc": "Premier État des Rus', sur les routes fluviales entre Baltique et mer Noire.",
+     "ppl": false,
+     "hl": false,
+     "col": "#ad7d4c",
+     "a": 121864
+    },
+    {
+     "raw": "Paleo-Siberian hunter-gatherers",
+     "nom": "Peuples paléo-sibériens",
+     "desc": "Chasseurs, pêcheurs et éleveurs de rennes de Sibérie orientale (Tchouktches, Koriaks, Ioukaguirs).",
+     "ppl": true,
+     "hl": false,
+     "col": "#c08d3c",
+     "a": 5660715
+    },
+    {
+     "raw": "Slavonic tribes",
+     "nom": "Peuples slaves",
+     "desc": "Peuples slaves orientaux, avant la formation de la Rus' de Kiev.",
+     "ppl": true,
+     "hl": false,
+     "col": "#6b889a",
+     "a": 551272
+    },
+    {
+     "raw": "Volga Bulgars",
+     "nom": "Bulgares de la Volga",
+     "desc": "État turc de la moyenne Volga, converti à l'islam en 922.",
+     "ppl": false,
+     "hl": false,
+     "col": "#8f9e5b",
+     "a": 263583
+    },
+    {
+     "raw": "Bashkirs",
+     "nom": "Bachkirs",
+     "desc": "Peuple turc de l'Oural méridional.",
+     "ppl": true,
+     "hl": false,
+     "col": "#9a8768",
+     "a": 410086
+    },
+    {
+     "raw": "Mordvinians",
+     "nom": "Mordves",
+     "desc": "Peuples finno-ougriens de la Volga et de l'Oural.",
+     "ppl": true,
+     "hl": false,
+     "col": "#86705a",
+     "a": 154637
+    },
+    {
+     "raw": "Finns",
+     "nom": "Finns",
+     "desc": "",
+     "ppl": false,
+     "hl": false,
+     "col": "#b78a5b",
+     "a": 10709
+    },
+    {
+     "raw": "Mari",
+     "nom": "Maris",
+     "desc": "Peuples finno-ougriens de la Volga et de l'Oural.",
+     "ppl": true,
+     "hl": false,
+     "col": "#a86e55",
+     "a": 55550
+    },
+    {
+     "raw": "Permians",
+     "nom": "Permiens",
+     "desc": "Peuples finno-ougriens de la Volga et de l'Oural.",
+     "ppl": true,
+     "hl": false,
+     "col": "#a86e55",
+     "a": 1031466
+    },
+    {
+     "raw": "Finno-Ugric taiga hunter-gatherers",
+     "nom": "Peuples ouraliens",
+     "desc": "Peuples ouraliens de la taïga (ancêtres des Khantys, Mansis, Samoyèdes).",
+     "ppl": true,
+     "hl": false,
+     "col": "#a59a58",
+     "a": 1911926
+    },
+    {
+     "raw": "Karelians",
+     "nom": "Caréliens",
+     "desc": "Peuples finniques des forêts du nord-ouest de la Russie.",
+     "ppl": true,
+     "hl": false,
+     "col": "#6c8f88",
+     "a": 113487
+    },
+    {
+     "raw": "Veps",
+     "nom": "Vepses",
+     "desc": "Peuples finniques des forêts du nord-ouest de la Russie.",
+     "ppl": true,
+     "hl": false,
+     "col": "#5f8064",
+     "a": 152576
+    },
+    {
+     "raw": "Palas",
+     "nom": "Pala",
+     "desc": "Dynastie bouddhiste du Bengale et du Bihar (VIIIe–XIIe s.).",
+     "ppl": false,
+     "hl": false,
+     "col": "#ab8778",
+     "a": 436531
+    },
+    {
+     "raw": "Chauhans",
+     "nom": "Chauhan",
+     "desc": "Clan rajpoute du Rajasthan (Ajmer, Delhi), futur adversaire des Ghurides.",
+     "ppl": false,
+     "hl": false,
+     "col": "#a59a58",
+     "a": 121478
+    }
+   ]
+  },
+  {
+   "d": "VIIe – IXe siècles",
+   "t": "Corée et Japon : des États sur le modèle Tang",
+   "x": "Le Silla unifie la majeure partie de la péninsule coréenne (668–676) ; au nord, le Balhae (698–926) lui fait face. Au Japon, les capitales de Nara (710) puis Heian-kyō (794) reproduisent le plan de Chang'an.",
+   "snap": "800",
+   "blank": false,
+   "ar": [],
+   "pins": [
+    [
+     "Gyeongju",
+     129.21,
+     35.84
+    ],
+    [
+     "Nara",
+     135.83,
+     34.68
+    ],
+    [
+     "Heian-kyō",
+     135.77,
+     35.01
+    ],
+    [
+     "Chang'an",
+     108.858,
+     34.308
+    ]
+   ],
+   "hl": [
+    "Silia",
+    "Parhae",
+    "Japan"
+   ],
+   "src": [
+    "w:Silla unifié",
+    "w:Balhae",
+    "w:Époque de Nara"
+   ],
+   "k": [
+    [
+     "Silla unifié",
+     "Allié aux Tang, il détruit le Baekje (660) et le Koguryo (668), puis chasse les troupes chinoises lors d'une guerre de 670 à 676 ; le bouddhisme y fleurit (Bulguksa).",
+     "Silia"
+    ],
+    [
+     "Balhae",
+     "Fondé en 698 par des réfugiés du Koguryo et des Mohe ; prospère jusqu'à sa destruction par les Khitans (926).",
+     "Parhae"
+    ],
+    [
+     "Japon",
+     "État centralisé sur le modèle chinois (réforme de Taika, 645 ; code de Taihō, 701–702).",
+     "Japan"
+    ],
+    [
+     "Gyeongju",
+     "Capitale du Silla, l'une des grandes villes d'Asie orientale."
+    ],
+    [
+     "Nara et Heian-kyō",
+     "Capitales japonaises successives (710, 794) au plan en damier ; Heian-kyō deviendra Kyoto."
+    ]
+   ],
+   "ents": [
+    {
+     "raw": "Cyprus",
+     "nom": "Byzance",
+     "desc": "",
+     "ppl": false,
+     "hl": false,
+     "col": "#5d7d8c",
+     "a": 7782
+    },
+    {
+     "raw": "Hainan",
+     "nom": "Hainan",
+     "desc": "",
+     "ppl": false,
+     "hl": false,
+     "col": "#ad7d4c",
+     "a": 28570
+    },
+    {
+     "raw": "Champa",
+     "nom": "Champa",
+     "desc": "Royaume cham hindouisé du centre du Viêt Nam.",
+     "ppl": false,
+     "hl": false,
+     "col": "#c3a067",
+     "a": 105968
+    },
+    {
+     "raw": "Mon state",
+     "nom": "Pays môn",
+     "desc": "Cités-États mônes bouddhistes du bassin du Chao Phraya et de basse Birmanie.",
+     "ppl": false,
+     "hl": false,
+     "col": "#c08d3c",
+     "a": 94653
+    },
+    {
+     "raw": "Pyu state",
+     "nom": "Cités pyu",
+     "desc": "Cités-États pyu de haute Birmanie (Sri Ksetra), bouddhistes.",
+     "ppl": false,
+     "hl": false,
+     "col": "#9d6b45",
+     "a": 103695
+    },
+    {
+     "raw": "Abbasid Caliphate",
+     "nom": "Califat abbasside",
+     "desc": "Califat de Bagdad (750–1258).",
+     "ppl": false,
+     "hl": false,
+     "col": "#8f9e5b",
+     "a": 7447087
+    },
+    {
+     "raw": "Hindu states",
+     "nom": "Royaumes hindous",
+     "desc": "Royaumes hindous régionaux de l'Inde.",
+     "ppl": false,
+     "hl": false,
+     "col": "#5d7d8c",
+     "a": 495342
+    },
+    {
+     "raw": "Vallabhi",
+     "nom": "Maitraka (Valabhi)",
+     "desc": "Royaume des Maitraka au Gujarat (Ve–VIIIe s.), grand centre d'étude bouddhique.",
+     "ppl": false,
+     "hl": false,
+     "col": "#a86e55",
+     "a": 90025
+    },
+    {
+     "raw": "Hindu states",
+     "nom": "Royaumes hindous",
+     "desc": "Royaumes hindous régionaux de l'Inde.",
+     "ppl": false,
+     "hl": false,
+     "col": "#5d7d8c",
+     "a": 374780
+    },
+    {
+     "raw": "Rashtrakuta state",
+     "nom": "Rashtrakuta",
+     "desc": "Dynastie du Deccan (753–982), bâtisseuse du temple d'Ellora.",
+     "ppl": false,
+     "hl": false,
+     "col": "#a59a58",
+     "a": 501819
+    },
+    {
+     "raw": "Nan Chao",
+     "nom": "Nanzhao",
+     "desc": "Royaume du Yunnan (738–902), entre Tang et Tibet.",
+     "ppl": false,
+     "hl": false,
+     "col": "#86705a",
+     "a": 395783
+    },
+    {
+     "raw": "Dvaravati",
+     "nom": "Dvaravati",
+     "desc": "Cités-États mônes bouddhistes du bassin du Chao Phraya et de basse Birmanie.",
+     "ppl": false,
+     "hl": false,
+     "col": "#b78a5b",
+     "a": 60995
+    },
+    {
+     "raw": "Chen-La",
+     "nom": "Chenla",
+     "desc": "Royaume khmer du Mékong, prédécesseur d'Angkor.",
+     "ppl": false,
+     "hl": false,
+     "col": "#5f8064",
+     "a": 249967
+    },
+    {
+     "raw": "Rajput Clans and Small States",
+     "nom": "Principautés taï et môn",
+     "desc": "Cités mônes et principautés du nord de l'Asie du Sud-Est, où les groupes taï arrivent entre le VIIIe et le Xe s.",
+     "ppl": false,
+     "hl": false,
+     "col": "#ab8778",
+     "a": 850164
+    },
+    {
+     "raw": "Silia",
+     "nom": "Silla unifié",
+     "desc": "Royaume coréen du sud-est, qui unifie la péninsule en 668–676.",
+     "ppl": false,
+     "hl": true,
+     "col": "#b78a5b",
+     "a": 133613
+    },
+    {
+     "raw": "Parhae",
+     "nom": "Balhae",
+     "desc": "Royaume de Mandchourie et du nord de la Corée (698–926).",
+     "ppl": false,
+     "hl": true,
+     "col": "#ab8778",
+     "a": 226989
+    },
+    {
+     "raw": "Tang Empire",
+     "nom": "Empire Tang",
+     "desc": "Empire chinois des Tang (618–907).",
+     "ppl": false,
+     "hl": false,
+     "col": "#7e9472",
+     "a": 3204879
+    },
+    {
+     "raw": "Pallava state",
+     "nom": "Pallava",
+     "desc": "Dynastie tamoule de Kanchipuram (temples de Mahabalipuram).",
+     "ppl": false,
+     "hl": false,
+     "col": "#c3a067",
+     "a": 127490
+    },
+    {
+     "raw": "Pandya state",
+     "nom": "Pandya",
+     "desc": "",
+     "ppl": false,
+     "hl": false,
+     "col": "#8a7aa0",
+     "a": 37902
+    },
+    {
+     "raw": "Sinhalese kingdoms",
+     "nom": "Anuradhapura",
+     "desc": "Royaume cinghalais d'Anuradhapura (Sri Lanka), foyer du bouddhisme theravada.",
+     "ppl": false,
+     "hl": false,
+     "col": "#8a7aa0",
+     "a": 59360
+    },
+    {
+     "raw": "Japan",
+     "nom": "Japon",
+     "desc": "État japonais centralisé autour de la cour impériale.",
+     "ppl": false,
+     "hl": true,
+     "col": "#6b889a",
+     "a": 247720
+    },
+    {
+     "raw": "Ainu",
+     "nom": "Aïnous",
+     "desc": "Peuple de chasseurs-pêcheurs du nord du Japon, de Sakhaline et des Kouriles.",
+     "ppl": true,
+     "hl": false,
+     "col": "#ad7d4c",
+     "a": 142863
+    },
+    {
+     "raw": "Srivijaya Empire",
+     "nom": "Srivijaya",
+     "desc": "Thalassocratie de Sumatra, maîtresse du détroit de Malacca.",
+     "ppl": false,
+     "hl": false,
+     "col": "#6c8f88",
+     "a": 506543
+    },
+    {
+     "raw": "minor Hindu and Buddhist states",
+     "nom": "États hindous et bouddhistes",
+     "desc": "Petits États indianisés d'Asie du Sud-Est insulaire.",
+     "ppl": false,
+     "hl": false,
+     "col": "#b36a6a",
+     "a": 223966
+    },
+    {
+     "raw": "Mataram",
+     "nom": "Mataram (Java)",
+     "desc": "Royaume javanais, bâtisseur de Borobudur et Prambanan, déplacé vers l'est de Java au Xe s.",
+     "ppl": false,
+     "hl": false,
+     "col": "#a86e55",
+     "a": 117279
+    },
+    {
+     "raw": "Papuans",
+     "nom": "Papous",
+     "desc": "Peuples de Nouvelle-Guinée, horticulteurs depuis plus de 7 000 ans.",
+     "ppl": true,
+     "hl": false,
+     "col": "#5f8064",
+     "a": 361714
+    },
+    {
+     "raw": "Malay",
+     "nom": "Peuples malais",
+     "desc": "Peuples austronésiens de l'archipel, navigateurs et riziculteurs.",
+     "ppl": true,
+     "hl": false,
+     "col": "#8a7aa0",
+     "a": 912772
+    },
+    {
+     "raw": "Uyghurs",
+     "nom": "Khaganat ouïghour",
+     "desc": "Khaganat ouïghour de Mongolie (744–840), puis royaumes du Gansu et de Tourfan.",
+     "ppl": false,
+     "hl": false,
+     "col": "#a86e55",
+     "a": 3785698
+    },
+    {
+     "raw": "Tungus",
+     "nom": "Toungouses",
+     "desc": "Peuples toungouses de Mandchourie et de Sibérie orientale, chasseurs et éleveurs.",
+     "ppl": true,
+     "hl": false,
+     "col": "#b78a5b",
+     "a": 2071878
+    },
+    {
+     "raw": "Gurjara Pratihara",
+     "nom": "Gurjara-Pratihara",
+     "desc": "Dynastie du nord de l'Inde (VIIIe–XIe s.), qui arrête l'avancée arabe au Sind.",
+     "ppl": false,
+     "hl": false,
+     "col": "#6b889a",
+     "a": 680042
+    },
+    {
+     "raw": "Baltic tribes",
+     "nom": "Baltic tribes",
+     "desc": "",
+     "ppl": false,
+     "hl": false,
+     "col": "#5f8064",
+     "a": 22082
+    },
+    {
+     "raw": "Khazars",
+     "nom": "Khazars",
+     "desc": "Khaganat turc de la basse Volga et du Caucase du Nord (VIIe–Xe s.).",
+     "ppl": false,
+     "hl": false,
+     "col": "#5f8064",
+     "a": 1288763
+    },
+    {
+     "raw": "Arctic marine mammal hunters",
+     "nom": "Chasseurs arctiques",
+     "desc": "Chasseurs de mammifères marins des côtes arctiques (cultures esquimaudes anciennes).",
+     "ppl": true,
+     "hl": false,
+     "col": "#7e9472",
+     "a": 828581
+    },
+    {
+     "raw": "Tibetan Empire",
+     "nom": "Empire tibétain",
+     "desc": "Empire tibétain (VIIe–IXe s.), puis principautés après 842.",
+     "ppl": false,
+     "hl": false,
+     "col": "#ab8778",
+     "a": 4472884
+    },
+    {
+     "raw": "Byzantine Empire",
+     "nom": "Empire byzantin",
+     "desc": "Empire romain d'Orient, capitale Constantinople.",
+     "ppl": false,
+     "hl": false,
+     "col": "#8a7aa0",
+     "a": 522020
+    },
+    {
+     "raw": "Sámi",
+     "nom": "Sames",
+     "desc": "Éleveurs de rennes et pêcheurs du nord de la Fennoscandie.",
+     "ppl": true,
+     "hl": false,
+     "col": "#7e9472",
+     "a": 155684
+    },
+    {
+     "raw": "Rus' Khaganate",
+     "nom": "Khaganat de la Rus'",
+     "desc": "Premier État des Rus', sur les routes fluviales entre Baltique et mer Noire.",
+     "ppl": false,
+     "hl": false,
+     "col": "#ad7d4c",
+     "a": 121864
+    },
+    {
+     "raw": "Paleo-Siberian hunter-gatherers",
+     "nom": "Peuples paléo-sibériens",
+     "desc": "Chasseurs, pêcheurs et éleveurs de rennes de Sibérie orientale (Tchouktches, Koriaks, Ioukaguirs).",
+     "ppl": true,
+     "hl": false,
+     "col": "#c08d3c",
+     "a": 5660715
+    },
+    {
+     "raw": "Slavonic tribes",
+     "nom": "Peuples slaves",
+     "desc": "Peuples slaves orientaux, avant la formation de la Rus' de Kiev.",
+     "ppl": true,
+     "hl": false,
+     "col": "#6b889a",
+     "a": 551272
+    },
+    {
+     "raw": "Volga Bulgars",
+     "nom": "Bulgares de la Volga",
+     "desc": "État turc de la moyenne Volga, converti à l'islam en 922.",
+     "ppl": false,
+     "hl": false,
+     "col": "#8f9e5b",
+     "a": 263583
+    },
+    {
+     "raw": "Bashkirs",
+     "nom": "Bachkirs",
+     "desc": "Peuple turc de l'Oural méridional.",
+     "ppl": true,
+     "hl": false,
+     "col": "#9a8768",
+     "a": 410086
+    },
+    {
+     "raw": "Mordvinians",
+     "nom": "Mordves",
+     "desc": "Peuples finno-ougriens de la Volga et de l'Oural.",
+     "ppl": true,
+     "hl": false,
+     "col": "#86705a",
+     "a": 154637
+    },
+    {
+     "raw": "Finns",
+     "nom": "Finns",
+     "desc": "",
+     "ppl": false,
+     "hl": false,
+     "col": "#b78a5b",
+     "a": 10709
+    },
+    {
+     "raw": "Mari",
+     "nom": "Maris",
+     "desc": "Peuples finno-ougriens de la Volga et de l'Oural.",
+     "ppl": true,
+     "hl": false,
+     "col": "#a86e55",
+     "a": 55550
+    },
+    {
+     "raw": "Permians",
+     "nom": "Permiens",
+     "desc": "Peuples finno-ougriens de la Volga et de l'Oural.",
+     "ppl": true,
+     "hl": false,
+     "col": "#a86e55",
+     "a": 1031466
+    },
+    {
+     "raw": "Finno-Ugric taiga hunter-gatherers",
+     "nom": "Peuples ouraliens",
+     "desc": "Peuples ouraliens de la taïga (ancêtres des Khantys, Mansis, Samoyèdes).",
+     "ppl": true,
+     "hl": false,
+     "col": "#a59a58",
+     "a": 1911926
+    },
+    {
+     "raw": "Karelians",
+     "nom": "Caréliens",
+     "desc": "Peuples finniques des forêts du nord-ouest de la Russie.",
+     "ppl": true,
+     "hl": false,
+     "col": "#6c8f88",
+     "a": 113487
+    },
+    {
+     "raw": "Veps",
+     "nom": "Vepses",
+     "desc": "Peuples finniques des forêts du nord-ouest de la Russie.",
+     "ppl": true,
+     "hl": false,
+     "col": "#5f8064",
+     "a": 152576
+    },
+    {
+     "raw": "Palas",
+     "nom": "Pala",
+     "desc": "Dynastie bouddhiste du Bengale et du Bihar (VIIIe–XIIe s.).",
+     "ppl": false,
+     "hl": false,
+     "col": "#ab8778",
+     "a": 436531
+    },
+    {
+     "raw": "Chauhans",
+     "nom": "Chauhan",
+     "desc": "Clan rajpoute du Rajasthan (Ajmer, Delhi), futur adversaire des Ghurides.",
+     "ppl": false,
+     "hl": false,
+     "col": "#a59a58",
+     "a": 121478
+    }
+   ]
+  },
+  {
+   "d": "750 – 1000",
+   "t": "Bagdad et la renaissance persane",
+   "x": "La Bagdad des Abbassides attire savants et traducteurs : al-Khwarizmi y fonde l'algèbre (IXe s.) et le papier s'y répand. À l'est, les Samanides de Boukhara (819–999) font renaître la langue persane (Roudaki) tout en employant des esclaves militaires turcs, futurs maîtres de la région.",
+   "snap": "900",
+   "blank": false,
+   "ar": [
+    [
+     "trade",
+     [
+      [
+       44.36,
+       33.31
+      ],
+      [
+       51.4,
+       35.6
+      ],
+      [
+       59.6,
+       36.3
+      ],
+      [
+       64.42,
+       39.77
+      ],
+      [
+       66.96,
+       39.65
+      ]
+     ]
+    ]
+   ],
+   "pins": [
+    [
+     "Bagdad",
+     44.36,
+     33.31
+    ],
+    [
+     "Boukhara",
+     64.42,
+     39.77
+    ],
+    [
+     "Nichapour",
+     58.8,
+     36.21
+    ]
+   ],
+   "hl": [
+    "Abbasid Caliphate",
+    "Samanid Empire",
+    "Saffarids"
+   ],
+   "src": [
+    "w:Maison de la sagesse",
+    "w:Al-Khwârizmî",
+    "w:Samanides"
+   ],
+   "k": [
+    [
+     "Califat abbasside",
+     "Apogée sous Harun al-Rachid (786–809) et al-Ma'mun ; il se fragmente ensuite en émirats autonomes.",
+     "Abbasid Caliphate"
+    ],
+    [
+     "Bagdad",
+     "Maison de la Sagesse : traduction des savoirs grecs, persans et indiens ; papeteries dès la fin du VIIIe s."
+    ],
+    [
+     "Samanides",
+     "Émirs persanisés de Boukhara (819–999) ; mécènes de Roudaki ; Ferdowsi poursuit sous leur règne l'œuvre de Daqiqi et achève le Shâhnâmeh en 994 (seconde version en 1010).",
+     "Samanid Empire"
+    ],
+    [
+     "Saffarides",
+     "Dynastie du Sistan (861–1003) qui défie les Abbassides et ouvre l'ère des émirats iraniens.",
+     "Saffarids"
+    ],
+    [
+     "Boukhara et Nichapour",
+     "Grandes villes savantes et marchandes du Khorasan et de la Transoxiane."
+    ],
+    [
+     "Pointillés jaunes",
+     "Commerce de Bagdad avec l'Asie centrale (soie, papier, esclaves turcs) et les steppes (fourrures)."
+    ],
+    [
+     "Steppes",
+     "Oghouz, Kimeks et Karlouks : peuples turcs dont sortiront Seldjoukides et Karakhanides.",
+     "Karluks"
+    ]
+   ],
+   "ents": [
+    {
+     "raw": "Cyprus",
+     "nom": "Byzance",
+     "desc": "",
+     "ppl": false,
+     "hl": false,
+     "col": "#5d7d8c",
+     "a": 7782
+    },
+    {
+     "raw": "Hainan",
+     "nom": "Hainan",
+     "desc": "",
+     "ppl": false,
+     "hl": false,
+     "col": "#ad7d4c",
+     "a": 28570
+    },
+    {
+     "raw": "Champa",
+     "nom": "Champa",
+     "desc": "Royaume cham hindouisé du centre du Viêt Nam.",
+     "ppl": false,
+     "hl": false,
+     "col": "#c3a067",
+     "a": 105967
+    },
+    {
+     "raw": "Mon States",
+     "nom": "Pays môn",
+     "desc": "Cités-États mônes bouddhistes du bassin du Chao Phraya et de basse Birmanie.",
+     "ppl": false,
+     "hl": false,
+     "col": "#c3a067",
+     "a": 94651
+    },
+    {
+     "raw": "Pagan",
+     "nom": "Pagan",
+     "desc": "Royaume birman de l'Irrawaddy, fondé au IXe s.",
+     "ppl": false,
+     "hl": false,
+     "col": "#ad7d4c",
+     "a": 103672
+    },
+    {
+     "raw": "Sindh",
+     "nom": "Sind (émirat)",
+     "desc": "Émirats arabes de la vallée de l'Indus, issus de la conquête arabe (vers 711–714).",
+     "ppl": false,
+     "hl": false,
+     "col": "#6b889a",
+     "a": 131092
+    },
+    {
+     "raw": "Cholas",
+     "nom": "Chola",
+     "desc": "",
+     "ppl": false,
+     "hl": false,
+     "col": "#8a7aa0",
+     "a": 36844
+    },
+    {
+     "raw": "Nan Chao",
+     "nom": "Nanzhao",
+     "desc": "Royaume du Yunnan (738–902), auquel succède le royaume de Dali (937).",
+     "ppl": false,
+     "hl": false,
+     "col": "#86705a",
+     "a": 395786
+    },
+    {
+     "raw": "Tibetan Empire",
+     "nom": "Tibet (fragmenté après 842)",
+     "desc": "Empire tibétain (VIIe–IXe s.), puis principautés après 842.",
+     "ppl": false,
+     "hl": false,
+     "col": "#ab8778",
+     "a": 4472881
+    },
+    {
+     "raw": "Tang Empire",
+     "nom": "Empire Tang (fin en 907)",
+     "desc": "Empire chinois des Tang (618–907).",
+     "ppl": false,
+     "hl": false,
+     "col": "#7e9472",
+     "a": 3204698
+    },
+    {
+     "raw": "Pallava",
+     "nom": "Pallava",
+     "desc": "Dynastie tamoule de Kanchipuram (temples de Mahabalipuram).",
+     "ppl": false,
+     "hl": false,
+     "col": "#b36a6a",
+     "a": 127490
+    },
+    {
+     "raw": "Pandya state",
+     "nom": "Pandya",
+     "desc": "",
+     "ppl": false,
+     "hl": false,
+     "col": "#8a7aa0",
+     "a": 37902
+    },
+    {
+     "raw": "Lambakannas",
+     "nom": "Anuradhapura",
+     "desc": "Royaume cinghalais d'Anuradhapura (Sri Lanka), foyer du bouddhisme theravada.",
+     "ppl": false,
+     "hl": false,
+     "col": "#b36a6a",
+     "a": 59360
+    },
+    {
+     "raw": "Yamato",
+     "nom": "Japon (Heian)",
+     "desc": "État japonais centralisé autour de la cour impériale.",
+     "ppl": false,
+     "hl": false,
+     "col": "#c08d3c",
+     "a": 247720
+    },
+    {
+     "raw": "Ainu",
+     "nom": "Aïnous",
+     "desc": "Peuple de chasseurs-pêcheurs du nord du Japon, de Sakhaline et des Kouriles.",
+     "ppl": true,
+     "hl": false,
+     "col": "#ad7d4c",
+     "a": 142863
+    },
+    {
+     "raw": "Mataram",
+     "nom": "Mataram (Java)",
+     "desc": "Royaume javanais, bâtisseur de Borobudur et Prambanan, déplacé vers l'est de Java au Xe s.",
+     "ppl": false,
+     "hl": false,
+     "col": "#a86e55",
+     "a": 117279
+    },
+    {
+     "raw": "Papuans",
+     "nom": "Papous",
+     "desc": "Peuples de Nouvelle-Guinée, horticulteurs depuis plus de 7 000 ans.",
+     "ppl": true,
+     "hl": false,
+     "col": "#5f8064",
+     "a": 361714
+    },
+    {
+     "raw": "Malay",
+     "nom": "Peuples malais",
+     "desc": "Peuples austronésiens de l'archipel, navigateurs et riziculteurs.",
+     "ppl": true,
+     "hl": false,
+     "col": "#8a7aa0",
+     "a": 912772
+    },
+    {
+     "raw": "Uyghurs",
+     "nom": "Royaumes ouïghours (après 840)",
+     "desc": "Khaganat ouïghour de Mongolie (744–840), puis royaumes du Gansu et de Tourfan.",
+     "ppl": false,
+     "hl": false,
+     "col": "#a86e55",
+     "a": 2635625
+    },
+    {
+     "raw": "Tungus",
+     "nom": "Toungouses",
+     "desc": "Peuples toungouses de Mandchourie et de Sibérie orientale, chasseurs et éleveurs.",
+     "ppl": true,
+     "hl": false,
+     "col": "#b78a5b",
+     "a": 2095725
+    },
+    {
+     "raw": "Baltic tribes",
+     "nom": "Baltic tribes",
+     "desc": "",
+     "ppl": false,
+     "hl": false,
+     "col": "#5f8064",
+     "a": 17173
+    },
+    {
+     "raw": "Paleo-Siberian hunter-gatherers",
+     "nom": "Peuples paléo-sibériens",
+     "desc": "Chasseurs, pêcheurs et éleveurs de rennes de Sibérie orientale (Tchouktches, Koriaks, Ioukaguirs).",
+     "ppl": true,
+     "hl": false,
+     "col": "#c08d3c",
+     "a": 5743474
+    },
+    {
+     "raw": "Arctic marine mammal hunters",
+     "nom": "Chasseurs arctiques",
+     "desc": "Chasseurs de mammifères marins des côtes arctiques (cultures esquimaudes anciennes).",
+     "ppl": true,
+     "hl": false,
+     "col": "#7e9472",
+     "a": 828581
+    },
+    {
+     "raw": "Sami",
+     "nom": "Sames",
+     "desc": "Éleveurs de rennes et pêcheurs du nord de la Fennoscandie.",
+     "ppl": true,
+     "hl": false,
+     "col": "#5d7d8c",
+     "a": 155807
+    },
+    {
+     "raw": "Byzantine Empire",
+     "nom": "Empire byzantin",
+     "desc": "Empire romain d'Orient, capitale Constantinople.",
+     "ppl": false,
+     "hl": false,
+     "col": "#8a7aa0",
+     "a": 522020
+    },
+    {
+     "raw": "Finno-Ugric taiga hunter-gatherers",
+     "nom": "Peuples ouraliens",
+     "desc": "Peuples ouraliens de la taïga (ancêtres des Khantys, Mansis, Samoyèdes).",
+     "ppl": true,
+     "hl": false,
+     "col": "#a59a58",
+     "a": 3192698
+    },
+    {
+     "raw": "Silla",
+     "nom": "Silla",
+     "desc": "Royaume coréen du sud-est, qui unifie la péninsule en 668–676.",
+     "ppl": false,
+     "hl": false,
+     "col": "#a86e55",
+     "a": 139880
+    },
+    {
+     "raw": "Volga Bulgars",
+     "nom": "Bulgares de la Volga",
+     "desc": "État turc de la moyenne Volga, converti à l'islam en 922.",
+     "ppl": false,
+     "hl": false,
+     "col": "#8f9e5b",
+     "a": 291150
+    },
+    {
+     "raw": "Palas",
+     "nom": "Pala",
+     "desc": "Dynastie bouddhiste du Bengale et du Bihar (VIIIe–XIIe s.).",
+     "ppl": false,
+     "hl": false,
+     "col": "#ab8778",
+     "a": 440403
+    },
+    {
+     "raw": "Chauhans",
+     "nom": "Chauhan",
+     "desc": "Clan rajpoute du Rajasthan (Ajmer, Delhi), futur adversaire des Ghurides.",
+     "ppl": false,
+     "hl": false,
+     "col": "#a59a58",
+     "a": 121303
+    },
+    {
+     "raw": "minor Hindu and Buddhist states",
+     "nom": "États hindous et bouddhistes",
+     "desc": "Petits États indianisés d'Asie du Sud-Est insulaire.",
+     "ppl": false,
+     "hl": false,
+     "col": "#b36a6a",
+     "a": 48835
+    },
+    {
+     "raw": "Srivijaya Empire",
+     "nom": "Srivijaya",
+     "desc": "Thalassocratie de Sumatra, maîtresse du détroit de Malacca.",
+     "ppl": false,
+     "hl": false,
+     "col": "#6c8f88",
+     "a": 640332
+    },
+    {
+     "raw": "Arakan",
+     "nom": "Arakan",
+     "desc": "Royaume côtier de l'ouest de la Birmanie.",
+     "ppl": false,
+     "hl": false,
+     "col": "#8a7aa0",
+     "a": 64773
+    },
+    {
+     "raw": "Khmer Empire",
+     "nom": "Empire khmer",
+     "desc": "Empire d'Angkor, fondé en 802.",
+     "ppl": false,
+     "hl": false,
+     "col": "#9d6b45",
+     "a": 862469
+    },
+    {
+     "raw": "Balhae",
+     "nom": "Balhae",
+     "desc": "Royaume de Mandchourie et du nord de la Corée (698–926).",
+     "ppl": false,
+     "hl": false,
+     "col": "#c08d3c",
+     "a": 332205
+    },
+    {
+     "raw": "Khitans",
+     "nom": "Khitans",
+     "desc": "Peuple proto-mongol de Mandchourie, fondateur de l'empire Liao (916).",
+     "ppl": false,
+     "hl": false,
+     "col": "#5d7d8c",
+     "a": 1021043
+    },
+    {
+     "raw": "Oghuz Turks",
+     "nom": "Oghouz et Kimeks",
+     "desc": "Confédération turque des steppes de l'Aral, d'où sortiront les Seldjoukides.",
+     "ppl": false,
+     "hl": false,
+     "col": "#6b889a",
+     "a": 3879976
+    },
+    {
+     "raw": "Abbasid Caliphate",
+     "nom": "Califat abbasside",
+     "desc": "Califat de Bagdad (750–1258).",
+     "ppl": false,
+     "hl": true,
+     "col": "#8f9e5b",
+     "a": 4304755
+    },
+    {
+     "raw": "Khazars",
+     "nom": "Khazars",
+     "desc": "Khaganat turc de la basse Volga et du Caucase du Nord (VIIe–Xe s.).",
+     "ppl": false,
+     "hl": false,
+     "col": "#5f8064",
+     "a": 1962214
+    },
+    {
+     "raw": "Hindu Shahis",
+     "nom": "Hindu Shahi",
+     "desc": "Dynastie hindoue de Kaboul et du Gandhara (IXe–XIe s.).",
+     "ppl": false,
+     "hl": false,
+     "col": "#8a7aa0",
+     "a": 252296
+    },
+    {
+     "raw": "Multan",
+     "nom": "Multan (émirat)",
+     "desc": "Émirats arabes de la vallée de l'Indus, issus de la conquête arabe (vers 711–714).",
+     "ppl": false,
+     "hl": false,
+     "col": "#a59a58",
+     "a": 112186
+    },
+    {
+     "raw": "Vengi",
+     "nom": "Chalukya de Vengi",
+     "desc": "",
+     "ppl": false,
+     "hl": false,
+     "col": "#b36a6a",
+     "a": 25701
+    },
+    {
+     "raw": "Banas",
+     "nom": "Bana",
+     "desc": "Dynasties régionales de l'Inde du Sud et de l'Odisha.",
+     "ppl": false,
+     "hl": false,
+     "col": "#9a8768",
+     "a": 201019
+    },
+    {
+     "raw": "Gurjara Pratihara",
+     "nom": "Gurjara-Pratihara",
+     "desc": "Dynastie du nord de l'Inde (VIIIe–XIe s.), qui arrête l'avancée arabe au Sind.",
+     "ppl": false,
+     "hl": false,
+     "col": "#6b889a",
+     "a": 547335
+    },
+    {
+     "raw": "Rashtrakuta",
+     "nom": "Rashtrakuta",
+     "desc": "Dynastie du Deccan (753–982), bâtisseuse du temple d'Ellora.",
+     "ppl": false,
+     "hl": false,
+     "col": "#7e9472",
+     "a": 633768
+    },
+    {
+     "raw": "Kalinga",
+     "nom": "Kalinga",
+     "desc": "Royaume de la côte de l'Odisha.",
+     "ppl": false,
+     "hl": false,
+     "col": "#b36a6a",
+     "a": 43313
+    },
+    {
+     "raw": "Somvamsis",
+     "nom": "Somavamshi",
+     "desc": "Dynasties régionales de l'Inde du Sud et de l'Odisha.",
+     "ppl": false,
+     "hl": false,
+     "col": "#7e9472",
+     "a": 68087
+    },
+    {
+     "raw": "Karluks",
+     "nom": "Karlouks",
+     "desc": "Confédération turque du Sémiretchié, à l'origine des Karakhanides.",
+     "ppl": false,
+     "hl": false,
+     "col": "#c08d3c",
+     "a": 907853
+    },
+    {
+     "raw": "Samanid Empire",
+     "nom": "Samanides",
+     "desc": "Émirat persan de Boukhara (819–999).",
+     "ppl": false,
+     "hl": true,
+     "col": "#ab8778",
+     "a": 1553177
+    },
+    {
+     "raw": "Saffarids",
+     "nom": "Saffarides",
+     "desc": "Dynastie du Sistan (861–1003).",
+     "ppl": false,
+     "hl": true,
+     "col": "#9d6b45",
+     "a": 1753473
+    },
+    {
+     "raw": "Kyivan Rus",
+     "nom": "Rus' de Kiev",
+     "desc": "Premier État des Rus', sur les routes fluviales entre Baltique et mer Noire.",
+     "ppl": false,
+     "hl": false,
+     "col": "#6b889a",
+     "a": 536464
+    }
+   ]
+  },
+  {
+   "d": "840 – 960",
+   "t": "Fin des Tang et nouvelles puissances",
+   "x": "Le khaganat ouïghour est détruit par les Kirghiz (840) et l'empire tibétain s'effondre (842). En Chine, la révolte de Huang Chao (875–884) ruine les Tang, qui disparaissent en 907 : c'est l'époque des Cinq Dynasties et des Dix Royaumes, jusqu'en 979. Les Khitans fondent l'empire Liao (916), le Viêt Nam se libère de la Chine (938–939), Goryeo unifie la Corée (936) et les Song, fondés en 960, réunifient la Chine en 979.",
+   "snap": "900",
+   "blank": false,
+   "ar": [
+    [
+     "mig",
+     [
+      [
+       100,
+       48
+      ],
+      [
+       93,
+       44
+      ],
+      [
+       89,
+       43
+      ]
+     ]
+    ]
+   ],
+   "pins": [
+    [
+     "Kaifeng",
+     114.3,
+     34.8
+    ],
+    [
+     "Bạch Đằng",
+     106.75,
+     20.95
+    ],
+    [
+     "Kaesong",
+     126.56,
+     37.97
+    ],
+    [
+     "Shangjing (Liao)",
+     119.391,
+     43.9624
+    ],
+    [
+     "Gaochang (Tourfan)",
+     89.5292,
+     42.8528
+    ]
+   ],
+   "hl": [
+    "Tang Empire",
+    "Khitans",
+    "Uyghurs",
+    "Tibetan Empire"
+   ],
+   "src": [
+    "w:Cinq Dynasties et Dix Royaumes",
+    "w:Révolte de Huang Chao",
+    "w:Khaganat ouïghour"
+   ],
+   "k": [
+    [
+     "Empire Tang (fin)",
+     "Ruiné par Huang Chao, il disparaît en 907 : Cinq Dynasties au nord, Dix Royaumes au sud, jusqu'à la réunification Song (979).",
+     "Tang Empire"
+    ],
+    [
+     "Khitans",
+     "Fondateurs de l'empire Liao (916–1125) qui prend aux Chinois seize préfectures autour de Pékin (938).",
+     "Khitans"
+    ],
+    [
+     "Royaumes ouïghours",
+     "Après 840, des Ouïghours se réfugient à Gaochang (Tourfan), où naît le royaume de Qocho (843) ; sédentarisés, ils adoptent le bouddhisme après le manichéisme.",
+     "Uyghurs"
+    ],
+    [
+     "Tibet fragmenté",
+     "Après 842, le Tibet se divise en principautés pour quatre siècles.",
+     "Tibetan Empire"
+    ],
+    [
+     "Bạch Đằng",
+     "Victoire de Ngô Quyền sur les Han du Sud (938) : fin de mille ans de domination chinoise au Viêt Nam."
+    ],
+    [
+     "Kaesong",
+     "Capitale du Goryeo, qui réunifie la Corée en 936."
+    ],
+    [
+     "Kaifeng",
+     "Capitale des Song à partir de 960."
+    ],
+    [
+     "Flèche verte",
+     "Expansion des Khitans depuis la Mandchourie vers la Mongolie et la Chine du Nord."
+    ]
+   ],
+   "ents": [
+    {
+     "raw": "Cyprus",
+     "nom": "Byzance",
+     "desc": "",
+     "ppl": false,
+     "hl": false,
+     "col": "#5d7d8c",
+     "a": 7782
+    },
+    {
+     "raw": "Hainan",
+     "nom": "Hainan",
+     "desc": "",
+     "ppl": false,
+     "hl": false,
+     "col": "#ad7d4c",
+     "a": 28570
+    },
+    {
+     "raw": "Champa",
+     "nom": "Champa",
+     "desc": "Royaume cham hindouisé du centre du Viêt Nam.",
+     "ppl": false,
+     "hl": false,
+     "col": "#c3a067",
+     "a": 105967
+    },
+    {
+     "raw": "Mon States",
+     "nom": "Pays môn",
+     "desc": "Cités-États mônes bouddhistes du bassin du Chao Phraya et de basse Birmanie.",
+     "ppl": false,
+     "hl": false,
+     "col": "#c3a067",
+     "a": 94651
+    },
+    {
+     "raw": "Pagan",
+     "nom": "Pagan",
+     "desc": "Royaume birman de l'Irrawaddy, fondé au IXe s.",
+     "ppl": false,
+     "hl": false,
+     "col": "#ad7d4c",
+     "a": 103672
+    },
+    {
+     "raw": "Sindh",
+     "nom": "Sind (émirat)",
+     "desc": "Émirats arabes de la vallée de l'Indus, issus de la conquête arabe (vers 711–714).",
+     "ppl": false,
+     "hl": false,
+     "col": "#6b889a",
+     "a": 131092
+    },
+    {
+     "raw": "Cholas",
+     "nom": "Chola",
+     "desc": "",
+     "ppl": false,
+     "hl": false,
+     "col": "#8a7aa0",
+     "a": 36844
+    },
+    {
+     "raw": "Nan Chao",
+     "nom": "Nanzhao",
+     "desc": "Royaume du Yunnan (738–902), auquel succède le royaume de Dali (937).",
+     "ppl": false,
+     "hl": false,
+     "col": "#86705a",
+     "a": 395786
+    },
+    {
+     "raw": "Tibetan Empire",
+     "nom": "Tibet (fragmenté après 842)",
+     "desc": "Empire tibétain (VIIe–IXe s.), puis principautés après 842.",
+     "ppl": false,
+     "hl": true,
+     "col": "#ab8778",
+     "a": 4472881
+    },
+    {
+     "raw": "Tang Empire",
+     "nom": "Empire Tang (fin en 907)",
+     "desc": "Empire chinois des Tang (618–907).",
+     "ppl": false,
+     "hl": true,
+     "col": "#7e9472",
+     "a": 3204698
+    },
+    {
+     "raw": "Pallava",
+     "nom": "Pallava",
+     "desc": "Dynastie tamoule de Kanchipuram (temples de Mahabalipuram).",
+     "ppl": false,
+     "hl": false,
+     "col": "#b36a6a",
+     "a": 127490
+    },
+    {
+     "raw": "Pandya state",
+     "nom": "Pandya",
+     "desc": "",
+     "ppl": false,
+     "hl": false,
+     "col": "#8a7aa0",
+     "a": 37902
+    },
+    {
+     "raw": "Lambakannas",
+     "nom": "Anuradhapura",
+     "desc": "Royaume cinghalais d'Anuradhapura (Sri Lanka), foyer du bouddhisme theravada.",
+     "ppl": false,
+     "hl": false,
+     "col": "#b36a6a",
+     "a": 59360
+    },
+    {
+     "raw": "Yamato",
+     "nom": "Japon (Heian)",
+     "desc": "État japonais centralisé autour de la cour impériale.",
+     "ppl": false,
+     "hl": false,
+     "col": "#c08d3c",
+     "a": 247720
+    },
+    {
+     "raw": "Ainu",
+     "nom": "Aïnous",
+     "desc": "Peuple de chasseurs-pêcheurs du nord du Japon, de Sakhaline et des Kouriles.",
+     "ppl": true,
+     "hl": false,
+     "col": "#ad7d4c",
+     "a": 142863
+    },
+    {
+     "raw": "Mataram",
+     "nom": "Mataram (Java)",
+     "desc": "Royaume javanais, bâtisseur de Borobudur et Prambanan, déplacé vers l'est de Java au Xe s.",
+     "ppl": false,
+     "hl": false,
+     "col": "#a86e55",
+     "a": 117279
+    },
+    {
+     "raw": "Papuans",
+     "nom": "Papous",
+     "desc": "Peuples de Nouvelle-Guinée, horticulteurs depuis plus de 7 000 ans.",
+     "ppl": true,
+     "hl": false,
+     "col": "#5f8064",
+     "a": 361714
+    },
+    {
+     "raw": "Malay",
+     "nom": "Peuples malais",
+     "desc": "Peuples austronésiens de l'archipel, navigateurs et riziculteurs.",
+     "ppl": true,
+     "hl": false,
+     "col": "#8a7aa0",
+     "a": 912772
+    },
+    {
+     "raw": "Uyghurs",
+     "nom": "Royaumes ouïghours (après 840)",
+     "desc": "Khaganat ouïghour de Mongolie (744–840), puis royaumes du Gansu et de Tourfan.",
+     "ppl": false,
+     "hl": true,
+     "col": "#a86e55",
+     "a": 2635625
+    },
+    {
+     "raw": "Tungus",
+     "nom": "Toungouses",
+     "desc": "Peuples toungouses de Mandchourie et de Sibérie orientale, chasseurs et éleveurs.",
+     "ppl": true,
+     "hl": false,
+     "col": "#b78a5b",
+     "a": 2095725
+    },
+    {
+     "raw": "Baltic tribes",
+     "nom": "Baltic tribes",
+     "desc": "",
+     "ppl": false,
+     "hl": false,
+     "col": "#5f8064",
+     "a": 17173
+    },
+    {
+     "raw": "Paleo-Siberian hunter-gatherers",
+     "nom": "Peuples paléo-sibériens",
+     "desc": "Chasseurs, pêcheurs et éleveurs de rennes de Sibérie orientale (Tchouktches, Koriaks, Ioukaguirs).",
+     "ppl": true,
+     "hl": false,
+     "col": "#c08d3c",
+     "a": 5743474
+    },
+    {
+     "raw": "Arctic marine mammal hunters",
+     "nom": "Chasseurs arctiques",
+     "desc": "Chasseurs de mammifères marins des côtes arctiques (cultures esquimaudes anciennes).",
+     "ppl": true,
+     "hl": false,
+     "col": "#7e9472",
+     "a": 828581
+    },
+    {
+     "raw": "Sami",
+     "nom": "Sames",
+     "desc": "Éleveurs de rennes et pêcheurs du nord de la Fennoscandie.",
+     "ppl": true,
+     "hl": false,
+     "col": "#5d7d8c",
+     "a": 155807
+    },
+    {
+     "raw": "Byzantine Empire",
+     "nom": "Empire byzantin",
+     "desc": "Empire romain d'Orient, capitale Constantinople.",
+     "ppl": false,
+     "hl": false,
+     "col": "#8a7aa0",
+     "a": 522020
+    },
+    {
+     "raw": "Finno-Ugric taiga hunter-gatherers",
+     "nom": "Peuples ouraliens",
+     "desc": "Peuples ouraliens de la taïga (ancêtres des Khantys, Mansis, Samoyèdes).",
+     "ppl": true,
+     "hl": false,
+     "col": "#a59a58",
+     "a": 3192698
+    },
+    {
+     "raw": "Silla",
+     "nom": "Silla",
+     "desc": "Royaume coréen du sud-est, qui unifie la péninsule en 668–676.",
+     "ppl": false,
+     "hl": false,
+     "col": "#a86e55",
+     "a": 139880
+    },
+    {
+     "raw": "Volga Bulgars",
+     "nom": "Bulgares de la Volga",
+     "desc": "État turc de la moyenne Volga, converti à l'islam en 922.",
+     "ppl": false,
+     "hl": false,
+     "col": "#8f9e5b",
+     "a": 291150
+    },
+    {
+     "raw": "Palas",
+     "nom": "Pala",
+     "desc": "Dynastie bouddhiste du Bengale et du Bihar (VIIIe–XIIe s.).",
+     "ppl": false,
+     "hl": false,
+     "col": "#ab8778",
+     "a": 440403
+    },
+    {
+     "raw": "Chauhans",
+     "nom": "Chauhan",
+     "desc": "Clan rajpoute du Rajasthan (Ajmer, Delhi), futur adversaire des Ghurides.",
+     "ppl": false,
+     "hl": false,
+     "col": "#a59a58",
+     "a": 121303
+    },
+    {
+     "raw": "minor Hindu and Buddhist states",
+     "nom": "États hindous et bouddhistes",
+     "desc": "Petits États indianisés d'Asie du Sud-Est insulaire.",
+     "ppl": false,
+     "hl": false,
+     "col": "#b36a6a",
+     "a": 48835
+    },
+    {
+     "raw": "Srivijaya Empire",
+     "nom": "Srivijaya",
+     "desc": "Thalassocratie de Sumatra, maîtresse du détroit de Malacca.",
+     "ppl": false,
+     "hl": false,
+     "col": "#6c8f88",
+     "a": 640332
+    },
+    {
+     "raw": "Arakan",
+     "nom": "Arakan",
+     "desc": "Royaume côtier de l'ouest de la Birmanie.",
+     "ppl": false,
+     "hl": false,
+     "col": "#8a7aa0",
+     "a": 64773
+    },
+    {
+     "raw": "Khmer Empire",
+     "nom": "Empire khmer",
+     "desc": "Empire d'Angkor, fondé en 802.",
+     "ppl": false,
+     "hl": false,
+     "col": "#9d6b45",
+     "a": 862469
+    },
+    {
+     "raw": "Balhae",
+     "nom": "Balhae",
+     "desc": "Royaume de Mandchourie et du nord de la Corée (698–926).",
+     "ppl": false,
+     "hl": false,
+     "col": "#c08d3c",
+     "a": 332205
+    },
+    {
+     "raw": "Khitans",
+     "nom": "Khitans",
+     "desc": "Peuple proto-mongol de Mandchourie, fondateur de l'empire Liao (916).",
+     "ppl": false,
+     "hl": true,
+     "col": "#5d7d8c",
+     "a": 1021043
+    },
+    {
+     "raw": "Oghuz Turks",
+     "nom": "Oghouz et Kimeks",
+     "desc": "Confédération turque des steppes de l'Aral, d'où sortiront les Seldjoukides.",
+     "ppl": false,
+     "hl": false,
+     "col": "#6b889a",
+     "a": 3879976
+    },
+    {
+     "raw": "Abbasid Caliphate",
+     "nom": "Califat abbasside",
+     "desc": "Califat de Bagdad (750–1258).",
+     "ppl": false,
+     "hl": false,
+     "col": "#8f9e5b",
+     "a": 4304755
+    },
+    {
+     "raw": "Khazars",
+     "nom": "Khazars",
+     "desc": "Khaganat turc de la basse Volga et du Caucase du Nord (VIIe–Xe s.).",
+     "ppl": false,
+     "hl": false,
+     "col": "#5f8064",
+     "a": 1962214
+    },
+    {
+     "raw": "Hindu Shahis",
+     "nom": "Hindu Shahi",
+     "desc": "Dynastie hindoue de Kaboul et du Gandhara (IXe–XIe s.).",
+     "ppl": false,
+     "hl": false,
+     "col": "#8a7aa0",
+     "a": 252296
+    },
+    {
+     "raw": "Multan",
+     "nom": "Multan (émirat)",
+     "desc": "Émirats arabes de la vallée de l'Indus, issus de la conquête arabe (vers 711–714).",
+     "ppl": false,
+     "hl": false,
+     "col": "#a59a58",
+     "a": 112186
+    },
+    {
+     "raw": "Vengi",
+     "nom": "Chalukya de Vengi",
+     "desc": "",
+     "ppl": false,
+     "hl": false,
+     "col": "#b36a6a",
+     "a": 25701
+    },
+    {
+     "raw": "Banas",
+     "nom": "Bana",
+     "desc": "Dynasties régionales de l'Inde du Sud et de l'Odisha.",
+     "ppl": false,
+     "hl": false,
+     "col": "#9a8768",
+     "a": 201019
+    },
+    {
+     "raw": "Gurjara Pratihara",
+     "nom": "Gurjara-Pratihara",
+     "desc": "Dynastie du nord de l'Inde (VIIIe–XIe s.), qui arrête l'avancée arabe au Sind.",
+     "ppl": false,
+     "hl": false,
+     "col": "#6b889a",
+     "a": 547335
+    },
+    {
+     "raw": "Rashtrakuta",
+     "nom": "Rashtrakuta",
+     "desc": "Dynastie du Deccan (753–982), bâtisseuse du temple d'Ellora.",
+     "ppl": false,
+     "hl": false,
+     "col": "#7e9472",
+     "a": 633768
+    },
+    {
+     "raw": "Kalinga",
+     "nom": "Kalinga",
+     "desc": "Royaume de la côte de l'Odisha.",
+     "ppl": false,
+     "hl": false,
+     "col": "#b36a6a",
+     "a": 43313
+    },
+    {
+     "raw": "Somvamsis",
+     "nom": "Somavamshi",
+     "desc": "Dynasties régionales de l'Inde du Sud et de l'Odisha.",
+     "ppl": false,
+     "hl": false,
+     "col": "#7e9472",
+     "a": 68087
+    },
+    {
+     "raw": "Karluks",
+     "nom": "Karlouks",
+     "desc": "Confédération turque du Sémiretchié, à l'origine des Karakhanides.",
+     "ppl": false,
+     "hl": false,
+     "col": "#c08d3c",
+     "a": 907853
+    },
+    {
+     "raw": "Samanid Empire",
+     "nom": "Samanides",
+     "desc": "Émirat persan de Boukhara (819–999).",
+     "ppl": false,
+     "hl": false,
+     "col": "#ab8778",
+     "a": 1553177
+    },
+    {
+     "raw": "Saffarids",
+     "nom": "Saffarides",
+     "desc": "Dynastie du Sistan (861–1003).",
+     "ppl": false,
+     "hl": false,
+     "col": "#9d6b45",
+     "a": 1753473
+    },
+    {
+     "raw": "Kyivan Rus",
+     "nom": "Rus' de Kiev",
+     "desc": "Premier État des Rus', sur les routes fluviales entre Baltique et mer Noire.",
+     "ppl": false,
+     "hl": false,
+     "col": "#6b889a",
+     "a": 536464
+    }
+   ]
+  },
+  {
+   "d": "Vers l'an 1000",
+   "t": "L'Asie en l'an 1000",
+   "x": "La Chine des Song, peut-être le pays le plus riche du monde, cohabite avec les Liao des steppes. Mahmud de Ghazni multiplie les raids en Inde du Nord, où dominent des royaumes rajputs ; au sud, les Chola de Thanjavur arment des flottes. L'empire khmer et Srivijaya dominent l'Asie du Sud-Est ; au Japon, la cour de Heian connaît son âge d'or. La carte principale commence ici.",
+   "snap": "1000",
+   "blank": false,
+   "ar": [
+    [
+     "conq",
+     [
+      [
+       68.42,
+       33.55
+      ],
+      [
+       71.5,
+       32
+      ],
+      [
+       74.3,
+       31.5
+      ],
+      [
+       77,
+       29
+      ],
+      [
+       70.4,
+       21.5
+      ]
+     ]
+    ]
+   ],
+   "pins": [
+    [
+     "Kaifeng",
+     114.3,
+     34.8
+    ],
+    [
+     "Ghazni",
+     68.42,
+     33.55
+    ],
+    [
+     "Thanjavur",
+     79.13,
+     10.78
+    ],
+    [
+     "Angkor",
+     103.86,
+     13.44
+    ],
+    [
+     "Heian-kyō",
+     135.77,
+     35.01
+    ],
+    [
+     "Somnath",
+     70.4014,
+     20.888
+    ]
+   ],
+   "hl": [
+    "Song Empire",
+    "Liao",
+    "Ghaznavid Emirate",
+    "Chola Empire",
+    "Khmer Empire"
+   ],
+   "src": [
+    "w:Dynastie Song",
+    "w:Mahmoud de Ghazni",
+    "w:Chola"
+   ],
+   "k": [
+    [
+     "Empire Song",
+     "Capitale Kaifeng ; papier-monnaie, riz précoce du Champa, examens impériaux ; il paie un tribut aux Liao après le traité de Shanyuan (1005).",
+     "Song Empire"
+    ],
+    [
+     "Liao",
+     "Empire khitan des steppes et de Chine du Nord, doté d'une double administration (nomade et chinoise).",
+     "Liao"
+    ],
+    [
+     "Tangoutes (Xia)",
+     "Pays tangoute de l'ancien Dingnan, en révolte contre les Song depuis 984 ; il ne se proclame empire des Xia occidentaux qu'en 1038.",
+     "Xixia"
+    ],
+    [
+     "Ghaznévides",
+     "Mahmud de Ghazni (998–1030) mène dix-sept raids en Inde (Somnath, 1025–1026).",
+     "Ghaznavid Emirate"
+    ],
+    [
+     "Bouyides",
+     "Émirs chiites qui tiennent le calife abbasside de Bagdad sous tutelle (945–1055).",
+     "Buwayhid Emirates"
+    ],
+    [
+     "Chola",
+     "Rajaraja Ier (985–1014) et Rajendra Ier (1014–1044) conquièrent Sri Lanka, les Maldives et lancent un raid naval sur Srivijaya (1025).",
+     "Chola Empire"
+    ],
+    [
+     "Empire khmer",
+     "Angkor aurait compté jusqu'à 750 000 à un million d'habitants (estimation débattue) ; Angkor Vat sera bâti au XIIe s.",
+     "Khmer Empire"
+    ],
+    [
+     "Japon (Heian)",
+     "Régence des Fujiwara ; Murasaki Shikibu écrit le Dit du Genji (années 1000–1010).",
+     "Imperial Japan (Fujiwara)"
+    ],
+    [
+     "Rus' de Kiev",
+     "Christianisée en 988 sous Vladimir ; elle commerce avec Byzance par le Dniepr.",
+     "Kyivan Rus"
+    ]
+   ],
+   "ents": [
+    {
+     "raw": "Cyprus",
+     "nom": "Byzance",
+     "desc": "",
+     "ppl": false,
+     "hl": false,
+     "col": "#5d7d8c",
+     "a": 7782
+    },
+    {
+     "raw": "Imperial Japan (Fujiwara)",
+     "nom": "Japon (Heian)",
+     "desc": "Japon de l'époque de Heian, sous la régence des Fujiwara.",
+     "ppl": false,
+     "hl": false,
+     "col": "#c08d3c",
+     "a": 256355
+    },
+    {
+     "raw": "Ainu",
+     "nom": "Aïnous",
+     "desc": "Peuple de chasseurs-pêcheurs du nord du Japon, de Sakhaline et des Kouriles.",
+     "ppl": true,
+     "hl": false,
+     "col": "#ad7d4c",
+     "a": 133974
+    },
+    {
+     "raw": "Hainan",
+     "nom": "Hainan",
+     "desc": "",
+     "ppl": false,
+     "hl": false,
+     "col": "#ad7d4c",
+     "a": 28570
+    },
+    {
+     "raw": "East Java",
+     "nom": "Mataram (Medang)",
+     "desc": "Royaume javanais (Medang), dont le centre est passé à l'est de Java au Xe s. ; il s'effondre en 1017.",
+     "ppl": false,
+     "hl": false,
+     "col": "#a59a58",
+     "a": 168203
+    },
+    {
+     "raw": "Xixia",
+     "nom": "Tangoutes (Xia)",
+     "desc": "Royaume tangoute des Xia occidentaux (Gansu, Ningxia).",
+     "ppl": false,
+     "hl": false,
+     "col": "#9a8768",
+     "a": 744673
+    },
+    {
+     "raw": "Chola Empire",
+     "nom": "Chola",
+     "desc": "Royaume tamoul du delta de la Kaveri, puissance navale aux Xe–XIe s.",
+     "ppl": false,
+     "hl": true,
+     "col": "#c08d3c",
+     "a": 315023
+    },
+    {
+     "raw": "Tibet",
+     "nom": "Tibet",
+     "desc": "Empire tibétain (VIIe–IXe s.), puis principautés après 842.",
+     "ppl": false,
+     "hl": false,
+     "col": "#b78a5b",
+     "a": 2300858
+    },
+    {
+     "raw": "Song Empire",
+     "nom": "Song",
+     "desc": "Dynastie chinoise des Song (960–1279).",
+     "ppl": false,
+     "hl": true,
+     "col": "#a59a58",
+     "a": 2986359
+    },
+    {
+     "raw": "Nan Chao",
+     "nom": "Dali",
+     "desc": "Royaume du Yunnan (937–1253), successeur du Nanzhao.",
+     "ppl": false,
+     "hl": false,
+     "col": "#86705a",
+     "a": 410992
+    },
+    {
+     "raw": "Annam",
+     "nom": "Đại Cồ Việt",
+     "desc": "Royaume viêt du nord du Viêt Nam, indépendant de la Chine depuis 938–939 (nommé Đại Việt en 1054).",
+     "ppl": false,
+     "hl": false,
+     "col": "#9d6b45",
+     "a": 157018
+    },
+    {
+     "raw": "Champa",
+     "nom": "Champa",
+     "desc": "Royaume cham hindouisé du centre du Viêt Nam.",
+     "ppl": false,
+     "hl": false,
+     "col": "#c3a067",
+     "a": 105965
+    },
+    {
+     "raw": "Korea",
+     "nom": "Goryeo",
+     "desc": "Royaume de Goryeo, fondé en 918.",
+     "ppl": false,
+     "hl": false,
+     "col": "#b78a5b",
+     "a": 175432
+    },
+    {
+     "raw": "Liao",
+     "nom": "Liao",
+     "desc": "Empire khitan de Mandchourie et de Chine du Nord (916–1125).",
+     "ppl": false,
+     "hl": true,
+     "col": "#9a8768",
+     "a": 785212
+    },
+    {
+     "raw": "minor Hindu and Buddhist states",
+     "nom": "États hindous et bouddhistes",
+     "desc": "Petits États indianisés d'Asie du Sud-Est insulaire.",
+     "ppl": false,
+     "hl": false,
+     "col": "#b36a6a",
+     "a": 27294
+    },
+    {
+     "raw": "Yemen",
+     "nom": "Yémen",
+     "desc": "Yémen (Arabie du Sud).",
+     "ppl": false,
+     "hl": false,
+     "col": "#5f8064",
+     "a": 217662
+    },
+    {
+     "raw": "Hadramaut",
+     "nom": "Hadramaout (région)",
+     "desc": "Région d'Arabie du Sud ; l'ancien royaume a été annexé par Himyar vers 290.",
+     "ppl": false,
+     "hl": false,
+     "col": "#a59a58",
+     "a": 218664
+    },
+    {
+     "raw": "Muscat",
+     "nom": "Oman",
+     "desc": "Oman, province maritime (Mazun) sous influence perse puis imamat ibadite.",
+     "ppl": false,
+     "hl": false,
+     "col": "#ad7d4c",
+     "a": 75854
+    },
+    {
+     "raw": "Chalukya Empire",
+     "nom": "Chalukya",
+     "desc": "Dynastie du Deccan (Badami, puis Kalyani).",
+     "ppl": false,
+     "hl": false,
+     "col": "#5d7d8c",
+     "a": 558224
+    },
+    {
+     "raw": "Ghaznavid Emirate",
+     "nom": "Ghaznévides",
+     "desc": "Émirat turc de Ghazni (977–1186), de l'Iran oriental au Pendjab.",
+     "ppl": false,
+     "hl": true,
+     "col": "#a86e55",
+     "a": 1157914
+    },
+    {
+     "raw": "Armenia",
+     "nom": "Arménie",
+     "desc": "Royaume d'Arménie, entre Rome (puis Byzance) et la Perse ; chrétien depuis 301.",
+     "ppl": false,
+     "hl": false,
+     "col": "#a86e55",
+     "a": 153798
+    },
+    {
+     "raw": "Buwayhid Emirates",
+     "nom": "Bouyides",
+     "desc": "Émirs iraniens chiites, maîtres de Bagdad de 945 à 1055.",
+     "ppl": false,
+     "hl": false,
+     "col": "#a86e55",
+     "a": 2065105
+    },
+    {
+     "raw": "Fatimid Caliphate",
+     "nom": "Fatimides",
+     "desc": "Califat chiite du Caire, qui tient la Syrie et le Hedjaz.",
+     "ppl": false,
+     "hl": false,
+     "col": "#b36a6a",
+     "a": 351014
+    },
+    {
+     "raw": "Paleo-Siberian hunter-gatherers",
+     "nom": "Peuples paléo-sibériens",
+     "desc": "Chasseurs, pêcheurs et éleveurs de rennes de Sibérie orientale (Tchouktches, Koriaks, Ioukaguirs).",
+     "ppl": true,
+     "hl": false,
+     "col": "#c08d3c",
+     "a": 5744083
+    },
+    {
+     "raw": "Karelians",
+     "nom": "Caréliens",
+     "desc": "Peuples finniques des forêts du nord-ouest de la Russie.",
+     "ppl": true,
+     "hl": false,
+     "col": "#6c8f88",
+     "a": 78502
+    },
+    {
+     "raw": "Arctic marine mammal hunters",
+     "nom": "Chasseurs arctiques",
+     "desc": "Chasseurs de mammifères marins des côtes arctiques (cultures esquimaudes anciennes).",
+     "ppl": true,
+     "hl": false,
+     "col": "#7e9472",
+     "a": 828581
+    },
+    {
+     "raw": "Suomi",
+     "nom": "Suomi",
+     "desc": "",
+     "ppl": false,
+     "hl": false,
+     "col": "#a86e55",
+     "a": 4397
+    },
+    {
+     "raw": "Chuds",
+     "nom": "Chuds",
+     "desc": "",
+     "ppl": false,
+     "hl": false,
+     "col": "#9a8768",
+     "a": 9321
+    },
+    {
+     "raw": "Finno-Ugric taiga hunter-gatherers",
+     "nom": "Peuples ouraliens",
+     "desc": "Peuples ouraliens de la taïga (ancêtres des Khantys, Mansis, Samoyèdes).",
+     "ppl": true,
+     "hl": false,
+     "col": "#a59a58",
+     "a": 3052383
+    },
+    {
+     "raw": "Kimek-Kipchak khaganate",
+     "nom": "Kiptchaks",
+     "desc": "Confédération turque des steppes de l'Irtych et du Kazakhstan.",
+     "ppl": false,
+     "hl": false,
+     "col": "#c08d3c",
+     "a": 3022042
+    },
+    {
+     "raw": "Byzantine Empire",
+     "nom": "Empire byzantin",
+     "desc": "Empire romain d'Orient, capitale Constantinople.",
+     "ppl": false,
+     "hl": false,
+     "col": "#8a7aa0",
+     "a": 663125
+    },
+    {
+     "raw": "Volga Bulgars",
+     "nom": "Bulgares de la Volga",
+     "desc": "État turc de la moyenne Volga, converti à l'islam en 922.",
+     "ppl": false,
+     "hl": false,
+     "col": "#8f9e5b",
+     "a": 636346
+    },
+    {
+     "raw": "Prussians",
+     "nom": "Prussians",
+     "desc": "",
+     "ppl": false,
+     "hl": false,
+     "col": "#6c8f88",
+     "a": 11967
+    },
+    {
+     "raw": "Samis",
+     "nom": "Sames",
+     "desc": "Éleveurs de rennes et pêcheurs du nord de la Fennoscandie.",
+     "ppl": true,
+     "hl": false,
+     "col": "#9d6b45",
+     "a": 169265
+    },
+    {
+     "raw": "Kyivan Rus",
+     "nom": "Rus' de Kiev",
+     "desc": "Premier État des Rus', sur les routes fluviales entre Baltique et mer Noire.",
+     "ppl": false,
+     "hl": false,
+     "col": "#6b889a",
+     "a": 724206
+    },
+    {
+     "raw": "Kingdom of Georgia",
+     "nom": "Géorgie",
+     "desc": "Royaume chrétien du Caucase, unifié en 1008.",
+     "ppl": false,
+     "hl": false,
+     "col": "#86705a",
+     "a": 72319
+    },
+    {
+     "raw": "Arran",
+     "nom": "Arran",
+     "desc": "",
+     "ppl": false,
+     "hl": false,
+     "col": "#8a7aa0",
+     "a": 9251
+    },
+    {
+     "raw": "Shirvan",
+     "nom": "Chirvan",
+     "desc": "",
+     "ppl": false,
+     "hl": false,
+     "col": "#b36a6a",
+     "a": 21793
+    },
+    {
+     "raw": "Alans",
+     "nom": "Alains",
+     "desc": "Peuple iranien du Caucase du Nord, ancêtre des Ossètes.",
+     "ppl": false,
+     "hl": false,
+     "col": "#a59a58",
+     "a": 54031
+    },
+    {
+     "raw": "Kalinga",
+     "nom": "Kalinga",
+     "desc": "Royaume de la côte de l'Odisha.",
+     "ppl": false,
+     "hl": false,
+     "col": "#b36a6a",
+     "a": 204777
+    },
+    {
+     "raw": "Rajput kingdoms",
+     "nom": "Rajputs",
+     "desc": "Royaumes hindous régionaux de l'Inde, souvent rajpoutes.",
+     "ppl": false,
+     "hl": false,
+     "col": "#5f8064",
+     "a": 1632985
+    },
+    {
+     "raw": "Orissa",
+     "nom": "Odisha",
+     "desc": "Royaumes de l'Odisha, dans l'est de l'Inde.",
+     "ppl": false,
+     "hl": false,
+     "col": "#a86e55",
+     "a": 54480
+    },
+    {
+     "raw": "Palas",
+     "nom": "Pala",
+     "desc": "Dynastie bouddhiste du Bengale et du Bihar (VIIIe–XIIe s.).",
+     "ppl": false,
+     "hl": false,
+     "col": "#ab8778",
+     "a": 383655
+    },
+    {
+     "raw": "Pratiharas",
+     "nom": "Pratihara",
+     "desc": "Dynastie du nord de l'Inde (VIIIe–XIe s.), qui arrête l'avancée arabe au Sind.",
+     "ppl": false,
+     "hl": false,
+     "col": "#8f9e5b",
+     "a": 271491
+    },
+    {
+     "raw": "Chauhans",
+     "nom": "Chauhan",
+     "desc": "Clan rajpoute du Rajasthan (Ajmer, Delhi), futur adversaire des Ghurides.",
+     "ppl": false,
+     "hl": false,
+     "col": "#a59a58",
+     "a": 121552
+    },
+    {
+     "raw": "minor Hindu and Buddhist states",
+     "nom": "États hindous et bouddhistes",
+     "desc": "Petits États indianisés d'Asie du Sud-Est insulaire.",
+     "ppl": false,
+     "hl": false,
+     "col": "#b36a6a",
+     "a": 275229
+    },
+    {
+     "raw": "Haripunjaya",
+     "nom": "Haripunchai",
+     "desc": "Royaume môn de Lamphun, dans le nord de la Thaïlande.",
+     "ppl": false,
+     "hl": false,
+     "col": "#5f8064",
+     "a": 201536
+    },
+    {
+     "raw": "Khmer Empire",
+     "nom": "Empire khmer",
+     "desc": "Empire d'Angkor, fondé en 802.",
+     "ppl": false,
+     "hl": true,
+     "col": "#9d6b45",
+     "a": 458543
+    },
+    {
+     "raw": "Dvaravati",
+     "nom": "Dvaravati",
+     "desc": "Cités-États mônes bouddhistes du bassin du Chao Phraya et de basse Birmanie.",
+     "ppl": false,
+     "hl": false,
+     "col": "#b78a5b",
+     "a": 73824
+    },
+    {
+     "raw": "Kingdom of Pagan",
+     "nom": "Pagan",
+     "desc": "Royaume birman de l'Irrawaddy, fondé au IXe s.",
+     "ppl": false,
+     "hl": false,
+     "col": "#9a8768",
+     "a": 255104
+    },
+    {
+     "raw": "Srivijaya Empire",
+     "nom": "Srivijaya",
+     "desc": "Thalassocratie de Sumatra, maîtresse du détroit de Malacca.",
+     "ppl": false,
+     "hl": false,
+     "col": "#6c8f88",
+     "a": 678520
+    },
+    {
+     "raw": "Peshemegs",
+     "nom": "Petchénègues",
+     "desc": "Petchénègues : nomades turcs des steppes de la mer Noire.",
+     "ppl": false,
+     "hl": false,
+     "col": "#ab8778",
+     "a": 1096559
+    }
+   ]
+  }
+ ],
+ "arrow": {
+  "mig": [
+   "Migration, invasion",
+   "#2c7a4b",
+   ""
+  ],
+  "conq": [
+   "Conquête",
+   "#6b4aa8",
+   ""
+  ],
+  "relig": [
+   "Diffusion religieuse",
+   "#b8322a",
+   ""
+  ],
+  "trade": [
+   "Routes terrestres",
+   "#a77b12",
+   "5 4"
+  ],
+  "sea": [
+   "Routes maritimes",
+   "#3a6fb7",
+   "2 3"
+  ]
+ },
+ "notes": [
+  [
+   [
+    "Mohenjo-daro",
+    "Grande ville de la civilisation de l'Indus (vers 2600–1900 av. J.-C.) : rues en damier, égouts, sceaux à écriture encore non déchiffrée."
+   ],
+   [
+    "Anyang",
+    "Dernière capitale des Shang (vers 1300–1046 av. J.-C.) : les inscriptions sur os et carapaces y forment le plus ancien corpus d'écriture chinoise attesté à ce jour."
+   ],
+   [
+    "Persépolis",
+    "Capitale cérémonielle des Achéménides (fondée vers 518 av. J.-C.), en grande partie détruite par un incendie après sa prise par Alexandre en 330 av. J.-C."
+   ],
+   [
+    "Pataliputra",
+    "Capitale de l'empire maurya ; Ashoka y règne et fait graver ses édits bouddhiques sur rochers et colonnes dans toute l'Inde."
+   ],
+   [
+    "Flèche violette",
+    "Conquête d'Alexandre le Grand (334–323 av. J.-C.), de la Macédoine jusqu'à l'Indus ; ses successeurs séleucides puis gréco-bactriens diffusent l'hellénisme en Asie."
+   ]
+  ],
+  [
+   [
+    "Empire Han",
+    "Capitale Chang'an ; près de 58 millions d'habitants au recensement de l'an 2, administration de fonctionnaires lettrés et monopole d'État du sel et du fer.",
+    "Han"
+   ],
+   [
+    "Xiongnu",
+    "Confédération nomade de Mongolie qui rançonne les Han ; divisée en 48 apr. J.-C., sa branche méridionale se soumet à la Chine.",
+    "Xiongnu"
+   ],
+   [
+    "Empire parthe",
+    "Dynastie arsacide (247 av. J.-C. – 224 apr. J.-C.), capitale Ctésiphon ; elle arrête Rome à Carrhes (53 av. J.-C.) et tire des revenus du transit de la soie.",
+    "Parthian Empire"
+   ],
+   [
+    "Royaumes saka et indo-parthes",
+    "Des peuples iraniens venus des steppes gouvernent l'Afghanistan et le nord-ouest de l'Inde ; Taxila en est la grande ville.",
+    "Saka Kingdom"
+   ],
+   [
+    "Empire romain",
+    "Il atteint la Syrie et l'Égypte ; ses marchands achètent soie, poivre et épices payés en or et en argent.",
+    "Roman Empire"
+   ],
+   [
+    "Arabie du Sud",
+    "Royaumes himyarite et du Hadramaout : l'encens et la myrrhe y sont récoltés et exportés par caravanes et par mer.",
+    "Himyarite Kingdom"
+   ],
+   [
+    "Kachgar et Taxila",
+    "Étapes caravanières : Kachgar, carrefour des routes au débouché du Tarim ; Taxila, ville de marchands."
+   ],
+   [
+    "Pointillés jaunes et bleus",
+    "Routes de la soie terrestres (oasis du Tarim, Iran) et route maritime de la mousson (mer Rouge – côte de Malabar)."
+   ],
+   [
+    "Corée et Japon",
+    "Koguryo et Silla apparaissent dans la péninsule ; l'archipel japonais est encore morcelé en chefferies (époque Yayoi).",
+    "Koguryo"
+   ]
+  ],
+  [
+   [
+    "Empire kouchan",
+    "Issu des Yuezhi chassés de Chine ; sous Kanishka (IIe s.) il va de la mer d'Aral au moyen Gange, avec Purushapura (Peshawar) et Mathura pour capitales.",
+    "Suren Kingdom"
+   ],
+   [
+    "Purushapura et Mathura",
+    "Deux foyers de l'art bouddhique : au Gandhara des statues de style gréco-romain, à Mathura un style indien en grès rose."
+   ],
+   [
+    "Luoyang",
+    "Capitale des Han orientaux ; le temple du Cheval blanc y est traditionnellement l'un des premiers temples bouddhiques de Chine (Ier s.)."
+   ],
+   [
+    "Flèche rouge",
+    "Diffusion du bouddhisme du Gandhara vers la Chine par les oasis ; moines traducteurs comme An Shigao (IIe s.)."
+   ],
+   [
+    "Empire Han (fin)",
+    "Les Han orientaux s'affaiblissent : révolte des Turbans jaunes (184), puis disparition en 220.",
+    "Han"
+   ],
+   [
+    "Satavahana et Satrapes",
+    "Les Satavahana disputent le Deccan aux Satrapes occidentaux (saka) du Gujarat ; ports actifs avec Rome.",
+    "Satavahanihara"
+   ],
+   [
+    "Royaumes tamouls",
+    "Chola, Pandya et Chera du sud de l'Inde exportent poivre et perles ; la poésie du Sangam date de cette époque.",
+    "Chola"
+   ],
+   [
+    "Empire parthe (fin)",
+    "Affaibli par les guerres contre Rome et par des luttes internes, il est renversé par les Sassanides en 224.",
+    "Parthian Empire"
+   ]
+  ],
+  [
+   [
+    "Seize Royaumes",
+    "Royaumes fondés au nord de la Chine par des peuples xiongnu, xianbei, di, qiang et jie (304–439), réunis ensuite par les Wei du Nord.",
+    "Sixteen Kingdoms"
+   ],
+   [
+    "Jin orientaux",
+    "Dynastie chinoise réfugiée au sud du Yangzi, capitale Jiankang (Nankin) ; le Sud se peuple et se développe.",
+    "Jin"
+   ],
+   [
+    "Empire sassanide",
+    "Capitale Ctésiphon ; le zoroastrisme est religion d'État, les guerres contre Rome puis Byzance durent quatre siècles.",
+    "Persia"
+   ],
+   [
+    "Empire gupta",
+    "Capitale Pataliputra (puis Ayodhya au Ve s.) ; Chandragupta II (vers 375–415) domine l'Inde du Nord ; la notation décimale positionnelle apparaît dans les mathématiques indiennes.",
+    "Gupta Empire"
+   ],
+   [
+    "Rouran",
+    "Khaganat des steppes mongoles (vers 330–555), rival des Wei du Nord, détruit par ses vassaux türk.",
+    "Ruanruan"
+   ],
+   [
+    "Kidarites et Kouchans tardifs",
+    "Héritiers des Kouchans en Bactriane, bientôt supplantés par les Huns hephtalites.",
+    "Suren Kingdom"
+   ],
+   [
+    "Flèches vertes et violettes",
+    "Mouvements des peuples des steppes vers la Chine du Nord, poussée des Huns hephtalites vers l'Iran et des Alchons vers l'Inde (Ve s.)."
+   ],
+   [
+    "Koguryo",
+    "Royaume du nord de la Corée et de la Mandchourie, à son apogée sous Gwanggaeto (391–412 ou 413).",
+    "Koguryo"
+   ]
+  ],
+  [
+   [
+    "Koguryo",
+    "Premier royaume coréen à adopter le bouddhisme (372), venu de Chine du Nord.",
+    "Koguryo"
+   ],
+   [
+    "Silla",
+    "Royaume du sud-est, capitale Gyeongju ; il adopte le bouddhisme comme religion d'État en 528 et unifiera la péninsule (668–676).",
+    "Silla"
+   ],
+   [
+    "Baekje",
+    "Royaume du sud-ouest, capitale Sabi à partir de 538, relais du bouddhisme, de l'écriture et des artisans vers le Japon."
+   ],
+   [
+    "Yamato",
+    "Pouvoir central du Japon ; le prince Shōtoku (574–622) promeut le bouddhisme et fonde le Hōryū-ji, l'un des plus anciens édifices en bois du monde.",
+    "Yamato"
+   ],
+   [
+    "Asuka",
+    "Région-capitale du Yamato aux VIe–VIIe s., qui donne son nom à l'époque Asuka."
+   ],
+   [
+    "Flèche rouge",
+    "Chemin du bouddhisme : Chine → Koguryo → Baekje → Japon."
+   ],
+   [
+    "Fond de carte (600)",
+    "On voit aussi l'Inde morcelée après les Gupta (royaume de Harsha de Kannauj au début du VIIe s., Chalukya, Pallava) et les royaumes indianisés d'Asie du Sud-Est (Funan, Chenla, Champa).",
+    "Kanauj"
+   ]
+  ],
+  [
+   [
+    "Khaganat türk",
+    "Fondé en 552 par Bumin ; une guerre civile dès 581 aboutit à la scission en khaganats oriental et occidental (vers 603) ; il contrôle les routes de la soie et s'allie à Byzance contre les Sassanides.",
+    "Göktürks"
+   ],
+   [
+    "Empire Sui",
+    "Réunifie la Chine en 589 ; recensement, examens de recrutement et Grand Canal ; les guerres ruineuses contre le Koguryo provoquent sa chute (618).",
+    "Sui Empire"
+   ],
+   [
+    "Chang'an et Luoyang",
+    "Les deux capitales des Sui, reliées au Yangzi par le Grand Canal (achevé vers 609)."
+   ],
+   [
+    "Flèche violette",
+    "Campagnes des Sui contre le Koguryo (598–614), toutes repoussées."
+   ],
+   [
+    "Pointillés jaunes",
+    "Routes caravanières des steppes, contrôlées par les Türk et les marchands sogdiens."
+   ],
+   [
+    "Empires sassanide et byzantin",
+    "À l'ouest, guerre de 602–628 qui épuise les deux empires juste avant l'expansion arabe.",
+    "Sasanian Empire"
+   ]
+  ],
+  [
+   [
+    "La Mecque et Médine",
+    "Prédication de Mahomet à La Mecque, puis hégire vers Médine (622), début du calendrier musulman."
+   ],
+   [
+    "Damas",
+    "Capitale du califat omeyyade (661–750), qui s'étend de l'Espagne au Sind."
+   ],
+   [
+    "Bagdad",
+    "Fondée en 762 par le calife abbasside al-Mansur, sur le Tigre, près de l'ancienne Ctésiphon."
+   ],
+   [
+    "Talas",
+    "Bataille de 751 : victoire arabe sur les Tang ; selon la tradition, des prisonniers chinois apportent le papier à Samarcande."
+   ],
+   [
+    "Flèches violettes",
+    "Trois axes de conquête : Iran et Asie centrale, Sind (711–714), Caucase."
+   ],
+   [
+    "Califat abbasside",
+    "État de 750 à 1258 ; son territoire dessiné ici est celui de 800, sous Harun al-Rachid.",
+    "Abbasid Caliphate"
+   ],
+   [
+    "Khazars",
+    "Khaganat turc du nord du Caucase qui arrête l'avancée arabe ; une partie de son élite adopte le judaïsme.",
+    "Khazars"
+   ]
+  ],
+  [
+   [
+    "Empire Tang",
+    "Gouverné depuis Chang'an ; son influence s'étend jusqu'au Pamir avant 751 ; poésie de Li Bai et Du Fu, imprimerie xylographique.",
+    "Tang Empire"
+   ],
+   [
+    "Chang'an",
+    "Peut-être un million d'habitants ; plan en damier copié à Nara et Heian-kyō."
+   ],
+   [
+    "Dunhuang",
+    "Oasis des grottes de Mogao ; on y a retrouvé le Sutra du Diamant (868), plus ancien livre imprimé daté."
+   ],
+   [
+    "Nalanda",
+    "Grande université bouddhique de l'Inde où étudie Xuanzang ; détruite vers 1200."
+   ],
+   [
+    "Flèche rouge",
+    "Voyage aller-retour de Xuanzang (629–645) par les oasis et l'Afghanistan."
+   ],
+   [
+    "Khaganat ouïghour",
+    "Allié des Tang qui les aide à écraser la révolte d'An Lushan ; capitale Ordu-Baliq (Karabalghasun).",
+    "Uyghurs"
+   ]
+  ],
+  [
+   [
+    "Empire tibétain",
+    "De 618 à 842 ; il contrôle le Tarim, le Gansu et des parties du Népal et du Bengale à son apogée.",
+    "Tibetan Empire"
+   ],
+   [
+    "Lhassa",
+    "Capitale du Tibet à partir de Songtsen Gampo, qui y déplace sa capitale ; le temple du Jokhang, bâti au VIIe siècle, abrite la statue apportée, selon la tradition, par la princesse chinoise Wencheng."
+   ],
+   [
+    "Chang'an",
+    "Occupée quinze jours par les Tibétains en 763."
+   ],
+   [
+    "Flèches violettes",
+    "Expansion tibétaine vers le Tarim et vers la Chine."
+   ],
+   [
+    "Nanzhao",
+    "Royaume du Yunnan (738–902), allié tantôt du Tibet, tantôt des Tang.",
+    "Nan Chao"
+   ]
+  ],
+  [
+   [
+    "Srivijaya",
+    "Thalassocratie de Palembang qui taxe le passage du détroit de Malacca ; centre d'étude bouddhique visité par le moine Yijing (671).",
+    "Srivijaya Empire"
+   ],
+   [
+    "Borobudur",
+    "Considéré comme le plus grand temple bouddhique du monde, élevé par les Shailendra (vers 780–830)."
+   ],
+   [
+    "Mataram (Java)",
+    "Royaume javanais des Shailendra (bouddhistes) et des Sanjaya (hindous), qui bâtissent aussi Prambanan.",
+    "Mataram"
+   ],
+   [
+    "Chenla et Khmers",
+    "Le Chenla succède au Funan ; en 802, Jayavarman II proclame l'indépendance du pays khmer vis-à-vis de Java, début de l'empire khmer.",
+    "Chen-La"
+   ],
+   [
+    "Champa",
+    "Royaume côtier du centre du Viêt Nam, de culture hindoue, peuplé de Chams austronésiens.",
+    "Champa"
+   ],
+   [
+    "Kanchipuram et Canton",
+    "Ports et capitales aux deux bouts de la route : Kanchipuram des Pallava, Canton où vivent des marchands arabes et persans."
+   ],
+   [
+    "Pointillés bleus",
+    "Route maritime Inde – Asie du Sud-Est – Chine, rythmée par les moussons."
+   ],
+   [
+    "Inde vers 800",
+    "Trois puissances se disputent Kannauj : Pala (Bengale), Gurjara-Pratihara (nord-ouest), Rashtrakuta (Deccan).",
+    "Palas"
+   ]
+  ],
+  [
+   [
+    "Silla unifié",
+    "Allié aux Tang, il détruit le Baekje (660) et le Koguryo (668), puis chasse les troupes chinoises lors d'une guerre de 670 à 676 ; le bouddhisme y fleurit (Bulguksa).",
+    "Silia"
+   ],
+   [
+    "Balhae",
+    "Fondé en 698 par des réfugiés du Koguryo et des Mohe ; prospère jusqu'à sa destruction par les Khitans (926).",
+    "Parhae"
+   ],
+   [
+    "Japon",
+    "État centralisé sur le modèle chinois (réforme de Taika, 645 ; code de Taihō, 701–702).",
+    "Japan"
+   ],
+   [
+    "Gyeongju",
+    "Capitale du Silla, l'une des grandes villes d'Asie orientale."
+   ],
+   [
+    "Nara et Heian-kyō",
+    "Capitales japonaises successives (710, 794) au plan en damier ; Heian-kyō deviendra Kyoto."
+   ]
+  ],
+  [
+   [
+    "Califat abbasside",
+    "Apogée sous Harun al-Rachid (786–809) et al-Ma'mun ; il se fragmente ensuite en émirats autonomes.",
+    "Abbasid Caliphate"
+   ],
+   [
+    "Bagdad",
+    "Maison de la Sagesse : traduction des savoirs grecs, persans et indiens ; papeteries dès la fin du VIIIe s."
+   ],
+   [
+    "Samanides",
+    "Émirs persanisés de Boukhara (819–999) ; mécènes de Roudaki ; Ferdowsi poursuit sous leur règne l'œuvre de Daqiqi et achève le Shâhnâmeh en 994 (seconde version en 1010).",
+    "Samanid Empire"
+   ],
+   [
+    "Saffarides",
+    "Dynastie du Sistan (861–1003) qui défie les Abbassides et ouvre l'ère des émirats iraniens.",
+    "Saffarids"
+   ],
+   [
+    "Boukhara et Nichapour",
+    "Grandes villes savantes et marchandes du Khorasan et de la Transoxiane."
+   ],
+   [
+    "Pointillés jaunes",
+    "Commerce de Bagdad avec l'Asie centrale (soie, papier, esclaves turcs) et les steppes (fourrures)."
+   ],
+   [
+    "Steppes",
+    "Oghouz, Kimeks et Karlouks : peuples turcs dont sortiront Seldjoukides et Karakhanides.",
+    "Karluks"
+   ]
+  ],
+  [
+   [
+    "Empire Tang (fin)",
+    "Ruiné par Huang Chao, il disparaît en 907 : Cinq Dynasties au nord, Dix Royaumes au sud, jusqu'à la réunification Song (979).",
+    "Tang Empire"
+   ],
+   [
+    "Khitans",
+    "Fondateurs de l'empire Liao (916–1125) qui prend aux Chinois seize préfectures autour de Pékin (938).",
+    "Khitans"
+   ],
+   [
+    "Royaumes ouïghours",
+    "Après 840, des Ouïghours se réfugient à Gaochang (Tourfan), où naît le royaume de Qocho (843) ; sédentarisés, ils adoptent le bouddhisme après le manichéisme.",
+    "Uyghurs"
+   ],
+   [
+    "Tibet fragmenté",
+    "Après 842, le Tibet se divise en principautés pour quatre siècles.",
+    "Tibetan Empire"
+   ],
+   [
+    "Bạch Đằng",
+    "Victoire de Ngô Quyền sur les Han du Sud (938) : fin de mille ans de domination chinoise au Viêt Nam."
+   ],
+   [
+    "Kaesong",
+    "Capitale du Goryeo, qui réunifie la Corée en 936."
+   ],
+   [
+    "Kaifeng",
+    "Capitale des Song à partir de 960."
+   ],
+   [
+    "Flèche verte",
+    "Expansion des Khitans depuis la Mandchourie vers la Mongolie et la Chine du Nord."
+   ]
+  ],
+  [
+   [
+    "Empire Song",
+    "Capitale Kaifeng ; papier-monnaie, riz précoce du Champa, examens impériaux ; il paie un tribut aux Liao après le traité de Shanyuan (1005).",
+    "Song Empire"
+   ],
+   [
+    "Liao",
+    "Empire khitan des steppes et de Chine du Nord, doté d'une double administration (nomade et chinoise).",
+    "Liao"
+   ],
+   [
+    "Tangoutes (Xia)",
+    "Pays tangoute de l'ancien Dingnan, en révolte contre les Song depuis 984 ; il ne se proclame empire des Xia occidentaux qu'en 1038.",
+    "Xixia"
+   ],
+   [
+    "Ghaznévides",
+    "Mahmud de Ghazni (998–1030) mène dix-sept raids en Inde (Somnath, 1025–1026).",
+    "Ghaznavid Emirate"
+   ],
+   [
+    "Bouyides",
+    "Émirs chiites qui tiennent le calife abbasside de Bagdad sous tutelle (945–1055).",
+    "Buwayhid Emirates"
+   ],
+   [
+    "Chola",
+    "Rajaraja Ier (985–1014) et Rajendra Ier (1014–1044) conquièrent Sri Lanka, les Maldives et lancent un raid naval sur Srivijaya (1025).",
+    "Chola Empire"
+   ],
+   [
+    "Empire khmer",
+    "Angkor aurait compté jusqu'à 750 000 à un million d'habitants (estimation débattue) ; Angkor Vat sera bâti au XIIe s.",
+    "Khmer Empire"
+   ],
+   [
+    "Japon (Heian)",
+    "Régence des Fujiwara ; Murasaki Shikibu écrit le Dit du Genji (années 1000–1010).",
+    "Imperial Japan (Fujiwara)"
+   ],
+   [
+    "Rus' de Kiev",
+    "Christianisée en 988 sous Vladimir ; elle commerce avec Byzance par le Dniepr.",
+    "Kyivan Rus"
+   ]
+  ]
+ ],
+ "proj": {
+  "s": 602.3041215302055,
+  "t": [
+   534.9144749078137,
+   505.9836117321888
+  ],
+  "rot": [
+   -95,
+   -40
+  ]
+ }
+}

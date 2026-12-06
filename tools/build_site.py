@@ -16,7 +16,7 @@ PAGES = {  # clé : (source, chemin final, URL d'artefact)
  'amnord':   ('amnord/amnord.html',                        'cartes/amerique-du-nord.html',  'https://claude.ai/artifact/DoiAGtp3H3u6Hof9GX22oj'),
  'amsud':    ('amsud/amsud.html',                          'cartes/amerique-du-sud.html',   'https://claude.ai/artifact/Mu3Lo1ydZZ2ZeGQKLF84AK'),
  'oceanie':  ('oceanie/oceanie.html',                      'cartes/oceanie.html',           'https://claude.ai/artifact/DpAzkgXb9Zzs41vGkLNpNR'),
- 'monde':    ('monde/europe.html',                         'monde/europe.html',             None),   # vue monde, premier jalon (pas d'artefact : lien « @site/ »)
+ 'monde':    ('monde/monde.html',                          'monde/index.html',              None),   # vue monde : six continents avant l'an 1000 (pas d'artefact : lien « @site/ »)
 }
 ASSETS = {'terre_4096.jpg': 'refonte/globe/terre_4096.jpg', 'terre_8192.jpg': 'refonte/globe/terre_8192.jpg',
           'peuplement-musique.mp3': 'antiquite/musique/Peuplement-musique-4min.mp3'}

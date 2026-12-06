@@ -1,0 +1,2171 @@
+{
+ "scenes": [
+  {
+   "d": "Il y a 30 000 – 11 000 ans",
+   "t": "La Béringie, pont terrestre entre l'Asie et l'Amérique",
+   "x": "Lorsque le niveau de la mer est au moins 50 m plus bas que l'actuel, un pont terrestre, la Béringie, relie la Sibérie orientale à l'Alaska. La connexion est intermittente entre environ 60 000 et 30 000 ans, puis forme un pont entre 30 000 et 11 000 ans : les calottes glaciaires commencent à avancer vers 33 000 ans, atteignent leur extension maximale vers 26 500 ans, et le pont est finalement submergé vers 11 000 ans. Le détroit de Béring, large d'environ 82 km à son point le plus étroit et profond de 90 m au maximum, marque aujourd'hui la frontière maritime entre la Russie et les États-Unis. Une petite population venue de Sibérie orientale gagne la Béringie pendant le dernier maximum glaciaire, puis se répand dans les Amériques avant 23 000 à 21 000 ans selon les sources ; la date est débattue.",
+   "snap": "none",
+   "blank": true,
+   "ar": [
+    [
+     "mig",
+     [
+      [
+       172,
+       66.2
+      ],
+      [
+       -178,
+       66
+      ],
+      [
+       -170,
+       65.8
+      ],
+      [
+       -163,
+       64.8
+      ],
+      [
+       -155,
+       64.5
+      ]
+     ]
+    ]
+   ],
+   "pins": [
+    [
+     "Détroit de Béring (frontière maritime)",
+     -168.97694,
+     65.75
+    ]
+   ],
+   "hl": [],
+   "src": [
+    "e:Beringia",
+    "e:Bering Strait"
+   ],
+   "k": [
+    [
+     "Détroit de Béring (frontière maritime)",
+     "Frontière maritime entre la Russie et les États-Unis ; coordonnées 65°45′ N, 168°58′37″ O. Le détroit est large d'environ 82 km à son point le plus étroit, et sa profondeur maximale est de 90 m."
+    ],
+    [
+     "Flèche verte",
+     "Passage schématique de la Sibérie orientale vers l'Alaska par la Béringie."
+    ]
+   ],
+   "ents": []
+  },
+  {
+   "d": "Il y a environ 24 000 – 13 000 ans",
+   "t": "Route côtière ou corridor libre de glace",
+   "x": "Entre environ 24 000 et 13 000 ans, les calottes laurentidienne et cordillérienne fusionnent, ce qui permet des flux de gènes entre la Béringie et l'Amérique du Nord continentale. Un corridor entre les calottes qui reculent s'ouvre vers 13 000 ans ; le pont est fermé par la remontée des mers vers 11 000 ans. Une route côtière le long du Pacifique est aussi proposée, notamment à partir d'une étude génétique de 2008 sur l'ADN mitochondrial. Les populations ont occupé les Amériques au plus tard il y a 14 000 ans, et peut-être avant 20 000 ans, sans trancher entre les deux routes. Les tracés sont schématiques.",
+   "snap": "none",
+   "blank": true,
+   "ar": [
+    [
+     "hyp",
+     [
+      [
+       -165,
+       64
+      ],
+      [
+       -150,
+       60
+      ],
+      [
+       -137,
+       57
+      ],
+      [
+       -127,
+       50
+      ],
+      [
+       -124.5,
+       46
+      ]
+     ]
+    ],
+    [
+     "hyp",
+     [
+      [
+       -141,
+       64.5
+      ],
+      [
+       -132,
+       62
+      ],
+      [
+       -124,
+       59
+      ],
+      [
+       -118,
+       56
+      ],
+      [
+       -113.5,
+       53.5
+      ]
+     ]
+    ]
+   ],
+   "pins": [],
+   "hl": [],
+   "src": [
+    "e:Beringia"
+   ],
+   "k": [
+    [
+     "Flèche en pointillés (route côtière)",
+     "Route côtière le long du Pacifique, hypothèse non tranchée ; tracé schématique, sans date propre."
+    ],
+    [
+     "Flèche en pointillés (corridor intérieur)",
+     "Corridor entre les calottes glaciaires, ouvert vers 13 000 ans ; tracé schématique."
+    ]
+   ],
+   "ents": []
+  },
+  {
+   "d": "Il y a 21 000 – 23 000 ans (datation discutée)",
+   "t": "Empreintes de White Sands (Nouveau-Mexique)",
+   "x": "Le parc national de White Sands conserve 61 empreintes humaines sur les rives de l'ancien lac Otero, dans le bassin de Tularosa ; elles ont été découvertes en 2009. La datation de 2021, fondée sur des graines retrouvées dans les sédiments, les place entre 21 000 et 23 000 ans, ce qui en ferait peut-être les plus anciennes traces humaines des Amériques. Une étude de 2023 combinant la datation du pollen et la luminescence (OSL) confirme ces dates. En 2022, des sceptiques font valoir que les plantes à l'origine des graines (Ruppia cirrhosa) ont pu absorber du carbone ancien par les eaux souterraines ; une estimation corrigée donne un âge maximal d'environ 15 500 à 13 500 ans calibrés. Une étude de 2024 remet en cause la méthode des premières datations, et une datation de la boue (2025) donne un intervalle de plus de 23 600 à 17 000 ans. Le sujet reste débattu.",
+   "snap": "none",
+   "blank": true,
+   "ar": [],
+   "pins": [
+    [
+     "Parc national de White Sands",
+     -106.17194,
+     32.77917
+    ]
+   ],
+   "hl": [],
+   "src": [
+    "e:White Sands footprints",
+    "e:White Sands National Park"
+   ],
+   "k": [
+    [
+     "Parc national de White Sands",
+     "Lieu des 61 empreintes, sur les rives de l'ancien lac Otero ; coordonnées du parc, 32°46′45″ N, 106°10′19″ O."
+    ]
+   ],
+   "ents": []
+  },
+  {
+   "d": "Vers 13 050 – 12 750 ans",
+   "t": "Clovis : une culture répandue dans toute l'Amérique du Nord",
+   "x": "La culture Clovis, du Paléoindien, est datée d'environ 13 050 à 12 750 ans calibrés avant le présent, soit 11 100 à 10 800 av. J.-C. Elle est connue du sud du Canada au nord du Mexique. Le site type est Blackwater Draw, près de Clovis (Nouveau-Mexique), découvert en 1929 par Ridgely Whiteman, alors âgé de 19 ans. Longtemps, le modèle « Clovis first » a fait de cette culture la première des Amériques ; la plupart des chercheurs l'ont abandonné au XXIe siècle. Monte Verde II (Chili, environ 14 500 ans), Paisley Caves (Oregon, environ 14 200 ans) et Cooper's Ferry (Idaho, environ 15 800 ans) sont plus anciens.",
+   "snap": "none",
+   "blank": true,
+   "ar": [],
+   "pins": [
+    [
+     "Blackwater Draw (repère : Clovis)",
+     -103.32458,
+     34.277874
+    ],
+    [
+     "Paisley Caves",
+     -120.551,
+     42.761
+    ]
+   ],
+   "hl": [],
+   "src": [
+    "e:Clovis culture",
+    "e:Blackwater Draw"
+   ],
+   "k": [
+    [
+     "Blackwater Draw (repère : Clovis)",
+     "Site type de la culture Clovis, près de Clovis (comté de Roosevelt, Nouveau-Mexique) ; coordonnées du site, 34°16′40″ N, 103°19′28″ O."
+    ]
+   ],
+   "ents": []
+  },
+  {
+   "d": "De 8000 à 1000 av. J.-C. (selon les régions)",
+   "t": "Période archaïque",
+   "x": "La période archaïque de l'Amérique du Nord date d'environ 8000 à 1000 av. J.-C. ; les durées varient ailleurs dans les Amériques. Elle suit la période lithique (paléoaméricaine) et précède la période formative. La notion couvre les premiers développements de l'établissement permanent, de l'agriculture et de sociétés plus vastes. Poverty Point, rattaché à l'archaïque tardif, est suivi de la période du Woodland, à laquelle appartiennent Adena et Hopewell.",
+   "snap": "none",
+   "blank": true,
+   "ar": [],
+   "pins": [],
+   "hl": [],
+   "src": [
+    "e:Archaic period"
+   ],
+   "k": null,
+   "ents": []
+  },
+  {
+   "d": "1730 – 1350 av. J.-C.",
+   "t": "Poverty Point : buttes de terre et réseau d'échanges (Louisiane)",
+   "x": "La culture de Poverty Point (vers 1730–1350 av. J.-C.), de l'Archaïque tardif, élève ses tertres vers 1700–1100 av. J.-C., l'essentiel des levées datant de 1600–1300 av. J.-C. Son site principal, sur la crête de Macon près d'Epps (Louisiane), comporte six levées concentriques séparées par des fossés, une place centrale d'environ 14 à 17 hectares et un grand tumulus en forme d'oiseau, haut de 21 à 22 m. Plus de 100 sites sont connus, dont celui de Jaketown (Mississippi). La culture forme un vaste réseau d'échanges : jaspe, quartz et stéatite viennent de jusqu'à 1 000 km, et les artisans taillent de petites perles de pierre représentant des animaux locaux. Le site est inscrit au patrimoine mondial de l'UNESCO le 22 juin 2014.",
+   "snap": "bc1000",
+   "blank": true,
+   "ar": [
+    [
+     "trade",
+     [
+      [
+       -93.5,
+       35.2
+      ],
+      [
+       -91.4,
+       32.64
+      ]
+     ]
+    ],
+    [
+     "trade",
+     [
+      [
+       -85.5,
+       33.6
+      ],
+      [
+       -91.4,
+       32.64
+      ]
+     ]
+    ],
+    [
+     "trade",
+     [
+      [
+       -86,
+       38.3
+      ],
+      [
+       -91.4,
+       32.64
+      ]
+     ]
+    ],
+    [
+     "trade",
+     [
+      [
+       -90.8,
+       40.3
+      ],
+      [
+       -91.4,
+       32.64
+      ]
+     ]
+    ]
+   ],
+   "pins": [
+    [
+     "Poverty Point (repère : Epps)",
+     -91.48139,
+     32.60389
+    ],
+    [
+     "Jaketown",
+     -90.487,
+     33.237
+    ]
+   ],
+   "hl": [],
+   "src": [
+    "e:Poverty Point",
+    "e:Poverty Point culture",
+    "e:Epps, Louisiana",
+    "e:Poverty Point National Monument"
+   ],
+   "k": [
+    [
+     "Poverty Point (repère : Epps)",
+     "Site principal de la culture, sur la crête de Macon, près d'Epps (32°38′12″ N, 91°24′41″ O)."
+    ]
+   ],
+   "ents": [
+    {
+     "raw": "Plain bison hunters",
+     "nom": "Plaines",
+     "desc": "",
+     "ppl": false,
+     "hl": false,
+     "col": "#c3a067",
+     "a": 2834557
+    },
+    {
+     "raw": "Plateau fichers and hunter gatherers",
+     "nom": "Plateau",
+     "desc": "",
+     "ppl": false,
+     "hl": false,
+     "col": "#7e9472",
+     "a": 732133
+    },
+    {
+     "raw": "Desert hunter-gatherers",
+     "nom": "Sud-Ouest et Grand Bassin",
+     "desc": "",
+     "ppl": false,
+     "hl": false,
+     "col": "#9d6b45",
+     "a": 2363343
+    },
+    {
+     "raw": "Maize farmers",
+     "nom": "Cultivateurs de maïs",
+     "desc": "",
+     "ppl": false,
+     "hl": false,
+     "col": "#c3a067",
+     "a": 1513313
+    },
+    {
+     "raw": "Caribbean hunter-gatherers",
+     "nom": "Chasseurs-cueilleurs des Caraïbes",
+     "desc": "",
+     "ppl": false,
+     "hl": false,
+     "col": "#a86e55",
+     "a": 180497
+    },
+    {
+     "raw": "North American Pacific foraging, hunting and fishing peoples",
+     "nom": "Côte Nord-Ouest",
+     "desc": "",
+     "ppl": false,
+     "hl": false,
+     "col": "#8f9e5b",
+     "a": 520927
+    },
+    {
+     "raw": "Subarctic forest hunter-gatherers",
+     "nom": "Subarctique",
+     "desc": "",
+     "ppl": false,
+     "hl": false,
+     "col": "#ab8778",
+     "a": 4417845
+    },
+    {
+     "raw": "Arctic marine mammal hunters",
+     "nom": "Chasseurs de l'Arctique",
+     "desc": "",
+     "ppl": false,
+     "hl": false,
+     "col": "#7e9472",
+     "a": 4943830
+    },
+    {
+     "raw": "Eastern North American hunter-gatherers",
+     "nom": "Forêts de l'Est",
+     "desc": "",
+     "ppl": false,
+     "hl": false,
+     "col": "#b36a6a",
+     "a": 3584977
+    }
+   ]
+  },
+  {
+   "d": "Vers 1200 – 400 av. J.-C.",
+   "t": "Les Olmèques du golfe du Mexique",
+   "x": "La civilisation olmèque prospère dans les États mexicains de Veracruz et de Tabasco d'environ 1200 à 400 av. J.-C. (les datations varient selon les sources). Son premier grand centre, San Lorenzo Tenochtitlán, est presque abandonné vers 900 av. J.-C. ; il se trouve sur une île de marais à l'ouest du Coatzacoalcos. La Venta, dans le Tabasco, est occupée de 900 av. J.-C. à environ 400 av. J.-C., et ses têtes colossales sont sculptées dans le basalte de la Sierra de los Tuxtlas. Tres Zapotes reste occupé après 400 av. J.-C., sans les marqueurs olmèques. Des symboles datés de 900 et 650 av. J.-C., ainsi que le bloc de Cascajal (1100–900 av. J.-C.), sont discutés comme une écriture : la question n'est pas tranchée.",
+   "snap": "bc1000",
+   "blank": true,
+   "ar": [],
+   "pins": [
+    [
+     "San Lorenzo (repère : Coatzacoalcos)",
+     -94.43444,
+     18.14139
+    ],
+    [
+     "La Venta (repère : Huimanguillo)",
+     -93.39194,
+     17.83194
+    ],
+    [
+     "Tres Zapotes",
+     -95.433,
+     18.467
+    ],
+    [
+     "Sierra de los Tuxtlas",
+     -94.95,
+     18.45
+    ]
+   ],
+   "hl": [],
+   "src": [
+    "e:Olmec",
+    "e:San Lorenzo Tenochtitlan",
+    "e:La Venta"
+   ],
+   "k": [
+    [
+     "Chillicothe (repère : site type d'Adena)",
+     "Ville voisine du site type de la culture Adena ; coordonnées de la ville, 39°20′22″ N, 82°59′42″ O."
+    ]
+   ],
+   "ents": [
+    {
+     "raw": "Olmec",
+     "nom": "Olmèques",
+     "desc": "",
+     "ppl": false,
+     "hl": false,
+     "col": "#5d7d8c",
+     "a": 47225
+    },
+    {
+     "raw": "Plain bison hunters",
+     "nom": "Plaines",
+     "desc": "",
+     "ppl": false,
+     "hl": false,
+     "col": "#c3a067",
+     "a": 2834557
+    },
+    {
+     "raw": "Plateau fichers and hunter gatherers",
+     "nom": "Plateau",
+     "desc": "",
+     "ppl": false,
+     "hl": false,
+     "col": "#7e9472",
+     "a": 732133
+    },
+    {
+     "raw": "Desert hunter-gatherers",
+     "nom": "Sud-Ouest et Grand Bassin",
+     "desc": "",
+     "ppl": false,
+     "hl": false,
+     "col": "#9d6b45",
+     "a": 2363343
+    },
+    {
+     "raw": "Maize farmers",
+     "nom": "Cultivateurs de maïs",
+     "desc": "",
+     "ppl": false,
+     "hl": false,
+     "col": "#c3a067",
+     "a": 1513313
+    },
+    {
+     "raw": "Caribbean hunter-gatherers",
+     "nom": "Chasseurs-cueilleurs des Caraïbes",
+     "desc": "",
+     "ppl": false,
+     "hl": false,
+     "col": "#a86e55",
+     "a": 180497
+    },
+    {
+     "raw": "North American Pacific foraging, hunting and fishing peoples",
+     "nom": "Côte Nord-Ouest",
+     "desc": "",
+     "ppl": false,
+     "hl": false,
+     "col": "#8f9e5b",
+     "a": 520927
+    },
+    {
+     "raw": "Subarctic forest hunter-gatherers",
+     "nom": "Subarctique",
+     "desc": "",
+     "ppl": false,
+     "hl": false,
+     "col": "#ab8778",
+     "a": 4417845
+    },
+    {
+     "raw": "Arctic marine mammal hunters",
+     "nom": "Chasseurs de l'Arctique",
+     "desc": "",
+     "ppl": false,
+     "hl": false,
+     "col": "#7e9472",
+     "a": 4943830
+    },
+    {
+     "raw": "Eastern North American hunter-gatherers",
+     "nom": "Forêts de l'Est",
+     "desc": "",
+     "ppl": false,
+     "hl": false,
+     "col": "#b36a6a",
+     "a": 3584977
+    }
+   ]
+  },
+  {
+   "d": "Vers 500 av. J.-C. – 100 apr. J.-C.",
+   "t": "Adena : grands tumulus de l'Ohio",
+   "x": "La culture Adena, du Woodland ancien, existe d'environ 500 av. J.-C. à 100 apr. J.-C. Centrée sur le centre et le sud de l'Ohio, elle s'étend au Kentucky, à l'Indiana, à l'Illinois, à la Virginie-Occidentale et au sud du Wisconsin. Elle élève des tumulus funéraires, dont celui de Grave Creek (Moundsville, Virginie-Occidentale), haut de 19 m pour 73 m de diamètre. Ses habitants chassent, cueillent et cultivent des plantes locales (courges, tournesol, chénopode, renouée) ; ils échangent du cuivre des Grands Lacs et des coquillages du golfe du Mexique. Le site type, le tumulus d'Adena, sur l'ancien domaine de Thomas Worthington près de Chillicothe, donne son nom à la culture.",
+   "snap": "1",
+   "blank": true,
+   "ar": [],
+   "pins": [
+    [
+     "Chillicothe (repère : site type d'Adena)",
+     -82.995,
+     39.33944
+    ],
+    [
+     "Grave Creek (Moundsville)",
+     -80.733,
+     39.917
+    ]
+   ],
+   "hl": [],
+   "src": [
+    "e:Adena culture",
+    "e:Chillicothe, Ohio"
+   ],
+   "k": [
+    [
+     "Parc historique national Hopewell (Ohio)",
+     "Coordonnées du parc, 39°22′33″ N, 83°00′23″ O ; le site fait partie du patrimoine mondial depuis 2023."
+    ]
+   ],
+   "ents": [
+    {
+     "raw": "Maya chiefdoms and states",
+     "nom": "Chefferies et États mayas",
+     "desc": "",
+     "ppl": false,
+     "hl": false,
+     "col": "#b36a6a",
+     "a": 351147
+    },
+    {
+     "raw": "Paleo-Inuit",
+     "nom": "Paléo-Inuits",
+     "desc": "",
+     "ppl": false,
+     "hl": false,
+     "col": "#9a8768",
+     "a": 96303
+    },
+    {
+     "raw": "Monte Albán",
+     "nom": "Monte Albán",
+     "desc": "",
+     "ppl": false,
+     "hl": false,
+     "col": "#ab8778",
+     "a": 63510
+    },
+    {
+     "raw": "Teotihuacan",
+     "nom": "Teotihuacan",
+     "desc": "",
+     "ppl": false,
+     "hl": false,
+     "col": "#a86e55",
+     "a": 40712
+    },
+    {
+     "raw": "Subarctic forest hunter-gatherers",
+     "nom": "Subarctique",
+     "desc": "",
+     "ppl": false,
+     "hl": false,
+     "col": "#ab8778",
+     "a": 4126160
+    },
+    {
+     "raw": "Arctic marine mammal hunters",
+     "nom": "Chasseurs de l'Arctique",
+     "desc": "",
+     "ppl": false,
+     "hl": false,
+     "col": "#7e9472",
+     "a": 4950077
+    },
+    {
+     "raw": "Caribbean hunter-gatherers",
+     "nom": "Chasseurs-cueilleurs des Caraïbes",
+     "desc": "",
+     "ppl": false,
+     "hl": false,
+     "col": "#a86e55",
+     "a": 182526
+    },
+    {
+     "raw": "Desert hunter-gatherers",
+     "nom": "Sud-Ouest et Grand Bassin",
+     "desc": "",
+     "ppl": false,
+     "hl": false,
+     "col": "#9d6b45",
+     "a": 2363585
+    },
+    {
+     "raw": "Plateau fichers and hunter gatherers",
+     "nom": "Plateau",
+     "desc": "",
+     "ppl": false,
+     "hl": false,
+     "col": "#7e9472",
+     "a": 732133
+    },
+    {
+     "raw": "North American Pacific foraging, hunting and fishing peoples",
+     "nom": "Côte Nord-Ouest",
+     "desc": "",
+     "ppl": false,
+     "hl": false,
+     "col": "#8f9e5b",
+     "a": 521378
+    },
+    {
+     "raw": "Marksville Culture",
+     "nom": "Culture de Marksville",
+     "desc": "",
+     "ppl": false,
+     "hl": false,
+     "col": "#86705a",
+     "a": 145988
+    },
+    {
+     "raw": "Fourche Maline Culture",
+     "nom": "Culture de Fourche Maline",
+     "desc": "",
+     "ppl": false,
+     "hl": false,
+     "col": "#5f8064",
+     "a": 70668
+    },
+    {
+     "raw": "Mill Creek Culture",
+     "nom": "Culture de Mill Creek",
+     "desc": "",
+     "ppl": false,
+     "hl": false,
+     "col": "#6b889a",
+     "a": 25328
+    },
+    {
+     "raw": "Swift Creek Culture",
+     "nom": "Culture de Swift Creek",
+     "desc": "",
+     "ppl": false,
+     "hl": false,
+     "col": "#b36a6a",
+     "a": 220467
+    },
+    {
+     "raw": "Miller",
+     "nom": "Miller",
+     "desc": "",
+     "ppl": false,
+     "hl": false,
+     "col": "#a86e55",
+     "a": 44253
+    },
+    {
+     "raw": "Laurel complex",
+     "nom": "Complexe Laurel",
+     "desc": "",
+     "ppl": false,
+     "hl": false,
+     "col": "#c08d3c",
+     "a": 367610
+    },
+    {
+     "raw": "Copena",
+     "nom": "Copena",
+     "desc": "",
+     "ppl": false,
+     "hl": false,
+     "col": "#6b889a",
+     "a": 46315
+    },
+    {
+     "raw": "Porter",
+     "nom": "Porter",
+     "desc": "",
+     "ppl": false,
+     "hl": false,
+     "col": "#c3a067",
+     "a": 50446
+    },
+    {
+     "raw": "Goodall Focus",
+     "nom": "Goodall",
+     "desc": "",
+     "ppl": false,
+     "hl": false,
+     "col": "#7e9472",
+     "a": 50618
+    },
+    {
+     "raw": "Saugeen Complex",
+     "nom": "Complexe Saugeen",
+     "desc": "",
+     "ppl": false,
+     "hl": false,
+     "col": "#8a7aa0",
+     "a": 31330
+    },
+    {
+     "raw": "Couture Complex",
+     "nom": "Complexe Couture",
+     "desc": "",
+     "ppl": false,
+     "hl": false,
+     "col": "#c08d3c",
+     "a": 52132
+    },
+    {
+     "raw": "Point Peninsula",
+     "nom": "Complexe de Point Peninsula",
+     "desc": "",
+     "ppl": false,
+     "hl": false,
+     "col": "#b36a6a",
+     "a": 243855
+    },
+    {
+     "raw": "Plain bison hunters",
+     "nom": "Plaines",
+     "desc": "",
+     "ppl": false,
+     "hl": false,
+     "col": "#c3a067",
+     "a": 2770584
+    },
+    {
+     "raw": "Glades Culture",
+     "nom": "Culture des Glades",
+     "desc": "",
+     "ppl": false,
+     "hl": false,
+     "col": "#b78a5b",
+     "a": 56088
+    }
+   ]
+  },
+  {
+   "d": "Vers 100 av. J.-C. – 500 apr. J.-C.",
+   "t": "Hopewell : monuments et réseau d'échanges à longue distance",
+   "x": "La tradition Hopewell, du Woodland moyen, dure d'environ 200 ou 100 av. J.-C. à 500 apr. J.-C. selon les sources. Son cœur se trouve dans les vallées de la Scioto et de la Paint Creek, en Ohio. Au maximum, son réseau d'échanges suit surtout les cours d'eau, des rives nord du lac Ontario jusqu'au site de Crystal River, en Floride. Mound City, par exemple, a livré des centaines de livres d'obsidienne venues de Yellowstone, à environ 3 200 km de marche, ainsi que du mica, du cuivre et des coquillages marins. Le Hopewell Mound Group, site type de la tradition, est situé dans le comté de Ross ; les Newark Earthworks sont un autre grand ensemble. Vers 500 apr. J.-C., cet échange cesse. Le parc historique national de la culture Hopewell est intégré au site Hopewell Ceremonial Earthworks, inscrit à l'UNESCO en 2023.",
+   "snap": "1",
+   "blank": true,
+   "ar": [
+    [
+     "trade",
+     [
+      [
+       -110.7,
+       44.75
+      ],
+      [
+       -100,
+       42.5
+      ],
+      [
+       -90,
+       40.5
+      ],
+      [
+       -83,
+       39.33
+      ]
+     ]
+    ]
+   ],
+   "pins": [
+    [
+     "Parc historique national de la culture Hopewell (Ohio)",
+     -83.00639,
+     39.37583
+    ],
+    [
+     "Newark Earthworks",
+     -82.43,
+     40.042
+    ],
+    [
+     "Crystal River",
+     -82.629,
+     28.909
+    ],
+    [
+     "Obsidian Cliff (Yellowstone)",
+     -110.728,
+     44.819
+    ],
+    [
+     "Lac Ontario",
+     -77.9,
+     43.7
+    ]
+   ],
+   "hl": [],
+   "src": [
+    "e:Hopewell tradition",
+    "e:Hopewell Culture National Historical Park"
+   ],
+   "k": [
+    [
+     "San Lorenzo (repère : Coatzacoalcos)",
+     "Premier grand centre olmèque, sur une île de marais à l'ouest du Coatzacoalcos (Veracruz) ; coordonnées de la ville, 18°08′29″ N, 94°26′04″ O, utilisées comme repère."
+    ],
+    [
+     "La Venta (repère : Huimanguillo)",
+     "Centre du Tabasco, à environ 16 km à l'intérieur des terres ; coordonnées de la municipalité de Huimanguillo, 17°49′55″ N, 93°23′31″ O, utilisées comme repère."
+    ]
+   ],
+   "ents": [
+    {
+     "raw": "Maya chiefdoms and states",
+     "nom": "Chefferies et États mayas",
+     "desc": "",
+     "ppl": false,
+     "hl": false,
+     "col": "#b36a6a",
+     "a": 351147
+    },
+    {
+     "raw": "Paleo-Inuit",
+     "nom": "Paléo-Inuits",
+     "desc": "",
+     "ppl": false,
+     "hl": false,
+     "col": "#9a8768",
+     "a": 96303
+    },
+    {
+     "raw": "Monte Albán",
+     "nom": "Monte Albán",
+     "desc": "",
+     "ppl": false,
+     "hl": false,
+     "col": "#ab8778",
+     "a": 63510
+    },
+    {
+     "raw": "Teotihuacan",
+     "nom": "Teotihuacan",
+     "desc": "",
+     "ppl": false,
+     "hl": false,
+     "col": "#a86e55",
+     "a": 40712
+    },
+    {
+     "raw": "Subarctic forest hunter-gatherers",
+     "nom": "Subarctique",
+     "desc": "",
+     "ppl": false,
+     "hl": false,
+     "col": "#ab8778",
+     "a": 4126160
+    },
+    {
+     "raw": "Arctic marine mammal hunters",
+     "nom": "Chasseurs de l'Arctique",
+     "desc": "",
+     "ppl": false,
+     "hl": false,
+     "col": "#7e9472",
+     "a": 4950077
+    },
+    {
+     "raw": "Caribbean hunter-gatherers",
+     "nom": "Chasseurs-cueilleurs des Caraïbes",
+     "desc": "",
+     "ppl": false,
+     "hl": false,
+     "col": "#a86e55",
+     "a": 182526
+    },
+    {
+     "raw": "Desert hunter-gatherers",
+     "nom": "Sud-Ouest et Grand Bassin",
+     "desc": "",
+     "ppl": false,
+     "hl": false,
+     "col": "#9d6b45",
+     "a": 2363585
+    },
+    {
+     "raw": "Plateau fichers and hunter gatherers",
+     "nom": "Plateau",
+     "desc": "",
+     "ppl": false,
+     "hl": false,
+     "col": "#7e9472",
+     "a": 732133
+    },
+    {
+     "raw": "North American Pacific foraging, hunting and fishing peoples",
+     "nom": "Côte Nord-Ouest",
+     "desc": "",
+     "ppl": false,
+     "hl": false,
+     "col": "#8f9e5b",
+     "a": 521378
+    },
+    {
+     "raw": "Marksville Culture",
+     "nom": "Culture de Marksville",
+     "desc": "",
+     "ppl": false,
+     "hl": false,
+     "col": "#86705a",
+     "a": 145988
+    },
+    {
+     "raw": "Fourche Maline Culture",
+     "nom": "Culture de Fourche Maline",
+     "desc": "",
+     "ppl": false,
+     "hl": false,
+     "col": "#5f8064",
+     "a": 70668
+    },
+    {
+     "raw": "Mill Creek Culture",
+     "nom": "Culture de Mill Creek",
+     "desc": "",
+     "ppl": false,
+     "hl": false,
+     "col": "#6b889a",
+     "a": 25328
+    },
+    {
+     "raw": "Swift Creek Culture",
+     "nom": "Culture de Swift Creek",
+     "desc": "",
+     "ppl": false,
+     "hl": false,
+     "col": "#b36a6a",
+     "a": 220467
+    },
+    {
+     "raw": "Miller",
+     "nom": "Miller",
+     "desc": "",
+     "ppl": false,
+     "hl": false,
+     "col": "#a86e55",
+     "a": 44253
+    },
+    {
+     "raw": "Laurel complex",
+     "nom": "Complexe Laurel",
+     "desc": "",
+     "ppl": false,
+     "hl": false,
+     "col": "#c08d3c",
+     "a": 367610
+    },
+    {
+     "raw": "Copena",
+     "nom": "Copena",
+     "desc": "",
+     "ppl": false,
+     "hl": false,
+     "col": "#6b889a",
+     "a": 46315
+    },
+    {
+     "raw": "Porter",
+     "nom": "Porter",
+     "desc": "",
+     "ppl": false,
+     "hl": false,
+     "col": "#c3a067",
+     "a": 50446
+    },
+    {
+     "raw": "Goodall Focus",
+     "nom": "Goodall",
+     "desc": "",
+     "ppl": false,
+     "hl": false,
+     "col": "#7e9472",
+     "a": 50618
+    },
+    {
+     "raw": "Saugeen Complex",
+     "nom": "Complexe Saugeen",
+     "desc": "",
+     "ppl": false,
+     "hl": false,
+     "col": "#8a7aa0",
+     "a": 31330
+    },
+    {
+     "raw": "Couture Complex",
+     "nom": "Complexe Couture",
+     "desc": "",
+     "ppl": false,
+     "hl": false,
+     "col": "#c08d3c",
+     "a": 52132
+    },
+    {
+     "raw": "Point Peninsula",
+     "nom": "Complexe de Point Peninsula",
+     "desc": "",
+     "ppl": false,
+     "hl": false,
+     "col": "#b36a6a",
+     "a": 243855
+    },
+    {
+     "raw": "Hopewell Culture",
+     "nom": "Culture Hopewell",
+     "desc": "",
+     "ppl": false,
+     "hl": false,
+     "col": "#8a7aa0",
+     "a": 778512
+    },
+    {
+     "raw": "Plain bison hunters",
+     "nom": "Plaines",
+     "desc": "",
+     "ppl": false,
+     "hl": false,
+     "col": "#c3a067",
+     "a": 2770584
+    },
+    {
+     "raw": "Glades Culture",
+     "nom": "Culture des Glades",
+     "desc": "",
+     "ppl": false,
+     "hl": false,
+     "col": "#b78a5b",
+     "a": 56088
+    }
+   ]
+  },
+  {
+   "d": "Vers 100 av. J.-C. – 550 apr. J.-C.",
+   "t": "Teotihuacan : la grande cité de la vallée de Mexico",
+   "x": "Fondée vers 100 av. J.-C. dans une sous-vallée de la vallée de Mexico (zone peuplée dès 400 av. J.-C.), Teotihuacan atteint son apogée entre 450 et 500 apr. J.-C. ; sa population est estimée entre 100 000 et 200 000 habitants. Son centre monumental, dont la Pyramide du Soleil et la Pyramide de la Lune, est saccagé et incendié vers 550 (vers 750 selon d'autres datations) ; la ville aurait subsisté jusqu'aux VIIe et VIIIe siècles. Elle se trouve à 40 à 50 km au nord-est de Mexico. Son influence atteint les Mayas : en janvier 378, Siyaj K'ak', originaire de Teotihuacan ou très lié à cette cité, prend Tikal (l'« Entrada »).",
+   "snap": "400",
+   "blank": true,
+   "ar": [
+    [
+     "inf",
+     [
+      [
+       -98.84,
+       19.69
+      ],
+      [
+       -94,
+       18.6
+      ],
+      [
+       -89.62,
+       17.22
+      ]
+     ]
+    ]
+   ],
+   "pins": [
+    [
+     "Teotihuacan",
+     -98.84389,
+     19.6925
+    ],
+    [
+     "Tikal",
+     -89.624,
+     17.222
+    ]
+   ],
+   "hl": [],
+   "src": [
+    "e:Siyaj K'ak'",
+    "e:Teotihuacan"
+   ],
+   "k": [
+    [
+     "Teotihuacan",
+     "Coordonnées du site, 19°41′33″ N, 98°50′38″ O, dans une sous-vallée de la vallée de Mexico."
+    ]
+   ],
+   "ents": [
+    {
+     "raw": "Maya chiefdoms and states",
+     "nom": "Chefferies et États mayas",
+     "desc": "",
+     "ppl": false,
+     "hl": false,
+     "col": "#b36a6a",
+     "a": 351147
+    },
+    {
+     "raw": "Paleo-Inuit",
+     "nom": "Paléo-Inuits",
+     "desc": "",
+     "ppl": false,
+     "hl": false,
+     "col": "#9a8768",
+     "a": 96303
+    },
+    {
+     "raw": "Subarctic forest hunter-gatherers",
+     "nom": "Subarctique",
+     "desc": "",
+     "ppl": false,
+     "hl": false,
+     "col": "#ab8778",
+     "a": 4125601
+    },
+    {
+     "raw": "Arctic marine mammal hunters",
+     "nom": "Chasseurs de l'Arctique",
+     "desc": "",
+     "ppl": false,
+     "hl": false,
+     "col": "#7e9472",
+     "a": 4950077
+    },
+    {
+     "raw": "Caribbean hunter-gatherers",
+     "nom": "Chasseurs-cueilleurs des Caraïbes",
+     "desc": "",
+     "ppl": false,
+     "hl": false,
+     "col": "#a86e55",
+     "a": 182526
+    },
+    {
+     "raw": "Desert hunter-gatherers",
+     "nom": "Sud-Ouest et Grand Bassin",
+     "desc": "",
+     "ppl": false,
+     "hl": false,
+     "col": "#9d6b45",
+     "a": 2363280
+    },
+    {
+     "raw": "Plateau fichers and hunter gatherers",
+     "nom": "Plateau",
+     "desc": "",
+     "ppl": false,
+     "hl": false,
+     "col": "#7e9472",
+     "a": 732133
+    },
+    {
+     "raw": "North American Pacific foraging, hunting and fishing peoples",
+     "nom": "Côte Nord-Ouest",
+     "desc": "",
+     "ppl": false,
+     "hl": false,
+     "col": "#8f9e5b",
+     "a": 521160
+    },
+    {
+     "raw": "Monte Albán",
+     "nom": "Monte Albán",
+     "desc": "",
+     "ppl": false,
+     "hl": false,
+     "col": "#ab8778",
+     "a": 63510
+    },
+    {
+     "raw": "Teotihuacan",
+     "nom": "Teotihuacan",
+     "desc": "",
+     "ppl": false,
+     "hl": false,
+     "col": "#a86e55",
+     "a": 40712
+    },
+    {
+     "raw": "Marksville Culture",
+     "nom": "Culture de Marksville",
+     "desc": "",
+     "ppl": false,
+     "hl": false,
+     "col": "#86705a",
+     "a": 145823
+    },
+    {
+     "raw": "Fourche Maline Culture",
+     "nom": "Culture de Fourche Maline",
+     "desc": "",
+     "ppl": false,
+     "hl": false,
+     "col": "#5f8064",
+     "a": 70668
+    },
+    {
+     "raw": "Mill Creek Culture",
+     "nom": "Culture de Mill Creek",
+     "desc": "",
+     "ppl": false,
+     "hl": false,
+     "col": "#6b889a",
+     "a": 25328
+    },
+    {
+     "raw": "Swift Creek Culture",
+     "nom": "Culture de Swift Creek",
+     "desc": "",
+     "ppl": false,
+     "hl": false,
+     "col": "#b36a6a",
+     "a": 220467
+    },
+    {
+     "raw": "Miller",
+     "nom": "Miller",
+     "desc": "",
+     "ppl": false,
+     "hl": false,
+     "col": "#a86e55",
+     "a": 44253
+    },
+    {
+     "raw": "Laurel complex",
+     "nom": "Complexe Laurel",
+     "desc": "",
+     "ppl": false,
+     "hl": false,
+     "col": "#c08d3c",
+     "a": 367610
+    },
+    {
+     "raw": "Copena",
+     "nom": "Copena",
+     "desc": "",
+     "ppl": false,
+     "hl": false,
+     "col": "#6b889a",
+     "a": 46315
+    },
+    {
+     "raw": "Porter",
+     "nom": "Porter",
+     "desc": "",
+     "ppl": false,
+     "hl": false,
+     "col": "#c3a067",
+     "a": 50446
+    },
+    {
+     "raw": "Goodall Focus",
+     "nom": "Goodall",
+     "desc": "",
+     "ppl": false,
+     "hl": false,
+     "col": "#7e9472",
+     "a": 50618
+    },
+    {
+     "raw": "Saugeen Complex",
+     "nom": "Complexe Saugeen",
+     "desc": "",
+     "ppl": false,
+     "hl": false,
+     "col": "#8a7aa0",
+     "a": 31330
+    },
+    {
+     "raw": "Couture Complex",
+     "nom": "Complexe Couture",
+     "desc": "",
+     "ppl": false,
+     "hl": false,
+     "col": "#c08d3c",
+     "a": 52132
+    },
+    {
+     "raw": "Point Peninsula",
+     "nom": "Complexe de Point Peninsula",
+     "desc": "",
+     "ppl": false,
+     "hl": false,
+     "col": "#b36a6a",
+     "a": 243855
+    },
+    {
+     "raw": "Hopewell Culture",
+     "nom": "Culture Hopewell",
+     "desc": "",
+     "ppl": false,
+     "hl": false,
+     "col": "#8a7aa0",
+     "a": 778512
+    },
+    {
+     "raw": "Plain bison hunters",
+     "nom": "Plaines",
+     "desc": "",
+     "ppl": false,
+     "hl": false,
+     "col": "#c3a067",
+     "a": 2771345
+    },
+    {
+     "raw": "Glades Culture",
+     "nom": "Culture des Glades",
+     "desc": "",
+     "ppl": false,
+     "hl": false,
+     "col": "#b78a5b",
+     "a": 56088
+    }
+   ]
+  },
+  {
+   "d": "Vers 250 – 830 apr. J.-C. (période classique)",
+   "t": "Les Mayas classiques des basses terres",
+   "x": "La période préclassique (vers 2000 av. J.-C. à 250 apr. J.-C.) précède la période classique (250 à 830 apr. J.-C.) ; le Classique terminal dure jusqu'en 950, et le Postclassique jusqu'à la conquête espagnole, dont la date dépend de la convention : installation des Espagnols dans le nord du Yucatán en 1546, conquête des Itza de Nojpetén (Tayasal), dernière cité maya indépendante, en 1696-1697. L'aire maya couvre le sud-est du Mexique, le Guatemala, le Belize et l'ouest du Honduras et du Salvador. Tikal est déjà importante vers 350 av. J.-C. ; en 378 apr. J.-C., une intervention venue de Teotihuacan y installe une nouvelle dynastie, et la cité devient la plus puissante des basses terres centrales. Calakmul, sa rivale, capture en 648 Balaj Chan K'awiil, souverain de Dos Pilas issu de la dynastie de Tikal, et le rétablit comme vassal. Les plus grandes cités comptent de 50 000 à 120 000 habitants selon une synthèse de 2012. Au IXe siècle, la région centrale connaît un effondrement politique majeur ; la dernière date du compte long est gravée à Toniná en 909.",
+   "snap": "600",
+   "blank": true,
+   "ar": [],
+   "pins": [
+    [
+     "Tikal (Petén, Guatemala)",
+     -89.62361,
+     17.22194
+    ],
+    [
+     "Toniná",
+     -92.01,
+     16.901
+    ],
+    [
+     "Teotihuacan",
+     -98.844,
+     19.692
+    ],
+    [
+     "Calakmul",
+     -89.811,
+     18.105
+    ],
+    [
+     "Dos Pilas",
+     -90.296,
+     16.446
+    ],
+    [
+     "Nojpetén (Tayasal)",
+     -89.892,
+     16.93
+    ]
+   ],
+   "hl": [],
+   "src": [
+    "e:Maya civilization",
+    "e:Tikal"
+   ],
+   "k": [
+    [
+     "Tikal (Petén, Guatemala)",
+     "Coordonnées du site, 17°13′19″ N, 89°37′25″ O, dans le département du Petén ; inscrit à l'UNESCO en 1979."
+    ]
+   ],
+   "ents": [
+    {
+     "raw": "Teotihuacan",
+     "nom": "Teotihuacan",
+     "desc": "",
+     "ppl": false,
+     "hl": false,
+     "col": "#a86e55",
+     "a": 40712
+    },
+    {
+     "raw": "Monte Albán",
+     "nom": "Monte Albán",
+     "desc": "",
+     "ppl": false,
+     "hl": false,
+     "col": "#ab8778",
+     "a": 63524
+    },
+    {
+     "raw": "Maya states",
+     "nom": "États mayas",
+     "desc": "",
+     "ppl": false,
+     "hl": false,
+     "col": "#c3a067",
+     "a": 339597
+    },
+    {
+     "raw": "Veracruz civilization",
+     "nom": "Civilisation de Veracruz",
+     "desc": "",
+     "ppl": false,
+     "hl": false,
+     "col": "#8f9e5b",
+     "a": 100226
+    },
+    {
+     "raw": "Subarctic forest hunter-gatherers",
+     "nom": "Subarctique",
+     "desc": "",
+     "ppl": false,
+     "hl": false,
+     "col": "#ab8778",
+     "a": 4314684
+    },
+    {
+     "raw": "Arctic marine mammal hunters",
+     "nom": "Chasseurs de l'Arctique",
+     "desc": "",
+     "ppl": false,
+     "hl": false,
+     "col": "#7e9472",
+     "a": 4945115
+    },
+    {
+     "raw": "Caribbean hunter-gatherers",
+     "nom": "Chasseurs-cueilleurs des Caraïbes",
+     "desc": "",
+     "ppl": false,
+     "hl": false,
+     "col": "#a86e55",
+     "a": 180497
+    },
+    {
+     "raw": "Plain bison hunters",
+     "nom": "Plaines",
+     "desc": "",
+     "ppl": false,
+     "hl": false,
+     "col": "#c3a067",
+     "a": 2834557
+    },
+    {
+     "raw": "Desert hunter-gatherers",
+     "nom": "Sud-Ouest et Grand Bassin",
+     "desc": "",
+     "ppl": false,
+     "hl": false,
+     "col": "#9d6b45",
+     "a": 2363343
+    },
+    {
+     "raw": "Plateau fichers and hunter gatherers",
+     "nom": "Plateau",
+     "desc": "",
+     "ppl": false,
+     "hl": false,
+     "col": "#7e9472",
+     "a": 732133
+    },
+    {
+     "raw": "North American Pacific foraging, hunting and fishing peoples",
+     "nom": "Côte Nord-Ouest",
+     "desc": "",
+     "ppl": false,
+     "hl": false,
+     "col": "#8f9e5b",
+     "a": 520725
+    },
+    {
+     "raw": "Eastern North American hunter-gatherers",
+     "nom": "Forêts de l'Est",
+     "desc": "",
+     "ppl": false,
+     "hl": false,
+     "col": "#b36a6a",
+     "a": 3527553
+    },
+    {
+     "raw": "Caloosahatchee culture",
+     "nom": "Calusas (culture de Caloosahatchee)",
+     "desc": "",
+     "ppl": false,
+     "hl": false,
+     "col": "#8a7aa0",
+     "a": 56088
+    }
+   ]
+  },
+  {
+   "d": "Vers 500 av. J.-C. – 1000 à 1500 apr. J.-C.",
+   "t": "Culture de Dorset : Arctique canadien et Groenland",
+   "x": "Les flèches montrent l'expansion des Thulé, partis d'Alaska vers l'an 1000 par la mer de Beaufort, le passage de Parry et le détroit de Smith, jusqu'au Groenland au XIIIe siècle. La culture de Dorset, paléo-inuite, dure de 500 av. J.-C. à une date située entre 1000 et 1500 apr. J.-C. Ses premières preuves matérielles sont à Cape Dorset (Kinngait, Nunavut), sur l'île Dorset, au large de la péninsule Foxe. Elle est aussi présente au Groenland et à Terre-Neuve-et-Labrador. Les causes de sa fin sont discutées : réchauffement médiéval, maladies introduites, remplacement par les Thulé, une étude génétique avançant un remplacement vers 1300 sans métissage. Au Groenland, elle disparaît dans la seconde moitié du XIIIe siècle, lorsque les Thulé, ancêtres des Inuit groenlandais, y arrivent vers 1200 apr. J.-C. et deviennent dominants vers 1300.",
+   "snap": "800",
+   "blank": true,
+   "ar": [
+    [
+     "mig",
+     [
+      [
+       -156.8,
+       71.3
+      ],
+      [
+       -135,
+       69.8
+      ],
+      [
+       -115,
+       69.5
+      ],
+      [
+       -95,
+       74.2
+      ],
+      [
+       -80,
+       76.5
+      ],
+      [
+       -73,
+       78.3
+      ],
+      [
+       -68,
+       77.4
+      ]
+     ]
+    ],
+    [
+     "mig",
+     [
+      [
+       -95,
+       69.5
+      ],
+      [
+       -90,
+       64.5
+      ],
+      [
+       -87,
+       62
+      ]
+     ]
+    ]
+   ],
+   "pins": [
+    [
+     "Kinngait (Cape Dorset)",
+     -76.54167,
+     64.23333
+    ],
+    [
+     "Passage de Parry",
+     -94,
+     74.25
+    ],
+    [
+     "Détroit de Smith",
+     -74,
+     78.417
+    ]
+   ],
+   "hl": [],
+   "src": [
+    "e:Thule people",
+    "e:Dorset culture",
+    "e:Kinngait",
+    "e:Norse Greenland"
+   ],
+   "k": [
+    [
+     "Kinngait (Cape Dorset)",
+     "Lieu qui a donné son nom à la culture de Dorset ; Diamond Jenness y reçoit des objets en 1925."
+    ]
+   ],
+   "ents": [
+    {
+     "raw": "Ciboney",
+     "nom": "Ciboney",
+     "desc": "",
+     "ppl": false,
+     "hl": false,
+     "col": "#ad7d4c",
+     "a": 173504
+    },
+    {
+     "raw": "Maya city-states",
+     "nom": "Mayas du Yucatán",
+     "desc": "",
+     "ppl": false,
+     "hl": false,
+     "col": "#6b889a",
+     "a": 373071
+    },
+    {
+     "raw": "Toltec Empire",
+     "nom": "Toltèques",
+     "desc": "",
+     "ppl": false,
+     "hl": false,
+     "col": "#ad7d4c",
+     "a": 64782
+    },
+    {
+     "raw": "Mesoamerican city-states and chiefdoms",
+     "nom": "Autres peuples de Mésoamérique",
+     "desc": "",
+     "ppl": false,
+     "hl": false,
+     "col": "#8f9e5b",
+     "a": 349398
+    },
+    {
+     "raw": "Mixtecs",
+     "nom": "Mixtèques",
+     "desc": "",
+     "ppl": false,
+     "hl": false,
+     "col": "#ad7d4c",
+     "a": 50990
+    },
+    {
+     "raw": "Thule",
+     "nom": "Thulé",
+     "desc": "",
+     "ppl": false,
+     "hl": false,
+     "col": "#6b889a",
+     "a": 563940
+    },
+    {
+     "raw": "Beothuk",
+     "nom": "Béothuks",
+     "desc": "",
+     "ppl": false,
+     "hl": false,
+     "col": "#5f8064",
+     "a": 96303
+    },
+    {
+     "raw": "Athabaskan",
+     "nom": "Dénés",
+     "desc": "",
+     "ppl": false,
+     "hl": false,
+     "col": "#7e9472",
+     "a": 1201005
+    },
+    {
+     "raw": "Mogollon",
+     "nom": "Mogollon",
+     "desc": "",
+     "ppl": false,
+     "hl": false,
+     "col": "#ab8778",
+     "a": 1090495
+    },
+    {
+     "raw": "Anasazi",
+     "nom": "Ancêtres des Pueblos",
+     "desc": "",
+     "ppl": false,
+     "hl": false,
+     "col": "#ad7d4c",
+     "a": 1551035
+    },
+    {
+     "raw": "Innu",
+     "nom": "Wabanaki et Algonquiens",
+     "desc": "",
+     "ppl": false,
+     "hl": false,
+     "col": "#8a7aa0",
+     "a": 164269
+    },
+    {
+     "raw": "Subarctic forest hunter-gatherers",
+     "nom": "Subarctique",
+     "desc": "",
+     "ppl": false,
+     "hl": false,
+     "col": "#ab8778",
+     "a": 2446696
+    },
+    {
+     "raw": "Arctic marine mammal hunters",
+     "nom": "Chasseurs de l'Arctique",
+     "desc": "",
+     "ppl": false,
+     "hl": false,
+     "col": "#7e9472",
+     "a": 3271077
+    },
+    {
+     "raw": "Dorset",
+     "nom": "Dorset",
+     "desc": "",
+     "ppl": false,
+     "hl": false,
+     "col": "#8f9e5b",
+     "a": 1827278
+    },
+    {
+     "raw": "Caribbean hunter-gatherers",
+     "nom": "Chasseurs-cueilleurs des Caraïbes",
+     "desc": "",
+     "ppl": false,
+     "hl": false,
+     "col": "#a86e55",
+     "a": 7087
+    },
+    {
+     "raw": "Plain bison hunters",
+     "nom": "Plaines",
+     "desc": "",
+     "ppl": false,
+     "hl": false,
+     "col": "#c3a067",
+     "a": 2620236
+    },
+    {
+     "raw": "Desert hunter-gatherers",
+     "nom": "Sud-Ouest et Grand Bassin",
+     "desc": "",
+     "ppl": false,
+     "hl": false,
+     "col": "#9d6b45",
+     "a": 426957
+    },
+    {
+     "raw": "Plateau fichers and hunter gatherers",
+     "nom": "Plateau",
+     "desc": "",
+     "ppl": false,
+     "hl": false,
+     "col": "#7e9472",
+     "a": 681333
+    },
+    {
+     "raw": "North American Pacific foraging, hunting and fishing peoples",
+     "nom": "Côte Nord-Ouest",
+     "desc": "",
+     "ppl": false,
+     "hl": false,
+     "col": "#8f9e5b",
+     "a": 422452
+    },
+    {
+     "raw": "Eastern North American hunter-gatherers",
+     "nom": "Forêts de l'Est",
+     "desc": "",
+     "ppl": false,
+     "hl": false,
+     "col": "#b36a6a",
+     "a": 3527498
+    },
+    {
+     "raw": "Caloosahatchee culture",
+     "nom": "Calusas (culture de Caloosahatchee)",
+     "desc": "",
+     "ppl": false,
+     "hl": false,
+     "col": "#8a7aa0",
+     "a": 56088
+    }
+   ]
+  },
+  {
+   "d": "Vers 982 – 1021 apr. J.-C.",
+   "t": "Les Norrois au Groenland et à Terre-Neuve",
+   "x": "Vers 982, selon le Landnámabók, Erik le Rouge navigue vers l'ouest depuis l'Islande et fonde sa ferme de Brattahlíð, dans le sud du Groenland (aujourd'hui Qassiarsuk). Des colons islandais arrivent à partir de 985 ou 986 selon les sources et forment les colonies de l'Est et de l'Ouest, qui comptent entre 2 000 et 10 000 habitants selon les estimations. Elles sont abandonnées entre 1350 et 1500 ; le dernier document écrit est le mariage de Hvalsey, en 1408. À la pointe nord de Terre-Neuve, L'Anse aux Meadows est un établissement norrois : les arbres y ont été abattus vers 1021, date établie par le radiocarbone sur des cernes, calé sur le pic de carbone 14 de 993–994, et le site a pu être utilisé jusqu'en 1145. Les vestiges correspondent aux récits des sagas de Vinland.",
+   "snap": "1000",
+   "blank": true,
+   "ar": [
+    [
+     "mig",
+     [
+      [
+       -20,
+       64.5
+      ],
+      [
+       -32,
+       62.5
+      ],
+      [
+       -45.5,
+       61.15
+      ]
+     ]
+    ],
+    [
+     "hyp",
+     [
+      [
+       -45.5,
+       61.15
+      ],
+      [
+       -52,
+       57
+      ],
+      [
+       -55.5,
+       51.6
+      ]
+     ]
+    ]
+   ],
+   "pins": [
+    [
+     "Brattahlíð (repère : Qassiarsuk)",
+     -45.51667,
+     61.15
+    ],
+    [
+     "L'Anse aux Meadows",
+     -55.53333,
+     51.59639
+    ],
+    [
+     "Hvalsey",
+     -45.782,
+     60.829
+    ]
+   ],
+   "hl": [],
+   "src": [
+    "e:Norse Greenland",
+    "e:Norse colonization of North America",
+    "e:L'Anse aux Meadows"
+   ],
+   "k": [
+    [
+     "Brattahlíð (repère : Qassiarsuk)",
+     "Ferme d'Erik le Rouge à l'époque de la colonie de l'Est, sur la péninsule de Narsaq (sud du Groenland) ; coordonnées de Qassiarsuk, 61°09′ N, 45°31′ O."
+    ],
+    [
+     "L'Anse aux Meadows",
+     "Établissement norrois de la pointe nord de Terre-Neuve, inscrit à l'UNESCO en 1978 ; coordonnées, 51°35′47″ N, 55°32′00″ O."
+    ],
+    [
+     "Flèche pleine (Islande vers le Groenland)",
+     "Migration norroise depuis l'Islande ; le point de départ est placé de manière schématique."
+    ],
+    [
+     "Flèche en pointillés (Groenland vers Terre-Neuve)",
+     "Route supposée d'après les sagas de Vinland ; tracé schématique."
+    ]
+   ],
+   "ents": [
+    {
+     "raw": "Maya city-states",
+     "nom": "Mayas du Yucatán",
+     "desc": "",
+     "ppl": false,
+     "hl": false,
+     "col": "#6b889a",
+     "a": 128191
+    },
+    {
+     "raw": "Mesoamerican city-states and chiefdoms",
+     "nom": "Autres peuples de Mésoamérique",
+     "desc": "",
+     "ppl": false,
+     "hl": false,
+     "col": "#8f9e5b",
+     "a": 381716
+    },
+    {
+     "raw": "Toltec Empire",
+     "nom": "Toltèques",
+     "desc": "",
+     "ppl": false,
+     "hl": false,
+     "col": "#ad7d4c",
+     "a": 83455
+    },
+    {
+     "raw": "Boethuk",
+     "nom": "Béothuks",
+     "desc": "",
+     "ppl": false,
+     "hl": false,
+     "col": "#b78a5b",
+     "a": 96303
+    },
+    {
+     "raw": "Innu",
+     "nom": "Wabanaki et Algonquiens",
+     "desc": "",
+     "ppl": false,
+     "hl": false,
+     "col": "#8a7aa0",
+     "a": 150971
+    },
+    {
+     "raw": "Guanahatabeyes",
+     "nom": "Guanahatabeyes",
+     "desc": "",
+     "ppl": false,
+     "hl": false,
+     "col": "#b78a5b",
+     "a": 20651
+    },
+    {
+     "raw": "Taino",
+     "nom": "Taïnos",
+     "desc": "",
+     "ppl": false,
+     "hl": false,
+     "col": "#a59a58",
+     "a": 163069
+    },
+    {
+     "raw": "Arctic marine mammal hunters",
+     "nom": "Chasseurs de l'Arctique",
+     "desc": "",
+     "ppl": false,
+     "hl": false,
+     "col": "#7e9472",
+     "a": 3012748
+    },
+    {
+     "raw": "Dorset",
+     "nom": "Dorset",
+     "desc": "",
+     "ppl": false,
+     "hl": false,
+     "col": "#8f9e5b",
+     "a": 1827281
+    },
+    {
+     "raw": "Athabaskan",
+     "nom": "Dénés",
+     "desc": "",
+     "ppl": false,
+     "hl": false,
+     "col": "#7e9472",
+     "a": 1195211
+    },
+    {
+     "raw": "Thule",
+     "nom": "Thulé",
+     "desc": "",
+     "ppl": false,
+     "hl": false,
+     "col": "#6b889a",
+     "a": 563953
+    },
+    {
+     "raw": "Subarctic forest hunter-gatherers",
+     "nom": "Subarctique",
+     "desc": "",
+     "ppl": false,
+     "hl": false,
+     "col": "#ab8778",
+     "a": 2500228
+    },
+    {
+     "raw": "North American Pacific foraging, hunting and fishing peoples",
+     "nom": "Côte Nord-Ouest",
+     "desc": "",
+     "ppl": false,
+     "hl": false,
+     "col": "#8f9e5b",
+     "a": 422227
+    },
+    {
+     "raw": "Plain bison hunters",
+     "nom": "Plaines",
+     "desc": "",
+     "ppl": false,
+     "hl": false,
+     "col": "#c3a067",
+     "a": 2620236
+    },
+    {
+     "raw": "Plateau fichers and hunter gatherers",
+     "nom": "Plateau",
+     "desc": "",
+     "ppl": false,
+     "hl": false,
+     "col": "#7e9472",
+     "a": 681333
+    },
+    {
+     "raw": "Desert hunter-gatherers",
+     "nom": "Sud-Ouest et Grand Bassin",
+     "desc": "",
+     "ppl": false,
+     "hl": false,
+     "col": "#9d6b45",
+     "a": 426957
+    },
+    {
+     "raw": "Eastern North American hunter-gatherers",
+     "nom": "Forêts de l'Est",
+     "desc": "",
+     "ppl": false,
+     "hl": false,
+     "col": "#b36a6a",
+     "a": 3527711
+    },
+    {
+     "raw": "Caloosahatchee culture",
+     "nom": "Calusas (culture de Caloosahatchee)",
+     "desc": "",
+     "ppl": false,
+     "hl": false,
+     "col": "#8a7aa0",
+     "a": 56088
+    }
+   ]
+  }
+ ],
+ "arrow": {
+  "mig": [
+   "Migration, peuplement",
+   "#2c7a4b",
+   ""
+  ],
+  "hyp": [
+   "Route supposée ou discutée",
+   "#2c7a4b",
+   "5 4"
+  ],
+  "trade": [
+   "Échanges de matières premières",
+   "#a77b12",
+   "5 4"
+  ],
+  "inf": [
+   "Influence, intervention",
+   "#8a4b2c",
+   "2 3"
+  ]
+ },
+ "notes": [
+  [
+   [
+    "Détroit de Béring (frontière maritime)",
+    "Frontière maritime entre la Russie et les États-Unis ; coordonnées 65°45′ N, 168°58′37″ O. Le détroit est large d'environ 82 km à son point le plus étroit, et sa profondeur maximale est de 90 m."
+   ],
+   [
+    "Flèche verte",
+    "Passage schématique de la Sibérie orientale vers l'Alaska par la Béringie."
+   ]
+  ],
+  [
+   [
+    "Flèche en pointillés (route côtière)",
+    "Route côtière le long du Pacifique, hypothèse non tranchée ; tracé schématique, sans date propre."
+   ],
+   [
+    "Flèche en pointillés (corridor intérieur)",
+    "Corridor entre les calottes glaciaires, ouvert vers 13 000 ans ; tracé schématique."
+   ]
+  ],
+  [
+   [
+    "Parc national de White Sands",
+    "Lieu des 61 empreintes, sur les rives de l'ancien lac Otero ; coordonnées du parc, 32°46′45″ N, 106°10′19″ O."
+   ]
+  ],
+  [
+   [
+    "Blackwater Draw (repère : Clovis)",
+    "Site type de la culture Clovis, près de Clovis (comté de Roosevelt, Nouveau-Mexique) ; coordonnées du site, 34°16′40″ N, 103°19′28″ O."
+   ]
+  ],
+  [],
+  [
+   [
+    "Poverty Point (repère : Epps)",
+    "Site principal de la culture, sur la crête de Macon, près d'Epps (32°38′12″ N, 91°24′41″ O)."
+   ]
+  ],
+  [
+   [
+    "Chillicothe (repère : site type d'Adena)",
+    "Ville voisine du site type de la culture Adena ; coordonnées de la ville, 39°20′22″ N, 82°59′42″ O."
+   ]
+  ],
+  [
+   [
+    "Parc historique national Hopewell (Ohio)",
+    "Coordonnées du parc, 39°22′33″ N, 83°00′23″ O ; le site fait partie du patrimoine mondial depuis 2023."
+   ]
+  ],
+  [
+   [
+    "San Lorenzo (repère : Coatzacoalcos)",
+    "Premier grand centre olmèque, sur une île de marais à l'ouest du Coatzacoalcos (Veracruz) ; coordonnées de la ville, 18°08′29″ N, 94°26′04″ O, utilisées comme repère."
+   ],
+   [
+    "La Venta (repère : Huimanguillo)",
+    "Centre du Tabasco, à environ 16 km à l'intérieur des terres ; coordonnées de la municipalité de Huimanguillo, 17°49′55″ N, 93°23′31″ O, utilisées comme repère."
+   ]
+  ],
+  [
+   [
+    "Teotihuacan",
+    "Coordonnées du site, 19°41′33″ N, 98°50′38″ O, dans une sous-vallée de la vallée de Mexico."
+   ]
+  ],
+  [
+   [
+    "Tikal (Petén, Guatemala)",
+    "Coordonnées du site, 17°13′19″ N, 89°37′25″ O, dans le département du Petén ; inscrit à l'UNESCO en 1979."
+   ]
+  ],
+  [
+   [
+    "Kinngait (Cape Dorset)",
+    "Lieu qui a donné son nom à la culture de Dorset ; Diamond Jenness y reçoit des objets en 1925."
+   ]
+  ],
+  [
+   [
+    "Brattahlíð (repère : Qassiarsuk)",
+    "Ferme d'Erik le Rouge à l'époque de la colonie de l'Est, sur la péninsule de Narsaq (sud du Groenland) ; coordonnées de Qassiarsuk, 61°09′ N, 45°31′ O."
+   ],
+   [
+    "L'Anse aux Meadows",
+    "Établissement norrois de la pointe nord de Terre-Neuve, inscrit à l'UNESCO en 1978 ; coordonnées, 51°35′47″ N, 55°32′00″ O."
+   ],
+   [
+    "Flèche pleine (Islande vers le Groenland)",
+    "Migration norroise depuis l'Islande ; le point de départ est placé de manière schématique."
+   ],
+   [
+    "Flèche en pointillés (Groenland vers Terre-Neuve)",
+    "Route supposée d'après les sagas de Vinland ; tracé schématique."
+   ]
+  ]
+ ],
+ "proj": {
+  "s": 769.4468093975928,
+  "t": [
+   506.6786245298309,
+   598.108433668412
+  ],
+  "r": [
+   96,
+   -44
+  ],
+  "rot": [
+   96,
+   -44
+  ]
+ }
+}

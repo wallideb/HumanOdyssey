@@ -42,5 +42,6 @@ monde/donnees/*/projete.json
 monde/build/
 /monde/*.html
 !/monde/src.html
+!/monde/textes.html
 /monde/terre_*.jpg
 /monde/peuplement-musique.mp3

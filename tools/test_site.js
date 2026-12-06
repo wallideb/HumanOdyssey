@@ -10,7 +10,7 @@ const srv=http.createServer((q,s)=>{let p=path.join(R,decodeURIComponent(q.url.s
  await ctx.route(/(commons|upload)\.wikimedia\.org/,r=>{const u=r.request().url();let h=0;for(const c of u)h=(h*31+c.charCodeAt(0))>>>0;r.fulfill({status:200,contentType:'image/jpeg',body:fs.readFileSync(ROOT+'/refonte/terre/'+(h%3?'apercu':'portrait')+'.jpg')})});
  await ctx.route(/fonts\.(googleapis|gstatic)\.com/,r=>r.fulfill({status:200,contentType:'text/css',body:''}));
  await ctx.route(/cdn\.jsdelivr\.net\/npm\//,r=>{const m=r.request().url().match(/npm\/([a-z0-9-]+)@[^/]+\/(.*)$/);r.fulfill({status:200,contentType:'application/javascript',body:fs.readFileSync(ROOT+'/node_modules/'+m[1]+'/'+m[2])})});
- const pages=['index.html','films/antiquite.html','cartes/afrique.html','cartes/asie.html','cartes/europe.html','cartes/amerique-du-nord.html','cartes/amerique-du-sud.html','cartes/oceanie.html','monde/europe.html','credits.html','mentions-legales.html'];
+ const pages=['index.html','films/antiquite.html','cartes/afrique.html','cartes/asie.html','cartes/europe.html','cartes/amerique-du-nord.html','cartes/amerique-du-sud.html','cartes/oceanie.html','monde/index.html','credits.html','mentions-legales.html'];
  // version restreinte (ATLAS_CIBLE=main) : seules les pages présentes dans site/ sont testées ; les autres doivent être grisées
  const presentes=pages.filter(pg=>fs.existsSync(R+'/'+pg)), restreint=presentes.length<pages.length;
  let ko=0;const say=(ok,m)=>{if(!ok)ko++;console.log((ok?'ok  ':'KO  ')+m)};

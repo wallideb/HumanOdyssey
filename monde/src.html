@@ -1,4 +1,4 @@
-<title>Le monde antique</title>
+<title><!--T:titre--></title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap">
@@ -254,6 +254,7 @@ button.ak-link{font:inherit;color:inherit;text-align:left;cursor:pointer;border:
 /* Textures fines de la Terre : fichiers voisins de la page (chemins relatifs). Mettre null pour rester sur la texture 2048 intégrée. */
 const FILM_TEXTURES={4096:"terre_4096.jpg",8192:"terre_8192.jpg"};
 /* Images des tournants (film_images.json, SPEC §5) : clé = titre exact du tournant. Vide : aucun bloc image. */
+/*COUCHES*/
 /*POPULATION*/
 const FILM_IMAGES=/*IMAGES*/, LIEUX=/*LIEUX*/; // images des tournants ; villes citées {nom:[lon,lat,source]}
 const TOPO=/*TOPO*/, META=/*META*/, FILM=/*FILM*/, ANC=/*ANC*/; // tracés ; entités ; plans (film du monde) ou scènes (résumé) ; ancres
@@ -471,6 +472,11 @@ for(const S of SPARK){ const re=CLESPARK[S.n]||new RegExp("\\b"+sansAcc(S.n.spli
 /* la suite : cartes de l'atlas (accroches tirées de la narration), rappel discret en fin d'acte */
 const MAPS={asie:"Asie",afrique:"Afrique",europe:"Europe",amnord:"Amérique du Nord",amsud:"Amérique du Sud",oceanie:"Océanie"};
 const DE={asie:"d'Asie",afrique:"d'Afrique",europe:"d'Europe",amnord:"d'Amérique du Nord",amsud:"d'Amérique du Sud",oceanie:"d'Océanie"};
+/* vue monde : une page, six couches ; les textes d'écran communs portent {{le}}, {{Le}}, {{de}}, {{nom}}, {{carte}} (« l'Asie », « d'Asie »…), {{traces}} (source des tracés, donnée de la couche) */
+if(RESUME){ const k=FILM.carte, V={le:"l'"+MAPS[k],Le:"L'"+MAPS[k],de:DE[k],nom:MAPS[k],carte:k,traces:FILM.traces}, f=t=>t.replace(/\{\{(\w+)\}\}/g,(m,x)=>V[x]??m);
+ const w=document.createTreeWalker(document.body,NodeFilter.SHOW_ELEMENT|NodeFilter.SHOW_TEXT,{acceptNode:n=>/^(SCRIPT|STYLE)$/.test(n.nodeName)?NodeFilter.FILTER_REJECT:NodeFilter.FILTER_ACCEPT});
+ for(let n=w.nextNode();n;n=w.nextNode()){ if(n.nodeType===3){ if(n.data.includes("{{")) n.data=f(n.data); } else for(const a of n.attributes) if(a.value.includes("{{")) a.value=f(a.value); }
+ document.title=f(document.title); }
 const NEXT=[["asie","La Perse, l'Inde des Gupta, la Chine : que deviennent les empires d'Asie ?"],
  ["europe","Que deviennent l'Empire romain d'Orient et les royaumes francs et goths ?"],
  ["afrique","Que deviennent Aksoum, les villes du Niger et les peuples des Grands Lacs ?"],
@@ -678,7 +684,7 @@ function play(){ if(mode==="title") return RESUME?voler():begin(); if(mode==="as
 function pause(){ if(intro){ intro=null; } playing=false; repos.off(); setPlayUI(); dirty=true; }
 /* signaler une erreur : drapeau de la barre d'outils (fenêtre commune : atlasSignaler, atlas-menu.js) ; objet = chapitre et année affichés */
 window.atlasSignalCtx=q=>{ if(q!=="film") return null; if(playing||intro) pause(); const txt=e=>[...e.childNodes].map(n=>n.textContent.trim()).filter(Boolean).join(" "), ch=txt($("#era")), an=txt($("#year"));
- return !RESUME?{page:"Film — Le monde antique",objet:mode==="title"?"écran-titre":"chapitre « "+ch+" »"+(an?", année affichée : "+an:""),lien:location.href}:{page:"Vue monde — Europe avant l'an 1000",objet:mode!=="film"?"écran « "+mode+" »":"scène « "+ch+" »"+(an?", année affichée : "+an:""),lien:location.href}; };
+ return !RESUME?{page:"Film — Le monde antique",objet:mode==="title"?"écran-titre":"chapitre « "+ch+" »"+(an?", année affichée : "+an:""),lien:location.href}:{page:"Vue monde — "+MAPS[FILM.carte]+" avant l'an 1000",objet:mode!=="film"?"écran « "+mode+" »":"scène « "+ch+" »"+(an?", année affichée : "+an:""),lien:location.href}; };
 function toggle(){ playing||intro?pause():play(); }
 function begin(t,auto){ if(auto!==false) audio(); const from=mode==="ask"?askPose():titlePose(), wasTitle=mode==="title"||mode==="ask"; vol=null; started=true; if(t!=null) setG(t); setMode("film");
  if(auto===false){ playing=false; setPlayUI(); return; }
@@ -776,12 +782,14 @@ range.addEventListener("input",()=>{ pend=+range.value; if(scrub) peekAt(pend/TO
 /* ---------- chapitres, fin, fiche ---------- */
 for(const [ol,dlg] of [[$("#chaps1"),null],[$("#chaps2"),$("#chap")]]) for(const s of ACTSEG){ const li=el("li"), b=el("button"); b.type="button";
  b.append(el("b",null,s.num||"·"),el("span",null,s.name),el("small",null,s.yrs)); b.onclick=()=>{ if(dlg){ dlg.dataset.resume=""; dlg.close(); } if(mode==="title") begin(s.t0+.001); else { doSeek(s.t0+.001); play(); } }; li.appendChild(b); ol.appendChild(li); }
-if(!RESUME){ for(const [k,t] of NEXT){ const vm=k==="europe"&&atlasPubliee("monde"), a=el("a","ak-link"); a.dataset.atlas=vm?"monde":k; a.dataset.atlasHash=vm?"continent=europe":"annee=1000"; /* Europe : vue monde quand elle est publiée (docs/PLAN-VUE-MONDE.md) */ const pic=el("span","ak-link__pic"); try{ pic.innerHTML=atlasShape(k); }catch(e){}
+if(!RESUME){ for(const [k,t] of NEXT){ const vm=atlasPubliee("monde"), a=el("a","ak-link"); a.dataset.atlas=vm?"monde":k; a.dataset.atlasHash=vm?"continent="+k:"annee=1000"; /* vue monde quand elle est publiée (docs/PLAN-VUE-MONDE.md), sinon la carte à l'an 1000 */ const pic=el("span","ak-link__pic"); try{ pic.innerHTML=atlasShape(k); }catch(e){}
  a.append(pic,el("span","ak-link__name",MAPS[k]),el("span","ak-link__text",t),el("span","ak-link__state",vm?"vue monde":"an 1000")); $("#nextGrid").appendChild(a); }
 if(!NEXT.some(([k])=>atlasPubliee(k))) $(".f-end .ak-lead").textContent="L'atlas des royaumes et empires, de l'an 1000 à nos jours, continuera l'histoire continent par continent : "+ATLAS_AVENIR.toLowerCase()+"."; }
-else { for(const k of ["europe","afrique","asie","amnord","amsud","oceanie"]){ const ici=k===FILM.carte, a=el(ici?"button":"a","ak-link"); if(ici){ a.type="button"; a.onclick=voler; } else { a.dataset.atlas=k; a.dataset.atlasHash="annee=1000"; }
+else { for(const k of ["europe","afrique","asie","amnord","amsud","oceanie"]){ const ici=k===FILM.carte, a=el("button","ak-link"); a.type="button"; a.onclick=ici?voler:()=>{ location.hash="continent="+k; }; /* autre continent : autre couche, la page se recharge (hashchange) */
  const pic=el("span","ak-link__pic"); try{ pic.innerHTML=atlasShape(k); }catch(e){}
- a.append(pic,el("span","ak-link__name",MAPS[k]),el("span","ak-link__text",ici?"Vue monde : la caméra s'y rend, puis le résumé avant l'an 1000.":"Vue monde à venir : la carte actuelle s'ouvre."),el("span","ak-link__state",ici?"vue monde":"carte, an 1000")); $("#conts").appendChild(a); } }
+ a.append(pic,el("span","ak-link__name",MAPS[k]),el("span","ak-link__text","La caméra s'y rend, puis le résumé avant l'an 1000.")); $("#conts").appendChild(a); } }
+// source d'une scène : « f:Titre » / « e:Titre » (Wikipédia en français / en anglais) ou [titre, adresse] (autre source)
+const srcLien=x=>typeof x!=="string"?[x[0],x[1]]:[x.slice(2),"https://"+(x[0]==="f"?"fr":"en")+".wikipedia.org/wiki/"+encodeURIComponent(x.slice(2).replace(/ /g,"_"))];
 function closeFiche(){ if(fiche.classList.contains("is-open")){ fiche.classList.remove("is-open"); dirty=true; } }
 function openFiche(hit){
  pause(); fiche.textContent=""; let name,dates,lead,col,src,srcLab,pt;
@@ -791,7 +799,7 @@ function openFiche(hit){
   if(E.w){ src="https://en.wikipedia.org/wiki/"+encodeURIComponent(E.w.replace(/ /g,"_")); srcLab="En savoir plus (Wikipédia, en anglais)"; } }
   else { const S=FILM.scenes[R.sc]; dates="Scène « "+S.t+" » · "+S.d;
   lead=(E.desc?E.desc+" ":"")+(E.ppl?"Peuple sans frontière établie : tracé indicatif.":"Tracé de historical-basemaps : une reconstruction, une version parmi d'autres du territoire.");
-  const s0=(S.src||[])[0]; if(s0){ src="https://"+(s0[0]==="f"?"fr":"en")+".wikipedia.org/wiki/"+encodeURIComponent(s0.slice(2).replace(/ /g,"_")); srcLab="Source de la scène (Wikipédia"+(s0[0]==="f"?")":", en anglais)"); } } }
+  const s0=(S.src||[])[0]; if(s0){ src=srcLien(s0)[1]; srcLab=typeof s0!=="string"?"Source de la scène ("+s0[0]+")":"Source de la scène (Wikipédia"+(s0[0]==="f"?")":", en anglais)"); } } }
  else { const C=hit.C; name=C.n; col="#ffe2aa"; pt=C.ll; lead=C.t;
   dates="Aire culturelle · "+(C.a<0&&C.b<0?"vers "+nf(-C.a)+" – "+nf(-C.b)+" av. J.-C.":"vers "+fmtYear(C.a,1)+" – "+(C.b>=476?"après 476":fmtYear(C.b,1)));
   if(C.src.startsWith("http")){ src=C.src; srcLab="En savoir plus (source)"; } else srcLab=C.src; }
@@ -896,14 +904,14 @@ if(!RESUME&&matchMedia("(min-width:900px) and (min-height:820px)").matches) $("#
 if(RESUME){ const L=[`<div><i class="f-leg-st"></i>Entité, tracé de frontières</div>`,`<div><i class="f-leg-st" style="opacity:.5;border:1px dashed #ddd;background:none"></i>Peuple sans frontière établie</div>`,`<div><i class="f-leg-pin"></i>Lieu cité</div>`]
   .concat(Object.values(FILM.arrow).map(a=>`<div><i class="f-leg-ar" style="border-top-color:${lighten(a[1])};${a[2]?"border-top-style:dashed":""}"></i>${a[0]}</div>`));
   $("#legende").innerHTML=L.join(""); $("#legende2").innerHTML=L.map(x=>x.replace(/^<div>/,"<li>").replace(/<\/div>$/,"</li>")).join("");
-  const ul=$("#srcList"); FILM.scenes.forEach((S,i)=>{ const li=el("li"); li.append((i+1)+". "+S.t+" : "); (S.src||[]).forEach((x,j)=>{ const a=el("a",null,x.slice(2)); a.href="https://"+(x[0]==="f"?"fr":"en")+".wikipedia.org/wiki/"+encodeURIComponent(x.slice(2).replace(/ /g,"_")); a.target="_blank"; a.rel="noopener"; if(j) li.append(", "); li.append(a); }); ul.appendChild(li); });
+  const ul=$("#srcList"); FILM.scenes.forEach((S,i)=>{ const li=el("li"); li.append((i+1)+". "+S.t+" : "); (S.src||[]).forEach((x,j)=>{ const [t,u]=srcLien(x), a=el("a",null,t); a.href=u; a.target="_blank"; a.rel="noopener"; if(j) li.append(", "); li.append(a); }); ul.appendChild(li); });
   $("#nbS").textContent=PLANS.length+" scènes";
   const R=$("#porteeR"), V=$("#porteeV"), maj=()=>{ V.textContent=nf(portee)+" km"; R.value=portee; }; maj();
   R.addEventListener("input",()=>{ portee=+R.value; maj(); dirty=true; try{ atlasProgress.set("monde.portee",portee); }catch(e){} });
   $("#porteeBtn").onclick=()=>openDlg($("#portee")); }
 new ResizeObserver(()=>fit()).observe(stage); fit();
 { const t=fromHash(); if(t===-1) voler(); else if(t!=null) begin(t,false); }
-addEventListener("hashchange",()=>{ const t=fromHash(); if(t!=null&&t>=0){ pend=t; } });
+addEventListener("hashchange",()=>{ if(RESUME){ const c=(/(?:^|&)continent=(\w+)/.exec(location.hash.slice(1))||[])[1]; if(c&&c!==FILM.carte) return location.reload(); } const t=fromHash(); if(t!=null&&t>=0){ pend=t; } });
 if(document.fonts&&document.fonts.ready) document.fonts.ready.then(()=>{ fit(); });
 render(); dirty=false; requestAnimationFrame(frame);
 window.__film={PLANS,FILM,voler,TOTAL,ACTSEG,SPARK,LOG,images:FILM_IMAGES,terre,seek,play,pause,begin,toggle,stateAt,timeOfYear,

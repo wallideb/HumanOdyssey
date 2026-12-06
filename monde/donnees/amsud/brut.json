@@ -1,0 +1,2141 @@
+{
+ "scenes": [
+  {
+   "d": "Avant 8000 av. J.-C.",
+   "t": "Les premiers Sud-Américains",
+   "x": "Les spécialistes situent en général l'arrivée de l'homme au sud des glaciers nord-américains entre environ 18 000 et 13 000 av. J.-C., une fourchette débattue ; une voie côtière pacifique est l'une des hypothèses. Monte Verde (sud du Chili, couche MV-II) est daté d'environ 12 500 av. J.-C. : camp de tentes en bois conservé sous la tourbe, restes de Notiomastodon (parent des mastodontes) et de paléolamas, algues et tubercules. Une étude de 2026 (Science) situe l'occupation après environ 6 250 av. J.-C. ; Tom Dillehay et d'autres spécialistes contestent l'argument de la couche de téphra, et le débat reste ouvert. À Pedra Furada (Brésil), des charbons datés d'environ 46 000 à 30 000 av. J.-C. ont été avancés, mais l'origine humaine des pierres éclatées est contestée (éclats naturels) et ces âges ne sont pas largement acceptés. À Huaca Prieta (côte du Pérou), les niveaux les plus profonds remontent à environ 12 500 av. J.-C., avec une présence humaine seulement intermittente. Dans la grotte Fell (Patagonie), des pointes « queue de poisson » sont associées à des restes de cheval américain, de paresseux géant et de camélidés, datés par le radiocarbone d'environ 11 000 à 10 000 ans avant le présent (âges non calibrés).",
+   "snap": "bc3000",
+   "blank": true,
+   "ar": [
+    [
+     "mig",
+     [
+      [
+       -79.5,
+       8.5
+      ],
+      [
+       -81,
+       -2
+      ],
+      [
+       -79.3,
+       -7.9
+      ],
+      [
+       -76,
+       -14
+      ],
+      [
+       -71.5,
+       -30
+      ],
+      [
+       -73.2,
+       -41.5
+      ]
+     ]
+    ],
+    [
+     "mig",
+     [
+      [
+       -73.2,
+       -41.5
+      ],
+      [
+       -71,
+       -47
+      ],
+      [
+       -69.8,
+       -52.1
+      ]
+     ]
+    ]
+   ],
+   "pins": [
+    [
+     "Monte Verde",
+     -73.2,
+     -41.5
+    ],
+    [
+     "Pedra Furada",
+     -42.55,
+     -8.83
+    ],
+    [
+     "Huaca Prieta",
+     -79.3,
+     -7.92
+    ],
+    [
+     "Grotte Fell",
+     -69.8,
+     -52.1
+    ]
+   ],
+   "hl": [],
+   "src": [
+    "e:Peopling of the Americas",
+    "e:Monte Verde",
+    [
+     "The Debrief — Monte Verde et la contestation de 2026",
+     "https://thedebrief.org/14500-year-old-evidence-of-human-presence-in-south-america-experts-fire-back-at-controversial-study-challenging-age-of-chiles-monte-verde-site/"
+    ],
+    "e:Pedra Furada",
+    "e:Huaca Prieta",
+    [
+     "Met Museum — Fell's Cave",
+     "https://www.metmuseum.org/TOAH/HD/fell/hd_fell.htm"
+    ],
+    [
+     "Chungara 2022 — Fell Cave reinterpreted",
+     "https://www.chungara.cl/Vols/2022/54-3/5403_09-FABIANA_MARTIN.pdf"
+    ]
+   ],
+   "k": [
+    [
+     "Monte Verde",
+     "Camp de plein air du sud du Chili, daté d'environ 12 500 av. J.-C. (couche MV-II) : tentes en bois sous la tourbe, restes de Notiomastodon et de paléolamas ; une étude de 2026 le rajeunit à environ 6 250–2 250 av. J.-C., thèse contestée par les fouilleurs."
+    ],
+    [
+     "Pedra Furada",
+     "Abri du Piauí (Brésil) où des charbons d'environ 46 000 à 30 000 av. J.-C. ont été avancés ; la nature humaine des pierres éclatées est contestée et ces âges ne font pas consensus."
+    ],
+    [
+     "Huaca Prieta",
+     "Monticule de la côte péruvienne : les niveaux les plus profonds, vers 12 500 av. J.-C., n'attestent qu'une présence humaine intermittente."
+    ],
+    [
+     "Grotte Fell",
+     "Abri de Patagonie fouillé par Junius Bird à partir de 1936 (seconde fouille en 1969) : pointes « queue de poisson » et restes de cheval, paresseux et camélidés, vers 11 000–10 000 ans avant le présent (datations radiocarbone non calibrées)."
+    ],
+    [
+     "Flèches vertes",
+     "Hypothèse d'une progression côtière du nord vers le sud, tracée de manière schématique ; la route réelle des premiers peuples reste débattue."
+    ]
+   ],
+   "ents": []
+  },
+  {
+   "d": "Vers 9000 – 3000 av. J.-C.",
+   "t": "Domestications et économies mixtes",
+   "x": "Les dates de domestication reposent sur des restes rares et des phytolithes ; les fourchettes sont larges. Dans la vallée de Ñanchoc (nord du Pérou), des courges d'environ 7 250 av. J.-C., des arachides d'environ 5 650 av. J.-C. et du coton d'environ 3 550 av. J.-C. ont été identifiés (Dillehay et al., Science, 2007) ; une synthèse place le quinoa dans le nord du Pérou vers 5 550 av. J.-C. et des pommes de terre domestiquées sur des sites du désert côtier vers 3 050 av. J.-C. Dans les Llanos de Moxos (Bolivie), des phytolithes de manioc (environ 8 400 av. J.-C.), de courge (environ 8 300 av. J.-C.) et de maïs (environ 4 900 av. J.-C.) ont été signalés dans des îles forestières, mais seules 30 des 6 643 îles repérées ont été analysées (Nature, 2020). Lamas, alpagas et cobayes sont domestiqués dans les Andes centrales vers 4 000 av. J.-C. selon une source, des camélidés sauvages étant chassés dès environ 8 000 av. J.-C. À Huaca Prieta, on pêche, ramasse des coquillages et cultive courge, piment, haricot et coton ; le site est abandonné vers 2 000 av. J.-C. quand l'économie se tourne vers l'agriculture. Sur la côte désertique du sud, les Chinchorro (vers 7000–1500 av. J.-C.) tirent environ 90 % de leur alimentation de la mer et pratiquent l'une des plus anciennes momifications artificielles connues.",
+   "snap": "bc3000",
+   "blank": false,
+   "ar": [],
+   "pins": [
+    [
+     "Ñanchoc",
+     -79.2,
+     -6.9
+    ],
+    [
+     "Huaca Prieta",
+     -79.3,
+     -7.92
+    ],
+    [
+     "Llanos de Moxos",
+     -65.5,
+     -14
+    ],
+    [
+     "Andes centrales",
+     -75.5,
+     -11.5
+    ],
+    [
+     "Chinchorro (Arica)",
+     -70.3,
+     -18.5
+    ]
+   ],
+   "hl": [],
+   "src": [
+    "e:Huaca Prieta",
+    "e:Chinchorro culture",
+    [
+     "Britannica — L'agriculture en Amérique du Sud",
+     "https://www.britannica.com/topic/agriculture/South-America"
+    ],
+    [
+     "Phys.org — Ñanchoc (Science, 2007)",
+     "https://phys.org/news/2007-07-earliest-evidence-peanut-cotton-farming.amp"
+    ],
+    [
+     "Gizmodo — Llanos de Moxos (Nature, 2020)",
+     "https://gizmodo.com/evidence-of-10-000-year-old-crops-points-to-the-amazon-1842749202"
+    ],
+    [
+     "Florida Museum — Domestication animale dans les Andes",
+     "https://www.floridamuseum.ufl.edu/envarch/research/peruvian-zooarchaeology/origins-of-animal-domestication-in-the-andes/"
+    ]
+   ],
+   "k": [
+    [
+     "Ñanchoc",
+     "Vallée du nord du Pérou où courge (environ 7 250 av. J.-C.), arachide (5 650 av. J.-C.) et coton (3 550 av. J.-C.) ont été identifiés."
+    ],
+    [
+     "Llanos de Moxos",
+     "Savane bolivienne dont des îles forestières ont livré des phytolithes de manioc, de courge et de maïs, datés d'environ 8 400, 8 300 et 4 900 av. J.-C."
+    ],
+    [
+     "Andes centrales",
+     "Hautes terres où lamas, alpagas et cobayes sont domestiqués vers 4 000 av. J.-C. selon une source."
+    ],
+    [
+     "Huaca Prieta",
+     "Pêche, coquillages, courge, piment, haricot et coton y coexistent ; l'usage du site s'estompe quand l'agriculture prend de l'importance, et un tsunami vers 850 av. J.-C. endommage les buttes."
+    ],
+    [
+     "Chinchorro (Arica)",
+     "Pêcheurs sédentaires du désert côtier (vers 7000–1500 av. J.-C.), connus pour une momification artificielle très ancienne."
+    ],
+    [
+     "Norte Chico et Valdivia (fond de carte)",
+     "Les deux zones tracées sont celles de villages et de centres monumentaux parmi les plus anciens connus, traités à la scène suivante.",
+     "Norte Chico"
+    ]
+   ],
+   "ents": [
+    {
+     "raw": "Norte Chico",
+     "nom": "Norte Chico (Caral-Supe)",
+     "desc": "Société précéramique de la côte du Pérou central (Caral-Supe) : plates-formes monumentales et places circulaires, vers 3500–1800 av. J.-C., dates et antériorité discutées.",
+     "ppl": false,
+     "hl": false,
+     "col": "#7e9472",
+     "a": 292508
+    },
+    {
+     "raw": "Valdivia",
+     "nom": "Valdivia",
+     "desc": "Culture de la presqu'île de Santa Elena (Équateur), vers 3500–1500 av. J.-C. : pêche, maïs, courge, coton, figurines féminines en céramique.",
+     "ppl": false,
+     "hl": false,
+     "col": "#86705a",
+     "a": 160336
+    }
+   ]
+  },
+  {
+   "d": "Vers 3500 – 1500 av. J.-C.",
+   "t": "Valdivia et Norte Chico (Caral)",
+   "x": "Sur la côte du Pérou central, la civilisation de Norte Chico (Caral-Supe) élève des plates-formes monumentales et des places circulaires enfoncées : Huaricanga est datée d'environ 3500 av. J.-C. (datations au radiocarbone de Jonathan Haas), un peuplement important est net dès 3200–3100 av. J.-C. et Caral est occupée d'environ 2627 à 2020 av. J.-C. selon Ruth Shady (datation publiée en 2001) ; la civilisation de Caral-Supe est datée d'environ 3500 à 1800 av. J.-C. Ces dates comme le statut de « plus ancienne cité des Amériques » sont discutés : Sandweiss et Moseley y voient le plus grand site précéramique, mais pas le plus ancien. Cette société ignore la céramique ; le coton, les anchois et sardines et des cultures irriguées la soutiennent ; la plus grande plate-forme de Caral, la Pyramide majeure, mesure environ 150 × 110 m pour 28 m de haut. Une étude de 2025 relie l'abandon de Caral à une sécheresse vers 2200 av. J.-C. ; les habitants de la vallée de Supe semblent avoir migré plutôt que s'être effondrés, et la région décline vers 1800 av. J.-C. ; les quipus de Caral, signalés en 2005, n'ont pas été publiés formellement. En Équateur, la culture Valdivia occupe la presqu'île de Santa Elena et Real Alto vers 3500–1500 av. J.-C. (3800 selon une autre estimation) : sa céramique est attestée vers 2700 av. J.-C., ses figurines féminines dites « Vénus » sont célèbres, et elle cultive maïs, haricot, courge, manioc et coton tout en vivant beaucoup de la pêche.",
+   "snap": "bc3000",
+   "blank": false,
+   "ar": [],
+   "pins": [
+    [
+     "Caral",
+     -77.52,
+     -10.89
+    ],
+    [
+     "Aspero",
+     -77.75,
+     -10.82
+    ],
+    [
+     "Real Alto",
+     -80.6,
+     -2.3
+    ],
+    [
+     "Valdivia",
+     -80.7,
+     -1.97
+    ],
+    [
+     "Huaricanga",
+     -77.767,
+     -10.483
+    ]
+   ],
+   "hl": [
+    "Norte Chico",
+    "Valdivia"
+   ],
+   "src": [
+    "e:Norte Chico civilization",
+    "e:Valdivia culture",
+    [
+     "Britannica — L'agriculture en Amérique du Sud",
+     "https://www.britannica.com/topic/agriculture/South-America"
+    ]
+   ],
+   "k": [
+    [
+     "Caral",
+     "Cité de la vallée de Supe, occupée d'environ 2627 à 2020 av. J.-C. selon Ruth Shady ; Pyramide majeure d'environ 160 × 150 m et 18 m de haut.",
+     "Norte Chico"
+    ],
+    [
+     "Aspero",
+     "Site côtier à l'embouchure du Supe, où Michael Moseley fonde en 1973 l'hypothèse d'une économie tournée vers la mer ; une étude de 2022 trouve pourtant 55 à 68 % de plantes dans l'alimentation."
+    ],
+    [
+     "Real Alto",
+     "Site de la côte équatorienne (avec San Pablo et Salango) ; les recherches reclassent la culture Valdivia dans son ensemble comme une culture de villages riverains de forêt tropicale plutôt qu'un simple peuple de la mer."
+    ],
+    [
+     "Valdivia",
+     "Culture de la presqu'île de Santa Elena (vers 3500–1500 av. J.-C.), célèbre pour sa céramique ancienne et ses figurines féminines.",
+     "Valdivia"
+    ],
+    [
+     "Norte Chico",
+     "Société précéramique de plates-formes monumentales et de places circulaires ; dates et antériorité discutées.",
+     "Norte Chico"
+    ]
+   ],
+   "ents": [
+    {
+     "raw": "Norte Chico",
+     "nom": "Norte Chico (Caral-Supe)",
+     "desc": "Société précéramique de la côte du Pérou central (Caral-Supe) : plates-formes monumentales et places circulaires, vers 3500–1800 av. J.-C., dates et antériorité discutées.",
+     "ppl": false,
+     "hl": true,
+     "col": "#7e9472",
+     "a": 292508
+    },
+    {
+     "raw": "Valdivia",
+     "nom": "Valdivia",
+     "desc": "Culture de la presqu'île de Santa Elena (Équateur), vers 3500–1500 av. J.-C. : pêche, maïs, courge, coton, figurines féminines en céramique.",
+     "ppl": false,
+     "hl": true,
+     "col": "#86705a",
+     "a": 160336
+    }
+   ]
+  },
+  {
+   "d": "Vers 1500 – 250 av. J.-C.",
+   "t": "Chavín et les premiers centres cérémoniels",
+   "x": "À El Paraíso (vallée du Chillón, près de Lima), un site précéramique de plus de 58 ha occupé vers 1840–1115 av. J.-C., dispose ses édifices en U autour d'une place de 7 ha ; sa fonction était probablement économique ou religieuse. À Chavín de Huántar (Ancash, environ 3 150 à 3 180 m), la culture chavín est datée d'environ 900–250 av. J.-C. (Vieux Temple vers 900–500, Nouveau Temple vers 500–200), des estimations faisant commencer la construction entre 1500 et 1200 av. J.-C. ; galeries, place circulaire et Lanzón, monolithe de 4,53 m figurant une divinité à crocs, composent le site, inscrit à l'UNESCO en 1985. Le style chavín, de Piura à Paracas et jusqu'à Pucará, est le premier style largement reconnaissable des Andes ; on débat du degré de hiérarchie de la société chavín, et la guerre ne semble pas y avoir joué un rôle important. En Équateur, la culture Chorrera (vers 1300–300 av. J.-C.) produit des vases siffleurs et échange des coquillages Spondylus contre l'obsidienne du bassin de Quito.",
+   "snap": "bc1000",
+   "blank": false,
+   "ar": [
+    [
+     "trade",
+     [
+      [
+       -79.9,
+       -2.1
+      ],
+      [
+       -79.2,
+       -1.2
+      ],
+      [
+       -78.5,
+       -0.2
+      ]
+     ]
+    ],
+    [
+     "relig",
+     [
+      [
+       -77.18,
+       -9.59
+      ],
+      [
+       -78.4,
+       -8.2
+      ],
+      [
+       -79.9,
+       -5.2
+      ]
+     ]
+    ],
+    [
+     "relig",
+     [
+      [
+       -77.18,
+       -9.59
+      ],
+      [
+       -76.7,
+       -11.8
+      ],
+      [
+       -76.28,
+       -13.86
+      ]
+     ]
+    ]
+   ],
+   "pins": [
+    [
+     "El Paraíso",
+     -77.07,
+     -11.95
+    ],
+    [
+     "Chavín de Huántar",
+     -77.18,
+     -9.59
+    ],
+    [
+     "Chorrera (Guayas)",
+     -79.9,
+     -2.1
+    ],
+    [
+     "Bassin de Quito",
+     -78.5,
+     -0.2
+    ],
+    [
+     "Lima",
+     -77.037,
+     -12.06
+    ],
+    [
+     "Piura",
+     -80.633,
+     -5.2
+    ],
+    [
+     "Paracas",
+     -76.28,
+     -13.86
+    ],
+    [
+     "Pucará",
+     -70.379,
+     -15.049
+    ]
+   ],
+   "hl": [
+    "Chavin",
+    "El Paraiso",
+    "Chorrera"
+   ],
+   "src": [
+    "e:El Paraíso, Peru",
+    "e:Chavín de Huántar",
+    "e:Chavín culture",
+    "e:Chorrera culture",
+    "e:Chinchorro culture"
+   ],
+   "k": [
+    [
+     "El Paraíso",
+     "Grand site précéramique du Chillón (plus de 58 ha) à édifices en U autour d'une place de 7 ha.",
+     "El Paraiso"
+    ],
+    [
+     "Chavín de Huántar",
+     "Centre cérémoniel d'altitude (3 180 m), avec galeries, places et Lanzón ; inscrit à l'UNESCO en 1985.",
+     "Chavin"
+    ],
+    [
+     "Chorrera (Guayas)",
+     "Culture équatorienne de vases siffleurs et d'échanges de Spondylus.",
+     "Chorrera"
+    ],
+    [
+     "Bassin de Quito",
+     "Source d'obsidienne échangée contre coquillages marins avec les gens de la côte."
+    ],
+    [
+     "Flèche jaune",
+     "Échange de Spondylus contre obsidienne entre la côte et le bassin de Quito."
+    ],
+    [
+     "Flèches rouges",
+     "Diffusion du style chavín, de Piura jusqu'à Paracas, selon l'aire d'influence décrite par les sources."
+    ],
+    [
+     "Chinchorro",
+     "Pêcheurs-momificateurs de la côte désertique du sud, dont la tradition court jusque vers 1500 av. J.-C.",
+     "Chinchoros"
+    ]
+   ],
+   "ents": [
+    {
+     "raw": "El Paraiso",
+     "nom": "El Paraíso",
+     "desc": "Grand site précéramique de la vallée du Chillón (plus de 58 ha), occupé vers 1840–1115 av. J.-C. ; économique ou religieux.",
+     "ppl": false,
+     "hl": true,
+     "col": "#8a7aa0",
+     "a": 155016
+    },
+    {
+     "raw": "Chorrera",
+     "nom": "Chorrera",
+     "desc": "Culture équatorienne de la fin de la période formative (vers 1300–300 av. J.-C.) : vases siffleurs, échanges de coquillages contre obsidienne.",
+     "ppl": false,
+     "hl": true,
+     "col": "#8a7aa0",
+     "a": 260894
+    },
+    {
+     "raw": "Shellfish gatherers",
+     "nom": "Ramasseurs de coquillages",
+     "desc": "Peuples du littoral vivant de la collecte de coquillages ; sur la côte brésilienne, ils élèvent des amas coquilliers (sambaquis) dont les plus anciens remontent à environ 4 000 av. J.-C., voire 5 900 av. J.-C. selon un site de Rio.",
+     "ppl": true,
+     "hl": false,
+     "col": "#ab8778",
+     "a": 145916
+    },
+    {
+     "raw": "Amazon hunter-gatherers",
+     "nom": "Peuples d'Amazonie",
+     "desc": "Ensemble de peuples d'Amazonie associant chasse, pêche, cueillette et horticulture ; l'agriculture y est attestée depuis plus de 8 000 av. J.-C.",
+     "ppl": true,
+     "hl": false,
+     "col": "#5d7d8c",
+     "a": 4287374
+    },
+    {
+     "raw": "Savanna hunter-gatherers",
+     "nom": "Peuples des savanes",
+     "desc": "Ensemble générique de sociétés des savanes et du Cerrado.",
+     "ppl": true,
+     "hl": false,
+     "col": "#8a7aa0",
+     "a": 4810218
+    },
+    {
+     "raw": "Pampas cultures",
+     "nom": "Cultures de la Pampa",
+     "desc": "Peuples chasseurs de guanacos et de nandous de la Pampa, rattachés par certains chercheurs au complexe tehuelche.",
+     "ppl": true,
+     "hl": false,
+     "col": "#a86e55",
+     "a": 1814524
+    },
+    {
+     "raw": "Andean hunter-gatherers",
+     "nom": "Chasseurs des hautes terres andines",
+     "desc": "Chasseurs de camélidés sauvages des hautes terres andines, dont proviennent les premiers éleveurs de lamas et d'alpagas (vers 4 000 av. J.-C. selon une source).",
+     "ppl": true,
+     "hl": false,
+     "col": "#8f9e5b",
+     "a": 744902
+    },
+    {
+     "raw": "Patagonian shellfish and marine mammal hunters",
+     "nom": "Chasseurs marins de Patagonie",
+     "desc": "Peuples de la côte et des canaux de Patagonie et de Terre de Feu, vivant d'otaries et de coquillages ; les Yagans se déplacent en canoë.",
+     "ppl": true,
+     "hl": false,
+     "col": "#9d6b45",
+     "a": 253558
+    },
+    {
+     "raw": "Maize farmers",
+     "nom": "Cultivateurs de maïs",
+     "desc": "Zone d'agriculteurs de maïs : le maïs est signalé en Amazonie du sud-ouest vers 4 900 av. J.-C. (phytolithes), avec le manioc comme culture probable des champs de Moxos.",
+     "ppl": true,
+     "hl": false,
+     "col": "#c3a067",
+     "a": 53108
+    },
+    {
+     "raw": "Manioc farmers",
+     "nom": "Cultivateurs de manioc",
+     "desc": "Zone d'agriculteurs de manioc : des phytolithes de manioc vers 8 400 av. J.-C. sont signalés en Amazonie du sud-ouest, des platines de cuisson du manioc amer vers 2000 av. J.-C.",
+     "ppl": true,
+     "hl": false,
+     "col": "#9a8768",
+     "a": 4751607
+    },
+    {
+     "raw": "Caribbean hunter-gatherers",
+     "nom": "Chasseurs-cueilleurs des Caraïbes",
+     "desc": "Ortoiroïdes des Antilles : chasseurs-cueilleurs de coquillages sans poterie, présents à Trinité dès au moins 5500 av. J.-C., supplantés par les Saladoïdes.",
+     "ppl": true,
+     "hl": false,
+     "col": "#a86e55",
+     "a": 307204
+    },
+    {
+     "raw": "Chavin",
+     "nom": "Chavín",
+     "desc": "Culture et centre cérémoniel d'Ancash (vers 900–250 av. J.-C.), premier style artistique largement diffusé des Andes ; Chavín de Huántar est inscrit à l'UNESCO depuis 1985.",
+     "ppl": false,
+     "hl": true,
+     "col": "#ad7d4c",
+     "a": 82945
+    }
+   ]
+  },
+  {
+   "d": "800 av. J.-C. – 800 apr. J.-C.",
+   "t": "Paracas et Nazca",
+   "x": "La culture Paracas (vers 800–100 av. J.-C. selon une chronologie, jusque vers 200 ou 400 apr. J.-C. selon d'autres, phase Necrópolis comprise ; région d'Ica), étudiée par Julio Tello dans les années 1920, laisse la nécropole de Wari Kayan, des centaines de défunts assis et enveloppés de textiles (usage jusque vers 250 apr. J.-C.), et des broderies parmi les plus fines des Andes précolombiennes ; ses trépanations comptent parmi les plus anciennes des Amériques, avec environ 39 % de décès estimés. Nazca (vers 100 av. J.-C.–800 apr. J.-C.) lui succède sur la côte sud, avec une iconographie que Helaine Silverman voit issue de Paracas. Cahuachi est un centre cérémoniel non urbain où se tenaient rituels et festins ; les puquios, aqueducs souterrains, captent l'eau souterraine, et plusieurs dizaines fonctionnent encore. Les lignes du désert, tracées en retirant les cailloux rouges, ont une fonction inconnue (hypothèses rituelles, astronomiques ou d'offrandes, non confirmées). Nazca s'affaiblit vers 500 et s'effondre vers 750, sous l'effet probable d'un El Niño destructeur, de la déforestation des prosopis et de la sécheresse.",
+   "snap": "1",
+   "blank": false,
+   "ar": [],
+   "pins": [
+    [
+     "Paracas",
+     -76.28,
+     -13.86
+    ],
+    [
+     "Cahuachi",
+     -75.12,
+     -14.82
+    ],
+    [
+     "Lignes de Nazca",
+     -75.13,
+     -14.72
+    ]
+   ],
+   "hl": [
+    "Nazca"
+   ],
+   "src": [
+    "e:Paracas culture",
+    "e:Nazca culture",
+    "e:Chavín culture"
+   ],
+   "k": [
+    [
+     "Paracas",
+     "Péninsule où la culture paracas (vers 800–100 av. J.-C.) laisse les Cavernas et la nécropole de Wari Kayan."
+    ],
+    [
+     "Cahuachi",
+     "Centre cérémoniel non urbain de la vallée de Nazca, lieu de rituels et de festins."
+    ],
+    [
+     "Lignes de Nazca",
+     "Géoglyphes tracés en retirant les cailloux rouges ; leur fonction n'est pas établie."
+    ],
+    [
+     "Nazca",
+     "Culture de la côte sud (vers 100 av. J.-C.–800 apr. J.-C.), à poterie polychrome et puquios.",
+     "Nazca"
+    ]
+   ],
+   "ents": [
+    {
+     "raw": "Moche",
+     "nom": "Moche",
+     "desc": "Culture de la côte nord du Pérou (vers 100–800 apr. J.-C. selon une synthèse), irrigation, huacas d'adobe, tombes de Sipán et poterie à scènes peintes ; unité politique débattue.",
+     "ppl": false,
+     "hl": false,
+     "col": "#b78a5b",
+     "a": 95239
+    },
+    {
+     "raw": "Andean hunter-gatherers",
+     "nom": "Chasseurs des hautes terres andines",
+     "desc": "Chasseurs de camélidés sauvages des hautes terres andines, dont proviennent les premiers éleveurs de lamas et d'alpagas (vers 4 000 av. J.-C. selon une source).",
+     "ppl": true,
+     "hl": false,
+     "col": "#8f9e5b",
+     "a": 744967
+    },
+    {
+     "raw": "Pampas cultures",
+     "nom": "Cultures de la Pampa",
+     "desc": "Peuples chasseurs de guanacos et de nandous de la Pampa, rattachés par certains chercheurs au complexe tehuelche.",
+     "ppl": true,
+     "hl": false,
+     "col": "#a86e55",
+     "a": 1816208
+    },
+    {
+     "raw": "Caribbean hunter-gatherers",
+     "nom": "Chasseurs-cueilleurs des Caraïbes",
+     "desc": "Ortoiroïdes des Antilles : chasseurs-cueilleurs de coquillages sans poterie, présents à Trinité dès au moins 5500 av. J.-C., supplantés par les Saladoïdes.",
+     "ppl": true,
+     "hl": false,
+     "col": "#a86e55",
+     "a": 308860
+    },
+    {
+     "raw": "Patagonian shellfish and marine mammal hunters",
+     "nom": "Chasseurs marins de Patagonie",
+     "desc": "Peuples de la côte et des canaux de Patagonie et de Terre de Feu, vivant d'otaries et de coquillages ; les Yagans se déplacent en canoë.",
+     "ppl": true,
+     "hl": false,
+     "col": "#9d6b45",
+     "a": 252649
+    },
+    {
+     "raw": "Shellfish gatherers",
+     "nom": "Ramasseurs de coquillages",
+     "desc": "Peuples du littoral vivant de la collecte de coquillages ; sur la côte brésilienne, ils élèvent des amas coquilliers (sambaquis) dont les plus anciens remontent à environ 4 000 av. J.-C., voire 5 900 av. J.-C. selon un site de Rio.",
+     "ppl": true,
+     "hl": false,
+     "col": "#ab8778",
+     "a": 147005
+    },
+    {
+     "raw": "Savanna hunter-gatherers",
+     "nom": "Peuples des savanes",
+     "desc": "Ensemble générique de sociétés des savanes et du Cerrado.",
+     "ppl": true,
+     "hl": false,
+     "col": "#8a7aa0",
+     "a": 4811280
+    },
+    {
+     "raw": "Amazon hunter-gatherers",
+     "nom": "Peuples d'Amazonie",
+     "desc": "Ensemble de peuples d'Amazonie associant chasse, pêche, cueillette et horticulture ; l'agriculture y est attestée depuis plus de 8 000 av. J.-C.",
+     "ppl": true,
+     "hl": false,
+     "col": "#5d7d8c",
+     "a": 4287374
+    },
+    {
+     "raw": "Nazca",
+     "nom": "Nazca",
+     "desc": "Culture de la côte sud du Pérou (vers 100 av. J.-C.–800 apr. J.-C.) : centre cérémoniel de Cahuachi, lignes du désert, puquios et poterie polychrome.",
+     "ppl": false,
+     "hl": true,
+     "col": "#8f9e5b",
+     "a": 41489
+    }
+   ]
+  },
+  {
+   "d": "100 – 800 apr. J.-C.",
+   "t": "Les Moche de la côte nord",
+   "x": "Les Moche occupent les vallées du Moche et de Chicama (sud) puis de Lambayeque et Jequetepeque (nord), vers 100–800 apr. J.-C. ; on distingue des périodes ancienne (100–300), moyenne (300–600) et tardive (500–800). Leur agriculture repose sur l'irrigation, et les huacas du Soleil et de la Lune, en briques crues, dominent leur capitale méridionale de Cerro Blanco ; les fresques de la Huaca de la Luna sont bien conservées. À Sipán, la tombe du Seigneur de Sipán, fouillée par Walter Alva (en 1986 ou 1987), contenait de nombreux objets d'or et d'argent. De nombreux chercheurs doutent d'un État unifié : il s'agirait de pouvoirs distincts partageant une culture. Des carottes de glace signalent de possibles El Niño extrêmes entre 563 et 594 (pluies puis sécheresse) ; Pampa Grande (plus de 400 ha) devient un centre important de la fin de la période moche, et la culture Sicán prolonge les Moche du nord.",
+   "snap": "400",
+   "blank": false,
+   "ar": [
+    [
+     "mig",
+     [
+      [
+       -78.99,
+       -8.13
+      ],
+      [
+       -79.2,
+       -7.4
+      ],
+      [
+       -79.45,
+       -6.65
+      ]
+     ]
+    ]
+   ],
+   "pins": [
+    [
+     "Huacas de Moche",
+     -78.99,
+     -8.13
+    ],
+    [
+     "Sipán",
+     -79.6,
+     -6.8
+    ],
+    [
+     "Pampa Grande",
+     -79.45,
+     -6.65
+    ]
+   ],
+   "hl": [
+    "Moche",
+    "Nazca"
+   ],
+   "src": [
+    "e:Moche culture",
+    [
+     "EBSCO — La culture moche",
+     "https://ebsco.com/research-starters/history/moche-culture"
+    ],
+    "e:Nazca culture"
+   ],
+   "k": [
+    [
+     "Huacas de Moche",
+     "Temples d'adobe du Soleil et de la Lune de Cerro Blanco, capitale du Moche méridional."
+    ],
+    [
+     "Sipán",
+     "Tombe du Seigneur de Sipán, première tombe intacte d'un gouverneur précolombien découverte au Pérou (1987)."
+    ],
+    [
+     "Pampa Grande",
+     "Site de plus de 400 ha de la vallée de Lambayeque, important vers 600–700, avec la Huaca Fortaleza."
+    ],
+    [
+     "Flèche verte",
+     "Pampa Grande, au nord, devient un centre important de la fin de la période moche (vers 600–700), après les crises climatiques possibles de la fin du VIe siècle."
+    ],
+    [
+     "Moche",
+     "Culture de la côte nord (vers 100–800 selon une synthèse), à pouvoirs sans doute distincts.",
+     "Moche"
+    ],
+    [
+     "Nazca",
+     "Culture contemporaine de la côte sud, qui s'effondre vers 750.",
+     "Nazca"
+    ]
+   ],
+   "ents": [
+    {
+     "raw": "Moche",
+     "nom": "Moche",
+     "desc": "Culture de la côte nord du Pérou (vers 100–800 apr. J.-C. selon une synthèse), irrigation, huacas d'adobe, tombes de Sipán et poterie à scènes peintes ; unité politique débattue.",
+     "ppl": false,
+     "hl": true,
+     "col": "#b78a5b",
+     "a": 95239
+    },
+    {
+     "raw": "Andean hunter-gatherers",
+     "nom": "Chasseurs des hautes terres andines",
+     "desc": "Chasseurs de camélidés sauvages des hautes terres andines, dont proviennent les premiers éleveurs de lamas et d'alpagas (vers 4 000 av. J.-C. selon une source).",
+     "ppl": true,
+     "hl": false,
+     "col": "#8f9e5b",
+     "a": 744967
+    },
+    {
+     "raw": "Pampas cultures",
+     "nom": "Cultures de la Pampa",
+     "desc": "Peuples chasseurs de guanacos et de nandous de la Pampa, rattachés par certains chercheurs au complexe tehuelche.",
+     "ppl": true,
+     "hl": false,
+     "col": "#a86e55",
+     "a": 1816208
+    },
+    {
+     "raw": "Caribbean hunter-gatherers",
+     "nom": "Chasseurs-cueilleurs des Caraïbes",
+     "desc": "Ortoiroïdes des Antilles : chasseurs-cueilleurs de coquillages sans poterie, présents à Trinité dès au moins 5500 av. J.-C., supplantés par les Saladoïdes.",
+     "ppl": true,
+     "hl": false,
+     "col": "#a86e55",
+     "a": 308860
+    },
+    {
+     "raw": "Patagonian shellfish and marine mammal hunters",
+     "nom": "Chasseurs marins de Patagonie",
+     "desc": "Peuples de la côte et des canaux de Patagonie et de Terre de Feu, vivant d'otaries et de coquillages ; les Yagans se déplacent en canoë.",
+     "ppl": true,
+     "hl": false,
+     "col": "#9d6b45",
+     "a": 252649
+    },
+    {
+     "raw": "Shellfish gatherers",
+     "nom": "Ramasseurs de coquillages",
+     "desc": "Peuples du littoral vivant de la collecte de coquillages ; sur la côte brésilienne, ils élèvent des amas coquilliers (sambaquis) dont les plus anciens remontent à environ 4 000 av. J.-C., voire 5 900 av. J.-C. selon un site de Rio.",
+     "ppl": true,
+     "hl": false,
+     "col": "#ab8778",
+     "a": 147005
+    },
+    {
+     "raw": "Savanna hunter-gatherers",
+     "nom": "Peuples des savanes",
+     "desc": "Ensemble générique de sociétés des savanes et du Cerrado.",
+     "ppl": true,
+     "hl": false,
+     "col": "#8a7aa0",
+     "a": 4811280
+    },
+    {
+     "raw": "Amazon hunter-gatherers",
+     "nom": "Peuples d'Amazonie",
+     "desc": "Ensemble de peuples d'Amazonie associant chasse, pêche, cueillette et horticulture ; l'agriculture y est attestée depuis plus de 8 000 av. J.-C.",
+     "ppl": true,
+     "hl": false,
+     "col": "#5d7d8c",
+     "a": 4287374
+    },
+    {
+     "raw": "Nazca",
+     "nom": "Nazca",
+     "desc": "Culture de la côte sud du Pérou (vers 100 av. J.-C.–800 apr. J.-C.) : centre cérémoniel de Cahuachi, lignes du désert, puquios et poterie polychrome.",
+     "ppl": false,
+     "hl": true,
+     "col": "#8f9e5b",
+     "a": 41489
+    }
+   ]
+  },
+  {
+   "d": "Vers 500 av. J.-C. – 1300 apr. J.-C.",
+   "t": "Sociétés amazoniennes : terra preta, géoglyphes, tertres",
+   "x": "Les terres noires (terra preta) amazoniennes, enrichies de charbon, tessons et déchets, sont attribuées à des communautés agricoles entre 450 av. J.-C. et 950 apr. J.-C. ; leur étendue (0,1 à 0,3 % de la forêt basse, voire 10 % selon d'autres estimations) et leur caractère entièrement intentionnel sont débattus. Dans l'Acre (Brésil), plus de 450 géoglyphes, fossés carrés ou circulaires reliés par des routes, sont construits entre environ 550 av. J.-C. et 950 apr. J.-C. ; à Severino Calazans, l'enclos carré de 230 m de côté est utilisé entre 350 av. J.-C. et 850 apr. J.-C. Dans les Llanos de Moxos, des artefacts de tertres monumentaux remontent à 800 av. J.-C. et la culture Casarabe (vers 500–1400) compte au moins 189 tertres reliés par des chaussées et des canaux, sur au moins 4 500 km² et pour au moins 10 000 habitants selon des recherches récentes. À l'embouchure de l'Amazone, la culture marajoara bâtit des tesos sur l'île de Marajó, florissante vers 800–1400 selon Charles Mann et abandonnée vers 1300 selon une autre estimation ; sa céramique décorée est l'une des plus élaborées de l'Amérique précoloniale.",
+   "snap": "400",
+   "blank": false,
+   "ar": [],
+   "pins": [
+    [
+     "Géoglyphes de l'Acre",
+     -67.8,
+     -9.97
+    ],
+    [
+     "Casarabe (Moxos)",
+     -64.6,
+     -14.3
+    ],
+    [
+     "Île de Marajó",
+     -49.5,
+     -1
+    ]
+   ],
+   "hl": [
+    "Amazon hunter-gatherers"
+   ],
+   "src": [
+    "e:Terra preta",
+    "e:Pre-Columbian agriculture in the Amazon Basin",
+    [
+     "Antiquity — Les géoglyphes de l'Acre",
+     "https://www.cambridge.org/core/journals/antiquity/article/geoglyph-sites-of-acre-brazil-10-000yearold-landuse-practices-and-climate-change-in-amazonia/6E74670EB776FB3DE3EE426A87847C33"
+    ],
+    "e:Llanos de Moxos (archaeology)",
+    "e:Marajoara culture"
+   ],
+   "k": [
+    [
+     "Géoglyphes de l'Acre",
+     "Plus de 410 géoglyphes répartis sur environ 300 sites archéologiques, de formes géométriques variées, attribués à des peuples autochtones dès environ 1000 av. J.-C. ; un échantillon de charbon du site de Fazenda Colorada est daté de 1244–1378 apr. J.-C."
+    ],
+    [
+     "Casarabe (Moxos)",
+     "Culture des Llanos de Moxos (vers 500–1400) : au moins 189 tertres reliés par chaussées et canaux."
+    ],
+    [
+     "Île de Marajó",
+     "Île de l'embouchure de l'Amazone où la culture marajoara élève des tesos et décore une céramique élaborée."
+    ],
+    [
+     "Peuples d'Amazonie",
+     "Ensemble de sociétés dont l'horticulture, l'agroforesterie et les terres noires ont marqué la forêt.",
+     "Amazon hunter-gatherers"
+    ]
+   ],
+   "ents": [
+    {
+     "raw": "Moche",
+     "nom": "Moche",
+     "desc": "Culture de la côte nord du Pérou (vers 100–800 apr. J.-C. selon une synthèse), irrigation, huacas d'adobe, tombes de Sipán et poterie à scènes peintes ; unité politique débattue.",
+     "ppl": false,
+     "hl": false,
+     "col": "#b78a5b",
+     "a": 95239
+    },
+    {
+     "raw": "Andean hunter-gatherers",
+     "nom": "Chasseurs des hautes terres andines",
+     "desc": "Chasseurs de camélidés sauvages des hautes terres andines, dont proviennent les premiers éleveurs de lamas et d'alpagas (vers 4 000 av. J.-C. selon une source).",
+     "ppl": true,
+     "hl": false,
+     "col": "#8f9e5b",
+     "a": 744967
+    },
+    {
+     "raw": "Pampas cultures",
+     "nom": "Cultures de la Pampa",
+     "desc": "Peuples chasseurs de guanacos et de nandous de la Pampa, rattachés par certains chercheurs au complexe tehuelche.",
+     "ppl": true,
+     "hl": false,
+     "col": "#a86e55",
+     "a": 1816208
+    },
+    {
+     "raw": "Caribbean hunter-gatherers",
+     "nom": "Chasseurs-cueilleurs des Caraïbes",
+     "desc": "Ortoiroïdes des Antilles : chasseurs-cueilleurs de coquillages sans poterie, présents à Trinité dès au moins 5500 av. J.-C., supplantés par les Saladoïdes.",
+     "ppl": true,
+     "hl": false,
+     "col": "#a86e55",
+     "a": 308860
+    },
+    {
+     "raw": "Patagonian shellfish and marine mammal hunters",
+     "nom": "Chasseurs marins de Patagonie",
+     "desc": "Peuples de la côte et des canaux de Patagonie et de Terre de Feu, vivant d'otaries et de coquillages ; les Yagans se déplacent en canoë.",
+     "ppl": true,
+     "hl": false,
+     "col": "#9d6b45",
+     "a": 252649
+    },
+    {
+     "raw": "Shellfish gatherers",
+     "nom": "Ramasseurs de coquillages",
+     "desc": "Peuples du littoral vivant de la collecte de coquillages ; sur la côte brésilienne, ils élèvent des amas coquilliers (sambaquis) dont les plus anciens remontent à environ 4 000 av. J.-C., voire 5 900 av. J.-C. selon un site de Rio.",
+     "ppl": true,
+     "hl": false,
+     "col": "#ab8778",
+     "a": 147005
+    },
+    {
+     "raw": "Savanna hunter-gatherers",
+     "nom": "Peuples des savanes",
+     "desc": "Ensemble générique de sociétés des savanes et du Cerrado.",
+     "ppl": true,
+     "hl": false,
+     "col": "#8a7aa0",
+     "a": 4811280
+    },
+    {
+     "raw": "Amazon hunter-gatherers",
+     "nom": "Peuples d'Amazonie",
+     "desc": "Ensemble de peuples d'Amazonie associant chasse, pêche, cueillette et horticulture ; l'agriculture y est attestée depuis plus de 8 000 av. J.-C.",
+     "ppl": true,
+     "hl": true,
+     "col": "#5d7d8c",
+     "a": 4287374
+    },
+    {
+     "raw": "Nazca",
+     "nom": "Nazca",
+     "desc": "Culture de la côte sud du Pérou (vers 100 av. J.-C.–800 apr. J.-C.) : centre cérémoniel de Cahuachi, lignes du désert, puquios et poterie polychrome.",
+     "ppl": false,
+     "hl": false,
+     "col": "#8f9e5b",
+     "a": 41489
+    }
+   ]
+  },
+  {
+   "d": "Du Xe millénaire av. J.-C. au Ier millénaire apr. J.-C.",
+   "t": "Chasseurs, pêcheurs et ramasseurs hors des États",
+   "x": "Une grande partie du continent reste peuplée de sociétés non étatisées. En Patagonie, les peintures de la Cueva de las Manos commencent il y a environ 13 000 à 9 300 ans et se poursuivent jusque vers 700 apr. J.-C. ; elles sont attribuées aux ancêtres probables des Tehuelche, dont l'industrie casapedrense (vers 7000–4000 av. J.-C.) est tournée vers la chasse au guanaco. Ces peuples restent chasseurs-cueilleurs jusqu'au contact européen du XVIe siècle, en bandes mobiles de 50 à 100 personnes. Plus au sud, les Yagans circulent en canoë, chassant otaries et ramassant des coquillages. Sur la côte centre-sud du Brésil, les amas coquilliers (sambaquis) étaient datés d'environ 4 000 av. J.-C., un site de l'État de Rio (Sambaqui do Algodão) étant daté en 2004 d'environ 5 900 av. J.-C. Dans les Petites Antilles, les Ortoiroïdes, chasseurs-cueilleurs de coquillages sans poterie, occupent Trinité dès au moins 5500 av. J.-C. et sont supplantés par les Saladoïdes, disparaissant de nombreuses îles vers 400 av. J.-C.",
+   "snap": "400",
+   "blank": false,
+   "ar": [],
+   "pins": [
+    [
+     "Cueva de las Manos",
+     -70.65,
+     -47.15
+    ],
+    [
+     "Sambaqui do Algodão",
+     -44.3,
+     -23
+    ],
+    [
+     "Banwari Trace",
+     -61.7,
+     10.1
+    ]
+   ],
+   "hl": [
+    "Pampas cultures",
+    "Patagonian shellfish and marine mammal hunters",
+    "Shellfish gatherers",
+    "Caribbean hunter-gatherers"
+   ],
+   "src": [
+    "e:Tehuelche people",
+    "e:Yaghans",
+    [
+     "Purdue — Premiers amas coquilliers du Brésil",
+     "https://docs.lib.purdue.edu/physics_articles/462"
+    ],
+    "e:Ortoiroid people",
+    "e:Saladoid"
+   ],
+   "k": [
+    [
+     "Cueva de las Manos",
+     "Peintures pariétales d'environ 11 000 à 7 000 av. J.-C., poursuivies jusque vers 700 apr. J.-C., attribuées aux ancêtres probables des Tehuelche."
+    ],
+    [
+     "Sambaqui do Algodão",
+     "Amas coquillier de l'État de Rio, daté en 2004 d'environ 5 900 av. J.-C., repoussant d'environ 2 000 ans le peuplement connu de la côte."
+    ],
+    [
+     "Banwari Trace",
+     "Site de Trinité, représentatif des Ortoiroïdes, chasseurs-cueilleurs de coquillages sans poterie."
+    ],
+    [
+     "Cultures de la Pampa",
+     "Chasseurs de guanacos et de nandous, rattachés par certains chercheurs au « complexe tehuelche ».",
+     "Pampas cultures"
+    ],
+    [
+     "Chasseurs marins de Patagonie",
+     "Peuples de la côte et des canaux ; les Yagans se déplacent en canoë, chassant otaries et ramassant des coquillages.",
+     "Patagonian shellfish and marine mammal hunters"
+    ],
+    [
+     "Ramasseurs de coquillages",
+     "Sociétés du littoral, dont celles qui élèvent les sambaquis brésiliens.",
+     "Shellfish gatherers"
+    ],
+    [
+     "Chasseurs-cueilleurs des Caraïbes",
+     "Ortoiroïdes : présents à Trinité dès au moins vers 5000 av. J.-C. ; les Saladoïdes leur succèdent.",
+     "Caribbean hunter-gatherers"
+    ]
+   ],
+   "ents": [
+    {
+     "raw": "Moche",
+     "nom": "Moche",
+     "desc": "Culture de la côte nord du Pérou (vers 100–800 apr. J.-C. selon une synthèse), irrigation, huacas d'adobe, tombes de Sipán et poterie à scènes peintes ; unité politique débattue.",
+     "ppl": false,
+     "hl": false,
+     "col": "#b78a5b",
+     "a": 95239
+    },
+    {
+     "raw": "Andean hunter-gatherers",
+     "nom": "Chasseurs des hautes terres andines",
+     "desc": "Chasseurs de camélidés sauvages des hautes terres andines, dont proviennent les premiers éleveurs de lamas et d'alpagas (vers 4 000 av. J.-C. selon une source).",
+     "ppl": true,
+     "hl": false,
+     "col": "#8f9e5b",
+     "a": 744967
+    },
+    {
+     "raw": "Pampas cultures",
+     "nom": "Cultures de la Pampa",
+     "desc": "Peuples chasseurs de guanacos et de nandous de la Pampa, rattachés par certains chercheurs au complexe tehuelche.",
+     "ppl": true,
+     "hl": true,
+     "col": "#a86e55",
+     "a": 1816208
+    },
+    {
+     "raw": "Caribbean hunter-gatherers",
+     "nom": "Chasseurs-cueilleurs des Caraïbes",
+     "desc": "Ortoiroïdes des Antilles : chasseurs-cueilleurs de coquillages sans poterie, présents à Trinité dès au moins 5500 av. J.-C., supplantés par les Saladoïdes.",
+     "ppl": true,
+     "hl": true,
+     "col": "#a86e55",
+     "a": 308860
+    },
+    {
+     "raw": "Patagonian shellfish and marine mammal hunters",
+     "nom": "Chasseurs marins de Patagonie",
+     "desc": "Peuples de la côte et des canaux de Patagonie et de Terre de Feu, vivant d'otaries et de coquillages ; les Yagans se déplacent en canoë.",
+     "ppl": true,
+     "hl": true,
+     "col": "#9d6b45",
+     "a": 252649
+    },
+    {
+     "raw": "Shellfish gatherers",
+     "nom": "Ramasseurs de coquillages",
+     "desc": "Peuples du littoral vivant de la collecte de coquillages ; sur la côte brésilienne, ils élèvent des amas coquilliers (sambaquis) dont les plus anciens remontent à environ 4 000 av. J.-C., voire 5 900 av. J.-C. selon un site de Rio.",
+     "ppl": true,
+     "hl": true,
+     "col": "#ab8778",
+     "a": 147005
+    },
+    {
+     "raw": "Savanna hunter-gatherers",
+     "nom": "Peuples des savanes",
+     "desc": "Ensemble générique de sociétés des savanes et du Cerrado.",
+     "ppl": true,
+     "hl": false,
+     "col": "#8a7aa0",
+     "a": 4811280
+    },
+    {
+     "raw": "Amazon hunter-gatherers",
+     "nom": "Peuples d'Amazonie",
+     "desc": "Ensemble de peuples d'Amazonie associant chasse, pêche, cueillette et horticulture ; l'agriculture y est attestée depuis plus de 8 000 av. J.-C.",
+     "ppl": true,
+     "hl": false,
+     "col": "#5d7d8c",
+     "a": 4287374
+    },
+    {
+     "raw": "Nazca",
+     "nom": "Nazca",
+     "desc": "Culture de la côte sud du Pérou (vers 100 av. J.-C.–800 apr. J.-C.) : centre cérémoniel de Cahuachi, lignes du désert, puquios et poterie polychrome.",
+     "ppl": false,
+     "hl": false,
+     "col": "#8f9e5b",
+     "a": 41489
+    }
+   ]
+  },
+  {
+   "d": "Vers 600 – 1000",
+   "t": "Tiwanaku et Wari",
+   "x": "Tiwanaku, au sud du lac Titicaca (Bolivie, plus de 3 800 m), est le centre d'une civilisation active entre les Ve et XIe siècles ; le site est fondé vers 110 (entre 50 et 170), la ville prend de l'importance d'environ 375 à 700, avec un apogée vers 500–600, et la société s'effondre vers 1000. La ville couvre environ 4 km², avec une population de 10 000 à 20 000 habitants vers 800 selon une estimation prudente ; on y trouve l'Akapana, plate-forme à degrés où des sacrifices d'humains et de camélidés ont eu lieu, et la Porte du Soleil. Tiwanaku étend son influence jusqu'à la vallée de Moquegua (Pérou). L'empire wari, qui prospère d'environ 600 à 1100 près de l'actuelle Ayacucho, a pour capitale Huari ; ses sites provinciaux suivent un réseau routier comparable à celui des Incas, avec des centres comme Pikillacta près de Cusco et des vestiges à Cerro Baúl (Moquegua). Beaucoup de spécialistes estiment que les Wari sont à l'origine de l'usage du quipu comme outil d'enregistrement, leur administration restant mal connue. Tiwanaku et les Wari entretiennent des relations étroites, de nature commerciale ou militaire.",
+   "snap": "600",
+   "blank": false,
+   "ar": [
+    [
+     "conq",
+     [
+      [
+       -74.2,
+       -13.06
+      ],
+      [
+       -72.9,
+       -13.3
+      ],
+      [
+       -71.7,
+       -13.6
+      ]
+     ]
+    ],
+    [
+     "conq",
+     [
+      [
+       -74.2,
+       -13.06
+      ],
+      [
+       -73,
+       -15
+      ],
+      [
+       -71.5,
+       -16.5
+      ],
+      [
+       -70.9,
+       -17.2
+      ]
+     ]
+    ],
+    [
+     "conq",
+     [
+      [
+       -68.67,
+       -16.55
+      ],
+      [
+       -69.8,
+       -17
+      ],
+      [
+       -70.9,
+       -17.3
+      ]
+     ]
+    ]
+   ],
+   "pins": [
+    [
+     "Tiwanaku",
+     -68.67,
+     -16.55
+    ],
+    [
+     "Huari",
+     -74.2,
+     -13.06
+    ],
+    [
+     "Pikillacta",
+     -71.7,
+     -13.6
+    ],
+    [
+     "Cerro Baúl",
+     -70.9,
+     -17.2
+    ],
+    [
+     "Ayacucho",
+     -74.224,
+     -13.163
+    ],
+    [
+     "Moquegua",
+     -70.933,
+     -17.2
+    ],
+    [
+     "Cusco",
+     -71.979,
+     -13.517
+    ]
+   ],
+   "hl": [
+    "Tiahuanaco Empire",
+    "Huari Empire",
+    "Moche"
+   ],
+   "src": [
+    "e:Tiwanaku Empire",
+    "e:Wari Empire",
+    "e:Moche culture"
+   ],
+   "k": [
+    [
+     "Tiwanaku",
+     "Centre d'un État actif d'environ 600 à 1000 : Akapana, Porte du Soleil, champs surélevés.",
+     "Tiahuanaco Empire"
+    ],
+    [
+     "Huari",
+     "Capitale de l'empire wari, né vers 600 dans le bassin d'Ayacucho.",
+     "Huari Empire"
+    ],
+    [
+     "Pikillacta",
+     "Vaste établissement wari près de Cusco, dont la fonction exacte reste hypothétique."
+    ],
+    [
+     "Cerro Baúl",
+     "Centre administratif et cérémoniel wari de la vallée de Moquegua, où des populations wari et tiwanaku ont coexisté sans conflit."
+    ],
+    [
+     "Flèches violettes",
+     "Installations wari vers Cusco (Pikillacta) et Moquegua (Cerro Baúl), où des populations wari et tiwanaku ont coexisté ; schématiques."
+    ],
+    [
+     "Moche",
+     "Culture du nord du Pérou, florissante d'environ 100 à 800 apr. J.-C., suivie par les Wari, les Sicán (héritiers des Moche du nord) et les Chimú (héritiers des Moche du sud).",
+     "Moche"
+    ]
+   ],
+   "ents": [
+    {
+     "raw": "Tiahuanaco Empire",
+     "nom": "Tiwanaku",
+     "desc": "Tiwanaku : État du sud du lac Titicaca (site fondé vers 110), important d'environ 375 à 1000, avec champs surélevés et colonies comme Moquegua ; effondrement vers 1000.",
+     "ppl": false,
+     "hl": true,
+     "col": "#c08d3c",
+     "a": 354866
+    },
+    {
+     "raw": "Moche",
+     "nom": "Moche",
+     "desc": "Culture de la côte nord du Pérou (vers 100–800 apr. J.-C. selon une synthèse), irrigation, huacas d'adobe, tombes de Sipán et poterie à scènes peintes ; unité politique débattue.",
+     "ppl": false,
+     "hl": true,
+     "col": "#b78a5b",
+     "a": 16704
+    },
+    {
+     "raw": "Andean hunter-gatherers",
+     "nom": "Chasseurs des hautes terres andines",
+     "desc": "Chasseurs de camélidés sauvages des hautes terres andines, dont proviennent les premiers éleveurs de lamas et d'alpagas (vers 4 000 av. J.-C. selon une source).",
+     "ppl": true,
+     "hl": false,
+     "col": "#8f9e5b",
+     "a": 582519
+    },
+    {
+     "raw": "Pampas cultures",
+     "nom": "Cultures de la Pampa",
+     "desc": "Peuples chasseurs de guanacos et de nandous de la Pampa, rattachés par certains chercheurs au complexe tehuelche.",
+     "ppl": true,
+     "hl": false,
+     "col": "#a86e55",
+     "a": 1814524
+    },
+    {
+     "raw": "Caribbean hunter-gatherers",
+     "nom": "Chasseurs-cueilleurs des Caraïbes",
+     "desc": "Ortoiroïdes des Antilles : chasseurs-cueilleurs de coquillages sans poterie, présents à Trinité dès au moins 5500 av. J.-C., supplantés par les Saladoïdes.",
+     "ppl": true,
+     "hl": false,
+     "col": "#a86e55",
+     "a": 307204
+    },
+    {
+     "raw": "Patagonian shellfish and marine mammal hunters",
+     "nom": "Chasseurs marins de Patagonie",
+     "desc": "Peuples de la côte et des canaux de Patagonie et de Terre de Feu, vivant d'otaries et de coquillages ; les Yagans se déplacent en canoë.",
+     "ppl": true,
+     "hl": false,
+     "col": "#9d6b45",
+     "a": 253558
+    },
+    {
+     "raw": "Shellfish gatherers",
+     "nom": "Ramasseurs de coquillages",
+     "desc": "Peuples du littoral vivant de la collecte de coquillages ; sur la côte brésilienne, ils élèvent des amas coquilliers (sambaquis) dont les plus anciens remontent à environ 4 000 av. J.-C., voire 5 900 av. J.-C. selon un site de Rio.",
+     "ppl": true,
+     "hl": false,
+     "col": "#ab8778",
+     "a": 145916
+    },
+    {
+     "raw": "Savanna hunter-gatherers",
+     "nom": "Peuples des savanes",
+     "desc": "Ensemble générique de sociétés des savanes et du Cerrado.",
+     "ppl": true,
+     "hl": false,
+     "col": "#8a7aa0",
+     "a": 4810218
+    },
+    {
+     "raw": "Amazon hunter-gatherers",
+     "nom": "Peuples d'Amazonie",
+     "desc": "Ensemble de peuples d'Amazonie associant chasse, pêche, cueillette et horticulture ; l'agriculture y est attestée depuis plus de 8 000 av. J.-C.",
+     "ppl": true,
+     "hl": false,
+     "col": "#5d7d8c",
+     "a": 4287374
+    },
+    {
+     "raw": "Huari Empire",
+     "nom": "Empire wari",
+     "desc": "Empire wari : État né vers 600 dans le bassin d'Ayacucho, de capitale Huari, étendu sur une grande partie du Pérou, fin vers 1100.",
+     "ppl": false,
+     "hl": true,
+     "col": "#8f9e5b",
+     "a": 356294
+    }
+   ]
+  },
+  {
+   "d": "Vers 500 av. J.-C. – 1000 apr. J.-C.",
+   "t": "Expansions tupi-guarani et arawak",
+   "x": "Les Tupi, d'abord installés en Amazonie, migrent vers le sud à partir d'il y a environ 2 900 ans et occupent graduellement le littoral du sud-est du Brésil depuis environ 1 000 ans ; à l'arrivée des Portugais, ils occupent environ les trois quarts du littoral brésilien. Une hypothèse linguistique (O'Hagan et al., 2019) place le foyer du proto-tupi-guarani entre le bas Tocantins et le Xingu, avec un rameau remontant l'Amazone (Omagua-Kokama) et un rameau sud vers le bassin du Paraná. Du côté caraïbe, les migrants saladoïdes, de langue arawak, partent du bas Orinoco (Saladero) et gagnent les Petites Antilles et Porto Rico entre 500 et 280 av. J.-C. ; la culture saladoïde dure de 500 av. J.-C. à 545 apr. J.-C. Le calendrier de l'expansion arawak en Amérique du Sud reste débattu : une hypothèse place la fragmentation de la famille après 600 apr. J.-C., d'autres la jugent improbable.",
+   "snap": "800",
+   "blank": false,
+   "ar": [
+    [
+     "mig",
+     [
+      [
+       -50,
+       -4
+      ],
+      [
+       -49,
+       -10
+      ],
+      [
+       -52,
+       -17
+      ],
+      [
+       -54,
+       -24
+      ]
+     ]
+    ],
+    [
+     "mig",
+     [
+      [
+       -50,
+       -4
+      ],
+      [
+       -45,
+       -5
+      ],
+      [
+       -40,
+       -13
+      ],
+      [
+       -42,
+       -22
+      ],
+      [
+       -48,
+       -26
+      ]
+     ]
+    ],
+    [
+     "mig",
+     [
+      [
+       -50,
+       -2.5
+      ],
+      [
+       -60,
+       -3.3
+      ],
+      [
+       -73,
+       -4.5
+      ]
+     ]
+    ],
+    [
+     "mig",
+     [
+      [
+       -62.3,
+       8.7
+      ],
+      [
+       -61.3,
+       10.3
+      ],
+      [
+       -61,
+       13.5
+      ],
+      [
+       -62,
+       17
+      ],
+      [
+       -66.4,
+       18.2
+      ]
+     ]
+    ]
+   ],
+   "pins": [
+    [
+     "Bas Tocantins–Xingu",
+     -51,
+     -4
+    ],
+    [
+     "Saladero (Orinoco)",
+     -62.3,
+     8.7
+    ],
+    [
+     "Porto Rico",
+     -66.4,
+     18.2
+    ]
+   ],
+   "hl": [
+    "Tupis"
+   ],
+   "src": [
+    "e:Tupi people",
+    "e:Tupi–Guarani languages",
+    [
+     "Nature Humanities and Social Sciences — Dispersion tupiguarani",
+     "https://www.nature.com/articles/s41599-021-00717-w"
+    ],
+    "e:Arawakan languages",
+    "e:Saladoid"
+   ],
+   "k": [
+    [
+     "Bas Tocantins–Xingu",
+     "Foyer proposé du proto-tupi-guarani par une hypothèse linguistique de 2019 ; l'origine reste débattue."
+    ],
+    [
+     "Saladero (Orinoco)",
+     "Site éponyme de la culture saladoïde, au bas Orinoco, point de départ des migrants vers les îles."
+    ],
+    [
+     "Porto Rico",
+     "Atteinte par les Saladoïdes entre 500 et 280 av. J.-C., selon les sources."
+    ],
+    [
+     "Flèches vertes (Brésil)",
+     "Trois rameaux proposés : sud vers le Paraná, littoral atlantique (Tupinambá) et haute Amazone (Omagua-Kokama) ; schématiques."
+    ],
+    [
+     "Flèche verte (Caraïbe)",
+     "Migration des Saladoïdes, probablement arawakophones, du bas Orinoco vers les Petites Antilles et Porto Rico."
+    ],
+    [
+     "Tupis",
+     "Locuteurs tupi-guarani : branche issue du bassin Tapajós-Xingu vers 500 av. J.-C., expansion vers le sud dès le début de l'ère commune ; la plupart des dates du littoral du sud-est du Brésil se situent vers 900–1200 apr. J.-C. ; chronologie débattue.",
+     "Tupis"
+    ]
+   ],
+   "ents": [
+    {
+     "raw": "Huari Empire",
+     "nom": "Empire wari",
+     "desc": "Empire wari : État né vers 600 dans le bassin d'Ayacucho, de capitale Huari, étendu sur une grande partie du Pérou, fin vers 1100.",
+     "ppl": false,
+     "hl": false,
+     "col": "#8f9e5b",
+     "a": 460294
+    },
+    {
+     "raw": "Tiahuanaco Empire",
+     "nom": "Tiwanaku",
+     "desc": "Tiwanaku : État du sud du lac Titicaca (site fondé vers 110), important d'environ 375 à 1000, avec champs surélevés et colonies comme Moquegua ; effondrement vers 1000.",
+     "ppl": false,
+     "hl": false,
+     "col": "#c08d3c",
+     "a": 355511
+    },
+    {
+     "raw": "Tupis",
+     "nom": "Tupis",
+     "desc": "Locuteurs tupi-guarani, d'abord installés en Amazonie : migration vers le sud depuis environ 950 av. J.-C., occupation du littoral du sud-est brésilien à partir d'environ 950 apr. J.-C. ; chronologie débattue.",
+     "ppl": true,
+     "hl": true,
+     "col": "#9d6b45",
+     "a": 2955898
+    },
+    {
+     "raw": "Andean hunter-gatherers",
+     "nom": "Chasseurs des hautes terres andines",
+     "desc": "Chasseurs de camélidés sauvages des hautes terres andines, dont proviennent les premiers éleveurs de lamas et d'alpagas (vers 4 000 av. J.-C. selon une source).",
+     "ppl": true,
+     "hl": false,
+     "col": "#8f9e5b",
+     "a": 582519
+    },
+    {
+     "raw": "Amazon hunter-gatherers",
+     "nom": "Peuples d'Amazonie",
+     "desc": "Ensemble de peuples d'Amazonie associant chasse, pêche, cueillette et horticulture ; l'agriculture y est attestée depuis plus de 8 000 av. J.-C.",
+     "ppl": true,
+     "hl": false,
+     "col": "#5d7d8c",
+     "a": 3215537
+    },
+    {
+     "raw": "Patagonian shellfish and marine mammal hunters",
+     "nom": "Chasseurs marins de Patagonie",
+     "desc": "Peuples de la côte et des canaux de Patagonie et de Terre de Feu, vivant d'otaries et de coquillages ; les Yagans se déplacent en canoë.",
+     "ppl": true,
+     "hl": false,
+     "col": "#9d6b45",
+     "a": 253558
+    },
+    {
+     "raw": "Caribbean hunter-gatherers",
+     "nom": "Chasseurs-cueilleurs des Caraïbes",
+     "desc": "Ortoiroïdes des Antilles : chasseurs-cueilleurs de coquillages sans poterie, présents à Trinité dès au moins 5500 av. J.-C., supplantés par les Saladoïdes.",
+     "ppl": true,
+     "hl": false,
+     "col": "#a86e55",
+     "a": 306938
+    },
+    {
+     "raw": "Savanna hunter-gatherers",
+     "nom": "Peuples des savanes",
+     "desc": "Ensemble générique de sociétés des savanes et du Cerrado.",
+     "ppl": true,
+     "hl": false,
+     "col": "#8a7aa0",
+     "a": 3042200
+    },
+    {
+     "raw": "Shellfish gatherers",
+     "nom": "Ramasseurs de coquillages",
+     "desc": "Peuples du littoral vivant de la collecte de coquillages ; sur la côte brésilienne, ils élèvent des amas coquilliers (sambaquis) dont les plus anciens remontent à environ 4 000 av. J.-C., voire 5 900 av. J.-C. selon un site de Rio.",
+     "ppl": true,
+     "hl": false,
+     "col": "#ab8778",
+     "a": 50042
+    },
+    {
+     "raw": "Pampas cultures",
+     "nom": "Cultures de la Pampa",
+     "desc": "Peuples chasseurs de guanacos et de nandous de la Pampa, rattachés par certains chercheurs au complexe tehuelche.",
+     "ppl": true,
+     "hl": false,
+     "col": "#a86e55",
+     "a": 1814524
+    }
+   ]
+  },
+  {
+   "d": "Vers l'an 1000",
+   "t": "Le monde andin vers l'an 1000 : Chimor naissant",
+   "x": "Vers l'an 1000, les deux grands pouvoirs des Andes déclinent. À Tiwanaku, la production de céramique cesse, la colonie de Moquegua et le cœur urbain sont abandonnés en quelques décennies ; une sécheresse, longtemps invoquée, serait postérieure à l'effondrement selon des chronologies récentes, et des signes de destruction volontaire (Porte du Soleil renversée) orientent vers des facteurs sociaux internes. Le déclin wari débute au Xe siècle ; l'État prend fin vers 1100, la violence augmentant après 1000. Sur la côte nord, la culture chimú émerge vers 900 apr. J.-C. dans l'héritage des Moche, avec Chan Chan, entre Trujillo et la mer, pour capitale ; la culture Sicán, héritière des Moche du nord, sera plus tard conquise par Chimor, que l'Inca soumet dans les années 1470. Dans les basses terres, les tertres de Casarabe (jusque vers 1400) et la culture marajoara (jusque vers 1300) se poursuivent.",
+   "snap": "1000",
+   "blank": false,
+   "ar": [],
+   "pins": [
+    [
+     "Chan Chan",
+     -79.07,
+     -8.11
+    ],
+    [
+     "Tiwanaku",
+     -68.67,
+     -16.55
+    ],
+    [
+     "Huari",
+     -74.2,
+     -13.06
+    ],
+    [
+     "Trujillo",
+     -79.029,
+     -8.112
+    ],
+    [
+     "Moquegua",
+     -70.933,
+     -17.2
+    ],
+    [
+     "Casarabe (Moxos)",
+     -64.6,
+     -14.3
+    ],
+    [
+     "Île de Marajó",
+     -49.5,
+     -1
+    ]
+   ],
+   "hl": [
+    "Chimú Empire",
+    "Huari Empire",
+    "Tiahuanaco Empire"
+   ],
+   "src": [
+    "e:Chimor",
+    "e:Tiwanaku Empire",
+    "e:Wari Empire",
+    [
+     "World History Encyclopedia — Civilisation chimú",
+     "https://www.worldhistory.org/Chimu_Civilization/"
+    ],
+    "e:Moche culture"
+   ],
+   "k": [
+    [
+     "Chan Chan",
+     "Capitale de Chimor, entre Trujillo et la mer ; Chimor naît vers 900."
+    ],
+    [
+     "Tiwanaku",
+     "Ville abandonnée en quelques décennies vers 1010 (entre 970 et 1050) ; la Porte du Soleil est trouvée renversée.",
+     "Tiahuanaco Empire"
+    ],
+    [
+     "Huari",
+     "Capitale d'un État qui prend fin vers 1100 après un déclin dès le Xe siècle.",
+     "Huari Empire"
+    ],
+    [
+     "Chimor (Chimú)",
+     "Royaume de la côte nord, héritier des Moche ; il absorbera les Sicán et sera soumis par les Incas dans les années 1470.",
+     "Chimú Empire"
+    ]
+   ],
+   "ents": [
+    {
+     "raw": "Chimú Empire",
+     "nom": "Chimor (Chimú)",
+     "desc": "Chimor : royaume de la côte nord du Pérou, de capitale Chan Chan, héritier des Moche, apparu vers 900 (plus tard selon d'autres synthèses) ; soumis par les Incas dans les années 1470.",
+     "ppl": false,
+     "hl": true,
+     "col": "#ad7d4c",
+     "a": 23057
+    },
+    {
+     "raw": "Huari Empire",
+     "nom": "Empire wari (déclin)",
+     "desc": "Empire wari : État né vers 600 dans le bassin d'Ayacucho, de capitale Huari, étendu sur une grande partie du Pérou, fin vers 1100.",
+     "ppl": false,
+     "hl": true,
+     "col": "#8f9e5b",
+     "a": 422248
+    },
+    {
+     "raw": "Tiahuanaco Empire",
+     "nom": "Tiwanaku (effondrement vers 1000)",
+     "desc": "Tiwanaku : État du sud du lac Titicaca (site fondé vers 110), important d'environ 375 à 1000, avec champs surélevés et colonies comme Moquegua ; effondrement vers 1000.",
+     "ppl": false,
+     "hl": true,
+     "col": "#c08d3c",
+     "a": 499541
+    },
+    {
+     "raw": "Pampas cultures",
+     "nom": "Cultures de la Pampa",
+     "desc": "Peuples chasseurs de guanacos et de nandous de la Pampa, rattachés par certains chercheurs au complexe tehuelche.",
+     "ppl": true,
+     "hl": false,
+     "col": "#a86e55",
+     "a": 1814524
+    },
+    {
+     "raw": "Caribbean hunter-gatherers",
+     "nom": "Chasseurs-cueilleurs des Caraïbes",
+     "desc": "Ortoiroïdes des Antilles : chasseurs-cueilleurs de coquillages sans poterie, présents à Trinité dès au moins 5500 av. J.-C., supplantés par les Saladoïdes.",
+     "ppl": true,
+     "hl": false,
+     "col": "#a86e55",
+     "a": 307192
+    },
+    {
+     "raw": "Patagonian shellfish and marine mammal hunters",
+     "nom": "Chasseurs marins de Patagonie",
+     "desc": "Peuples de la côte et des canaux de Patagonie et de Terre de Feu, vivant d'otaries et de coquillages ; les Yagans se déplacent en canoë.",
+     "ppl": true,
+     "hl": false,
+     "col": "#9d6b45",
+     "a": 253558
+    },
+    {
+     "raw": "Savanna hunter-gatherers",
+     "nom": "Peuples des savanes",
+     "desc": "Ensemble générique de sociétés des savanes et du Cerrado.",
+     "ppl": true,
+     "hl": false,
+     "col": "#8a7aa0",
+     "a": 3032645
+    },
+    {
+     "raw": "Amazon hunter-gatherers",
+     "nom": "Peuples d'Amazonie",
+     "desc": "Ensemble de peuples d'Amazonie associant chasse, pêche, cueillette et horticulture ; l'agriculture y est attestée depuis plus de 8 000 av. J.-C.",
+     "ppl": true,
+     "hl": false,
+     "col": "#5d7d8c",
+     "a": 3215537
+    },
+    {
+     "raw": "Andean hunter-gatherers",
+     "nom": "Chasseurs des hautes terres andines",
+     "desc": "Chasseurs de camélidés sauvages des hautes terres andines, dont proviennent les premiers éleveurs de lamas et d'alpagas (vers 4 000 av. J.-C. selon une source).",
+     "ppl": true,
+     "hl": false,
+     "col": "#8f9e5b",
+     "a": 448193
+    }
+   ]
+  }
+ ],
+ "arrow": {
+  "mig": [
+   "Migration, peuplement",
+   "#2c7a4b",
+   ""
+  ],
+  "conq": [
+   "Conquête, expansion",
+   "#6b4aa8",
+   ""
+  ],
+  "trade": [
+   "Échanges",
+   "#a77b12",
+   "5 4"
+  ],
+  "relig": [
+   "Diffusion religieuse ou culturelle",
+   "#b8322a",
+   ""
+  ]
+ },
+ "notes": [
+  [
+   [
+    "Monte Verde",
+    "Camp de plein air du sud du Chili, daté d'environ 12 500 av. J.-C. (couche MV-II) : tentes en bois sous la tourbe, restes de Notiomastodon et de paléolamas ; une étude de 2026 le rajeunit à environ 6 250–2 250 av. J.-C., thèse contestée par les fouilleurs."
+   ],
+   [
+    "Pedra Furada",
+    "Abri du Piauí (Brésil) où des charbons d'environ 46 000 à 30 000 av. J.-C. ont été avancés ; la nature humaine des pierres éclatées est contestée et ces âges ne font pas consensus."
+   ],
+   [
+    "Huaca Prieta",
+    "Monticule de la côte péruvienne : les niveaux les plus profonds, vers 12 500 av. J.-C., n'attestent qu'une présence humaine intermittente."
+   ],
+   [
+    "Grotte Fell",
+    "Abri de Patagonie fouillé par Junius Bird à partir de 1936 (seconde fouille en 1969) : pointes « queue de poisson » et restes de cheval, paresseux et camélidés, vers 11 000–10 000 ans avant le présent (datations radiocarbone non calibrées)."
+   ],
+   [
+    "Flèches vertes",
+    "Hypothèse d'une progression côtière du nord vers le sud, tracée de manière schématique ; la route réelle des premiers peuples reste débattue."
+   ]
+  ],
+  [
+   [
+    "Ñanchoc",
+    "Vallée du nord du Pérou où courge (environ 7 250 av. J.-C.), arachide (5 650 av. J.-C.) et coton (3 550 av. J.-C.) ont été identifiés."
+   ],
+   [
+    "Llanos de Moxos",
+    "Savane bolivienne dont des îles forestières ont livré des phytolithes de manioc, de courge et de maïs, datés d'environ 8 400, 8 300 et 4 900 av. J.-C."
+   ],
+   [
+    "Andes centrales",
+    "Hautes terres où lamas, alpagas et cobayes sont domestiqués vers 4 000 av. J.-C. selon une source."
+   ],
+   [
+    "Huaca Prieta",
+    "Pêche, coquillages, courge, piment, haricot et coton y coexistent ; l'usage du site s'estompe quand l'agriculture prend de l'importance, et un tsunami vers 850 av. J.-C. endommage les buttes."
+   ],
+   [
+    "Chinchorro (Arica)",
+    "Pêcheurs sédentaires du désert côtier (vers 7000–1500 av. J.-C.), connus pour une momification artificielle très ancienne."
+   ],
+   [
+    "Norte Chico et Valdivia (fond de carte)",
+    "Les deux zones tracées sont celles de villages et de centres monumentaux parmi les plus anciens connus, traités à la scène suivante.",
+    "Norte Chico"
+   ]
+  ],
+  [
+   [
+    "Caral",
+    "Cité de la vallée de Supe, occupée d'environ 2627 à 2020 av. J.-C. selon Ruth Shady ; Pyramide majeure d'environ 160 × 150 m et 18 m de haut.",
+    "Norte Chico"
+   ],
+   [
+    "Aspero",
+    "Site côtier à l'embouchure du Supe, où Michael Moseley fonde en 1973 l'hypothèse d'une économie tournée vers la mer ; une étude de 2022 trouve pourtant 55 à 68 % de plantes dans l'alimentation."
+   ],
+   [
+    "Real Alto",
+    "Site de la côte équatorienne (avec San Pablo et Salango) ; les recherches reclassent la culture Valdivia dans son ensemble comme une culture de villages riverains de forêt tropicale plutôt qu'un simple peuple de la mer."
+   ],
+   [
+    "Valdivia",
+    "Culture de la presqu'île de Santa Elena (vers 3500–1500 av. J.-C.), célèbre pour sa céramique ancienne et ses figurines féminines.",
+    "Valdivia"
+   ],
+   [
+    "Norte Chico",
+    "Société précéramique de plates-formes monumentales et de places circulaires ; dates et antériorité discutées.",
+    "Norte Chico"
+   ]
+  ],
+  [
+   [
+    "El Paraíso",
+    "Grand site précéramique du Chillón (plus de 58 ha) à édifices en U autour d'une place de 7 ha.",
+    "El Paraiso"
+   ],
+   [
+    "Chavín de Huántar",
+    "Centre cérémoniel d'altitude (3 180 m), avec galeries, places et Lanzón ; inscrit à l'UNESCO en 1985.",
+    "Chavin"
+   ],
+   [
+    "Chorrera (Guayas)",
+    "Culture équatorienne de vases siffleurs et d'échanges de Spondylus.",
+    "Chorrera"
+   ],
+   [
+    "Bassin de Quito",
+    "Source d'obsidienne échangée contre coquillages marins avec les gens de la côte."
+   ],
+   [
+    "Flèche jaune",
+    "Échange de Spondylus contre obsidienne entre la côte et le bassin de Quito."
+   ],
+   [
+    "Flèches rouges",
+    "Diffusion du style chavín, de Piura jusqu'à Paracas, selon l'aire d'influence décrite par les sources."
+   ],
+   [
+    "Chinchorro",
+    "Pêcheurs-momificateurs de la côte désertique du sud, dont la tradition court jusque vers 1500 av. J.-C.",
+    "Chinchoros"
+   ]
+  ],
+  [
+   [
+    "Paracas",
+    "Péninsule où la culture paracas (vers 800–100 av. J.-C.) laisse les Cavernas et la nécropole de Wari Kayan."
+   ],
+   [
+    "Cahuachi",
+    "Centre cérémoniel non urbain de la vallée de Nazca, lieu de rituels et de festins."
+   ],
+   [
+    "Lignes de Nazca",
+    "Géoglyphes tracés en retirant les cailloux rouges ; leur fonction n'est pas établie."
+   ],
+   [
+    "Nazca",
+    "Culture de la côte sud (vers 100 av. J.-C.–800 apr. J.-C.), à poterie polychrome et puquios.",
+    "Nazca"
+   ]
+  ],
+  [
+   [
+    "Huacas de Moche",
+    "Temples d'adobe du Soleil et de la Lune de Cerro Blanco, capitale du Moche méridional."
+   ],
+   [
+    "Sipán",
+    "Tombe du Seigneur de Sipán, première tombe intacte d'un gouverneur précolombien découverte au Pérou (1987)."
+   ],
+   [
+    "Pampa Grande",
+    "Site de plus de 400 ha de la vallée de Lambayeque, important vers 600–700, avec la Huaca Fortaleza."
+   ],
+   [
+    "Flèche verte",
+    "Pampa Grande, au nord, devient un centre important de la fin de la période moche (vers 600–700), après les crises climatiques possibles de la fin du VIe siècle."
+   ],
+   [
+    "Moche",
+    "Culture de la côte nord (vers 100–800 selon une synthèse), à pouvoirs sans doute distincts.",
+    "Moche"
+   ],
+   [
+    "Nazca",
+    "Culture contemporaine de la côte sud, qui s'effondre vers 750.",
+    "Nazca"
+   ]
+  ],
+  [
+   [
+    "Géoglyphes de l'Acre",
+    "Plus de 410 géoglyphes répartis sur environ 300 sites archéologiques, de formes géométriques variées, attribués à des peuples autochtones dès environ 1000 av. J.-C. ; un échantillon de charbon du site de Fazenda Colorada est daté de 1244–1378 apr. J.-C."
+   ],
+   [
+    "Casarabe (Moxos)",
+    "Culture des Llanos de Moxos (vers 500–1400) : au moins 189 tertres reliés par chaussées et canaux."
+   ],
+   [
+    "Île de Marajó",
+    "Île de l'embouchure de l'Amazone où la culture marajoara élève des tesos et décore une céramique élaborée."
+   ],
+   [
+    "Peuples d'Amazonie",
+    "Ensemble de sociétés dont l'horticulture, l'agroforesterie et les terres noires ont marqué la forêt.",
+    "Amazon hunter-gatherers"
+   ]
+  ],
+  [
+   [
+    "Cueva de las Manos",
+    "Peintures pariétales d'environ 11 000 à 7 000 av. J.-C., poursuivies jusque vers 700 apr. J.-C., attribuées aux ancêtres probables des Tehuelche."
+   ],
+   [
+    "Sambaqui do Algodão",
+    "Amas coquillier de l'État de Rio, daté en 2004 d'environ 5 900 av. J.-C., repoussant d'environ 2 000 ans le peuplement connu de la côte."
+   ],
+   [
+    "Banwari Trace",
+    "Site de Trinité, représentatif des Ortoiroïdes, chasseurs-cueilleurs de coquillages sans poterie."
+   ],
+   [
+    "Cultures de la Pampa",
+    "Chasseurs de guanacos et de nandous, rattachés par certains chercheurs au « complexe tehuelche ».",
+    "Pampas cultures"
+   ],
+   [
+    "Chasseurs marins de Patagonie",
+    "Peuples de la côte et des canaux ; les Yagans se déplacent en canoë, chassant otaries et ramassant des coquillages.",
+    "Patagonian shellfish and marine mammal hunters"
+   ],
+   [
+    "Ramasseurs de coquillages",
+    "Sociétés du littoral, dont celles qui élèvent les sambaquis brésiliens.",
+    "Shellfish gatherers"
+   ],
+   [
+    "Chasseurs-cueilleurs des Caraïbes",
+    "Ortoiroïdes : présents à Trinité dès au moins vers 5000 av. J.-C. ; les Saladoïdes leur succèdent.",
+    "Caribbean hunter-gatherers"
+   ]
+  ],
+  [
+   [
+    "Tiwanaku",
+    "Centre d'un État actif d'environ 600 à 1000 : Akapana, Porte du Soleil, champs surélevés.",
+    "Tiahuanaco Empire"
+   ],
+   [
+    "Huari",
+    "Capitale de l'empire wari, né vers 600 dans le bassin d'Ayacucho.",
+    "Huari Empire"
+   ],
+   [
+    "Pikillacta",
+    "Vaste établissement wari près de Cusco, dont la fonction exacte reste hypothétique."
+   ],
+   [
+    "Cerro Baúl",
+    "Centre administratif et cérémoniel wari de la vallée de Moquegua, où des populations wari et tiwanaku ont coexisté sans conflit."
+   ],
+   [
+    "Flèches violettes",
+    "Installations wari vers Cusco (Pikillacta) et Moquegua (Cerro Baúl), où des populations wari et tiwanaku ont coexisté ; schématiques."
+   ],
+   [
+    "Moche",
+    "Culture du nord du Pérou, florissante d'environ 100 à 800 apr. J.-C., suivie par les Wari, les Sicán (héritiers des Moche du nord) et les Chimú (héritiers des Moche du sud).",
+    "Moche"
+   ]
+  ],
+  [
+   [
+    "Bas Tocantins–Xingu",
+    "Foyer proposé du proto-tupi-guarani par une hypothèse linguistique de 2019 ; l'origine reste débattue."
+   ],
+   [
+    "Saladero (Orinoco)",
+    "Site éponyme de la culture saladoïde, au bas Orinoco, point de départ des migrants vers les îles."
+   ],
+   [
+    "Porto Rico",
+    "Atteinte par les Saladoïdes entre 500 et 280 av. J.-C., selon les sources."
+   ],
+   [
+    "Flèches vertes (Brésil)",
+    "Trois rameaux proposés : sud vers le Paraná, littoral atlantique (Tupinambá) et haute Amazone (Omagua-Kokama) ; schématiques."
+   ],
+   [
+    "Flèche verte (Caraïbe)",
+    "Migration des Saladoïdes, probablement arawakophones, du bas Orinoco vers les Petites Antilles et Porto Rico."
+   ],
+   [
+    "Tupis",
+    "Locuteurs tupi-guarani : branche issue du bassin Tapajós-Xingu vers 500 av. J.-C., expansion vers le sud dès le début de l'ère commune ; la plupart des dates du littoral du sud-est du Brésil se situent vers 900–1200 apr. J.-C. ; chronologie débattue.",
+    "Tupis"
+   ]
+  ],
+  [
+   [
+    "Chan Chan",
+    "Capitale de Chimor, entre Trujillo et la mer ; Chimor naît vers 900."
+   ],
+   [
+    "Tiwanaku",
+    "Ville abandonnée en quelques décennies vers 1010 (entre 970 et 1050) ; la Porte du Soleil est trouvée renversée.",
+    "Tiahuanaco Empire"
+   ],
+   [
+    "Huari",
+    "Capitale d'un État qui prend fin vers 1100 après un déclin dès le Xe siècle.",
+    "Huari Empire"
+   ],
+   [
+    "Chimor (Chimú)",
+    "Royaume de la côte nord, héritier des Moche ; il absorbera les Sicán et sera soumis par les Incas dans les années 1470.",
+    "Chimú Empire"
+   ]
+  ]
+ ],
+ "proj": {
+  "s": 710.1555892857785,
+  "t": [
+   516.244933992841,
+   460.92988503952563
+  ],
+  "r": [
+   62,
+   16
+  ],
+  "rot": [
+   62,
+   16
+  ]
+ }
+}

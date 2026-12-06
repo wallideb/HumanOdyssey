@@ -1,0 +1,2604 @@
+{
+ "scenes": [
+  {
+   "d": "Il y a 3,3 millions – 50 000 ans",
+   "t": "Le berceau de l'humanité",
+   "x": "L'Afrique est le continent où apparaissent les premiers outils de pierre connus (Lomekwi, il y a 3,3 millions d'années), puis le genre Homo, puis notre espèce : les plus anciens fossiles d'Homo sapiens connus, à Jebel Irhoud (Maroc), ont environ 315 000 ans. Pendant des centaines de millénaires, les humains y maîtrisent le feu et créent parures et pigments. Il y a environ 70 000 à 50 000 ans, des groupes d'Homo sapiens quittent l'Afrique et peuplent le reste du monde.",
+   "snap": "bc3000",
+   "blank": true,
+   "ar": [
+    [
+     "mig",
+     [
+      [
+       37,
+       9
+      ],
+      [
+       41,
+       12
+      ],
+      [
+       43.5,
+       13.5
+      ]
+     ]
+    ],
+    [
+     "mig",
+     [
+      [
+       31.5,
+       27
+      ],
+      [
+       33,
+       29.5
+      ],
+      [
+       35,
+       32
+      ]
+     ]
+    ]
+   ],
+   "pins": [
+    [
+     "Olduvai",
+     35.35,
+     -2.99
+    ],
+    [
+     "Jebel Irhoud",
+     -8.87,
+     31.85
+    ],
+    [
+     "Omo Kibish",
+     35.95,
+     5.4
+    ],
+    [
+     "Grotte de Blombos",
+     21.22,
+     -34.41
+    ],
+    [
+     "Lomekwi",
+     35.751,
+     3.874
+    ]
+   ],
+   "hl": [],
+   "src": [
+    "w:Berceau de l'humanité",
+    "w:Djebel Irhoud",
+    "w:Grotte de Blombos",
+    "w:Peuplement de la Terre par Homo sapiens",
+    "u1"
+   ],
+   "k": [
+    [
+     "Olduvai",
+     "Gorge de Tanzanie où Louis et Mary Leakey ont mis au jour des outils (industrie oldowayenne, vers 2 millions d'années) et des fossiles d'Homo habilis."
+    ],
+    [
+     "Jebel Irhoud",
+     "Site marocain où des fossiles datés d'environ 315 000 ans ont fait reculer l'âge connu d'Homo sapiens (publication de 2017)."
+    ],
+    [
+     "Omo Kibish",
+     "Vallée de l'Omo (Éthiopie) : fossiles d'Homo sapiens d'environ 230 000 ans."
+    ],
+    [
+     "Grotte de Blombos",
+     "Afrique du Sud : ocre gravée et perles de coquillages d'environ 75 000 ans, parmi les plus anciens signes de pensée symbolique."
+    ],
+    [
+     "Flèches vertes",
+     "Sorties d'Afrique d'Homo sapiens, par le Sinaï et par le détroit de Bab el-Mandeb (vers 70 000 – 50 000 ans)."
+    ],
+    [
+     "Pas de frontières",
+     "À cette échelle de temps, aucun État n'existe : la carte ne montre que les sites."
+    ]
+   ],
+   "ents": []
+  },
+  {
+   "d": "10 000 – 3000 av. J.-C.",
+   "t": "Le Sahara vert et les premiers éleveurs",
+   "x": "À partir de 12 500 av. J.-C. environ, la « période humide africaine » transforme le Sahara en savane parsemée de lacs. Ses habitants domestiquent le bœuf et peignent la faune et les troupeaux sur les rochers du Tassili et de l'Ennedi. Le climat s'assèche vers 4000-3500 av. J.-C. et les pasteurs se replient vers la vallée du Nil, le Sahel et les montagnes.",
+   "snap": "bc3000",
+   "blank": false,
+   "ar": [
+    [
+     "mig",
+     [
+      [
+       8,
+       24
+      ],
+      [
+       18,
+       23.5
+      ],
+      [
+       29,
+       24.5
+      ]
+     ]
+    ],
+    [
+     "mig",
+     [
+      [
+       2,
+       21
+      ],
+      [
+       0,
+       17.5
+      ],
+      [
+       -2,
+       14.5
+      ]
+     ]
+    ]
+   ],
+   "pins": [
+    [
+     "Tassili n'Ajjer",
+     8.5,
+     25.6
+    ],
+    [
+     "Ounjougou",
+     -3.6,
+     14.6
+    ],
+    [
+     "Nabta Playa",
+     30.7,
+     22.5
+    ],
+    [
+     "Ennedi",
+     21.863,
+     17.042
+    ]
+   ],
+   "hl": [
+    "Egypt"
+   ],
+   "src": [
+    "w:Sahara vert",
+    "w:Tassili n'Ajjer",
+    "w:Nabta Playa",
+    "w:Ounjougou",
+    "u1",
+    "u2"
+   ],
+   "k": [
+    [
+     "Tassili n'Ajjer",
+     "Plateau algérien aux milliers de peintures et gravures (girafes, bœufs, scènes de la vie pastorale), patrimoine mondial."
+    ],
+    [
+     "Ounjougou",
+     "Pays dogon (Mali) : tessons de céramique datés vers 9400 av. J.-C."
+    ],
+    [
+     "Nabta Playa",
+     "Désert égyptien : cercle de pierres et sépultures de bovins (Ve millénaire av. J.-C.), précurseurs de la civilisation égyptienne."
+    ],
+    [
+     "Flèches vertes",
+     "Repli des populations du Sahara asséché vers le Nil et vers le sud."
+    ],
+    [
+     "Égypte",
+     "Vers 3100 av. J.-C., la Haute et la Basse-Égypte sont unifiées : début de la période pharaonique.",
+     "Egypt"
+    ],
+    [
+     "Peuples khoïsan",
+     "Chasseurs-cueilleurs de l'Afrique de l'Est et australe, aux langues à clics.",
+     "Khoisan"
+    ]
+   ],
+   "ents": [
+    {
+     "raw": "Khoisan",
+     "nom": "Peuples khoïsan",
+     "desc": "Chasseurs-cueilleurs et éleveurs d'Afrique australe et orientale, aux langues à clics.",
+     "ppl": true,
+     "hl": false,
+     "col": "#9d6b45",
+     "a": 6290327
+    },
+    {
+     "raw": "Egypt",
+     "nom": "Égypte",
+     "desc": "Égypte pharaonique, unifiée vers 3100 av. J.-C.",
+     "ppl": false,
+     "hl": true,
+     "col": "#9d6b45",
+     "a": 322543
+    },
+    {
+     "raw": "Bantu",
+     "nom": "Peuples bantous (foyer d'origine)",
+     "desc": "Foyer d'origine des langues bantoues, avant leur expansion vers le sud et l'est.",
+     "ppl": true,
+     "hl": false,
+     "col": "#6c8f88",
+     "a": 11530378
+    }
+   ]
+  },
+  {
+   "d": "3100 – 1070 av. J.-C.",
+   "t": "L'Égypte des pharaons et le royaume de Kerma",
+   "x": "Unifiée vers 3100 av. J.-C. (chronologie conventionnelle), l'Égypte pharaonique élève les pyramides de Gizeh (vers 2600–2500 av. J.-C.), invente l'une des premières écritures (hiéroglyphes) et s'organise autour de la crue du Nil. Au sud, en Nubie, le royaume de Kerma (dès vers 2500 av. J.-C., apogée vers 1750–1500), riche en or, rivalise avec elle. Au Nouvel Empire (vers 1550–1070 av. J.-C.), les pharaons annexent la Nubie vers 1504 av. J.-C., au-delà de la 4e cataracte, et envoient des expéditions vers le pays de Pount.",
+   "snap": "bc1500",
+   "blank": false,
+   "ar": [
+    [
+     "conq",
+     [
+      [
+       31.3,
+       26
+      ],
+      [
+       32.5,
+       22.5
+      ],
+      [
+       31.5,
+       19.5
+      ]
+     ]
+    ]
+   ],
+   "pins": [
+    [
+     "Memphis",
+     31.25,
+     29.85
+    ],
+    [
+     "Thèbes",
+     32.65,
+     25.7
+    ],
+    [
+     "Kerma",
+     30.4,
+     19.6
+    ],
+    [
+     "Gizeh",
+     31.133,
+     29.976
+    ],
+    [
+     "Abou Simbel",
+     31.626,
+     22.337
+    ],
+    [
+     "Soleb",
+     30.333,
+     20.433
+    ]
+   ],
+   "hl": [
+    "Egypt",
+    "Kush"
+   ],
+   "src": [
+    "w:Égypte antique",
+    "w:Kerma",
+    "w:Nouvel Empire égyptien",
+    "w:Pays de Pount",
+    "u2"
+   ],
+   "k": [
+    [
+     "Égypte",
+     "Capitales successives Memphis puis Thèbes ; État centralisé dirigé par un pharaon considéré comme divin.",
+     "Egypt"
+    ],
+    [
+     "Nubie égyptienne",
+     "Province conquise par l'Égypte du Nouvel Empire et gouvernée par un « vice-roi de Kouch » (temples d'Abou Simbel, de Soleb).",
+     "Kush"
+    ],
+    [
+     "Kerma",
+     "Capitale nubienne aux grandes tombes royales et à la « deffufa », un temple de brique crue."
+    ],
+    [
+     "Memphis et Thèbes",
+     "Capitales de l'Ancien et du Nouvel Empire ; Thèbes abrite Karnak et la Vallée des Rois."
+    ],
+    [
+     "Agriculteurs des hauts plateaux éthiopiens",
+     "Domestication du teff et de l'ensète.",
+     "Ethiopian highland farmers"
+    ],
+    [
+     "Pasteurs nomades du Sahara et Berbères",
+     "Le Sahara devenu désert reste parcouru par des pasteurs ; les ancêtres des Berbères (Libyens des textes égyptiens) occupent le Nord.",
+     "Saharan pastoral nomads"
+    ],
+    [
+     "Flèche violette",
+     "Conquête égyptienne de la Nubie sous Thoutmôsis Ier et Thoutmôsis III (XVe s. av. J.-C.)."
+    ]
+   ],
+   "ents": [
+    {
+     "raw": "Egypt",
+     "nom": "Égypte",
+     "desc": "Égypte pharaonique, unifiée vers 3100 av. J.-C.",
+     "ppl": false,
+     "hl": true,
+     "col": "#9d6b45",
+     "a": 262136
+    },
+    {
+     "raw": "Kingdom of David and Solomon",
+     "nom": "Kingdom of David and Solomon",
+     "desc": "",
+     "ppl": false,
+     "hl": false,
+     "col": "#5d7d8c",
+     "a": 9284
+    },
+    {
+     "raw": "Kush",
+     "nom": "Nubie égyptienne (vice-royauté de Kouch)",
+     "desc": "Royaume nubien, successeur de Kerma, capitale Napata puis Méroé.",
+     "ppl": false,
+     "hl": true,
+     "col": "#a59a58",
+     "a": 332260
+    },
+    {
+     "raw": "state societies and Aramaean kingdoms",
+     "nom": "state societies and Aramaean kingdoms",
+     "desc": "",
+     "ppl": false,
+     "hl": false,
+     "col": "#8a7aa0",
+     "a": 39097
+    },
+    {
+     "raw": "Berbers",
+     "nom": "Berbères",
+     "desc": "Peuples autochtones du Maghreb (Libyens, Numides, Maures des auteurs antiques).",
+     "ppl": true,
+     "hl": false,
+     "col": "#ab8778",
+     "a": 1070266
+    },
+    {
+     "raw": "West African cereal farmers",
+     "nom": "Agriculteurs d'Afrique de l'Ouest",
+     "desc": "Cultivateurs de mil, de sorgho et de riz africain, sans État cartographié.",
+     "ppl": true,
+     "hl": false,
+     "col": "#ad7d4c",
+     "a": 6020394
+    },
+    {
+     "raw": "Khoisan",
+     "nom": "Peuples khoïsan",
+     "desc": "Chasseurs-cueilleurs et éleveurs d'Afrique australe et orientale, aux langues à clics.",
+     "ppl": true,
+     "hl": false,
+     "col": "#9d6b45",
+     "a": 11697220
+    },
+    {
+     "raw": "Saharan pastoral nomads",
+     "nom": "Pasteurs nomades du Sahara",
+     "desc": "Éleveurs de bovins puis de chameaux, restés au Sahara après son assèchement.",
+     "ppl": true,
+     "hl": false,
+     "col": "#5d7d8c",
+     "a": 10044024
+    },
+    {
+     "raw": "Ethiopian highland farmers",
+     "nom": "Agriculteurs des hauts plateaux éthiopiens",
+     "desc": "Cultivateurs de teff et d'ensète des hauts plateaux, avant le royaume d'Aksoum.",
+     "ppl": true,
+     "hl": false,
+     "col": "#8a7aa0",
+     "a": 375854
+    }
+   ]
+  },
+  {
+   "d": "Vers 2000 av. J.-C. – 500 apr. J.-C.",
+   "t": "L'expansion bantoue",
+   "x": "Depuis la région des Grassfields, sur les hauts plateaux entre le Cameroun et le Nigeria, des agriculteurs de langues bantoues se déplacent par étapes, pendant des millénaires, vers la forêt équatoriale, les Grands Lacs puis l'Afrique australe. Ils diffusent l'agriculture, la poterie et la métallurgie du fer, dont l'un des foyers se situe dans la région des Grands Lacs, autour du lac Victoria (culture d'Urewe). Aujourd'hui, plus de quatre cents langues bantoues sont parlées.",
+   "snap": "bc500",
+   "blank": false,
+   "ar": [
+    [
+     "mig",
+     [
+      [
+       10,
+       6
+      ],
+      [
+       16,
+       2
+      ],
+      [
+       23,
+       -2
+      ],
+      [
+       29,
+       -2
+      ],
+      [
+       34,
+       -1
+      ]
+     ]
+    ],
+    [
+     "mig",
+     [
+      [
+       16,
+       2
+      ],
+      [
+       16,
+       -6
+      ],
+      [
+       15,
+       -12
+      ],
+      [
+       16,
+       -17
+      ]
+     ]
+    ],
+    [
+     "mig",
+     [
+      [
+       30,
+       -3
+      ],
+      [
+       32,
+       -10
+      ],
+      [
+       31,
+       -17
+      ],
+      [
+       29,
+       -24
+      ],
+      [
+       30,
+       -29
+      ]
+     ]
+    ]
+   ],
+   "pins": [
+    [
+     "Grassfields",
+     10.5,
+     6
+    ],
+    [
+     "Urewe",
+     34.4,
+     0
+    ],
+    [
+     "Lac Victoria",
+     33,
+     -1
+    ]
+   ],
+   "hl": [],
+   "src": [
+    "w:Expansion bantoue",
+    "w:Culture d'Urewe",
+    "w:Langues bantoues",
+    "u2"
+   ],
+   "k": [
+    [
+     "Grassfields",
+     "Foyer d'origine supposé des langues bantoues, d'après la linguistique comparée."
+    ],
+    [
+     "Urewe",
+     "Culture de l'âge du fer des Grands Lacs (vers 500 av. J.-C.), d'où l'expansion orientale gagne l'Afrique australe."
+    ],
+    [
+     "Flèches vertes",
+     "Itinéraires schématiques : ouest (forêt et Angola), est (Grands Lacs), sud (Zambèze, Limpopo, jusqu'au Natal vers 300 apr. J.-C.)."
+    ],
+    [
+     "Agriculteurs d'Afrique de l'Ouest",
+     "Peuples de langues nigéro-congolaises non bantoues, cultivateurs de mil, de sorgho et de riz africain (domestiqué dans le delta intérieur du Niger).",
+     "West African cereal farmers"
+    ],
+    [
+     "Peuples khoïsan",
+     "Les éleveurs et chasseurs khoïsan restent majoritaires dans le sud-ouest du continent.",
+     "Khoisan"
+    ]
+   ],
+   "ents": [
+    {
+     "raw": "Saharan pastoral nomads",
+     "nom": "Pasteurs nomades du Sahara",
+     "desc": "Éleveurs de bovins puis de chameaux, restés au Sahara après son assèchement.",
+     "ppl": true,
+     "hl": false,
+     "col": "#5d7d8c",
+     "a": 10293730
+    },
+    {
+     "raw": "Carthaginian Empire",
+     "nom": "Carthage",
+     "desc": "Cité phénicienne et son empire maritime (814–146 av. J.-C.).",
+     "ppl": false,
+     "hl": false,
+     "col": "#9a8768",
+     "a": 526443
+    },
+    {
+     "raw": "Achaemenid Empire",
+     "nom": "Empire perse achéménide",
+     "desc": "Empire perse, maître de l'Égypte de 525 à 404 puis de 343 à 332 av. J.-C.",
+     "ppl": false,
+     "hl": false,
+     "col": "#9d6b45",
+     "a": 526331
+    },
+    {
+     "raw": "Meroe",
+     "nom": "Royaume de Méroé",
+     "desc": "Royaume de Kouch à l'époque méroïtique (vers 300 av. J.-C. – 350 apr. J.-C.).",
+     "ppl": false,
+     "hl": false,
+     "col": "#5f8064",
+     "a": 309686
+    },
+    {
+     "raw": "West African cereal farmers",
+     "nom": "Agriculteurs d'Afrique de l'Ouest",
+     "desc": "Cultivateurs de mil, de sorgho et de riz africain, sans État cartographié.",
+     "ppl": true,
+     "hl": false,
+     "col": "#ad7d4c",
+     "a": 6020394
+    },
+    {
+     "raw": "Khoisan",
+     "nom": "Peuples khoïsan",
+     "desc": "Chasseurs-cueilleurs et éleveurs d'Afrique australe et orientale, aux langues à clics.",
+     "ppl": true,
+     "hl": false,
+     "col": "#9d6b45",
+     "a": 11697220
+    },
+    {
+     "raw": "Ethiopian highland farmers",
+     "nom": "Agriculteurs des hauts plateaux éthiopiens",
+     "desc": "Cultivateurs de teff et d'ensète des hauts plateaux, avant le royaume d'Aksoum.",
+     "ppl": true,
+     "hl": false,
+     "col": "#8a7aa0",
+     "a": 375854
+    },
+    {
+     "raw": "Blemmyes",
+     "nom": "Blemmyes",
+     "desc": "Nomades du désert entre Nil et mer Rouge, ancêtres probables des Bedja.",
+     "ppl": true,
+     "hl": false,
+     "col": "#b78a5b",
+     "a": 100874
+    }
+   ]
+  },
+  {
+   "d": "VIIIe s. av. J.-C. – IVe s.",
+   "t": "Kouch, les pharaons noirs et Méroé",
+   "x": "Vers 750 av. J.-C., les rois de Kouch, venus de Napata, conquièrent l'Égypte et y règnent comme pharaons de la XXVe dynastie (vers 747–656 av. J.-C.), jusqu'à ce que les Assyriens les repoussent. Leur royaume se déplace ensuite au sud, à Méroé, grand centre de métallurgie du fer, où sont bâties plus de deux cents pyramides et où se développe une écriture propre, le méroïtique, déchiffrée mais dont la langue reste mal comprise. En Égypte, la domination perse (525 av. J.-C.) précède la conquête d'Alexandre (332 av. J.-C.).",
+   "snap": "bc500",
+   "blank": false,
+   "ar": [
+    [
+     "conq",
+     [
+      [
+       31.8,
+       18.5
+      ],
+      [
+       32.6,
+       22
+      ],
+      [
+       32.7,
+       25.5
+      ],
+      [
+       31.3,
+       29.5
+      ]
+     ]
+    ]
+   ],
+   "pins": [
+    [
+     "Napata",
+     31.82,
+     18.53
+    ],
+    [
+     "Méroé",
+     33.75,
+     16.94
+    ],
+    [
+     "Carthage",
+     10.32,
+     36.85
+    ]
+   ],
+   "hl": [
+    "Meroe",
+    "Carthaginian Empire"
+   ],
+   "src": [
+    "w:XXVe dynastie égyptienne",
+    "w:Méroé",
+    "w:Napata",
+    "w:Méroïtique",
+    "u2"
+   ],
+   "k": [
+    [
+     "Royaume de Méroé",
+     "Capitale Méroé, entre la 5e et la 6e cataracte ; reines puissantes (les candaces) ; commerce de l'or, de l'ivoire et de l'ébène.",
+     "Meroe"
+    ],
+    [
+     "Napata",
+     "Première capitale des pharaons kouchites, au pied du Djebel Barkal, montagne sacrée d'Amon."
+    ],
+    [
+     "Empire perse achéménide",
+     "Cambyse II conquiert l'Égypte en 525 av. J.-C.",
+     "Achaemenid Empire"
+    ],
+    [
+     "Carthage",
+     "Fondée vers 814 av. J.-C. par des Phéniciens de Tyr, elle domine le commerce de la Méditerranée occidentale.",
+     "Carthaginian Empire"
+    ],
+    [
+     "Blemmyes",
+     "Nomades du désert oriental, ancêtres probables des Bedja.",
+     "Blemmyes"
+    ],
+    [
+     "Flèche violette",
+     "Conquête de l'Égypte par Piânkhy (vers 728 av. J.-C.)."
+    ]
+   ],
+   "ents": [
+    {
+     "raw": "Saharan pastoral nomads",
+     "nom": "Pasteurs nomades du Sahara",
+     "desc": "Éleveurs de bovins puis de chameaux, restés au Sahara après son assèchement.",
+     "ppl": true,
+     "hl": false,
+     "col": "#5d7d8c",
+     "a": 10293730
+    },
+    {
+     "raw": "Carthaginian Empire",
+     "nom": "Carthage",
+     "desc": "Cité phénicienne et son empire maritime (814–146 av. J.-C.).",
+     "ppl": false,
+     "hl": true,
+     "col": "#9a8768",
+     "a": 526443
+    },
+    {
+     "raw": "Achaemenid Empire",
+     "nom": "Empire perse achéménide",
+     "desc": "Empire perse, maître de l'Égypte de 525 à 404 puis de 343 à 332 av. J.-C.",
+     "ppl": false,
+     "hl": false,
+     "col": "#9d6b45",
+     "a": 526331
+    },
+    {
+     "raw": "Meroe",
+     "nom": "Royaume de Méroé",
+     "desc": "Royaume de Kouch à l'époque méroïtique (vers 300 av. J.-C. – 350 apr. J.-C.).",
+     "ppl": false,
+     "hl": true,
+     "col": "#5f8064",
+     "a": 309686
+    },
+    {
+     "raw": "West African cereal farmers",
+     "nom": "Agriculteurs d'Afrique de l'Ouest",
+     "desc": "Cultivateurs de mil, de sorgho et de riz africain, sans État cartographié.",
+     "ppl": true,
+     "hl": false,
+     "col": "#ad7d4c",
+     "a": 6020394
+    },
+    {
+     "raw": "Khoisan",
+     "nom": "Peuples khoïsan",
+     "desc": "Chasseurs-cueilleurs et éleveurs d'Afrique australe et orientale, aux langues à clics.",
+     "ppl": true,
+     "hl": false,
+     "col": "#9d6b45",
+     "a": 11697220
+    },
+    {
+     "raw": "Ethiopian highland farmers",
+     "nom": "Agriculteurs des hauts plateaux éthiopiens",
+     "desc": "Cultivateurs de teff et d'ensète des hauts plateaux, avant le royaume d'Aksoum.",
+     "ppl": true,
+     "hl": false,
+     "col": "#8a7aa0",
+     "a": 375854
+    },
+    {
+     "raw": "Blemmyes",
+     "nom": "Blemmyes",
+     "desc": "Nomades du désert entre Nil et mer Rouge, ancêtres probables des Bedja.",
+     "ppl": true,
+     "hl": false,
+     "col": "#b78a5b",
+     "a": 100874
+    }
+   ]
+  },
+  {
+   "d": "Ier millénaire av. J.-C.",
+   "t": "Le fer, Nok et les premières villes du Sahel",
+   "x": "En Afrique de l'Ouest, la métallurgie du fer apparaît au cours du Ier millénaire av. J.-C. : la culture de Nok pourrait l'avoir développée, de manière indépendante, entre 750 et 550 av. J.-C. ; ses artisans modèlent aussi de remarquables têtes en terre cuite. Dans le Sahel, les villages de pierre de Dhar Tichitt (vers 2200–200 av. J.-C.) et la ville de Djenné-Djeno (fondée vers 250 av. J.-C.) témoignent d'une urbanisation ancienne, née des échanges entre agriculteurs, pasteurs et pêcheurs, avant même le commerce transsaharien.",
+   "snap": "bc200",
+   "blank": false,
+   "ar": [],
+   "pins": [
+    [
+     "Nok",
+     8.08,
+     9.5
+    ],
+    [
+     "Djenné-Djeno",
+     -4.55,
+     13.89
+    ],
+    [
+     "Dhar Tichitt",
+     -9,
+     18.4
+    ]
+   ],
+   "hl": [
+    "Meroe"
+   ],
+   "src": [
+    "w:Culture Nok",
+    "w:Djenné-Djeno",
+    "w:Dhar Tichitt",
+    "w:Métallurgie du fer en Afrique",
+    "u2"
+   ],
+   "k": [
+    [
+     "Nok",
+     "Culture du plateau de Jos (Nigeria, vers 1500 av. J.-C. – Ier s.) : terres cuites et fourneaux de fer."
+    ],
+    [
+     "Djenné-Djeno",
+     "Ville du delta intérieur du Niger, sans pouvoir central monumental ; jusqu'à 20 000 habitants vers 800 apr. J.-C."
+    ],
+    [
+     "Dhar Tichitt",
+     "Falaise mauritanienne où des centaines de villages de pierre attestent les premières sociétés complexes d'Afrique de l'Ouest."
+    ],
+    [
+     "Agriculteurs d'Afrique de l'Ouest",
+     "Cultures du mil, du sorgho, du riz africain, de l'igname et du palmier à huile.",
+     "West African cereal farmers"
+    ],
+    [
+     "Royaume de Méroé",
+     "Il exporte du fer vers la vallée du Nil et l'Éthiopie.",
+     "Meroe"
+    ]
+   ],
+   "ents": [
+    {
+     "raw": "Meroe",
+     "nom": "Royaume de Méroé",
+     "desc": "Royaume de Kouch à l'époque méroïtique (vers 300 av. J.-C. – 350 apr. J.-C.).",
+     "ppl": false,
+     "hl": true,
+     "col": "#5f8064",
+     "a": 576423
+    },
+    {
+     "raw": "Kingdom of Syphax",
+     "nom": "Numidie (Syphax)",
+     "desc": "Numidie occidentale (Masaesyles), royaume de Syphax, allié de Carthage.",
+     "ppl": false,
+     "hl": false,
+     "col": "#9a8768",
+     "a": 298572
+    },
+    {
+     "raw": "Nabatean Kingdom",
+     "nom": "Nabatéens",
+     "desc": "",
+     "ppl": false,
+     "hl": false,
+     "col": "#a59a58",
+     "a": 29994
+    },
+    {
+     "raw": "Mauretania",
+     "nom": "Maurétanie",
+     "desc": "Royaume berbère de l'ouest du Maghreb, annexé par Rome en 40–44.",
+     "ppl": false,
+     "hl": false,
+     "col": "#b36a6a",
+     "a": 232275
+    },
+    {
+     "raw": "Ptolemaic Kingdom",
+     "nom": "Égypte ptolémaïque",
+     "desc": "Égypte gouvernée par la dynastie grecque des Ptolémées (305–30 av. J.-C.).",
+     "ppl": false,
+     "hl": false,
+     "col": "#a86e55",
+     "a": 543743
+    },
+    {
+     "raw": "Carthage",
+     "nom": "Carthage",
+     "desc": "Cité phénicienne et son territoire africain, détruite par Rome en 146 av. J.-C.",
+     "ppl": false,
+     "hl": false,
+     "col": "#ad7d4c",
+     "a": 85589
+    },
+    {
+     "raw": "West African cereal farmers",
+     "nom": "Agriculteurs d'Afrique de l'Ouest",
+     "desc": "Cultivateurs de mil, de sorgho et de riz africain, sans État cartographié.",
+     "ppl": true,
+     "hl": false,
+     "col": "#ad7d4c",
+     "a": 5992584
+    },
+    {
+     "raw": "Khoisan",
+     "nom": "Peuples khoïsan",
+     "desc": "Chasseurs-cueilleurs et éleveurs d'Afrique australe et orientale, aux langues à clics.",
+     "ppl": true,
+     "hl": false,
+     "col": "#9d6b45",
+     "a": 11697218
+    },
+    {
+     "raw": "Blemmyes",
+     "nom": "Blemmyes",
+     "desc": "Nomades du désert entre Nil et mer Rouge, ancêtres probables des Bedja.",
+     "ppl": true,
+     "hl": false,
+     "col": "#b78a5b",
+     "a": 100874
+    },
+    {
+     "raw": "Saharan pastoral nomads",
+     "nom": "Pasteurs nomades du Sahara",
+     "desc": "Éleveurs de bovins puis de chameaux, restés au Sahara après son assèchement.",
+     "ppl": true,
+     "hl": false,
+     "col": "#5d7d8c",
+     "a": 9644020
+    },
+    {
+     "raw": "Kingdom of Gala",
+     "nom": "Numidie (Gaïa, Massinissa)",
+     "desc": "Numidie orientale (Massyles), royaume de Gaïa puis de son fils Massinissa.",
+     "ppl": false,
+     "hl": false,
+     "col": "#ad7d4c",
+     "a": 82037
+    }
+   ]
+  },
+  {
+   "d": "814 – 30 av. J.-C.",
+   "t": "Carthage, les royaumes berbères et l'Égypte grecque",
+   "x": "Carthage, cité phénicienne devenue la grande puissance de la Méditerranée occidentale, affronte Rome dans les guerres puniques (264–146 av. J.-C.) ; Hannibal traverse les Alpes, mais Carthage est détruite en 146 av. J.-C. Les royaumes berbères de Numidie (Massinissa, puis Jugurtha) et de Maurétanie, alliés ou adversaires de Rome, gouvernent le Maghreb. En Égypte, Alexandrie, fondée par Alexandre en 331 av. J.-C., devient sous les Ptolémées la capitale intellectuelle du monde grec (Bibliothèque, Phare), jusqu'à la mort de Cléopâtre VII (30 av. J.-C.).",
+   "snap": "bc200",
+   "blank": false,
+   "ar": [
+    [
+     "conq",
+     [
+      [
+       12,
+       38.5
+      ],
+      [
+       11,
+       37.5
+      ],
+      [
+       10.2,
+       36.4
+      ]
+     ]
+    ]
+   ],
+   "pins": [
+    [
+     "Carthage",
+     10.32,
+     36.85
+    ],
+    [
+     "Cirta",
+     6.61,
+     36.37
+    ],
+    [
+     "Alexandrie",
+     29.92,
+     31.2
+    ],
+    [
+     "Zama",
+     9.449,
+     36.299
+    ]
+   ],
+   "hl": [
+    "Carthage",
+    "Ptolemaic Kingdom",
+    "Kingdom of Syphax",
+    "Kingdom of Gala"
+   ],
+   "src": [
+    "w:Carthage",
+    "w:Guerres puniques",
+    "w:Numidie",
+    "w:Royaume lagide",
+    "u2"
+   ],
+   "k": [
+    [
+     "Carthage",
+     "Capitale d'un empire maritime : Sicile occidentale, Sardaigne, sud de l'Espagne.",
+     "Carthage"
+    ],
+    [
+     "Numidie",
+     "Royaumes masaesyle (Syphax, à l'ouest) et massyle (Gaïa, à l'est), unifiés par Massinissa (202 av. J.-C.), capitale Cirta (Constantine).",
+     "Kingdom of Syphax"
+    ],
+    [
+     "Maurétanie",
+     "Royaume berbère du Maroc actuel, protectorat romain sous Juba II (25 av. J.-C.).",
+     "Mauretania"
+    ],
+    [
+     "Égypte ptolémaïque",
+     "Dynastie macédonienne fondée par Ptolémée Ier ; le grec y devient langue de l'administration.",
+     "Ptolemaic Kingdom"
+    ],
+    [
+     "Alexandrie",
+     "Bibliothèque, Musée, Phare (l'une des Sept Merveilles) ; Ératosthène y mesure la circonférence de la Terre."
+    ],
+    [
+     "Flèche violette",
+     "Débarquement de Scipion en Afrique et victoire de Zama (202 av. J.-C.)."
+    ]
+   ],
+   "ents": [
+    {
+     "raw": "Meroe",
+     "nom": "Royaume de Méroé",
+     "desc": "Royaume de Kouch à l'époque méroïtique (vers 300 av. J.-C. – 350 apr. J.-C.).",
+     "ppl": false,
+     "hl": false,
+     "col": "#5f8064",
+     "a": 576423
+    },
+    {
+     "raw": "Kingdom of Syphax",
+     "nom": "Numidie (Syphax)",
+     "desc": "Numidie occidentale (Masaesyles), royaume de Syphax, allié de Carthage.",
+     "ppl": false,
+     "hl": true,
+     "col": "#9a8768",
+     "a": 298572
+    },
+    {
+     "raw": "Nabatean Kingdom",
+     "nom": "Nabatéens",
+     "desc": "",
+     "ppl": false,
+     "hl": false,
+     "col": "#a59a58",
+     "a": 29994
+    },
+    {
+     "raw": "Mauretania",
+     "nom": "Maurétanie",
+     "desc": "Royaume berbère de l'ouest du Maghreb, annexé par Rome en 40–44.",
+     "ppl": false,
+     "hl": false,
+     "col": "#b36a6a",
+     "a": 232275
+    },
+    {
+     "raw": "Ptolemaic Kingdom",
+     "nom": "Égypte ptolémaïque",
+     "desc": "Égypte gouvernée par la dynastie grecque des Ptolémées (305–30 av. J.-C.).",
+     "ppl": false,
+     "hl": true,
+     "col": "#a86e55",
+     "a": 543743
+    },
+    {
+     "raw": "Carthage",
+     "nom": "Carthage",
+     "desc": "Cité phénicienne et son territoire africain, détruite par Rome en 146 av. J.-C.",
+     "ppl": false,
+     "hl": true,
+     "col": "#ad7d4c",
+     "a": 85589
+    },
+    {
+     "raw": "West African cereal farmers",
+     "nom": "Agriculteurs d'Afrique de l'Ouest",
+     "desc": "Cultivateurs de mil, de sorgho et de riz africain, sans État cartographié.",
+     "ppl": true,
+     "hl": false,
+     "col": "#ad7d4c",
+     "a": 5992584
+    },
+    {
+     "raw": "Khoisan",
+     "nom": "Peuples khoïsan",
+     "desc": "Chasseurs-cueilleurs et éleveurs d'Afrique australe et orientale, aux langues à clics.",
+     "ppl": true,
+     "hl": false,
+     "col": "#9d6b45",
+     "a": 11697218
+    },
+    {
+     "raw": "Blemmyes",
+     "nom": "Blemmyes",
+     "desc": "Nomades du désert entre Nil et mer Rouge, ancêtres probables des Bedja.",
+     "ppl": true,
+     "hl": false,
+     "col": "#b78a5b",
+     "a": 100874
+    },
+    {
+     "raw": "Saharan pastoral nomads",
+     "nom": "Pasteurs nomades du Sahara",
+     "desc": "Éleveurs de bovins puis de chameaux, restés au Sahara après son assèchement.",
+     "ppl": true,
+     "hl": false,
+     "col": "#5d7d8c",
+     "a": 9644020
+    },
+    {
+     "raw": "Kingdom of Gala",
+     "nom": "Numidie (Gaïa, Massinissa)",
+     "desc": "Numidie orientale (Massyles), royaume de Gaïa puis de son fils Massinissa.",
+     "ppl": false,
+     "hl": true,
+     "col": "#ad7d4c",
+     "a": 82037
+    }
+   ]
+  },
+  {
+   "d": "Ier – IVe siècles",
+   "t": "L'Afrique romaine et le royaume d'Aksoum",
+   "x": "Rome gouverne tout le littoral, de l'Égypte au Maroc : l'Afrique du Nord est le grenier à blé de l'Empire, couverte de villes (Leptis Magna, Timgad, Volubilis) ; un Africain, Septime Sévère, devient empereur (193–211). Le christianisme s'y diffuse tôt : Tertullien, Cyprien puis Augustin d'Hippone (354–430) sont des Pères de l'Église africains. Sur les hauts plateaux éthiopiens, le royaume d'Aksoum contrôle la mer Rouge par le port d'Adoulis, frappe monnaie et se convertit au christianisme sous le roi Ezana (vers 325-333 selon les sources), puis intervient contre Méroé (vers 330 ou vers 350).",
+   "snap": "bc1",
+   "blank": false,
+   "ar": [
+    [
+     "sea",
+     [
+      [
+       39.6,
+       15.3
+      ],
+      [
+       42.5,
+       13
+      ],
+      [
+       46,
+       12.2
+      ],
+      [
+       52,
+       12.5
+      ]
+     ]
+    ],
+    [
+     "relig",
+     [
+      [
+       29.9,
+       31.2
+      ],
+      [
+       32,
+       28
+      ],
+      [
+       33.5,
+       22
+      ],
+      [
+       36,
+       17
+      ],
+      [
+       38.5,
+       14.3
+      ]
+     ]
+    ]
+   ],
+   "pins": [
+    [
+     "Leptis Magna",
+     14.29,
+     32.64
+    ],
+    [
+     "Aksoum",
+     38.72,
+     14.13
+    ],
+    [
+     "Adoulis",
+     39.65,
+     15.26
+    ],
+    [
+     "Hippone",
+     7.75,
+     36.88
+    ],
+    [
+     "Timgad",
+     6.469,
+     35.484
+    ],
+    [
+     "Volubilis",
+     -5.554,
+     34.071
+    ]
+   ],
+   "hl": [
+    "Roman Empire",
+    "Axum"
+   ],
+   "src": [
+    "w:Afrique romaine",
+    "w:Royaume d'Aksoum",
+    "w:Ezana",
+    "w:Augustin d'Hippone",
+    "u2"
+   ],
+   "k": [
+    [
+     "Empire romain",
+     "Provinces d'Afrique proconsulaire, de Numidie, de Maurétanie, de Cyrénaïque et d'Égypte.",
+     "Roman Empire"
+    ],
+    [
+     "Royaume d'Aksoum",
+     "Obélisques géants et monnaies d'or ; le Persan Mani le cite parmi les quatre grands royaumes du monde (IIIe s.).",
+     "Axum"
+    ],
+    [
+     "Leptis Magna",
+     "Ville natale de Septime Sévère, aux ruines remarquablement conservées (Libye)."
+    ],
+    [
+     "Adoulis",
+     "Port d'Aksoum sur la mer Rouge, ouvert vers l'Inde et l'Arabie."
+    ],
+    [
+     "Royaume de Méroé",
+     "Il décline au IVe s., affaibli par le recul de son commerce et les attaques d'Aksoum.",
+     "Meroe"
+    ],
+    [
+     "Pointillés bleus",
+     "Route maritime de la mer Rouge vers l'Inde, décrite dans le Périple de la mer Érythrée (Ier s.)."
+    ]
+   ],
+   "ents": [
+    {
+     "raw": "Meroe",
+     "nom": "Royaume de Méroé",
+     "desc": "Royaume de Kouch à l'époque méroïtique (vers 300 av. J.-C. – 350 apr. J.-C.).",
+     "ppl": false,
+     "hl": false,
+     "col": "#5f8064",
+     "a": 602127
+    },
+    {
+     "raw": "Axum",
+     "nom": "Royaume d'Aksoum",
+     "desc": "Royaume des hauts plateaux éthiopiens, puissance commerciale de la mer Rouge.",
+     "ppl": false,
+     "hl": true,
+     "col": "#c08d3c",
+     "a": 87938
+    },
+    {
+     "raw": "Roman Empire",
+     "nom": "Empire romain",
+     "desc": "Rome gouverne tout le littoral nord de l'Afrique.",
+     "ppl": false,
+     "hl": true,
+     "col": "#b36a6a",
+     "a": 1038934
+    },
+    {
+     "raw": "West African cereal farmers",
+     "nom": "Agriculteurs d'Afrique de l'Ouest",
+     "desc": "Cultivateurs de mil, de sorgho et de riz africain, sans État cartographié.",
+     "ppl": true,
+     "hl": false,
+     "col": "#ad7d4c",
+     "a": 5905142
+    },
+    {
+     "raw": "Khoisan",
+     "nom": "Peuples khoïsan",
+     "desc": "Chasseurs-cueilleurs et éleveurs d'Afrique australe et orientale, aux langues à clics.",
+     "ppl": true,
+     "hl": false,
+     "col": "#9d6b45",
+     "a": 11697818
+    },
+    {
+     "raw": "Blemmyes",
+     "nom": "Blemmyes",
+     "desc": "Nomades du désert entre Nil et mer Rouge, ancêtres probables des Bedja.",
+     "ppl": true,
+     "hl": false,
+     "col": "#b78a5b",
+     "a": 100874
+    }
+   ]
+  },
+  {
+   "d": "IIIe – VIe siècles",
+   "t": "Le chameau, les Vandales et le Ghana",
+   "x": "Le dromadaire, répandu au Sahara à partir des IIIe–IVe siècles, rend possibles de longues traversées du désert : il prépare le grand commerce transsaharien. Au Sahel, les Soninké forment l'empire du Ghana, dont les débuts restent mal datés (entre le IIIe et le VIIIe s.). Au nord, les Vandales venus d'Espagne prennent Carthage (439) et fondent un royaume, que l'empereur byzantin Justinien reconquiert en 533–534.",
+   "snap": "400",
+   "blank": false,
+   "ar": [
+    [
+     "mig",
+     [
+      [
+       -5.6,
+       36.2
+      ],
+      [
+       -1,
+       35.6
+      ],
+      [
+       4,
+       36.6
+      ],
+      [
+       7.7,
+       36.9
+      ],
+      [
+       10.3,
+       36.8
+      ]
+     ]
+    ],
+    [
+     "trade",
+     [
+      [
+       -5,
+       31
+      ],
+      [
+       -6.5,
+       25
+      ],
+      [
+       -8,
+       17
+      ]
+     ]
+    ]
+   ],
+   "pins": [
+    [
+     "Carthage",
+     10.32,
+     36.85
+    ],
+    [
+     "Hippone",
+     7.75,
+     36.88
+    ],
+    [
+     "Koumbi Saleh",
+     -7.97,
+     15.66
+    ]
+   ],
+   "hl": [
+    "Empire of Ghana",
+    "Eastern Roman Empire"
+   ],
+   "src": [
+    "w:Dromadaire",
+    "w:Royaume vandale",
+    "w:Empire du Ghana",
+    "w:Guerre des Vandales",
+    "u2"
+   ],
+   "k": [
+    [
+     "Empire du Ghana",
+     "Royaume soninké du Wagadou, entre le Sénégal et le Niger, qui contrôlera l'or du Bambouk.",
+     "Empire of Ghana"
+    ],
+    [
+     "Empire romain d'Orient",
+     "Il garde l'Égypte, puis reprend l'Afrique du Nord aux Vandales (533).",
+     "Eastern Roman Empire"
+    ],
+    [
+     "Empire romain d'Occident",
+     "Il perd l'Afrique au profit des Vandales de Genséric (429–439).",
+     "Western Roman Empire"
+    ],
+    [
+     "Hippone",
+     "Augustin y meurt en 430, pendant le siège de la ville par les Vandales."
+    ],
+    [
+     "Flèche verte",
+     "Passage des Vandales d'Espagne en Afrique (429) jusqu'à Carthage."
+    ],
+    [
+     "Pointillés jaunes",
+     "Premières pistes caravanières entre le Maghreb et le Sahel."
+    ]
+   ],
+   "ents": [
+    {
+     "raw": "Axum",
+     "nom": "Royaume d'Aksoum",
+     "desc": "Royaume des hauts plateaux éthiopiens, puissance commerciale de la mer Rouge.",
+     "ppl": false,
+     "hl": false,
+     "col": "#c08d3c",
+     "a": 87938
+    },
+    {
+     "raw": "Western Roman Empire",
+     "nom": "Empire romain d'Occident",
+     "desc": "Moitié occidentale de l'Empire romain après le partage de 395.",
+     "ppl": false,
+     "hl": false,
+     "col": "#8f9e5b",
+     "a": 393383
+    },
+    {
+     "raw": "Eastern Roman Empire",
+     "nom": "Empire romain d'Orient",
+     "desc": "Empire byzantin, maître de l'Égypte jusqu'en 642 et de Carthage jusqu'en 698.",
+     "ppl": false,
+     "hl": true,
+     "col": "#9a8768",
+     "a": 702514
+    },
+    {
+     "raw": "Khoisan",
+     "nom": "Peuples khoïsan",
+     "desc": "Chasseurs-cueilleurs et éleveurs d'Afrique australe et orientale, aux langues à clics.",
+     "ppl": true,
+     "hl": false,
+     "col": "#9d6b45",
+     "a": 11698678
+    },
+    {
+     "raw": "West African cereal farmers",
+     "nom": "Agriculteurs d'Afrique de l'Ouest",
+     "desc": "Cultivateurs de mil, de sorgho et de riz africain, sans État cartographié.",
+     "ppl": true,
+     "hl": false,
+     "col": "#ad7d4c",
+     "a": 5873665
+    },
+    {
+     "raw": "Blemmyes",
+     "nom": "Blemmyes",
+     "desc": "Nomades du désert entre Nil et mer Rouge, ancêtres probables des Bedja.",
+     "ppl": true,
+     "hl": false,
+     "col": "#b78a5b",
+     "a": 100881
+    },
+    {
+     "raw": "Empire of Ghana",
+     "nom": "Empire du Ghana",
+     "desc": "Royaume soninké du Wagadou, à ses débuts.",
+     "ppl": false,
+     "hl": true,
+     "col": "#6c8f88",
+     "a": 335625
+    }
+   ]
+  },
+  {
+   "d": "VIe – VIIe siècles",
+   "t": "La Nubie chrétienne et l'arrivée des Austronésiens",
+   "x": "Les trois royaumes nubiens, Nobatie, Makurie et Alodie, sont christianisés au VIe siècle par des missions venues de Constantinople (Nobatie vers 543, Makurie vers 569–570, Alodie en 580). Aksoum domine encore la mer Rouge et intervient au Yémen. À l'autre bout du continent, des navigateurs austronésiens venus d'Asie du Sud-Est atteignent Madagascar à partir du milieu du Ier millénaire (Ve-VIIe s. environ, date débattue) et se mêlent à des populations d'Afrique de l'Est : le malgache est une langue austronésienne.",
+   "snap": "600",
+   "blank": false,
+   "ar": [
+    [
+     "sea",
+     [
+      [
+       63,
+       -6
+      ],
+      [
+       56,
+       -10
+      ],
+      [
+       50,
+       -14
+      ],
+      [
+       47,
+       -17
+      ]
+     ]
+    ],
+    [
+     "relig",
+     [
+      [
+       31.2,
+       30
+      ],
+      [
+       32.6,
+       25
+      ],
+      [
+       31.5,
+       22.2
+      ],
+      [
+       30.8,
+       18.3
+      ],
+      [
+       32.6,
+       15.6
+      ]
+     ]
+    ]
+   ],
+   "pins": [
+    [
+     "Faras",
+     31.53,
+     22.2
+    ],
+    [
+     "Dongola",
+     30.73,
+     18.22
+    ],
+    [
+     "Soba",
+     32.68,
+     15.52
+    ],
+    [
+     "Aksoum",
+     38.72,
+     14.13
+    ]
+   ],
+   "hl": [
+    "Makkura",
+    "Alwa",
+    "Nobatia",
+    "Axum"
+   ],
+   "src": [
+    "w:Nubie chrétienne",
+    "w:Peuplement de Madagascar",
+    "w:Royaume d'Aksoum",
+    "u2",
+    "u3"
+   ],
+   "k": [
+    [
+     "Nobatie, Makurie, Alodie",
+     "Royaumes chrétiens le long du Nil ; la Nobatie fusionne avec la Makurie au VIIe s.",
+     "Makkura"
+    ],
+    [
+     "Faras",
+     "Capitale de la Nobatie, célèbre pour les fresques de sa cathédrale."
+    ],
+    [
+     "Royaume d'Aksoum",
+     "Le roi Kaleb envahit le Yémen (vers 525) ; le royaume décline ensuite avec le commerce de la mer Rouge.",
+     "Axum"
+    ],
+    [
+     "Madagascar",
+     "Premiers peuplements durables ; le riz, la pirogue à balancier et la langue malgache viennent d'Asie du Sud-Est.",
+     "Vazimba"
+    ],
+    [
+     "Pointillés bleus",
+     "Navigation austronésienne à travers l'océan Indien (itinéraire schématique)."
+    ],
+    [
+     "Flèche rouge",
+     "Diffusion du christianisme depuis l'Égypte vers la Nubie."
+    ]
+   ],
+   "ents": [
+    {
+     "raw": "Alwa",
+     "nom": "Alodie",
+     "desc": "Royaume nubien chrétien du sud, capitale Soba, au confluent des deux Nils.",
+     "ppl": false,
+     "hl": true,
+     "col": "#9d6b45",
+     "a": 193098
+    },
+    {
+     "raw": "Makkura",
+     "nom": "Makurie",
+     "desc": "Royaume nubien chrétien, capitale Dongola.",
+     "ppl": false,
+     "hl": true,
+     "col": "#5f8064",
+     "a": 248595
+    },
+    {
+     "raw": "Nobatia",
+     "nom": "Nobatie",
+     "desc": "Royaume nubien chrétien du nord, capitale Faras, uni à la Makurie au VIIe s.",
+     "ppl": false,
+     "hl": true,
+     "col": "#8a7aa0",
+     "a": 141866
+    },
+    {
+     "raw": "Khoisan",
+     "nom": "Peuples khoïsan",
+     "desc": "Chasseurs-cueilleurs et éleveurs d'Afrique australe et orientale, aux langues à clics.",
+     "ppl": true,
+     "hl": false,
+     "col": "#9d6b45",
+     "a": 11122440
+    },
+    {
+     "raw": "West African cereal farmers",
+     "nom": "Agriculteurs d'Afrique de l'Ouest",
+     "desc": "Cultivateurs de mil, de sorgho et de riz africain, sans État cartographié.",
+     "ppl": true,
+     "hl": false,
+     "col": "#ad7d4c",
+     "a": 5873383
+    },
+    {
+     "raw": "Vazimba",
+     "nom": "Premiers peuplements de Madagascar",
+     "desc": "Nom donné par la tradition aux premiers habitants de Madagascar.",
+     "ppl": true,
+     "hl": false,
+     "col": "#b78a5b",
+     "a": 574751
+    },
+    {
+     "raw": "Blemmyes",
+     "nom": "Blemmyes",
+     "desc": "Nomades du désert entre Nil et mer Rouge, ancêtres probables des Bedja.",
+     "ppl": true,
+     "hl": false,
+     "col": "#b78a5b",
+     "a": 100928
+    },
+    {
+     "raw": "Axum",
+     "nom": "Royaume d'Aksoum",
+     "desc": "Royaume des hauts plateaux éthiopiens, puissance commerciale de la mer Rouge.",
+     "ppl": false,
+     "hl": true,
+     "col": "#c08d3c",
+     "a": 87903
+    },
+    {
+     "raw": "Empire of Ghana",
+     "nom": "Empire du Ghana",
+     "desc": "Royaume soninké du Wagadou, à ses débuts.",
+     "ppl": false,
+     "hl": false,
+     "col": "#6c8f88",
+     "a": 335625
+    },
+    {
+     "raw": "Eastern Roman Empire",
+     "nom": "Empire romain d'Orient",
+     "desc": "Empire byzantin, maître de l'Égypte jusqu'en 642 et de Carthage jusqu'en 698.",
+     "ppl": false,
+     "hl": false,
+     "col": "#9a8768",
+     "a": 875016
+    }
+   ]
+  },
+  {
+   "d": "639 – 800",
+   "t": "La conquête arabe et l'islam",
+   "x": "Les armées arabes prennent l'Égypte (639–642) et fondent Fostat, mais échouent devant la Nubie : un traité, le baqt (652), règle pendant six siècles les échanges avec la Makurie. Au Maghreb, elles fondent Kairouan (670) et se heurtent aux Berbères de Koceïla puis de la Kahina, avant de prendre Carthage (698) ; en 711, le Berbère Tariq ibn Ziyad passe en Espagne. Au VIIIe s., le Maghreb se fragmente en États musulmans indépendants de Bagdad : Rostémides de Tahert (ibadites), Idrissides de Fès (789), Aghlabides de Kairouan (800).",
+   "snap": "800",
+   "blank": false,
+   "ar": [
+    [
+     "conq",
+     [
+      [
+       34,
+       31
+      ],
+      [
+       31.3,
+       30.1
+      ],
+      [
+       25,
+       31.5
+      ],
+      [
+       20,
+       32
+      ],
+      [
+       13,
+       32.8
+      ],
+      [
+       10.1,
+       35.7
+      ],
+      [
+       3,
+       36.5
+      ],
+      [
+       -5.4,
+       35.8
+      ],
+      [
+       -5.8,
+       37.5
+      ]
+     ]
+    ]
+   ],
+   "pins": [
+    [
+     "Fostat",
+     31.23,
+     30
+    ],
+    [
+     "Kairouan",
+     10.1,
+     35.68
+    ],
+    [
+     "Fès",
+     -5,
+     34.03
+    ],
+    [
+     "Dongola",
+     30.73,
+     18.22
+    ],
+    [
+     "Tahert",
+     1.317,
+     35.367
+    ],
+    [
+     "Carthage",
+     10.323,
+     36.853
+    ]
+   ],
+   "hl": [
+    "Abbasid Caliphate",
+    "Aghlabid Emirate",
+    "Idrisid Caliphate",
+    "Makkura"
+   ],
+   "src": [
+    "w:Conquête musulmane du Maghreb",
+    "w:Baqt",
+    "w:Kairouan",
+    "w:Idrissides",
+    "u3"
+   ],
+   "k": [
+    [
+     "Califat abbasside",
+     "Au pouvoir à partir de 750, il gouverne l'Égypte depuis Bagdad, sa capitale fondée en 762 ; avant lui, l'Égypte relève des califes omeyyades.",
+     "Abbasid Caliphate"
+    ],
+    [
+     "Aghlabides",
+     "Émirs de Kairouan, autonomes à partir de 800 ; ils conquerront la Sicile (827).",
+     "Aghlabid Emirate"
+    ],
+    [
+     "Idrissides",
+     "Fondés par Idriss Ier, descendant du Prophète réfugié au Maroc ; Fès fondée en 789.",
+     "Idrisid Caliphate"
+    ],
+    [
+     "Makurie et Alodie",
+     "Royaumes chrétiens nubiens restés indépendants grâce au baqt.",
+     "Makkura"
+    ],
+    [
+     "Kanem",
+     "Royaume des Zaghawa au nord-est du lac Tchad, mentionné par les géographes arabes au IXe s.",
+     "Kanem"
+    ],
+    [
+     "Fostat, Kairouan, Fès",
+     "Villes-camps puis capitales de l'islam africain."
+    ],
+    [
+     "Flèches violettes",
+     "Conquête arabe de l'Égypte et du Maghreb, puis de l'Espagne (711)."
+    ]
+   ],
+   "ents": [
+    {
+     "raw": "Makkura",
+     "nom": "Makurie",
+     "desc": "Royaume nubien chrétien, capitale Dongola.",
+     "ppl": false,
+     "hl": true,
+     "col": "#5f8064",
+     "a": 680558
+    },
+    {
+     "raw": "Alwa",
+     "nom": "Alodie",
+     "desc": "Royaume nubien chrétien du sud, capitale Soba, au confluent des deux Nils.",
+     "ppl": false,
+     "hl": false,
+     "col": "#9d6b45",
+     "a": 350215
+    },
+    {
+     "raw": "Ghana",
+     "nom": "Empire du Ghana",
+     "desc": "Empire soninké du Wagadou, enrichi par le commerce de l'or.",
+     "ppl": false,
+     "hl": false,
+     "col": "#ab8778",
+     "a": 202229
+    },
+    {
+     "raw": "Axum",
+     "nom": "Royaume d'Aksoum",
+     "desc": "Royaume des hauts plateaux éthiopiens, puissance commerciale de la mer Rouge.",
+     "ppl": false,
+     "hl": false,
+     "col": "#c08d3c",
+     "a": 309950
+    },
+    {
+     "raw": "Aghlabid Emirate",
+     "nom": "Aghlabides",
+     "desc": "Émirs de Kairouan (800–909), autonomes sous le califat abbasside.",
+     "ppl": false,
+     "hl": true,
+     "col": "#ab8778",
+     "a": 614760
+    },
+    {
+     "raw": "Idrisid Caliphate",
+     "nom": "Idrissides",
+     "desc": "Dynastie fondatrice de Fès (789–974).",
+     "ppl": false,
+     "hl": true,
+     "col": "#a59a58",
+     "a": 575773
+    },
+    {
+     "raw": "Abbasid Caliphate",
+     "nom": "Califat abbasside",
+     "desc": "Califat de Bagdad, qui gouverne l'Égypte par des gouverneurs puis des dynasties autonomes (Toulounides, Ikhchidides).",
+     "ppl": false,
+     "hl": true,
+     "col": "#8f9e5b",
+     "a": 924712
+    },
+    {
+     "raw": "Malagasy",
+     "nom": "Malgaches",
+     "desc": "Population née du mélange de navigateurs austronésiens et de Bantous de la côte est.",
+     "ppl": true,
+     "hl": false,
+     "col": "#8f9e5b",
+     "a": 574751
+    },
+    {
+     "raw": "Kanem",
+     "nom": "Kanem",
+     "desc": "Royaume du nord-est du lac Tchad.",
+     "ppl": false,
+     "hl": false,
+     "col": "#5f8064",
+     "a": 314520
+    },
+    {
+     "raw": "West African cereal farmers",
+     "nom": "Agriculteurs d'Afrique de l'Ouest",
+     "desc": "Cultivateurs de mil, de sorgho et de riz africain, sans État cartographié.",
+     "ppl": true,
+     "hl": false,
+     "col": "#ad7d4c",
+     "a": 5107135
+    },
+    {
+     "raw": "Khoisan",
+     "nom": "Peuples khoïsan",
+     "desc": "Chasseurs-cueilleurs et éleveurs d'Afrique australe et orientale, aux langues à clics.",
+     "ppl": true,
+     "hl": false,
+     "col": "#9d6b45",
+     "a": 2566893
+    },
+    {
+     "raw": "Bantu peoples",
+     "nom": "Peuples bantous",
+     "desc": "Agriculteurs et forgerons de langues bantoues, organisés en chefferies et lignages.",
+     "ppl": true,
+     "hl": false,
+     "col": "#6b889a",
+     "a": 8857889
+    }
+   ]
+  },
+  {
+   "d": "VIIIe – Xe siècles",
+   "t": "L'or, le sel et les premières cités swahilies",
+   "x": "Le commerce transsaharien prend son essor : les caravanes partent de Sijilmassa (fondée en 757) et de Tahert vers Aoudaghost, Koumbi Saleh, Gao et Tadmekka, échangeant sel, cuivre et tissus contre l'or, l'ivoire et des esclaves. Le Ghana devient « le pays de l'or » des géographes arabes. Dans la forêt, les bronzes d'Igbo-Ukwu (IXe s.) révèlent une société riche et raffinée. Sur la côte orientale, Shanga, Manda puis Kilwa naissent du commerce de l'océan Indien et adoptent progressivement l'islam.",
+   "snap": "900",
+   "blank": false,
+   "ar": [
+    [
+     "trade",
+     [
+      [
+       -4.3,
+       31.3
+      ],
+      [
+       -6.5,
+       24
+      ],
+      [
+       -10.4,
+       17.4
+      ],
+      [
+       -7.97,
+       15.66
+      ]
+     ]
+    ],
+    [
+     "trade",
+     [
+      [
+       1.3,
+       35.4
+      ],
+      [
+       2,
+       27
+      ],
+      [
+       1.4,
+       18.4
+      ],
+      [
+       0.04,
+       16.3
+      ]
+     ]
+    ],
+    [
+     "trade",
+     [
+      [
+       39.5,
+       -9
+      ],
+      [
+       40.2,
+       -4
+      ],
+      [
+       41,
+       -2.1
+      ],
+      [
+       44,
+       2
+      ],
+      [
+       48,
+       8
+      ],
+      [
+       51,
+       12
+      ]
+     ]
+    ]
+   ],
+   "pins": [
+    [
+     "Sijilmassa",
+     -4.27,
+     31.27
+    ],
+    [
+     "Koumbi Saleh",
+     -7.97,
+     15.66
+    ],
+    [
+     "Gao",
+     0.04,
+     16.27
+    ],
+    [
+     "Igbo-Ukwu",
+     7.02,
+     6.02
+    ],
+    [
+     "Shanga",
+     41.06,
+     -2.09
+    ],
+    [
+     "Tahert",
+     1.317,
+     35.367
+    ],
+    [
+     "Aoudaghost",
+     -10.417,
+     17.417
+    ],
+    [
+     "Tadmekka",
+     1.175,
+     18.75
+    ],
+    [
+     "Manda",
+     40.967,
+     -2.267
+    ],
+    [
+     "Kilwa",
+     39.513,
+     -8.96
+    ]
+   ],
+   "hl": [
+    "Ghana",
+    "Kanem"
+   ],
+   "src": [
+    "w:Commerce transsaharien",
+    "w:Igbo-Ukwu",
+    "w:Sijilmassa",
+    "w:Civilisation swahilie",
+    "u3"
+   ],
+   "k": [
+    [
+     "Empire du Ghana",
+     "Al-Fazari (VIIIe s.) l'appelle déjà « le pays de l'or ».",
+     "Ghana"
+    ],
+    [
+     "Kanem",
+     "Dynastie des Zaghawa, puis Sayfawa (XIe s.).",
+     "Kanem"
+    ],
+    [
+     "Sijilmassa",
+     "Oasis du Tafilalet, grande porte nord du commerce de l'or."
+    ],
+    [
+     "Gao",
+     "Cité du Niger où se convertissent les premiers rois à l'islam (vers 1000)."
+    ],
+    [
+     "Igbo-Ukwu",
+     "Sud-est du Nigeria : objets de bronze coulés à la cire perdue et perles importées."
+    ],
+    [
+     "Shanga",
+     "Port de l'archipel de Lamu (Kenya) où se trouve l'une des plus anciennes mosquées d'Afrique de l'Est (VIIIe s.)."
+    ],
+    [
+     "Pointillés jaunes",
+     "Routes transsahariennes et côtières (schématiques)."
+    ],
+    [
+     "Peuples mandé, Touaregs, Berbères",
+     "Les grands groupes nomades et agricoles qui encadrent ce commerce.",
+     "Mandes"
+    ]
+   ],
+   "ents": [
+    {
+     "raw": "Makkura",
+     "nom": "Makurie",
+     "desc": "Royaume nubien chrétien, capitale Dongola.",
+     "ppl": false,
+     "hl": false,
+     "col": "#5f8064",
+     "a": 680558
+    },
+    {
+     "raw": "Alwa",
+     "nom": "Alodie",
+     "desc": "Royaume nubien chrétien du sud, capitale Soba, au confluent des deux Nils.",
+     "ppl": false,
+     "hl": false,
+     "col": "#9d6b45",
+     "a": 350215
+    },
+    {
+     "raw": "Ghana",
+     "nom": "Empire du Ghana",
+     "desc": "Empire soninké du Wagadou, enrichi par le commerce de l'or.",
+     "ppl": false,
+     "hl": true,
+     "col": "#ab8778",
+     "a": 202229
+    },
+    {
+     "raw": "Axum",
+     "nom": "Royaume d'Aksoum",
+     "desc": "Royaume des hauts plateaux éthiopiens, puissance commerciale de la mer Rouge.",
+     "ppl": false,
+     "hl": false,
+     "col": "#c08d3c",
+     "a": 309950
+    },
+    {
+     "raw": "Aghlabid Emirate",
+     "nom": "Aghlabides",
+     "desc": "Émirs de Kairouan (800–909), autonomes sous le califat abbasside.",
+     "ppl": false,
+     "hl": false,
+     "col": "#ab8778",
+     "a": 615325
+    },
+    {
+     "raw": "Idrisid Caliphate",
+     "nom": "Idrissides",
+     "desc": "Dynastie fondatrice de Fès (789–974).",
+     "ppl": false,
+     "hl": false,
+     "col": "#a59a58",
+     "a": 575750
+    },
+    {
+     "raw": "Malagasy",
+     "nom": "Malgaches",
+     "desc": "Population née du mélange de navigateurs austronésiens et de Bantous de la côte est.",
+     "ppl": true,
+     "hl": false,
+     "col": "#8f9e5b",
+     "a": 574751
+    },
+    {
+     "raw": "Kanem",
+     "nom": "Kanem",
+     "desc": "Royaume du nord-est du lac Tchad.",
+     "ppl": false,
+     "hl": true,
+     "col": "#5f8064",
+     "a": 314574
+    },
+    {
+     "raw": "Khoisan",
+     "nom": "Peuples khoïsan",
+     "desc": "Chasseurs-cueilleurs et éleveurs d'Afrique australe et orientale, aux langues à clics.",
+     "ppl": true,
+     "hl": false,
+     "col": "#9d6b45",
+     "a": 2566893
+    },
+    {
+     "raw": "Mandes",
+     "nom": "Peuples mandé",
+     "desc": "Peuples de langues mandé (Soninké, Malinké) du haut Niger et du Sénégal.",
+     "ppl": true,
+     "hl": false,
+     "col": "#5d7d8c",
+     "a": 2696722
+    },
+    {
+     "raw": "Bantu peoples",
+     "nom": "Peuples bantous",
+     "desc": "Agriculteurs et forgerons de langues bantoues, organisés en chefferies et lignages.",
+     "ppl": true,
+     "hl": false,
+     "col": "#6b889a",
+     "a": 8855620
+    },
+    {
+     "raw": "Abbasid Caliphate",
+     "nom": "Califat abbasside",
+     "desc": "Califat de Bagdad, qui gouverne l'Égypte par des gouverneurs puis des dynasties autonomes (Toulounides, Ikhchidides).",
+     "ppl": false,
+     "hl": false,
+     "col": "#8f9e5b",
+     "a": 924712
+    },
+    {
+     "raw": "Cushites",
+     "nom": "Peuples couchitiques",
+     "desc": "Peuples de langues couchitiques de la Corne de l'Afrique (ancêtres des Somali, Oromo, Afar).",
+     "ppl": true,
+     "hl": false,
+     "col": "#6c8f88",
+     "a": 718862
+    },
+    {
+     "raw": "Tuaregs",
+     "nom": "Touaregs",
+     "desc": "Berbères nomades du Sahara central, maîtres des pistes caravanières.",
+     "ppl": true,
+     "hl": false,
+     "col": "#ab8778",
+     "a": 3650388
+    },
+    {
+     "raw": "Beja people",
+     "nom": "Bedja",
+     "desc": "Pasteurs du désert oriental, entre Nil et mer Rouge.",
+     "ppl": true,
+     "hl": false,
+     "col": "#ad7d4c",
+     "a": 418631
+    },
+    {
+     "raw": "Berbers",
+     "nom": "Berbères",
+     "desc": "Peuples autochtones du Maghreb (Libyens, Numides, Maures des auteurs antiques).",
+     "ppl": true,
+     "hl": false,
+     "col": "#ab8778",
+     "a": 2239699
+    },
+    {
+     "raw": "Bedouins",
+     "nom": "Bédouins",
+     "desc": "Groupes arabes nomades, arrivés en Égypte et en Libye après la conquête.",
+     "ppl": true,
+     "hl": false,
+     "col": "#c08d3c",
+     "a": 2359221
+    },
+    {
+     "raw": "Azandes",
+     "nom": "Peuples de l'Oubangui",
+     "desc": "Peuples des savanes de l'Oubangui et du haut Nil, sans État à cette époque.",
+     "ppl": true,
+     "hl": false,
+     "col": "#5f8064",
+     "a": 1691953
+    }
+   ]
+  },
+  {
+   "d": "Vers l'an 1000",
+   "t": "L'Afrique en l'an 1000",
+   "x": "Les Fatimides, califes chiites venus d'Ifriqiya, règnent depuis Le Caire, qu'ils ont fondé en 969 ; ils ont laissé le Maghreb oriental à leurs vassaux zirides. Le Ghana est à son apogée, le Kanem s'étend autour du lac Tchad, la Makurie et l'Alodie restent chrétiennes, tandis que les hauts plateaux éthiopiens, après la chute d'Aksoum, entrent dans une période mal connue. Sur la côte orientale, les cités swahilies prospèrent, et dans la vallée du Limpopo naît le royaume de Mapungubwe. La carte principale commence ici.",
+   "snap": "1000",
+   "blank": false,
+   "ar": [
+    [
+     "trade",
+     [
+      [
+       -4.3,
+       31.3
+      ],
+      [
+       -6.5,
+       24
+      ],
+      [
+       -7.97,
+       15.66
+      ]
+     ]
+    ],
+    [
+     "trade",
+     [
+      [
+       39.5,
+       -9
+      ],
+      [
+       37,
+       -15
+      ],
+      [
+       34.8,
+       -20
+      ]
+     ]
+    ]
+   ],
+   "pins": [
+    [
+     "Le Caire",
+     31.24,
+     30.04
+    ],
+    [
+     "Koumbi Saleh",
+     -7.97,
+     15.66
+    ],
+    [
+     "Kilwa",
+     39.51,
+     -8.96
+    ],
+    [
+     "Njimi",
+     15.3,
+     14.1
+    ],
+    [
+     "Mapungubwe",
+     29.239,
+     -22.192
+    ],
+    [
+     "Aksoum",
+     38.728,
+     14.121
+    ],
+    [
+     "Mogadiscio",
+     45.342,
+     2.039
+    ],
+    [
+     "Sofala",
+     34.717,
+     -20.15
+    ]
+   ],
+   "hl": [
+    "Fatimid Caliphate",
+    "Ghana",
+    "Kanem",
+    "Makkura",
+    "Alwa",
+    "Islamic city-states"
+   ],
+   "src": [
+    "w:Califat fatimide",
+    "w:Empire du Ghana",
+    "w:Mapungubwe",
+    "w:Sultanat de Kilwa",
+    "u3"
+   ],
+   "k": [
+    [
+     "Califat fatimide",
+     "Capitale Le Caire ; mosquée-université al-Azhar (972) ; l'Ifriqiya est laissée aux Zirides.",
+     "Fatimid Caliphate"
+    ],
+    [
+     "Empire du Ghana",
+     "Capitale probable Koumbi Saleh, décrite par al-Bakri en 1068.",
+     "Ghana"
+    ],
+    [
+     "Kanem",
+     "Ses rois sayfawa se convertiront à l'islam vers 1085.",
+     "Kanem"
+    ],
+    [
+     "Makurie et Alodie",
+     "Royaumes chrétiens de Nubie, au sommet de leur prospérité.",
+     "Makkura"
+    ],
+    [
+     "Tekrour",
+     "Royaume de la vallée du Sénégal, bientôt converti à l'islam.",
+     "Takrur"
+    ],
+    [
+     "Cités swahilies",
+     "Mogadiscio, Kilwa, Sofala : l'or du Zimbabwe gagne l'océan Indien.",
+     "Islamic city-states"
+    ],
+    [
+     "Mapungubwe",
+     "Royaume du Limpopo (vers 1075–1220), première société fortement hiérarchisée d'Afrique australe.",
+     "Great Zimbabwe"
+    ],
+    [
+     "Peuples bantous et khoïsan",
+     "La majeure partie du continent est organisée en chefferies et sociétés lignagères que la carte ne délimite pas.",
+     "Bantu peoples"
+    ]
+   ],
+   "ents": [
+    {
+     "raw": "Madagascar",
+     "nom": "Madagascar",
+     "desc": "Île peuplée depuis le milieu du Ier millénaire ; aucun royaume cartographié à cette date.",
+     "ppl": false,
+     "hl": false,
+     "col": "#7e9472",
+     "a": 418137
+    },
+    {
+     "raw": "Great Zimbabwe",
+     "nom": "Mapungubwe et Zimbabwe (débuts)",
+     "desc": "Sociétés du Limpopo et du plateau zimbabwéen, enrichies par l'or et l'ivoire.",
+     "ppl": false,
+     "hl": false,
+     "col": "#5f8064",
+     "a": 197738
+    },
+    {
+     "raw": "Islamic city-states",
+     "nom": "Cités swahilies",
+     "desc": "Ports marchands de la côte orientale, de Mogadiscio à Sofala.",
+     "ppl": false,
+     "hl": true,
+     "col": "#c3a067",
+     "a": 314319
+    },
+    {
+     "raw": "Fatimid Caliphate",
+     "nom": "Califat fatimide",
+     "desc": "Califat chiite installé au Caire depuis 969.",
+     "ppl": false,
+     "hl": true,
+     "col": "#b36a6a",
+     "a": 1478806
+    },
+    {
+     "raw": "Kanem",
+     "nom": "Kanem",
+     "desc": "Royaume du nord-est du lac Tchad.",
+     "ppl": false,
+     "hl": true,
+     "col": "#5f8064",
+     "a": 200210
+    },
+    {
+     "raw": "Makkura",
+     "nom": "Makurie",
+     "desc": "Royaume nubien chrétien, capitale Dongola.",
+     "ppl": false,
+     "hl": true,
+     "col": "#5f8064",
+     "a": 653839
+    },
+    {
+     "raw": "Alwa",
+     "nom": "Alodie",
+     "desc": "Royaume nubien chrétien du sud, capitale Soba, au confluent des deux Nils.",
+     "ppl": false,
+     "hl": true,
+     "col": "#9d6b45",
+     "a": 330748
+    },
+    {
+     "raw": "Takrur",
+     "nom": "Tekrour",
+     "desc": "Royaume de la vallée du Sénégal.",
+     "ppl": false,
+     "hl": false,
+     "col": "#ad7d4c",
+     "a": 61962
+    },
+    {
+     "raw": "Ghana",
+     "nom": "Empire du Ghana",
+     "desc": "Empire soninké du Wagadou, enrichi par le commerce de l'or.",
+     "ppl": false,
+     "hl": true,
+     "col": "#ab8778",
+     "a": 201875
+    },
+    {
+     "raw": "Mali",
+     "nom": "Royaumes du Manden",
+     "desc": "Petits royaumes malinké du haut Niger, futur cœur de l'empire du Mali.",
+     "ppl": false,
+     "hl": false,
+     "col": "#c08d3c",
+     "a": 111745
+    },
+    {
+     "raw": "Caliphate of Córdoba",
+     "nom": "Califat de Cordoue (suzeraineté)",
+     "desc": "Les Omeyyades d'Espagne exercent leur suzeraineté sur le nord du Maroc.",
+     "ppl": false,
+     "hl": false,
+     "col": "#c3a067",
+     "a": 327819
+    },
+    {
+     "raw": "Khoisan",
+     "nom": "Peuples khoïsan",
+     "desc": "Chasseurs-cueilleurs et éleveurs d'Afrique australe et orientale, aux langues à clics.",
+     "ppl": true,
+     "hl": false,
+     "col": "#9d6b45",
+     "a": 2445414
+    },
+    {
+     "raw": "West African cereal farmers",
+     "nom": "Agriculteurs d'Afrique de l'Ouest",
+     "desc": "Cultivateurs de mil, de sorgho et de riz africain, sans État cartographié.",
+     "ppl": true,
+     "hl": false,
+     "col": "#ad7d4c",
+     "a": 4939767
+    },
+    {
+     "raw": "Bantu peoples",
+     "nom": "Peuples bantous",
+     "desc": "Agriculteurs et forgerons de langues bantoues, organisés en chefferies et lignages.",
+     "ppl": true,
+     "hl": false,
+     "col": "#6b889a",
+     "a": 8483611
+    }
+   ]
+  }
+ ],
+ "arrow": {
+  "mig": [
+   "Migration, peuplement",
+   "#2c7a4b",
+   ""
+  ],
+  "conq": [
+   "Conquête",
+   "#6b4aa8",
+   ""
+  ],
+  "relig": [
+   "Diffusion religieuse",
+   "#b8322a",
+   ""
+  ],
+  "trade": [
+   "Routes commerciales",
+   "#a77b12",
+   "5 4"
+  ],
+  "sea": [
+   "Navigation",
+   "#3a6fb7",
+   "2 3"
+  ]
+ },
+ "notes": null,
+ "proj": {
+  "s": 788.7255607823859,
+  "t": [
+   462.16965930087923,
+   507.9492138438089
+  ],
+  "rot": [
+   -17,
+   -3
+  ]
+ }
+}

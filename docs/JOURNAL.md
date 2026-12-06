@@ -599,5 +599,5 @@ Audit par clics réels (`AUDIT_BASE=https://wallideb.github.io/HumanOdyssey/dev/
     rattachées à un événement du globe ;
   - tests : six parcours de captures bureau et téléphone TOUT PASSE sans erreur (Europe 8 min 52 s … Amérique du Sud 14 min 48 s),
     film 70/70, site dev et main TOUT PASSE (accueil et cartes reconstruits : lien du menu vers `monde/index.html`),
-    `docs/site.md5` régénéré, construction déterministe. Non relancés : tests des cartes (`tout.sh`), accueil (`parcours.js`),
-    audit par clics (`ux_tout.sh`).
+    `docs/site.md5` régénéré, construction déterministe, cartes 12/12, accueil 77 lignes. Non relancé : audit par clics
+    (`ux_tout.sh`).

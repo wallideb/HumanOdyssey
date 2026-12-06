@@ -5,7 +5,8 @@ Usage : python3 monde/build.py [europe]
  3. node monde/outils/controle.mjs <carte>   (non-régression par points : 0 écart non expliqué attendu)
  4. node monde/outils/film.mjs <carte>       (plans : bornes de l'horloge, cadrage, parcours de la caméra)
  5. python3 monde/build.py <carte>           → monde/<carte>.html (fragment, comme les autres pages) et monde/build/<carte>-test.html (tests)
-Le moteur (monde/src.html) est dérivé de celui du film « Le monde antique » (antiquite/src.html) : même globe, même rendu, même rythme."""
+monde/src.html est le moteur unique des films : le film antique (antiquite/build.py) et chaque résumé de continent n'en sont que des
+couches de données (données + textes d'écran textes.html, blocs <!--T:nom-->), assemblées par la même fonction textes()."""
 import json, os, re, sys, glob, shutil
 ICI = os.path.dirname(os.path.abspath(__file__)); RAC = os.path.dirname(ICI); R = RAC + '/refonte/'
 carte = sys.argv[1] if len(sys.argv) > 1 else 'europe'

@@ -571,3 +571,14 @@ Audit par clics réels (`AUDIT_BASE=https://wallideb.github.io/HumanOdyssey/dev/
   partagés : page de la vue monde 805 → 309 Ko. Une ligne de démarrage avait un commentaire qui avalait `setSpeed(1); setPlayUI();`
   (corrigé). Tests : site dev et main TOUT PASSE, film 70/70, accueil 77 lignes, vue monde bureau 8 min 51 s et téléphone
   7 min 3 s sans erreur, planches relues ; audit par clics du film antique : signalements habituels.
+- **Moteur unique des films (6 décembre 2026, demande de l'utilisateur : « chaque exploration comme couche de données », priorité
+  absolue)** : `antiquite/src.html` supprimé, `monde/src.html` seul moteur ; le film antique et le résumé d'Europe n'apportent que
+  leurs données et leurs textes d'écran (`textes.html`, blocs `<!--T:nom-->` remplacés par `textes()` dans les deux `build.py`).
+  Oracle de non-régression `monde/outils/oracle.js` (plans calculés, captures à instants fixes) : film antique, même durée
+  (819,4 s), années identiques sauf corrections ; captures avant/après à moins de 0,7 % de pixels différents. Corrigés au passage :
+  film antique, sous-titres coupés « vers le VIe siècle av. » / « -C. » et années 326 et 220 sautées ; vue monde, années de la
+  scène Auguste → Théodose (l'an 0 franchi : signe lu dans « av. J.-C. »), horloge tenue sur l'année citée sans masquer la
+  suivante (533, 554), étiquettes sous le sous-titre ou le titre à l'arrêt (redessin après mesure), « av. J.-C. » rejeté seul à
+  la ligne (règle ajoutée à `atlasInsecables` du kit et au sous-titre). Tests : cartes 12/12, film 70/70, accueil 77 lignes,
+  site dev et main TOUT PASSE, vue monde bureau 8 min 51 s et téléphone 7 min 3 s sans erreur, planches relues ; audit par clics
+  du film antique : 24 et 17 signalements, les mêmes que la version en ligne de `dev` avant l'unification.

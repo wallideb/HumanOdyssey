@@ -41,8 +41,9 @@ Pages annexes : `credits.html` et `mentions-legales.html` (source `pages/`).
 | `moteur/` | **Moteur unique des six cartes** : `build.py`, `gabarit.html`, `cartes/<carte>.json` (configuration), `css/`, `js/` |
 | `asie/`, `src/` (= Afrique), `europe/`, `amnord/`, `amsud/`, `oceanie/` | Données d'une carte : fichiers `d*.js` (dans `data/` pour Europe, Amériques, Océanie), `out/` (géométrie, drapeaux, projection), `x_major.js` (événements majeurs = mode Essentiel), `x_images.js` (images Commons), scripts de géométrie `*.mjs` |
 | `tours_<carte>.json` | Visites guidées |
-| `accueil/`, `antiquite/` | Accueil et film : sources, `build.py`, tests |
-| `monde/` | Vue monde : `src.html` (moteur dérivé du film antique), `build.py`, `donnees/<carte>/` (`brut.json` scènes relues, `topo.json` tracés en lon/lat, `film.json` plans), `outils/` (extraction, contrôle par points, plans, captures ; chaîne décrite en tête de `build.py`) |
+| `accueil/` | Accueil : sources, `build.py`, tests |
+| `antiquite/` | Film antique = **couche de données** du moteur unique des films : `film_data.py` (données), `textes.html` (textes d'écran), `build.py`, tests |
+| `monde/` | Vue monde : `src.html` (**moteur unique des films** : film antique et résumés de continent, chacun une couche de données + `textes.html`), `build.py`, `donnees/<carte>/` (`brut.json` scènes relues, `topo.json` tracés en lon/lat, `film.json` plans), `outils/` (extraction, contrôle par points, plans, captures ; chaîne décrite en tête de `build.py`) |
 | `refonte/ui/` | Kit d'interface commun (menu de l'atlas, icônes, styles) |
 | `refonte/globe/` | Texture et module de la Terre (accueil, film) |
 | `refonte/tests/`, `tools/` | Tests et outils (voir plus bas) ; `tools/ponctuels/` : scripts de mise au point anciens, non adaptés au dépôt |
@@ -79,6 +80,7 @@ node tools/test_signal.js                      # drapeau de signalement (carton 
 (cd antiquite && node tools/test_film.js)      # film : 70 contrôles
 node monde/outils/captures.js europe tous      # vue monde : parcours complet bureau + téléphone (≈ 16 min), « TOUT PASSE »
 python3 tools/planche.py monde/build/captures tel 4 390   # planches de la vue monde (bureau : « bureau 2 900 »)
+node monde/outils/oracle.js <page-test.html> <sortie.json> [captures]   # moteur des films : plans calculés ; --comparer a.json b.json avant/après
 bash tools/ux_tout.sh                          # audit par clics réels, 8 pages × bureau/téléphone, ≈ 40 min, 16 lignes « FIN »
 node tools/ux_bilan.js refonte/audit           # bilan de l'audit
 python3 tools/planche.py refonte/audit <page>-<bureau|tel> 2 1000   # planches de captures à relire à l'œil

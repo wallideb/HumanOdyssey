@@ -7,7 +7,7 @@ et films ne différant que par leurs données, avec les mêmes outils, les même
 ## Image par image
 1. **Ne rien recréer à chaque image** : pas de `d3.geoInterpolate`, `d3.geoPath`, `Path2D`, dégradé, tableau filtré ou chaîne HTML
    reconstruits si leurs entrées n'ont pas changé. Mémoriser par plan, par vue ou par clé (exemples : `gi()` et `stateAt()` dans
-   `antiquite/src.html`).
+   `monde/src.html`).
 2. **Ne jamais relire une taille juste après l'avoir écrite** (`offsetHeight`, `getBoundingClientRect` après une écriture du DOM) :
    c'est une mise en page forcée. Suivre les tailles avec `ResizeObserver`, ou les mesurer une fois quand le contenu change.
 3. **N'écrire dans le DOM que ce qui a changé** (comparer avec la dernière valeur écrite, comme `tracer()` de l'accueil).
@@ -23,8 +23,12 @@ et films ne différant que par leurs données, avec les mêmes outils, les même
 7. **Téléphone** : `atlasTel()` / `ATLAS_TEL` du kit (`refonte/ui/atlas-menu.js`), jamais un seuil propre à la page.
 8. Plein écran (`atlasPleinEcran`), vitesses (`ATLAS_VITESSES`), mémorisation du son (clé `son` d'`atlasProgress`), préchargement
    (`atlasPrefetch`) : fonctions du kit. Une nouvelle fonction commune va dans le kit, pas dans une page.
-9. Restent à unifier dans le noyau commun (deux versions aujourd'hui, comportements différents) : musique, gestes (glisser, pincer,
-   molette), placement des étiquettes, compteur de population.
+9. **Une exploration = une couche de données** : les films (film antique, résumés de continent) partagent un seul moteur,
+   `monde/src.html` (fait le 6 décembre 2026) ; une couche apporte ses données et ses textes d'écran (`textes.html`), jamais de code.
+   Une différence de comportement entre couches ne se justifie que par la forme des données (`RESUME`). Toute modification du moteur
+   se vérifie avec `monde/outils/oracle.js` (plans avant/après) sur toutes les couches.
+   Restent à unifier avec l'accueil (deux versions) : musique, gestes (glisser, pincer, molette), placement des étiquettes,
+   compteur de population.
 
 ## Vérifier
 10. Les pages d'essai intègrent les vraies polices (`@fontsource`) : sans elles, les tests ne voient pas les chevauchements réels.

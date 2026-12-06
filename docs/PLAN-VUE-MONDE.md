@@ -269,7 +269,16 @@ Chaque étape est commitée, testée et vérifiée sur les planches de captures,
   changent, plus à chaque image (`docs/REGLES-MOTEUR.md`, règle 2). Menu : celui des films (kit `atlasMenu`), décision 3.
   Décision 2 (films modèles « construits sur les événements du mode Essentiel ») : `x_major.js` ne contient aucun événement
   avant l'an 1000 (les six fichiers commencent en 1000) ; le film « avant l'an 1000 » reste donc fait des scènes d'introduction,
-  celles que les cartes affichent en mode Essentiel (« le récit seul », `moteur/js/intro_engine.js`). À confirmer par l'utilisateur.
+  celles que les cartes affichent en mode Essentiel (« le récit seul », `moteur/js/intro_engine.js`). **Confirmé par l'utilisateur
+  (6 décembre 2026)** : ce sont les anciennes « introductions-résumés » de chaque continent.
+- **Moteur unique des films (6 décembre 2026, demande de l'utilisateur : « chaque exploration comme couche de données, comme un jeu
+  vidéo », priorité absolue)** : `antiquite/src.html` est supprimé ; `monde/src.html` est le seul moteur. Le film antique et le résumé
+  d'Europe n'en sont que des couches : données (`film_data.py` / `donnees/<carte>/`) et textes d'écran (`textes.html`). Le moteur lit
+  la forme des données (`RESUME` : scènes ou actes) ; il n'y a plus de code propre à un film. Contrôle : `monde/outils/oracle.js`
+  (plans calculés et captures avant/après). La mise en scène commune a corrigé dans le film antique publié deux sous-titres coupés
+  (« av. » / « -C. » isolés) et deux années sautées (326, 220) ; dans la vue monde, les années citées d'une scène qui franchit l'an 0
+  (Auguste → Théodose) et l'évitement des étiquettes à l'arrêt. **Étape suivante** : une seule page dont les couches se chargent à la
+  demande (passer du film antique à l'Europe sans changer de page) ; l'accueil et les cartes restent hors du moteur pour l'instant.
 
 ---
 

@@ -16,7 +16,9 @@
   avec une voix française, narration générée hors ligne puis branchée dans le film ; à défaut, synthèse vocale du navigateur.
   Demander l'accord de l'utilisateur avant tout téléchargement.
 
-## 1 bis. Vue monde (`docs/PLAN-VUE-MONDE.md`, état au 5 décembre 2026)
+## 1 bis. Vue monde (`docs/PLAN-VUE-MONDE.md`, état au 6 décembre 2026)
+- Moteur unique des films fait (`monde/src.html`, couches de données). Suite : une seule page, couches chargées à la demande ;
+  puis les autres continents (données « avant l'an 1000 » de chaque carte) ; plus tard l'accueil et l'exploration libre.
 - Premier jalon (Europe, résumé avant l'an 1000) sur `dev` : à voir par l'utilisateur ; `main` n'est pas touché (`publication.json`).
 - Mesurer la fluidité sur un vrai ordinateur et un vrai téléphone (objectif 60 / 30 images/s) ; Safari non testé.
 - Prototyper le moteur B (MapLibre) sur la scène prévue (Méditerranée 1000 → 1500) avant l'exploration libre (étape 4).

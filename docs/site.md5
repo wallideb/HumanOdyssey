@@ -36,10 +36,10 @@ a8d2cf5f860f380d64230b27bdd53a90  ./assets/terre_8192.jpg
 77f2b8b839e71cac96a6f66d3be0664d  ./cartes/amerique-du-nord.html
 a936fabee6e92627b2f35338602c052d  ./cartes/amerique-du-sud.html
 61e53737b997116ee14da98c0557b48a  ./cartes/asie.html
-3125f3ed1bfe2ed1d3a3e38079b51304  ./cartes/europe.html
+5424e7121aa09897ee1eee5a93c0d5ab  ./cartes/europe.html
 9389d2e749eb55f73b04d7e90c1fd693  ./cartes/oceanie.html
 40a1ae6ac4c58043db0792f669f083d9  ./credits.html
-ab51245d52b0d0064213087181d782fb  ./films/antiquite.html
+f30e7340ab46786ab9e5f5270dfa3457  ./films/antiquite.html
 032f64cd38a6bf66b0180947e9c8f917  ./index.html
 77e0dca78a6bd250ec335ed97b5f9397  ./mentions-legales.html
 4f425bc4d1b949c9142429b255d646dd  ./monde/couches/afrique.js
@@ -47,5 +47,12 @@ ab51245d52b0d0064213087181d782fb  ./films/antiquite.html
 094de11ec4520b3f811fb5534f81d2f2  ./monde/couches/amsud.js
 d65b1ce72a25ef1572cfbaec1da9c4d5  ./monde/couches/asie.js
 a49d92b48d588bbcf14dd0cf94db4bb0  ./monde/couches/europe.js
+f4371ec180dd2af6c721e83ed0be1588  ./monde/couches/evenements.js
+cb9fdeab7e6ef1d65330ef1274c03179  ./monde/couches/explo_afrique.js
+981df1ad9fe8c242e4cd0c3b1fdfe5de  ./monde/couches/explo_amnord.js
+c17c560fdd57af3b41b7f7eaf5507b16  ./monde/couches/explo_amsud.js
+ae426ce279cf3eda1458ce0b4ec9b1b6  ./monde/couches/explo_asie.js
+f5f5ad6797e3c48802d3c6358960b755  ./monde/couches/explo_europe.js
+49c0cb32ba9ecc425f031586ed86461c  ./monde/couches/explo_oceanie.js
 d889d922948a96582ccd1687192392b0  ./monde/couches/oceanie.js
-9fe160945b73caf9094935c4f5d25540  ./monde/index.html
+b910d7c9be4373dc0e7d380eee2731c5  ./monde/index.html

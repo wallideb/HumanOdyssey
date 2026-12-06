@@ -5,6 +5,10 @@ Données d'une couche (une fois par carte, ou après une correction de ses scèn
  2. npx mapshaper -i monde/donnees/<carte>/geo_ll.json -o format=topojson quantization=30000 monde/donnees/<carte>/topo.json
  3. node monde/outils/controle.mjs <carte>   (non-régression par points : 0 écart non expliqué attendu)
  4. node monde/outils/film.mjs <carte>       (plans : bornes de l'horloge, cadrage, parcours de la caméra)
+Exploration libre (tous les instantanés, après l'an 1000), une fois les six cartes extraites (étape 1 écrit aussi tout_ll.json, etats.json) :
+ 5. npx mapshaper -i monde/donnees/<carte>/tout_ll.json -o format=topojson quantization=30000 monde/donnees/<carte>/topo_tout.json
+    puis node monde/outils/controle.mjs <carte> 6 tout   (contrôle par points de tous les instantanés : 0 écart non expliqué attendu)
+ 6. node monde/outils/coeurs.mjs   (partage du globe entre cartes, couleurs communes → monde/donnees/<carte>/exploration.json)
 Puis python3 monde/build.py → monde/monde.html (fragment, comme les autres pages) et monde/build/monde-test.html (tests).
 monde/src.html est le moteur unique des films : le film antique (antiquite/build.py) et chaque résumé de continent n'en sont que des
 couches de données ; les textes d'écran communs (monde/textes.html) portent des marques {{le}}, {{de}}… remplies par la couche."""
@@ -27,10 +31,19 @@ for c in DE:
     js = 'demarrer(' + json.dumps({'film': f, 'topo': json.load(open(ICI + '/donnees/%s/topo.json' % c, encoding='utf-8'))}, ensure_ascii=False, separators=(',', ':')) + ');'
     open(ICI + '/couches/%s.js' % c, 'w', encoding='utf-8').write(js); poids.append('%s %d Ko' % (c, len(js) // 1024))
     URL[c] = 'couches/%s.js?v=%s' % (c, hashlib.md5(js.encode()).hexdigest()[:8])
-# le continent est lu dans l'adresse (#continent=asie) ; changer de continent recharge la page (shortcut : l'exploration libre chargera
-# les couches sans recharger)
-charger = ('(function(){ const U=%s, c=(/(?:^|[#&])continent=(\\w+)/.exec(location.hash)||[])[1], s=document.createElement("script");'
-           ' s.src=U[c]||U.europe; s.onerror=()=>console.error("couche introuvable",s.src); document.head.append(s); })();') % json.dumps(URL)
+# exploration libre (après l'an 1000) : tracés de chaque carte découpés à son cœur (monde/outils/coeurs.mjs) et événements du globe
+# (monde/outils/fusion.mjs), chargés à l'entrée dans l'exploration : couches/explo_<carte>.js, couches/evenements.js
+X = {}
+def couche(n, js):
+    open(ICI + '/couches/%s.js' % n, 'w', encoding='utf-8').write(js); poids.append('%s %d Ko' % (n, len(js) // 1024))
+    return 'couches/%s.js?v=%s' % (n, hashlib.md5(js.encode()).hexdigest()[:8])
+for c in DE:
+    X[c] = couche('explo_' + c, 'explorer("%s",%s);' % (c, rd(ICI + '/donnees/%s/exploration.json' % c)))
+EV = [[e['y'], e['ll'], [[v['carte'], v['t'], v['x'], v.get('fin') or 0, 1 if v.get('major') else 0] for v in e['versions']]] for e in json.load(open(ICI + '/donnees/monde/evenements.json', encoding='utf-8'))]
+X['ev'] = couche('evenements', 'explorerEv(' + json.dumps(EV, ensure_ascii=False, separators=(',', ':')) + ');')
+# le continent est lu dans l'adresse (#continent=asie) ; changer de continent recharge la page
+charger = ('(function(){ const U=%s, c=(/(?:^|[#&])continent=(\\w+)/.exec(location.hash)||[])[1], s=document.createElement("script"); window.ATLAS_EXPLO=%s;'
+           ' s.src=U[c]||U.europe; s.onerror=()=>console.error("couche introuvable",s.src); document.head.append(s); })();') % (json.dumps(URL), json.dumps(X))
 for k, v in [('/*AKCSS*/', rd(R + 'ui/atlas-kit.css')), ('/*AKICONS*/', rd(R + 'ui/atlas-icons.js')), ('/*AKMENU*/', rd(R + 'ui/atlas-menu.js')),
              ('/*TERRE*/', rd(R + 'globe/terre.js')), ('/*TERRE2048*/', rd(R + 'globe/terre_2048.js')),
              ('/*DEMARRER*/', charger), ('/*TOPO*/', 'COUCHE.topo'), ('/*POPULATION*/', ''), ('/*IMAGES*/', '{}'), ('/*LIEUX*/', '{}'), ('/*META*/', 'null'), ('/*ANC*/', '[]'), ('/*FILM*/', 'COUCHE.film')]:

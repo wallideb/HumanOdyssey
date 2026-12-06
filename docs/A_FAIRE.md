@@ -19,14 +19,20 @@
 ## 1 bis. Vue monde (`docs/PLAN-VUE-MONDE.md`, état au 6 décembre 2026)
 - Moteur unique des films fait (`monde/src.html`, couches de données) ; les six résumés « avant l'an 1000 » sont dans une seule page
   (`monde/index.html#continent=<carte>`) : à voir par l'utilisateur ; `main` n'est pas touché (`publication.json`).
-  Changer de continent recharge encore la page (raccourci) : couches chargées à la demande avec l'exploration libre.
+  Changer de continent recharge encore la page (une couche par continent, chargée à la demande).
+- Exploration libre (`#continent=<carte>&libre[&annee=AAAA]`, bouton de l'écran de fin) : globe et frise des années 1000 → 2026,
+  États des six cartes (couleurs communes, territoires dominés hachurés), événements, fiches renvoyant à la carte. À faire :
+  parité avec les cartes (fiches complètes, drapeaux, modes Essentiel/Complet, recherche) ; noms encore différents d'une carte
+  à l'autre le long des lignes de partage (table `ALIAS` de `monde/outils/coeurs.mjs`, relevé par paires voisines) ; libellés de
+  territoires encore en anglais dans les cartes (ex. Europe, à relever) ; poids : 890 Ko gzip chargés à l'entrée (six cartes et
+  événements), à mesurer sur un vrai téléphone.
 - Données après l'an 1000 sur le globe et le temps (`monde/donnees/monde/`) : à chaque continent modifié, relancer
   `evenements.js` et `fusion.mjs`, relire `liens.md` et compléter `liens.json`. Restent 75 étapes de visites sans événement
   rattaché (lieu et date gardés) et les rapprochements « suite » à étendre pour des visites d'un continent à l'autre.
 - Menu des visites guidées sur l'accueil (demande de l'utilisateur, 6 décembre 2026), à partir de `visites.json` : à faire avec
   l'exploration libre (les étapes s'y ouvrent sur le globe).
 - Mesurer la fluidité sur un vrai ordinateur et un vrai téléphone (objectif 60 / 30 images/s) ; Safari non testé.
-- Prototyper le moteur B (MapLibre) sur la scène prévue (Méditerranée 1000 → 1500) avant l'exploration libre (étape 4).
+- Moteur B (MapLibre) abandonné (évaluation du 6 décembre 2026) : le moteur des films suffit pour l'exploration libre.
 - La vue monde n'est pas dans le menu de l'atlas (seule entrée : la fin du film antique) : à décider avec l'utilisateur.
 
 ## 2. Contenus

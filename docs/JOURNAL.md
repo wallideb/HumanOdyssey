@@ -601,3 +601,23 @@ Audit par clics réels (`AUDIT_BASE=https://wallideb.github.io/HumanOdyssey/dev/
     film 70/70, site dev et main TOUT PASSE (accueil et cartes reconstruits : lien du menu vers `monde/index.html`),
     `docs/site.md5` régénéré, construction déterministe, cartes 12/12, accueil 77 lignes. Non relancé : audit par clics
     (`ux_tout.sh`).
+- **Exploration libre, étapes 1 à 3 (6 décembre 2026, demande de l'utilisateur : « évalue comment faire pour l'exploration libre…
+  le moteur de globe actuel suffit-il ? » puis « commence tout »)** :
+  - évaluation : le moteur des films suffit (globe WebGL + calque d3 ; 1,5 ms de projection par image pour le plus gros instantané
+    d'Europe) ; moteur B (MapLibre) abandonné ;
+  - couches chargées à la demande : moteur enveloppé dans `demarrer(COUCHE)`, une couche par continent (`couches/<carte>.js?v=`),
+    page de la vue monde 628 Ko ; film antique inchangé (oracle) ;
+  - tous les instantanés des six cartes extraits en lon/lat avec les états année par année, contrôle par points de tous les
+    instantanés : 0 écart non expliqué sur les six cartes (2,4 millions de points) ; `coeurs.mjs` partage le globe (une carte par
+    point, limites en mer ou sur les limites usuelles des continents), découpe instantané par instantané (découper tout ensemble
+    ajoutait les croisements d'un instantané à l'autre : ×2,4 points), couleurs communes par nom affiché, table d'équivalences
+    relevée par paires de voisins le long des lignes de partage (dont Russie → URSS de 1922 à 1991) ; carte d'Europe : quatre
+    libellés restés en anglais traduits ; frontières par maillage abandonnées (les tracés voisins d'une carte ne partagent pas
+    leurs sommets) : contours par État, comme dans le film ;
+  - mode libre dans le moteur : frise des années, glisser, molette, pincement, lecture (8 ans par seconde), États des six cartes,
+    territoires dominés hachurés à la couleur de la puissance, événements de l'année et des six d'avant, fiche (État ou
+    événement) avec lien vers la carte à l'année ; entrée par l'écran de fin des résumés (retour à la même année) ou par l'adresse ;
+  - tests : oracle identique pour le film antique et les six résumés, film 70/70, site dev et main TOUT PASSE, mode libre bureau et
+    téléphone sans erreur (captures relues), `docs/site.md5` régénéré. Non relancés : audit par clics (`ux_tout.sh`), parcours
+    complets de captures des six résumés (moteur des films inchangé selon l'oracle).
+

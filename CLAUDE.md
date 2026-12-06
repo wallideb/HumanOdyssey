@@ -12,7 +12,10 @@ Site statique, en français, publié sur GitHub Pages :
 - **film** « Le monde antique, de l'écriture à 476 » (`antiquite/`) → `site/films/antiquite.html` ;
 - **vue monde** (essai, `docs/PLAN-VUE-MONDE.md`) : résumés « avant l'an 1000 » des six continents sur le globe, une page (`monde/`,
   continent choisi par `#continent=<carte>`) → `site/monde/index.html`, ouverte depuis la fin du film antique quand elle est publiée ;
-  données après l'an 1000 réunies sur le globe et le temps dans `monde/donnees/monde/` (événements, liens entre continents, visites).
+  données après l'an 1000 réunies sur le globe et le temps dans `monde/donnees/monde/` (événements, liens entre continents, visites) ;
+  **exploration libre** 1000 → 2026 dans la même page (`#continent=<carte>&libre[&annee=AAAA]`, bouton de l'écran de fin) : tous les
+  instantanés des six cartes en lon/lat, chaque point du globe à une seule carte (`monde/outils/coeurs.mjs` → `exploration.json`),
+  chargés à l'entrée (`couches/explo_<carte>.js`, `couches/evenements.js`).
 Chaque page est un fichier HTML autonome (données et code intégrés). Dans `site/`, polices et bibliothèques sont copiées dans
 `assets/` par `tools/build_site.py`, qui en sort aussi le code et la texture communs (kit, `terre.js`, `terre_2048.jpg`, avec `?v=`
 empreinte) pour le cache d'une page à l'autre ; seule ressource externe : les images des événements servies par Wikimedia Commons.
@@ -63,6 +66,7 @@ python3 moteur/build.py toutes --silencieux   # six cartes → <dossier>/<carte>
 (cd antiquite && python3 film_data.py && python3 build.py)   # film
 python3 monde/build.py                        # vue monde, six continents → monde/monde.html (+ monde/build/monde-test.html)
 node monde/outils/fusion.mjs                  # données après 1000 : événements des six cartes sur le globe (après evenements.js <carte>)
+node monde/outils/coeurs.mjs                  # exploration libre : tracés des six cartes découpés au cœur de chacune (chaîne : monde/build.py)
 python3 tools/build_site.py                   # site/ + site.zip ; s'arrête en erreur s'il reste une URL d'artefact ou une ressource externe
 ATLAS_CIBLE=main python3 tools/build_site.py # version publiée sur main : pages de publication.json seulement
 ```

@@ -527,3 +527,19 @@ Audit par clics réels (`AUDIT_BASE=https://wallideb.github.io/HumanOdyssey/dev/
   - préchargement des pages publiées (`atlasPrefetch`, kit) : au survol ou au toucher d'un lien, au choix des explorations (film
     antique), à l'écran de fin du film (accueil). Vérifié dans Chromium avec les en-têtes de cache de GitHub Pages : la
     navigation est servie depuis le cache (0 octet transféré). Non vérifié sous Safari.
+- **Optimisation du socle et des films (6 décembre 2026, plan validé par l'utilisateur, volets 1 et 2)** :
+  - dépôt : `refonte/audit.old` retiré de l'index (git passe de 421 à 365 Mo) ; outils et tests morts supprimés ;
+  - `tools/build_site.py` : cible inconnue refusée, échec si une ressource externe reste ; kit, `terre.js` et texture 2048 sortis
+    dans `site/assets/` (`?v=` empreinte) : accueil 412 → 71 Ko compressés, film 635 → 302 Ko ; l'action de publication lance
+    `test_site`, le parcours de l'accueil et le test du film ;
+  - kit : une seule règle téléphone (`atlasTel`, 899 px ou petit écran tactile couché) pour l'accueil et le film, plein écran
+    (`atlasPleinEcran`), vitesses (`ATLAS_VITESSES`), clé `son` commune ; les cartes gardent 820 px jusqu'au nettoyage de leur CSS ;
+  - film et accueil, image par image : interpolations, état, tracés et `Path2D` mémorisés, plus de lecture de taille après écriture
+    (`ResizeObserver`), SVG réécrit seulement s'il change, rotation automatique à 30 images/s ; code mort retiré (plongée, bouton
+    « Passer », carton secondaire du film) ;
+  - cartes : drapeaux identiques intégrés une fois (Amérique du Nord −82 Ko), convertis en `blob:` au démarrage ; fond de carte
+    redessiné seulement s'il ne couvre plus la vue ; notes d'introduction affichées sur les cinq cartes (seule l'Asie les montrait) ;
+  - pages d'essai avec les vraies polices : trois défauts révélés et corrigés (horloge de l'accueil sous le menu à 1280×720, barre
+    d'outils du film qui débordait à 390 px, toast « En pause » de l'accueil sur le compteur de population au téléphone) ;
+  - règles de conception écrites dans `docs/REGLES-MOTEUR.md`. Restent à unifier dans le noyau commun : musique, gestes,
+    étiquettes, compteur de population.

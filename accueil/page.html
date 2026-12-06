@@ -187,7 +187,7 @@ html,body{margin:0;height:100%;background:#05070d;overflow:hidden}
  .lbl{font-size:15px} .dlb{font-size:14px}
  .ac-carton.is-court .ak-card__text{font-size:16px;line-height:1.45}
  /* le message d'aide ne recouvre pas le carton : il se place sous l'horloge */
- .ak-toast{bottom:auto;top:148px;padding:6px 12px 6px 10px;font-size:13.5px;white-space:nowrap}
+ .ak-toast{bottom:auto;top:var(--pop-bas,148px);padding:6px 12px 6px 10px;font-size:13.5px;white-space:nowrap}
  .ac-voile--o{background:linear-gradient(180deg,rgba(5,7,13,.92) 0%,rgba(5,7,13,.7) 46%,rgba(5,7,13,.25) 74%,rgba(5,7,13,.5) 100%)}
  .ac-voile--e{background:linear-gradient(180deg,rgba(5,7,13,.2) 0,rgba(5,7,13,.5) 30%)}
  .ac-ouverture{left:20px;right:20px;top:74px;transform:none;width:auto;gap:15px}
@@ -577,8 +577,9 @@ function majPop(st){ const p=POP_ETAPES[st.t]; popEl.hidden=!p; if(!p) return; $
  popEl.title=t?(p.an!=null||p.de!=null?"Moyenne de trois estimations publiées (PRB, HYDE, McEvedy et Jones)":"Estimation publiée")+(p.n?" — "+p.n:""):"";
  placerPop(); }
 $("#popPlus").onclick=e=>{ e.stopPropagation(); const o=!popEl.classList.contains("is-ouvert"); popEl.classList.toggle("is-ouvert",o); $("#popPlus").setAttribute("aria-expanded",o); placerPop(); };
-function placerPop(){ if(!atlasTel()){ popEl.style.removeProperty("--pop-top"); return; }
- const h=document.querySelector(".ac-horloge").getBoundingClientRect(), r=scene.getBoundingClientRect(); popEl.style.setProperty("--pop-top",Math.round(h.bottom-r.top+4)+"px"); }
+function placerPop(){ const D=document.documentElement.style; if(!atlasTel()){ popEl.style.removeProperty("--pop-top"); D.removeProperty("--pop-bas"); return; }
+ const h=document.querySelector(".ac-horloge").getBoundingClientRect(), r=scene.getBoundingClientRect(), t=Math.round(h.bottom-r.top+4); popEl.style.setProperty("--pop-top",t+"px");
+ D.setProperty("--pop-bas",(t+(popEl.offsetHeight||30)+8)+"px"); }   // la notification se pose sous le compteur (horloge sur deux lignes)
 addEventListener("resize",()=>{ if(cur>=0) placerPop(); });
 /* le titre de l'horloge change de hauteur (une ou deux lignes) après le placement : la pastille suit (téléphone couché, 5 décembre) */
 try{ new ResizeObserver(()=>{ if(cur>=0) placerPop(); }).observe(document.querySelector(".ac-horloge")); }catch(e){}

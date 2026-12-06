@@ -653,3 +653,7 @@ Audit par clics réels (`AUDIT_BASE=https://wallideb.github.io/HumanOdyssey/dev/
     oracle identique (film antique et six résumés), clics réels des entrées et du menu circulaire (bureau, téléphone), captures
     relues ; `docs/site.md5` régénéré.
   - noté pour plus tard (utilisateur) : frontières des résumés moins précises que celles des cartes (lignes droites).
+- Audit par clics complet (16 « FIN », signalements habituels) ; ré-audit accueil et film (`refonte/audit2`) revenu au niveau de référence.
+  Textes corrigés après lecture des planches : écran de question « centré sur … », menu « Continents · sur le globe », intitulé et
+  chapeau de l'accueil décrivant le globe ; scénario d'audit « vers-carte » aligné sur l'arrivée au globe. Cartes 12/12, accueil 77,
+  film 70/70, site main et dev « TOUT PASSE ».

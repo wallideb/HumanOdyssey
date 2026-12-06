@@ -771,7 +771,8 @@ function carteHTML(c,film){ return '<a class="ac-carte'+(film?" ac-carte--film":
  +'<span class="ac-carte__img">'+atlasShape(c.k,film?84:72)+'<canvas width="448" height="280" data-vue="'+c.vue.join(",")+'" aria-hidden="true"></canvas><span class="ac-carte__etat" hidden></span></span>'
  +'<span class="ac-carte__corps"><span class="ac-carte__per">'+(film?esc(c.per):atlasPubliee("monde")?"Avant l'an 1000 → aujourd'hui":"An 1000 → aujourd'hui")+'</span><span class="ac-carte__nom">'+esc(film?c.n:nomDe(c.k))+'</span><span class="ac-carte__txt">'+esc(c.x)+'</span><span class="ac-carte__go"></span></span></a>'; }
 $("#exFilm").innerHTML=carteHTML(FILM_ANTIQUE,true);
-if(atlasPubliee("monde")) $(".ac-modes").hidden=true;   // le globe n'a pas encore les modes Essentiel / Complet des cartes
+if(atlasPubliee("monde")){ $(".ac-modes").hidden=true; $("#exCartesLbl").textContent="six continents, sur le globe";
+ $("#exLead").textContent="Chaque continent s'explore sur le globe : un résumé avant l'an 1000, puis royaumes, empires, échanges et conflits jusqu'au monde actuel. Un film à part raconte l'Antiquité."; }   // le globe n'a pas encore les modes Essentiel / Complet des cartes
 $("#exCartes").innerHTML=CARTES.map(c=>carteHTML(c,false)).join("");
 const VISITES=/*VISITES*/;   // [id, carte, titre, étapes] (monde/donnees/monde/visites.json)
 /* visites thématiques (6 décembre 2026, demande de l'utilisateur) : au survol d'un continent du globe, une pastille « Visites thématiques » ;

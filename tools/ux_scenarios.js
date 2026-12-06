@@ -113,7 +113,7 @@ exports.accueil=async({p,etape,clic,existe,sl,tel})=>{
  await etape('explorer',[async()=>{await rappel('#bFin');if(await existe('#bFin'))return clic('#bFin');return 'pas de bouton « Passer le film » dans le lecteur'},()=>sl(3000)]);
  await etape('explorer-bas',[async()=>{await p.evaluate(()=>{window.scrollTo(0,document.documentElement.scrollHeight);for(const e of document.querySelectorAll('*'))if(e.scrollHeight>e.clientHeight+40&&/(auto|scroll)/.test(getComputedStyle(e).overflowY))e.scrollTop=e.scrollHeight})}]);
  await etape('menu-atlas','.ak-brand');
- await etape('vers-carte',['.ak-menu [data-atlas="afrique"]',()=>sl(3500)],()=>!p.url().includes('cartes/afrique')&&'le menu n\'ouvre pas la carte d\'Afrique');
+ await etape('vers-carte',['.ak-menu [data-atlas="afrique"]',()=>sl(3500)],()=>!p.url().includes('monde/index.html#continent=afrique')&&'le menu n\'ouvre pas le globe sur l\'Afrique');   // continents → globe (règle du kit)
  await etape('retour-accueil',[async()=>{await p.goBack();await sl(3500)}],()=>!/index\.html|\/$/.test(p.url().split('#')[0])&&'le retour ne ramène pas à l\'accueil');
 };
 exports.film=async({p,etape,clic,existe,sl,tel})=>{
@@ -134,5 +134,5 @@ exports.film=async({p,etape,clic,existe,sl,tel})=>{
  await etape('vitesse',[()=>rappel('#speed'),'#speed']);
  await etape('fin',[async()=>{await p.evaluate(()=>{const r=document.querySelector('#range');r.value=r.max;r.dispatchEvent(new Event('input',{bubbles:true}));r.dispatchEvent(new Event('change',{bubbles:true}))});await sl(1500);if((await p.evaluate(()=>document.querySelector('#play').getAttribute('aria-label')))==='Lecture')await clic('#play')},()=>sl(9000)]);
  await etape('menu-atlas','.ak-brand');
- await etape('vers-carte',['.ak-menu [data-atlas="asie"]',()=>sl(3500)],()=>!p.url().includes('cartes/asie')&&'le menu n\'ouvre pas la carte d\'Asie');
+ await etape('vers-carte',['.ak-menu [data-atlas="asie"]',()=>sl(3500)],()=>!p.url().includes('monde/index.html#continent=asie')&&'le menu n\'ouvre pas le globe sur l\'Asie');   // continents → globe (règle du kit)
 };

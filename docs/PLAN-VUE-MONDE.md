@@ -263,6 +263,13 @@ Chaque étape est commitée, testée et vérifiée sur les planches de captures,
   lieux cités en surbrillance, brouillard avec portée réglable (500 à 4 000 km, 1 800 par défaut sur ordinateur, 1 200 sur
   téléphone, gardée dans le navigateur). Les autres continents mènent à leur carte actuelle (an 1000).
   Parcours contrôlé par `monde/outils/captures.js` (bureau et téléphone, planches relues).
+- **6 décembre 2026** : la vue monde suit les volets 1 et 2 de l'optimisation (fusion à trois de `monde/src.html` avec le film
+  antique optimisé) : règle téléphone du kit (`atlasTel`), plein écran du kit, clé `son` commune, état et tracés mémorisés, kit,
+  `terre.js` et texture 2048 en fichiers partagés (page : 805 → 309 Ko). Boîtes du bandeau et du sous-titre mesurées quand ils
+  changent, plus à chaque image (`docs/REGLES-MOTEUR.md`, règle 2). Menu : celui des films (kit `atlasMenu`), décision 3.
+  Décision 2 (films modèles « construits sur les événements du mode Essentiel ») : `x_major.js` ne contient aucun événement
+  avant l'an 1000 (les six fichiers commencent en 1000) ; le film « avant l'an 1000 » reste donc fait des scènes d'introduction,
+  celles que les cartes affichent en mode Essentiel (« le récit seul », `moteur/js/intro_engine.js`). À confirmer par l'utilisateur.
 
 ---
 

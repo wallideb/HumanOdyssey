@@ -18,6 +18,7 @@ html,body{margin:0;height:100%;background:#05070d;overflow:hidden;overscroll-beh
 .f-top{position:absolute;z-index:20;top:max(12px,env(safe-area-inset-top,0px));left:max(12px,env(safe-area-inset-left,0px));right:max(12px,env(safe-area-inset-right,0px));display:flex;justify-content:space-between;align-items:flex-start;gap:8px;pointer-events:none}
 .f-top>*{pointer-events:auto}
 .f-tools{display:flex;gap:2px;padding:2px;border-radius:12px}
+@media (max-width:420px){.f-top .ak-brand>span{display:none}} /* téléphone étroit : le logo seul (nom dans aria-label), les cinq boutons gardent 40 px */
 .f-bulle{position:absolute;z-index:7;max-width:300px;padding:10px 12px;border-radius:12px;background:var(--ak-glass-2);border:1px solid var(--ak-line);box-shadow:var(--ak-shadow);color:var(--ak-ink);font:400 13.5px/1.4 var(--ak-f-body);pointer-events:none;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
 .f-bulle b{display:block;font:400 16px/1.2 var(--ak-f-display)}.f-bulle__d{display:block;margin:2px 0 4px;font:500 11.5px var(--ak-f-mono);color:var(--ak-gold-ink)}.f-bulle p{margin:0;color:var(--ak-muted)}
 .f-bulle figure{margin:-10px -12px 8px;border-radius:12px 12px 0 0;overflow:hidden}.f-bulle img{display:block;width:100%;max-height:150px;object-fit:cover}.f-bulle figcaption{padding:3px 8px;font-size:10.5px;color:var(--ak-muted)}
@@ -112,9 +113,9 @@ html,body{margin:0;height:100%;background:#05070d;overflow:hidden;overscroll-beh
 .f-pop b{display:block;margin-top:3px;font:400 22px/1.15 var(--ak-f-display);color:var(--ak-ink);transition:color .6s ease}
 .f-pop.alerte b{color:#ff6b5b}
 .film:not([data-mode="film"]) .f-pop{opacity:0;visibility:hidden}
-@media (max-width:900px){.f-legend{display:none}}
+@media (max-width:899px){.f-legend{display:none}}
 /* téléphone debout seulement : un petit téléphone couché (667×375) prend la mise en page couchée (5 décembre 2026) */
-@media (max-width:720px) and (min-height:561px), (max-width:720px) and (orientation:portrait){
+@media (max-width:899px) and (min-height:561px), (max-width:899px) and (orientation:portrait){
  .f-clock{top:58px} .f-era-t{display:none}
  .f-pop{left:50%;top:var(--pop-top,124px);transform:translateX(-50%);width:max-content;padding:3px 10px 4px}
  .f-pop small,.f-pop b{display:inline}.f-pop small{font-size:10px}.f-pop b{margin-left:6px;font:500 14px/1.2 var(--ak-f-body)}
@@ -131,7 +132,6 @@ html,body{margin:0;height:100%;background:#05070d;overflow:hidden;overscroll-beh
  .f-turn .ak-card__text{margin-bottom:6px;font-size:13.5px}
  .f-turn-go{top:6px;right:6px;transform:none;width:42px;height:42px}
  .f-turn .ak-card__body{padding-right:12px} .f-turn .ak-card__title,.f-turn .ak-card__date{padding-right:40px}
- .f-turn-s{font-size:15.5px}
  /* le carton se pose juste au-dessus des sous-titres (trois lignes réservées), qui restent visibles : retours de l'utilisateur, 4 et 5 décembre */
  .f-turn{top:auto;bottom:calc(var(--fh) + 114px + env(safe-area-inset-bottom,0px));max-height:calc(100% - var(--fh) - 274px);overflow:auto}
  .f-subs p{font-size:15.5px;padding:3px 9px}
@@ -142,7 +142,7 @@ html,body{margin:0;height:100%;background:#05070d;overflow:hidden;overscroll-beh
  .f-end{padding-top:68px}
 }
 /* téléphone : les sous-titres restent affichés pendant les cartons (la phrase n'est plus recopiée dans le carton) */
-.f-turn-s{display:none}
+
 /* téléphone couché : carton à droite ; la date, les sous-titres et la scène se décalent dans la partie gauche (retour de l'utilisateur, 5 décembre) */
 @media (max-height:560px) and (orientation:landscape){.film.tel{--cw:min(400px,46vw)}.film.tel .f-clock,.film.tel .f-low{transition:left .5s var(--ak-ease),width .5s var(--ak-ease),transform .5s var(--ak-ease),opacity .5s ease}
  .film.tel:has(.f-turn.on) .f-clock{left:calc((100% - var(--cw) - 16px)/2)}.film.tel:has(.f-turn.on) .f-low{left:calc((100% - var(--cw) - 16px)/2);width:calc(100% - var(--cw) - 48px)}
@@ -152,7 +152,7 @@ html,body{margin:0;height:100%;background:#05070d;overflow:hidden;overscroll-beh
 @media (max-height:560px) and (orientation:landscape){.film.tel .f-turn{left:auto;right:max(16px,env(safe-area-inset-right,0px));top:64px;width:var(--cw);transform:translate(14px,0);max-height:calc(100% - var(--fh) - 96px);overflow:auto}.film.tel .f-turn.on{transform:none}.film.tel .f-turn .ak-card__img{display:none}.film.tel .f-turn .ak-card__title{font-size:17px;margin-bottom:4px}}
 @media (max-height:560px) and (orientation:landscape){.f-title{padding-top:64px}.f-title .ak-display{font-size:clamp(34px,5vw,56px);margin:6px 0 10px}.f-turn{max-height:calc(100% - 150px)}}
 @media (prefers-reduced-motion:reduce){.f-banner,.f-turn,.f-suite,.f-low{transition:opacity .2s!important}.f-banner,.f-banner.on{transform:translate(-50%,0)}.f-turn,.f-turn.on{transform:translate(0,-50%)}}
-@media (prefers-reduced-motion:reduce) and (max-width:720px){.f-turn,.f-turn.on{transform:none}}
+@media (prefers-reduced-motion:reduce) and (max-width:899px){.f-turn,.f-turn.on{transform:none}}
 /* téléphone : le film ne s'arrête pas aux cartons, la flèche « Continuer » n'a pas lieu d'être */
 .film.tel .f-turn-go{display:none}.film.tel .f-turn .ak-card__body{padding-right:12px}.film.tel .f-turn .ak-card__title,.film.tel .f-turn .ak-card__date{padding-right:0}
 /* vue monde : choix du continent, question avant le résumé, lieux, flèches */
@@ -169,7 +169,7 @@ button.ak-link{font:inherit;color:inherit;text-align:left;cursor:pointer;border:
 .f-leg-pin{display:inline-block;width:9px;height:9px;border-radius:50%;background:#fff3cf;box-shadow:0 0 0 2px rgba(5,7,13,.9);margin:0 10px 0 3px}
 #portee input{width:100%}
 #portee output{font:500 15px var(--ak-f-mono)}
-@media (max-width:720px){.f-title .ak-next{grid-template-columns:1fr}#ask{background:linear-gradient(180deg,rgba(5,7,13,.2) 0%,rgba(5,7,13,.1) 18%,rgba(5,7,13,.88) 40%,#05070d 60%)}.f-ask{margin:max(260px,34vh) 0 0;padding:0 18px 20px}}
+@media (max-width:899px){.f-title .ak-next{grid-template-columns:1fr}#ask{background:linear-gradient(180deg,rgba(5,7,13,.2) 0%,rgba(5,7,13,.1) 18%,rgba(5,7,13,.88) 40%,#05070d 60%)}.f-ask{margin:max(260px,34vh) 0 0;padding:0 18px 20px}}
 </style>
 
 <div class="ak-scene ak-stage film" id="stage" data-mode="title" data-play="0">
@@ -194,7 +194,7 @@ button.ak-link{font:inherit;color:inherit;text-align:left;cursor:pointer;border:
  <div class="f-banner" id="banner"></div>
 
  <article class="f-turn ak-card ak-card--turn ak-glass ak-glass--strong" id="card" role="status">
-  <div class="ak-card__body"><p class="ak-card__date">Tournant</p><h3 class="ak-card__title" id="cardT"></h3><p class="ak-card__text" id="cardD"></p><p class="f-turn-s" id="cardS" hidden></p>
+  <div class="ak-card__body"><p class="ak-card__date">Tournant</p><h3 class="ak-card__title" id="cardT"></h3><p class="ak-card__text" id="cardD"></p>
    <button class="ak-btn ak-btn--icon ak-btn--pri f-turn-go" id="cardGo" type="button" aria-label="Continuer" data-ak-tip="Continuer"><span data-ak-icon="fleche-suite" data-ak-size="18"></span></button></div>
   <div class="ak-card__bar"><i id="cardBar"></i></div>
  </article>
@@ -342,7 +342,7 @@ const TOPO=/*TOPO*/, FILM=/*FILM*/;
 const $=s=>document.querySelector(s);
 const RM=matchMedia("(prefers-reduced-motion: reduce)").matches;
 const clamp=(x,a,b)=>x<a?a:x>b?b:x, lerp=(a,b,t)=>a+(b-a)*t, smooth=(a,b,x)=>{const t=clamp((x-a)/(b-a),0,1);return t*t*(3-2*t);};
-const ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2, easeOut=t=>1-(1-t)*(1-t);
+const ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
 const nf=n=>String(n).replace(/\B(?=(\d{3})+(?!\d))/g," ");
 function fmtY(y,step){ if(y<-9000){ const a=Math.round((1950-y)/500)*500; return [nf(a),"ans avant le présent"]; } let r=Math.round(y/step)*step; if(r<0) return [nf(-r),"av. J.-C."]; if(r===0) r=1; return [nf(r),"apr. J.-C."]; }
 function fmtYear(y,step){ return fmtY(y,step).join(" "); }
@@ -368,8 +368,8 @@ function anchor(R){ if(R.anc) return R.anc; const g=R.f.geometry; let best=null,
 /* ---------- plans et minutage ---------- */
 /* téléphone (écran étroit au chargement) : durée de chaque plan = temps de lecture de son texte (≈ 19 signes/s + 0,6 s par phrase),
    déplacements plus courts, carton de tournant le temps de lire son titre et sa phrase (décembre 2026, demande de l'utilisateur) */
-const TEL=matchMedia("(max-width:720px), (pointer:coarse) and (max-height:500px)").matches; // téléphone, debout ou couché
-let cardVu=-1, cardH=300, cardW=400; // téléphone : plan dont le carton a été fermé par la flèche ; hauteur du carton
+const TEL=atlasTel(); // téléphone, debout ou couché (règle du kit)
+let cardVu=-1, cardH=300, cardW=400, bannerBox=null, subBox=null; // téléphone : plan dont le carton a été fermé par la flèche ; hauteur du carton ; boîtes du bandeau et du sous-titre (mesurées quand ils changent)
 /* phrases : coupure après . ! ? suivie d'une majuscule, sauf après une abréviation (« av. J.-C. ») */
 function phrases(t){ const o=[]; let a=0; const re=/[.!?»]\s+(?=[«A-ZÀ-ÖØ-Þ])/g; let m;
  while((m=re.exec(t))){ const avant=t.slice(a,m.index+1); if(/\b(av|apr|env|cf|St|S)\.$/.test(avant)) continue; o.push(avant.trim()); a=m.index+m[0].length; }
@@ -411,20 +411,22 @@ for(const p of PLANS){
  const n=p.cam.path.length; p.kt=p.cam.kw.map((w,k)=>{ if(k===0) return 0; const at=typeof w==="string"?p.text.indexOf(w):-1; return at>=0?Math.max(0,tt(at/p.text.length)-.4):p.main*k/(n-1); });
  for(let k=1;k<n;k++) p.kt[k]=Math.max(p.kt[k],p.kt[k-1]+.8);
 }
+const gi=(p,k)=>(p._gi||(p._gi=[]))[k]||(p._gi[k]=d3.geoInterpolate(p.cam.path[k-1],p.cam.path[k]));
 function camAt(p,tau,year){ // position de la caméra : selon l'année (plans « suivi ») ou selon le texte prononcé
  const P=p.cam.path, K=p.kt; if(P.length===1) return P[0];
  if(p.byYear){ const Y=p.cam.kw; if(year<=Y[0]) return P[0];
-  for(let k=1;k<P.length;k++) if(year<=Y[k]){ const u=Y[k]>Y[k-1]?(year-Y[k-1])/(Y[k]-Y[k-1]):1; return d3.geoInterpolate(P[k-1],P[k])(ease(clamp(u,0,1))); }
+  for(let k=1;k<P.length;k++) if(year<=Y[k]){ const u=Y[k]>Y[k-1]?(year-Y[k-1])/(Y[k]-Y[k-1]):1; return gi(p,k)(ease(clamp(u,0,1))); }
   return P[P.length-1]; }
- for(let k=1;k<P.length;k++){ if(tau<K[k]){ const dur=Math.min(2.6,K[k]-K[k-1]), s=K[k]-dur; if(tau<=s) return P[k-1]; return d3.geoInterpolate(P[k-1],P[k])(ease((tau-s)/dur)); } }
+ for(let k=1;k<P.length;k++){ if(tau<K[k]){ const dur=Math.min(2.6,K[k]-K[k-1]), s=K[k]-dur; if(tau<=s) return P[k-1]; return gi(p,k)(ease((tau-s)/dur)); } }
  return P[P.length-1]; }
 function camEnd(p){ return p.cam.path[p.cam.path.length-1]; }
 function yearAt(p,tau){ const K=p.kf; if(tau<=0) return K[0][1];
  for(let k=1;k<K.length;k++) if(tau<=K[k][0]){ const u=(tau-K[k-1][0])/Math.max(.01,K[k][0]-K[k-1][0]); return lerp(K[k-1][1],K[k][1],u); }
  return K[K.length-1][1]; }
-const easeIn=t=>t*t;
 /* état du film à un instant global g : année, caméra, carton, sous-titre */
-function stateAt(g){
+let stK=null, stV=null;   // état mémorisé : frame() et render() le demandent pour le même instant
+function stateAt(g){ const k=g+'|'+cardVu; if(k!==stK){ stK=k; stV=stateAt0(g); } return Object.assign({},stV); }
+function stateAt0(g){
  g=clamp(g,0,TOTAL-1e-6); let p=PLANS[0]; for(const q of PLANS){ if(g>=q.t0) p=q; else break; }
  const t=g-p.t0, prev=PLANS[p.i-1];
  const y0=p.y0, y1=p.y1;
@@ -434,7 +436,7 @@ function stateAt(g){
   const u=ease(t/p.move), from=prev?camEnd(prev):p.cam.path[0], fz=prev?prev.cam.z:p.cam.z, to=p.cam.path[0];
   const pd=prev&&prev.cam.path.length===1&&!RM?2.5:0, py=prev?prev.y1:y0; year=lerp(py,y0,u); yps=Math.abs(y0-py)/p.move; moving=true;
   if(RM){ ll=u<.5?[from[0]+pd,from[1]]:to; z=u<.5?fz:p.cam.z; }
-  else { const d=d3.geoDistance(from,to); ll=d3.geoInterpolate([from[0]+pd,from[1]],to)(u);
+  else { if(!p._mv) p._mv={d:d3.geoDistance(from,to),i:d3.geoInterpolate([from[0]+pd,from[1]],to)}; const d=p._mv.d; ll=p._mv.i(u);
    const dip=clamp(d/1.4,0,.62); z=Math.max(.95,lerp(fz,p.cam.z,u)*(1-dip*Math.sin(Math.PI*u))); }
  } else {
   let r=t-p.move;
@@ -549,8 +551,9 @@ const terre=createTerre($("#terre"),{adaptive:!/[?&]gl=force/.test(location.sear
 let W=0,H=0,dpr=1,R0=1,narrow=false,clockBox=[0,0,0,0],popBox=[0,0,0,0];
 const ortho=d3.geoOrthographic().clipAngle(90).precision(0), flat=d3.geoEquirectangular().precision(0); // pas de rééchantillonnage : les tracés sont déjà denses (gain ≈ un tiers du temps de projection)
 const pathO=d3.geoPath(ortho,ctx), pathF=d3.geoPath(flat,ctx), GRAT=d3.geoGraticule10();
-function fit(){ const r=stage.getBoundingClientRect(); dpr=Math.min(2,devicePixelRatio||1); W=r.width; H=r.height; cv.width=Math.round(W*dpr); cv.height=Math.round(H*dpr); R0=Math.min(W,H)*.43; narrow=W<=720&&(H>560||H>=W);
- stage.style.setProperty("--fh",$("#frise").offsetHeight+"px"); const c=clockEl.getBoundingClientRect(), cw=Math.min(W,narrow?300:460); clockBox=[W/2-cw/2,0,cw,c.bottom-r.top+6]; popBox=[0,0,0,0];
+function majSubBox(){ subBox=null; const sp=document.getElementById("subP"); if(!sp||sp.hidden) return; const q=sp.getBoundingClientRect(), s0=stage.getBoundingClientRect(); if(q.width) subBox=[q.left-s0.left-4,q.top-s0.top-4,q.width+8,q.height+8]; }
+function fit(){ const r=stage.getBoundingClientRect(); dpr=Math.min(2,devicePixelRatio||1); W=r.width; H=r.height; cv.width=Math.round(W*dpr); cv.height=Math.round(H*dpr); R0=Math.min(W,H)*.43; narrow=W<=899&&(H>560||H>=W);
+ stage.style.setProperty("--fh",$("#frise").offsetHeight+"px"); const c=clockEl.getBoundingClientRect(), cw=Math.min(W,narrow?300:460); clockBox=[W/2-cw/2,0,cw,c.bottom-r.top+6]; popBox=[0,0,0,0]; majSubBox();
  try{ terre.resize(); }catch(e){} dirty=true; }
 let VIEW={ll:[45,32],z:4,year:-3400,yps:0};
 function rowAlpha(R,y,w){ return smooth(R.a-w,R.a+w*.2,y)*(1-smooth(R.b+1-w*.2,R.b+1+w,y)); }
@@ -587,7 +590,7 @@ function draw(st){
   if(MN&&(MN.e.size||MN.c.size)){ const pu=RM?1:.62+.38*Math.sin(performance.now()/260);
    for(const [R,a] of act){ if(!MN.e.has(R.e)) continue; ctx.beginPath(); path(R.f); ctx.fillStyle=`rgba(255,211,107,${.16*a*pu})`; ctx.fill();
     ctx.strokeStyle=`rgba(255,211,107,${.95*a*pu})`; ctx.lineWidth=2.6; ctx.stroke(); }
-   for(const [C,a] of cul){ if(!MN.c.has(CULT.indexOf(C))) continue; const q=P(C.ll); if(!q) continue; if(mode===0&&d3.geoDistance(C.ll,c0)>1.4) continue;
+   for(const [C,a] of cul){ if(!MN.c.has(C.i)) continue; const q=P(C.ll); if(!q) continue; if(mode===0&&d3.geoDistance(C.ll,c0)>1.4) continue;
     const rr=Math.max(10,Rz*C.km/6371)*.78; ctx.strokeStyle=`rgba(255,211,107,${.9*a*pu})`; ctx.lineWidth=2.4; ctx.beginPath(); ctx.arc(q[0],q[1],rr,0,6.283); ctx.stroke(); }
    for(const G of []){ if(act.some(([R])=>G.includes(R.e))) continue; let best=null,bd=1e9; for(const R of ROWS){ if(!G.includes(R.e)||!R.f) continue; const dd=year<R.a?R.a-year:year>R.b?year-R.b:0; if(dd<bd){ bd=dd; best=R; } }
     if(!best||bd>250) continue; ctx.setLineDash([5,5]); ctx.beginPath(); path(best.f); ctx.strokeStyle=`rgba(255,211,107,${.75*pu})`; ctx.lineWidth=1.6; ctx.stroke(); ctx.setLineDash([]);
@@ -596,7 +599,7 @@ function draw(st){
  }
  drawFog(cx,cy,Rz,tflat,fog);
  VIEW={ll,z,year,yps,rot,Rz,tflat,act,cul,cx,cy,fog};
- const ghosts=GHOST.splice(0);
+ const ghosts=[...new Map(GHOST.splice(0).map(x=>[x.R,x])).values()];
  if(st.bare) return;
  // étiquettes et étincelles, dans la projection dominante
  const P=tflat>=.5?flat:ortho; P.rotate(rot).scale(Rz).translate([cx,cy]);
@@ -605,10 +608,10 @@ function draw(st){
  const boxes=[clockBox,popBox], cand=[]; const kpx=(Rz/6371)**2;
  for(const [R,a] of act){ if(a<.45) continue; if(d3.geoDistance(anchor(R),c0)>fog*1.25) continue; if(PINNOMS[R.sc].has(ENTS[R.e].n)) continue; /* le lieu du même nom porte déjà l'étiquette */ const px=R.area*1000*kpx*(ENTS[R.e].hl?2.5:1); if(px<1500) continue; cand.push({R,a,px}); }
  cand.sort((x,y)=>y.px-x.px); const doneE=new Set();
- if(banner.classList.contains("on")){ const q=banner.getBoundingClientRect(), s=stage.getBoundingClientRect(); boxes.push([q.left-s.left-4,q.top-s.top-4,q.width+8,q.height+8]); } // bandeau de chapitre
+ if(bannerBox) boxes.push(bannerBox); // bandeau de chapitre
+ if(subBox) boxes.push(subBox); // sous-titre
  if(st.p&&!st.moving&&!st.bare) for(const L of PINS[st.p.i]){ const q=vis(L.ll); if(q) boxes.push([q[0]-5,q[1]-5,10,10]); } // les points des lieux : aucune étiquette ne les recouvre
  const free=(x,y,w,h)=>{ if(x<4||y<8||x+w>W-4||y+h>H-4) return false; for(const b of boxes) if(x<b[0]+b[2]&&x+w>b[0]&&y<b[1]+b[3]&&y+h>b[1]) return false; return true; };
- { const sp=document.getElementById("subP"); if(sp&&!sp.hidden){ const q=sp.getBoundingClientRect(), s0=stage.getBoundingClientRect(); if(q.width) boxes.push([q.left-s0.left-4,q.top-s0.top-4,q.width+8,q.height+8]); } } // sous-titre
  { const M0=mentions(st.sub), th=M0?THEMES.filter(([n,re])=>re.test(sansAcc(st.sub))).length:0; if(th){ let ll2=M0.l.length?M0.l[0].ll:null; // symbole de thème : même place que plus bas (premier lieu cité, sinon première entité citée)
    if(!ll2) for(const ei of M0.e){ const R=act.find(([R])=>R.e===ei); if(R){ ll2=anchor(R[0]); break; } }
    const q=ll2&&vis(ll2); if(q) boxes.push([q[0]-13*th-2,q[1]-38,26*th+4,28]); } }
@@ -625,7 +628,7 @@ function draw(st){
   ctx.globalAlpha=clamp((a-.4)/.4,0,1); ctx.lineWidth=3.5; ctx.strokeStyle="rgba(5,7,13,.82)"; ctx.strokeText(C.n,p[0],y); ctx.fillStyle="#ffe2aa"; ctx.fillText(C.n,p[0],y); }
  ctx.globalAlpha=1;
  // modes de vie des aires culturelles (d'après leur description) : petit pictogramme sous le nom
- { const MNc=mentions(st.sub); for(const [C,a] of cul){ if(a<.4) continue; const ci=CULT.indexOf(C), M=MODES[ci]; if(!M.length) continue; const q=vis(C.ll); if(!q) continue;
+ { const MNc=mentions(st.sub); for(const [C,a] of cul){ if(a<.4) continue; const ci=C.i, M=MODES[ci]; if(!M.length) continue; const q=vis(C.ll); if(!q) continue;
   // temporaire : ~6 s après l'apparition de l'aire (temps du film), ou tant que la phrase la cite
   if(C.vu==null||st.g<C.vu-1) C.vu=st.g; const age=st.g-C.vu, cite=MNc&&MNc.c.has(ci); const f=cite?1:age<6?1-smooth(4.5,6,age):0; if(f<=.02) continue;
   M.forEach((n,j)=>glyphe(n,q[0]+(j-(M.length-1)/2)*20,q[1]+17,7.5,clamp((a-.4)/.4,0,1)*.9*f)); } }
@@ -680,6 +683,7 @@ let g=0, playing=false, lastT=0, started=false, mode="title", intro=null, pend=n
 let off={dl:0,dp:0,dz:1}; // décalage manuel de caméra (glisser, molette, pincement) pendant la pause
 const LOG=[]; // journal pour les tests : apparitions de cartons, fin
 const clockEl=$(".f-clock"), yearEl=$("#year"), eraEl=$("#era"), banner=$("#banner"), subP=$("#subP"), cardEl=$("#card"), fiche=$("#fiche");
+try{ new ResizeObserver(()=>{ if(!cardEl.offsetHeight) return; cardH=cardEl.offsetHeight; cardW=cardEl.offsetWidth; dirty=true; }).observe(cardEl); }catch(e){}   // taille du carton (téléphone) : suivie, jamais relue à chaque image
 const yNum=document.createTextNode(""), ySuf=el("small"); yearEl.append(yNum,ySuf);
 /* compteur d'humains : valeur moyenne à l'année de l'horloge ; rouge si la croissance locale (±100 ans) est < 0,01 %/an ou > 2 × la moyenne du film */
 function placerPop(){}
@@ -694,7 +698,7 @@ function chime(){ if(!sndOn||!AC) return; const t=AC.currentTime, f0=[880,987.8,
  const e=AC.createOscillator(), eg=AC.createGain(); e.type="sine"; e.frequency.value=f0*1.5; eg.gain.setValueAtTime(0,t+.12); eg.gain.linearRampToValueAtTime(.35,t+.13); eg.gain.exponentialRampToValueAtTime(.0001,t+1.6); e.connect(eg); eg.connect(out); e.start(t+.12); e.stop(t+1.7); }
 /* ---------- musique (demande de l'utilisateur, décembre 2026) : la même que l'accueil, au même niveau (CONFIG.volume de l'accueil :
    0,3, fichier normalisé à −18 LUFS). Pendant les retours en arrière, la musique s'interrompt et un tic-tac d'horloge marque la remontée
-   du temps. Coupée avec le bouton son (M), en pause, et quand l'onglet est masqué. ---------- */
+   du temps. Coupée avec le bouton son (M), à l'écran de titre et de fin, et quand l'onglet est masqué ; elle continue en pause. ---------- */
 const MUS={src:"peuplement-musique.mp3",vol:.3,a:null,g:0,mort:false,tic:0,cote:0};
 function musInit(){ if(MUS.a||MUS.mort) return; try{ const a=new Audio(); a.preload="auto"; a.loop=true; a.volume=0; a.addEventListener("error",()=>{ MUS.mort=true; MUS.a=null; }); a.src=MUS.src; MUS.a=a; }catch(e){ MUS.mort=true; } }
 function tictac(){ if(!AC) return; const t=AC.currentTime, f=MUS.cote++%2?1650:2200; // « tic » aigu, « tac » plus grave : clic bref filtré
@@ -702,7 +706,7 @@ function tictac(){ if(!AC) return; const t=AC.currentTime, f=MUS.cote++%2?1650:2
  for(let i=0;i<d.length;i++) d[i]=(Math.random()*2-1)*Math.exp(-i/(AC.sampleRate*.004)); n.buffer=b;
  const bp=AC.createBiquadFilter(); bp.type="bandpass"; bp.frequency.value=f; bp.Q.value=6; const gn=AC.createGain(); gn.gain.value=.5;
  n.connect(bp); bp.connect(gn); gn.connect(AC.destination); n.start(t); }
-function musTick(dt,st){ const actif=sndOn&&playing&&mode==="film"&&!document.hidden, recul=actif&&st&&st.rewind;
+function musTick(dt,st){ const actif=sndOn&&mode==="film"&&!document.hidden, recul=actif&&playing&&st&&st.rewind;   // en pause (geste, fiche, zoom), la musique continue, comme à l'accueil
  if(actif) musInit(); const a=MUS.a;
  if(a){ const cible=actif&&!recul?1:0; MUS.g=clamp(MUS.g+(cible>MUS.g?dt/1.8:-dt/.35),0,1); const v=clamp(MUS.vol*MUS.g,0,1); if(Math.abs(a.volume-v)>.004) a.volume=v;
   if(cible&&a.paused){ const p=a.play(); if(p&&p.catch) p.catch(()=>{}); } else if(!cible&&MUS.g===0&&!a.paused) a.pause(); }
@@ -731,7 +735,7 @@ function begin(t,auto){ if(auto!==false) audio(); const from=mode==="ask"?askPos
  if(auto===false){ playing=false; setPlayUI(); return; }
  if(RM||!wasTitle){ play(); return; }
  intro={t0:performance.now(),dur:1900,from}; stage.dataset.play="1"; dirty=true; }
-function finish(){ playing=false; setPlayUI(); setMode("end"); mem.set("reprise.monde."+FILM.carte,null); LOG.push({e:"fin"}); }
+function finish(){ playing=false; setPlayUI(); setMode("end"); try{ atlasPrefetch("europe"); }catch(e){} mem.set("reprise.monde."+FILM.carte,null); LOG.push({e:"fin"}); }
 $("#toEnd").onclick=()=>{ doSeek(TOTAL); finish(); };   // bouton ⏭ du lecteur : écran de fin (demande de l'utilisateur, 4 décembre)
 function advance(d){ const g0=g; g+=d; if(g>=TOTAL-.01){ g=TOTAL-.01; finish(); return; } for(const S of SPARK) if(S.g!=null&&g0<S.g&&g>=S.g) chime(); }
 function bannerAt(st){ const p=st.p; if(st.t>=4.2||st.card) return null; const prev=PLANS[p.i-1], newAct=!prev||prev.act!==p.act, a=FILM.acts[p.act];
@@ -743,7 +747,7 @@ function bannerAt(st){ const p=st.p; if(st.t>=4.2||st.card) return null; const p
 const PRE=new Map();
 function preload(p){ if(!p||!p.turn) return; const im=FILM_IMAGES[p.turn[0]]; if(!im||!im.src||PRE.has(im.src)) return; const i=new Image(); i.decoding="async"; i.src=im.src; PRE.set(im.src,i); } // clé : l'adresse de l'image (une image changée n'hérite pas d'un échec)
 function fillCard(p){ $("#cardT").textContent=p.turn[0]; $("#cardD").textContent=p.turn[1];
- { let s=""; if(TEL) for(const u of p.subs) if(u.t<=p.tc+.01) s=u.s; $("#cardS").textContent=s; $("#cardS").hidden=!s; } const old=cardEl.querySelector("figure"); if(old) old.remove();
+ const old=cardEl.querySelector("figure"); if(old) old.remove();
  const im=FILM_IMAGES[p.turn[0]], pre=im&&PRE.get(im.src); if(!im||!im.src||(pre&&pre.complete&&!pre.naturalWidth)) return;
  const fig=el("figure","ak-card__img"), img=el("img"); img.alt=im.alt||""; img.onerror=()=>fig.remove(); img.src=im.src; fig.appendChild(img);
  const fc=el("figcaption"); if(im.page){ const a=el("a",null,im.credit||"Wikimedia Commons"); a.href=im.page; a.target="_blank"; a.rel="noopener"; fc.appendChild(a); } else fc.append(im.credit||"");
@@ -753,20 +757,19 @@ function onPlan(p){ $("#planLab").textContent="Scène "+(p.i+1)+" / "+PLANS.leng
  if(!started||mode!=="film") return; const h="plan="+(p.i+1);
  try{ history.replaceState(null,"","#"+h); }catch(e){}
  mem.set("reprise.monde."+FILM.carte,p.i>0?h:null); }
-let uCardS=null, uYear="",uSuf="",uEra="",uRew=null,uBan="",uSub=null,uCard=-1,uPlan=-1,uAct=-1,uSec=-1,uSuite=-2;
+let uYear="",uSuf="",uEra="",uRew=null,uBan="",uSub=null,uCard=-1,uPlan=-1,uAct=-1,uSec=-1,uSuite=-2;
 function update(st){
  const p=st.p, fy=fmtY(st.year,st.yps>30?5:1);
  if(fy[0]!==uYear){ uYear=fy[0]; yNum.nodeValue=fy[0]; } if(fy[1]!==uSuf){ uSuf=fy[1]; ySuf.textContent=fy[1]; }
  if(!!st.rewind!==uRew){ uRew=!!st.rewind; clockEl.classList.toggle("rew",uRew); }
  const era=st.rewind?"⟲ Retour en arrière":actName(p.act); if(era!==uEra){ uEra=era; const a=FILM.acts[p.act]; eraEl.textContent=""; if(st.rewind) eraEl.textContent=era; else eraEl.append(el("span",null,"Scène "+a[0]),el("span","f-era-t"," · "+a[1])); }
  const ban=st.bare?null:bannerAt(st), bk=ban?ban.join("|"):"";
- if(bk!==uBan){ uBan=bk; if(ban){ banner.textContent=""; if(ban[1]) banner.appendChild(el("small",null,ban[1])); banner.appendChild(el("b",null,ban[0])); } banner.classList.toggle("on",!!ban); }
- const sub=subsOn&&!st.bare?st.sub:""; if(sub!==uSub){ uSub=sub; subP.textContent=sub.replace(/J\.-C\./g,"J.-\u2060C.").replace(/ ([;:!?»])/g,"\u00a0$1").replace(/« /g,"«\u00a0"); subP.hidden=!sub; } // « J.-C. » jamais coupé en fin de ligne
+ if(bk!==uBan){ uBan=bk; if(ban){ banner.textContent=""; if(ban[1]) banner.appendChild(el("small",null,ban[1])); banner.appendChild(el("b",null,ban[0])); } banner.classList.toggle("on",!!ban); bannerBox=null; if(ban) requestAnimationFrame(()=>{ if(!banner.classList.contains("on")) return; const q=banner.getBoundingClientRect(), s=stage.getBoundingClientRect(); bannerBox=[q.left-s.left-4,q.top-s.top-4,q.width+8,q.height+8]; }); }
+ const sub=subsOn&&!st.bare?st.sub:""; if(sub!==uSub){ uSub=sub; subP.textContent=sub.replace(/J\.-C\./g,"J.-\u2060C.").replace(/ ([;:!?»])/g,"\u00a0$1").replace(/« /g,"«\u00a0"); subP.hidden=!sub; subBox=null; if(sub) requestAnimationFrame(majSubBox); } // « J.-C. » jamais coupé en fin de ligne ; boîte mesurée une fois par phrase
  const ck=st.card&&p.turn&&!st.bare?p.i:-1;
- if(ck>=0&&TEL){ cardH=cardEl.offsetHeight; cardW=cardEl.offsetWidth; }
- if(ck!==uCard){ uCard=ck; uCardS=null; if(ck>=0){ fillCard(p); LOG.push({e:"carton",plan:p.i,g:+g.toFixed(2)}); } cardEl.classList.toggle("on",ck>=0); }
+ if(ck!==uCard){ uCard=ck; if(ck>=0){ fillCard(p); LOG.push({e:"carton",plan:p.i,g:+g.toFixed(2)}); } cardEl.classList.toggle("on",ck>=0); }
  if(ck>=0) cardBar.style.width=clamp((st.t-p.move-p.tc)/(p.vu||p.card)*100,0,100).toFixed(1)+"%";
- if(ck>=0&&p.vu&&st.sub!==uCardS){ uCardS=st.sub; $("#cardS").textContent=st.sub||""; $("#cardS").hidden=!st.sub; } // la phrase en cours s'affiche dans le carton
+
  track.style.setProperty("--p",(g/TOTAL*100).toFixed(3)+"%");
  const sec=Math.floor(g); if(sec!==uSec){ uSec=sec; tmA.textContent=mmss(g); if(!scrub) range.value=g; range.setAttribute("aria-valuetext",mmss(g)+" sur "+mmss(TOTAL)+", "+fmtYear(st.year,1)); }
  if(p.act!==uAct){ uAct=p.act; SEGB.forEach((b,k)=>b.classList.toggle("is-on",k===p.act)); }
@@ -849,9 +852,9 @@ function openFiche(hit){
 function pick(e){
  const r=cv.getBoundingClientRect(), x=e.clientX-r.left, y=e.clientY-r.top; const V=VIEW; if(!V.act) return null;
  if(e.type==="pointermove"&&CURP) for(const L of PINS[CURP.i]) if(L.pos&&Math.hypot(L.pos[0]-x,L.pos[1]-y)<9) return {L};
- const P=V.tflat>=.5?flat:ortho; P.rotate(V.rot).scale(V.Rz).translate([V.cx,V.cy]); const pth=d3.geoPath(P);
+ const P=V.tflat>=.5?flat:ortho; P.rotate(V.rot).scale(V.Rz).translate([V.cx,V.cy]); const pth=V.pth||(V.pth=d3.geoPath(P)), mem=V.p2||(V.p2=new Map());
  ctx.setTransform(dpr,0,0,dpr,0,0);
- for(let k=V.act.length-1;k>=0;k--){ const [R,a]=V.act[k]; if(a<.3) continue; const d=pth(R.f); if(!d) continue; if(ctx.isPointInPath(new Path2D(d),x*dpr,y*dpr)) return {R}; }
+ for(let k=V.act.length-1;k>=0;k--){ const [R,a]=V.act[k]; if(a<.3) continue; let q=mem.get(R); if(q===undefined){ const d=pth(R.f); q=d?new Path2D(d):null; mem.set(R,q); } if(q&&ctx.isPointInPath(q,x*dpr,y*dpr)) return {R}; }
  for(const [C,a] of V.cul){ if(a<.3) continue; const p=P(C.ll); if(!p) continue; if(P===ortho&&d3.geoDistance(C.ll,V.ll)>1.4) continue; if(Math.hypot(p[0]-x,p[1]-y)<Math.max(12,V.Rz*C.km/6371*.8)) return {C}; }
  return null;
 }
@@ -861,20 +864,16 @@ $("#play").onclick=toggle;
 $("#next").onclick=()=>{ const p=stateAt(g).p, n=PLANS[p.i+1]; if(mode==="title") return begin(); doSeek(n?n.t0+.001:TOTAL-.05); };
 $("#prev").onclick=()=>{ const st=stateAt(g), p=st.p; doSeek(st.t>3||!p.i?p.t0+.001:PLANS[p.i-1].t0+.001); };
 $("#cardGo").onclick=()=>{ const st=stateAt(g), p=st.p; if(st.card&&p.vu){ cardVu=p.i; dirty=true; } else if(st.card){ g=p.t0+p.move+p.tc+p.card+.002; dirty=true; } if(!playing) play(); };
-function setSnd(v,quiet){ sndOn=v; const b=$("#snd"); b.setAttribute("aria-pressed",String(v)); b.innerHTML=akIcon(v?"son":"son-coupe"); b.setAttribute("aria-label",v?"Son activé":"Son coupé"); if(v&&!quiet){ audio(); chime(); } mem.set("antiquite.son",v?1:0); }
+function setSnd(v,quiet){ sndOn=v; const b=$("#snd"); b.setAttribute("aria-pressed",String(v)); b.innerHTML=akIcon(v?"son":"son-coupe"); b.setAttribute("aria-label",v?"Son activé":"Son coupé"); if(v&&!quiet){ audio(); chime(); } mem.set("son",v?null:false); }
 function setSubs(v){ subsOn=v; $("#cc").setAttribute("aria-pressed",String(v)); dirty=true; mem.set("antiquite.st",v?1:0); }
-const SPEEDS=[1,1.5,.75];
+const SPEEDS=ATLAS_VITESSES;
 // La vitesse ne touche que le film et les sous-titres : la musique garde sa cadence (×1) et le tic-tac suit le temps réel.
 function setSpeed(v){ speed=v; if(MUS.a) MUS.a.playbackRate=1; const t="×"+String(v).replace(".",","); $("#speed").textContent=t; $("#speed").setAttribute("aria-label","Vitesse de lecture : "+t); }
 $("#snd").onclick=()=>setSnd(!sndOn); $("#cc").onclick=()=>setSubs(!subsOn);
 $("#speed").onclick=()=>setSpeed(SPEEDS[(SPEEDS.indexOf(speed)+1)%SPEEDS.length]);
 $("#go").onclick=()=>begin(0); $("#again").onclick=()=>{ doSeek(0); play(); };
 const retour=()=>{ pause(); vol={t0:performance.now(),dur:RM?10:1800,from:mode==="ask"?askPose():{ll:VIEW.ll,z:VIEW.z,cx:VIEW.cx,cy:VIEW.cy},to:"title"}; setMode("vol"); }; $("#back").onclick=retour; $("#back2").onclick=retour;
-function fullscreen(){ const d=document, non=()=>{ try{ akToast("Plein écran indisponible ici"); }catch(e){} };
- if(d.fullscreenElement||d.webkitFullscreenElement){ (d.exitFullscreen||d.webkitExitFullscreen).call(d); return; }
- const f=stage.requestFullscreen||stage.webkitRequestFullscreen; if(!f) return non(); try{ const r=f.call(stage); if(r&&r.catch) r.catch(non); }catch(e){ non(); } }
-$("#fsBtn").onclick=fullscreen;
-for(const ev of ["fullscreenchange","webkitfullscreenchange"]) document.addEventListener(ev,()=>{ const on=!!(document.fullscreenElement||document.webkitFullscreenElement); $("#fsBtn").innerHTML=akIcon(on?"reduire":"plein-ecran"); $("#fsBtn").setAttribute("aria-label",on?"Quitter le plein écran":"Plein écran"); });
+const fullscreen=atlasPleinEcran($("#fsBtn"),stage);
 function openDlg(d){ if(d.open) return d.close(); d.dataset.resume=playing||intro?"1":""; pause(); d.showModal(); }
 for(const d of document.querySelectorAll("#stage dialog")){ d.querySelector("[data-close]").onclick=()=>d.close(); d.addEventListener("close",()=>{ if(d.dataset.resume&&mode==="film") play(); });
  d.addEventListener("click",e=>{ if(e.target!==d) return; const r=d.getBoundingClientRect(); if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom) d.close(); }); }
@@ -924,9 +923,9 @@ cv.addEventListener("wheel",e=>{ if(mode!=="film") return; e.preventDefault(); i
 /* ---------- démarrage : menu, préférences, liens profonds, reprise ---------- */
 try{ akIcons(stage); }catch(e){}
 try{ atlasInsecables(["#card","#fiche","#subs","#banner","#about","#help","#chap","#start","#ask","#end","#portee"]); }catch(e){}
-let menu=null; try{ menu=atlasMenu({page:"monde",mount:$("#menu"),label:innerWidth>720?"Vue monde · Europe":""}); menu.el.addEventListener("click",e=>{ if(e.target.closest(".ak-brand")&&(playing||intro)) pause(); }); }catch(e){}
-setSnd(mem.get("antiquite.son")!==0,true); setSubs(mem.get("antiquite.st")!==0); // mêmes préférences que les films setSpeed(1); setPlayUI();
-if(!(document.fullscreenEnabled||document.webkitFullscreenEnabled)) $("#fsBtn").hidden=true;
+let menu=null; try{ menu=atlasMenu({page:"monde",mount:$("#menu"),label:innerWidth>899?"Vue monde · Europe":""}); menu.el.addEventListener("click",e=>{ if(e.target.closest(".ak-brand")&&(playing||intro)) pause(); }); }catch(e){}
+setSnd(mem.get("son")!==false,true); setSubs(mem.get("antiquite.st")!==0); setSpeed(1); setPlayUI(); // mêmes préférences que les films
+
 function fromHash(){ const h=location.hash.slice(1); let m;
  if((m=/(?:^|&)plan=(\d+)/.exec(h))) return PLANS[clamp(+m[1],1,PLANS.length)-1].t0+.001;
  if((m=/(?:^|&)annee=(-?\d+)/.exec(h))) return timeOfYear(+m[1]);

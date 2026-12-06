@@ -564,3 +564,10 @@ Audit par clics réels (`AUDIT_BASE=https://wallideb.github.io/HumanOdyssey/dev/
     d'outils du film qui débordait à 390 px, toast « En pause » de l'accueil sur le compteur de population au téléphone) ;
   - règles de conception écrites dans `docs/REGLES-MOTEUR.md`. Restent à unifier dans le noyau commun : musique, gestes,
     étiquettes, compteur de population.
+- **Vue monde alignée sur les volets 1 et 2 (6 décembre 2026)** : `dev` fusionné dans la branche de la vue monde ; `monde/src.html`
+  resynchronisé avec le film antique optimisé par une fusion à trois (base : film au moment de la copie, a7b5b3f), 14 conflits
+  résolus à la main : règle téléphone du kit, plein écran du kit, clé `son`, préchargement de la carte d'Europe à l'écran de fin,
+  boîtes du bandeau et du sous-titre mesurées une fois par changement (plus de lecture de taille à chaque image). Fichiers
+  partagés : page de la vue monde 805 → 309 Ko. Une ligne de démarrage avait un commentaire qui avalait `setSpeed(1); setPlayUI();`
+  (corrigé). Tests : site dev et main TOUT PASSE, film 70/70, accueil 77 lignes, vue monde bureau 8 min 51 s et téléphone
+  7 min 3 s sans erreur, planches relues ; audit par clics du film antique : signalements habituels.

@@ -400,10 +400,10 @@ const atlasSignaler=(()=>{ let M=null,q,ctx=null,retour=null,CT=true;
 
 /* Nombres : pas de retour à la ligne entre les groupes de chiffres (« 315 000 ans » ne doit pas devenir « 315 / 000 ans »).
    atlasInsecables(["#panel", …]) remplace, dans ces zones de texte et à chaque changement de leur contenu, l'espace entre
-   groupes de trois chiffres par une espace insécable. Zones de texte seulement : la carte (SVG) n'est pas surveillée. */
+   groupes de trois chiffres, et autour de « av. »/« apr. » devant « J.-C. », par une espace insécable. Zones de texte seulement : la carte (SVG) n'est pas surveillée. */
 function atlasInsecables(selecteurs){
- const T=/\d \d{3}(?!\d)/, G=/(\d) (?=\d{3}(?!\d))/g;
- const fix=n=>{ if(n.nodeType===3){ if(T.test(n.data)) n.data=n.data.replace(G,"$1 "); return; }
+ const T=/\d \d{3}(?!\d)| (av|apr)\. J\.-C\./, G=/(\d) (?=\d{3}(?!\d))/g, J=/ (av\.|apr\.) J\.-C\./g;
+ const fix=n=>{ if(n.nodeType===3){ if(T.test(n.data)) n.data=n.data.replace(G,"$1\u00a0").replace(J,"\u00a0$1\u00a0J.-C."); return; }
   if(n.nodeType===1&&!/^(SCRIPT|STYLE|TEXTAREA|INPUT|svg)$/i.test(n.tagName)) n.childNodes.forEach(fix); };
  const obs=new MutationObserver(ms=>{ for(const m of ms){ if(m.type==="characterData") fix(m.target); else m.addedNodes.forEach(fix); } });
  const monte=()=>[].concat(selecteurs).forEach(s=>document.querySelectorAll(s).forEach(z=>{ fix(z); obs.observe(z,{childList:true,subtree:true,characterData:true}); }));

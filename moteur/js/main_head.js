@@ -1,5 +1,7 @@
 (()=>{
 const $=s=>document.querySelector(s), NS="http://www.w3.org/2000/svg";
+// drapeaux : une adresse blob par drapeau, décodée une fois ; les étiquettes ne réécrivent plus jusqu'à 500 Ko de texte SVG à chaque zoom
+{ const vu=new Map(); for(const k in FLAGS){ const v=FLAGS[k]; if(typeof v!=="string"||!v.startsWith("data:image/svg+xml,")) continue; if(!vu.has(v)){ let t=v.slice(19); try{ t=decodeURIComponent(t); }catch(e){} try{ vu.set(v,URL.createObjectURL(new Blob([t],{type:"image/svg+xml"}))); }catch(e){ vu.set(v,v); } } FLAGS[k]=vu.get(v); } }
 const Y0=CFG.Y0||1000,Y1=CFG.Y1||2026, SNAPS=CFG.SNAPS, ORDER=[...SNAPS.map(String),"modern"];
 const PAL=["#b78a5b","#8f9e5b","#6c8f88","#a86e55","#c3a067","#9a8768","#5f8064","#ad7d4c","#86705a","#a59a58","#6b889a","#ab8778","#7e9472","#b36a6a","#8a7aa0","#c08d3c","#5d7d8c","#9d6b45"];
 const ERAS=CFG.ERAS;

@@ -102,7 +102,11 @@ def construire(carte, a):
     fl = {k: compact(v) for k, v in fl.items()}
     g2 = lire(out('geo2.json')) if os.path.exists(out('geo2.json')) else G2_VIDE
     proj = cfg['geo'].get('proj') or lire(out('proj.json'))
-    js = "const GEO=" + lire(out('geo.json')) + ";\nconst G2=" + g2 + ";\nconst FLAGS=" + json.dumps(fl, ensure_ascii=False) + ";\nconst PROJ=" + proj + ";\n"
+    vus, alias = {}, ''   # drapeaux identiques (ex. Mexico et _mexico) : intégrés une fois, l'autre clé pointe sur le premier
+    for k2, v in list(fl.items()):
+        if v in vus: alias += 'FLAGS[%s]=FLAGS[%s];' % (json.dumps(k2), json.dumps(vus[v])); del fl[k2]
+        else: vus[v] = k2
+    js = "const GEO=" + lire(out('geo.json')) + ";\nconst G2=" + g2 + ";\nconst FLAGS=" + json.dumps(fl, ensure_ascii=False) + ";" + alias + "\nconst PROJ=" + proj + ";\n"
     if cfg['geo'].get('auto'):
         js += "const AUTO=" + (lire(out('auto.json')) if os.path.exists(out('auto.json')) else "{}") + ";\n"
     js += "const G3=" + lire(out('geo3.json')) + ";\n"

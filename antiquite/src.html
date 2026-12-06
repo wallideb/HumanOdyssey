@@ -800,17 +800,13 @@ $("#prev").onclick=()=>{ const st=stateAt(g), p=st.p; doSeek(st.t>3||!p.i?p.t0+.
 $("#cardGo").onclick=()=>{ const st=stateAt(g), p=st.p; if(st.card&&p.vu){ cardVu=p.i; dirty=true; } else if(st.card){ g=p.t0+p.move+p.tc+p.card+.002; dirty=true; } if(!playing) play(); };
 function setSnd(v,quiet){ sndOn=v; const b=$("#snd"); b.setAttribute("aria-pressed",String(v)); b.innerHTML=akIcon(v?"son":"son-coupe"); b.setAttribute("aria-label",v?"Son activé":"Son coupé"); if(v&&!quiet){ audio(); chime(); } mem.set("son",v?null:false); }
 function setSubs(v){ subsOn=v; $("#cc").setAttribute("aria-pressed",String(v)); dirty=true; mem.set("antiquite.st",v?1:0); }
-const SPEEDS=[1,1.5,.75];
+const SPEEDS=ATLAS_VITESSES;
 // La vitesse ne touche que le film et les sous-titres : la musique garde sa cadence (×1) et le tic-tac suit le temps réel.
 function setSpeed(v){ speed=v; if(MUS.a) MUS.a.playbackRate=1; const t="×"+String(v).replace(".",","); $("#speed").textContent=t; $("#speed").setAttribute("aria-label","Vitesse de lecture : "+t); }
 $("#snd").onclick=()=>setSnd(!sndOn); $("#cc").onclick=()=>setSubs(!subsOn);
 $("#speed").onclick=()=>setSpeed(SPEEDS[(SPEEDS.indexOf(speed)+1)%SPEEDS.length]);
 $("#go").onclick=()=>begin(0); $("#again").onclick=()=>{ doSeek(0); play(); };
-function fullscreen(){ const d=document, non=()=>{ try{ akToast("Plein écran indisponible ici"); }catch(e){} };
- if(d.fullscreenElement||d.webkitFullscreenElement){ (d.exitFullscreen||d.webkitExitFullscreen).call(d); return; }
- const f=stage.requestFullscreen||stage.webkitRequestFullscreen; if(!f) return non(); try{ const r=f.call(stage); if(r&&r.catch) r.catch(non); }catch(e){ non(); } }
-$("#fsBtn").onclick=fullscreen;
-for(const ev of ["fullscreenchange","webkitfullscreenchange"]) document.addEventListener(ev,()=>{ const on=!!(document.fullscreenElement||document.webkitFullscreenElement); $("#fsBtn").innerHTML=akIcon(on?"reduire":"plein-ecran"); $("#fsBtn").setAttribute("aria-label",on?"Quitter le plein écran":"Plein écran"); });
+const fullscreen=atlasPleinEcran($("#fsBtn"),stage);
 function openDlg(d){ if(d.open) return d.close(); d.dataset.resume=playing||intro?"1":""; pause(); d.showModal(); }
 for(const d of document.querySelectorAll("#stage dialog")){ d.querySelector("[data-close]").onclick=()=>d.close(); d.addEventListener("close",()=>{ if(d.dataset.resume&&mode==="film") play(); });
  d.addEventListener("click",e=>{ if(e.target!==d) return; const r=d.getBoundingClientRect(); if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom) d.close(); }); }
@@ -862,7 +858,7 @@ try{ akIcons(stage); }catch(e){}
 try{ atlasInsecables(["#card","#fiche","#subs","#banner","#about","#help","#chap","#start","#end"]); }catch(e){}
 let menu=null; try{ menu=atlasMenu({page:"antiquite",mount:$("#menu"),label:innerWidth>899?"Le monde antique":""}); menu.el.addEventListener("click",e=>{ if(e.target.closest(".ak-brand")&&(playing||intro)) pause(); }); }catch(e){}
 setSnd(mem.get("son")!==false,true); setSubs(mem.get("antiquite.st")!==0); setSpeed(1); setPlayUI();
-if(!(document.fullscreenEnabled||document.webkitFullscreenEnabled)) $("#fsBtn").hidden=true;
+
 function fromHash(){ const h=location.hash.slice(1); let m;
  if((m=/(?:^|&)plan=(\d+)/.exec(h))) return PLANS[clamp(+m[1],1,PLANS.length)-1].t0+.001;
  if((m=/(?:^|&)annee=(-?\d+)/.exec(h))) return timeOfYear(+m[1]);

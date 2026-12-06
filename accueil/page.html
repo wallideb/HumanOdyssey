@@ -802,17 +802,13 @@ document.addEventListener("visibilitychange",()=>{ const a=son.a;
  else { prevT=performance.now(); if(son.repr){ son.repr=false; sonJouer(); } if(mode==="explorer") majCartes(); } });
 
 /* ---------- vitesse du film : ×1, ×1,5, ×0,75 (avance des étapes et animations ; la musique garde son rythme) ---------- */
-const VITESSES=[1,1.5,.75], bVitesse=$("#bVitesse");
+const VITESSES=ATLAS_VITESSES, bVitesse=$("#bVitesse");
 function majVitesse(v){ vitesse=v; const t="×"+String(v).replace(".",","); bVitesse.textContent=t; bVitesse.setAttribute("aria-label","Vitesse du film : "+t); }
 bVitesse.addEventListener("click",()=>majVitesse(VITESSES[(VITESSES.indexOf(vitesse)+1)%VITESSES.length]));
 
 /* ---------- plein écran, préambule, clavier ---------- */
 const racine=document.documentElement, bPlein=$("#bPlein");
-const fsEl=()=>document.fullscreenElement||document.webkitFullscreenElement||null;
-const fsOk=!!(document.fullscreenEnabled||document.webkitFullscreenEnabled)&&!!(racine.requestFullscreen||racine.webkitRequestFullscreen);
-function plein(){ if(!fsOk) return; try{ if(fsEl()) (document.exitFullscreen||document.webkitExitFullscreen).call(document); else { const p=(racine.requestFullscreen||racine.webkitRequestFullscreen).call(racine); if(p&&p.catch) p.catch(()=>{}); } }catch(e){} }
-function majPlein(){ const on=!!fsEl(); bPlein.innerHTML=akIcon(on?"reduire":"plein-ecran"); bPlein.setAttribute("aria-label",on?"Quitter le plein écran":"Plein écran"); bPlein.setAttribute("data-ak-tip",(on?"Quitter le plein écran":"Plein écran")+" (F)"); }
-bPlein.hidden=!fsOk; majPlein(); document.addEventListener("fullscreenchange",majPlein); document.addEventListener("webkitfullscreenchange",majPlein);
+const plein=atlasPleinEcran(bPlein,racine);
 const dlg=$("#preambule"); let dialogueOuvert=false, retour=null;
 function ouvrirPreambule(e){ retour=e&&e.currentTarget||null; if(mode==="film"&&playing){ playing=false; majEtat(); } dlg.hidden=false; dialogueOuvert=true; $("#prFermer").focus(); }
 function fermerPreambule(){ if(!dialogueOuvert) return; dlg.hidden=true; dialogueOuvert=false; if(retour&&retour.focus) retour.focus(); }
@@ -842,7 +838,7 @@ document.addEventListener("keydown",e=>{
 $("#bFin").onclick=()=>versExplorer();   // « Passer le film » : bouton ⏭ du lecteur
 const revoir=()=>versFilm(repriseIdx(),true);
 $("#bFilm").onclick=revoir; $("#bFilm2").onclick=()=>versFilm(0,true);
-bSon.onclick=sonBascule; bPlein.onclick=plein;
+bSon.onclick=sonBascule;
 $("#bPrec").onclick=precedent; $("#bSuiv").onclick=suivant; bLecture.onclick=()=>lecture();
 bContinuer.onclick=continuer; bRecentrer.onclick=recentrer;
 $("#bPlus").onclick=()=>zoomer(cam.z*1.35,true); $("#bMoins").onclick=()=>zoomer(cam.z/1.35,true); $("#bCadre").onclick=recentrer;

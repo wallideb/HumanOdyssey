@@ -37,6 +37,8 @@ function cles(n){ const base=n.replace(/,\s*\d+$/,''), court=base.split(' (')[0]
  return [court, ...par.replace(/repère\s*:\s*/,'').split(/,\s*/).filter(w=>w&&!/^\d/.test(w)), ...court.split(/[\s'’-]+/).filter(w=>/^\p{Lu}/u.test(w)&&w.length>=4)]; }
 function premier(x,n){ const t=sansAcc(x); let best=null; for(const k of cles(n)){ const re=new RegExp('(^|[^a-z])'+sansAcc(k).replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'(?![a-z])'); const m=re.exec(t); if(m&&(best==null||m.index<best[0])) best=[m.index+m[1].length,x.substr(m.index+m[1].length,k.length)]; } return best; }
 const anchor=f=>{ const g=f.geometry, P=g.type==='Polygon'?[g.coordinates]:g.coordinates; let b=null,ba=-1; for(const p of P){ const a=geoArea({type:'Polygon',coordinates:p}); if(a>ba){ba=a;b=p;} } return geoCentroid({type:'Polygon',coordinates:b}); };
+// scène sans lieu ni flèche (période archaïque d'Amérique du Nord) : la caméra vise le centre de tous les lieux du film
+const tous=geoCentroid({type:'MultiPoint',coordinates:B.scenes.flatMap(S=>[...S.pins.map(p=>[p[1],p[2]]),...S.ar.flatMap(a=>a[1])])});
 const scenes=B.scenes.map((S,i)=>{
  const [y0,y1]=bornes(S.d,S.x);
  const ents=S.ents.map(e=>{ const fi=FI.get(S.snap+'|'+e.raw); if(fi==null) throw new Error('tracé absent '+S.snap+' '+e.raw); return [fi,e.nom,e.desc,e.col,e.hl?1:0,e.ppl?1:0,Math.round(e.a/1000)]; });
@@ -46,7 +48,7 @@ const scenes=B.scenes.map((S,i)=>{
  // abbasside de la scène d'Al-Andalus, éloignait la caméra au point de rendre la scène illisible)
  const lieux=[...S.pins.map(p=>[p[1],p[2]]), ...S.ar.flatMap(a=>a[1])], c0=lieux.length?geoCentroid({type:'MultiPoint',coordinates:lieux}):null;
  const pts=[...lieux, ...S.ents.filter(e=>e.hl).map(e=>anchor(feats[FI.get(S.snap+'|'+e.raw)])).filter(a=>!c0||geoDistance(a,c0)<.4)];
- const c=pts.length?geoCentroid({type:'MultiPoint',coordinates:pts}):[15,50], th=pts.length?Math.max(...pts.map(p=>geoDistance(c,p))):.5;
+ const c=pts.length?geoCentroid({type:'MultiPoint',coordinates:pts}):tous, th=pts.length?Math.max(...pts.map(p=>geoDistance(c,p))):.5;
  const z=+Math.min(3.4,Math.max(1.15,.85/Math.sin(th+.06))).toFixed(2);
  // caméra : point de départ = cadrage de la scène ; puis vers chaque lieu (à 40 %) dans l'ordre où le texte le nomme, si le lieu est à plus de 3°
  const cites=pins.map(p=>({p,at:(premier(S.x,p[0])||[1e9])[0]})).filter(q=>q.at<1e9).sort((a,b)=>a.at-b.at);

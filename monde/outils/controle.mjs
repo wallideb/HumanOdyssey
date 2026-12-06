@@ -1,12 +1,12 @@
 // Contrôle de non-régression (plan vue monde, étape 1) : pour chaque fond de carte des scènes, une grille de points du cadre de la carte
 // d'origine ; chaque point doit tomber dans la même entité dans le tracé projeté d'origine et dans le tracé reconverti (lon/lat, quantifié).
 // Un écart à moins de TOL pixels d'une frontière d'origine est expliqué par l'arrondi ; tout autre écart est signalé.
-// Usage : node monde/outils/controle.mjs europe [pas en px]
+// Usage : node monde/outils/controle.mjs europe [pas en px] [tout]   (tout : instantanés de l'exploration libre, topo_tout.json)
 import fs from 'fs'; import {geoAzimuthalEqualArea,geoMercator,geoContains,geoArea} from 'd3-geo'; import {feature} from 'topojson-client';
 const carte=process.argv[2]||'europe', PAS=+(process.argv[3]||6), TOL=1.5, ROOT=new URL('../..',import.meta.url).pathname;
 const D=ROOT+'monde/donnees/'+carte+'/', P=JSON.parse(fs.readFileSync(D+'brut.json')).proj; // projection de la page de la carte (extraire.js)
 const pr=P.m?geoMercator().rotate([-P.lon0,0]).scale(P.s).translate(P.t):geoAzimuthalEqualArea().rotate(P.r||P.rot).scale(P.s).translate(P.t);
-const ORIG=JSON.parse(fs.readFileSync(D+'projete.json')), TOPO=JSON.parse(fs.readFileSync(D+'topo.json'));
+const SUF=process.argv[4]==='tout'?'_tout':'', ORIG=JSON.parse(fs.readFileSync(D+'projete'+SUF+'.json')), TOPO=JSON.parse(fs.readFileSync(D+'topo'+SUF+'.json'));
 const feats=feature(TOPO,TOPO.objects[Object.keys(TOPO.objects)[0]]).features;
 for(const f of feats) if(geoArea(f)>2*Math.PI){ const rv=p=>p.map(r=>r.slice().reverse()); const g=f.geometry; g.coordinates=g.type==='Polygon'?rv(g.coordinates):g.coordinates.map(rv); }
 const rings=d=>d.split('M').filter(Boolean).map(s=>s.replace(/Z$/,'').split('L').map(q=>q.split(',').map(Number)));
@@ -20,7 +20,7 @@ for(const [snap,ents] of Object.entries(ORIG)){
   const a=E.filter(e=>e.R.reduce((w,r)=>w+wind(pt,r),0)!==0).map(e=>e.n).sort().join('|');
   const ll=pr.invert(pt), b=N.filter(f=>geoContains(f,ll)).map(f=>f.properties.n).sort().join('|'); nb++;
   if(a===b) continue;
-  const near=E.some(e=>e.R.some(r=>r.some((q,i)=>i&&dseg(pt,r[i-1],q)<TOL)));
+  const near=E.some(e=>e.R.some(r=>r.some((q,i)=>dseg(pt,r[(i||r.length)-1],q)<TOL))); // segment de fermeture compris (dernier → premier point)
   if(near) ex++; else { ec++; if(det.length<15) det.push(`${snap} (${x},${y}) origine « ${a||'—'} » / reconverti « ${b||'—'} »`); } }
  tot+=nb; ecarts+=ec; expl+=ex; console.log(`${snap.padEnd(7)} ${String(E.length).padStart(3)} entités, ${nb} points : ${ex} écarts au bord d'une frontière (arrondi), ${ec} écarts non expliqués`); }
 console.log(`TOTAL ${tot} points, ${expl} écarts expliqués (< ${TOL} px d'une frontière), ${ecarts} non expliqués`); det.forEach(s=>console.log('  '+s));

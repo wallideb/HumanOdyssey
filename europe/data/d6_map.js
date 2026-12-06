@@ -91,6 +91,7 @@ const NAMEMAP={
 "Ilkhanate":"ilkhanate","Timurid Empire":"timurid","Safavid Empire":"safavid","Persia":[[1813.8,"persia"],[9999,"russia"]],"Mamluke Sultanate":"mamluk"
 };
 const LBL={
+"Ilkhanate":"Ilkhanat","Timurid Empire":"Timourides","Mamluke Sultanate":"Mamelouks","Safavid Empire":"Safavides",
 "Bosnia":"Royaume de Bosnie",
 "Alans":[[1050,null],[9999,"Coumans"]],"~Zone italienne d'Anatolie":[[1921.5,"Zone d'occupation italienne (Antalya)"],[9999,null]],"~Anatolie orientale":[[1920.92,"République d'Arménie (territoires revendiqués)"],[9999,null]],"Ottoman Sultanate":[[1922.87,null],[9999,null]],"Ukraine":[[1991.65,"RSS d'Ukraine"],[9999,null]],
 "Habsburg Netherlands":[[1556,"Pays-Bas des Habsbourg"],[9999,"Pays-Bas espagnols"]],"Prussia":[[1701,"Duché de Prusse"],[9999,null]],"Luxembourg":[[1556,"Pays-Bas des Habsbourg"],[1714.2,"Pays-Bas espagnols"],[1795.5,"Pays-Bas autrichiens"],[1815.4,null],[9999,null]],"Austrian Netherlands":[[1794.9,"Pays-Bas autrichiens"],[9999,null]],

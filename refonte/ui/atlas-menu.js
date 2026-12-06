@@ -41,7 +41,7 @@ function atlasPleinEcran(btn,cible){
 const ATLAS_VITESSES=[1,1.5,.75];   // vitesses de lecture des films (bouton qui les fait défiler)
 const ATLAS_TEL="(max-width:899px), (max-height:560px) and (pointer:coarse)";
 function atlasTel(){ return matchMedia(ATLAS_TEL).matches; }
-function atlasPubliee(cle){return !ATLAS_PUBLIEES||ATLAS_PUBLIEES.indexOf(cle)>=0||cle==="credits"||cle==="mentions"}
+function atlasPubliee(cle){cle=String(cle).replace(/^carte:/,"");return !ATLAS_PUBLIEES||ATLAS_PUBLIEES.indexOf(cle)>=0||cle==="credits"||cle==="mentions"}
 const ATLAS_AVENIR="À venir prochainement";
 /* Vrai = navigation dans le même onglet, avec fondu de sortie (site final). Faux = nouvel onglet (artefacts). */
 var ATLAS_SAME_TAB=window.ATLAS_SAME_TAB===true;
@@ -90,8 +90,13 @@ const atlasProgress=(function(){
 }catch(e){}})();
 
 /* ---- Liens internes ---- */
+/* Les six continents s'ouvrent sur le globe de la vue monde quand elle est publiée (décision du 6 décembre 2026) : résumé avant l'an
+   1000, ou exploration libre à l'année demandée ; « carte:<continent> » ouvre l'ancienne carte, gardée en réserve. */
+const ATLAS_GLOBE=["afrique","amnord","amsud","asie","europe","oceanie"];
 function atlasHref(cle,hash){
  let h=hash==null?"":typeof hash==="object"?Object.keys(hash).map(k=>hash[k]===true?k:k+"="+encodeURIComponent(hash[k])).join("&"):String(hash).replace(/^#/,"");
+ if(/^carte:/.test(cle))cle=cle.slice(6);
+ else if(ATLAS_GLOBE.indexOf(cle)>=0&&atlasPubliee("monde")){const a=(/(?:^|&)annee=(\d+)/.exec(h)||[])[1];h="continent="+cle+(a&&+a>=1000?"&libre&annee="+a:"");cle="monde"}
  if(!window.ATLAS_SAME_TAB){const v=Object.keys(atlasProgress.get("vu")).filter(k=>ATLAS_LINKS[k]);if(v.length)h+=(h?"&":"")+"vu="+v.join(".")}
  return(ATLAS_LINKS[cle]||"")+(h?"#"+h:"");
 }
@@ -99,7 +104,7 @@ function atlasHref(cle,hash){
    évite l'écran noir au changement de page. Une fois par page, seulement les pages publiées, jamais en mode économie de données. */
 const atlasPrecharges=new Set();
 function atlasPrefetch(cle){
- try{ if(!window.ATLAS_SAME_TAB||!ATLAS_LINKS[cle]||!atlasPubliee(cle)||atlasPrecharges.has(cle))return;
+ try{ if(!window.ATLAS_SAME_TAB||!ATLAS_LINKS[String(cle).replace(/^carte:/,"")]||!atlasPubliee(cle)||atlasPrecharges.has(cle))return;
   const c=navigator.connection; if(c&&(c.saveData||/(^|-)2g$/.test(c.effectiveType||"")))return;
   const u=new URL(atlasHref(cle),location.href); if(u.protocol==="file:"||u.href.split("#")[0]===location.href.split("#")[0])return;
   atlasPrecharges.add(cle); fetch(u.href.split("#")[0],{credentials:"same-origin",priority:"low"}).catch(()=>{});
@@ -119,7 +124,7 @@ function atlasGo(cle,hash){
  setTimeout(()=>{location.href=u},matchMedia("(prefers-reduced-motion:reduce)").matches?140:300);
 }
 function atlasLink(a){
- const k=a.getAttribute("data-atlas");if(!ATLAS_LINKS[k])return;
+ const k=a.getAttribute("data-atlas");if(!ATLAS_LINKS[k.replace(/^carte:/,"")])return;
  if(!atlasPubliee(k)){a.removeAttribute("href");a.removeAttribute("target");a.classList.add("is-avenir");a.setAttribute("aria-disabled","true");
   const st=a.querySelector(".ak-link__state");if(st)st.textContent=ATLAS_AVENIR;
   else if(!a.querySelector(".ak-avenir")&&a.classList.contains("ak-link")){const b=document.createElement("span");b.className="ak-link__state ak-avenir";b.textContent=ATLAS_AVENIR;a.appendChild(b)}

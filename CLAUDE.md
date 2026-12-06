@@ -106,6 +106,10 @@ Crochet de test dans les cartes : `window.__atlas` (setMode, setYear, start, sto
   reste grisée dans les menus avec « À venir prochainement ».
 - **Téléphone** : une seule règle, `atlasTel()` / `ATLAS_TEL` du kit (`refonte/ui/atlas-menu.js`), utilisée par l'accueil et le film ;
   les cartes gardent encore leur seuil de 820 px (à harmoniser avec le nettoyage de leur CSS).
+- **Continents → globe** : quand la vue monde est publiée, `atlasHref` du kit envoie les six continents sur le globe
+  (`monde/index.html#continent=<carte>`, ou `&libre&annee=AAAA` si une année ≥ 1000 est demandée) ; `carte:<continent>` ouvre l'ancienne
+  carte, gardée en réserve. Résumés : les cinq autres continents sont dessinés à la même année (couches chargées après la première,
+  partage du globe par `coeur()` de `monde/outils/coeurs.mjs`, injectée par `monde/build.py`).
 - Les liens entre pages sont dans `ATLAS_LINKS` (`refonte/ui/atlas-menu.js`) : URL d'artefacts claude.ai, remplacées par des chemins
   relatifs par `tools/build_site.py`.
 - Signalement d'une erreur : drapeau (`data-sig`) dans chaque carton et chaque fiche des cartes, dans le carton d'étape de l'accueil

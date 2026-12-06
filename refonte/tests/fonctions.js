@@ -59,7 +59,7 @@ const INTRO=()=>{ try{ for(const k of ['asie','afrique','amsud','amnord','europe
  // passerelles
  await E(pg,()=>document.querySelector('#atlasb').click()); await pg.waitForTimeout(200);
  const M=await E(pg,()=>[...document.querySelectorAll('#atlasmenu a[data-atlas]:not([aria-current]):not(.ak-menu__pied a)')].map(a=>a.dataset.atlas+'→'+a.getAttribute('href')+'|'+a.target+'|'+a.rel));
- ok('menu de l\'atlas : accueil, film et cinq autres cartes à la même année',M.length===7&&M.filter(x=>/#annee=1500/.test(x)).length===5&&M.every(x=>/\|_blank\|noopener/.test(x))&&M.some(x=>x.startsWith('accueil→'))&&M.some(x=>x.startsWith('antiquite→')),M.join(' ; '));
+ ok('menu de l\'atlas : accueil, film et cinq autres cartes à la même année',M.length===7&&M.filter(x=>/[#&]annee=1500/.test(x)).length===5&&M.every(x=>/\|_blank\|noopener/.test(x))&&M.some(x=>x.startsWith('accueil→'))&&M.some(x=>x.startsWith('antiquite→')),M.join(' ; '));
  await E(pg,()=>{ document.querySelector('#atlasb').click(); document.querySelector('#resume').click(); }); await pg.waitForTimeout(700);
  ok('film d\'avant l\'an 1000 : carton à droite et frise des scènes',await E(pg,()=>!document.querySelector('#icarton').hidden&&!document.querySelector('#ifrise').hidden&&document.querySelectorAll('#ifScenes button').length>3));
  await E(pg,()=>{ const b=document.querySelectorAll('#ifScenes button'); b[b.length-1].click(); }); await pg.waitForTimeout(500);
@@ -123,7 +123,7 @@ const INTRO=()=>{ try{ for(const k of ['asie','afrique','amsud','amnord','europe
  ok('M2 : bouton de thème clair / sombre',await E(pg,()=>document.documentElement.getAttribute('data-theme'))==='dark'&&th0!=='dark'); await E(pg,()=>document.querySelector('#m2theme').click());
  await E(pg,()=>document.dispatchEvent(new CustomEvent('atlas:fin'))); await pg.waitForTimeout(1300);
  Z=await E(pg,()=>{ const f=document.querySelector('#m2fin'); return {ouvert:!f.hidden,liens:[...f.querySelectorAll('a[data-atlas]')].map(a=>a.dataset.atlas+'|'+(a.getAttribute('href')||'').split('#')[1]),boutons:f.querySelectorAll('[data-fin]').length}; });
- ok('M2 : fin de frise « La suite » (cinq autres cartes, film, accueil)',Z.ouvert&&Z.liens.length===7&&Z.liens.filter(l=>/\|annee=1000/.test(l)).length===5&&Z.boutons>=2,JSON.stringify(Z));
+ ok('M2 : fin de frise « La suite » (cinq autres cartes, film, accueil)',Z.ouvert&&Z.liens.length===7&&Z.liens.filter(l=>/[|&]annee=1000/.test(l)).length===5&&Z.boutons>=2,JSON.stringify(Z));
  await E(pg,()=>document.querySelector('#m2fin [data-fin="debut"]').click()); await pg.waitForTimeout(500); ok('M2 : « Revoir depuis l\'an 1000 »',await E(pg,()=>document.querySelector('#m2fin').hidden&&+document.querySelector('#range').value===1000));
  await E(pg,()=>window.__atlas.start()); await pg.waitForTimeout(4200);
  ok('M2 : en lecture, l\'interface s\'efface après 3 s sans geste et revient au mouvement',await E(pg,()=>document.querySelector('.app').classList.contains('ak-idle'))&&await (async()=>{ await pg.mouse.move(300,300); await pg.mouse.move(320,320); await pg.waitForTimeout(150); return E(pg,()=>!document.querySelector('.app').classList.contains('ak-idle')); })()); await E(pg,()=>window.__atlas.stop());

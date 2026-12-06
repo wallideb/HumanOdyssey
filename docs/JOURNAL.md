@@ -634,3 +634,22 @@ Audit par clics réels (`AUDIT_BASE=https://wallideb.github.io/HumanOdyssey/dev/
     visite cliqué depuis l'accueil jusqu'au panneau d'étape (bureau, téléphone). Défaut vu sur capture et corrigé : années
     affichées « 1 789 apr. J.-C. » → « 1789 » (`fmtY` / `fmtYear` du moteur des films : pas d'espace des milliers dans une
     année, pas d'ère après l'an 1000 ; oracle identique). Reste à faire par l'utilisateur : fluidité sur un vrai téléphone.
+- **Tout sur le globe (6 décembre 2026, demande de l'utilisateur : « je t'avais explicitement demandé de faire exactement comme le
+  moteur commun au peuplement / antiquité, et que tout se fasse sur un globe où on peut aller regarder partout ailleurs »)** :
+  - constat : les résumés sur le globe n'étaient atteignables que par la fin du film antique ; accueil et menu ouvraient encore les
+    anciennes cartes (et leur résumé à plat). Intégration (étape 7 du plan) laissée à tort « à décider » ;
+  - une règle dans le kit (`atlasHref`) : quand la vue monde est publiée, les six continents ouvrent le globe partout (accueil,
+    menu, liens des films et des cartes) ; année ≥ 1000 demandée → exploration libre à cette année ; anciennes cartes en réserve
+    (`carte:<continent>`, lien discret « Ancienne carte … (version précédente) » à la fin des résumés, choix de l'utilisateur) ;
+    accueil : « Explorer sur le globe », modes Essentiel / Complet masqués (le globe ne les a pas encore) ; adresse `#libre` lue
+    aussi au changement d'adresse ; liens des écrans de texte de la vue monde enfin pourvus d'adresse (clavier) ;
+  - résumés : les cinq autres continents dessinés à la même année, sous le continent choisi (scène qui couvre l'année, sinon la
+    plus proche à 50 ans près ; tracés dans leur propre cœur, `coeur()` de `coeurs.mjs` injectée telle quelle ; un État déjà montré
+    ne l'est pas deux fois) ; couches chargées après la première ; brouillard inchangé (voile visuel) ;
+  - accueil : visites thématiques au survol d'un continent du globe (pastille, délai de 450 ms pour l'atteindre), menu circulaire
+    (ovale sur téléphone) avec croix au centre, Échap ; au doigt, premier toucher = étiquette et pastille, second = ouverture ;
+    rangée de boutons par continent pour le clavier (remplace la longue liste) ;
+  - tests mis à jour (adresses attendues = celles du kit) : cartes 12/12, accueil 77, film 70/70, site dev et main TOUT PASSE,
+    oracle identique (film antique et six résumés), clics réels des entrées et du menu circulaire (bureau, téléphone), captures
+    relues ; `docs/site.md5` régénéré.
+  - noté pour plus tard (utilisateur) : frontières des résumés moins précises que celles des cartes (lignes droites).

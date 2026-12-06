@@ -43,11 +43,13 @@ EV = [[e['y'], e['ll'], [[v['carte'], v['t'], v['x'], v.get('fin') or 0, 1 if v.
 X['vis'] = couche('visites', 'explorerVisites(' + json.dumps([{k: v[k] for k in ('id', 'carte', 'title', 'intro')} | {'steps': [[e['y'], e['lon'], e['lat'], e['place'], e['t'], e['x'], e.get('src') or []] for e in v['steps']]} for v in json.load(open(ICI + '/donnees/monde/visites.json', encoding='utf-8'))], ensure_ascii=False, separators=(',', ':')) + ');')   # visites guidées (fusion.mjs)
 X['ev'] = couche('evenements', 'explorerEv(' + json.dumps(EV, ensure_ascii=False, separators=(',', ':')) + ');')
 # le continent est lu dans l'adresse (#continent=asie) ; changer de continent recharge la page
-charger = ('(function(){ const U=%s, c=(/(?:^|[#&])continent=(\\w+)/.exec(location.hash)||[])[1], s=document.createElement("script"); window.ATLAS_EXPLO=%s;'
+charger = ('(function(){ const U=%s, c=(/(?:^|[#&])continent=(\\w+)/.exec(location.hash)||[])[1], s=document.createElement("script"); window.ATLAS_EXPLO=%s; window.ATLAS_RESUMES=U;'
            ' s.src=U[c]||U.europe; s.onerror=()=>console.error("couche introuvable",s.src); document.head.append(s); })();') % (json.dumps(URL), json.dumps(X))
+# partage du globe entre les six continents : la fonction de monde/outils/coeurs.mjs, telle quelle (une seule règle)
+COEUR = re.search(r'const nordAfrique=.*?\n}\n', rd(ICI + '/outils/coeurs.mjs'), re.S).group(0).replace('export function', 'function')
 for k, v in [('/*AKCSS*/', rd(R + 'ui/atlas-kit.css')), ('/*AKICONS*/', rd(R + 'ui/atlas-icons.js')), ('/*AKMENU*/', rd(R + 'ui/atlas-menu.js')),
              ('/*TERRE*/', rd(R + 'globe/terre.js')), ('/*TERRE2048*/', rd(R + 'globe/terre_2048.js')),
-             ('/*DEMARRER*/', charger), ('/*TOPO*/', 'COUCHE.topo'), ('/*POPULATION*/', ''), ('/*IMAGES*/', '{}'), ('/*LIEUX*/', '{}'), ('/*META*/', 'null'), ('/*ANC*/', '[]'), ('/*FILM*/', 'COUCHE.film')]:
+             ('/*DEMARRER*/', charger), ('/*TOPO*/', 'COUCHE.topo'), ('/*POPULATION*/', ''), ('/*IMAGES*/', '{}'), ('/*LIEUX*/', '{}'), ('/*META*/', 'null'), ('/*ANC*/', '[]'), ('/*FILM*/', 'COUCHE.film'), ('/*COEUR*/', COEUR)]:
     assert s.count(k) == 1, k
     s = s.replace(k, v)
 open(ICI + '/monde.html', 'w', encoding='utf-8').write(s)

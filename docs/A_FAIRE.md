@@ -29,11 +29,16 @@
 - Données après l'an 1000 sur le globe et le temps (`monde/donnees/monde/`) : à chaque continent modifié, relancer
   `evenements.js` et `fusion.mjs`, relire `liens.md` et compléter `liens.json`. Restent 75 étapes de visites sans événement
   rattaché (lieu et date gardés) et les rapprochements « suite » à étendre pour des visites d'un continent à l'autre.
-- Visites guidées faites (`#continent=<carte>&visite=<id>`, menu de l'accueil visible si la vue monde est publiée). À faire :
-  visites d'un continent à l'autre ; le menu de l'accueil (28 visites) est long sur téléphone, à regrouper si l'utilisateur le juge.
+- Visites guidées faites (`#continent=<carte>&visite=<id>`). Accueil : au survol d'un continent du globe, pastille « Visites
+  thématiques », menu circulaire (croix au centre) ; rangée de boutons pour le clavier. À faire : visites d'un continent à l'autre.
 - Mesurer la fluidité sur un vrai ordinateur et un vrai téléphone (objectif 60 / 30 images/s) ; Safari non testé.
 - Moteur B (MapLibre) abandonné (évaluation du 6 décembre 2026) : le moteur des films suffit pour l'exploration libre.
-- La vue monde n'est pas dans le menu de l'atlas (seule entrée : la fin du film antique) : à décider avec l'utilisateur.
+- Entrées (6 décembre 2026, demande de l'utilisateur) : les six continents ouvrent le globe partout (accueil, menu, liens ; règle
+  `atlasHref` du kit) quand la vue monde est publiée ; les anciennes cartes restent en réserve (`carte:<continent>`, lien discret
+  de l'écran de fin des résumés). Le globe n'a pas encore les modes Essentiel / Complet (masqués sur l'accueil).
+- Frontières des résumés moins précises que celles des cartes (nombreuses lignes droites, ex. Europe avant l'an 1000) : remarque
+  de l'utilisateur du 6 décembre 2026, « on reverra après ». Cause à vérifier (densification et quantification dans
+  `monde/outils/extraire.js`, simplification des tracés).
 
 ## 2. Contenus
 - `corrections/A_RELIRE.csv` : 587 lignes de l'audit du 28 novembre non appliquées ou à relire.

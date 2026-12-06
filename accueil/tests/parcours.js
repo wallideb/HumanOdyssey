@@ -112,21 +112,22 @@ const BRUIT=/Failed to load resource/;   // ligne réseau du navigateur pour un 
  /* G. choix des explorations et liens vers les huit pages */
  { const s=await ouvrir(b,'bureau',{hash:'explorer',stock:{vu:{asie:1},'reprise.asie':'annee=1453'}}), {pg}=s; await pg.waitForTimeout(2500); const e=await s.etat();
   ok('G : #explorer ouvre directement le choix des explorations',e.mode==='explorer');
-  const liens=await pg.evaluate(()=>{ const o={}; document.querySelectorAll('#explorer a.ac-carte').forEach(a=>{ o[a.dataset.k]=a.href; }); return o; });
-  const attendu=await pg.evaluate(()=>ATLAS_LINKS);
+  const liens=await pg.evaluate(()=>{ const o={}; document.querySelectorAll('#explorer a.ac-carte').forEach(a=>{ o[a.dataset.k]=a.getAttribute('href'); }); return o; });
+  // adresse attendue : celle du kit (les continents ouvrent le globe de la vue monde quand elle est publiée, atlasHref)
+  const attendu=await pg.evaluate(()=>{ const o={}; ATLAS_PAGES.forEach(p=>{ o[p[0]]=atlasHref(p[0]).replace(/[#&]vu=.*$/,''); }); return o; }), globe=await pg.evaluate(()=>atlasPubliee('monde'));
   ok('G : sept cartes illustrées (film + six cartes) avec la bonne adresse',['antiquite','afrique','amnord','amsud','asie','europe','oceanie'].every(k=>liens[k]&&liens[k].indexOf(attendu[k])===0),Object.keys(liens).join(' '));
   ok('G : carte déjà visitée et reprise (Asie)',/annee=1453/.test(liens.asie)&&await pg.evaluate(()=>{ const a=document.querySelector('a.ac-carte[data-k=asie]'); return !a.querySelector('.ac-carte__etat').hidden&&/Reprendre/.test(a.textContent); }));
   ok('G : vignettes de la planète peintes',await pg.evaluate(()=>document.querySelectorAll('canvas.is-pret').length)===7);
-  await pg.click('#seg button[data-value=complet]'); await pg.waitForTimeout(150);
-  ok('G : choix « Complet » transmis aux cartes (mode=complet)',/mode=complet/.test(await pg.getAttribute('a.ac-carte[data-k=europe]','href')));
+  if(!globe) await pg.click('#seg button[data-value=complet]'); await pg.waitForTimeout(150);
+  ok(globe?'G : modes de lecture masqués (les continents ouvrent le globe)':'G : choix « Complet » transmis aux cartes (mode=complet)',globe?await pg.isHidden('.ac-modes'):/mode=complet/.test(await pg.getAttribute('a.ac-carte[data-k=europe]','href')));
   await pg.click('.ak-brand'); await pg.waitForTimeout(400);
-  const menu=await pg.evaluate(()=>Array.from(document.querySelectorAll('.ak-menu__panel a[data-atlas]:not(.ak-menu__pied a)')).map(a=>a.dataset.atlas+'='+a.href));
+  const menu=await pg.evaluate(()=>Array.from(document.querySelectorAll('.ak-menu__panel a[data-atlas]:not(.ak-menu__pied a)')).map(a=>a.dataset.atlas+'='+a.getAttribute('href')));
   ok('G : menu de l\'atlas : huit pages',menu.length===8&&(await pg.evaluate(()=>ATLAS_PAGES.map(p=>p[0]))).every(k=>menu.some(m=>m.indexOf(k+'='+attendu[k])===0)),menu.length+' liens');
   await pg.keyboard.press('Escape'); await pg.waitForTimeout(300);
   await pg.hover('a.ac-carte[data-k=afrique]'); await pg.waitForTimeout(1700); const g=await s.etat();
   await pg.mouse.move(g.cx,g.cy); await pg.waitForTimeout(200); await pg.mouse.down(); await pg.mouse.up(); await pg.waitForTimeout(200);
   const ouv=await pg.evaluate(()=>window.__ouvertures);
-  ok('G : clic sur un continent du globe = ouverture de sa carte',ouv.length===1&&ouv[0].indexOf(attendu.afrique)===0,ouv.join(' '));
+  ok('G : clic sur un continent du globe = ouverture de son exploration',ouv.length===1&&ouv[0].indexOf(attendu.afrique)===0,ouv.join(' '));
   await pg.click('#explorer [data-preambule]'); await pg.waitForTimeout(200); const pre=await pg.evaluate(()=>document.querySelector('#prTexte').textContent.length);
   await pg.keyboard.press('Escape'); ok('G : préambule (texte complet) ouvert puis fermé à Échap',pre>1200&&await pg.isHidden('#preambule'),pre+' caractères');
   ok('G : pied de page : sources, crédits, avertissement',await pg.evaluate(()=>{ const t=document.querySelector('.ac-apropos').textContent; return /Principales sources/.test(t)&&/Natural Earth/.test(t)&&/Avertissement/.test(t)&&/musique/.test(t); }));

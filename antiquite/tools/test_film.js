@@ -97,7 +97,7 @@ const check=(nom,cond,detail)=>{ if(cond){ ok++; console.log('ok   '+nom); } els
  await p.evaluate(()=>{ const P=__film.PLANS[26]; __film.seek(P.t0+P.len*.7); __film.play(); }); await p.waitForTimeout(300);
  let xy=await p.evaluate(()=>__film.locate('parthe')||__film.locate('Rome')||__film.locate('Han'));
  await p.mouse.click(xy[0],xy[1]); await p.waitForTimeout(500);
- r=await p.evaluate(()=>{ const f=document.querySelector('#fiche'); return {on:f.classList.contains('is-open'),joue:__film.playing(),txt:f.innerText.slice(0,80),liens:[...f.querySelectorAll('a')].map(a=>a.href.slice(0,90))}; });
+ r=await p.evaluate(()=>{ const f=document.querySelector('#fiche'); return {on:f.classList.contains('is-open'),joue:__film.playing(),txt:f.innerText.slice(0,80),liens:[...f.querySelectorAll('a')].map(a=>a.href.slice(0,200))}; });
  check('clic sur un territoire : pause et fiche avec « En savoir plus » et lien vers une carte',r.on&&!r.joue&&r.liens.length===2&&/wikipedia/.test(r.liens[0])&&/annee=1000/.test(r.liens[1]),r);
  await p.keyboard.press('Escape'); await p.waitForTimeout(200); check('Échap ferme la fiche',await p.evaluate(()=>!document.querySelector('#fiche').classList.contains('is-open')));
  // glisser et molette : pause, puis retour de la caméra à la reprise

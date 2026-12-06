@@ -18,7 +18,7 @@ Ce document est un plan : rien n'est codé.
 
 | Question | Décision | Conséquence pour le plan |
 |---|---|---|
-| Film antique absorbé dans la vue monde ? | **Non.** Il reste un film à part, comme « Le peuplement de la Terre » : peu d'informations, il donne envie d'aller plus loin | La vue monde couvre l'an 1000 → 2026 en exploration libre. Avant l'an 1000, chaque continent a un **résumé sur rail** (les scènes d'intro actuelles), sans possibilité d'aller voir autour |
+| Film antique absorbé dans la vue monde ? | **Non.** Il reste un film à part, comme « Le peuplement de la Terre » : peu d'informations, il donne envie d'aller plus loin | La vue monde couvre l'an 1000 → 2026 en exploration libre. Avant l'an 1000, chaque continent a un **résumé sur rail** (les scènes d'intro actuelles). **Précision de l'utilisateur (6 décembre 2026)** : tout se passe sur un seul globe où l'on peut aller regarder partout ailleurs, la caméra restant centrée sur l'exploration choisie ; le brouillard n'est qu'un voile visuel (les autres continents sont dessinés à la même année) |
 | Fond de carte | **Le globe du film** (texture satellite), même au zoom fort | Pas de style « carte ancienne ». Textures plus fines seulement si nécessaire, par niveaux de détail (LOD) selon le zoom |
 | Première version | **Le film « avant l'an 1000 » d'un seul continent** | Enchaînement : fin du film antique → invitation à choisir un continent (cartes à droite, comme aujourd'hui) → la caméra vole vers ce continent → question « Voulez-vous voir le résumé avant l'an 1000, restreint à ce continent, avant de poursuivre l'exploration librement ? ». Ce premier jalon valide le moteur, le rendu, la fluidité, l'affichage des informations et l'interactivité |
 | Portée du brouillard | Réglable si le travail se fait sur l'appareil de l'utilisateur, sinon fixe | Le dessin se fait **entièrement dans le navigateur** (site statique, aucun serveur de calcul) : la portée sera **réglable**, avec une valeur par défaut choisie selon l'appareil (téléphone plus serré) |
@@ -242,7 +242,7 @@ Chaque étape est commitée, testée et vérifiée sur les planches de captures,
 | 4. Exploration libre, premier continent | 1000 → 2026, morceaux par proximité, brouillard, fiches, événements, modes Essentiel/Complet | Parité avec la carte actuelle du continent (tableau de parité) |
 | 5. Autres continents | Mêmes étapes pour les cinq autres ; recollage des recouvrements (4.2) ; changement de continent en vol, même année ; phrases de liaison relues | Toute la Terre explorable ; vrais conflits soumis à l'utilisateur |
 | 6. Vérification | Scénarios `tools/ux_scenarios.js`, audit complet, budget de poids et de performance | « FIN » sur tous les scénarios, défauts corrigés |
-| 7. Intégration | Lien depuis l'accueil et le menu ; les six cartes restent accessibles | Mise en ligne sur `dev`, puis décision de l'utilisateur pour `main` et pour le retrait éventuel des cartes |
+| 7. Intégration | Lien depuis l'accueil et le menu ; les six cartes restent accessibles (**fait sur `dev` le 6 décembre 2026** : les continents ouvrent le globe, cartes en réserve, lien discret) | Mise en ligne sur `dev`, puis décision de l'utilisateur pour `main` et pour le retrait éventuel des cartes |
 
 ### État des étapes (5 décembre 2026, Europe)
 - **Étape 1 faite** : `monde/outils/extraire.js` relit les 13 scènes de la carte d'Europe et ramène leurs tracés en longitude et

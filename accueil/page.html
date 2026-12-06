@@ -141,7 +141,19 @@ html,body{margin:0;height:100%;background:#05070d;overflow:hidden}
 .ac-ex-titre:focus{outline:none}
 .ac-ex-tete .ak-lead{max-width:40em;color:rgba(242,234,214,.86);font-size:16px}
 .ac-ex-sec{display:grid;gap:10px}
-.ac-vis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px 18px}.ac-vis__c{margin:8px 0 2px;font-weight:700;color:var(--ak-muted)}.ac-vis a{display:block;padding:5px 0;color:inherit;text-decoration:none;border-bottom:1px solid var(--ak-line)}.ac-vis a:hover{color:var(--ak-gold)}.ac-vis a span{opacity:.6;font-size:.86em;white-space:nowrap}
+.ac-visb{display:flex;flex-wrap:wrap;gap:8px}
+.ac-pill{position:absolute;z-index:4;transform:translate(-50%,0);display:inline-flex;align-items:center;gap:7px;min-height:36px;padding:0 14px;border-radius:999px;font:600 13px var(--ak-f-body);color:var(--ak-gold-ink);cursor:pointer;white-space:nowrap}
+.ac-pill .ak-ic{color:var(--ak-gold)}
+.ac-rad{position:fixed;inset:0;z-index:40;background:radial-gradient(circle at var(--cx) var(--cy),rgba(6,10,20,.35),rgba(6,10,20,.82) 70%)}
+.ac-rad__c{position:absolute;left:var(--cx);top:var(--cy);transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center}
+.ac-rad__c .ak-label{margin:0;max-width:150px}
+.ac-rad__x{width:56px;height:56px;border-radius:50%}
+.ac-rad__it{position:absolute;left:var(--cx);top:var(--cy);width:var(--iw);padding:10px 12px;border:1px solid var(--ak-line);border-radius:14px;background:rgba(11,18,32,.92);color:inherit;text-decoration:none;font:500 13.5px/1.3 var(--ak-f-body);text-align:center;opacity:0;transform:translate(-50%,-50%) scale(.3);transition:transform .45s var(--ak-ease),opacity .3s,border-color .2s;transition-delay:calc(var(--i)*45ms)}
+.ac-rad__it small{display:block;margin-top:4px;font:500 11px var(--ak-f-mono);color:var(--ak-gold);letter-spacing:.04em}
+.ac-rad__it:hover,.ac-rad__it:focus-visible{border-color:var(--ak-gold)}
+.ac-rad.is-on .ac-rad__it{opacity:1;transform:translate(-50%,-50%) translate(var(--dx),var(--dy))}
+.ac.vis-rad .ac-ex,.ac.vis-rad #explorer{opacity:0;pointer-events:none;transition:opacity .25s}
+@media (prefers-reduced-motion:reduce){.ac-rad__it{transition:opacity .2s;transition-delay:0s}}
 .ac-cartes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
 .ac-carte{position:relative;display:flex;flex-direction:column;min-width:0;border:1px solid var(--ak-line);border-radius:14px;background:rgba(11,18,32,.72);overflow:hidden;color:inherit;text-decoration:none;transition:border-color .2s,transform .28s var(--ak-ease),background-color .2s}
 .ac-carte:hover,.ac-carte:focus-visible{border-color:var(--ak-gold);background:rgba(16,26,44,.86);transform:translateY(-2px)}
@@ -215,7 +227,7 @@ html,body{margin:0;height:100%;background:#05070d;overflow:hidden}
     pointer-events:none ne défile pas, même si son contenu reçoit le toucher (retour de l'utilisateur, décembre 2026) */
  .ac-explorer{width:auto;left:0;top:30dvh;padding:0;pointer-events:auto;background:linear-gradient(180deg,rgba(5,7,13,0) 0,rgba(5,7,13,.93) 56px)}
  .ac-ex-in{margin-top:0;padding:44px 16px 28px;gap:20px;pointer-events:auto}
- .ac-cartes{grid-template-columns:minmax(0,1fr);gap:10px} .ac-vis{grid-template-columns:minmax(0,1fr)}
+ .ac-cartes{grid-template-columns:minmax(0,1fr);gap:10px}
  .ac-carte,.ac-carte--film{flex-direction:row}
  .ac-carte__img,.ac-carte--film .ac-carte__img{flex:0 0 116px;aspect-ratio:auto;min-height:118px}
  .ac-carte--film .ac-carte__corps{padding:11px 14px 13px}
@@ -240,6 +252,8 @@ html,body{margin:0;height:100%;background:#05070d;overflow:hidden}
 <div class="ak-scene ak-stage ac" id="scene" data-mode="ouverture" data-lecture="0">
  <canvas id="terre" aria-hidden="true"></canvas>
  <svg id="ov" role="img" aria-label="La Terre vue de l'espace, avec les routes du peuplement"><g id="gR"></g><g id="gM"></g><g id="gT"></g><g id="gH"></g></svg>
+ <button class="ac-pill ak-glass" id="cPill" type="button" hidden></button>
+ <div class="ac-rad" id="visRad" hidden role="dialog" aria-modal="true" aria-labelledby="radT"><div class="ac-rad__c" id="radC"><p class="ak-label" id="radT"></p><button class="ak-btn ak-btn--icon ac-rad__x" id="radX" type="button" aria-label="Fermer les visites thématiques, revenir au choix des explorations"></button></div></div>
  <div class="ac-voile ac-voile--o"></div><div class="ac-voile ac-voile--f"></div><div class="ac-voile ac-voile--e"></div>
 
  <div class="ac-haut">
@@ -317,8 +331,8 @@ html,body{margin:0;height:100%;background:#05070d;overflow:hidden}
     <div class="ac-cartes" id="exCartes"></div>
    </div>
    <div class="ac-ex-sec" id="exVisSec" hidden>
-    <p class="ak-label">Visites guidées <span>sur le globe, de l'an 1000 à aujourd'hui</span></p>
-    <div class="ac-vis" id="exVis"></div>
+    <p class="ak-label">Visites thématiques <span>au survol d'un continent du globe, ou ici</span></p>
+    <div class="ac-visb" id="exVis"></div>
    </div>
    <div class="ac-modes">
     <p class="ak-label">Deux façons de lire chaque carte</p>
@@ -494,7 +508,7 @@ const gR=$("#gR"), gM=$("#gM"), gT=$("#gT"), gH=$("#gH");
 function echantillonner(pts){ const out=[]; for(let i=0;i<pts.length-1;i++){ const f=d3.geoInterpolate(pts[i],pts[i+1]); const n=Math.max(8,Math.round(d3.geoDistance(pts[i],pts[i+1])*120)); for(let j=0;j<n;j++) out.push(f(j/n)); } out.push(pts[pts.length-1]); return out; }
 const SMP=new Map(); for(const s of STEPS) for(const r of (s.r||[])) SMP.set(r,echantillonner(r.p));
 const routesJusqua=(i,toutes)=>{ const o=[]; for(let j=0;j<=i;j++) for(const r of (STEPS[j].r||[])) o.push({r,smp:SMP.get(r),t:toutes||j<i?1:0,old:toutes||j<i}); return o; };
-let attente=false, shown=[], cur=-1, tAnim=0, tLect=0, tChange=0, playing=false, libre=false, hoverK=null, hoverLL=null, vitesse=1;
+let attente=false, shown=[], cur=-1, tAnim=0, tLect=0, tChange=0, playing=false, libre=false, hoverK=null, hoverLL=null, hoverTouche=false, hoverT=0, vitesse=1;
 const visible=p=>d3.geoDistance(p,[cam.lon,cam.lat])<Math.PI/2-.02;
 function etiquette(cls,x,y,s,op,boites){ const lim=paysage&&mode==="film"?W/2-4:tel||mode!=="film"?W-6:W-436, cw=tel?8.2:7.4, fin=x+s.length*cw+10>lim&&x>s.length*cw+30;
  /* ni à droite ni à gauche : le nom est ramené dans la place libre (téléphone couché : il passait sous le carton) */
@@ -534,7 +548,9 @@ function tracer(){
   hm+='<g class="mk"><circle class="pulse" cx="'+p[0].toFixed(1)+'" cy="'+p[1].toFixed(1)+'" r="5"/><circle class="dot" cx="'+p[0].toFixed(1)+'" cy="'+p[1].toFixed(1)+'" r="5"/></g>';
   if(op>0) ht+=placer(p,m.l,op,pris,points.filter(q=>q!==null&&(q[0]!==p[0]||q[1]!==p[1]))); }
  if(hoverK&&mode==="explorer"&&hoverLL&&visible(hoverLL)){ const p=proj(hoverLL);
-  hh='<text class="hov" x="'+p[0].toFixed(1)+'" y="'+(p[1]-14).toFixed(1)+'">'+esc(CONT[hoverK].n)+'</text><text class="hov2" x="'+p[0].toFixed(1)+'" y="'+(p[1]+6).toFixed(1)+'">'+(!ATLAS_LINKS[hoverK]?"PAS DE CARTE":atlasPubliee(hoverK)?"CLIQUER POUR OUVRIR":ATLAS_AVENIR.toUpperCase())+'</text>'; }
+  hh='<text class="hov" x="'+p[0].toFixed(1)+'" y="'+(p[1]-14).toFixed(1)+'">'+esc(CONT[hoverK].n)+'</text><text class="hov2" x="'+p[0].toFixed(1)+'" y="'+(p[1]+6).toFixed(1)+'">'+(!ATLAS_LINKS[hoverK]?"PAS DE CARTE":!atlasPubliee(hoverK)?ATLAS_AVENIR.toUpperCase():hoverTouche?"TOUCHER ENCORE POUR EXPLORER":"CLIQUER POUR EXPLORER")+'</text>'; }
+ { const L=hh&&!radK?visDe(hoverK):[], p=L.length?proj(hoverLL):null, v=p?hoverK+"|"+Math.round(p[0])+"|"+Math.round(p[1]):"";
+  if(v!==tracer.pill){ tracer.pill=v; pill.hidden=!p; if(p){ pill.style.left=p[0]+"px"; pill.style.top=(p[1]+18)+"px"; if(pill.dataset.k!==hoverK){ pill.dataset.k=hoverK; pill.innerHTML=akIcon("visite",16)+"Visites thématiques · "+L.length; } } } }
  if(h!==tracer.h) gR.innerHTML=tracer.h=h; if(hm!==tracer.hm) gM.innerHTML=tracer.hm=hm; if(ht!==tracer.ht) gT.innerHTML=tracer.ht=ht; if(hh!==tracer.hh) gH.innerHTML=tracer.hh=hh;   // n'écrire que ce qui a changé
 }
 function rendre(){ const R=lay.R*cam.z;
@@ -717,11 +733,13 @@ ov.addEventListener("pointermove",e=>{
  if(drag){ const dx=e.clientX-drag.x, dy=e.clientY-drag.y; drag.moved=Math.max(drag.moved,Math.hypot(dx,dy)); if(drag.moved<5) return;
   if(mode==="film"&&!libre) liberer(); tw=null; auto=false; ov.classList.add("drag"); hoverK=null;
   const k=180/Math.PI/(lay.R*cam.z); cam.lon=drag.lon-dx*k; cam.lat=clamp(drag.lat+dy*k,-80,80); force=true; return; }
- if(mode==="explorer"&&e.pointerType==="mouse"){ const h=pick(e), k=h&&h.k; if(k!==hoverK||h) force=true; hoverK=k; hoverLL=h&&h.ll; ov.classList.toggle("hot",!!h); } });
+ if(mode==="explorer"&&e.pointerType==="mouse"&&!radK){ const h=pick(e), k=h&&h.k; ov.classList.toggle("hot",!!h); clearTimeout(hoverT);
+  if(k!==hoverK){ const poser=()=>{ force=true; hoverK=k; hoverLL=h&&h.ll; hoverTouche=false; }; if(hoverK&&!pill.hidden) hoverT=setTimeout(poser,450); else poser(); } } });   // étiquette posée à l'entrée sur le continent ; délai avant d'en changer : le temps d'atteindre la pastille   // étiquette posée à l'entrée sur le continent : la pastille reste atteignable
 function finPointeur(e){ pts.delete(e.pointerId); if(pts.size<2) pinch=null; const d=drag; drag=null; ov.classList.remove("drag");
- if(d&&d.moved<6&&mode==="explorer"&&e.type==="pointerup"){ const h=pick(e); if(h) ouvrir(h.k); } }
+ if(d&&d.moved<6&&mode==="explorer"&&e.type==="pointerup"){ const h=pick(e); if(!h){ if(hoverTouche){ hoverK=null; hoverTouche=false; force=true; } return; }
+  if(e.pointerType!=="mouse"&&visDe(h.k).length&&!(hoverTouche&&hoverK===h.k)){ hoverK=h.k; hoverLL=h.ll; hoverTouche=true; force=true; return; } ouvrir(h.k); } }
 ov.addEventListener("pointerup",finPointeur); ov.addEventListener("pointercancel",finPointeur);
-ov.addEventListener("pointerleave",()=>{ if(hoverK){ hoverK=null; force=true; } ov.classList.remove("hot"); });
+ov.addEventListener("pointerleave",e=>{ if(e.relatedTarget===pill||hoverTouche) return; if(hoverK){ hoverK=null; force=true; } ov.classList.remove("hot"); });
 ov.addEventListener("wheel",e=>{ if(mode==="ouverture") return; e.preventDefault(); zoomer(cam.z*Math.exp(-e.deltaY*(e.deltaMode?.05:.0015))); },{passive:false});
 function ouvrir(k){ if(!ATLAS_LINKS[k]){ akToast("Pas de carte prévue pour cette région."); return; }
  if(!atlasPubliee(k)){ auto=false; voler(CONT[k].c,1100,1.3); akToast(CONT[k].n+" : carte "+ATLAS_AVENIR.toLowerCase()+"."); return; }
@@ -751,12 +769,31 @@ etapes.addEventListener("focusout",()=>{ if(!balaie) apercu(null); });
 const nomDe=k=>(ATLAS_PAGES.find(p=>p[0]===k)||[])[1]||k;
 function carteHTML(c,film){ return '<a class="ac-carte'+(film?" ac-carte--film":"")+'" data-atlas="'+c.k+'" data-k="'+c.k+'">'
  +'<span class="ac-carte__img">'+atlasShape(c.k,film?84:72)+'<canvas width="448" height="280" data-vue="'+c.vue.join(",")+'" aria-hidden="true"></canvas><span class="ac-carte__etat" hidden></span></span>'
- +'<span class="ac-carte__corps"><span class="ac-carte__per">'+(film?esc(c.per):"An 1000 → aujourd'hui")+'</span><span class="ac-carte__nom">'+esc(film?c.n:nomDe(c.k))+'</span><span class="ac-carte__txt">'+esc(c.x)+'</span><span class="ac-carte__go"></span></span></a>'; }
+ +'<span class="ac-carte__corps"><span class="ac-carte__per">'+(film?esc(c.per):atlasPubliee("monde")?"Avant l'an 1000 → aujourd'hui":"An 1000 → aujourd'hui")+'</span><span class="ac-carte__nom">'+esc(film?c.n:nomDe(c.k))+'</span><span class="ac-carte__txt">'+esc(c.x)+'</span><span class="ac-carte__go"></span></span></a>'; }
 $("#exFilm").innerHTML=carteHTML(FILM_ANTIQUE,true);
+if(atlasPubliee("monde")) $(".ac-modes").hidden=true;   // le globe n'a pas encore les modes Essentiel / Complet des cartes
 $("#exCartes").innerHTML=CARTES.map(c=>carteHTML(c,false)).join("");
 const VISITES=/*VISITES*/;   // [id, carte, titre, étapes] (monde/donnees/monde/visites.json)
-if(atlasPubliee("monde")){ $("#exVisSec").hidden=false; $("#exVis").innerHTML=CARTES.map(c=>{ const L=VISITES.filter(v=>v[1]===c.k);
- return L.length?'<div><p class="ac-vis__c">'+esc(nomDe(c.k))+'</p>'+L.map(v=>'<a data-atlas="monde" data-atlas-hash="continent='+c.k+'&amp;visite='+v[0]+'">'+esc(v[2])+' <span>· '+v[3]+' étapes</span></a>').join("")+'</div>':""; }).join(""); }
+/* visites thématiques (6 décembre 2026, demande de l'utilisateur) : au survol d'un continent du globe, une pastille « Visites thématiques » ;
+   au clic, le reste du texte disparaît et les visites du continent s'ouvrent en cercle autour d'une croix qui ramène au choix précédent */
+const visDe=k=>atlasPubliee("monde")?VISITES.filter(v=>v[1]===k):[];
+const pill=$("#cPill"), rad=$("#visRad"); let radK=null, radDe=null;
+if(CARTES.some(c=>visDe(c.k).length)){ $("#exVisSec").hidden=false;
+ $("#exVis").innerHTML=CARTES.filter(c=>visDe(c.k).length).map(c=>'<button class="ak-btn" type="button" data-vis="'+c.k+'">'+akIcon("visite",16)+esc(nomDe(c.k))+' · '+visDe(c.k).length+'</button>').join("");
+ $("#exVis").addEventListener("click",e=>{ const b=e.target.closest("[data-vis]"); if(!b) return; ouvrirVis(b.dataset.vis,b); }); }
+function ouvrirVis(k,de){ const L=visDe(k); if(!L.length) return; radK=k; radDe=de||null; pill.hidden=true; hoverK=null; force=true; auto=false; voler(CONT[k].c,700,1.1);   // le globe se tourne vers le continent, derrière les visites
+ const r=scene.getBoundingClientRect(), W=innerWidth, H=innerHeight, tel=atlasTel(), iw=tel?112:176, R=Math.min(tel?W/2-iw/2-6:250,H/2-60), Ry=tel?Math.min(H/2-80,R*2.6):R;   // téléphone : ovale en hauteur
+ const cx=tel?W/2:clamp(r.left+lay.cx,R+iw/2+8,W-R-iw/2-8), cy=tel?H/2:clamp(r.top+lay.cy,Ry+50,H-Ry-50);
+ rad.style.setProperty("--cx",cx+"px"); rad.style.setProperty("--cy",cy+"px"); rad.style.setProperty("--iw",iw+"px");
+ $("#radT").textContent="Visites thématiques · "+nomDe(k); $("#radX").innerHTML=akIcon("fermer",22);
+ rad.querySelectorAll(".ac-rad__it").forEach(x=>x.remove());
+ L.forEach((v,i)=>{ const t=-Math.PI/2+i*2*Math.PI/L.length, a=document.createElement("a"); a.className="ac-rad__it"; a.dataset.atlas="monde"; a.dataset.atlasHash="continent="+k+"&visite="+v[0];
+  a.style.cssText="--i:"+i+";--dx:"+(R*Math.cos(t)).toFixed(1)+"px;--dy:"+(Ry*Math.sin(t)).toFixed(1)+"px"; a.innerHTML=esc(v[2])+"<small>"+v[3]+" étapes</small>"; rad.appendChild(a); });
+ atlasLinks(rad); scene.classList.add("vis-rad"); rad.hidden=false; rad.offsetWidth; rad.classList.add("is-on"); rad.querySelector(".ac-rad__it").focus({preventScroll:true}); }
+function fermerVis(){ if(!radK) return; radK=null; rad.classList.remove("is-on"); rad.hidden=true; scene.classList.remove("vis-rad"); if(radDe) radDe.focus({preventScroll:true}); }
+$("#radX").addEventListener("click",fermerVis); rad.addEventListener("click",e=>{ if(e.target===rad) fermerVis(); });
+pill.addEventListener("click",()=>ouvrirVis(pill.dataset.k,null)); pill.addEventListener("pointerenter",()=>clearTimeout(hoverT));
+pill.addEventListener("pointerleave",e=>{ if(e.relatedTarget!==ov&&hoverK){ hoverK=null; force=true; } });
 if(!CARTES.some(c=>atlasPubliee(c.k))){ $("#exLead").textContent="Les cartes de cet atlas reprendront l'histoire à partir de l'an 1000 : royaumes, empires, échanges et conflits, jusqu'au monde actuel ("+ATLAS_AVENIR.toLowerCase()+"). Un film à part raconte l'Antiquité.";
  $("#exCartesLbl").textContent="six cartes, de l'an 1000 à aujourd'hui · "+ATLAS_AVENIR.toLowerCase(); }
 const modeChoisi=()=>{ const m=P.get("mode"); return m==="essentiel"||m==="complet"?m:""; };
@@ -766,7 +803,7 @@ function majCartes(){ $$(".ac-carte").forEach(a=>{ const k=a.dataset.k, film=k==
   if(h) a.setAttribute("data-atlas-hash",h); else a.removeAttribute("data-atlas-hash");
   const et=a.querySelector(".ac-carte__etat"); et.hidden=!vu; et.innerHTML=akIcon("coche",14)+(film?"Déjà vu":"Déjà visitée");
   const pub=atlasPubliee(k); if(!pub) et.hidden=true;
-  a.querySelector(".ac-carte__go").innerHTML=!pub?ATLAS_AVENIR:(rep?"Reprendre":film?"Voir le film":"Ouvrir la carte")+akIcon("fleche-suite",16); });
+  a.querySelector(".ac-carte__go").innerHTML=!pub?ATLAS_AVENIR:(rep?"Reprendre":film?"Voir le film":atlasPubliee("monde")?"Explorer sur le globe":"Ouvrir la carte")+akIcon("fleche-suite",16); });
  atlasLinks($("#explorer")); majHaut(); }
 $$(".ac-carte").forEach(a=>{ const k=a.dataset.k, vue=k==="antiquite"?[38,36]:CONT[k].c;
  const va=()=>{ if(mode!=="explorer"||drag) return; auto=false; voler(vue,1100,tel?1:k==="europe"||k==="antiquite"?1.3:1.12); };
@@ -825,6 +862,7 @@ $$("[data-preambule]").forEach(b=>b.addEventListener("click",ouvrirPreambule));
 $("#prFermer").addEventListener("click",fermerPreambule); $("#vsFermer").addEventListener("click",fermerVisu); visu.addEventListener("click",e=>{ if(e.target===visu) fermerVisu(); }); dlg.addEventListener("click",e=>{ if(e.target===dlg) fermerPreambule(); });
 document.addEventListener("keydown",e=>{
  if(e.defaultPrevented||e.ctrlKey||e.metaKey||e.altKey) return;
+ if(radK){ if(e.key==="Escape"){ e.preventDefault(); fermerVis(); } return; }   // menu des visites ouvert : Échap le ferme, rien d'autre
  const t=e.target&&e.target.closest?e.target:document.body, k=e.key.length===1?e.key.toLowerCase():e.key;
  if(!visu.hidden){ if(k==="Escape"){ e.preventDefault(); fermerVisu(); } else if(k==="Tab"){ e.preventDefault(); (document.activeElement===$("#vsFermer")&&!vsWiki.hidden?vsWiki:$("#vsFermer")).focus(); } return; }
  if(dialogueOuvert){ if(k==="Escape"){ e.preventDefault(); fermerPreambule(); } else if(k==="Tab"){ e.preventDefault(); (document.activeElement===$("#prFermer")?$("#prTexte"):$("#prFermer")).focus(); } return; }

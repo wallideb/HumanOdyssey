@@ -66,7 +66,7 @@ body{margin:0;font:400 16px/1.6 var(--ak-f-body);background:var(--ak-bg);color:v
   <thead><tr><th>Ressource</th><th>Usage dans l'atlas</th><th>Licence</th></tr></thead>
   <tbody>
    <tr><td><a href="https://github.com/aourednik/historical-basemaps">historical-basemaps</a>, André Ourednik et contributeurs (état du 2 novembre 2026, commit 4b5039e)</td>
-    <td>Frontières historiques des six cartes. <b>Tracés modifiés</b> : simplifiés, découpés, certaines dénominations corrigées ou masquées lorsqu'elles sont anachroniques.</td><td>GPL-3.0</td></tr>
+    <td>Frontières historiques des six cartes et de la vue monde (mêmes tracés que la carte d'Europe, ramenés en longitude et latitude). <b>Tracés modifiés</b> : simplifiés, découpés, certaines dénominations corrigées ou masquées lorsqu'elles sont anachroniques.</td><td>GPL-3.0</td></tr>
    <tr><td><a href="https://github.com/Seshat-Global-History-Databank/cliopatria">Cliopatria</a> v0.2.1, Seshat Global History Databank
     (données : <a href="https://doi.org/10.5281/zenodo.13363121">doi:10.5281/zenodo.13363121</a> ; article : <a href="https://doi.org/10.1038/s41597-025-04516-9">doi:10.1038/s41597-025-04516-9</a>)</td>
     <td>Frontières des États du film « Le monde antique ». <b>Tracés simplifiés et bornes de dates modifiées.</b></td><td>CC BY 4.0</td></tr>
@@ -315,6 +315,8 @@ const ATLAS_LINKS={
  amsud:"cartes/amerique-du-sud.html",
  oceanie:"cartes/oceanie.html",
  /* pages annexes du site : « @site/ » est remplacé par un chemin relatif par tools/build_site.py */
+ /* vue monde (essai, docs/PLAN-VUE-MONDE.md) : pas d'artefact, page du site seulement */
+ monde:"monde/europe.html",
  credits:"credits.html",
  mentions:"mentions-legales.html"
 };

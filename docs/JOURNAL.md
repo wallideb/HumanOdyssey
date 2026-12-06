@@ -629,5 +629,8 @@ Audit par clics réels (`AUDIT_BASE=https://wallideb.github.io/HumanOdyssey/dev/
   - accueil : section « Visites guidées » du choix des explorations, groupée par continent, affichée seulement si la vue monde est
     publiée (liste compacte injectée par `accueil/build.py`, marqueur `/*VISITES*/`) ;
   - tests : oracle identique (film antique et six résumés), film 70/70, accueil 77 lignes, site dev et main TOUT PASSE, visite et
-    mode libre bureau et téléphone sans erreur (captures relues), `docs/site.md5` régénéré. Non relancés : audit par clics
-    (`ux_tout.sh`) ; fluidité sur un vrai téléphone (étape 5, à faire par l'utilisateur).
+    mode libre bureau et téléphone sans erreur (captures relues), `docs/site.md5` régénéré ; audit par clics (`ux_tout.sh`) :
+    16 « FIN », signalements habituels seulement (accueil : aucun sur le choix des explorations, captures relues) ; lien de
+    visite cliqué depuis l'accueil jusqu'au panneau d'étape (bureau, téléphone). Défaut vu sur capture et corrigé : années
+    affichées « 1 789 apr. J.-C. » → « 1789 » (`fmtY` / `fmtYear` du moteur des films : pas d'espace des milliers dans une
+    année, pas d'ère après l'an 1000 ; oracle identique). Reste à faire par l'utilisateur : fluidité sur un vrai téléphone.

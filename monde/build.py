@@ -32,7 +32,7 @@ for c in DE:
     open(ICI + '/couches/%s.js' % c, 'w', encoding='utf-8').write(js); poids.append('%s %d Ko' % (c, len(js) // 1024))
     URL[c] = 'couches/%s.js?v=%s' % (c, hashlib.md5(js.encode()).hexdigest()[:8])
 # exploration libre (après l'an 1000) : tracés de chaque carte découpés à son cœur (monde/outils/coeurs.mjs) et événements du globe
-# (monde/outils/fusion.mjs), chargés à l'entrée dans l'exploration : couches/explo_<carte>.js, couches/evenements.js
+# et visites (monde/outils/fusion.mjs), chargés à l'entrée dans l'exploration : couches/explo_<carte>.js, evenements.js, visites.js
 X = {}
 def couche(n, js):
     open(ICI + '/couches/%s.js' % n, 'w', encoding='utf-8').write(js); poids.append('%s %d Ko' % (n, len(js) // 1024))
@@ -40,6 +40,7 @@ def couche(n, js):
 for c in DE:
     X[c] = couche('explo_' + c, 'explorer("%s",%s);' % (c, rd(ICI + '/donnees/%s/exploration.json' % c)))
 EV = [[e['y'], e['ll'], [[v['carte'], v['t'], v['x'], v.get('fin') or 0, 1 if v.get('major') else 0] for v in e['versions']]] for e in json.load(open(ICI + '/donnees/monde/evenements.json', encoding='utf-8'))]
+X['vis'] = couche('visites', 'explorerVisites(' + json.dumps([{k: v[k] for k in ('id', 'carte', 'title', 'intro')} | {'steps': [[e['y'], e['lon'], e['lat'], e['place'], e['t'], e['x'], e.get('src') or []] for e in v['steps']]} for v in json.load(open(ICI + '/donnees/monde/visites.json', encoding='utf-8'))], ensure_ascii=False, separators=(',', ':')) + ');')   # visites guidées (fusion.mjs)
 X['ev'] = couche('evenements', 'explorerEv(' + json.dumps(EV, ensure_ascii=False, separators=(',', ':')) + ');')
 # le continent est lu dans l'adresse (#continent=asie) ; changer de continent recharge la page
 charger = ('(function(){ const U=%s, c=(/(?:^|[#&])continent=(\\w+)/.exec(location.hash)||[])[1], s=document.createElement("script"); window.ATLAS_EXPLO=%s;'

@@ -29,8 +29,8 @@
 - Données après l'an 1000 sur le globe et le temps (`monde/donnees/monde/`) : à chaque continent modifié, relancer
   `evenements.js` et `fusion.mjs`, relire `liens.md` et compléter `liens.json`. Restent 75 étapes de visites sans événement
   rattaché (lieu et date gardés) et les rapprochements « suite » à étendre pour des visites d'un continent à l'autre.
-- Menu des visites guidées sur l'accueil (demande de l'utilisateur, 6 décembre 2026), à partir de `visites.json` : à faire avec
-  l'exploration libre (les étapes s'y ouvrent sur le globe).
+- Visites guidées faites (`#continent=<carte>&visite=<id>`, menu de l'accueil visible si la vue monde est publiée). À faire :
+  visites d'un continent à l'autre ; le menu de l'accueil (28 visites) est long sur téléphone, à regrouper si l'utilisateur le juge.
 - Mesurer la fluidité sur un vrai ordinateur et un vrai téléphone (objectif 60 / 30 images/s) ; Safari non testé.
 - Moteur B (MapLibre) abandonné (évaluation du 6 décembre 2026) : le moteur des films suffit pour l'exploration libre.
 - La vue monde n'est pas dans le menu de l'atlas (seule entrée : la fin du film antique) : à décider avec l'utilisateur.

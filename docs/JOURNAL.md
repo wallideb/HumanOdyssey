@@ -620,4 +620,14 @@ Audit par clics réels (`AUDIT_BASE=https://wallideb.github.io/HumanOdyssey/dev/
   - tests : oracle identique pour le film antique et les six résumés, film 70/70, site dev et main TOUT PASSE, mode libre bureau et
     téléphone sans erreur (captures relues), `docs/site.md5` régénéré. Non relancés : audit par clics (`ux_tout.sh`), parcours
     complets de captures des six résumés (moteur des films inchangé selon l'oracle).
-
+- **Exploration libre, étape 4 : visites guidées (6 décembre 2026, même demande)** :
+  - les 28 visites de `monde/donnees/monde/visites.json` jouées dans le mode libre (`couches/visites.js`, chargée à l'entrée) :
+    vol de la caméra et des années d'une étape à l'autre, panneau d'étape (texte, sources, précédente / suivante, recentrer),
+    globe décalé vers la partie visible, repère de l'étape placé avant les étiquettes ; le globe reste libre (glisser, frise) et
+    « Retour à la visite » reprend à l'étape ; « Terminer » laisse en exploration libre à la même année ; adresse
+    `&visite=<id>&etape=n` ;
+  - accueil : section « Visites guidées » du choix des explorations, groupée par continent, affichée seulement si la vue monde est
+    publiée (liste compacte injectée par `accueil/build.py`, marqueur `/*VISITES*/`) ;
+  - tests : oracle identique (film antique et six résumés), film 70/70, accueil 77 lignes, site dev et main TOUT PASSE, visite et
+    mode libre bureau et téléphone sans erreur (captures relues), `docs/site.md5` régénéré. Non relancés : audit par clics
+    (`ux_tout.sh`) ; fluidité sur un vrai téléphone (étape 5, à faire par l'utilisateur).

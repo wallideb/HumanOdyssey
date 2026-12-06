@@ -15,7 +15,8 @@ Site statique, en français, publié sur GitHub Pages :
   données après l'an 1000 réunies sur le globe et le temps dans `monde/donnees/monde/` (événements, liens entre continents, visites) ;
   **exploration libre** 1000 → 2026 dans la même page (`#continent=<carte>&libre[&annee=AAAA]`, bouton de l'écran de fin) : tous les
   instantanés des six cartes en lon/lat, chaque point du globe à une seule carte (`monde/outils/coeurs.mjs` → `exploration.json`),
-  chargés à l'entrée (`couches/explo_<carte>.js`, `couches/evenements.js`).
+  chargés à l'entrée (`couches/explo_<carte>.js`, `couches/evenements.js`) ; **visites guidées** de `visites.json` sur le globe
+  (`#continent=<carte>&visite=<id>[&etape=n]`, menu « Visites guidées » de l'accueil, liste injectée par `accueil/build.py`).
 Chaque page est un fichier HTML autonome (données et code intégrés). Dans `site/`, polices et bibliothèques sont copiées dans
 `assets/` par `tools/build_site.py`, qui en sort aussi le code et la texture communs (kit, `terre.js`, `terre_2048.jpg`, avec `?v=`
 empreinte) pour le cache d'une page à l'autre ; seule ressource externe : les images des événements servies par Wikimedia Commons.

@@ -141,6 +141,7 @@ html,body{margin:0;height:100%;background:#05070d;overflow:hidden}
 .ac-ex-titre:focus{outline:none}
 .ac-ex-tete .ak-lead{max-width:40em;color:rgba(242,234,214,.86);font-size:16px}
 .ac-ex-sec{display:grid;gap:10px}
+.ac-vis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px 18px}.ac-vis__c{margin:8px 0 2px;font-weight:700;color:var(--ak-muted)}.ac-vis a{display:block;padding:5px 0;color:inherit;text-decoration:none;border-bottom:1px solid var(--ak-line)}.ac-vis a:hover{color:var(--ak-gold)}.ac-vis a span{opacity:.6;font-size:.86em;white-space:nowrap}
 .ac-cartes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
 .ac-carte{position:relative;display:flex;flex-direction:column;min-width:0;border:1px solid var(--ak-line);border-radius:14px;background:rgba(11,18,32,.72);overflow:hidden;color:inherit;text-decoration:none;transition:border-color .2s,transform .28s var(--ak-ease),background-color .2s}
 .ac-carte:hover,.ac-carte:focus-visible{border-color:var(--ak-gold);background:rgba(16,26,44,.86);transform:translateY(-2px)}
@@ -214,7 +215,7 @@ html,body{margin:0;height:100%;background:#05070d;overflow:hidden}
     pointer-events:none ne défile pas, même si son contenu reçoit le toucher (retour de l'utilisateur, décembre 2026) */
  .ac-explorer{width:auto;left:0;top:30dvh;padding:0;pointer-events:auto;background:linear-gradient(180deg,rgba(5,7,13,0) 0,rgba(5,7,13,.93) 56px)}
  .ac-ex-in{margin-top:0;padding:44px 16px 28px;gap:20px;pointer-events:auto}
- .ac-cartes{grid-template-columns:minmax(0,1fr);gap:10px}
+ .ac-cartes{grid-template-columns:minmax(0,1fr);gap:10px} .ac-vis{grid-template-columns:minmax(0,1fr)}
  .ac-carte,.ac-carte--film{flex-direction:row}
  .ac-carte__img,.ac-carte--film .ac-carte__img{flex:0 0 116px;aspect-ratio:auto;min-height:118px}
  .ac-carte--film .ac-carte__corps{padding:11px 14px 13px}
@@ -314,6 +315,10 @@ html,body{margin:0;height:100%;background:#05070d;overflow:hidden}
    <div class="ac-ex-sec">
     <p class="ak-label">Royaumes et empires <span id="exCartesLbl">six cartes, de l'an 1000 à aujourd'hui</span></p>
     <div class="ac-cartes" id="exCartes"></div>
+   </div>
+   <div class="ac-ex-sec" id="exVisSec" hidden>
+    <p class="ak-label">Visites guidées <span>sur le globe, de l'an 1000 à aujourd'hui</span></p>
+    <div class="ac-vis" id="exVis"></div>
    </div>
    <div class="ac-modes">
     <p class="ak-label">Deux façons de lire chaque carte</p>
@@ -749,6 +754,9 @@ function carteHTML(c,film){ return '<a class="ac-carte'+(film?" ac-carte--film":
  +'<span class="ac-carte__corps"><span class="ac-carte__per">'+(film?esc(c.per):"An 1000 → aujourd'hui")+'</span><span class="ac-carte__nom">'+esc(film?c.n:nomDe(c.k))+'</span><span class="ac-carte__txt">'+esc(c.x)+'</span><span class="ac-carte__go"></span></span></a>'; }
 $("#exFilm").innerHTML=carteHTML(FILM_ANTIQUE,true);
 $("#exCartes").innerHTML=CARTES.map(c=>carteHTML(c,false)).join("");
+const VISITES=/*VISITES*/;   // [id, carte, titre, étapes] (monde/donnees/monde/visites.json)
+if(atlasPubliee("monde")){ $("#exVisSec").hidden=false; $("#exVis").innerHTML=CARTES.map(c=>{ const L=VISITES.filter(v=>v[1]===c.k);
+ return L.length?'<div><p class="ac-vis__c">'+esc(nomDe(c.k))+'</p>'+L.map(v=>'<a data-atlas="monde" data-atlas-hash="continent='+c.k+'&amp;visite='+v[0]+'">'+esc(v[2])+' <span>· '+v[3]+' étapes</span></a>').join("")+'</div>':""; }).join(""); }
 if(!CARTES.some(c=>atlasPubliee(c.k))){ $("#exLead").textContent="Les cartes de cet atlas reprendront l'histoire à partir de l'an 1000 : royaumes, empires, échanges et conflits, jusqu'au monde actuel ("+ATLAS_AVENIR.toLowerCase()+"). Un film à part raconte l'Antiquité.";
  $("#exCartesLbl").textContent="six cartes, de l'an 1000 à aujourd'hui · "+ATLAS_AVENIR.toLowerCase(); }
 const modeChoisi=()=>{ const m=P.get("mode"); return m==="essentiel"||m==="complet"?m:""; };

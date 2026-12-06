@@ -72,7 +72,7 @@ RAPIDE=1 node refonte/tests/pauses.js          # pauses sur tous les événement
 node tools/test_images.js                      # cartons illustrés, bureau + téléphone (VP=1280x720 pour un portable)
 node tools/test_signal.js                      # drapeau de signalement (carton et fiche), images bloquées
 (cd accueil && node tests/parcours.js)         # accueil : 77 lignes
-(cd antiquite && node tools/test_film.js)      # film : 69 contrôles
+(cd antiquite && node tools/test_film.js)      # film : 70 contrôles
 bash tools/ux_tout.sh                          # audit par clics réels, 8 pages × bureau/téléphone, ≈ 40 min, 16 lignes « FIN »
 node tools/ux_bilan.js refonte/audit           # bilan de l'audit
 python3 tools/planche.py refonte/audit <page>-<bureau|tel> 2 1000   # planches de captures à relire à l'œil

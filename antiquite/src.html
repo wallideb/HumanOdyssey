@@ -639,7 +639,7 @@ function chime(){ if(!sndOn||!AC) return; const t=AC.currentTime, f0=[880,987.8,
  const e=AC.createOscillator(), eg=AC.createGain(); e.type="sine"; e.frequency.value=f0*1.5; eg.gain.setValueAtTime(0,t+.12); eg.gain.linearRampToValueAtTime(.35,t+.13); eg.gain.exponentialRampToValueAtTime(.0001,t+1.6); e.connect(eg); eg.connect(out); e.start(t+.12); e.stop(t+1.7); }
 /* ---------- musique (demande de l'utilisateur, décembre 2026) : la même que l'accueil, au même niveau (CONFIG.volume de l'accueil :
    0,3, fichier normalisé à −18 LUFS). Pendant les retours en arrière, la musique s'interrompt et un tic-tac d'horloge marque la remontée
-   du temps. Coupée avec le bouton son (M), en pause, et quand l'onglet est masqué. ---------- */
+   du temps. Coupée avec le bouton son (M), à l'écran de titre et de fin, et quand l'onglet est masqué ; elle continue en pause. ---------- */
 const MUS={src:"peuplement-musique.mp3",vol:.3,a:null,g:0,mort:false,tic:0,cote:0};
 function musInit(){ if(MUS.a||MUS.mort) return; try{ const a=new Audio(); a.preload="auto"; a.loop=true; a.volume=0; a.addEventListener("error",()=>{ MUS.mort=true; MUS.a=null; }); a.src=MUS.src; MUS.a=a; }catch(e){ MUS.mort=true; } }
 function tictac(){ if(!AC) return; const t=AC.currentTime, f=MUS.cote++%2?1650:2200; // « tic » aigu, « tac » plus grave : clic bref filtré
@@ -647,7 +647,7 @@ function tictac(){ if(!AC) return; const t=AC.currentTime, f=MUS.cote++%2?1650:2
  for(let i=0;i<d.length;i++) d[i]=(Math.random()*2-1)*Math.exp(-i/(AC.sampleRate*.004)); n.buffer=b;
  const bp=AC.createBiquadFilter(); bp.type="bandpass"; bp.frequency.value=f; bp.Q.value=6; const gn=AC.createGain(); gn.gain.value=.5;
  n.connect(bp); bp.connect(gn); gn.connect(AC.destination); n.start(t); }
-function musTick(dt,st){ const actif=sndOn&&playing&&mode==="film"&&!document.hidden, recul=actif&&st&&st.rewind;
+function musTick(dt,st){ const actif=sndOn&&mode==="film"&&!document.hidden, recul=actif&&playing&&st&&st.rewind;   // en pause (geste, fiche, zoom), la musique continue, comme à l'accueil
  if(actif) musInit(); const a=MUS.a;
  if(a){ const cible=actif&&!recul?1:0; MUS.g=clamp(MUS.g+(cible>MUS.g?dt/1.8:-dt/.35),0,1); const v=clamp(MUS.vol*MUS.g,0,1); if(Math.abs(a.volume-v)>.004) a.volume=v;
   if(cible&&a.paused){ const p=a.play(); if(p&&p.catch) p.catch(()=>{}); } else if(!cible&&MUS.g===0&&!a.paused) a.pause(); }

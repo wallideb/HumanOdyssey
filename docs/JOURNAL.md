@@ -564,6 +564,10 @@ Audit par clics réels (`AUDIT_BASE=https://wallideb.github.io/HumanOdyssey/dev/
     d'outils du film qui débordait à 390 px, toast « En pause » de l'accueil sur le compteur de population au téléphone) ;
   - règles de conception écrites dans `docs/REGLES-MOTEUR.md`. Restent à unifier dans le noyau commun : musique, gestes,
     étiquettes, compteur de population.
+- **Publication de `main` (6 décembre 2026, accord de l'utilisateur)** : `dev` (a503ac7) poussé en avance rapide sur `main`. En ligne
+  à la racine : accueil, film antique, crédits, mentions ; cartes absentes (404), grisées dans les menus ; `dev/` complet. Vérifié en
+  ligne : codes de réponse, fichiers partagés `assets/?v=`, musique du film gardée en pause, captures iPhone 13 sans erreur.
+  Musique de l'accueil au dézoom : continue dans Chromium (non reproduit), non vérifié sur iPhone.
 - **Vue monde alignée sur les volets 1 et 2 (6 décembre 2026)** : `dev` fusionné dans la branche de la vue monde ; `monde/src.html`
   resynchronisé avec le film antique optimisé par une fusion à trois (base : film au moment de la copie, a7b5b3f), 14 conflits
   résolus à la main : règle téléphone du kit, plein écran du kit, clé `son`, préchargement de la carte d'Europe à l'écran de fin,

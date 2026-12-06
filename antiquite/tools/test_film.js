@@ -92,6 +92,8 @@ const check=(nom,cond,detail)=>{ if(cond){ ok++; console.log('ok   '+nom); } els
  for(let k=0;k<25;k++){ await p.evaluate(v=>{ const r=document.querySelector('#range'); r.value=v; r.dispatchEvent(new Event('input',{bubbles:true})); },Math.floor(Math.random()*800)); await p.waitForTimeout(90); }
  check('25 sauts au hasard pendant la lecture : le film tourne toujours',await p.evaluate(()=>__film.mode()==='film'||__film.mode()==='end'));
  // fiche d'un territoire
+ { await p.evaluate(()=>{ const P=__film.PLANS[26]; __film.seek(P.t0+P.len*.3); __film.play(); }); await p.waitForTimeout(2500); const W=await p.evaluate(()=>[innerWidth/2,innerHeight/2]); await p.mouse.move(W[0],W[1]); for(let i=0;i<4;i++){ await p.mouse.wheel(0,300); await p.waitForTimeout(80); } await p.waitForTimeout(800);
+   const m=await p.evaluate(()=>({joue:__film.playing(),mus:__film.musique()})); check('dézoom : le film se met en pause, la musique continue',!m.joue&&m.mus.joue&&m.mus.volume>0,m); }
  await p.evaluate(()=>{ const P=__film.PLANS[26]; __film.seek(P.t0+P.len*.7); __film.play(); }); await p.waitForTimeout(300);
  let xy=await p.evaluate(()=>__film.locate('parthe')||__film.locate('Rome')||__film.locate('Han'));
  await p.mouse.click(xy[0],xy[1]); await p.waitForTimeout(500);

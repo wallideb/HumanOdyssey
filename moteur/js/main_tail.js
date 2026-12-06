@@ -63,8 +63,9 @@ const pad=(b,f)=>{ const w=b.w??b.width, h=b.h??b.height; return {x:b.x-w*(f-1)/
  const wrap=svg.parentNode, cv=document.createElement("canvas"); cv.id="bgcv"; cv.setAttribute("aria-hidden","true"); wrap.insertBefore(cv,bgsvg);
  const M=.45; let ren=null, tm=null, seq=0;
  const fit=()=>{ const W=wrap.clientWidth, H=wrap.clientHeight, s=Math.min(W/GEO.W,H/GEO.H); return {W,H,s,ox:(W-GEO.W*s)/2,oy:(H-GEO.H*s)/2}; };
- function place(){ if(!ren) return; const f=fit(), a=(f.s*k)/(ren.s*ren.k), bx=f.ox+f.s*tx-a*(ren.ox+ren.s*ren.tx), by=f.oy+f.s*ty-a*(ren.oy+ren.s*ren.ty);
-  cv.style.transform=`translate(${bx-a*M*ren.W}px,${by-a*M*ren.H}px) scale(${a})`; }
+ function place(){ if(!ren) return false; const f=fit(), a=(f.s*k)/(ren.s*ren.k), bx=f.ox+f.s*tx-a*(ren.ox+ren.s*ren.tx), by=f.oy+f.s*ty-a*(ren.oy+ren.s*ren.ty), x0=bx-a*M*ren.W, y0=by-a*M*ren.H;
+  cv.style.transform=`translate(${x0}px,${y0}px) scale(${a})`;
+  return a>.85&&a<1.2&&x0<=0&&y0<=0&&x0+a*ren.W*(1+2*M)>=f.W&&y0+a*ren.H*(1+2*M)>=f.H; }   // l'image couvre encore la vue, à une échelle proche
  function render(){ const f=fit(); if(!f.W||!f.H) return; const dpr=Math.min(2,window.devicePixelRatio||1), cw=f.W*(1+2*M), ch=f.H*(1+2*M), my=++seq, st=Object.assign({k,tx,ty},f);
   const g=bgw.cloneNode(true), src=bgw.querySelectorAll("*"), dst=g.querySelectorAll("*");
   src.forEach((e,i)=>{ if(e.tagName==="g") return; const c=getComputedStyle(e), d=dst[i];
@@ -77,11 +78,12 @@ const pad=(b,f)=>{ const w=b.w??b.width, h=b.h??b.height; return {x:b.x-w*(f-1)/
    cv.getContext("2d").drawImage(img,0,0,cv.width,cv.height); ren=st; bgsvg.style.visibility="hidden"; place(); };
   img.onerror=()=>{ bgsvg.style.visibility=""; cv.style.display="none"; bgSync=null; };
   img.src="data:image/svg+xml;charset=utf-8,"+encodeURIComponent(str); }
- bgSync=()=>{ place(); clearTimeout(tm); tm=setTimeout(render,200); };
+ let besoin=false;   // fond redessiné seulement s'il ne couvre plus la vue, si l'échelle a trop changé, ou sur demande (taille, thème)
+ bgSync=force=>{ besoin=!place()||force===true||besoin; clearTimeout(tm); if(besoin) tm=setTimeout(()=>{ besoin=false; render(); },200); };
  /* film : fond rendu d'avance pour la vue d'arrivée (dézoom ou déplacement), sans quoi ses bords manquent pendant le mouvement */
  window.bgPre=(K,X,Y)=>{ if(!bgSync) return; const o=[k,tx,ty]; k=K;tx=X;ty=Y; try{ render(); } finally{ [k,tx,ty]=o; } };
- if(window.ResizeObserver) new ResizeObserver(()=>{ bgSync&&bgSync(); clearTimeout(window._rzT); window._rzT=setTimeout(()=>drawOverlays(),120); }).observe(wrap);
- try{ matchMedia("(prefers-color-scheme: dark)").addEventListener("change",()=>bgSync&&bgSync()); new MutationObserver(()=>bgSync&&bgSync()).observe(document.documentElement,{attributes:true,attributeFilter:["data-theme","class"]}); }catch(e){}
+ if(window.ResizeObserver) new ResizeObserver(()=>{ bgSync&&bgSync(true); clearTimeout(window._rzT); window._rzT=setTimeout(()=>drawOverlays(),120); }).observe(wrap);
+ try{ matchMedia("(prefers-color-scheme: dark)").addEventListener("change",()=>bgSync&&bgSync(true)); new MutationObserver(()=>bgSync&&bgSync(true)).observe(document.documentElement,{attributes:true,attributeFilter:["data-theme","class"]}); }catch(e){}
  render();
 })();
 function drawHydroYear(){

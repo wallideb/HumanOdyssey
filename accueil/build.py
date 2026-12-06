@@ -12,7 +12,7 @@ Sorties :
                                      --polices : dossier contenant les paquets @fontsource décompressés, pour des captures fidèles).
 Ne pas modifier la sortie à la main : modifier page.html puis relancer ce script.
 """
-import glob, os, sys
+import base64, glob, os, sys
 ICI = os.path.dirname(os.path.abspath(__file__)); RACINE = os.path.dirname(ICI)
 lire = lambda *p: open(os.path.join(*p), encoding='utf8').read()
 page = lire(ICI, 'page.html')
@@ -44,23 +44,23 @@ for u, f in [('d3-array@3.2.4/dist/d3-array.min.js', 'd3-array/dist/d3-array.min
     t = t.replace(b, '<script>' + lire(nm, f) + '</script>')
 deb = t.index('<link rel="preconnect"'); fin = t.index('<style>')
 faces = ''
-if '--polices' in sys.argv:
-    d = sys.argv[sys.argv.index('--polices') + 1]
+if True:   # polices : --polices DOSSIER, sinon les paquets @fontsource de node_modules
+    d = sys.argv[sys.argv.index('--polices') + 1] if '--polices' in sys.argv else os.path.join(nm, '@fontsource')
     for fam, motif, poids in [('Young Serif', 'young-serif-latin-400-normal', [400]), ('Instrument Sans', 'instrument-sans-latin-%d-normal', [400, 500, 600]),
                               ('JetBrains Mono', 'jetbrains-mono-latin-%d-normal', [500])]:
         for w in poids:
             nom = (motif % w if '%d' in motif else motif) + '.woff2'
             f = glob.glob(os.path.join(d, '**', nom), recursive=True)
-            if f: faces += '@font-face{font-family:"%s";font-weight:%d;src:url("file://%s") format("woff2")}\n' % (fam, w, f[0])
+            if f: faces += '@font-face{font-family:"%s";font-weight:%d;src:url(data:font/woff2;base64,%s) format("woff2")}\n' % (fam, w, base64.b64encode(open(f[0], 'rb').read()).decode())
 t = t[:deb] + ('<style>' + faces + '</style>\n' if faces else '') + t[fin:]
 open(os.path.join(ICI, 'test.html'), 'w', encoding='utf8').write(
     '<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"></head><body>' + t + '</body></html>')
 print('Atlas-des-histoires-humaines.html : %d Ko ; test.html : %d Ko ; polices locales : %d' % (len(page.encode()) // 1024, len(t.encode()) // 1024, faces.count('@font-face')))
 
-# fichiers voisins attendus par la page (textures fines, musique) : copiés depuis leurs sources quand ils manquent
-import shutil
+# fichiers voisins attendus par la page (textures fines, musique) : recopiés quand ils manquent ou diffèrent de leur source
+import filecmp, shutil
 for _src, _dst in (('refonte/globe/terre_4096.jpg', 'terre_4096.jpg'), ('refonte/globe/terre_8192.jpg', 'terre_8192.jpg'),
                    ('antiquite/musique/Peuplement-musique-4min.mp3', 'peuplement-musique.mp3')):
     _a, _b = os.path.join(RACINE, _src), os.path.join(ICI, _dst)
-    if os.path.exists(_a) and (not os.path.exists(_b) or os.path.getsize(_a) != os.path.getsize(_b)):
+    if os.path.exists(_a) and (not os.path.exists(_b) or not filecmp.cmp(_a, _b, shallow=False)):
         shutil.copyfile(_a, _b)

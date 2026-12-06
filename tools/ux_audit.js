@@ -5,7 +5,7 @@ const ROOT=require('path').resolve(__dirname,'..');
 // À chaque étape : contrôles automatiques (boutons recouverts, blocs qui se chevauchent, éléments rognés, textes tronqués
 // ou trop petits, débordement, erreurs) + capture. Sortie : <sortie>/<page>-<vue>-NN-<étape>.png et <page>-<vue>.json
 const {chromium}=require('playwright'),http=require('http'),fs=require('fs'),path=require('path');
-const R=ROOT+'/site',T={'.html':'text/html; charset=utf-8','.jpg':'image/jpeg','.mp3':'audio/mpeg'};
+const R=ROOT+'/site',T={'.html':'text/html; charset=utf-8','.jpg':'image/jpeg','.mp3':'audio/mpeg','.css':'text/css','.js':'text/javascript','.woff2':'font/woff2','.json':'application/json'};
 const [pg,vue='bureau',OUT=ROOT+'/refonte/audit']=process.argv.slice(2);
 const VP={bureau:{width:1440,height:900},moyen:{width:1024,height:700},tel:{width:390,height:844}}[vue],tel=vue==='tel';
 const nom=pg.replace(/^.*\//,'').replace('.html','')+'-'+vue; fs.mkdirSync(OUT,{recursive:true});

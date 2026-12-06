@@ -22,7 +22,7 @@ __pycache__/
 /antiquite/build/peuplement-musique.mp3
 /refonte/signal-*.png
 refonte/vivant/
-refonte/audit/
+refonte/audit*/
 refonte/captures/
 refonte/work/*.html
 refonte/work/*.log

@@ -2,6 +2,7 @@
 
 Lis ce fichier en entier avant tout travail, puis `docs/DECISIONS-2026-12-01.md` (décisions de l'utilisateur et ordre de travail ;
 il l'emporte en cas de contradiction), `docs/MIGRATION.md` et `docs/A_FAIRE.md` (ce qui reste).
+Tout nouveau code suit `docs/REGLES-MOTEUR.md` (un seul moteur, règles image par image, une seule règle par notion).
 L'historique complet du projet est dans `docs/JOURNAL.md` (à compléter à la fin de chaque séance de travail).
 
 ## Le projet
@@ -12,7 +13,8 @@ Site statique, en français, publié sur GitHub Pages :
 - **vue monde** (essai, `docs/PLAN-VUE-MONDE.md`), premier jalon : résumé de l'Europe avant l'an 1000 sur le globe (`monde/`) →
   `site/monde/europe.html`, ouverte depuis la fin du film antique quand elle est publiée.
 Chaque page est un fichier HTML autonome (données et code intégrés). Dans `site/`, polices et bibliothèques sont copiées dans
-`assets/` par `tools/build_site.py` ; seule ressource externe : les images des événements servies par Wikimedia Commons.
+`assets/` par `tools/build_site.py`, qui en sort aussi le code et la texture communs (kit, `terre.js`, `terre_2048.jpg`, avec `?v=`
+empreinte) pour le cache d'une page à l'autre ; seule ressource externe : les images des événements servies par Wikimedia Commons.
 Pages annexes : `credits.html` et `mentions-legales.html` (source `pages/`).
 
 ## Règles de travail (demandes permanentes de l'utilisateur)
@@ -58,7 +60,7 @@ python3 moteur/build.py toutes --silencieux   # six cartes → <dossier>/<carte>
 (cd accueil && python3 build.py)              # accueil
 (cd antiquite && python3 film_data.py && python3 build.py)   # film
 python3 monde/build.py europe                 # vue monde → monde/europe.html (+ monde/build/europe-test.html)
-python3 tools/build_site.py                   # site/ + site.zip ; doit afficher 11 lignes « restantes: 0 » (dev)
+python3 tools/build_site.py                   # site/ + site.zip ; s'arrête en erreur s'il reste une URL d'artefact ou une ressource externe
 ATLAS_CIBLE=main python3 tools/build_site.py # version publiée sur main : pages de publication.json seulement
 ```
 `moteur/build.py <carte> --donnees <dossier> --sortie <fichier> --charset` construit une page d'essai ouvrable en `file://`.
@@ -73,8 +75,8 @@ node refonte/tests/continuer.js refonte/vivant/<carte>.html --limite=900   # lec
 RAPIDE=1 node refonte/tests/pauses.js          # pauses sur tous les événements majeurs (oracle : x_major.js)
 node tools/test_images.js                      # cartons illustrés, bureau + téléphone (VP=1280x720 pour un portable)
 node tools/test_signal.js                      # drapeau de signalement (carton et fiche), images bloquées
-(cd accueil && node tests/parcours.js)         # accueil : 71 contrôles
-(cd antiquite && node tools/test_film.js)      # film : 69 contrôles
+(cd accueil && node tests/parcours.js)         # accueil : 77 lignes
+(cd antiquite && node tools/test_film.js)      # film : 70 contrôles
 node monde/outils/captures.js europe tous      # vue monde : parcours complet bureau + téléphone (≈ 16 min), « TOUT PASSE »
 python3 tools/planche.py monde/build/captures tel 4 390   # planches de la vue monde (bureau : « bureau 2 900 »)
 bash tools/ux_tout.sh                          # audit par clics réels, 8 pages × bureau/téléphone, ≈ 40 min, 16 lignes « FIN »
@@ -93,6 +95,8 @@ Crochet de test dans les cartes : `window.__atlas` (setMode, setYear, start, sto
 - **Pages publiées** : `publication.json` (main : accueil et film antique ; dev : tout), appliqué par `tools/build_site.py`
   (`ATLAS_CIBLE`, posé par l'action de publication) à `ATLAS_PUBLIEES` du kit. Une page non publiée n'est pas copiée dans `site/` et
   reste grisée dans les menus avec « À venir prochainement ».
+- **Téléphone** : une seule règle, `atlasTel()` / `ATLAS_TEL` du kit (`refonte/ui/atlas-menu.js`), utilisée par l'accueil et le film ;
+  les cartes gardent encore leur seuil de 820 px (à harmoniser avec le nettoyage de leur CSS).
 - Les liens entre pages sont dans `ATLAS_LINKS` (`refonte/ui/atlas-menu.js`) : URL d'artefacts claude.ai, remplacées par des chemins
   relatifs par `tools/build_site.py`.
 - Signalement d'une erreur : drapeau (`data-sig`) dans chaque carton et chaque fiche des cartes, dans le carton d'étape de l'accueil

@@ -1,7 +1,7 @@
 const ROOT=require('path').resolve(__dirname,'..');
 // Test du site assemblé : node tools/test_site.js  (sert site sur un port local)
 const {chromium}=require('playwright'),http=require('http'),fs=require('fs'),path=require('path');
-const R=ROOT+'/site',T={'.html':'text/html; charset=utf-8','.jpg':'image/jpeg','.mp3':'audio/mpeg'};
+const R=ROOT+'/site',T={'.html':'text/html; charset=utf-8','.jpg':'image/jpeg','.mp3':'audio/mpeg','.css':'text/css','.js':'text/javascript','.woff2':'font/woff2','.json':'application/json'};
 const srv=http.createServer((q,s)=>{let p=path.join(R,decodeURIComponent(q.url.split('?')[0]));if(p.endsWith('/'))p+='index.html';
  fs.readFile(p,(e,d)=>{if(e){s.writeHead(404);s.end();return}s.writeHead(200,{'content-type':T[path.extname(p)]||'application/octet-stream'});s.end(d)})});
 (async()=>{await new Promise(r=>srv.listen(0,r));const B='http://127.0.0.1:'+srv.address().port+'/';

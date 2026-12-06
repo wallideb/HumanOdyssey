@@ -151,14 +151,14 @@ const BRUIT=/Failed to load resource/;   // ligne réseau du navigateur pour un 
   const s=await ouvrir(b,vue,{hash:'etape=1'}), {pg}=s; const pb=[]; let defile=0;
   for(let i=0;i<15;i++){ await pg.evaluate(k=>window.__accueil.aller(k),i); await pg.waitForTimeout(120);
    await pg.waitForFunction(()=>!document.querySelector('#carton').classList.contains('is-attente'),null,{timeout:4000}); await pg.waitForTimeout(350); // téléphone : carton révélé à l'arrivée de la caméra
-   const r=await pg.evaluate(()=>{ const q=s=>document.querySelector(s).getBoundingClientRect(), W=innerWidth, H=innerHeight, c=q('#carton'), f=q('#frise'), h=q('.ac-horloge'), m=q('#menu'), p=q('#bPasser'), cc=document.querySelector('#cCorps');
+   const r=await pg.evaluate(()=>{ const q=s=>document.querySelector(s).getBoundingClientRect(), W=innerWidth, H=innerHeight, c=q('#carton'), f=q('#frise'), h=q('.ac-horloge'), m=q('#menu'), cc=document.querySelector('#cCorps');
     const dans=r=>r.left>=-1&&r.right<=W+1&&r.top>=-1&&r.bottom<=H+1, croise=(a,b)=>a.left<b.right-1&&b.left<a.right-1&&a.top<b.bottom-1&&b.top<a.bottom-1;
-    return {hors:[['carton',c],['frise',f],['horloge',h],['passer',p]].filter(x=>!dans(x[1])).map(x=>x[0]),
-     croise:[croise(c,f)&&'carton/frise',croise(h,m)&&'horloge/menu',croise(h,p)&&'horloge/passer',croise(h,c)&&'horloge/carton'].filter(Boolean),
+    return {hors:[['carton',c],['frise',f],['horloge',h]].filter(x=>!dans(x[1])).map(x=>x[0]),
+     croise:[croise(c,f)&&'carton/frise',croise(h,m)&&'horloge/menu',croise(h,c)&&'horloge/carton'].filter(Boolean),
      defileX:document.documentElement.scrollWidth>W+1||document.body.scrollWidth>W+1, defile:cc.scrollHeight>cc.clientHeight+1, petit:Array.from(document.querySelectorAll('#carton *,#frise *,.ac-horloge *')).some(e=>e.childNodes.length&&e.firstChild.nodeType===3&&e.firstChild.textContent.trim()&&parseFloat(getComputedStyle(e).fontSize)<12.5)}; });
    if(r.hors.length||r.croise.length||r.defileX||r.petit) pb.push('étape '+(i+1)+' : '+JSON.stringify(r)); if(r.defile) defile++; }
   ok('I '+vue+' : film, '+NB+' étapes : rien hors écran, aucun chevauchement, pas de défilement horizontal, textes ≥ 12,5 px',pb.length===0,pb.slice(0,3).join(' ; ')||('carton à faire défiler : '+defile+' étape(s)'));
-  await pg.mouse.move(200,300); await pg.evaluate(()=>document.querySelector('#bPasser').click()); await pg.waitForTimeout(1200);
+  await pg.mouse.move(200,300); await pg.evaluate(()=>document.querySelector('#bFin').click()); await pg.waitForTimeout(1200);
   const x=await pg.evaluate(()=>{ const W=innerWidth, ex=document.querySelector('#explorer'); return {dx:ex.scrollWidth>ex.clientWidth+1||document.documentElement.scrollWidth>W+1, hors:Array.from(document.querySelectorAll('.ac-carte,.ac-modes,.ac-haut>button:not([hidden])')).filter(e=>{ const r=e.getBoundingClientRect(); return r.width&&(r.left<-1||r.right>W+1); }).length,
    coupe:Array.from(document.querySelectorAll('.ac-carte__nom,.ac-carte__txt,.ac-carte__per,#bFilm')).filter(e=>e.offsetWidth&&e.scrollWidth>e.clientWidth+1).map(e=>e.className||e.id).join(' '), bas:(()=>{ ex.scrollTop=1e6; const r=document.querySelector('.ac-note').getBoundingClientRect(); return r.bottom<=innerHeight+1; })()}; });
   ok('I '+vue+' : choix des explorations : pas de débordement, pied de page atteignable',!x.dx&&!x.hors&&!x.coupe&&x.bas,JSON.stringify(x));

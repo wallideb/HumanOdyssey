@@ -105,6 +105,7 @@ def annexe(src):
         h = h.replace(m, v)
     return h
 SOURCES = [(dst, lire(src)) for k, (src, dst, url) in PAGES.items() if publiee(k)] + [(dst, annexe(src)) for src, dst in ANNEXES]
+if publiee('monde'): shutil.copytree(R + '/monde/couches', S + '/monde/couches')  # couches de la vue monde, chargées à la demande (monde/build.py)
 for dst, h in SOURCES:
     depth = dst.count('/'); up = '../' * depth
     manq = []

@@ -254,8 +254,9 @@ button.ak-link{font:inherit;color:inherit;text-align:left;cursor:pointer;border:
 /* Textures fines de la Terre : fichiers voisins de la page (chemins relatifs). Mettre null pour rester sur la texture 2048 intégrée. */
 const FILM_TEXTURES={4096:"terre_4096.jpg",8192:"terre_8192.jpg"};
 /* Images des tournants (film_images.json, SPEC §5) : clé = titre exact du tournant. Vide : aucun bloc image. */
-/*COUCHES*/
 /*POPULATION*/
+/* une exploration = une couche de données : le moteur démarre quand elle est là (intégrée : film antique ; fichier à part : vue monde) */
+function demarrer(COUCHE){
 const FILM_IMAGES=/*IMAGES*/, LIEUX=/*LIEUX*/; // images des tournants ; villes citées {nom:[lon,lat,source]}
 const TOPO=/*TOPO*/, META=/*META*/, FILM=/*FILM*/, ANC=/*ANC*/; // tracés ; entités ; plans (film du monde) ou scènes (résumé) ; ancres
 /* Un seul moteur (docs/REGLES-MOTEUR.md) : chaque exploration n'est qu'une couche de données. Deux formes aujourd'hui :
@@ -926,4 +927,6 @@ window.__film={PLANS,FILM,voler,TOTAL,ACTSEG,SPARK,LOG,images:FILM_IMAGES,terre,
  locate:n=>{ const V=VIEW, P=V.tflat>=.5?flat:ortho; P.rotate(V.rot).scale(V.Rz).translate([V.cx,V.cy]); for(const [R] of V.act) if(ENTS[R.e].n.includes(n)) return P(anchor(R)); for(const [C] of V.cul) if(C.n.includes(n)) return P(C.ll); return null; },
  advance:d=>{ if(mode==="film"){ advance(d); render(); dirty=false; } }, speed:()=>speed, view:()=>VIEW};
 })();
+}
+/*DEMARRER*/
 </script>

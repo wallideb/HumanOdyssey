@@ -39,7 +39,13 @@ a936fabee6e92627b2f35338602c052d  ./cartes/amerique-du-sud.html
 3125f3ed1bfe2ed1d3a3e38079b51304  ./cartes/europe.html
 9389d2e749eb55f73b04d7e90c1fd693  ./cartes/oceanie.html
 40a1ae6ac4c58043db0792f669f083d9  ./credits.html
-a8a5170a397823e9cf5714c3d82ad99a  ./films/antiquite.html
+ab51245d52b0d0064213087181d782fb  ./films/antiquite.html
 032f64cd38a6bf66b0180947e9c8f917  ./index.html
 77e0dca78a6bd250ec335ed97b5f9397  ./mentions-legales.html
-fbfb01cc86d9d55bc65ff8999692cc40  ./monde/index.html
+4f425bc4d1b949c9142429b255d646dd  ./monde/couches/afrique.js
+0ec87b7e562c88f656bd3e1dc51642a6  ./monde/couches/amnord.js
+094de11ec4520b3f811fb5534f81d2f2  ./monde/couches/amsud.js
+d65b1ce72a25ef1572cfbaec1da9c4d5  ./monde/couches/asie.js
+a49d92b48d588bbcf14dd0cf94db4bb0  ./monde/couches/europe.js
+d889d922948a96582ccd1687192392b0  ./monde/couches/oceanie.js
+9fe160945b73caf9094935c4f5d25540  ./monde/index.html

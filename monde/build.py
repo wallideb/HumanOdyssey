@@ -8,7 +8,7 @@ Données d'une couche (une fois par carte, ou après une correction de ses scèn
 Puis python3 monde/build.py → monde/monde.html (fragment, comme les autres pages) et monde/build/monde-test.html (tests).
 monde/src.html est le moteur unique des films : le film antique (antiquite/build.py) et chaque résumé de continent n'en sont que des
 couches de données ; les textes d'écran communs (monde/textes.html) portent des marques {{le}}, {{de}}… remplies par la couche."""
-import json, os, re, sys, glob, shutil
+import json, os, re, sys, glob, shutil, hashlib
 ICI = os.path.dirname(os.path.abspath(__file__)); RAC = os.path.dirname(ICI); R = RAC + '/refonte/'
 rd = lambda f: open(f, encoding='utf-8').read()
 def textes(s, f):   # textes d'écran de l'exploration (blocs <!--T:nom-->) dans le moteur unique monde/src.html
@@ -20,16 +20,20 @@ s = textes(rd(ICI + '/src.html'), ICI + '/textes.html')
 HB = 'tracés de historical-basemaps (GPL-3.0), ceux de la carte %s, reconvertis en longitude et latitude.'
 TRACES = {'oceanie': "unités géographiques de la carte d'Océanie (archipels, îles, parties de l'Australie et de la Nouvelle-Guinée, d'après Natural Earth), reconverties en longitude et latitude ; les petites îles y sont agrandies autour de leur centre (positions exactes, tailles exagérées)."}
 DE = {'asie': "d'Asie", 'afrique': "d'Afrique", 'europe': "d'Europe", 'amnord': "d'Amérique du Nord", 'amsud': "d'Amérique du Sud", 'oceanie': "d'Océanie"}
-COUCHES = {}
+# une couche par continent, chargée à la demande : monde/couches/<carte>.js (?v= empreinte du contenu, pour le cache)
+os.makedirs(ICI + '/couches', exist_ok=True); URL = {}; poids = []
 for c in DE:
     f = json.load(open(ICI + '/donnees/%s/film.json' % c, encoding='utf-8')); f['traces'] = TRACES.get(c, HB % DE[c])
-    COUCHES[c] = {'film': f, 'topo': json.load(open(ICI + '/donnees/%s/topo.json' % c, encoding='utf-8'))}
-js = json.dumps(COUCHES, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/')
-# shortcut: les six couches sont intégrées à la page (≈ 0,8 Mo) ; à charger à la demande quand l'exploration libre arrivera
-couches = 'const COUCHES=%s, COUCHE=COUCHES[(/(?:^|[#&])continent=(\\w+)/.exec(location.hash)||[])[1]]||COUCHES.europe;' % js
+    js = 'demarrer(' + json.dumps({'film': f, 'topo': json.load(open(ICI + '/donnees/%s/topo.json' % c, encoding='utf-8'))}, ensure_ascii=False, separators=(',', ':')) + ');'
+    open(ICI + '/couches/%s.js' % c, 'w', encoding='utf-8').write(js); poids.append('%s %d Ko' % (c, len(js) // 1024))
+    URL[c] = 'couches/%s.js?v=%s' % (c, hashlib.md5(js.encode()).hexdigest()[:8])
+# le continent est lu dans l'adresse (#continent=asie) ; changer de continent recharge la page (shortcut : l'exploration libre chargera
+# les couches sans recharger)
+charger = ('(function(){ const U=%s, c=(/(?:^|[#&])continent=(\\w+)/.exec(location.hash)||[])[1], s=document.createElement("script");'
+           ' s.src=U[c]||U.europe; s.onerror=()=>console.error("couche introuvable",s.src); document.head.append(s); })();') % json.dumps(URL)
 for k, v in [('/*AKCSS*/', rd(R + 'ui/atlas-kit.css')), ('/*AKICONS*/', rd(R + 'ui/atlas-icons.js')), ('/*AKMENU*/', rd(R + 'ui/atlas-menu.js')),
              ('/*TERRE*/', rd(R + 'globe/terre.js')), ('/*TERRE2048*/', rd(R + 'globe/terre_2048.js')),
-             ('/*COUCHES*/', couches), ('/*TOPO*/', 'COUCHE.topo'), ('/*POPULATION*/', ''), ('/*IMAGES*/', '{}'), ('/*LIEUX*/', '{}'), ('/*META*/', 'null'), ('/*ANC*/', '[]'), ('/*FILM*/', 'COUCHE.film')]:
+             ('/*DEMARRER*/', charger), ('/*TOPO*/', 'COUCHE.topo'), ('/*POPULATION*/', ''), ('/*IMAGES*/', '{}'), ('/*LIEUX*/', '{}'), ('/*META*/', 'null'), ('/*ANC*/', '[]'), ('/*FILM*/', 'COUCHE.film')]:
     assert s.count(k) == 1, k
     s = s.replace(k, v)
 open(ICI + '/monde.html', 'w', encoding='utf-8').write(s)
@@ -47,4 +51,5 @@ open(ICI + '/build/monde-test.html', 'w', encoding='utf-8').write('<!doctype htm
 for n, src in (('terre_4096.jpg', R + 'globe/terre_4096.jpg'), ('terre_8192.jpg', R + 'globe/terre_8192.jpg'), ('peuplement-musique.mp3', RAC + '/antiquite/musique/Peuplement-musique-4min.mp3')):
     for d in (ICI, ICI + '/build'):
         if os.path.exists(src) and not os.path.exists(os.path.join(d, n)): shutil.copyfile(src, os.path.join(d, n))
-print('monde', len(s) // 1024, 'Ko (dont couches', len(js) // 1024, 'Ko :', ', '.join(COUCHES), ')')
+shutil.rmtree(ICI + '/build/couches', ignore_errors=True); shutil.copytree(ICI + '/couches', ICI + '/build/couches')
+print('monde', len(s) // 1024, 'Ko ; couches :', ', '.join(poids))

@@ -14,7 +14,7 @@ if os.path.exists('film_images.json'):
     try: img = json.dumps(json.loads(rd('film_images.json')) or {}, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/')
     except Exception as e: print('film_images.json ignoré :', e)
 lieux = rd('lieux.json') if os.path.exists('lieux.json') else '{}'
-for k, v in [('/*COUCHES*/', ''), ('/*LIEUX*/', json.dumps(json.loads(lieux), ensure_ascii=False, separators=(',', ':'))), ('/*AKCSS*/', rd(R + 'ui/atlas-kit.css')), ('/*POPULATION*/', rd(R + 'ui/population.js')), ('/*AKICONS*/', rd(R + 'ui/atlas-icons.js')), ('/*AKMENU*/', rd(R + 'ui/atlas-menu.js')),
+for k, v in [('/*DEMARRER*/', 'demarrer();'), ('/*LIEUX*/', json.dumps(json.loads(lieux), ensure_ascii=False, separators=(',', ':'))), ('/*AKCSS*/', rd(R + 'ui/atlas-kit.css')), ('/*POPULATION*/', rd(R + 'ui/population.js')), ('/*AKICONS*/', rd(R + 'ui/atlas-icons.js')), ('/*AKMENU*/', rd(R + 'ui/atlas-menu.js')),
              ('/*TERRE*/', rd(R + 'globe/terre.js')), ('/*TERRE2048*/', rd(R + 'globe/terre_2048.js')), ('/*IMAGES*/', img),
              ('/*TOPO*/', rd('build/topo.json')), ('/*META*/', rd('build/meta.json')), ('/*FILM*/', rd('build/film.json')), ('/*ANC*/', rd('build/anc.json'))]:
     assert s.count(k) == 1, k

@@ -35,3 +35,12 @@ src/hb/
 !src/ne/
 antiquite/dl/
 refonte/terre/*.tif
+
+# vue monde : fichiers intermédiaires (régénérés par monde/outils/extraire.js)
+monde/donnees/*/geo_ll.json
+monde/donnees/*/projete.json
+monde/build/
+/monde/*.html
+!/monde/src.html
+/monde/terre_*.jpg
+/monde/peuplement-musique.mp3

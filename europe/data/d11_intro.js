@@ -16,7 +16,7 @@ const SCENES=[
  pins:[["Grotte de Bacho Kiro (Bulgarie)",25.43028,42.94667]],hl:[],
  src:["e:Bacho Kiro Cave"]},
 {d:"Vers 6500 – 4000 av. J.-C. (diffusion néolithique)",snap:"none",blank:true,t:"L'agriculture gagne l'Europe depuis l'Anatolie",
- x:"L'agriculture apparaît au Proche-Orient, dans le Croissant fertile, vers 10 000 à 8 000 av. J.-C.. La culture néolithique entre en Europe par l'Anatolie occidentale, et les données génétiques suggèrent une voie maritime : les premiers agriculteurs passent par Chypre et les îles de la mer Égée. Des sites égéens (Cnossos, Franchthi, Thessalie) sont datés vers 6500 av. J.-C. La progression jusqu'à la Grande-Bretagne prend environ 2 500 ans, soit une vitesse estimée entre 0,6 et 1,3 km par an. Çatalhöyük, sur le plateau de Konya, est occupé d'environ 7500 à 5600 av. J.-C.",
+ x:"L'agriculture apparaît au Proche-Orient, dans le Croissant fertile, vers 10 000 à 8 000 av. J.-C. La culture néolithique entre en Europe par l'Anatolie occidentale, et les données génétiques suggèrent une voie maritime : les premiers agriculteurs passent par Chypre et les îles de la mer Égée. Des sites égéens (Cnossos, Franchthi, Thessalie) sont datés vers 6500 av. J.-C. La progression jusqu'à la Grande-Bretagne prend environ 2 500 ans, soit une vitesse estimée entre 0,6 et 1,3 km par an. Çatalhöyük, sur le plateau de Konya, est occupé d'environ 7500 à 5600 av. J.-C.",
  ar:[["mig",[[32.82806,37.66667],[27.5,38.5],[22.417,39.6417]]],["mig",[[22.417,39.6417],[21.2,44.5],[16.5,47.5],[9.0,49.0],[3.0,50.8],[-1.2,51.2]]]],
  pins:[["Çatalhöyük (plateau de Konya)",32.82806,37.66667],["Thessalie (repère : Larissa)",22.417,39.6417]],hl:[],
  src:["e:Neolithic Revolution","e:Çatalhöyük"]},

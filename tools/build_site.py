@@ -16,6 +16,7 @@ PAGES = {  # clé : (source, chemin final, URL d'artefact)
  'amnord':   ('amnord/amnord.html',                        'cartes/amerique-du-nord.html',  'https://claude.ai/artifact/DoiAGtp3H3u6Hof9GX22oj'),
  'amsud':    ('amsud/amsud.html',                          'cartes/amerique-du-sud.html',   'https://claude.ai/artifact/Mu3Lo1ydZZ2ZeGQKLF84AK'),
  'oceanie':  ('oceanie/oceanie.html',                      'cartes/oceanie.html',           'https://claude.ai/artifact/DpAzkgXb9Zzs41vGkLNpNR'),
+ 'monde':    ('monde/europe.html',                         'monde/europe.html',             None),   # vue monde, premier jalon (pas d'artefact : lien « @site/ »)
 }
 ASSETS = {'terre_4096.jpg': 'refonte/globe/terre_4096.jpg', 'terre_8192.jpg': 'refonte/globe/terre_8192.jpg',
           'peuplement-musique.mp3': 'antiquite/musique/Peuplement-musique-4min.mp3'}
@@ -108,6 +109,7 @@ for dst, h in SOURCES:
     depth = dst.count('/'); up = '../' * depth
     manq = []
     for k2, (_, d2, u2) in PAGES.items():
+        if u2 is None: continue
         n = h.count(u2)
         if n == 0: manq.append(k2)
         h = h.replace(u2, os.path.relpath(S + '/' + d2, os.path.dirname(S + '/' + dst)))

@@ -51,6 +51,7 @@ jobs:
           if [ "$ATLAS_CIBLE" != main ]; then python3 moteur/build.py toutes --silencieux; fi   # main ne publie pas les cartes
           (cd accueil && python3 build.py)
           (cd antiquite && python3 film_data.py && python3 build.py)
+          python3 monde/build.py europe   # vue monde (premier jalon) : données de monde/donnees/europe/
           python3 tools/build_site.py
 
       - name: Test du site assemblé

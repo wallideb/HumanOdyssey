@@ -527,6 +527,27 @@ Audit par clics réels (`AUDIT_BASE=https://wallideb.github.io/HumanOdyssey/dev/
   - préchargement des pages publiées (`atlasPrefetch`, kit) : au survol ou au toucher d'un lien, au choix des explorations (film
     antique), à l'écran de fin du film (accueil). Vérifié dans Chromium avec les en-têtes de cache de GitHub Pages : la
     navigation est servie depuis le cache (0 octet transféré). Non vérifié sous Safari.
+- **Vue monde, premier jalon : l'Europe (5 décembre 2026, demande de l'utilisateur)**, branche `claude/eloquent-wozniak-hfmuhc`,
+  plan `docs/PLAN-VUE-MONDE.md` (état des étapes ajouté au plan). Réponse de l'utilisateur à la question ouverte : garder les
+  scènes, voir si retravailler le rythme suffit ; ne rien inventer ; respecter l'aspect et la fluidité des films.
+  - étape 1 : les 13 scènes « avant l'an 1000 » de la carte d'Europe relues dans la page construite et ramenées en longitude et
+    latitude (`monde/outils/extraire.js`), TopoJSON quantifié 127 Ko (41 Ko compressé), contrôle par points sans écart non
+    expliqué (`monde/outils/controle.mjs` : 211 923 points, 33 écarts de bord) ;
+  - page `monde/europe.html` (source `monde/src.html`, dérivée du moteur du film antique) : choix du continent, vol de la caméra,
+    question, résumé sur rail, écran de fin ; brouillard et portée réglable ; aucun texte nouveau (sous-titres = phrases des
+    scènes ; horloge = années citées ; caméra = lieux cités ; flèches = flèches des scènes) ;
+  - relecture des planches (bureau et téléphone) : chevauchements corrigés (points des lieux, symboles de thème, sous-titres et
+    bandeau évités par les étiquettes ; étiquettes des lieux cités placées avant celles des entités), horloge qui restait bloquée
+    quand une phrase citait plusieurs années, scène 9 trop dézoomée (califat abbasside écarté du cadrage), libellés « Rome » ou
+    « Carthage » doublés, « J.-C. » coupé en fin de ligne ;
+  - intégration : page publiée sur `dev` seulement ; fin du film antique : la carte « Europe » mène à la vue monde quand elle est
+    publiée ; lien `monde` du kit (11 liens) ; action de publication et crédits complétés ; `docs/site.md5` régénéré (41 fichiers,
+    construction déterministe) ; `europe/data/d11_intro.js` : « av. J.-C.. » corrigé ;
+  - tests : site (dev et main) TOUT PASSE ; fonctions des cartes 12 [OK] ; film antique 69/69 ; vue monde
+    (`monde/outils/captures.js`) bureau 8 min 51 s et téléphone 7 min 3 s sans erreur ; audit par clics du film antique
+    (bureau, téléphone) : signalements habituels seulement ;
+  - non fait : moteur B, mesure de fluidité sur vrai matériel (dans le bac à sable, rendu logiciel : même rythme que le film
+    antique), Safari.
 - **Optimisation du socle et des films (6 décembre 2026, plan validé par l'utilisateur, volets 1 et 2)** :
   - dépôt : `refonte/audit.old` retiré de l'index (git passe de 421 à 365 Mo) ; outils et tests morts supprimés ;
   - `tools/build_site.py` : cible inconnue refusée, échec si une ressource externe reste ; kit, `terre.js` et texture 2048 sortis
@@ -547,3 +568,10 @@ Audit par clics réels (`AUDIT_BASE=https://wallideb.github.io/HumanOdyssey/dev/
   à la racine : accueil, film antique, crédits, mentions ; cartes absentes (404), grisées dans les menus ; `dev/` complet. Vérifié en
   ligne : codes de réponse, fichiers partagés `assets/?v=`, musique du film gardée en pause, captures iPhone 13 sans erreur.
   Musique de l'accueil au dézoom : continue dans Chromium (non reproduit), non vérifié sur iPhone.
+- **Vue monde alignée sur les volets 1 et 2 (6 décembre 2026)** : `dev` fusionné dans la branche de la vue monde ; `monde/src.html`
+  resynchronisé avec le film antique optimisé par une fusion à trois (base : film au moment de la copie, a7b5b3f), 14 conflits
+  résolus à la main : règle téléphone du kit, plein écran du kit, clé `son`, préchargement de la carte d'Europe à l'écran de fin,
+  boîtes du bandeau et du sous-titre mesurées une fois par changement (plus de lecture de taille à chaque image). Fichiers
+  partagés : page de la vue monde 805 → 309 Ko. Une ligne de démarrage avait un commentaire qui avalait `setSpeed(1); setPlayUI();`
+  (corrigé). Tests : site dev et main TOUT PASSE, film 70/70, accueil 77 lignes, vue monde bureau 8 min 51 s et téléphone
+  7 min 3 s sans erreur, planches relues ; audit par clics du film antique : signalements habituels.

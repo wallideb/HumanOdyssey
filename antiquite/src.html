@@ -761,8 +761,8 @@ range.addEventListener("input",()=>{ pend=+range.value; if(scrub) peekAt(pend/TO
 /* ---------- chapitres, fin, fiche ---------- */
 for(const [ol,dlg] of [[$("#chaps1"),null],[$("#chaps2"),$("#chap")]]) for(const s of ACTSEG){ const li=el("li"), b=el("button"); b.type="button";
  b.append(el("b",null,s.num||"·"),el("span",null,s.name),el("small",null,s.yrs)); b.onclick=()=>{ if(dlg){ dlg.dataset.resume=""; dlg.close(); } if(mode==="title") begin(s.t0+.001); else { doSeek(s.t0+.001); play(); } }; li.appendChild(b); ol.appendChild(li); }
-for(const [k,t] of NEXT){ const a=el("a","ak-link"); a.dataset.atlas=k; a.dataset.atlasHash="annee=1000"; const pic=el("span","ak-link__pic"); try{ pic.innerHTML=atlasShape(k); }catch(e){}
- a.append(pic,el("span","ak-link__name",MAPS[k]),el("span","ak-link__text",t),el("span","ak-link__state","an 1000")); $("#nextGrid").appendChild(a); }
+for(const [k,t] of NEXT){ const vm=k==="europe"&&atlasPubliee("monde"), a=el("a","ak-link"); a.dataset.atlas=vm?"monde":k; a.dataset.atlasHash=vm?"continent=europe":"annee=1000"; /* Europe : vue monde quand elle est publiée (docs/PLAN-VUE-MONDE.md) */ const pic=el("span","ak-link__pic"); try{ pic.innerHTML=atlasShape(k); }catch(e){}
+ a.append(pic,el("span","ak-link__name",MAPS[k]),el("span","ak-link__text",t),el("span","ak-link__state",vm?"vue monde":"an 1000")); $("#nextGrid").appendChild(a); }
 if(!NEXT.some(([k])=>atlasPubliee(k))) $(".f-end .ak-lead").textContent="L'atlas des royaumes et empires, de l'an 1000 à nos jours, continuera l'histoire continent par continent : "+ATLAS_AVENIR.toLowerCase()+".";
 function closeFiche(){ if(fiche.classList.contains("is-open")){ fiche.classList.remove("is-open"); dirty=true; } }
 function openFiche(hit){

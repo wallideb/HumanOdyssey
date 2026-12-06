@@ -16,6 +16,12 @@
   avec une voix française, narration générée hors ligne puis branchée dans le film ; à défaut, synthèse vocale du navigateur.
   Demander l'accord de l'utilisateur avant tout téléchargement.
 
+## 1 bis. Vue monde (`docs/PLAN-VUE-MONDE.md`, état au 5 décembre 2026)
+- Premier jalon (Europe, résumé avant l'an 1000) sur `dev` : à voir par l'utilisateur ; `main` n'est pas touché (`publication.json`).
+- Mesurer la fluidité sur un vrai ordinateur et un vrai téléphone (objectif 60 / 30 images/s) ; Safari non testé.
+- Prototyper le moteur B (MapLibre) sur la scène prévue (Méditerranée 1000 → 1500) avant l'exploration libre (étape 4).
+- La vue monde n'est pas dans le menu de l'atlas (seule entrée : la fin du film antique) : à décider avec l'utilisateur.
+
 ## 2. Contenus
 - `corrections/A_RELIRE.csv` : 587 lignes de l'audit du 28 novembre non appliquées ou à relire.
 - `refonte/A_FAIRE_PLUS_TARD.md` : sujets non traités, faits retirés faute de source et à rétablir avec source (par exemple la

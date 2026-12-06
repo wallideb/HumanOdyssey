@@ -586,3 +586,18 @@ Audit par clics réels (`AUDIT_BASE=https://wallideb.github.io/HumanOdyssey/dev/
   la ligne (règle ajoutée à `atlasInsecables` du kit et au sous-titre). Tests : cartes 12/12, film 70/70, accueil 77 lignes,
   site dev et main TOUT PASSE, vue monde bureau 8 min 51 s et téléphone 7 min 3 s sans erreur, planches relues ; audit par clics
   du film antique : 24 et 17 signalements, les mêmes que la version en ligne de `dev` avant l'unification.
+- **Résumés des six continents et données après l'an 1000 sur le globe (6 décembre 2026, demande de l'utilisateur : « les intros
+  films de tous les autres continents… la seule donnée sur laquelle l'ensemble est construit est globe+temps »)** :
+  - une seule page `monde/index.html` (six couches, `#continent=`), textes d'écran communs `monde/textes.html` ; données
+    extraites et contrôlées pour Afrique, Asie, Amériques et Océanie (0 écart non expliqué ; Océanie : Mercator, antiméridien et
+    trous de polygones corrigés dans `extraire.js`) ; dates des scènes lues par `film.mjs` (« il y a … ans », millénaires, siècles) ;
+  - relecture des planches des six films : corrigés dans le moteur commun « 13 000 » lu comme l'an 13 et « 500 000 personnes » lu
+    comme l'an 500, flèches Fidji – Tonga qui faisaient le tour du globe, sous-titres de six lignes sur téléphone, titre de scène
+    caché sous le menu, caméra envoyée en Europe pour la période archaïque d'Amérique du Nord ; film antique identique (oracle) ;
+  - après l'an 1000 : `evenements.js` + `fusion.mjs` → 1 094 événements sur le globe (19 racontés par deux cartes, versions
+    gardées), liens vérifiés (`liens.json` : même fait, partie de, suite, refus, étapes), 28 visites réunies, 162 étapes sur 237
+    rattachées à un événement du globe ;
+  - tests : six parcours de captures bureau et téléphone TOUT PASSE sans erreur (Europe 8 min 52 s … Amérique du Sud 14 min 48 s),
+    film 70/70, site dev et main TOUT PASSE (accueil et cartes reconstruits : lien du menu vers `monde/index.html`),
+    `docs/site.md5` régénéré, construction déterministe. Non relancés : tests des cartes (`tout.sh`), accueil (`parcours.js`),
+    audit par clics (`ux_tout.sh`).

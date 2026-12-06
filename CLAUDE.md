@@ -10,8 +10,9 @@ Site statique, en français, publié sur GitHub Pages :
 - **accueil** : le peuplement de la Terre (`accueil/`) → `site/index.html` ;
 - **six cartes interactives « Royaumes et empires »**, de l'an 1000 à 2026 : Asie, Afrique, Europe, Amérique du Nord, Amérique du Sud, Océanie → `site/cartes/*.html` ;
 - **film** « Le monde antique, de l'écriture à 476 » (`antiquite/`) → `site/films/antiquite.html` ;
-- **vue monde** (essai, `docs/PLAN-VUE-MONDE.md`), premier jalon : résumé de l'Europe avant l'an 1000 sur le globe (`monde/`) →
-  `site/monde/europe.html`, ouverte depuis la fin du film antique quand elle est publiée.
+- **vue monde** (essai, `docs/PLAN-VUE-MONDE.md`) : résumés « avant l'an 1000 » des six continents sur le globe, une page (`monde/`,
+  continent choisi par `#continent=<carte>`) → `site/monde/index.html`, ouverte depuis la fin du film antique quand elle est publiée ;
+  données après l'an 1000 réunies sur le globe et le temps dans `monde/donnees/monde/` (événements, liens entre continents, visites).
 Chaque page est un fichier HTML autonome (données et code intégrés). Dans `site/`, polices et bibliothèques sont copiées dans
 `assets/` par `tools/build_site.py`, qui en sort aussi le code et la texture communs (kit, `terre.js`, `terre_2048.jpg`, avec `?v=`
 empreinte) pour le cache d'une page à l'autre ; seule ressource externe : les images des événements servies par Wikimedia Commons.
@@ -43,7 +44,7 @@ Pages annexes : `credits.html` et `mentions-legales.html` (source `pages/`).
 | `tours_<carte>.json` | Visites guidées |
 | `accueil/` | Accueil : sources, `build.py`, tests |
 | `antiquite/` | Film antique = **couche de données** du moteur unique des films : `film_data.py` (données), `textes.html` (textes d'écran), `build.py`, tests |
-| `monde/` | Vue monde : `src.html` (**moteur unique des films** : film antique et résumés de continent, chacun une couche de données + `textes.html`), `build.py`, `donnees/<carte>/` (`brut.json` scènes relues, `topo.json` tracés en lon/lat, `film.json` plans), `outils/` (extraction, contrôle par points, plans, captures ; chaîne décrite en tête de `build.py`) |
+| `monde/` | Vue monde : `src.html` (**moteur unique des films** : film antique et résumés de continent, chacun une couche de données + `textes.html`), `build.py`, `textes.html` (textes d'écran communs aux six continents), `donnees/<carte>/` (`brut.json` scènes relues, `topo.json` tracés en lon/lat, `film.json` plans, `evenements.json` événements après 1000), `donnees/monde/` (`evenements.json` liste unique, `liens.json` liens vérifiés, `liens.md` rapport, `visites.json`), `outils/` (extraction, contrôle par points, plans, captures, `evenements.js` + `fusion.mjs` ; chaîne décrite en tête de `build.py`) |
 | `refonte/ui/` | Kit d'interface commun (menu de l'atlas, icônes, styles) |
 | `refonte/globe/` | Texture et module de la Terre (accueil, film) |
 | `refonte/tests/`, `tools/` | Tests et outils (voir plus bas) ; `tools/ponctuels/` : scripts de mise au point anciens, non adaptés au dépôt |
@@ -60,7 +61,8 @@ npm install                                   # une fois : d3-geo, d3-array, top
 python3 moteur/build.py toutes --silencieux   # six cartes → <dossier>/<carte>.html
 (cd accueil && python3 build.py)              # accueil
 (cd antiquite && python3 film_data.py && python3 build.py)   # film
-python3 monde/build.py europe                 # vue monde → monde/europe.html (+ monde/build/europe-test.html)
+python3 monde/build.py                        # vue monde, six continents → monde/monde.html (+ monde/build/monde-test.html)
+node monde/outils/fusion.mjs                  # données après 1000 : événements des six cartes sur le globe (après evenements.js <carte>)
 python3 tools/build_site.py                   # site/ + site.zip ; s'arrête en erreur s'il reste une URL d'artefact ou une ressource externe
 ATLAS_CIBLE=main python3 tools/build_site.py # version publiée sur main : pages de publication.json seulement
 ```
@@ -78,9 +80,9 @@ node tools/test_images.js                      # cartons illustrés, bureau + t�
 node tools/test_signal.js                      # drapeau de signalement (carton et fiche), images bloquées
 (cd accueil && node tests/parcours.js)         # accueil : 77 lignes
 (cd antiquite && node tools/test_film.js)      # film : 70 contrôles
-node monde/outils/captures.js europe tous      # vue monde : parcours complet bureau + téléphone (≈ 16 min), « TOUT PASSE »
-python3 tools/planche.py monde/build/captures tel 4 390   # planches de la vue monde (bureau : « bureau 2 900 »)
-node monde/outils/oracle.js <page-test.html> <sortie.json> [captures]   # moteur des films : plans calculés ; --comparer a.json b.json avant/après
+node monde/outils/captures.js <carte> tous     # vue monde : parcours complet bureau + téléphone (11 à 27 min selon le continent), « TOUT PASSE »
+python3 tools/planche.py monde/build/captures/<carte> tel 4 390   # planches de la vue monde (bureau : « bureau 2 900 »)
+node monde/outils/oracle.js <page-test.html[#continent=x]> <sortie.json> [captures]   # moteur des films : plans calculés ; --comparer a.json b.json avant/après
 bash tools/ux_tout.sh                          # audit par clics réels, 8 pages × bureau/téléphone, ≈ 40 min, 16 lignes « FIN »
 node tools/ux_bilan.js refonte/audit           # bilan de l'audit
 python3 tools/planche.py refonte/audit <page>-<bureau|tel> 2 1000   # planches de captures à relire à l'œil

@@ -280,6 +280,34 @@ Chaque étape est commitée, testée et vérifiée sur les planches de captures,
   (Auguste → Théodose) et l'évitement des étiquettes à l'arrêt. **Étape suivante** : une seule page dont les couches se chargent à la
   demande (passer du film antique à l'Europe sans changer de page) ; l'accueil et les cartes restent hors du moteur pour l'instant.
 
+- **Six continents (6 décembre 2026, demande de l'utilisateur : « les intros films de tous les autres continents »)** : une seule
+  page `monde/index.html` (source `monde/src.html`, construction `python3 monde/build.py`) contient les six couches (Europe, Afrique,
+  Asie, Amérique du Nord, Amérique du Sud, Océanie), choisies par l'adresse (`#continent=asie`) ; les textes d'écran sont communs
+  (`monde/textes.html`, jetons `{{nom}}`, `{{le}}`…). Chaîne de données par continent : `extraire.js` (lit la carte, Mercator pour
+  l'Océanie, longitudes continues à l'antiméridien, trous des polygones par la règle « non nul ») → `controle.mjs` (0 écart non
+  expliqué sur les six) → `film.mjs` (années des scènes lues dans leurs dates : « il y a … ans », millénaires, siècles, fourchettes).
+  Durées sur ordinateur : Europe 8 min 52 s, Afrique 8 min 16 s, Asie 6 min 22 s, Amérique du Nord 12 min 1 s, Amérique du Sud
+  14 min 48 s, Océanie 8 min 40 s ; parcours complets bureau et téléphone sans erreur, planches relues. Défauts trouvés à la relecture
+  et corrigés dans le moteur commun : « 13 000 » lu comme l'an 13, effectifs (« 500 000 personnes ») lus comme des années, flèches
+  qui faisaient le tour du globe à l'antiméridien (Fidji – Tonga), sous-titres de six lignes sur téléphone (coupés aux « ; » et
+  « : » au-delà de 200 signes), titre de scène caché sous le menu, caméra envoyée en Europe pour une scène sans lieu. Film antique :
+  plans identiques (oracle). Raccourci assumé : changer de continent recharge la page ; le chargement à la demande viendra avec
+  l'exploration libre.
+- **Données après l'an 1000, globe + temps (6 décembre 2026, même demande : « la seule donnée sur laquelle l'ensemble est construit
+  est globe+temps »)** : les cartes restent rangées par continent parce que leurs fiches le sont ; la vue monde, elle, ne connaît que
+  des points datés. `monde/outils/evenements.js <carte>` extrait les événements d'une carte (lieu, dates, Essentiel, image) ;
+  `monde/outils/fusion.mjs` en fait une seule liste, `monde/donnees/monde/evenements.json` (1 113 → 1 094 événements). Un fait
+  raconté par plusieurs cartes devient **un** événement qui garde chaque version (rien n'est choisi ni réécrit) ; liens vérifiés
+  dans `monde/donnees/monde/liens.json` : `meme` (même fait), `partie` (épisode d'un ensemble : Révolution d'Octobre ⊂ Révolutions
+  russes), `suite` (le récit continue sur une autre carte : Vasco de Gama à Malindi puis à Calicut), `distinct` (rapprochement
+  refusé), `etapes` (étape de visite → événement, quand les titres diffèrent). Une clé qui ne correspond plus à rien arrête la
+  fusion. Rapport `liens.md` : écarts de date ou de lieu entre versions (souvent voulus : chaque carte place le fait là où il touche
+  son continent). Les 28 visites guidées des six cartes sont réunies dans `monde/donnees/monde/visites.json`, chaque étape rattachée
+  à l'événement du globe qu'elle raconte (162 étapes sur 237 ; les autres gardent leur lieu et leur date) : de quoi proposer les
+  visites depuis l'accueil, sans carte, et les faire passer d'un continent à l'autre. **Règle pour chaque continent ajouté ou
+  modifié** : relancer `evenements.js` puis `fusion.mjs`, relire `liens.md` et les candidats (même année, lieux proches, mots
+  communs), compléter `liens.json`.
+
 ---
 
 ## 8. Questions encore ouvertes

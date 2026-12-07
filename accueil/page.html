@@ -33,6 +33,7 @@ html,body{margin:0;height:100%;background:#05070d;overflow:hidden}
 .dlb{font:500 13px var(--ak-f-mono);fill:#ffc49c;paint-order:stroke;stroke:var(--halo);stroke-width:3.4px;stroke-linejoin:round}
 .dlb.early{fill:#ddd2ff}
 .hov{font:400 22px var(--ak-f-display);fill:#f2ead6;paint-order:stroke;stroke:var(--halo);stroke-width:5px;text-anchor:middle;pointer-events:none}
+.rest{font:400 16px var(--ak-f-display);fill:rgba(242,234,214,.78);paint-order:stroke;stroke:var(--halo);stroke-width:4px;text-anchor:middle;pointer-events:none}
 .hov2{font:500 12.5px var(--ak-f-mono);fill:#ffd36b;paint-order:stroke;stroke:var(--halo);stroke-width:4px;text-anchor:middle;letter-spacing:.08em;pointer-events:none}
 /* voiles de lisibilité (aucun texte posé sur l'image sans voile) */
 .ac-voile{position:absolute;inset:0;z-index:2;pointer-events:none;opacity:0;transition:opacity .7s ease}
@@ -267,7 +268,7 @@ a[data-atlas="credits"],a[data-atlas="mentions"]{white-space:nowrap}
  </div>
 
  <section class="ac-ouverture ac-si-ouverture" id="ouverture" aria-labelledby="oTitre">
-  <p class="ak-label">De l'apparition d'Homo sapiens au monde actuel</p>
+  <p class="ak-label">Des premiers outils de pierre au monde actuel</p>
   <h1 class="ak-display" id="oTitre">Human Odyssey<span class="ac-soustitre">Atlas des histoires humaines</span></h1>
   <p class="ak-lead" id="oPhrase"></p>
   <p class="ac-info" id="oInfo"></p>
@@ -352,7 +353,7 @@ a[data-atlas="credits"],a[data-atlas="mentions"]{white-space:nowrap}
     <h2 class="ak-h">À propos de cet atlas</h2>
     <p>Cet « atlas » historique de l'espèce humaine est gratuit, en accès libre, et réalisé pour informer. <b>Il peut contenir des erreurs</b> : vérifiez toute information de manière indépendante avant de vous en servir. Les cartes présentent des frontières, des dates et des localisations approximatives et simplifiées : elles aident à situer et à comparer, elles ne remplacent pas un ouvrage de référence.</p>
     <p>Les faits sont rapportés à titre informatif, sans prise de parti. Ils viennent principalement de Wikipédia ; quand elle est la seule source disponible pour un fait, elle a été jugée suffisante. Lorsque les sources divergent, une fourchette ou l'écart est indiqué dans la fiche concernée.</p>
-    <p id="exAvert"></p>
+    <p id="exAvert" class="avert"><b>Avertissement :</b> cet atlas ne couvre pas l'Antiquité au sens occidental du terme, de l'apparition de l'écriture (vers 3300 av. J.-C. en Mésopotamie) à la chute de l'Empire romain d'Occident (476). Les résumés « avant l'an 1000 » de chaque carte n'en donnent qu'un aperçu. Elle fait l'objet d'un film à part, plus général et moins détaillé, car les traces écrites et archéologiques sont très inégales d'une région du monde à l'autre : <a data-atlas='antiquite'>Le monde antique, de l'écriture à 476</a>.</p>
     <p><b>Principales sources utilisées</b></p>
     <ul>
      <li>Wikipédia, en français et en anglais : première source, consultée article par article et citée dans chaque fiche ;</li>
@@ -549,9 +550,10 @@ function tracer(){
  if(st&&st.m) for(const m of st.m){ if(!visible(m.at)) continue; const p=proj(m.at), op=RM?1:clamp((tAnim-(st.r?1700:400))/500,0,1);
   hm+='<g class="mk"><circle class="pulse" cx="'+p[0].toFixed(1)+'" cy="'+p[1].toFixed(1)+'" r="5"/><circle class="dot" cx="'+p[0].toFixed(1)+'" cy="'+p[1].toFixed(1)+'" r="5"/></g>';
   if(op>0) ht+=placer(p,m.l,op,pris,points.filter(q=>q!==null&&(q[0]!==p[0]||q[1]!==p[1]))); }
+ if(mode==="explorer"&&!radK) for(const k in CONT) if(k!==hoverK&&ATLAS_LINKS[k]&&visible(CONT[k].c)){ const p=proj(CONT[k].c); hh+='<text class="rest" x="'+p[0].toFixed(1)+'" y="'+p[1].toFixed(1)+'">'+esc(CONT[k].n)+'</text>'; }   // au repos : les continents se lisent, le globe se devine cliquable
  if(hoverK&&mode==="explorer"&&hoverLL&&visible(hoverLL)){ const p=proj(hoverLL);
-  hh='<text class="hov" x="'+p[0].toFixed(1)+'" y="'+(p[1]-14).toFixed(1)+'">'+esc(CONT[hoverK].n)+'</text><text class="hov2" x="'+p[0].toFixed(1)+'" y="'+(p[1]+6).toFixed(1)+'">'+(!ATLAS_LINKS[hoverK]?"PAS DE CARTE":!atlasPubliee(hoverK)?ATLAS_AVENIR.toUpperCase():hoverTouche?"TOUCHER ENCORE POUR EXPLORER":"CLIQUER POUR EXPLORER")+'</text>'; }
- { const L=hh&&!radK?visDe(hoverK):[], p=L.length?proj(hoverLL):null, v=p?hoverK+"|"+Math.round(p[0])+"|"+Math.round(p[1]):"";
+  hh+='<text class="hov" x="'+p[0].toFixed(1)+'" y="'+(p[1]-14).toFixed(1)+'">'+esc(CONT[hoverK].n)+'</text><text class="hov2" x="'+p[0].toFixed(1)+'" y="'+(p[1]+6).toFixed(1)+'">'+(!ATLAS_LINKS[hoverK]?"PAS DE CARTE":!atlasPubliee(hoverK)?ATLAS_AVENIR.toUpperCase():hoverTouche?"TOUCHER ENCORE POUR EXPLORER":"CLIQUER POUR EXPLORER")+'</text>'; }
+ { const L=hoverK&&hh&&!radK?visDe(hoverK):[], p=L.length?proj(hoverLL):null, v=p?hoverK+"|"+Math.round(p[0])+"|"+Math.round(p[1]):"";
   if(v!==tracer.pill){ tracer.pill=v; pill.hidden=!p; if(p){ pill.style.left=p[0]+"px"; pill.style.top=(p[1]+18)+"px"; if(pill.dataset.k!==hoverK){ pill.dataset.k=hoverK; pill.innerHTML=akIcon("visite",16)+"Visites thématiques · "+L.length; } } } }
  if(h!==tracer.h) gR.innerHTML=tracer.h=h; if(hm!==tracer.hm) gM.innerHTML=tracer.hm=hm; if(ht!==tracer.ht) gT.innerHTML=tracer.ht=ht; if(hh!==tracer.hh) gH.innerHTML=tracer.hh=hh;   // n'écrire que ce qui a changé
 }
@@ -903,7 +905,7 @@ try{ atlasInsecables(["#carton","#preambule","#explorer","#ouverture"]); }catch(
 const phrases=INSP.replace(" L'information mise à disposition","\n L'information mise à disposition").replace(" Ce voyage commencera","\n Ce voyage commencera").split("\n");
 $("#prTexte").innerHTML=phrases.map(p=>"<p>"+esc(p.trim())+"</p>").join("");
 $("#oPhrase").textContent=INSP.slice(0,INSP.indexOf(". ")+1);
-{ const m=/<span class="avert">([\s\S]*)<\/span>/.exec(STEPS[FIN].x); const av=$("#exAvert"); if(m){ av.className="avert"; av.innerHTML=m[1]; atlasLinks(av); } else av.hidden=true; }
+document.addEventListener("click",e=>{ const a=e.target.closest("[data-apropos]"); if(!a) return; e.preventDefault(); versExplorer(false); requestAnimationFrame(()=>$("#exAvert").scrollIntoView({block:"center",behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth"})); });   // « En savoir plus » de la dernière étape : avertissement complet dans « À propos »
 sonInit(); sonMaj(); majOuverture(); majEtat(); majHaut();
 fit(); if(window.ResizeObserver) new ResizeObserver(fit).observe(scene); else window.addEventListener("resize",fit);
 if(!appliquerAdresse()) adresse();

@@ -766,3 +766,9 @@ Audit par clics réels (`AUDIT_BASE=https://wallideb.github.io/HumanOdyssey/dev/
 - Fluidité : l'écran-titre des films n'apparaît qu'une fois rempli (`data-mode="charge"` jusqu'à la fin de l'initialisation) ;
   décalage de mise en page du film antique sur bureau 0,106 → 0,001. Vérifié sans suite : la texture n'est téléchargée qu'une fois
   (le second accès vient du cache) ; la tâche longue du démarrage (≈ 0,4 s) est le rendu WebGL logiciel du navigateur de test.
+- Relecture des planches de l'audit : sur l'accueil, en « Choisir une exploration », les noms de continents au repos débordaient
+  (coupés par le bord, sous le panneau de droite, sous la barre du menu au téléphone) : un nom n'est plus écrit que s'il tient en
+  entier dans la place libre.
+- Contrôles : site TOUT PASSE, accueil 77 lignes, film 70 contrôles, cartes 12 [OK], 28 visites bureau + téléphone, captures Europe
+  TOUT PASSE, audit par clics 16 « FIN » (alertes du bilan sur les anciennes cartes seulement, inchangées) ; planches de l'accueil,
+  du film antique et de la vue monde (Europe, téléphone) relues.

@@ -449,7 +449,7 @@ function atlasPleinEcran(btn,cible){
 const ATLAS_VITESSES=[1,1.5,.75];   // vitesses de lecture des films (bouton qui les fait défiler)
 const ATLAS_TEL="(max-width:899px), (max-height:560px) and (pointer:coarse)";
 function atlasTel(){ return matchMedia(ATLAS_TEL).matches; }
-function atlasPubliee(cle){cle=String(cle).replace(/^carte:/,"");return !ATLAS_PUBLIEES||ATLAS_PUBLIEES.indexOf(cle)>=0||cle==="credits"||cle==="mentions"}
+function atlasPubliee(cle){cle=String(cle);const c=/^carte:/.test(cle);cle=cle.replace(/^carte:/,"");return !ATLAS_PUBLIEES||ATLAS_PUBLIEES.indexOf(cle)>=0||(!c&&ATLAS_GLOBE.indexOf(cle)>=0&&ATLAS_PUBLIEES.indexOf("monde")>=0)||cle==="credits"||cle==="mentions"}   // un continent s'ouvre sur le globe : publié avec la vue monde ; « carte:<k> » (ancienne carte) seulement si la carte l'est
 const ATLAS_AVENIR="À venir prochainement";
 /* Vrai = navigation dans le même onglet, avec fondu de sortie (site final). Faux = nouvel onglet (artefacts). */
 var ATLAS_SAME_TAB=window.ATLAS_SAME_TAB===true;
@@ -589,7 +589,7 @@ function atlasMenu(opt){
    +'<p class="ak-label">'+(atlasPubliee("monde")?'Continents <span>sur le globe':'Cartes <span>'+(ATLAS_PAGES.slice(2).some(p=>atlasPubliee(p[0]))?'de l\'an 1000 à aujourd\'hui':'de l\'an 1000 à aujourd\'hui · '+ATLAS_AVENIR.toLowerCase()))+'</span></p><div class="ak-menu__grid">'+ATLAS_PAGES.slice(2).map(p=>item(p,true)).join("")+'</div>'
    +'<div class="ak-menu__pied"><a data-atlas="credits"'+(page==="credits"?' aria-current="page"':'')+'>Crédits et licences</a><a data-atlas="mentions"'+(page==="mentions"?' aria-current="page"':'')+'>Mentions légales</a>'
    +'<a href="https://github.com/wallideb/HumanOdyssey" target="_blank" rel="noopener">Code source</a>'
-   +(opt.ancienne&&ATLAS_LINKS[opt.ancienne]?'<a data-atlas="carte:'+opt.ancienne+'" data-atlas-hash="annee=1000">Ancienne carte '+(nom(opt.ancienne)?"("+nom(opt.ancienne)+")":"")+'</a>':"")+'</div>';   // opt.ancienne : clé d'une carte gardée en réserve (vue monde)
+   +(opt.ancienne&&ATLAS_LINKS[opt.ancienne]&&atlasPubliee("carte:"+opt.ancienne)?'<a data-atlas="carte:'+opt.ancienne+'" data-atlas-hash="annee=1000">Ancienne carte '+(nom(opt.ancienne)?"("+nom(opt.ancienne)+")":"")+'</a>':"")+'</div>';   // opt.ancienne : clé d'une carte gardée en réserve (vue monde)
   atlasLinks(panel);
  }
  const cibles=()=>[btn].concat([].slice.call(panel.querySelectorAll("a")));
@@ -1448,7 +1448,7 @@ function drawEv(y,vis,free,boxes){ XV=[];
    if(free(q[0]+8,q[1]-9,tw+4,18)){ boxes.push([q[0]+8,q[1]-9,tw+4,18]); ctx.lineWidth=3.5; ctx.strokeText(t,q[0]+9,q[1]); ctx.fillStyle="#fff3cf"; ctx.fillText(t,q[0]+9,q[1]); } } }
  ctx.globalAlpha=1; ctx.textAlign="center"; }
 function ficheLibre(hit){ const head=el("header","ak-fiche__head"), flag=el("span","ak-fiche__flag"), hd=el("div"), body=el("div","ak-side__body ak-scroll"), acts=el("div","f-fiche-actions"), y=Math.round(LIB.y);
- const lien=(c,yy,t)=>{ const a=el("a","ak-btn"); a.dataset.atlas=c; a.dataset.atlasHash="annee="+yy; a.innerHTML=akIcon("carte",16); a.append(t); acts.appendChild(a); };
+ const lien=(c,yy,t)=>{ if(!atlasPubliee("carte:"+c)) return; const a=el("a","ak-btn"); a.dataset.atlas="carte:"+c; a.dataset.atlasHash="annee="+yy; a.innerHTML=akIcon("carte",16); a.append(t); acts.appendChild(a); };
  if(hit.V){ const E=hit.V; flag.style.setProperty("--c","#ffd36b"); hd.append(el("h2","ak-fiche__name",E.v[0][1]),el("p","ak-fiche__dates",datesEv(E)));
   if(E.im){ const fig=el("figure","ak-card__img"), img=el("img"); img.alt=E.im[4]||""; img.onerror=()=>fig.remove(); img.src=E.im[0]; fig.append(img,el("figcaption",null,(E.im[2]||"Wikimedia Commons")+(E.im[3]?", "+E.im[3]:""))); body.appendChild(fig); }
   for(const [c,t,x] of E.v){ if(E.v.length>1) body.appendChild(el("p","ak-fiche__dates","Carte "+DE[c]+(t!==E.v[0][1]?" · "+t:""))); body.appendChild(el("p","ak-fiche__lead",x)); }

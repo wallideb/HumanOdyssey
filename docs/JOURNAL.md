@@ -672,3 +672,20 @@ Audit par clics réels (`AUDIT_BASE=https://wallideb.github.io/HumanOdyssey/dev/
   (`porteeRad`, États, noms, points d'événements), même voile que les résumés ; survol sans mention de carte.
 - Vérifié par captures (Oural 1300, 1500, 1750, 1900 ; Méditerranée 1600 ; Panama 1800) ; site `dev` TOUT PASSE.
 
+## 7 décembre 2026 (suite) — Veille, nuages, événements et fiches sur le globe
+- Demande : lecture sans mise en veille du téléphone ; brouillard en **nuages** (zone visible dégagée, nuages légers au-delà, qui
+  s'écartent à l'arrivée de la caméra) ; événements, tracés et images avec Essentiel / Complet ; fiches au clic ; sous-titres des
+  visites ; suivre un pays ; « toutes les fonctionnalités des cartes sur le globe ».
+- Kit : `atlasEveil(on)` (Wake Lock, repris au retour sur l'onglet) ; appelé par la lecture des films et de l'accueil.
+- `monde/src.html` : nuages (460 bouffées fixes, 4 sprites) à la place du voile ; événements de l'exploration : listes des cartes
+  (Essentiel = `x_major.js`), pause sur chaque événement retenu de la zone dégagée, carton avec image Commons et crédit, États
+  concernés en doré (`cad`/`ent`), thèmes ; fiches : `monde/outils/fiches.js` lit les données des cartes (ENT/POWERS, DETAIL, LANGS,
+  LANGPOLY, x_images) → `monde/donnees/<carte>/fiches.json`, couches `fiches_<carte>.js` et `langues.js` chargées au premier clic ;
+  « Suivre » fait d'une chronologie DETAIL une visite ; sous-titres des visites (texte de l'étape, bouton CC) ; réglages
+  (portée, Essentiel / Complet, thèmes, langues, légende). Téléphone : carton en bas, la caméra place le lieu au-dessus.
+- Défauts trouvés en relisant les captures et corrigés : carton masqué hors du film (règle CSS), panneau de visite collé en haut sur
+  téléphone, cases des réglages étirées, aires de langues à plusieurs morceaux ou disparues (anneau vide), étiquette de langue
+  au Groenland (anneau schématique qui se recoupe : ancre = moyenne des sommets), commentaire `//` qui avalait du code (2e fois :
+  vérifier la fin de ligne après chaque commentaire inséré), frise du téléphone trop pleine en visite.
+- Vérifié : site TOUT PASSE, accueil 77 lignes, film 70 contrôles, captures de l'exploration bureau et téléphone relues.
+

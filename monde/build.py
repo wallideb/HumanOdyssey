@@ -9,6 +9,7 @@ Exploration libre (tous les instantanés, après l'an 1000), une fois les six ca
  5. npx mapshaper -i monde/donnees/<carte>/tout_ll.json -o format=topojson quantization=30000 monde/donnees/<carte>/topo_tout.json
     puis node monde/outils/controle.mjs <carte> 6 tout   (contrôle par points de tous les instantanés : 0 écart non expliqué attendu)
  6. node monde/outils/coeurs.mjs   (partage du globe entre cartes, couleurs communes → monde/donnees/<carte>/exploration.json)
+ 7. node monde/outils/fiches.js    (fiches, chronologies par pays, langues, images des cartes → monde/donnees/<carte>/fiches.json)
 Puis python3 monde/build.py → monde/monde.html (fragment, comme les autres pages) et monde/build/monde-test.html (tests).
 monde/src.html est le moteur unique des films : le film antique (antiquite/build.py) et chaque résumé de continent n'en sont que des
 couches de données ; les textes d'écran communs (monde/textes.html) portent des marques {{le}}, {{de}}… remplies par la couche."""
@@ -39,12 +40,20 @@ def couche(n, js):
     return 'couches/%s.js?v=%s' % (n, hashlib.md5(js.encode()).hexdigest()[:8])
 for c in DE:
     X[c] = couche('explo_' + c, 'explorer("%s",%s);' % (c, rd(ICI + '/donnees/%s/exploration.json' % c)))
-EV = [[e['y'], e['ll'], [[v['carte'], v['t'], v['x'], v.get('fin') or 0, 1 if v.get('major') else 0] for v in e['versions']]] for e in json.load(open(ICI + '/donnees/monde/evenements.json', encoding='utf-8'))]
+# fiches, chronologies par pays, langues, images des cartes (monde/outils/fiches.js) : fiches chargées à la demande, langues avec le calque
+FI = {c: json.load(open(ICI + '/donnees/%s/fiches.json' % c, encoding='utf-8')) for c in DE}
+F = {c: couche('fiches_' + c, 'explorerFiches("%s",%s);' % (c, json.dumps({'ent': FI[c]['ent'], 'det': FI[c]['det']}, ensure_ascii=False, separators=(',', ':')))) for c in DE}
+F['lang'] = couche('langues', 'explorerLangues(' + json.dumps({c: FI[c]['lang'] for c in DE}, ensure_ascii=False, separators=(',', ':')) + ');')
+def image(v):   # [src, page, crédit, licence, texte alternatif] de x_images.js (clé « année|titre »), sinon 0
+    i = v.get('img') and FI[v['carte']]['img'].get('%d|%s' % (v['y'], v['t']))
+    return [i['src'], i.get('page', ''), i.get('credit', ''), i.get('lic', ''), i.get('alt', '')] if i else 0
+# version d'un événement : [carte, titre, texte, fin, Essentiel, thème, entité, entités mises en avant, source, image]
+EV = [[e['y'], e['ll'], [[v['carte'], v['t'], v['x'], v.get('fin') or 0, 1 if v.get('major') else 0, v.get('type') or '', v.get('ent') or '', v.get('cad') or [], v.get('src') or '', image(v)] for v in e['versions']]] for e in json.load(open(ICI + '/donnees/monde/evenements.json', encoding='utf-8'))]
 X['vis'] = couche('visites', 'explorerVisites(' + json.dumps([{k: v[k] for k in ('id', 'carte', 'title', 'intro')} | {'steps': [[e['y'], e['lon'], e['lat'], e['place'], e['t'], e['x'], e.get('src') or []] for e in v['steps']]} for v in json.load(open(ICI + '/donnees/monde/visites.json', encoding='utf-8'))], ensure_ascii=False, separators=(',', ':')) + ');')   # visites guidées (fusion.mjs)
 X['ev'] = couche('evenements', 'explorerEv(' + json.dumps(EV, ensure_ascii=False, separators=(',', ':')) + ');')
 # le continent est lu dans l'adresse (#continent=asie) ; changer de continent recharge la page
-charger = ('(function(){ const U=%s, c=(/(?:^|[#&])continent=(\\w+)/.exec(location.hash)||[])[1], s=document.createElement("script"); window.ATLAS_EXPLO=%s; window.ATLAS_RESUMES=U;'
-           ' s.src=U[c]||U.europe; s.onerror=()=>console.error("couche introuvable",s.src); document.head.append(s); })();') % (json.dumps(URL), json.dumps(X))
+charger = ('(function(){ const U=%s, c=(/(?:^|[#&])continent=(\\w+)/.exec(location.hash)||[])[1], s=document.createElement("script"); window.ATLAS_EXPLO=%s; window.ATLAS_RESUMES=U; window.ATLAS_FICHES=%s;'
+           ' s.src=U[c]||U.europe; s.onerror=()=>console.error("couche introuvable",s.src); document.head.append(s); })();') % (json.dumps(URL), json.dumps(X), json.dumps(F))
 # partage du globe entre les six continents : la fonction de monde/outils/coeurs.mjs, telle quelle (une seule règle)
 COEUR = re.search(r'const nordAfrique=.*?\n}\n', rd(ICI + '/outils/coeurs.mjs'), re.S).group(0).replace('export function', 'function')
 for k, v in [('/*AKCSS*/', rd(R + 'ui/atlas-kit.css')), ('/*AKICONS*/', rd(R + 'ui/atlas-icons.js')), ('/*AKMENU*/', rd(R + 'ui/atlas-menu.js')),

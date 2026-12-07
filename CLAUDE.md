@@ -68,6 +68,7 @@ python3 moteur/build.py toutes --silencieux   # six cartes → <dossier>/<carte>
 python3 monde/build.py                        # vue monde, six continents → monde/monde.html (+ monde/build/monde-test.html)
 node monde/outils/fusion.mjs                  # données après 1000 : événements des six cartes sur le globe (après evenements.js <carte>)
 node monde/outils/coeurs.mjs                  # exploration libre : tracés des six cartes découpés au cœur de chacune (chaîne : monde/build.py)
+node monde/outils/fiches.js                   # exploration libre : fiches, chronologies par pays, langues, images des cartes → donnees/<carte>/fiches.json
 python3 tools/build_site.py                   # site/ + site.zip ; s'arrête en erreur s'il reste une URL d'artefact ou une ressource externe
 ATLAS_CIBLE=main python3 tools/build_site.py # version publiée sur main : pages de publication.json seulement
 ```
@@ -104,6 +105,7 @@ Crochet de test dans les cartes : `window.__atlas` (setMode, setYear, start, sto
 - **Pages publiées** : `publication.json` (main : accueil et film antique ; dev : tout), appliqué par `tools/build_site.py`
   (`ATLAS_CIBLE`, posé par l'action de publication) à `ATLAS_PUBLIEES` du kit. Une page non publiée n'est pas copiée dans `site/` et
   reste grisée dans les menus avec « À venir prochainement ».
+- **Veille** : `atlasEveil(on)` du kit empêche la mise en veille pendant une lecture (films, accueil).
 - **Téléphone** : une seule règle, `atlasTel()` / `ATLAS_TEL` du kit (`refonte/ui/atlas-menu.js`), utilisée par l'accueil et le film ;
   les cartes gardent encore leur seuil de 820 px (à harmoniser avec le nettoyage de leur CSS).
 - **Continents → globe** : quand la vue monde est publiée, `atlasHref` du kit envoie les six continents sur le globe

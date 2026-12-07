@@ -4,7 +4,7 @@ Vue monde — {{nom}} avant l'an 1000
 Globe animé : {{le}} avant l'an 1000, scène par scène
 <!--T:outils-->
    <button class="ak-btn ak-btn--icon ak-btn--ghost" id="chapBtn" type="button" aria-label="Scènes" data-ak-tip="Scènes" data-ak-tip-pos="bottom"><span data-ak-icon="film"></span></button>
-   <button class="ak-btn ak-btn--icon ak-btn--ghost" id="porteeBtn" type="button" aria-label="Portée de vue" data-ak-tip="Portée de vue" data-ak-tip-pos="bottom"><span data-ak-icon="reglages"></span></button>
+   <button class="ak-btn ak-btn--icon ak-btn--ghost" id="porteeBtn" type="button" aria-label="Réglages" data-ak-tip="Réglages" data-ak-tip-pos="bottom"><span data-ak-icon="reglages"></span></button>
 
 <!--T:legende-->
  <div class="f-legend ak-glass ak-autohide" aria-hidden="true" id="legende"></div>
@@ -66,7 +66,8 @@ Scènes
    <li>Cliquez ou touchez l'image pour mettre en pause ou reprendre ; les commandes s'effacent pendant la lecture et reviennent au moindre geste.</li>
    <li>Glissez pour tourner le globe, molette ou pincement pour zoomer : le film se met en pause, le bouton de lecture ramène la caméra.</li>
       <li>Cliquez une entité pour ouvrir sa fiche ; en pause, survolez un lieu pour sa note.</li>
-   <li>Portée de vue (bouton des réglages) : au-delà, la Terre passe sous un voile, comme un brouillard.</li>
+   <li>Réglages : portée de vue (au-delà, quelques nuages voilent la Terre ; ils s'écartent quand on s'approche) ; dans l'exploration, niveau de détail des événements (Essentiel ou Complet, aussi par le bouton de la barre), thèmes, calque des langues et légende.</li>
+   <li>Exploration : un clic sur un territoire ouvre sa fiche ; « Suivre » parcourt l'histoire d'un pays étape par étape.</li>
    <li>Barre du bas : cliquez ou glissez pour aller n'importe où.</li>
   </ul>
   <h3>Ce que l'on voit</h3>
@@ -79,7 +80,7 @@ Scènes
  <ul>
   <li><b>Entités</b> : {{traces}} Ce sont des reconstructions : une version parmi d'autres des territoires. Les tracés en pointillés sont des peuples sans frontière établie.</li>
   <li><b>Flèches</b> : schématiques ; seuls leurs points de départ et d'arrivée sont sourcés.</li>
-  <li><b>Brouillard</b> : au-delà de la portée de vue (réglable), la Terre passe sous un voile ; les tracés n'y sont pas dessinés au-delà du cadre de la carte {{de}}.</li>
+  <li><b>Nuages</b> : au-delà de la portée de vue (réglable), quelques nuages voilent la Terre et les tracés pâlissent ; ils s'écartent quand la caméra arrive.</li>
   <li>Fond de carte (relief et côtes actuelles) : Natural Earth, domaine public (« Made with Natural Earth »).</li>
  </ul>
  <h3>Sources et limites</h3>
@@ -90,9 +91,21 @@ Scènes
 
  <dialog id="portee" aria-labelledby="porteeH">
   <button class="ak-btn ak-btn--icon ak-btn--ghost f-x" type="button" data-close aria-label="Fermer"><span data-ak-icon="fermer"></span></button>
-  <h2 id="porteeH">Portée de vue</h2>
-  <p>Au-delà de cette distance du centre de l'image, la Terre passe sous un voile. Pendant le résumé, la portée s'élargit d'elle-même pour couvrir toute la scène.</p>
+  <h2 id="porteeH">Réglages</h2>
+  <h3>Portée de vue</h3>
+  <p>Au-delà de cette distance du centre de l'image, quelques nuages voilent la Terre. Pendant le résumé, la portée s'élargit d'elle-même pour couvrir toute la scène.</p>
   <p><label for="porteeR">Distance : <output id="porteeV"></output></label><input id="porteeR" type="range" min="500" max="4000" step="100"></p>
+  <div id="xReg" hidden>
+   <h3>Événements</h3>
+   <p class="f-choix"><label><input type="radio" name="xmode" value="essentiel"> Essentiel : les événements majeurs, avec une pause sur chacun</label>
+    <label><input type="radio" name="xmode" value="complet"> Complet : tous les événements des cartes</label></p>
+   <p>La lecture s'arrête sur les événements de la zone dégagée, au centre de l'image ; ceux de la zone sous les nuages restent visibles sans pause.</p>
+   <fieldset><legend>Thèmes affichés</legend><div id="xThemes" class="f-choix"></div></fieldset>
+   <h3>Calques</h3>
+   <p class="f-choix"><label><input type="checkbox" id="xLang"> Langues : aires schématiques des grandes langues, reprises des cartes</label></p>
+   <h3>Légende</h3>
+   <ul class="f-legende"><li><span class="f-lg f-lg--plein"></span>Territoire d'un État ou d'un peuple (tracé historical-basemaps)</li><li><span class="f-lg f-lg--hach"></span>Territoire sous l'autorité d'une autre puissance (hachures à sa couleur)</li><li><span class="f-lg f-lg--ev"></span>Événement (cercle doré : celui du carton ouvert ; contour doré : les États qu'il concerne)</li><li><span class="f-lg f-lg--lang"></span>Aire d'une langue (pointillés)</li></ul>
+  </div>
  </dialog>
 
 <!--T:pop-->

@@ -59,5 +59,13 @@ const srv=http.createServer((q,s)=>{let p=path.join(R,decodeURIComponent(q.url.s
    const r=await p.evaluate(()=>[__film.FILM.carte,__film.mode(),__film.playing(),Math.round(__film.state().year)]);
    say(r[0]==='asie'&&r[1]==='film'&&r[2]&&r[3]>=y&&r[3]<y+80,'résumé d\'Asie pris en cours à '+y+' : '+r.join(' '))}
  }
+ if(pubM){
+  // « Une période, plusieurs continents » : Europe puis Asie, 380–400 apr. J.-C. ; l'Asie prend la suite à 380
+  await p.goto(B+'monde/index.html#continent=europe&annee=380',{waitUntil:'load'});await p.waitForTimeout(4000);
+  await p.click('#tourBtn');await p.fill('#tourA','380');await p.selectOption('#tourAe','1');await p.fill('#tourB','400');await p.selectOption('#tourBe','1');
+  await p.click('#tourC label:has-text("Asie") input');await p.click('#tourGo');let r=null;
+  for(let i=0;i<90&&!(r&&r[0]==='asie');i++){await p.waitForTimeout(1000);r=await p.evaluate(()=>[__film.FILM.carte,__film.mode(),__film.playing(),Math.round(__film.state().year)]).catch(()=>null)}
+  say(r&&r[0]==='asie'&&r[1]==='film'&&r[2]&&r[3]>=380&&r[3]<480,'parcours Europe → Asie, 380–400 : '+(r||[]).join(' '))
+ }
  say(b.contexts().reduce((n,c)=>n+c.pages().length,0)===1,'aucun nouvel onglet ouvert');
  await b.close();srv.close();console.log(ko?ko+' ÉCHEC(S)':'TOUT PASSE');process.exit(ko?1:0)})();

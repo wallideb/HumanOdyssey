@@ -125,6 +125,8 @@ Crochet de test dans les cartes : `window.__atlas` (setMode, setYear, start, sto
   l'utilisateur. Sur grand écran, images et cartons sont posés près du lieu montré (`placerPres`).
   Résumés : un clic sur un État d'un autre continent ouvre sa fiche, d'où « Passer au résumé de … » reprend ce résumé à l'année
   montrée (`#continent=<k>&annee=<a>&lecture`).
+  « Une période, plusieurs continents » (bouton globe de la barre d'outils) : étapes `TOURP` de `monde/src.html`, résumés avant 1000
+  (`#continent=<k>&tour=…`), exploration libre après.
 - Signalement d'une erreur : drapeau (`data-sig`) dans chaque carton et chaque fiche des cartes, dans le carton d'étape de l'accueil
   et dans la barre d'outils du film. Fenêtre commune dans le kit (`atlasSignaler`, `refonte/ui/atlas-menu.js` ; styles `.ak-sig` dans
   `atlas-kit.css`) ; chaque page décrit l'objet visé par `window.atlasSignalCtx` (cartes : `moteur/js/m2.js`). Réception réglée dans

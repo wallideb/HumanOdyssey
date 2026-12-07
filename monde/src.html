@@ -196,6 +196,8 @@ button.ak-link{font:inherit;color:inherit;text-align:left;cursor:pointer;border:
 #portee output{font:500 15px var(--ak-f-mono)}
 #portee h3,.f-sec{font:600 13px var(--ak-f-mono);letter-spacing:.06em;text-transform:uppercase;color:var(--ak-muted);margin:18px 0 6px}
 #portee fieldset{border:0;padding:0;margin:8px 0}#portee legend{padding:0;margin-bottom:4px}
+body .ak-toast{bottom:auto;top:calc(var(--clk,110px) + 6px)}   /* messages sous l'horloge : jamais sur les sous-titres */
+.f-tour-ans{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.f-tour-ans input,.f-tour-ans select{font:500 16px var(--ak-f-ui);padding:7px 10px;border-radius:10px;border:1px solid var(--ak-line);background:var(--ak-space-1,#0b0f1a);color:var(--ak-ink)}.f-tour-ans input{width:6em}.f-tour-ans>span,.f-tour-ans label{display:flex;gap:8px;align-items:center}.f-tour-ans>span label{min-width:2.4em}#tourDlg fieldset{border:1px solid var(--ak-line);border-radius:10px;padding:8px 12px}.f-tour-err{color:#ffb4a0;min-height:1em}#tourC label b{min-width:1.2em;color:var(--ak-gold,#f3c969)}
 .f-choix{display:flex;flex-direction:column;gap:6px}.f-choix label{display:flex;gap:8px;align-items:flex-start}#xThemes{display:grid;grid-template-columns:1fr 1fr;gap:4px 12px}
 .f-legende{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:6px}.f-legende li{display:flex;gap:10px;align-items:center}
 .f-legend-x{position:absolute;z-index:3;right:max(12px,env(safe-area-inset-right,0px));top:68px;max-width:290px;padding:10px 13px;font-size:12.5px;line-height:1.3;pointer-events:none;transition:opacity .3s}.f-legend-x .f-legende{gap:5px}.f-legend-x .f-lg{width:16px;height:11px}.f-legend-x .f-lg--ev{width:10px;height:10px;margin:0 3px}
@@ -603,7 +605,7 @@ function fit(){ const r=stage.getBoundingClientRect(); dpr=Math.min(2,devicePixe
  { const mb=document.querySelector("#menu .ak-brand"), tb=document.querySelector(".f-tools"), a=mb?mb.getBoundingClientRect().right-r.left:0, b=tb?tb.getBoundingClientRect().left-r.left:W;   // sur-titre de scène : toute la place libre entre le menu et les outils, centrée
   stage.style.setProperty("--eraw",(W<=899?W-32:Math.max(260,2*Math.min(W/2-a,b-W/2)-32))+"px"); } cv.width=Math.round(W*dpr); cv.height=Math.round(H*dpr); R0=Math.min(W,H)*.43; narrow=W<=899&&(H>560||H>=W);
  if(narrow||TEL) for(const id of ["card","scimg"]){ const e=document.getElementById(id); e.classList.remove("pres"); e.style.left=e.style.top=""; e._box=null; }   // écran devenu étroit : place fixe (CSS)
- stage.style.setProperty("--fh",$("#frise").offsetHeight+"px"); const c=clockEl.getBoundingClientRect(), cw=Math.min(W,narrow?300:460); clockBox=[W/2-cw/2,0,cw,c.bottom-r.top+6]; stage.style.setProperty("--clk",clockBox[3]+"px"); { const pe=$("#pop"), q=pe&&pe.getBoundingClientRect(); popBox=q?[q.left-r.left-4,q.top-r.top-4,q.width+8,q.height+8]:[0,0,0,0]; } majSubBox();
+ stage.style.setProperty("--fh",$("#frise").offsetHeight+"px"); const c=clockEl.getBoundingClientRect(), cw=Math.min(W,narrow?300:460); clockBox=[W/2-cw/2,0,cw,c.bottom-r.top+6]; document.documentElement.style.setProperty("--clk",clockBox[3]+"px"); { const pe=$("#pop"), q=pe&&pe.getBoundingClientRect(); popBox=q?[q.left-r.left-4,q.top-r.top-4,q.width+8,q.height+8]:[0,0,0,0]; } majSubBox();
  try{ terre.resize(); }catch(e){} dirty=true; }
 let VIEW={ll:[45,32],z:4,year:-3400,yps:0};
 function rowAlpha(R,y,w){ return smooth(R.a-w,R.a+w*.2,y)*(1-smooth(R.b+1-w*.2,R.b+1+w,y)); }
@@ -744,6 +746,16 @@ let off={dl:0,dp:0,dz:1}; // décalage manuel de caméra (glisser, molette, pinc
    sous-titres, tracés de tous les continents sur le même globe) et la caméra reste où on l'a laissée, jusqu'à la scène suivante ou au
    bouton « Revenir au film » ; elle y revient alors en glissant. */
 let det=null;
+/* parcours « une période, plusieurs continents » (demande de l'utilisateur, 7 décembre 2026) : étapes {c continent, a début, b fin,
+   k "r" résumé (avant 1000) ou "l" exploration libre} ; une étape de résumé d'un autre continent recharge la page (#continent=…&tour=…) */
+let TOURP=null;
+function tourLire(){ const m=/(?:^|&)tour=([\w.\-]+)/.exec(location.hash.slice(1)); TOURP=m?m[1].split(".").map(x=>{ const [c,a,b,k]=x.split("_"); return {c,a:+a,b:+b,k}; }).filter(l=>CONT[l.c]&&isFinite(l.a)&&isFinite(l.b)&&/^[rl]$/.test(l.k)):null; if(TOURP&&!TOURP.length) TOURP=null; return TOURP; }
+function tourEtape(){ const l=TOURP[0], n=TOURP[1];
+ if(l.k==="r"){ if(l.c!==FILM.carte){ location.hash="continent="+l.c+"&tour="+TOURP.map(l=>[l.c,l.a,l.b,l.k].join("_")).join("."); return; }
+  const t=timeOfYear(l.a); if(t==null) return tourSuite(); begin(t,false); }
+ else { if(!window.ATLAS_EXPLO) return tourSuite(); if(mode!=="libre") libre(l.a,CONT[l.c]); else { if(playing) pause(); cacheCarton(); voleLibre(CONT[l.c].ll,CONT[l.c].z,l.a); } }
+ play(); akToast(MAPS[l.c]+", "+fmtYear(l.a,1)+" – "+fmtYear(l.b,1)+(n?" ; ensuite : "+MAPS[n.c]+(n.k!==l.k?" (après l'an 1000)":""):" ; dernière étape"),5000,"globe"); }
+function tourSuite(){ TOURP.shift(); if(TOURP.length) return tourEtape(); TOURP=null; pause(); akToast("Fin du parcours : la période a été lue sur chaque continent choisi.",6000,"globe"); }
 function detacher(){ if(mode!=="film"||det||!VIEW) return; if(intro){ intro=null; play(); } det={ll:VIEW.ll.slice(),z:VIEW.z,a:stateAt(g).p.act}; off={dl:0,dp:0,dz:1};
  if(drag){ drag.dl=0; drag.dp=0; } if(pinch) pinch.dz=1; $("#retour").hidden=false; }
 function rattacher(){ if(!det) return; const st=stateAt(g); off={dl:((det.ll[0]+off.dl-st.ll[0])%360+540)%360-180,dp:clamp(det.ll[1]+off.dp,-80,80)-st.ll[1],dz:clamp(det.z*off.dz,.8,9)/st.z};
@@ -800,7 +812,7 @@ function phCam(){ const P=window.ATLAS_PHOTO, c=P&&P.cam; if(!c||!c.ll) return n
 window.atlasPhoto=()=>{ try{ render(); return {src:atlasCliche([...$("#terre").parentNode.querySelectorAll("canvas"),cv]),cam:{ll:VIEW.ll,R:VIEW.Rz,cx:VIEW.cx,cy:VIEW.cy}}; }catch(e){ return null; } };
 function setG(t){ g=clamp(t,0,TOTAL-.01); off={dl:0,dp:0,dz:1}; det=null; $("#retour").hidden=true; dirty=true; }
 /* saut : tout l'affichage est recalculé à partir du seul instant g (année, caméra, carton, bandeau, sous-titre, étincelles) */
-function doSeek(t){ intro=null; if(mode!=="film"){ started=true; setMode("film"); } closeFiche(); setG(t); }
+function doSeek(t){ TOURP=null; intro=null; if(mode!=="film"){ started=true; setMode("film"); } closeFiche(); setG(t); }
 function seek(t){ doSeek(t); render(); dirty=false; }
 function play(){ if(mode==="title") return RESUME?voler():begin(); if(mode==="ask"||mode==="vol") return begin(0); if(mode==="end") doSeek(0); if(mode==="libre") cacheCarton(); intro=null; if(!AC) audio(); playing=true; lastT=performance.now(); repos.on(); setPlayUI(); dirty=true; }
 function pause(){ if(intro){ intro=null; } playing=false; repos.off(); setPlayUI(); dirty=true; }
@@ -812,9 +824,9 @@ function begin(t,auto){ if(auto!==false) audio(); const from=mode==="ask"?askPos
  if(auto===false){ playing=false; setPlayUI(); return; }
  if(RM||!wasTitle){ play(); return; }
  intro={t0:performance.now(),dur:1900,from}; stage.dataset.play="1"; dirty=true; }
-function finish(){ playing=false; setPlayUI(); setMode("end"); try{ atlasPrefetch(RESUME?FILM.carte:"accueil"); }catch(e){} mem.set(REPRISE,null); LOG.push({e:"fin"}); }
+function finish(){ if(TOURP) return tourSuite(); playing=false; setPlayUI(); setMode("end"); try{ atlasPrefetch(RESUME?FILM.carte:"accueil"); }catch(e){} mem.set(REPRISE,null); LOG.push({e:"fin"}); }
 $("#toEnd").onclick=()=>{ if(mode==="libre"){ pause(); closeFiche(); return setMode("end"); } doSeek(TOTAL); finish(); };   // bouton ⏭ du lecteur : écran de fin (demande de l'utilisateur, 4 décembre)
-function advance(d){ const g0=g; g+=d; if(g>=TOTAL-.01){ g=TOTAL-.01; finish(); return; } for(const S of SPARK) if(S.g!=null&&g0<S.g&&g>=S.g) chime(); }
+function advance(d){ const g0=g; g+=d; if(g>=TOTAL-.01){ g=TOTAL-.01; finish(); return; } if(TOURP&&TOURP[0].k==="r"&&stateAt(g).year>=TOURP[0].b) return tourSuite(); for(const S of SPARK) if(S.g!=null&&g0<S.g&&g>=S.g) chime(); }
 function bannerAt(st){ const p=st.p; if(st.t>=4.2||st.card) return null; const prev=PLANS[p.i-1], newAct=!prev||prev.act!==p.act, a=FILM.acts[p.act];
  if(RESUME){ if(newAct) return [a[1],(p.back>=20&&prev?"On remonte à "+fmtYear(p.y0,1)+" · ":"")+FILM.scenes[p.i].d]; }
  else if(p.back>=20&&prev) return [p.kind==="bascule"?"Pendant ce temps, "+p.where+"…":"Retour "+p.where,"On remonte à "+fmtYear(p.y0,1)];
@@ -827,7 +839,7 @@ function preload(p){ if(!p||!p.turn) return; const im=FILM_IMAGES[p.turn[0]]; if
 /* grand écran : image ou carton posés près du lieu montré (remarque de l'utilisateur, 7 décembre 2026 : images « placées bizarrement »,
    collées au bord gauche) : à droite ou à gauche du point, à la hauteur qui recouvre le moins d'étiquettes, hors des commandes ;
    les étiquettes l'évitent ensuite (boîte dans draw). Téléphone et écran étroit : place fixe (CSS). */
-function ecran(ll){ if(!VIEW||!ll) return null; if(VIEW.tflat<.5&&d3.geoDistance(ll,VIEW.ll)>1.4) return null; const P=VIEW.tflat>=.5?flat:ortho; P.rotate(VIEW.rot).scale(VIEW.Rz).translate([VIEW.cx,VIEW.cy]); return P(ll); }
+function ecran(ll){ if(!VIEW||!VIEW.rot||!ll) return null; if(VIEW.tflat<.5&&d3.geoDistance(ll,VIEW.ll)>1.4) return null; const P=VIEW.tflat>=.5?flat:ortho; P.rotate(VIEW.rot).scale(VIEW.Rz).translate([VIEW.cx,VIEW.cy]); return P(ll); }
 const OCC=document.createElement("canvas");
 function occupation(){ const s=16, w=Math.ceil(W/s), h=Math.ceil(H/s); OCC.width=w; OCC.height=h; const x=OCC.getContext("2d",{willReadFrequently:true}); x.drawImage(cv,0,0,w,h);   // ce qui est dessiné (tracés, noms, points, flèches), en réduit
  const d=x.getImageData(0,0,w,h).data, I=new Float32Array((w+1)*(h+1)); for(let j=0;j<h;j++){ let r=0; for(let i=0;i<w;i++){ r+=d[(j*w+i)*4+3]/255; I[(j+1)*(w+1)+i+1]=I[j*(w+1)+i+1]+r; } }
@@ -906,7 +918,7 @@ function frame(now){
   if(Math.abs(c[0]-T[0])+Math.abs(c[1]-T[1])>.5){ const k=Math.min(1,dt*6); c[0]+=(T[0]-c[0])*k; c[1]+=(T[1]-c[1])*k; dirty=true; } }
  if(LIB&&LIB.fly&&mode==="libre"){ const f=LIB.fly, u=ease(clamp((now-f.t0)/f.dur,0,1)); LIB.ll=d3.geoInterpolate(f.a.ll,f.b.ll)(u); LIB.z=Math.exp(lerp(Math.log(f.a.z),Math.log(f.b.z),u)); LIB.zc=Math.exp(lerp(Math.log(f.a.zc),Math.log(f.b.zc),u)); LIB.y=lerp(f.a.y,f.b.y,u); if(u>=1) LIB.fly=null; dirty=true; }
  else if(playing&&mode==="libre"&&TOUR&&TOUR.v){ TOUR.lu=(TOUR.lu||0)+dt*speed; const s=TOUR.v.steps[TOUR.i]; if(TOUR.lu>=clamp(3+(s[5]||"").length/15,6,24)){ if(TOUR.i<TOUR.v.steps.length-1) etape(TOUR.i+1,true); else pause(); } }   // visite : temps de lecture de l'étape, puis vol vers la suivante
- else if(playing&&mode==="libre"){ const y1=Math.min(XY1,LIB.y+dt*speed*8), E=pauseEv(LIB.y,y1); if(E){ LIB.y=E.y; pause(); cartonEv(E); } else { LIB.y=y1; if(y1>=XY1) pause(); } dirty=true; }
+ else if(playing&&mode==="libre"){ const y1=Math.min(XY1,LIB.y+dt*speed*8), E=pauseEv(LIB.y,y1); if(E){ LIB.y=E.y; pause(); cartonEv(E); } else { LIB.y=y1; if(TOURP&&y1>=TOURP[0].b) tourSuite(); else if(y1>=XY1) pause(); } dirty=true; }
  else if(playing){ advance(dt*speed);
   if(det&&stateAt(g).p.act!==det.a) rattacher();   // scène suivante : la caméra revient au film
   dirty=true; }
@@ -937,7 +949,7 @@ track.addEventListener("pointerleave",()=>{ if(!scrub) peek.classList.remove("is
 range.addEventListener("pointerdown",()=>{ scrub=true; });
 addEventListener("pointerup",()=>{ if(scrub){ scrub=false; peek.classList.remove("is-on"); } });
 addEventListener("pointercancel",()=>{ scrub=false; peek.classList.remove("is-on"); });
-range.addEventListener("input",()=>{ if(mode==="libre"){ LIB.y=+range.value; XVU.clear(); cacheCarton(); dirty=true; return; } pend=+range.value; if(scrub) peekAt(pend/TOTAL); });
+range.addEventListener("input",()=>{ TOURP=null; if(mode==="libre"){ LIB.y=+range.value; XVU.clear(); cacheCarton(); dirty=true; return; } pend=+range.value; if(scrub) peekAt(pend/TOTAL); });
 
 /* ---------- chapitres, fin, fiche ---------- */
 for(const [ol,dlg] of [[$("#chaps1"),null],[$("#chaps2"),$("#chap")]]) for(const s of ACTSEG){ const li=el("li"), b=el("button"); b.type="button";
@@ -1041,7 +1053,7 @@ function suivre(c,k){ const X=XF[c], D=X.det[k], cpl=XMODE==="complet"; let ll=L
   L.sort((a,b)=>a.y-b.y||(a.m||0)-(b.m||0)); }
  const steps=L.map(o=>{ if(o.ll) ll=o.ll; return [o.y,ll[0],ll[1],o.m?"Dans le monde":D.n,o.t,o.x,o.s]; });
  if(!steps.length) return; TOUR={id,i:0,v:{id,pays:1,carte:FILM.carte,title:"Suivre : "+D.n,intro:"L'histoire de "+D.n+" étape par étape : la caméra et l'horloge suivent chaque événement"+(cpl?" ; en mode Complet, avec les événements de la carte qui le touchent et ceux d'ailleurs qui le concernent.":"."),steps}}; etape(0); }
-function libre(y,cam){ if(!window.ATLAS_EXPLO) return; if(playing||intro) pause(); closeFiche(); const V=VIEW||{};
+function libre(y,cam){ if(!window.ATLAS_EXPLO) return; if(playing||intro) pause(); closeFiche(); subP.hidden=true; uSub=null; const V=VIEW||{};
  LIB={y:clamp(y||XY0,XY0,XY1),ll:cam?cam.ll:V.ll||[10,30],z:clamp(cam?cam.z:V.z||1,.8,9)}; LIB.zc=LIB.z; off={dl:0,dp:0,dz:1}; det=null;
  for(const [k,u] of Object.entries(ATLAS_EXPLO)) if(!document.querySelector('script[data-explo="'+k+'"]')){ const s=document.createElement("script"); s.dataset.explo=k; s.src=u; s.onerror=()=>console.error("exploration introuvable",u); document.head.append(s); }
  range.min=XY0; range.max=XY1; range.setAttribute("aria-label","Année"); $("#tmB").textContent=String(XY1); $("#planLab").textContent="Exploration libre"; uYear=uSuf=uEra=""; XVU.clear(); setMode("libre"); friseVisite(); modeBtn.hidden=false; if(!document.querySelector(".f-legend-x")){ const L=document.querySelector("#xReg .f-legende"); if(L){ const d=el("div","f-legend-x ak-glass ak-autohide"); d.setAttribute("aria-hidden","true"); d.appendChild(L.cloneNode(true)); stage.appendChild(d); } } try{ if(!atlasProgress.get("monde.amorce")) setTimeout(()=>{ if(mode!=="libre"||TOUR) return; atlasProgress.set("monde.amorce",1); akToast((atlasTel()?"Touchez":"Cliquez")+" un État pour sa fiche ; glissez la frise ou ▶ pour changer d'époque ; la loupe ouvre les visites guidées et la recherche.",7000,"globe"); },1800); }catch(e){} const xr=$("#xReg"); if(xr) xr.hidden=false; }   // amorce : une fois
@@ -1261,14 +1273,24 @@ if(RESUME){ const L=[`<div><i class="f-leg-st" style="background:linear-gradient
   $("#nbS").textContent=PLANS.length+" scènes";
   const R=$("#porteeR"), V=$("#porteeV"), maj=()=>{ V.textContent=nf(portee)+" km"; R.value=portee; }; maj();
   R.addEventListener("input",()=>{ portee=+R.value; maj(); dirty=true; try{ atlasProgress.set("monde.portee",portee); }catch(e){} });
-  $("#porteeBtn").onclick=()=>openDlg($("#portee")); $("#chercheBtn").onclick=()=>{ openDlg($("#cherche")); $("#xq").select(); chercher(); }; $("#xq").oninput=chercher;
+  $("#porteeBtn").onclick=()=>openDlg($("#portee"));
+  { const D=$("#tourDlg"), C=$("#tourC"), ord=[], an=(i,e)=>Math.round(+i.value)*+e.value, mets=(i,e,y)=>{ i.value=Math.abs(y)||1; e.value=y<0?"-1":"1"; };
+   const marque=()=>{ for(const L of C.children) L.querySelector("b").textContent=ord.includes(L.dataset.c)?ord.indexOf(L.dataset.c)+1:""; };
+   for(const k of XA){ const L=el("label"), i=el("input"); L.dataset.c=k; i.type="checkbox"; i.onchange=()=>{ const j=ord.indexOf(k); if(i.checked&&j<0) ord.push(k); if(!i.checked&&j>=0) ord.splice(j,1); marque(); }; L.append(i,el("b"),MAPS[k]); C.appendChild(L); }
+   $("#tourBtn").onclick=()=>{ const y=mode==="libre"?LIB.y:mode==="film"?stateAt(g).year:-500, a=Math.floor(y/100)*100||-100, c0=mode==="libre"&&VIEW?regionOf(VIEW.ll):FILM.carte, c=XA.includes(c0)?c0:FILM.carte;
+    mets($("#tourA"),$("#tourAe"),a); mets($("#tourB"),$("#tourBe"),Math.min(XY1,a+200)); ord.length=0; ord.push(c); for(const L of C.children) L.querySelector("input").checked=L.dataset.c===c; marque(); $("#tourErr").textContent=""; openDlg(D); };
+   $("#tourGo").onclick=()=>{ const a=an($("#tourA"),$("#tourAe")), b=Math.min(XY1,an($("#tourB"),$("#tourBe"))), E=$("#tourErr");
+    if(!(a<b)) return E.textContent="La fin doit venir après le début."; if(!ord.length) return E.textContent="Cochez au moins un continent.";
+    if(b>XY0&&!window.ATLAS_EXPLO&&a>=XY0) return E.textContent="L'exploration après l'an 1000 n'est pas disponible ici.";
+    const L=[]; if(a<XY0) for(const c of ord) L.push({c,a,b:Math.min(b,XY0),k:"r"}); if(b>XY0&&window.ATLAS_EXPLO) for(const c of ord) L.push({c,a:Math.max(a,XY0),b,k:"l"});
+    D.dataset.resume=""; D.close(); if(TOUR) quitter(); TOURP=L; tourEtape(); }; } $("#chercheBtn").onclick=()=>{ openDlg($("#cherche")); $("#xq").select(); chercher(); }; $("#xq").oninput=chercher;
   if(window.ATLAS_EXPLO&&(window.ATLAS_VISITES||[]).length) for(const b of document.querySelectorAll("[data-visites]")){ b.hidden=false; b.onclick=()=>{ openDlg($("#cherche")); $("#xq").value=""; chercher(); $("#xq").focus(); }; } }
 new ResizeObserver(()=>fit()).observe(stage); fit();
 function entreeLibre(){ const h=location.hash, vi=(/(?:^|[#&])visite=([\w-]+)/.exec(h)||[])[1], m=(vi||/(?:^|[#&])libre\b/.test(h))&&window.ATLAS_EXPLO, y=(/(?:^|[#&])annee=(\d+)/.exec(h)||[])[1];
   if(m){ libre(y?+y:XY0, CONT[FILM.carte]); const P=phCam(); if(P){ const b={ll:LIB.ll,z:LIB.z}; LIB.ll=P.ll; LIB.z=P.z; LIB.c=[P.cx,P.cy]; if(!vi) voleLibre(b.ll,b.z,LIB.y); } }   // arrivée d'une autre page : vol depuis la vue quittée
   if(m&&vi) visite(vi,(+(/(?:^|[#&])etape=(\d+)/.exec(h)||[])[1]||1)-1); return !!m; }
 entreeLibre();
-if(mode!=="libre"){ const t=fromHash(); if(t===-1) voler(); else if(t!=null){ begin(t,false); if(/(?:^|&)lecture\b/.test(location.hash)) play(); } }   // « lecture » : résumé pris en cours depuis un autre continent
+if(RESUME&&tourLire()) tourEtape(); else if(mode!=="libre"){ const t=fromHash(); if(t===-1) voler(); else if(t!=null){ begin(t,false); if(/(?:^|&)lecture\b/.test(location.hash)) play(); } }   // « lecture » : résumé pris en cours depuis un autre continent
 addEventListener("hashchange",()=>{ if(RESUME){ const c=(/(?:^|&)continent=(\w+)/.exec(location.hash.slice(1))||[])[1]; if(c&&c!==FILM.carte){ if(typeof atlasPhotoPartir==="function") atlasPhotoPartir(location.href); return location.reload(); } if(entreeLibre()) return; } const t=fromHash(); if(t!=null&&t>=0){ pend=t; } });
 if(document.fonts&&document.fonts.ready) document.fonts.ready.then(()=>{ fit(); });
 if(stage.dataset.mode==="charge") stage.dataset.mode=mode;   /* écran-titre montré une fois rempli (sans décalage de mise en page) */

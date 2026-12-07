@@ -6,6 +6,7 @@ Globe animé : {{le}} avant l'an 1000, scène par scène
    <button class="ak-btn ak-btn--icon ak-btn--ghost" id="chapBtn" type="button" aria-label="Scènes" data-ak-tip="Scènes" data-ak-tip-pos="bottom"><span data-ak-icon="film"></span></button>
    <button class="ak-btn ak-btn--icon ak-btn--ghost" id="chercheBtn" type="button" aria-label="Rechercher" data-ak-tip="Rechercher" data-ak-tip-pos="bottom"><span data-ak-icon="recherche"></span></button>
    <button class="ak-btn ak-btn--icon ak-btn--ghost" id="porteeBtn" type="button" aria-label="Réglages" data-ak-tip="Réglages" data-ak-tip-pos="bottom"><span data-ak-icon="reglages"></span></button>
+   <button class="ak-btn ak-btn--icon ak-btn--ghost" id="tourBtn" type="button" aria-label="Une période sur plusieurs continents" data-ak-tip="Une période, plusieurs continents" data-ak-tip-pos="bottom"><span data-ak-icon="globe"></span></button>
 
 <!--T:legende-->
  <div class="f-legend ak-glass ak-autohide" aria-hidden="true" id="legende"></div>
@@ -118,6 +119,16 @@ Scènes
    <h3>Légende</h3>
    <ul class="f-legende"><li><span class="f-lg f-lg--plein"></span>Territoire d'un État ou d'un peuple (tracé historical-basemaps)</li><li><span class="f-lg f-lg--hach"></span>Territoire sous l'autorité d'une autre puissance (hachures à sa couleur)</li><li><span class="f-lg f-lg--ev"></span>Événement (cercle doré : celui du carton ouvert ; contour doré : les États qu'il concerne)</li><li><span class="f-lg f-lg--lang"></span>Aire d'une langue (pointillés)</li></ul>
   </div>
+ </dialog>
+ <dialog id="tourDlg" aria-labelledby="tourH">
+  <button class="ak-btn ak-btn--icon ak-btn--ghost f-x" type="button" data-close aria-label="Fermer"><span data-ak-icon="fermer"></span></button>
+  <h2 id="tourH">Une période, plusieurs continents</h2>
+  <p>Choisissez une période et des continents : la lecture montre la période sur le premier continent, puis reprend au début de la période sur le suivant. Avant l'an 1000, ce sont les résumés commentés ; après l'an 1000, l'exploration libre et ses événements.</p>
+  <p class="f-tour-ans"><span><label>De <input id="tourA" type="number" step="1" min="1"></label><select id="tourAe" aria-label="Ère du début"><option value="-1">av. J.-C.</option><option value="1">apr. J.-C.</option></select></span>
+   <span><label>à <input id="tourB" type="number" step="1" min="1"></label><select id="tourBe" aria-label="Ère de la fin"><option value="-1">av. J.-C.</option><option value="1">apr. J.-C.</option></select></span></p>
+  <fieldset><legend>Continents, dans l'ordre où vous les cochez</legend><div id="tourC" class="f-choix"></div></fieldset>
+  <p class="f-tour-err" id="tourErr" role="alert"></p>
+  <p><button class="ak-btn ak-btn--pri" id="tourGo" type="button"><span data-ak-icon="lecture" data-ak-size="16"></span>Lancer</button></p>
  </dialog>
 
 <!--T:pop-->

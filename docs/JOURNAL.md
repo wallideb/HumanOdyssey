@@ -814,3 +814,11 @@ Audit par clics réels (`AUDIT_BASE=https://wallideb.github.io/HumanOdyssey/dev/
   sa fiche (corrigée : scène et source de ce continent, au lieu de « Cliopatria ») avec « Passer au résumé d'Asie, en 395 apr. J.-C. » ;
   le bouton recharge la page sur `#continent=<k>&annee=<a>&lecture` (photo du globe, sans fondu au noir) et le résumé de ce continent
   reprend en lecture à cette année (bornée aux scènes du continent). Contrôle ajouté à `tools/test_site.js` (TOUT PASSE).
+- « Une période, plusieurs continents » (demande de l'utilisateur ; choix : avant et après l'an 1000, bouton dans la barre d'outils) :
+  fenêtre `#tourDlg` (début, fin, continents dans l'ordre où on les coche). Étapes `TOURP` : avant 1000, le résumé de chaque continent
+  de l'année de début jusqu'à l'année de fin (ou la fin du résumé) ; après 1000, l'exploration libre, caméra sur chaque continent, de
+  l'année de début à l'année de fin (pauses sur les événements comme d'habitude). Un résumé d'un autre continent recharge la page
+  (`#continent=<k>&tour=<c>_<début>_<fin>_<r|l>.…`) ; l'exploration libre reste dans la page. Un message sous l'horloge annonce chaque
+  étape et la suivante ; déplacer la frise met fin au parcours. Au passage : les messages (`akToast`) passent sous l'horloge, plus
+  jamais sur les sous-titres ; le sous-titre d'un résumé ne reste plus affiché en exploration libre ; `ecran()` ne projette plus avant
+  le premier dessin. Contrôle ajouté à `tools/test_site.js`.

@@ -715,3 +715,11 @@ Audit par clics réels (`AUDIT_BASE=https://wallideb.github.io/HumanOdyssey/dev/
 - Images des scènes : `monde/outils/images_resumes.py` ; le choix automatique par articles donnait des images hors sujet (bonobo,
   vues de villes actuelles) : recherche Commons ciblée par scène (`images_requetes.json`), licence et auteur lus sur la page du
   fichier ; crédits ajoutés à la page de crédits. Image affichée sur bureau, à côté du texte de la scène.
+- Images relues sur une planche de vignettes : remplacées quand hors sujet ou trompeuses (copie de tête olmèque à Addis-Abeba, banc
+  laotien pour Chan Chan, sculpture moderne à L'Anse aux Meadows, timbre, affiche, passants) ; trois scènes d'Océanie sans image
+  (rien de sûr ; restes humains de Mungo écartés) ; crédits illisibles corrigés à la main (Bacho Kiro, Orante de Kyiv, Met, Sûtra
+  du diamant), styles des modèles Commons retirés des crédits.
+- Contrôles : site TOUT PASSE, accueil 77 lignes, film 70 contrôles, six résumés bureau + téléphone (téléphone 0 erreur ; sur bureau
+  les images bloquées comptaient comme erreurs : `captures.js` sert désormais une image d'essai, Océanie revérifiée TOUT PASSE),
+  28 visites (seul écart : espace insécable de « 40 000 », affichage voulu), audit par clics 16 « FIN » (film 24/17, niveau de
+  référence), planches de l'accueil relues.

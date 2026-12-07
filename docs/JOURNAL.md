@@ -700,3 +700,18 @@ Audit par clics réels (`AUDIT_BASE=https://wallideb.github.io/HumanOdyssey/dev/
   de résumé (`captures.js <carte> tous`, bureau + téléphone, TOUT PASSE, 0 erreur console, planches Asie et Afrique relues), les
   28 visites (0 erreur), `test_site.js` TOUT PASSE, accueil 77 lignes, film antique 70 contrôles, audit par clics 16 « FIN »
   (signaux habituels), planches accueil et film antique relues.
+
+## 7 décembre 2026 (fin) — Résumés reprojetés, parité du globe, images des scènes
+- Demande : résumés avant l'an 1000 encore découpés carte par carte ; manquent sur le globe « Deux mondes », la recherche, les
+  drapeaux, les étapes du mode Complet dans les films ; scènes des résumés sans images.
+- Résumés : `coeurs.mjs` écrit `donnees/<carte>/topo_globe.json` (hors des tracés de la carte, État complété par le tracé mondial de
+  même année ; effacement contre les tracés de la carte elle-même et non son masque, qui pour l'Europe couvre l'Afrique du Nord).
+- Fiches : drapeaux (`fl`, `fd` dans `fiches.json`, grisés pour un territoire dominé) ; événements mondiaux par indice (`gi`).
+- Recherche (loupe) : États, événements et visites ; un État est ouvert à l'année demandée, ou à sa première année s'il n'existe pas.
+- « Deux mondes » (Amériques, Afrique, Océanie) : couleurs autochtones / coloniales et compteur de la carte regardée.
+- Défaut trouvé : dans `draw()`, la variable de boucle `mode` masquait le mode global ; voile, contour doré, langues et couleurs ne
+  s'appliquaient jamais aux États en exploration libre. Renommée.
+- « Suivre » en mode Complet : événements de la carte et étapes « Dans le monde », comme le film de pays des cartes.
+- Images des scènes : `monde/outils/images_resumes.py` ; le choix automatique par articles donnait des images hors sujet (bonobo,
+  vues de villes actuelles) : recherche Commons ciblée par scène (`images_requetes.json`), licence et auteur lus sur la page du
+  fichier ; crédits ajoutés à la page de crédits. Image affichée sur bureau, à côté du texte de la scène.

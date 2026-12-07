@@ -93,6 +93,14 @@ def table_images():
         imgs = json.loads(lire(f)); imgs = {(k + ' (%d)' % (i + 1) if isinstance(v, list) and len(v) > 1 else k): w for k, v in imgs.items() for i, w in enumerate(v if isinstance(v, list) else [v])}; total += len(imgs)
         lignes = ''.join('<tr><td>%s</td><td>%s</td><td>%s</td></tr>' % (H.escape(k), '<a href="%s">%s</a>' % (H.escape(v.get('page', ''), True), H.escape(v.get('credit') or 'voir la page du fichier')), H.escape(v.get('lic', ''))) for k, v in imgs.items())
         out.append('<details><summary>%s : %d images</summary><table class="pg-t pg-imgs"><thead><tr><th>%s</th><th>Auteur (page du fichier)</th><th>Licence</th></tr></thead><tbody>%s</tbody></table></details>' % (nom, len(imgs), lbl, lignes))
+    # vue monde : images des scènes des résumés avant l'an 1000 (monde/donnees/<carte>/images.json), si la vue monde est publiée
+    if publiee('monde'):
+        for nom, k in (('Afrique', 'afrique'), ('Amérique du Nord', 'amnord'), ('Amérique du Sud', 'amsud'), ('Asie', 'asie'), ('Europe', 'europe'), ('Océanie', 'oceanie')):
+            f = 'monde/donnees/%s/images.json' % k
+            if not os.path.exists(os.path.join(R, f)): continue
+            imgs = json.loads(lire(f)); total += len(imgs)
+            lignes = ''.join('<tr><td>%s</td><td>%s</td><td>%s</td></tr>' % (H.escape(v.get('alt', '')), '<a href="%s">%s</a>' % (H.escape(v.get('page', ''), True), H.escape(v.get('credit') or 'voir la page du fichier')), H.escape(v.get('lic', ''))) for i, v in sorted(imgs.items(), key=lambda kv: int(kv[0])))
+            out.append('<details><summary>Vue monde, %s avant l\'an 1000 : %d images</summary><table class="pg-t pg-imgs"><thead><tr><th>Scène</th><th>Auteur (page du fichier)</th><th>Licence</th></tr></thead><tbody>%s</tbody></table></details>' % (nom, len(imgs), lignes))
     return '<p>%d images au total.</p>\n' % total + '\n'.join(out)
 def avis():
     L = [('flag-icons (MIT)', NM + '/flag-icons/LICENSE'), ('world-atlas (ISC)', NM + '/world-atlas/LICENSE'),

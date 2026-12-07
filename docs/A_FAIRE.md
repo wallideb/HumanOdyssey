@@ -24,16 +24,18 @@
   événements des cartes en Essentiel / Complet (bouton de la frise et réglages), pause et carton illustré sur chaque événement de la
   zone dégagée, États concernés en doré, thèmes, calque des langues, légende, fiches des cartes au clic (Essentiel : l'essentiel ;
   Complet : toutes les rubriques, événements, sources), « Suivre : <pays> » (chronologie du pays en visite), sous-titres des visites,
-  nuages au lieu du voile. **Reste** : « Deux mondes » (Amériques), recherche, drapeaux dans les fiches ; étapes supplémentaires
-  du film en mode Complet (événements extérieurs qui influencent la région regardée) ; images des résumés avant l'an 1000 : les
-  scènes d'introduction des cartes n'en ont pas (`d11_intro`), il faut d'abord les choisir (Commons) et les faire valider.
+  nuages au lieu du voile ; puis (7 décembre, suite) drapeaux des fiches, recherche (loupe : États, événements, visites),
+  « Deux mondes » (couleurs et compteur de la carte regardée), « Suivre » en mode Complet (événements de la carte et étapes
+  « Dans le monde »). **À valider par l'utilisateur** : images des scènes des résumés avant l'an 1000, choisies par
+  `monde/outils/images_resumes.py` (recherche Commons de `monde/donnees/images_requetes.json`, licence lue sur la page du fichier) :
+  relecture dans `monde/donnees/images_resumes.md` ; retirer ou remplacer une entrée de `monde/donnees/<carte>/images.json`.
 - Zones sur le globe (7 décembre 2026) : un État n'est plus coupé à la limite de deux cartes (morceaux réunis : un remplissage, un
   contour, un nom) ; hors de son cœur, le tracé d'une carte comble le vide de la carte du lieu ; limite Europe-Asie à l'Oural et à la
   Volga au lieu du méridien 60° E. Restent des désaccords entre cartes (ex. 1500 : grand-duché de Moscou contre peuples de Sibérie),
   départagés sur la ligne de l'Oural ; deux cartes peuvent combler le même vide (à départager si cela se voit). Hors du cadre de
   sa carte, un État reprend le tracé mondial de la même année (Tchoukotka, 7 décembre) ; les instantanés sans fichier mondial de
-  même année (Océanie 1788-1885, Amérique du Nord 1763, « modern ») gardent le tracé de leur carte. Les résumés avant l'an 1000
-  ne sont pas encore repris ainsi (voir le point sur leurs frontières).
+  même année (Océanie 1788-1885, Amérique du Nord 1763, « modern ») gardent le tracé de leur carte. Résumés avant l'an 1000 repris
+  de même (7 décembre) : hors des tracés de sa propre carte, un État prend le tracé mondial (`donnees/<carte>/topo_globe.json`).
 - Exploration libre (`#continent=<carte>&libre[&annee=AAAA]`, bouton de l'écran de fin) : globe et frise des années 1000 → 2026,
   États des six cartes (couleurs communes, territoires dominés hachurés), événements, fiches renvoyant à la carte. À faire :
   parité avec les cartes (fiches complètes, drapeaux, modes Essentiel/Complet, recherche) ; noms encore différents d'une carte

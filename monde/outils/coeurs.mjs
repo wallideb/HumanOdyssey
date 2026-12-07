@@ -87,7 +87,7 @@ if(process.argv[1]&&process.argv[1].endsWith('coeurs.mjs')){
     const I=E.map((x,i)=>x.n===NAME?i:-1).filter(i=>i>=0), p=ctr(g), n=I.length<2?I[0]:I.reduce((a,i)=>cen[s]?.[i]&&(!cen[s]?.[a]||d3.geoDistance(p,cen[s][i])<d3.geoDistance(p,cen[s][a]))?i:a);   // même nom deux fois : le plus proche
     TL[c].features.push({type:'Feature',properties:{s,n:String(n)},geometry:geo}); nb++; } }
   // résumé avant l'an 1000 : même règle pour ses tracés, découpés hors de ceux de la carte (geo_ll.json, un tracé par instantané et par nom du fond ; « 1 » = fond bc1)
-  // → geo_globe.json puis topo_globe.json (mêmes tracés, dans le même ordre : les scènes de film.json les désignent par leur rang)
+  // → topo_globe.json (mêmes tracés, dans le même ordre : les scènes de film.json les désignent par leur rang)
   const G=JSON.parse(fs.readFileSync(D+c+'/geo_ll.json')); let nr=0;
   for(const s of new Set(G.features.map(f=>f.properties.s))){ const W=/^(bc)?\d+$/.test(s)&&monde(s==='1'?'bc1':s); if(!W) continue;
    const F=G.features.filter(f=>f.properties.s===s&&f.geometry);
@@ -96,7 +96,6 @@ if(process.argv[1]&&process.argv[1].endsWith('coeurs.mjs')){
     if(f.geometry.type==='Polygon') f.geometry={type:'MultiPolygon',coordinates:[f.geometry.coordinates]};
     if(d3.geoArea({type:'Polygon',coordinates:f.geometry.coordinates[0]})>2*Math.PI!==d3.geoArea(g)>2*Math.PI) g.coordinates=g.coordinates.map(r=>r.slice().reverse());   // sens des anneaux du tracé de la carte
     f.geometry.coordinates.push(g.coordinates); nr++; } }
-  fs.writeFileSync(D+c+'/geo_globe.json',JSON.stringify(G));
   const tg=await ms.applyCommands('-i g.json -o t.json format=topojson quantization=30000',{'g.json':G}); fs.writeFileSync(D+c+'/topo_globe.json',tg['t.json']);
   console.log(c,nb,'morceaux repris du tracé mondial hors du cadre de la carte ;',nr,'pour le résumé'); }
  // tracés qui portent au moins un État (un tracé sans État ne couvre rien) ; années de chaque instantané [clé, début, fin]

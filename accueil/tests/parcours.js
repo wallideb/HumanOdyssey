@@ -121,7 +121,8 @@ const BRUIT=/Failed to load resource/;   // ligne réseau du navigateur pour un 
   if(!globe) await pg.click('#seg button[data-value=complet]'); await pg.waitForTimeout(150);
   ok(globe?'G : modes de lecture masqués (les continents ouvrent le globe)':'G : choix « Complet » transmis aux cartes (mode=complet)',globe?await pg.isHidden('.ac-modes'):/mode=complet/.test(await pg.getAttribute('a.ac-carte[data-k=europe]','href')));
   await pg.click('.ak-brand'); await pg.waitForTimeout(400);
-  const menu=await pg.evaluate(()=>Array.from(document.querySelectorAll('.ak-menu__panel a[data-atlas]:not(.ak-menu__pied a)')).map(a=>a.dataset.atlas+'='+a.getAttribute('href')));
+  const menu=await pg.evaluate(()=>Array.from(document.querySelectorAll('.ak-menu__panel a[data-atlas]:not(.ak-menu__pied a):not(.ak-link--accueil)')).map(a=>a.dataset.atlas+'='+a.getAttribute('href')));
+  ok('G : menu de l\'atlas : entrée « Accueil » vers le choix des explorations',await pg.evaluate(()=>{ const a=document.querySelector('.ak-menu__panel a.ak-link--accueil'); return !!a&&/#explorer(&|$)/.test(a.getAttribute('href')||''); }));
   ok('G : menu de l\'atlas : huit pages',menu.length===8&&(await pg.evaluate(()=>ATLAS_PAGES.map(p=>p[0]))).every(k=>menu.some(m=>m.indexOf(k+'='+attendu[k])===0)),menu.length+' liens');
   await pg.keyboard.press('Escape'); await pg.waitForTimeout(300);
   await pg.hover('a.ac-carte[data-k=afrique]'); await pg.waitForTimeout(1700); const g=await s.etat();

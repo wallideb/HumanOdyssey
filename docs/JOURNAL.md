@@ -781,3 +781,28 @@ Audit par clics réels (`AUDIT_BASE=https://wallideb.github.io/HumanOdyssey/dev/
   « Sur la carte de …, en AAAA » des fiches disparaissent quand la carte n'est pas publiée. Défaut corrigé au passage : ce bouton
   visait le continent et renvoyait donc au globe lui-même au lieu de l'ancienne carte. `tools/test_site.js` adapté (main : continent
   → globe, `carte:asie` sans effet). Contrôles : site TOUT PASSE en version main et dev, accueil 77 lignes, film 70.
+
+## 7 décembre 2026 (soir, suite) — Nuages, zone dégagée, caméra pendant les films, accueil dans le menu, images près du lieu
+- Retours de l'utilisateur : nuages répétitifs et tous identiques ; couronne de nuages qui grandit au dézoom alors qu'elle est en
+  kilomètres ; question « à quoi bon bouger pendant un film s'il s'arrête ? » ; pas de bouton Accueil dans le menu ; dans les
+  résumés, la caméra doit pouvoir aller sur les autres continents ; images mal placées sur grand écran.
+- Nuages (`monde/src.html`) : 160 amas tirés au hasard (2 à 9 bouffées étirées, tailles, orientations, opacités variées) au lieu de
+  460 bouffées sur une grille régulière ; 10 motifs en bruit fractal (5 octaves, enveloppe de 3 à 7 lobes, nuls au bord du cadre),
+  faits au premier besoin ; chaque bouffée est posée à plat sur le globe (repère est-nord local projeté : taille en kilomètres,
+  raccourcie vers le bord de la Terre, elle tourne avec elle).
+- Zone dégagée : son rayon suit le cadre voulu par le film (zoom du plan) ou par le vol de l'exploration (`LIB.zc`), jamais le zoom
+  de l'utilisateur (`porteeRad` lit `st.zc`) : au dézoom, la couronne garde sa taille en kilomètres.
+- Caméra pendant les films (réponse à la question, recommandation appliquée) : glisser, pincer ou zoomer ne met plus en pause ; le
+  film continue (année, sous-titres, tracés des six continents sur le même globe) et la caméra reste où on l'a laissée (`det`)
+  jusqu'à la scène suivante ou au bouton « Revenir au film » (bas gauche ; sous l'horloge au téléphone), puis revient en glissant.
+  Toucher sans glisser au téléphone met toujours en pause. Même règle pour le film antique.
+- Résumés : l'image de scène n'apparaît qu'une fois la caméra arrivée, et pas quand l'utilisateur regarde ailleurs.
+- Voisins des résumés : parmi les scènes d'un autre continent qui couvrent l'année, celle dont le milieu est le plus proche (avant :
+  la plus récente à commencer ; en 376, l'Asie montrait la scène 301–600, aux tracés des années 600 : Sui, Türk, Harsha).
+- Images et cartons sur grand écran (`placerPres`) : posés près du lieu montré (centre de la caméra du film, lieu de l'événement en
+  exploration), à la place qui cache le moins de ce qui est dessiné (occupation du calque réduit au 1/16, étiquettes), jamais sur
+  les commandes ; les étiquettes évitent ensuite leur boîte. Téléphone et écran étroit : place fixe inchangée.
+- Kit (`refonte/ui/atlas-menu.js`) : entrée « Accueil » en tête du menu, vers l'écran de choix de l'accueil (`#explorer` : film
+  d'ouverture, film antique, continents).
+- Tests adaptés : `antiquite/tools/test_film.js` (dézoom et glisser : le film continue ; « Revenir au film »),
+  `accueil/tests/parcours.js` (entrée Accueil du menu).

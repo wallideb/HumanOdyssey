@@ -120,6 +120,9 @@ Crochet de test dans les cartes : `window.__atlas` (setMode, setYear, start, sto
   `site/assets/terre_detail/`).
 - **Sans fondu au noir** d'une page à globe à l'autre : `atlasPhotoPartir` / `atlasCliche` du kit et script `PHOTO` de
   `tools/build_site.py` (site seulement) ; chaque page à globe expose `window.atlasPhoto` et appelle `atlasPhotoFin`.
+- **Films, caméra** : glisser, pincer ou zoomer ne met pas en pause ; la caméra reste où l'utilisateur l'a laissée (`det` de
+  `monde/src.html`) jusqu'à la scène suivante ou « Revenir au film ». La zone dégagée (nuages) suit le cadre du film, pas le zoom de
+  l'utilisateur. Sur grand écran, images et cartons sont posés près du lieu montré (`placerPres`).
 - Signalement d'une erreur : drapeau (`data-sig`) dans chaque carton et chaque fiche des cartes, dans le carton d'étape de l'accueil
   et dans la barre d'outils du film. Fenêtre commune dans le kit (`atlasSignaler`, `refonte/ui/atlas-menu.js` ; styles `.ak-sig` dans
   `atlas-kit.css`) ; chaque page décrit l'objet visé par `window.atlasSignalCtx` (cartes : `moteur/js/m2.js`). Réception réglée dans

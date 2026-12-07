@@ -93,20 +93,20 @@ const check=(nom,cond,detail)=>{ if(cond){ ok++; console.log('ok   '+nom); } els
  check('25 sauts au hasard pendant la lecture : le film tourne toujours',await p.evaluate(()=>__film.mode()==='film'||__film.mode()==='end'));
  // fiche d'un territoire
  { await p.evaluate(()=>{ const P=__film.PLANS[26]; __film.seek(P.t0+P.len*.3); __film.play(); }); await p.waitForTimeout(2500); const W=await p.evaluate(()=>[innerWidth/2,innerHeight/2]); await p.mouse.move(W[0],W[1]); for(let i=0;i<4;i++){ await p.mouse.wheel(0,300); await p.waitForTimeout(80); } await p.waitForTimeout(800);
-   const m=await p.evaluate(()=>({joue:__film.playing(),mus:__film.musique()})); check('dézoom : le film se met en pause, la musique continue',!m.joue&&m.mus.joue&&m.mus.volume>0,m); }
+   const m=await p.evaluate(()=>({joue:__film.playing(),mus:__film.musique()})); check('dézoom : le film continue (caméra laissée par l\'utilisateur), la musique aussi',m.joue&&m.mus.joue&&m.mus.volume>0&&await p.evaluate(()=>!document.querySelector('#retour').hidden),m); await p.click('#retour'); }
  await p.evaluate(()=>{ const P=__film.PLANS[26]; __film.seek(P.t0+P.len*.7); __film.play(); }); await p.waitForTimeout(300);
  let xy=await p.evaluate(()=>__film.locate('parthe')||__film.locate('Rome')||__film.locate('Han'));
  await p.mouse.click(xy[0],xy[1]); await p.waitForTimeout(500);
  r=await p.evaluate(()=>{ const f=document.querySelector('#fiche'); return {on:f.classList.contains('is-open'),joue:__film.playing(),txt:f.innerText.slice(0,80),liens:[...f.querySelectorAll('a')].map(a=>a.href.slice(0,200))}; });
  check('clic sur un territoire : pause et fiche avec « En savoir plus » et lien vers une carte',r.on&&!r.joue&&r.liens.length===2&&/wikipedia/.test(r.liens[0])&&/annee=1000/.test(r.liens[1]),r);
  await p.keyboard.press('Escape'); await p.waitForTimeout(200); check('Échap ferme la fiche',await p.evaluate(()=>!document.querySelector('#fiche').classList.contains('is-open')));
- // glisser et molette : pause, puis retour de la caméra à la reprise
+ // glisser : le film continue, la caméra reste où on l'a laissée ; « Revenir au film » la ramène (question de l'utilisateur, 7 décembre 2026)
  await p.evaluate(()=>__film.play()); await p.mouse.move(640,300); await p.mouse.down(); await p.mouse.move(700,330,{steps:4}); await p.mouse.up(); await p.waitForTimeout(100);
  const d1=await p.evaluate(()=>[__film.playing(),__film.view().ll[0]-__film.state().ll[0]]);
- check('glisser : pause et caméra décalée',!d1[0]&&Math.abs(d1[1])>.5,d1);
- await p.click('#play'); await p.waitForTimeout(1800);
+ check('glisser : le film continue, caméra décalée',d1[0]&&Math.abs(d1[1])>.5,d1);
+ await p.click('#retour'); await p.waitForTimeout(1800);
  const d2=await p.evaluate(()=>{ const v=__film.view(); return [__film.playing(),v.ll[0]-__film.state().ll[0]]; });
- check('bouton de lecture : reprise, et la caméra revient d\'elle-même',d2[0]&&Math.abs(d2[1])<.6,d2);
+ check('« Revenir au film » : la caméra revient en glissant, le film joue toujours',d2[0]&&Math.abs(d2[1])<.6&&await p.evaluate(()=>document.querySelector('#retour').hidden),d2);
  // images des cartons
  r=await p.evaluate(async()=>{ __film.pause(); const P=__film.PLANS[16], t=P.t0+P.move+P.tc+1, q=()=>!!document.querySelector('#card figure img');
   const vraie=__film.images[P.turn[0]]; delete __film.images[P.turn[0]]; // le tournant peut avoir une vraie image : retirée le temps du contrôle

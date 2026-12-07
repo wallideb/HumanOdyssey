@@ -86,6 +86,9 @@
   (envie d'explorer, téléphone, espaces morts et lisibilité, fluidité). Questions éditoriales tranchées par l'utilisateur le 7 décembre (préambule : le « court film, Le peuplement de la Terre » ; suffixe
   « (région) » retiré des étiquettes de l'accueil). Non corrigé : au téléphone, le panneau de visite rétrécit quand l'introduction
   laisse place à la première étape (voulu) ; « 2026 » colle au bord droit de la frise au téléphone (mineur).
+- **Retours du 7 décembre (soir)** traités : nuages variés et posés sur le globe, zone dégagée de taille fixe en kilomètres, film qui
+  continue quand on bouge la caméra (« Revenir au film »), entrée Accueil du menu, images et cartons près du lieu sur grand écran.
+  À juger par l'utilisateur sur un vrai écran : rendu et fluidité des nuages (contrôlés seulement en rendu logiciel).
 
 ## 4. Site
 - Signalements : choisir la boîte de réception et régler `ATLAS_SIGNAL` (voir `docs/MIGRATION.md`, G3). Pas de drapeau sur l'accueil ni

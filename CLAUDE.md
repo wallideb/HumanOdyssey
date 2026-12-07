@@ -103,7 +103,7 @@ Crochet de test dans les cartes : `window.__atlas` (setMode, setYear, start, sto
 - Carton d'événement : image en bandeau sur grand écran, en vignette (`evth`) sur téléphone ou quand la place manque ; boutons collés
   (`evlong`) si le texte défile. Logique dans `moteur/js/m2.js` (`loge`), styles dans `moteur/css/m2.css`.
 - `moteur/js/m2.js` et `moteur/css/m2.css` sont chargés en dernier : c'est là que vont les correctifs d'ergonomie.
-- **Pages publiées** : `publication.json` (main : accueil et film antique ; dev : tout), appliqué par `tools/build_site.py`
+- **Pages publiées** : `publication.json` (main : accueil, film antique et vue monde, sans les six anciennes cartes ; dev : tout), appliqué par `tools/build_site.py`
   (`ATLAS_CIBLE`, posé par l'action de publication) à `ATLAS_PUBLIEES` du kit. Une page non publiée n'est pas copiée dans `site/` et
   reste grisée dans les menus avec « À venir prochainement ».
 - **Veille** : `atlasEveil(on)` du kit empêche la mise en veille pendant une lecture (films, accueil).

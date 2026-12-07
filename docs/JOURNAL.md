@@ -775,3 +775,9 @@ Audit par clics réels (`AUDIT_BASE=https://wallideb.github.io/HumanOdyssey/dev/
 - Passage sur dev avec l'accord de l'utilisateur (52dea7b). Puis, à sa demande : le préambule annonce « un court film, « Le
   peuplement de la Terre » » au lieu d'« une courte introduction en Afrique » ; suffixe « (région) » retiré des six étiquettes de
   l'accueil (« Thatta (région) », capitale connue par sa seule région en Asie, est un autre usage et reste).
+- Publication sur main (décision de l'utilisateur, 7 décembre) : accueil, film antique et vue monde ; les six anciennes cartes
+  complètes restent inaccessibles (`publication.json`). Le kit distingue désormais le continent (s'ouvre sur le globe, publié avec la
+  vue monde) de l'ancienne carte `carte:<k>` (publiée seulement si la carte l'est) ; le lien « Ancienne carte » du menu et le bouton
+  « Sur la carte de …, en AAAA » des fiches disparaissent quand la carte n'est pas publiée. Défaut corrigé au passage : ce bouton
+  visait le continent et renvoyait donc au globe lui-même au lieu de l'ancienne carte. `tools/test_site.js` adapté (main : continent
+  → globe, `carte:asie` sans effet). Contrôles : site TOUT PASSE en version main et dev, accueil 77 lignes, film 70.

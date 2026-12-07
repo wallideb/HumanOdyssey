@@ -30,14 +30,20 @@ const srv=http.createServer((q,s)=>{let p=path.join(R,decodeURIComponent(q.url.s
   await p.close()}
  // navigation dans le même onglet : accueil → Asie (si publiée) → film → accueil
  const p=await ctx.newPage();await p.goto(B+'index.html',{waitUntil:'load'});await p.waitForTimeout(1500);
- if(restreint){
-  // carte non publiée : lien grisé, atlasGo sans effet, menu « À venir prochainement »
+ const pubM=await p.evaluate(()=>atlasPubliee('monde'));   // vue monde publiée : les continents s'ouvrent sur le globe
+ if(restreint&&!pubM){
+  // continent non publié : lien grisé, atlasGo sans effet, menu « À venir prochainement »
   const r=await p.evaluate(()=>{const a=document.querySelector('a[data-atlas="asie"]');atlasGo('asie');return{grise:!!a&&a.classList.contains('is-avenir')&&!a.hasAttribute('href')&&a.getAttribute('aria-disabled')==='true',texte:a?a.textContent:''}});
   await p.waitForTimeout(800);
   say(r.grise&&/À venir prochainement/.test(r.texte),'carte d\'Asie grisée, « À venir prochainement » ('+r.texte.slice(0,60)+')');
   say(p.url().replace(B,'').split('#')[0]==='index.html','atlasGo(asie) sans effet : '+p.url().replace(B,''));
  }
- for(const [k,attendu] of (restreint?[]:[['asie','monde/index.html']]).concat([['antiquite','films/antiquite.html'],['accueil','index.html']])){
+ if(restreint&&!await p.evaluate(()=>atlasPubliee('carte:asie'))){
+  // ancienne carte non publiée : atlasGo('carte:asie') sans effet
+  await p.evaluate(()=>atlasGo('carte:asie'));await p.waitForTimeout(800);
+  say(p.url().replace(B,'').split('#')[0]==='index.html','atlasGo(carte:asie) sans effet : '+p.url().replace(B,''));
+ }
+ for(const [k,attendu] of (pubM?[['asie','monde/index.html']]:[]).concat([['antiquite','films/antiquite.html'],['accueil','index.html']])){
   await Promise.all([p.waitForNavigation({timeout:15000}).catch(()=>0),p.evaluate(k=>atlasGo(k),k)]);await p.waitForTimeout(1500);
   say(p.url().replace(B,'').split('#')[0].split('?')[0]===attendu,'atlasGo('+k+') → '+p.url().replace(B,''))}
  say(b.contexts().reduce((n,c)=>n+c.pages().length,0)===1,'aucun nouvel onglet ouvert');

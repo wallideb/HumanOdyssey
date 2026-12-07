@@ -7,7 +7,8 @@
 //  lang : calque des langues (LANGS : clé → [nom, couleur] ; LANGPOLY : [clé, [[année, anneau lon/lat]…]]) ;
 //  img  : images des événements (x_images.js, clé « année|titre ») ;
 //  fl   : drapeaux par entité ([[année de début, clé, simplifié]…], histFlag de la carte ; pays actuels « M:nom ») ; fd : clé → image ;
-//         sym (dans ent) : symboles et emblèmes (SYM).
+//         sym (dans ent) : symboles et emblèmes (SYM) ;
+//  tw   : « Deux mondes » (ids ENT.aut, TWCFG), null si la carte n'en a pas.
 const vm = require('vm'), fs = require('fs'), path = require('path'), R = path.resolve(__dirname, '../..');
 const CHAMPS = ['n', 'd', 'cap', 'ori', 'chu', 'col', 'her', 'rel', 'soc', 'lng', 'agr', 'eco', 'ric', 'src'];
 const el = () => new Proxy(function () {}, { get: (t, k) => k === 'style' ? {} : k === 'length' ? 0 : el(), apply: () => el() });
@@ -17,7 +18,7 @@ for (const c of cartes) {
   let code = '';
   for (const f of cf.fichiers) if (fs.existsSync(path.join(dir, f))) code += fs.readFileSync(path.join(dir, f), 'utf8') + '\n;\n';
   const xi = path.join(R, cf.dossier, 'x_images.js'); if (fs.existsSync(xi)) code += fs.readFileSync(xi, 'utf8') + '\n;\n';
-  code += ';globalThis.__o={ENT:typeof ENT!=="undefined"?ENT:{},POWERS:typeof POWERS!=="undefined"?POWERS:{},DETAIL:typeof DETAIL!=="undefined"?DETAIL:{},MOD:typeof MOD!=="undefined"?MOD:{},LANGS:typeof LANGS!=="undefined"?LANGS:{},LANGPOLY:typeof LANGPOLY!=="undefined"?LANGPOLY:[],IMG:typeof IMG!=="undefined"?IMG:{},SYM:typeof SYM!=="undefined"?SYM:{},hf:typeof histFlag==="function"?histFlag:null};';
+  code += ';globalThis.__o={ENT:typeof ENT!=="undefined"?ENT:{},POWERS:typeof POWERS!=="undefined"?POWERS:{},DETAIL:typeof DETAIL!=="undefined"?DETAIL:{},MOD:typeof MOD!=="undefined"?MOD:{},LANGS:typeof LANGS!=="undefined"?LANGS:{},LANGPOLY:typeof LANGPOLY!=="undefined"?LANGPOLY:[],IMG:typeof IMG!=="undefined"?IMG:{},SYM:typeof SYM!=="undefined"?SYM:{},hf:typeof histFlag==="function"?histFlag:null,TWCFG:typeof TWCFG!=="undefined"?TWCFG:null};';
   // les fichiers de données sont des scripts de page : un document factice suffit (aucun ne lit le DOM pour ses données)
   const ctx = { console, document: { querySelector: () => null, querySelectorAll: () => [], getElementById: () => null, createElement: () => el(), addEventListener() {} },
     addEventListener() {}, matchMedia: () => ({ matches: false, addEventListener() {} }), localStorage: { getItem: () => null, setItem() {} } };
@@ -34,7 +35,9 @@ for (const c of cartes) {
     if (P.some(p => p[1])) { fl[id] = P; for (const p of P) if (p[1]) fd[p[1]] = FL[p[1]]; }
   }
   for (const [k, d] of Object.entries(o.DETAIL)) if (d.ev && d.ev.length) det[k] = { n: (o.MOD[k] || [])[0] || k, w: d.w, lks: d.lks || [], ev: d.ev };
-  const out = { ent, det, lang: { L: o.LANGS, P: o.LANGPOLY }, img: o.IMG, fl, fd };
+  // Deux mondes (moteur/js/twoworlds.js) : entités du côté « a » (ENT.aut) et libellés TWCFG de la carte ; absent si la carte n'en a pas
+  const aut = Object.keys(o.ENT).filter(id => o.ENT[id].aut), tw = aut.length ? { aut, cfg: o.TWCFG || {} } : null;
+  const out = { ent, det, lang: { L: o.LANGS, P: o.LANGPOLY }, img: o.IMG, fl, fd, tw };
   fs.writeFileSync(R + '/monde/donnees/' + c + '/fiches.json', JSON.stringify(out));
   console.log(c, Object.keys(ent).length, 'fiches,', Object.keys(det).length, 'pays,', o.LANGPOLY.length, 'aires de langues,', Object.keys(o.IMG).length, 'images,', Object.keys(fl).length, 'drapeaux,',
     Math.round(fs.statSync(R + '/monde/donnees/' + c + '/fiches.json').size / 1024), 'Ko');

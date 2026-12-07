@@ -123,7 +123,7 @@ html,body{margin:0;height:100%;background:#05070d;overflow:hidden;overscroll-beh
 .f-pop small{display:block;font:500 11px/1.2 var(--ak-f-mono);letter-spacing:.06em;text-transform:uppercase;color:var(--ak-muted)}
 .f-pop b{display:block;margin-top:3px;font:400 22px/1.15 var(--ak-f-display);color:var(--ak-ink);transition:color .6s ease}
 .f-pop.alerte b{color:#ff6b5b}
-.film:not([data-mode="film"]) .f-pop{opacity:0;visibility:hidden}
+.film:not([data-mode="film"]) .f-pop:not(#twc){opacity:0;visibility:hidden}.film:not([data-mode="libre"]) #twc{display:none}
 @media (max-width:899px){.f-legend{display:none}}
 /* téléphone debout seulement : un petit téléphone couché (667×375) prend la mise en page couchée (5 décembre 2026) */
 @media (max-width:899px) and (min-height:561px), (max-width:899px) and (orientation:portrait){
@@ -575,13 +575,13 @@ function draw(st){
   if(VOIS.length){ const vs=voisinsAt(year), k=vY+"|"+VOIS.length+"|"+act.map(([R])=>R.sc).join(); if(k!==vKey){ vKey=k; const noms=new Set(act.map(([R])=>ENTS[R.e].n)); vAct=[]; for(const R of ROWS) if(R.vo&&vs.has(R.vo+R.vs)&&!noms.has(ENTS[R.e].n)) vAct.push([R,1]); } act.unshift(...vAct); } }   // autres continents dessous ; un État déjà montré ne l'est pas deux fois
  const cul=[]; for(const C of CULT){ const a=smooth(C.a-w*1.5,C.a+w*.3,year)*(1-smooth(C.b+1-w*.3,C.b+1+w*1.5,year)); if(a>.01) cul.push([C,a]); }
  const focus=(!RESUME&&st.p&&(st.p.kind==="foyer"||st.p.kind==="bascule"))?1.05/z:9, c0=[ll[0],ll[1]];
- for(const [mode,alpha] of tflat<=0?[[0,1]]:tflat>=1?[[1,1]]:[[0,1-tflat],[1,tflat]]){
-  const P=mode?flat:ortho, path=mode?pathF:pathO; P.rotate(rot).scale(Rz).translate([cx,cy]);
+ for(const [pm,alpha] of tflat<=0?[[0,1]]:tflat>=1?[[1,1]]:[[0,1-tflat],[1,tflat]]){
+  const P=pm?flat:ortho, path=pm?pathF:pathO; P.rotate(rot).scale(Rz).translate([cx,cy]);
   ctx.save(); ctx.globalAlpha=alpha;
-  if(mode===0){ ctx.beginPath(); ctx.arc(cx,cy,Rz,0,6.283); ctx.clip(); }
+  if(pm===0){ ctx.beginPath(); ctx.arc(cx,cy,Rz,0,6.283); ctx.clip(); }
   ctx.strokeStyle="rgba(255,255,255,.055)"; ctx.lineWidth=.5; ctx.beginPath(); path(GRAT); ctx.stroke();
   // aires culturelles
-  for(const [C,a] of cul){ const p=P(C.ll); if(!p) continue; if(mode===0&&d3.geoDistance(C.ll,c0)>1.4) continue;
+  for(const [C,a] of cul){ const p=P(C.ll); if(!p) continue; if(pm===0&&d3.geoDistance(C.ll,c0)>1.4) continue;
    const r=Math.max(10,Rz*C.km/6371); const g=ctx.createRadialGradient(p[0],p[1],0,p[0],p[1],r);
    g.addColorStop(0,`rgba(255,226,170,${.42*a})`); g.addColorStop(.7,`rgba(255,226,170,${.16*a})`); g.addColorStop(1,"rgba(255,226,170,0)");
    ctx.fillStyle=g; ctx.beginPath(); ctx.arc(p[0],p[1],r,0,6.283); ctx.fill();
@@ -589,8 +589,8 @@ function draw(st){
   // États
   ctx.lineJoin="round";
   for(const [R,a0] of act){ const E=ENTS[R.e]; let a=a0; if(RESUME||mode==="libre") a*=fogA(dBoite(R,c0)); else if(focus<9&&d3.geoDistance(anchor(R),c0)>focus) a*=.42;
-   const [r,g,b]=E.col; ctx.beginPath(); path(R.f); ctx.fillStyle=`rgba(${r},${g},${b},${(E.hach?.16:E.ppl?.22:E.hl?.6:RESUME?.42:.5)*a})`; ctx.fill();
-   if(E.hach){ const ga=ctx.globalAlpha; ctx.globalAlpha=ga*.55*a; ctx.fillStyle=hachure(E.col); ctx.fill(); ctx.globalAlpha=ga; }
+   const tw=mode==="libre"&&XTWON&&R.x?twCol(R):null, [r,g,b]=tw||E.col, hach=!tw&&E.hach; ctx.beginPath(); path(R.f); ctx.fillStyle=`rgba(${r},${g},${b},${(tw?.55:hach?.16:E.ppl?.22:E.hl?.6:RESUME?.42:.5)*a})`; ctx.fill();
+   if(hach){ const ga=ctx.globalAlpha; ctx.globalAlpha=ga*.55*a; ctx.fillStyle=hachure(E.col); ctx.fill(); ctx.globalAlpha=ga; }
    if(E.ppl) ctx.setLineDash([4,3]); ctx.strokeStyle=E.hl?`rgba(246,240,226,${.85*a})`:`rgba(${Math.min(255,r+70)},${Math.min(255,g+70)},${Math.min(255,b+70)},${(RESUME?.75:.9)*a})`; ctx.lineWidth=E.hl?1.6:1.1;
    if(R.multi){ ctx.save(); ctx.beginPath(); ctx.rect(0,0,W,H); path(R.f); ctx.clip("evenodd"); ctx.lineWidth*=2; ctx.beginPath(); path(R.f); ctx.stroke(); ctx.restore(); } else ctx.stroke(); ctx.setLineDash([]);
    if(mode==="libre"&&enAvant(R)){ ctx.strokeStyle="rgba(255,211,107,.95)"; ctx.lineWidth=2.2; ctx.beginPath(); path(R.f); ctx.stroke(); } }
@@ -601,7 +601,7 @@ function draw(st){
   if(MN&&(MN.e.size||MN.c.size)){ const pu=RM?1:.62+.38*Math.sin(performance.now()/260);
    for(const [R,a] of act){ if(!MN.e.has(R.e)) continue; ctx.beginPath(); path(R.f); ctx.fillStyle=`rgba(255,211,107,${.16*a*pu})`; ctx.fill();
     ctx.strokeStyle=`rgba(255,211,107,${.95*a*pu})`; ctx.lineWidth=2.6; ctx.stroke(); }
-   for(const [C,a] of cul){ if(!MN.c.has(C.i)) continue; const q=P(C.ll); if(!q) continue; if(mode===0&&d3.geoDistance(C.ll,c0)>1.4) continue;
+   for(const [C,a] of cul){ if(!MN.c.has(C.i)) continue; const q=P(C.ll); if(!q) continue; if(pm===0&&d3.geoDistance(C.ll,c0)>1.4) continue;
     const rr=Math.max(10,Rz*C.km/6371)*.78; ctx.strokeStyle=`rgba(255,211,107,${.9*a*pu})`; ctx.lineWidth=2.4; ctx.beginPath(); ctx.arc(q[0],q[1],rr,0,6.283); ctx.stroke(); }
    for(const G of MN.gr){ if(act.some(([R])=>G.includes(R.e))) continue; let best=null,bd=1e9; for(const R of ROWS){ if(!G.includes(R.e)||!R.f) continue; const dd=year<R.a?R.a-year:year>R.b?year-R.b:0; if(dd<bd){ bd=dd; best=R; } }
     if(!best||bd>250) continue; ctx.setLineDash([5,5]); ctx.beginPath(); path(best.f); ctx.strokeStyle=`rgba(255,211,107,${.75*pu})`; ctx.lineWidth=1.6; ctx.stroke(); ctx.setLineDash([]);
@@ -803,7 +803,10 @@ function render(){
   st.ll=q.ll; st.z=q.z; st.cx=q.cx; st.cy=q.cy; st.bare=true; st.g=0; st.p=null; draw(st); return; }
  if(mode==="libre"){ const y=LIB.y, st={p:null,t:0,g:0,year:y,yps:0,sub:"",ll:[LIB.ll[0]+off.dl,clamp(LIB.ll[1]+off.dp,-80,80)],z:clamp(LIB.z*off.dz,.8,9),cx:LIB.c?LIB.c[0]:null,cy:LIB.c?LIB.c[1]:null};
   const fy=fmtY(y,1); if(fy[0]!==uYear){ uYear=fy[0]; yNum.nodeValue=fy[0]; tmA.textContent=fy[0]; if(!scrub) range.value=Math.round(y); range.setAttribute("aria-valuetext",fy.join(" ")); track.style.setProperty("--p",((y-XY0)/(XY1-XY0)*100).toFixed(3)+"%"); } if(fy[1]!==uSuf){ uSuf=fy[1]; ySuf.textContent=fy[1]; }
-  if(uEra!=="libre"){ uEra="libre"; eraEl.textContent="Exploration libre"; } draw(st); return; }
+  if(uEra!=="libre"){ uEra="libre"; eraEl.textContent="Exploration libre"; } draw(st);
+  if(XTWON){ const k=Math.round(y)+"|"+st.ll.map(v=>Math.round(v)).join(); if(k!==XTWK){ XTWK=k; const q=twCompteur(st.ll), tc=$("#twc"); tc.hidden=!q;
+   if(q){ const C=XTW[q[0]].cfg, A=C.a||"Nations autochtones"; tc.firstChild.textContent=A+" · "+MAPS[q[0]]+" "; tc.lastChild.textContent=q[1]+" %"; tc.title="Part de la surface de la carte "+DE[q[0]]+" tenue par les "+A.toLowerCase()+" en "+Math.round(y)+", d'après ses tracés (approximatif). Le reste : "+(C.b||"empires et États").toLowerCase()+"."; } } }
+  return; }
  const st=stateAt(g); st.g=g;
  if(intro){ const u=ease(clamp((performance.now()-intro.t0)/intro.dur,0,1)), a=intro.from; st.ll=d3.geoInterpolate(a.ll,st.ll)(u); st.z=Math.exp(lerp(Math.log(a.z),Math.log(st.z),u)); st.cx=lerp(a.cx,W/2,u); st.cy=lerp(a.cy,H/2,u); st.bare=u<.7; }
  else { st.ll=[st.ll[0]+off.dl,clamp(st.ll[1]+off.dp,-80,80)]; st.z=clamp(st.z*off.dz,.8,9); if(st.cf&&narrow) st.cy=H/2-st.cf*clamp((cardH+64)/2,0,H*.25); else if(st.cf&&TEL) st.cx=W/2-st.cf*(cardW+16)/2; } // téléphone : la scène remonte au-dessus du carton (debout) ou passe à sa gauche (couché)
@@ -907,6 +910,14 @@ window.explorerEv=L=>{ XEV=L.map(([y,ll,v])=>({y,ll,v,fin:Math.max(y,...v.map(w=
 /* Essentiel / Complet (mêmes listes que les cartes : Essentiel = événements de x_major.js) ; thèmes masqués ; fiches et langues des cartes
    (monde/outils/fiches.js), chargées à la demande. Lecture : pause sur chaque événement retenu de la zone dégagée (hors des nuages). */
 const XTH=[["politique","Politique"],["conflit","Conflits"],["conquete","Conquêtes"],["fondation","Fondations"],["independance","Indépendances"],["economie","Économie"],["autochtone","Peuples autochtones"],["catastrophe","Catastrophes"],["culture","Culture"]];
+/* « Deux mondes » (moteur/js/twoworlds.js, repris sur le globe) : en brun le côté « a » de la carte (ENT.aut : nations autochtones,
+   pouvoirs africains, peuples d'Océanie), en bleu empires, colonies et puissances extérieures ; compteur : part de la surface du cœur de la carte regardée */
+const XTW={}; let XTWON=false, XTWK=""; window.explorerTW=(c,t)=>{ if(t) XTW[c]={aut:new Set(t.aut),cfg:t.cfg}; };
+const twAut=R=>{ const t=XTW[R.x.c]; return !!t&&!R.x.by&&(t.aut.has(R.x.id)||(!!t.cfg.M&&String(R.x.id).startsWith("M:"))); };
+const twCol=R=>!XTW[R.x.c]?[110,114,122]:twAut(R)?[185,138,90]:[111,134,152];
+function twCompteur(ll){ const coeur=(XL.raw||[]).filter(R=>R.x.cz), sous=coeur.filter(R=>XTW[R.x.c]); let c=null;   // carte du lieu regardé ; en mer, la plus proche à moins de 2 500 km
+ for(const R of coeur) if(d3.geoContains(R.f,ll)){ c=R.x.c; break; } if(!c){ let d=.4; for(const R of sous){ const q=d3.geoDistance(anchor(R),ll); if(q<d){ d=q; c=R.x.c; } } }
+ if(!c||!XTW[c]) return null; let a=0,t=0; for(const R of sous) if(R.x.c===c){ t+=R.area; if(twAut(R)) a+=R.area; } return t?[c,Math.round(a/t*100)]:null; }
 let XMODE=mem.get("monde.mode")==="complet"?"complet":"essentiel", XOFF=new Set(mem.get("monde.themes")||[]), XLANG=null, XLANGON=false, XLY=null, XLA=[]; const XF={}, XVU=new Set();
 const evVu=E=>(XMODE==="complet"||E.maj)&&!XOFF.has(E.th);
 function pauseEv(y0,y1){ if(!XEV||!VIEW||TOUR) return null; for(const E of XEV){ if(E.y<y0) continue; if(E.y>y1) break; if(XVU.has(E)||!evVu(E)||d3.geoDistance(E.ll,VIEW.ll)>VIEW.fog) continue; XVU.add(E); return E; } return null; }
@@ -952,13 +963,13 @@ function actLibre(y){ if(y===XL.y) return XL.o; const o=[], K={};   // contours 
   for(const [ob,f,r,i] of L){
    const b=r[2]&&(pr[r[2]]||alias(d,(d.nom[r[2]]||r[2]).replace(/\s*\(.*\)$/,""),y)), key=c+"|"+ob+"|"+i+"|"+r[0]+"|"+(b||""); let R=XR.get(key);   // i : rang du morceau (un tracé découpé en a plusieurs)   // puissance sans territoire ici : nom court, nom commun
    if(!R){ const n2=nm(r);   // territoire dominé : hachures à la couleur de la puissance, comme sur les cartes
-    R={f,e:b?xent(n2+"|"+b,d.cl[b]||d.col[r[2]],n2):xent(n2,d.cl[n2]||d.col[r[1]]),area:d3.geoArea(f)*40590,x:{c,by:b,id:r[1]},k:key}; XR.set(key,R); } o.push(R); } }
+    R={f,e:b?xent(n2+"|"+b,d.cl[b]||d.col[r[2]],n2):xent(n2,d.cl[n2]||d.col[r[1]]),area:d3.geoArea(f)*40590,x:{c,by:b,id:r[1],cz:ob===k},k:key}; XR.set(key,R); } o.push(R); } }
  // zones sur le globe : les morceaux d'un même État, d'une carte à l'autre, n'en font qu'un (un remplissage, un contour, un nom)
  const by=new Map(); for(const R of o){ const L=by.get(R.e); if(L) L.push(R); else by.set(R.e,[R]); }
  const out=[]; for(const [e,L] of by){ if(L.length===1){ out.push([L[0],1]); continue; } const key=L.map(R=>R.k).join("~"); let M=XM.get(key);
   if(!M){ const big=L.reduce((a,R)=>R.area>a.area?R:a); M={f:{type:"Feature",properties:{},geometry:{type:"MultiPolygon",coordinates:L.flatMap(R=>R.f.geometry.type==="Polygon"?[R.f.geometry.coordinates]:R.f.geometry.coordinates)}},e,area:L.reduce((a,R)=>a+R.area,0),x:big.x,ids:[...new Set(L.map(R=>R.x.id))],anc:anchor(big),multi:1}; XM.set(key,M); }
   out.push([M,1]); }
- XL={y,o:out}; return out; }
+ XL={y,o:out,raw:o}; return out; }
 const datesEv=E=>E.fin>E.y?fmtYear(E.y,1)+" – "+fmtYear(E.fin,1):fmtYear(E.y,1);
 /* distance de c0 à la boîte englobante d'un tracé (calculée une fois) : un grand État dont le centre est loin reste net là où il entre
    dans la zone dégagée (la Russie vue de l'Alaska) ; les nuages font le voile */
@@ -1015,6 +1026,7 @@ function setXMode(m){ XMODE=m; mem.set("monde.mode",m==="complet"?"complet":null
 modeBtn.onclick=()=>setXMode(XMODE==="complet"?"essentiel":"complet"); setXMode(XMODE);
 { const T=$("#xThemes"); if(T) for(const [k,n] of XTH){ const l=el("label"), i=el("input"); i.type="checkbox"; i.checked=!XOFF.has(k); i.onchange=()=>{ if(i.checked) XOFF.delete(k); else XOFF.add(k); mem.set("monde.themes",XOFF.size?[...XOFF]:null); dirty=true; }; l.append(i," "+n); T.appendChild(l); }
  for(const r of document.querySelectorAll('input[name="xmode"]')) r.onchange=()=>setXMode(r.value);
+ const tw=$("#xTW"); if(tw) tw.onchange=()=>{ XTWON=tw.checked; XTWK=""; $("#twc").hidden=true; dirty=true; };
  const lg=$("#xLang"); if(lg) lg.onchange=()=>{ XLANGON=lg.checked; if(XLANGON&&!XLANG&&!document.querySelector("script[data-langues]")){ const s=document.createElement("script"); s.dataset.langues=1; s.src=ATLAS_FICHES.lang; document.head.append(s); } dirty=true; }; }
 let XVIS=null, TOUR=null; const visBtn=el("button","ak-btn ak-btn--ghost"); visBtn.type="button"; visBtn.hidden=true; visBtn.onclick=()=>panneau(); $("#speed").before(visBtn);
 window.explorerVisites=L=>{ XVIS=L; XIDX=null; if(TOUR&&!TOUR.v) visite(TOUR.id,TOUR.i); };

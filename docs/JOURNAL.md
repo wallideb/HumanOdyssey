@@ -657,3 +657,18 @@ Audit par clics réels (`AUDIT_BASE=https://wallideb.github.io/HumanOdyssey/dev/
   Textes corrigés après lecture des planches : écran de question « centré sur … », menu « Continents · sur le globe », intitulé et
   chapeau de l'accueil décrivant le globe ; scénario d'audit « vers-carte » aligné sur l'arrivée au globe. Cartes 12/12, accueil 77,
   film 70/70, site main et dev « TOUT PASSE ».
+
+## 7 décembre 2026 — Exploration libre : zones sur le globe, brouillard
+- Retour de l'utilisateur sur `dev` : résumés avant l'an 1000 « très bien », exploration libre fluide même sur téléphone, mais
+  manquent événements, légendes, calques et images (dans les résumés aussi) ; Russie et Kazakhstan coupés en deux à l'Oural.
+  Consigne : « nous ne sommes plus sur les cartes, retravailler directement avec les zones sur le globe » ; le brouillard filtre
+  visuellement ce qui apparaît, événements et images compris.
+- Cause de la coupure : partage du globe par « cœur » de carte au méridien 60° E ; la carte Europe s'arrête vers 59-62° E au nord de
+  50° N et vers 49° E plus au sud, d'où des vides (ouest du khanat kazakh) et des coutures (Russie dessinée par deux cartes).
+- `monde/outils/coeurs.mjs` : hors de son cœur, un tracé est gardé là où la carte du lieu ne trace aucun État pendant la même période
+  (objets `instantané@carte@instantané`) ; limite Europe-Asie à l'Oural puis à la Volga, en deçà du bord de la carte Europe.
+- `monde/src.html` : les morceaux d'un même État n'en font qu'un (`actLibre` : un remplissage, le seul bord extérieur, un nom) ;
+  clé des morceaux corrigée (un tracé découpé en plusieurs morceaux n'en dessinait qu'un) ; brouillard dans l'exploration libre
+  (`porteeRad`, États, noms, points d'événements), même voile que les résumés ; survol sans mention de carte.
+- Vérifié par captures (Oural 1300, 1500, 1750, 1900 ; Méditerranée 1600 ; Panama 1800) ; site `dev` TOUT PASSE.
+

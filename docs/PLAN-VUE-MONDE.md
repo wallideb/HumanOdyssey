@@ -224,6 +224,9 @@ Pour chacun de ces recouvrements :
   le parcours complet (décision de l'utilisateur : les garder). Fonctions à reprendre :
   - fiches, calque des langues, « Deux mondes », visites, recherche, centre d'exploration ;
   - modes Essentiel et Complet, pauses, signalement, drapeaux.
+  - (ajout du 7 décembre 2026, demande de l'utilisateur) événements avec leurs cartons et leurs **images** (exploration libre et
+    résumés avant l'an 1000), légendes, calque des langues, filtre des événements par thèmes ; le brouillard filtre visuellement
+    tout ce qui s'affiche, événements et images compris.
 - **Téléphone** : la mémoire est la limite la plus probable. D'où un budget explicite (proposition : ≤ 250 Mo pour la page) et un
   brouillard plus serré sur téléphone.
 

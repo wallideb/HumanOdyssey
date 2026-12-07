@@ -20,6 +20,15 @@
 - Moteur unique des films fait (`monde/src.html`, couches de données) ; les six résumés « avant l'an 1000 » sont dans une seule page
   (`monde/index.html#continent=<carte>`) : à voir par l'utilisateur ; `main` n'est pas touché (`publication.json`).
   Changer de continent recharge encore la page (une couche par continent, chargée à la demande).
+- **Exploration libre = parité avec les cartes, sur le globe (demande de l'utilisateur, 7 décembre 2026)** : il manque encore les
+  événements tels que les cartes les montraient (cartons, **images**, modes Essentiel / Complet et pauses), les légendes, les calques
+  (langues, filtre des événements par thèmes, « Deux mondes »), les fiches complètes, la recherche ; les images manquent aussi dans les
+  résumés avant l'an 1000. Tout se fait sur le globe (« nous ne sommes plus sur les cartes ») ; le **brouillard** filtre visuellement
+  tout ce qui s'affiche, événements et images compris (déjà fait pour les États, les noms et les points d'événements).
+- Zones sur le globe (7 décembre 2026) : un État n'est plus coupé à la limite de deux cartes (morceaux réunis : un remplissage, un
+  contour, un nom) ; hors de son cœur, le tracé d'une carte comble le vide de la carte du lieu ; limite Europe-Asie à l'Oural et à la
+  Volga au lieu du méridien 60° E. Restent des désaccords entre cartes (ex. 1500 : grand-duché de Moscou contre peuples de Sibérie),
+  départagés sur la ligne de l'Oural ; deux cartes peuvent combler le même vide (à départager si cela se voit).
 - Exploration libre (`#continent=<carte>&libre[&annee=AAAA]`, bouton de l'écran de fin) : globe et frise des années 1000 → 2026,
   États des six cartes (couleurs communes, territoires dominés hachurés), événements, fiches renvoyant à la carte. À faire :
   parité avec les cartes (fiches complètes, drapeaux, modes Essentiel/Complet, recherche) ; noms encore différents d'une carte

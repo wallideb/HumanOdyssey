@@ -284,6 +284,7 @@ button.ak-link{font:inherit;color:inherit;text-align:left;cursor:pointer;border:
 <script>
 /* Textures fines de la Terre : fichiers voisins de la page (chemins relatifs). Mettre null pour rester sur la texture 2048 intégrée. */
 const FILM_TEXTURES={4096:"terre_4096.jpg",8192:"terre_8192.jpg"};
+const FILM_DETAIL="terre_detail/";   // tuiles de détail (refonte/globe/detail), fichiers voisins de la page
 /* Images des tournants (film_images.json, SPEC §5) : clé = titre exact du tournant. Vide : aucun bloc image. */
 /*POPULATION*/
 /* une exploration = une couche de données : le moteur démarre quand elle est là (intégrée : film antique ; fichier à part : vue monde) */
@@ -563,7 +564,7 @@ const CONT={europe:{ll:[15,50],z:1.55},afrique:{ll:[20,3],z:1.1},asie:{ll:[90,35
 /* ---------- rendu ---------- */
 const stage=$("#stage"), cv=$("#cv"), ctx=cv.getContext("2d"); stage.classList.toggle("tel",TEL);
 /* « ?gl=force » dans l'adresse : garde WebGL même émulé (tests sans carte graphique) */
-const terre=createTerre($("#terre"),{adaptive:!/[?&]gl=force/.test(location.search),textures:[4096,8192].filter(s=>FILM_TEXTURES&&FILM_TEXTURES[s]).map(s=>({size:s,url:FILM_TEXTURES[s]}))});
+const terre=createTerre($("#terre"),{adaptive:!/[?&]gl=force/.test(location.search),textures:[4096,8192].filter(s=>FILM_TEXTURES&&FILM_TEXTURES[s]).map(s=>({size:s,url:FILM_TEXTURES[s]})),detail:FILM_DETAIL});
 let W=0,H=0,dpr=1,R0=1,narrow=false,clockBox=[0,0,0,0],popBox=[0,0,0,0];
 const ortho=d3.geoOrthographic().clipAngle(90).precision(0), flat=d3.geoEquirectangular().precision(0); // pas de rééchantillonnage : les tracés sont déjà denses (gain ≈ un tiers du temps de projection)
 const pathO=d3.geoPath(ortho,ctx), pathF=d3.geoPath(flat,ctx), GRAT=d3.geoGraticule10();

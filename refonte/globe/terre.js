@@ -61,6 +61,9 @@
     "uniform sampler2D uTex;",
     "uniform sampler2D uTex2;",
     "uniform float uMix;",       // fondu vers une texture plus fine
+    "uniform sampler2D uDet;",   // tuiles de détail (option detail) : fenêtre de n × n tuiles, alpha 0 là où rien n'est chargé
+    "uniform vec4 uDetB;",       // fenêtre en coordonnées de texture : u0, v0, largeur, hauteur
+    "uniform float uDetOn;",
     "uniform vec3 uLight;",
     "uniform vec4 uFx;",         // ombrage, atmosphère, étoiles, nébulosité
     "uniform vec3 uSpace;",
@@ -117,7 +120,10 @@
     " return TEX2D(t,uv).rgb;",
     "#endif",
     "}",
-    "vec3 terre(vec2 uv){vec3 c=texel(uTex,uv);if(uMix>0.)c=mix(c,texel(uTex2,uv),uMix);return c;}",
+    "vec3 terre(vec2 uv){vec3 c=texel(uTex,uv);if(uMix>0.)c=mix(c,texel(uTex2,uv),uMix);",
+    " if(uDetOn>0.){vec2 w=vec2(fract(uv.x-uDetB.x),uv.y-uDetB.y)/uDetB.zw;",   // lu hors de tout test : dérivées valides
+    "  vec4 d=TEX2D(uDet,w);vec2 e=smoothstep(0.,.04,w)*smoothstep(0.,.04,1.-w);c=mix(c,d.rgb,d.a*e.x*e.y);}",
+    " return c;}",
 
     "void main(){",
     " vec2 px=vec2(gl_FragCoord.x*uPx.x,(uRes.y-gl_FragCoord.y)*uPx.y);",
@@ -179,6 +185,7 @@
     anisotropy: 8,
     autoResize: true,
     forceCanvas2D: false,
+    detail: null,             // dossier des tuiles de détail <i>_<j>.jpg (refonte/globe/outils/tuiles.py), ex. "terre_detail/" ; null : aucune
     onTexture: null,          // (taille) quand une texture devient active
     onFallback: null          // (raison) quand le rendu passe en canvas 2D
   };
@@ -190,7 +197,7 @@
     var L = o.light, ln = Math.hypot(L[0], L[1], L[2]) || 1; L = [L[0] / ln, L[1] / ln, L[2] / ln];
 
     var view = { W: 0, H: 0, dpr: 1, scale: o.scale, cx: 0, cy: 0, R: 1, lon: 0, lat: 0, z: 1, flat: 0, mode: 0 };
-    var stats = { renderer: "", gpu: "", webgl: 0, texture: 0, maxTexture: 0, anisotropy: 0, scale: o.scale, benchMs: null, frames: 0, fallback: null };
+    var stats = { renderer: "", gpu: "", webgl: 0, texture: 0, detail: 0, maxTexture: 0, anisotropy: 0, scale: o.scale, benchMs: null, frames: 0, fallback: null };
     var mort = false, lastCam = null, raf = 0, lastRenderT = -1e9;
     var starLon = 0, starLat = 0, prevLon = null, prevLat = null;
     var gl = null, prog = null, U = {}, buf = null, glv = 0, extAniso = null, perdu = false, lent = false, logiciel = false;
@@ -198,6 +205,7 @@
     var baseImg = null;                                     // image de base (pour le repli 2D et après une restauration de contexte)
     var c2d = null;                                         // rendu de repli
     var ro = null, chargeId = 0;
+    var det = null, dcache = new Map(), DT = 1024, DPAS = 15;   // détail : texture de la fenêtre, images des tuiles (les plus récentes)
 
     /* ---------- dimensions ---------- */
     function resize() {
@@ -282,12 +290,12 @@
         if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) throw new Error("terre.js : liaison — " + gl.getProgramInfoLog(prog));
         gl.deleteShader(vs); gl.deleteShader(fs);
         gl.useProgram(prog);
-        ["uRes", "uPx", "uC", "uR", "uRot", "uTex", "uTex2", "uMix", "uLight", "uFx", "uSpace", "uStar"].forEach(function (n) { U[n] = gl.getUniformLocation(prog, n); });
+        ["uRes", "uPx", "uC", "uR", "uRot", "uTex", "uTex2", "uMix", "uDet", "uDetB", "uDetOn", "uLight", "uFx", "uSpace", "uStar"].forEach(function (n) { U[n] = gl.getUniformLocation(prog, n); });
         buf = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, buf);
         gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
         gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
         gl.disable(gl.DEPTH_TEST); gl.disable(gl.BLEND);
-        gl.uniform1i(U.uTex, 0); gl.uniform1i(U.uTex2, 1);
+        gl.uniform1i(U.uTex, 0); gl.uniform1i(U.uTex2, 1); gl.uniform1i(U.uDet, 3);
         extAniso = gl.getExtension("EXT_texture_filter_anisotropic") || gl.getExtension("WEBKIT_EXT_texture_filter_anisotropic");
         stats.webgl = glv; stats.renderer = "webgl" + glv;
         stats.maxTexture = gl.getParameter(gl.MAX_TEXTURE_SIZE);
@@ -353,6 +361,10 @@
       gl.useProgram(prog);
       gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, texA.tex);
       gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, (texB || texA).tex);
+      var dOn = detail();
+      gl.activeTexture(gl.TEXTURE3); gl.bindTexture(gl.TEXTURE_2D, dOn ? det.tex : texA.tex);
+      gl.uniform1f(U.uDetOn, dOn ? 1 : 0);
+      if (dOn) gl.uniform4f(U.uDetB, det.i0 / 24, det.j0 / 12, det.n / 24, det.n / 12);
       gl.uniform2f(U.uRes, canvas.width, canvas.height);
       gl.uniform2f(U.uPx, view.W / canvas.width, view.H / canvas.height);
       gl.uniform2f(U.uC, view.cx, view.cy);
@@ -365,6 +377,62 @@
       gl.uniform2f(U.uStar, starLon * o.parallax, -starLat * o.parallax);
       gl.drawArrays(gl.TRIANGLES, 0, 3);
     }
+
+    /* ---------- détail : tuiles de 15° (1024 px, 68 px par degré) autour du centre de l'écran ----------
+       utilisées seulement quand l'écran demande plus de pixels par degré que la texture de base ; mêmes couleurs que celle-ci */
+    function detail() {   // → true si la fenêtre de détail est à mélanger
+      if (!o.detail || view.R * RAD * view.dpr * clamp(view.scale, 0.3, 1) <= stats.texture / 360 * 1.15) return false;
+      if (!det) {
+        var n = Math.max(view.W, view.H) >= o.large && !(root.navigator && navigator.deviceMemory < 4) ? 4 : glv === 2 ? 3 : 2;
+        while (n > 1 && n * DT > stats.maxTexture) n--;
+        if (glv === 1 && n === 3) n = 2;   // WebGL 1 : côtés en puissances de deux (mipmaps)
+        det = { tex: gl.createTexture(), n: n, i0: -1, j0: -1 };
+        gl.activeTexture(gl.TEXTURE3); gl.bindTexture(gl.TEXTURE_2D, det.tex);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR);
+        if (extAniso && stats.anisotropy > 1) gl.texParameterf(gl.TEXTURE_2D, extAniso.TEXTURE_MAX_ANISOTROPY_EXT, stats.anisotropy);
+      }
+      var c = invert(view.W / 2, view.H / 2) || [view.lon, view.lat], n = det.n, h = n / 2, marge = n > 2 ? h - 0.5 : 0.75;
+      var ci = (c[0] + 180) / DPAS, cj = (90 - c[1]) / DPAS, j0 = clamp(Math.round(cj - h), 0, 12 - n);
+      var di = ((ci - det.i0 - h) % 24 + 36) % 24 - 12;   // écart au centre de la fenêtre, en tuiles (le tour du monde compris)
+      if (det.i0 < 0 || Math.abs(di) > marge || (Math.abs(cj - det.j0 - h) > marge && j0 !== det.j0)) {   // fenêtre déplacée
+        det.i0 = ((Math.round(ci - h) % 24) + 24) % 24; det.j0 = j0; stats.detail = 0;
+        gl.activeTexture(gl.TEXTURE3); gl.bindTexture(gl.TEXTURE_2D, det.tex);
+        gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, n * DT, n * DT, 0, gl.RGBA, gl.UNSIGNED_BYTE, null);   // vide : alpha 0
+        for (var a = 0; a < n; a++) for (var b = 0; b < n; b++) tuile((det.i0 + a) % 24, det.j0 + b, true);
+        mipmaps();
+      }
+      gl.activeTexture(gl.TEXTURE0);
+      return !!det && stats.detail > 0;
+    }
+    function tuile(i, j, lot) {   // pose la tuile si elle est en mémoire, sinon la demande
+      var k = i + "_" + j, im = dcache.get(k);
+      if (im === undefined) {
+        dcache.set(k, null);   // demandée
+        charger(o.detail + k + ".jpg", function (img) {
+          if (mort) { if (img && img.close) img.close(); return; }
+          if (!img) return dcache.delete(k);
+          dcache.set(k, img);
+          for (var it = dcache.keys(), x; dcache.size > 40 && !(x = it.next()).done;) { var v = dcache.get(x.value); if (v) { if (v.close) v.close(); dcache.delete(x.value); } }
+          if (det && gl && !perdu && tuile(i, j, false) && lastCam) dessiner();
+        });
+        return false;
+      }
+      if (!im || !det) return false;
+      var a = ((i - det.i0) % 24 + 24) % 24, b = j - det.j0;
+      if (a >= det.n || b < 0 || b >= det.n) return false;
+      dcache.delete(k); dcache.set(k, im);   // la plus récente
+      try {
+        gl.activeTexture(gl.TEXTURE3); gl.bindTexture(gl.TEXTURE_2D, det.tex);
+        gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, false); gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, false);
+        gl.pixelStorei(gl.UNPACK_COLORSPACE_CONVERSION_WEBGL, gl.NONE);
+        gl.texSubImage2D(gl.TEXTURE_2D, 0, a * DT, b * DT, gl.RGBA, gl.UNSIGNED_BYTE, im);
+        if (!lot) mipmaps();
+        gl.activeTexture(gl.TEXTURE0);
+        stats.detail++; return true;
+      } catch (e) { o.detail = null; gl.activeTexture(gl.TEXTURE0); return false; }   // image d'une autre origine (page en file://)
+    }
+    function mipmaps() { gl.activeTexture(gl.TEXTURE3); gl.generateMipmap(gl.TEXTURE_2D); gl.activeTexture(gl.TEXTURE0); }
 
     // coût d'une image à pleine résolution (ms), estimé une fois sur un neuvième de l'écran ;
     // réduit la résolution interne si le budget est dépassé, et passe en canvas 2D si WebGL est émulé par le processeur
@@ -549,7 +617,7 @@
     function finRepli() { if (c2d && c2d.canvas !== canvas) { c2d.canvas.remove(); c2d = null; } }
 
     function surPerte(e) {
-      e.preventDefault(); perdu = true; texA = texB = null; chargeId++;
+      e.preventDefault(); perdu = true; texA = texB = null; det = null; stats.detail = 0; chargeId++;
       repli("contexte WebGL perdu"); if (lastCam) dessiner();
     }
     function surRetour() {
@@ -574,11 +642,12 @@
       canvas.removeEventListener("webglcontextrestored", surRetour, false);
       if (c2d && c2d.canvas !== canvas) c2d.canvas.remove();
       if (gl && !perdu) {
-        if (texA) gl.deleteTexture(texA.tex); if (texB) gl.deleteTexture(texB.tex);
+        if (texA) gl.deleteTexture(texA.tex); if (texB) gl.deleteTexture(texB.tex); if (det) gl.deleteTexture(det.tex);
         if (buf) gl.deleteBuffer(buf); if (prog) gl.deleteProgram(prog);
         var lc = gl.getExtension("WEBGL_lose_context"); if (lc) lc.loseContext();
       }
-      gl = null; c2d = null; texA = texB = null; baseImg = null;
+      dcache.forEach(function (v) { if (v && v.close) v.close(); }); dcache.clear();
+      gl = null; c2d = null; texA = texB = null; det = null; baseImg = null;
     }
     var api = { render: render, resize: resize, setTexture: setTexture, destroy: destroy, project: project, invert: invert, d3: d3, view: view, stats: stats, options: o, canvas: canvas };
 

@@ -81,5 +81,7 @@ open(ICI + '/build/monde-test.html', 'w', encoding='utf-8').write('<!doctype htm
 for n, src in (('terre_4096.jpg', R + 'globe/terre_4096.jpg'), ('terre_8192.jpg', R + 'globe/terre_8192.jpg'), ('peuplement-musique.mp3', RAC + '/antiquite/musique/Peuplement-musique-4min.mp3')):
     for d in (ICI, ICI + '/build'):
         if os.path.exists(src) and not os.path.exists(os.path.join(d, n)): shutil.copyfile(src, os.path.join(d, n))
+for d in (ICI, ICI + '/build'):   # tuiles de détail du globe (option detail de terre.js)
+    if not os.path.isdir(d + '/terre_detail'): shutil.copytree(R + 'globe/detail', d + '/terre_detail')
 shutil.rmtree(ICI + '/build/couches', ignore_errors=True); shutil.copytree(ICI + '/couches', ICI + '/build/couches')
 print('monde', len(s) // 1024, 'Ko ; couches :', ', '.join(poids))

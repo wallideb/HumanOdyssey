@@ -19,7 +19,8 @@ PAGES = {  # clé : (source, chemin final, URL d'artefact)
  'monde':    ('monde/monde.html',                          'monde/index.html',              None),   # vue monde : six continents avant l'an 1000 (pas d'artefact : lien « @site/ »)
 }
 ASSETS = {'terre_4096.jpg': 'refonte/globe/terre_4096.jpg', 'terre_8192.jpg': 'refonte/globe/terre_8192.jpg',
-          'peuplement-musique.mp3': 'antiquite/musique/Peuplement-musique-4min.mp3'}
+          'peuplement-musique.mp3': 'antiquite/musique/Peuplement-musique-4min.mp3',
+          'terre_detail/': 'refonte/globe/detail'}   # dossier : tuiles de détail du globe (films, vue monde)
 S = R + '/site'
 NM = R + '/node_modules'
 # Polices et bibliothèques copiées dans le site (décision du 1er décembre 2026 : aucune requête vers Google Fonts ni jsDelivr).
@@ -43,7 +44,7 @@ PUBLIEES = _PUB[CIBLE]
 def publiee(k): return PUBLIEES is None or k in PUBLIEES
 shutil.rmtree(S, ignore_errors=True)
 os.makedirs(S + '/assets'); bilan = []
-for a, src in ASSETS.items(): shutil.copy(R + '/' + src, S + '/assets/' + a)
+for a, src in ASSETS.items(): (shutil.copytree if a.endswith('/') else shutil.copy)(R + '/' + src, S + '/assets/' + a)
 import hashlib
 # Code et texture communs à plusieurs pages : intégrés par les constructions, sortis ici en fichiers partagés (cache du navigateur
 # d'une page à l'autre). ?v= : empreinte du contenu, pour qu'une page ne reçoive jamais une ancienne version en cache.

@@ -15,6 +15,8 @@ __pycache__/
 /antiquite/Le-monde-antique.html
 /antiquite/build/test.html
 /antiquite/terre_*.jpg
+/antiquite/terre_detail/
+/monde/terre_detail/
 /accueil/terre_*.jpg
 /accueil/peuplement-musique.mp3
 /antiquite/build/terre_*.jpg
@@ -52,3 +54,4 @@ monde/build/
 /monde/donnees/*/etats.json
 # tracés mondiaux historical-basemaps téléchargés par monde/outils/coeurs.mjs
 /monde/.cache/
+/antiquite/build/terre_detail/

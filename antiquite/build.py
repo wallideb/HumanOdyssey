@@ -39,3 +39,5 @@ for _a, _n in ((R + 'globe/terre_4096.jpg', 'terre_4096.jpg'), (R + 'globe/terre
     for _d in ('.', 'build'):
         _b = os.path.join(_d, _n)
         if os.path.exists(_a) and (not os.path.exists(_b) or not filecmp.cmp(_a, _b, shallow=False)): shutil.copyfile(_a, _b)
+for _d in ('.', 'build'):   # tuiles de détail du globe (option detail de terre.js)
+    if not os.path.isdir(os.path.join(_d, 'terre_detail')): shutil.copytree(R + 'globe/detail', os.path.join(_d, 'terre_detail'))

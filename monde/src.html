@@ -65,7 +65,7 @@ html,body{margin:0;height:100%;background:#05070d;overflow:hidden;overscroll-beh
 .f-fiche-actions{display:flex;flex-direction:column;gap:8px;margin-top:16px}
 .f-fiche-actions .ak-btn{justify-content:flex-start;white-space:normal;text-align:left;padding:8px 14px}
 #fiche{user-select:text;-webkit-user-select:text}
-@media (min-width:721px){#fiche.f-court{bottom:auto}}
+@media (min-width:721px){#fiche{bottom:auto;max-height:calc(100% - var(--ak-side-top) - var(--ak-side-bottom))}}   /* la fiche suit son contenu : pas de vide sous les boutons */
 @media (max-width:720px){.film.f-tour #modeBtn{display:none}}
 .film.tel[data-mode="libre"] .f-turn{top:auto;bottom:calc(var(--fh,90px) + 30px)}   /* exploration sur téléphone : le carton en bas, le lieu de l'événement (centre du globe) reste visible */   /* téléphone : en visite, la frise garde la place du bouton d'étape (le niveau de détail reste dans les réglages) */   /* visite sous-titrée : le panneau ne garde que le titre et la navigation, le texte est en sous-titre */
 .film[data-mode="libre"]:has(#fiche.is-open):not(.f-fo) .f-low{left:calc((100% - 424px)/2);width:min(760px,calc(100% - 472px))}
@@ -196,7 +196,7 @@ button.ak-link{font:inherit;color:inherit;text-align:left;cursor:pointer;border:
 #portee fieldset{border:0;padding:0;margin:8px 0}#portee legend{padding:0;margin-bottom:4px}
 .f-choix{display:flex;flex-direction:column;gap:6px}.f-choix label{display:flex;gap:8px;align-items:flex-start}#xThemes{display:grid;grid-template-columns:1fr 1fr;gap:4px 12px}
 .f-legende{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:6px}.f-legende li{display:flex;gap:10px;align-items:center}
-.f-legend-x{position:absolute;z-index:3;right:max(12px,env(safe-area-inset-right,0px));top:68px;max-width:290px;padding:10px 13px;font-size:12.5px;line-height:1.3;pointer-events:none;transition:opacity .3s}.f-legend-x .f-legende{gap:5px}.f-legend-x .f-lg{width:16px;height:11px}
+.f-legend-x{position:absolute;z-index:3;right:max(12px,env(safe-area-inset-right,0px));top:68px;max-width:290px;padding:10px 13px;font-size:12.5px;line-height:1.3;pointer-events:none;transition:opacity .3s}.f-legend-x .f-legende{gap:5px}.f-legend-x .f-lg{width:16px;height:11px}.f-legend-x .f-lg--ev{width:10px;height:10px;margin:0 3px}
 .film:not([data-mode="libre"]) .f-legend-x{display:none}.film:has(#fiche.is-open) .f-legend-x{opacity:0}@media (max-width:899px){.f-legend-x{display:none}}   /* exploration : la légende des Réglages, aussi à l'écran */
 .f-lg{flex:none;width:22px;height:14px;border-radius:3px;background:rgba(120,160,220,.55);border:1px solid rgba(255,255,255,.7)}
 .f-lg--hach{background:repeating-linear-gradient(45deg,rgba(220,120,90,.8) 0 2px,transparent 2px 5px)}.f-lg--ev{width:12px;height:12px;border-radius:50%;background:#ffd36b;border:2px solid #ffd36b;margin:0 5px}
@@ -207,7 +207,7 @@ button.ak-link{font:inherit;color:inherit;text-align:left;cursor:pointer;border:
 @media (max-width:899px){.f-title .ak-next{grid-template-columns:1fr}#ask{background:linear-gradient(180deg,rgba(5,7,13,.2) 0%,rgba(5,7,13,.1) 18%,rgba(5,7,13,.88) 40%,#05070d 60%)}.f-ask{margin:max(260px,34vh) 0 0;padding:0 18px 20px}}
 </style>
 
-<div class="ak-scene ak-stage film" id="stage" data-mode="title" data-play="0">
+<div class="ak-scene ak-stage film" id="stage" data-mode="charge" data-play="0">
  <canvas id="terre" aria-hidden="true"></canvas>
  <canvas id="cv" role="img" aria-label="<!--T:aria-->"></canvas>
  <div class="f-shade" aria-hidden="true"></div>
@@ -1209,6 +1209,7 @@ entreeLibre();
 if(mode!=="libre"){ const t=fromHash(); if(t===-1) voler(); else if(t!=null) begin(t,false); }
 addEventListener("hashchange",()=>{ if(RESUME){ const c=(/(?:^|&)continent=(\w+)/.exec(location.hash.slice(1))||[])[1]; if(c&&c!==FILM.carte){ if(typeof atlasPhotoPartir==="function") atlasPhotoPartir(location.href); return location.reload(); } if(entreeLibre()) return; } const t=fromHash(); if(t!=null&&t>=0){ pend=t; } });
 if(document.fonts&&document.fonts.ready) document.fonts.ready.then(()=>{ fit(); });
+if(stage.dataset.mode==="charge") stage.dataset.mode=mode;   /* écran-titre montré une fois rempli (sans décalage de mise en page) */
 render(); dirty=false; requestAnimationFrame(frame);
 if(window.ATLAS_PHOTO&&window.atlasPhotoFin){ const f=()=>terre.stats.texture?requestAnimationFrame(()=>requestAnimationFrame(fin)):setTimeout(f,60), fin=()=>{ atlasPhotoFin(); const t=performance.now()+500; if(vol) vol.t0=t; if(LIB&&LIB.fly) LIB.fly.t0=t; }; f(); }   // photo de la page quittée : effacée quand le globe est dessiné ; le vol part de sa vue à la fin du fondu (sinon deux globes)
 window.__film={libre,ENTS,lib:()=>LIB,actLibre,visite,etape,tour:()=>TOUR,XC,PLANS,FILM,voler,TOTAL,ACTSEG,SPARK,LOG,images:FILM_IMAGES,terre,seek,play,pause,begin,toggle,stateAt,timeOfYear,

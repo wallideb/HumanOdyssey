@@ -749,3 +749,20 @@ Audit par clics réels (`AUDIT_BASE=https://wallideb.github.io/HumanOdyssey/dev/
   de visite introuvable, frise du résumé numérotée, légende des entités, bandeau d'acte sans sur-titre en double, « ? » insécable,
   note fausse de l'écran de choix, aide de la recherche vide, cases à cocher dorées, préchargement de la texture en `fetch`, sources
   « Wikipédia (anglais) »). Propositions et questions : `docs/A_FAIRE.md` § 3.
+
+## 7 décembre 2026 (nuit) — Propositions de la revue Impeccable réalisées
+- Décisions de l'utilisateur : accroche de l'accueil « Des premiers outils de pierre au monde actuel » ; fin du film : avertissement
+  en une ligne + lien « En savoir plus » vers l'avertissement complet de l'accueil ; « Ancienne carte (Nom) » en petit au pied du
+  menu des résumés, retiré de l'écran de fin ; réaliser les quatre groupes de propositions avant le passage sur dev.
+- Envie d'explorer : bouton « Visites guidées » sur l'écran-question et l'écran de fin (liste filtrée, continent courant en tête),
+  amorce affichée une fois à l'entrée en exploration libre, noms de continents visibles au repos sur l'accueil, aperçu de la visite
+  survolée dans le menu circulaire (écrans ≥ 1100 px), « N visites guidées » sur les cartes de continent, légende permanente en
+  exploration sur grand écran, premier « Suivre » mis en avant.
+- Téléphone : carton à vignette 84 × 84 limité à 40 % de la hauteur, traits d'événements retirés de la frise (peigne), sous-titres
+  de visite à 14 px, toucher en lecture = pause, icône de visite dans le panneau.
+- Espaces morts et lisibilité : sur-titre limité à la place libre entre menu et outils (`--eraw`), étiquettes qui évitent le
+  sous-titre, réponses de la recherche en colonne, bandeau d'acte sans ère en double, fiche latérale ajustée à son contenu sur grand
+  écran (plus de vide sous les boutons), pastille « Événement » de la légende alignée.
+- Fluidité : l'écran-titre des films n'apparaît qu'une fois rempli (`data-mode="charge"` jusqu'à la fin de l'initialisation) ;
+  décalage de mise en page du film antique sur bureau 0,106 → 0,001. Vérifié sans suite : la texture n'est téléchargée qu'une fois
+  (le second accès vient du cache) ; la tâche longue du démarrage (≈ 0,4 s) est le rendu WebGL logiciel du navigateur de test.

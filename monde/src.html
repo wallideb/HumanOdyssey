@@ -144,7 +144,7 @@ html,body{margin:0;height:100%;background:#05070d;overflow:hidden;overscroll-beh
  .f-turn{left:12px;right:12px;top:calc(124px + clamp(40px,5.2vw,72px));width:auto;max-height:none;transform:translate(0,-8px);display:grid;grid-template-columns:auto 1fr}
  .f-turn.on{transform:none}
  .f-turn .ak-card__img{display:contents}
- .f-turn .ak-card__img img{grid-column:1;grid-row:1;width:104px;height:100%;min-height:104px;aspect-ratio:auto}
+ .f-turn .ak-card__img img{grid-column:1;grid-row:1;width:84px;height:84px;margin:12px 0 0 12px;border-radius:8px;object-fit:cover;align-self:start;aspect-ratio:auto}   /* vignette : l'image ne s'étire plus sur toute la hauteur du carton */
  .f-turn .ak-card__img figcaption{grid-column:1/-1;grid-row:2;padding:5px 12px}
  .f-turn .ak-card__body{grid-column:2;grid-row:1;padding:10px 12px 8px}
  .f-turn:not(:has(img)) .ak-card__body{grid-column:1/-1}
@@ -154,7 +154,7 @@ html,body{margin:0;height:100%;background:#05070d;overflow:hidden;overscroll-beh
  .f-turn-go{top:6px;right:6px;transform:none;width:42px;height:42px}
  .f-turn .ak-card__body{padding-right:12px} .f-turn .ak-card__title,.f-turn .ak-card__date{padding-right:40px}
  /* le carton se pose juste au-dessus des sous-titres (trois lignes réservées), qui restent visibles : retours de l'utilisateur, 4 et 5 décembre */
- .f-turn{top:auto;bottom:calc(var(--fh) + 114px + env(safe-area-inset-bottom,0px));max-height:calc(100% - var(--fh) - 274px);overflow:auto}
+ .f-turn{top:auto;bottom:calc(var(--fh) + 114px + env(safe-area-inset-bottom,0px));max-height:min(calc(100% - var(--fh) - 274px),40dvh);overflow:auto}
  .f-subs p{font-size:15.5px;padding:3px 9px}
  #start{background:linear-gradient(180deg,rgba(5,7,13,.3) 0%,rgba(5,7,13,.12) 20%,rgba(5,7,13,.88) 42%,#05070d 62%)}
  .f-title{padding:0 18px 20px;margin-top:max(300px,38vh)}
@@ -175,6 +175,8 @@ html,body{margin:0;height:100%;background:#05070d;overflow:hidden;overscroll-beh
 @media (prefers-reduced-motion:reduce){.f-banner,.f-turn,.f-suite,.f-low{transition:opacity .2s!important}.f-banner,.f-banner.on{transform:translate(-50%,0)}.f-turn,.f-turn.on{transform:translate(0,-50%)}}
 @media (prefers-reduced-motion:reduce) and (max-width:899px){.f-turn,.f-turn.on{transform:none}}
 /* téléphone : le film ne s'arrête pas aux cartons, la flèche « Continuer » n'a pas lieu d'être */
+.film.tel .f-xticks i{display:none}   /* téléphone : pas de traits d'événements sur la frise (un peigne illisible) ; les losanges des étapes de visite restent */
+.film.tel.f-tour .f-subs p{font-size:14px;line-height:1.38}
 .film.tel .f-turn-go{display:none}.film.tel .f-turn .ak-card__body{padding-right:12px}.film.tel .f-turn .ak-card__title,.film.tel .f-turn .ak-card__date{padding-right:0}
 /* vue monde : choix du continent, question avant le résumé, lieux, flèches */
 .f-title .ak-next{margin:18px 0 6px;grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -632,7 +634,7 @@ function draw(st){
  for(const [R,a] of act){ if(a<.45) continue; if((RESUME||mode==="libre")&&d3.geoDistance(anchor(R),c0)>fog*1.25) continue; if(R.sc!=null&&PINNOMS[R.sc].has(ENTS[R.e].n)) continue; /* le lieu du même nom porte déjà l'étiquette */ const px=R.area*1000*kpx*(ENTS[R.e].hl?2.5:1); if(px<1500) continue; cand.push({R,a,px}); }
  cand.sort((x,y)=>y.px-x.px); const doneE=new Set();
  if(bannerBox) boxes.push(bannerBox); // bandeau de chapitre
- if(subBox) boxes.push(subBox); // sous-titre
+ { const sp=document.getElementById("subP"); if(sp&&!sp.hidden){ const q=sp.getBoundingClientRect(), s0=stage.getBoundingClientRect(); if(q.width) boxes.push([q.left-s0.left-4,q.top-s0.top-4,q.width+8,q.height+8]); } else if(subBox) boxes.push(subBox); } // sous-titre, mesuré à chaque dessin (le panneau de visite le déplace en changeant de hauteur)
  if(st.p&&!st.moving&&!st.bare) for(const L of PINS[st.p.i]){ const q=vis(L.ll); if(q) boxes.push([q[0]-5,q[1]-5,10,10]); } // les points des lieux : aucune étiquette ne les recouvre
  const free=(x,y,w,h)=>{ if(x<4||y<8||x+w>W-4||y+h>H-4) return false; for(const b of boxes) if(x<b[0]+b[2]&&x+w>b[0]&&y<b[1]+b[3]&&y+h>b[1]) return false; return true; };
  { const M0=mentions(st.sub), th=M0?THEMES.filter(([n,re])=>re.test(sansAcc(st.sub))).length:0; if(th){ let ll2=M0.l.length?M0.l[0].ll:null; // symbole de thème : même place que plus bas (premier lieu cité, sinon première entité citée)
@@ -1094,7 +1096,7 @@ function etape(i,auto){ const v=TOUR.v; TOUR.i=i=clamp(i,0,v.steps.length-1); TO
 function quitter(){ TOUR=null; friseVisite(); visBtn.hidden=true; stage.classList.remove("f-tour"); closeFiche(); subP.hidden=true; subBox=null; uSub=null; try{ history.replaceState(null,"","#continent="+FILM.carte+"&libre&annee="+Math.round(LIB.y)); }catch(e){} }
 function panneau(){ if(!TOUR||!TOUR.v) return; const v=TOUR.v, i=TOUR.i, s=v.steps[i], n=v.steps.length; fiche.textContent="";
  const head=el("header","ak-fiche__head"), flag=el("span","ak-fiche__flag"), hd=el("div"), body=el("div","ak-side__body ak-scroll"), acts=el("div","f-fiche-actions");
- flag.style.setProperty("--c","#ffd36b"); hd.append(el("p","ak-fiche__dates","Visite · étape "+(i+1)+" / "+n),el("h2","ak-fiche__name",s[4]),el("p","ak-fiche__dates",s[3]+" · "+fmtYear(s[0],1)));
+ flag.style.setProperty("--c","#ffd36b"); flag.innerHTML=akIcon("visite",22); flag.style.cssText+=";display:grid;place-items:center;color:#1d1705"; hd.append(el("p","ak-fiche__dates","Visite · étape "+(i+1)+" / "+n),el("h2","ak-fiche__name",s[4]),el("p","ak-fiche__dates",s[3]+" · "+fmtYear(s[0],1)));
  const x=el("button","ak-btn ak-btn--icon ak-btn--ghost"); x.type="button"; x.setAttribute("aria-label","Quitter la visite"); x.innerHTML=akIcon("fermer"); x.onclick=quitter; head.append(flag,hd,x);
  if(!i){ body.appendChild(el("p","ak-fiche__dates",v.title)); body.appendChild(el("p","ak-fiche__lead",v.intro)); }
  fiche.classList.toggle("f-court",subsOn); if(subsOn){ subP.textContent=s[5]; subP.hidden=false; uSub=null; requestAnimationFrame(()=>{ stage.style.setProperty("--sous",fiche.offsetHeight+"px"); majSubBox(); if(FB&&FB[2]){ FB[1]=(fiche.offsetTop-10-$("#subs").offsetHeight+70)/2; dirty=true; } });   /* téléphone : le lieu au-dessus du sous-titre */ } else { subP.hidden=true; body.appendChild(el("p","ak-fiche__lead",s[5])); }
@@ -1145,7 +1147,7 @@ cv.addEventListener("pointermove",e=>{ if(!pts.has(e.pointerId)) return; pts.set
  if(!drag) return; const dx=e.clientX-drag.x, dy=e.clientY-drag.y; if(!drag.moved&&Math.hypot(dx,dy)>5){ drag.moved=true; cv.classList.add("drag"); if(playing||intro) pause(); if(!TOUR) closeFiche(); if(LIB) LIB.fly=null; }
  if(drag.moved){ const k=180/Math.PI/VIEW.Rz; off.dl=drag.dl-dx*k; off.dp=drag.dp+dy*k; dirty=true; } });
 function up(e){ if(!pts.has(e.pointerId)) return; pts.delete(e.pointerId); if(pts.size<2) pinch=null; cv.classList.remove("drag");
- if(drag&&!drag.moved&&e.type==="pointerup"&&pts.size===0){ const hit=pick(e); if(hit&&!hit.L) openFiche(hit); else if(TOUR) return; else if(fiche.classList.contains("is-open")) closeFiche(); else if(!(drag.touch&&wasIdle)) toggle(); }
+ if(drag&&!drag.moved&&e.type==="pointerup"&&pts.size===0){ const hit=pick(e); if(drag.touch&&playing){ if(!wasIdle) toggle(); }   /* téléphone en lecture : toucher met en pause (ou montre les commandes), sans ouvrir de fiche */ else if(hit&&!hit.L) openFiche(hit); else if(TOUR) return; else if(fiche.classList.contains("is-open")) closeFiche(); else if(!(drag.touch&&wasIdle)) toggle(); }
  if(pts.size===0) drag=null; else if(drag){ const a=[...pts.values()][0]; drag={x:a[0],y:a[1],moved:true,dl:off.dl,dp:off.dp,touch:true}; } }
 cv.addEventListener("pointerup",up);
 /* survol en pause (demande de l'utilisateur, décembre 2026) : nom, dates et résumé de l'État ou de l'aire culturelle sous le pointeur,

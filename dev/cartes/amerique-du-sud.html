@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex">
-<script>window.ATLAS_SAME_TAB=true</script>
+<script>window.ATLAS_SAME_TAB=true;try{var P=JSON.parse(sessionStorage.getItem("atlas-photo")||"null");sessionStorage.removeItem("atlas-photo");if(P&&Date.now()-P.t<15000&&P.to===location.pathname){window.ATLAS_PHOTO=P;var d=document.documentElement;d.classList.add("ak-noveil","ak-photo");d.style.setProperty("--ak-photo","url("+JSON.stringify(P.src)+")");setTimeout(atlasPhotoFin,4000)}}catch(e){}function atlasPhotoFin(){var d=document.documentElement;if(!d.classList.contains("ak-photo")||d.classList.contains("ak-photo-fin"))return;d.classList.add("ak-photo-fin");setTimeout(function(){d.classList.remove("ak-photo","ak-photo-fin");d.style.removeProperty("--ak-photo")},600)}</script>
 <title>Royaumes et empires d'Amérique du Sud</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 
-<link rel="stylesheet" href="../assets/atlas-kit.css?v=2222d6e3">
+<link rel="stylesheet" href="../assets/atlas-kit.css?v=0a88d171">
 <link rel="stylesheet" href="../assets/polices/polices.css">
 <style>
 
@@ -1415,12 +1415,22 @@ function atlasPrefetch(cle){
  }catch(e){} }
 document.addEventListener("pointerover",e=>{ const a=e.target.closest&&e.target.closest("a[data-atlas]"); if(a) atlasPrefetch(a.getAttribute("data-atlas")); },{passive:true});
 document.addEventListener("touchstart",e=>{ const a=e.target.closest&&e.target.closest("a[data-atlas]"); if(a) atlasPrefetch(a.getAttribute("data-atlas")); },{passive:true});
+/* Passage d'une page à globe à l'autre sans fondu au noir : la page qui part fournit window.atlasPhoto() → {src: image JPEG
+   en URI de données, cam: {ll:[lon,lat], R, cx, cy} en pixels CSS} ; la suivante l'affiche dès son chargement (script de tête
+   posé par tools/build_site.py, classe ak-photo du kit), part de cette caméra, puis efface la photo (atlasPhotoFin). Site seulement. */
+function atlasCliche(L){ const W=innerWidth,H=innerHeight,k=Math.min(1,1280/W),c=document.createElement("canvas"); c.width=Math.round(W*k); c.height=Math.round(H*k);
+ const x=c.getContext("2d"); x.fillStyle="#05070d"; x.fillRect(0,0,c.width,c.height);   // canvas plein écran à leur place (globe WebGL ou son repli 2D, calques ; pas les vignettes)
+ for(const e of new Set(L)){ if(!e||!e.width) continue; const r=e.getBoundingClientRect(); if(r.width>=W*.5&&getComputedStyle(e).visibility!=="hidden") x.drawImage(e,r.left*k,r.top*k,r.width*k,r.height*k); }
+ return c.toDataURL("image/jpeg",.82); }
+function atlasPhotoPartir(u){ try{ const f=window.ATLAS_SAME_TAB&&window.atlasPhoto&&window.atlasPhoto(); if(!f||!f.src) return false;
+  sessionStorage.setItem("atlas-photo",JSON.stringify({src:f.src,cam:f.cam||null,t:Date.now(),to:new URL(u,location.href).pathname})); return true; }catch(e){ return false; } }
 function atlasGo(cle,hash){
  if(!atlasPubliee(cle)){if(typeof akToast==="function")akToast(((ATLAS_PAGES.find(p=>p[0]===cle)||[])[1]||"Cette page")+" : "+ATLAS_AVENIR.toLowerCase()+".");return}
  const u=atlasHref(cle,hash);
  if(!window.ATLAS_SAME_TAB){window.open(u,"_blank","noopener");return}
  let memePage=false;try{memePage=new URL(u,location.href).href.split("#")[0]===location.href.split("#")[0]}catch(e){}
  if(memePage){location.href=u;return}
+ if(atlasPhotoPartir(u)){location.href=u;return}   /* page avec un globe : pas de voile noir, la page suivante part de sa photo */
  /* une page peut mettre en scène le départ (accueil : plongée vers le continent) ; elle appelle partir() à la fin */
  let v=document.querySelector(".ak-veil");
  if(!v){v=document.createElement("div");v.className="ak-veil";document.body.appendChild(v);v.offsetWidth}
@@ -1474,7 +1484,8 @@ function atlasMenu(opt){
   panel.innerHTML='<p class="ak-label">Films</p>'+ATLAS_PAGES.slice(0,2).map(p=>item(p,false)).join("")
    +'<p class="ak-label">'+(atlasPubliee("monde")?'Continents <span>sur le globe':'Cartes <span>'+(ATLAS_PAGES.slice(2).some(p=>atlasPubliee(p[0]))?'de l\'an 1000 à aujourd\'hui':'de l\'an 1000 à aujourd\'hui · '+ATLAS_AVENIR.toLowerCase()))+'</span></p><div class="ak-menu__grid">'+ATLAS_PAGES.slice(2).map(p=>item(p,true)).join("")+'</div>'
    +'<div class="ak-menu__pied"><a data-atlas="credits"'+(page==="credits"?' aria-current="page"':'')+'>Crédits et licences</a><a data-atlas="mentions"'+(page==="mentions"?' aria-current="page"':'')+'>Mentions légales</a>'
-   +'<a href="https://github.com/wallideb/HumanOdyssey" target="_blank" rel="noopener">Code source</a></div>';
+   +'<a href="https://github.com/wallideb/HumanOdyssey" target="_blank" rel="noopener">Code source</a>'
+   +(opt.ancienne&&ATLAS_LINKS[opt.ancienne]?'<a data-atlas="carte:'+opt.ancienne+'" data-atlas-hash="annee=1000">Ancienne carte '+(nom(opt.ancienne)?"("+nom(opt.ancienne)+")":"")+'</a>':"")+'</div>';   // opt.ancienne : clé d'une carte gardée en réserve (vue monde)
   atlasLinks(panel);
  }
  const cibles=()=>[btn].concat([].slice.call(panel.querySelectorAll("a")));
@@ -1501,11 +1512,11 @@ function atlasMenu(opt){
 }
 
 /* ---- Petits comportements partagés ---- */
-/* Message bref en bas de l'écran : akToast("Lien copié") */
-function akToast(texte,duree){
+/* Message bref en bas de l'écran : akToast("Lien copié"[, durée, icône]) */
+function akToast(texte,duree,icone){
  let t=akToast.el;
  if(!t){t=akToast.el=document.createElement("div");t.className="ak-toast";t.setAttribute("role","status");document.body.appendChild(t);t.offsetWidth}
- t.innerHTML=(typeof akIcon==="function"?akIcon("coche",18):"")+"<span></span>";t.lastChild.textContent=texte;
+ t.innerHTML=(typeof akIcon==="function"?akIcon(icone||"coche",18):"")+"<span></span>";t.lastChild.textContent=texte;
  t.classList.add("is-on");clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove("is-on"),duree||2400);return t;
 }
 /* Bascule segmentée : <div class="ak-seg" role="radiogroup"><button role="radio" aria-checked="true" data-value="essentiel">…
@@ -4559,7 +4570,7 @@ const UXTOURS=[
     "t": "Les Chanka assiègent Cuzco",
     "x": "Selon la tradition, Cusi Yupanqui (futur Pachacuti) défend Cuzco contre la confédération chanka, que les Incas battent à Ichupampa ; les Chanka auraient quitté leur territoire vers 1430. La date est débattue : 1424-1425 (del Busto), 1438 (Rowe), vers 1430-1440 (Dammert). Depuis les travaux de Duviols (début des années 1980), le consensus universitaire tient l'épisode pour largement mythique.",
     "src": [
-     "Wikipedia EN, Chanka–Inca War",
+     "Wikipédia (anglais), Chanka–Inca War",
      "https://en.wikipedia.org/wiki/Chanka%E2%80%93Inca_War"
     ],
     "mv": [
@@ -4578,7 +4589,7 @@ const UXTOURS=[
     "t": "Pachacuti soumet les Colla et les Lupaca",
     "x": "Parmi les premières cibles de Pachacuti figurent les chefferies colla et lupaca autour du lac Titicaca : après une bataille à Ayaviri, les Incas capturent le chef colla et occupent Hatunqulla, puis les Lupaca, Pacasa et Azángaro se soumettent. L'étape, sans date précise, est placée dans le règne de Pachacuti (1438-1471, chronologie de Rowe). Rowe situe la limite de l'empire au Desaguadero, Pärssinen jusqu'à Charcas.",
     "src": [
-     "Wikipedia EN, Pachacuti",
+     "Wikipédia (anglais), Pachacuti",
      "https://en.wikipedia.org/wiki/Pachacuti"
     ],
     "mv": [
@@ -4597,7 +4608,7 @@ const UXTOURS=[
     "t": "Conquête du royaume de Chimor",
     "x": "Vers 1470, sous Topa Inca Yupanqui, les Incas vainquent l'empereur chimú Minchançaman, dont le règne est placé entre 1462 et 1470. Le souverain est emmené à Cuzco et l'or et l'argent de Chimor sont redirigés vers le Qurikancha. Chan Chan, capitale de Chimor, comptait dix grandes enceintes murées (ciudadelas).",
     "src": [
-     "Wikipedia EN, Chimor",
+     "Wikipédia (anglais), Chimor",
      "https://en.wikipedia.org/wiki/Chimor"
     ],
     "mv": [
@@ -4619,7 +4630,7 @@ const UXTOURS=[
     "t": "La frontière sud, au Maule",
     "x": "La tradition place la bataille du Maule entre 1471 et 1493, sous Topa Inca ; l'historien Osvaldo Silva propose 1532, la domination inca étant déjà établie au nord du Chili. Environ 20 000 hommes sous Sinchiruca, venus de la vallée du Maipo, y affrontent une coalition picunche-mapuche de 18 000 à 20 000 : après trois jours de combats, c'est un match nul et l'avancée inca s'arrête vers le Maule. Le lieu exact est inconnu (Cachapoal et Biobío sont aussi cités).",
     "src": [
-     "Wikipedia EN, Battle of the Maule",
+     "Wikipédia (anglais), Battle of the Maule",
      "https://en.wikipedia.org/wiki/Battle_of_the_Maule"
     ],
     "mv": [
@@ -4638,7 +4649,7 @@ const UXTOURS=[
     "t": "Tomebamba, capitale du nord",
     "x": "Huayna Cápac (règne 1493-1525) fait de Tomebamba, ville du pays cañari, sa capitale du nord, modelée sur Cuzco (date de fondation non précisée), et y fait édifier un palais royal. La ville est en grande partie détruite pendant la guerre civile entre Huáscar et Atahualpa, peu avant l'arrivée des Espagnols en 1532, qui bâtiront Cuenca sur le site.",
     "src": [
-     "Wikipedia EN, Tomebamba",
+     "Wikipédia (anglais), Tomebamba",
      "https://en.wikipedia.org/wiki/Tomebamba"
     ]
    },
@@ -4650,7 +4661,7 @@ const UXTOURS=[
     "t": "Mort de Huayna Cápac",
     "x": "Huayna Cápac, qui a passé une grande partie de son règne dans le nord et fait de Quito une seconde capitale, meurt en 1527 selon certaines sources (1525 selon d'autres), à Quito ou à Tumipampa selon les récits. Une maladie européenne (variole, rougeole) est évoquée, mais les historiens en débattent ; son héritier Ninan Cuyochi meurt probablement dans la même épidémie. Huáscar et Atahualpa se disputent ensuite l'empire.",
     "src": [
-     "Wikipedia EN, Huayna Capac",
+     "Wikipédia (anglais), Huayna Capac",
      "https://en.wikipedia.org/wiki/Huayna_Capac"
     ]
    },
@@ -4662,7 +4673,7 @@ const UXTOURS=[
     "t": "Cajamarca : Atahualpa capturé",
     "x": "Parti de San Miguel de Piura le 24 septembre 1532 avec environ 200 hommes, Pizarro atteint Cajamarca le 15 novembre. Le 16, il attaque Atahualpa venu avec environ 6 000 partisans désarmés : environ 2 000 Incas sont tués et l'empereur est capturé. Il est exécuté au garrot le 29 août 1533, après avoir fait remplir une pièce d'or.",
     "src": [
-     "Wikipedia EN, Spanish conquest of the Inca Empire",
+     "Wikipédia (anglais), Spanish conquest of the Inca Empire",
      "https://en.wikipedia.org/wiki/Spanish_conquest_of_the_Inca_Empire"
     ],
     "mv": [
@@ -4681,7 +4692,7 @@ const UXTOURS=[
     "t": "Le Qhapaq Ñan, 40 000 km de routes",
     "x": "Le réseau routier inca, le Qhapaq Ñan, couvrait environ 40 000 km (estimations de 23 000 à 60 000 km), avec des tambos, relais d'une journée de marche, et des coureurs chasquis. L'axe principal reliait Cuzco à Quito et au-delà ; la branche sud menait au Chili jusqu'au Maipo. Environ 25 % du réseau reste visible ; l'Unesco l'inscrit en 2014 ; le réseau concerne six pays (Colombie, Équateur, Pérou, Bolivie, Chili, Argentine).",
     "src": [
-     "Wikipedia EN, Inca road system",
+     "Wikipédia (anglais), Inca road system",
      "https://en.wikipedia.org/wiki/Inca_road_system"
     ]
    }
@@ -4700,7 +4711,7 @@ const UXTOURS=[
     "t": "Potosí et le Cerro Rico",
     "x": "Potosí naît en 1545, après la découverte du Cerro Rico, que la tradition attribue à Diego Huallpa, prospecteur autochtone ; le 1er avril 1545 est souvent retenu comme date de fondation, sans acte de fondation connu. Le Cerro Rico aurait fourni environ 60 % de l'argent extrait dans le monde dans la seconde moitié du XVIe siècle (estimation). La ville dépasse 200 000 habitants à son apogée et abrite l'atelier monétaire des « pièces de huit ».",
     "src": [
-     "Wikipedia EN, Potosí",
+     "Wikipédia (anglais), Potosí",
      "https://en.wikipedia.org/wiki/Potos%C3%AD"
     ]
    },
@@ -4712,7 +4723,7 @@ const UXTOURS=[
     "t": "Le mercure de Santa Bárbara",
     "x": "Les gisements de mercure de Huancavelica sont signalés en 1564 ou 1566 par un ouvrier autochtone, Nahuincopa, à son maître Jerónimo Luis de Cabrera. La Couronne prend la mine en 1570, et Toledo fonde la ville le 5 août 1572. Le mercure sert à extraire l'argent des minerais du Pérou et de Potosí ; la mine donne plus de 1,4 million de flasques entre 1571 et 1790.",
     "src": [
-     "Wikipedia EN, Huancavelica",
+     "Wikipédia (anglais), Huancavelica",
      "https://en.wikipedia.org/wiki/Huancavelica"
     ]
    },
@@ -4724,7 +4735,7 @@ const UXTOURS=[
     "t": "Arica, port d'embarquement de l'argent",
     "x": "Fondée en 1541, Arica reçoit en 1570 le titre de « Muy Ilustre y Real Ciudad San Marcos de Arica ». Dès 1545, elle est le principal point d'exportation de l'argent de Potosí. La richesse de la ville attire Drake et Cavendish ; un séisme et un tsunami la frappent en novembre 1604.",
     "src": [
-     "Wikipedia EN, Arica",
+     "Wikipédia (anglais), Arica",
      "https://en.wikipedia.org/wiki/Arica"
     ],
     "mv": [
@@ -4743,7 +4754,7 @@ const UXTOURS=[
     "t": "La mita de Toledo",
     "x": "Le vice-roi Francisco de Toledo, arrivé au Pérou en 1569, élargit la mita, travail tournant hérité des Incas. Les premiers mitayos arrivent à Potosí en 1573 : chaque communauté doit fournir un septième de sa main-d'œuvre masculine, sur une zone d'environ 520 000 km². Sous les Incas, le service minier était rare.",
     "src": [
-     "Wikipedia EN, Mit'a",
+     "Wikipédia (anglais), Mit'a",
      "https://en.wikipedia.org/wiki/Mit%27a"
     ]
    },
@@ -4782,7 +4793,7 @@ const UXTOURS=[
     "t": "Carthagène, port de l'argent de Potosí",
     "x": "Fondée le 1er juin 1533 par Pedro de Heredia, Carthagène sert de port d'expédition de l'argent de Potosí vers l'Espagne ; Drake la rançonne en 1586, ce qui conduit à la commission de Bautista Antonelli pour ses défenses. En 1741, Eslava et Blas de Lezo repoussent la flotte de Vernon pendant la guerre de l'oreille de Jenkins. Au XVIIIe siècle, la Couronne bourbonienne met fin aux convois de la Carrera de Indias.",
     "src": [
-     "Wikipedia EN, Cartagena, Colombia",
+     "Wikipédia (anglais), Cartagena, Colombia",
      "https://en.wikipedia.org/wiki/Cartagena,_Colombia"
     ]
    },
@@ -4794,7 +4805,7 @@ const UXTOURS=[
     "t": "Buenos Aires, l'autre sortie de l'argent",
     "x": "Buenos Aires est devenue un centre majeur de commerce illégal, l'une des raisons de la création du vice-royaume du Río de la Plata, organisé le 1er août 1776 et officialisé le 27 octobre 1777. L'argent de Potosí allait vers ce port par le Camino Real ; en 1777, Cevallos interdit la sortie d'or et d'argent non monnayés vers l'Espagne autrement que par Buenos Aires. Le règlement de libre-échange de 1778 ouvre le port, d'abord aux seuls navires péninsulaires.",
     "src": [
-     "Wikipedia EN, Viceroyalty of the Río de la Plata",
+     "Wikipédia (anglais), Viceroyalty of the Río de la Plata",
      "https://en.wikipedia.org/wiki/Viceroyalty_of_the_R%C3%ADo_de_la_Plata"
     ],
     "mv": [
@@ -4820,7 +4831,7 @@ const UXTOURS=[
     "t": "Les capitaineries héréditaires",
     "x": "Le 24 septembre 1534, Jean III du Portugal commence à concéder des capitaineries héréditaires, à commencer par Pernambouc : quinze capitaineries sont attribuées à douze donataires. La plupart échouent ; seules quatre subsistent après 1549 (São Vicente, Pernambouc, Ilhéus, Porto Seguro). Pernambouc prospère grâce aux plantations de canne à sucre.",
     "src": [
-     "Wikipedia EN, Captaincies of Brazil",
+     "Wikipédia (anglais), Captaincies of Brazil",
      "https://en.wikipedia.org/wiki/Captaincies_of_Brazil"
     ]
    },
@@ -4832,7 +4843,7 @@ const UXTOURS=[
     "t": "Salvador, première capitale",
     "x": "Salvador est fondée le 29 mars 1549 par Tomé de Sousa, premier gouverneur général du Brésil. Capitale jusqu'en 1763, elle devient un grand port de la traite négrière et un centre de l'industrie sucrière.",
     "src": [
-     "Wikipedia EN, Salvador, Bahia",
+     "Wikipédia (anglais), Salvador, Bahia",
      "https://en.wikipedia.org/wiki/Salvador,_Bahia"
     ]
    },
@@ -4844,7 +4855,7 @@ const UXTOURS=[
     "t": "Le Brésil hollandais",
     "x": "La Compagnie néerlandaise des Indes occidentales prend Olinda le 16 février 1630 et Recife le 3 mars, après un premier épisode à Salvador (1624-1625). Jean-Maurice de Nassau gouverne de 1637 à 1644 et fonde Mauritsstad ; les Portugais reprennent Recife en 1654 (26 ou 28 janvier selon les sources), et le traité de La Haye de 1661 cède la colonie. Le Pernambouc était alors la principale région sucrière du Brésil ; la part du Brésil sur le marché londonien passe d'environ 80 % dans les années 1630 à environ 10 % en 1690.",
     "src": [
-     "Wikipedia EN, Dutch Brazil",
+     "Wikipédia (anglais), Dutch Brazil",
      "https://en.wikipedia.org/wiki/Dutch_Brazil"
     ]
    },
@@ -4856,7 +4867,7 @@ const UXTOURS=[
     "t": "La chute du quilombo de Palmares",
     "x": "Palmares est le plus grand regroupement d'esclaves fugitifs du Brésil ; son début est daté de 1605 sans événement fondateur précis, et sa population est discutée (environ 11 000 selon Schwartz, jusqu'à 20 000 ou 30 000 selon d'autres estimations). L'assaut final, entre janvier et début février 1694 après un siège de 42 jours, prend la Cerca do Macaco ; Zumbi, blessé puis trahi, est décapité le 20 novembre 1695.",
     "src": [
-     "Wikipedia EN, Quilombo dos Palmares",
+     "Wikipédia (anglais), Quilombo dos Palmares",
      "https://en.wikipedia.org/wiki/Quilombo_dos_Palmares"
     ]
    },
@@ -4868,7 +4879,7 @@ const UXTOURS=[
     "t": "La ruée vers l'or du Minas Gerais",
     "x": "En 1695, Manuel Borba Gato trouve de l'or sur le Rio das Velhas, ce qui déclenche la ruée ; Vila Rica, future Ouro Preto, est fondée en 1698 (1711 selon d'autres sources) et devient capitale de Minas de 1720 à 1897. Plus de 400 000 Portugais et 500 000 Africains réduits en esclavage se rendent dans la région, et beaucoup quittent les plantations du Nord-Est. Officiellement, 800 tonnes d'or sont envoyées au Portugal au XVIIIe siècle.",
     "src": [
-     "Wikipedia EN, Brazilian gold rush",
+     "Wikipédia (anglais), Brazilian gold rush",
      "https://en.wikipedia.org/wiki/Brazilian_gold_rush"
     ],
     "mv": [
@@ -4887,7 +4898,7 @@ const UXTOURS=[
     "t": "Rio devient capitale",
     "x": "Le 27 janvier 1763, l'administration de l'Amérique portugaise passe de Salvador à Rio de Janeiro. Rio, plus au sud, est un port mieux placé pour exporter l'or et les pierres précieuses de Minas Gerais, ainsi que le sucre.",
     "src": [
-     "Wikipedia EN, Rio de Janeiro",
+     "Wikipédia (anglais), Rio de Janeiro",
      "https://en.wikipedia.org/wiki/Rio_de_Janeiro"
     ],
     "mv": [
@@ -4906,7 +4917,7 @@ const UXTOURS=[
     "t": "La loi Eusébio de Queirós",
     "x": "La loi n° 581 du 4 septembre 1850, signée par Pierre II, vise à mettre fin à la traite vers le Brésil ; elle renforce une loi de 1831 jamais pleinement appliquée. Les importations s'accélèrent avant 1850, après l'Aberdeen Act britannique de 1845. Les navires négriers ont amené 3,6 à 5 millions de personnes entre 1525 et 1851 environ (estimation de la page) ; l'esclavage reste légal jusqu'en 1888.",
     "src": [
-     "Wikipedia EN, Eusébio de Queirós Law",
+     "Wikipédia (anglais), Eusébio de Queirós Law",
      "https://en.wikipedia.org/wiki/Eus%C3%A9bio_de_Queir%C3%B3s_Law"
     ]
    },
@@ -4918,7 +4929,7 @@ const UXTOURS=[
     "t": "La Lei Áurea",
     "x": "Le 13 mai 1888, la princesse Isabel, régente pendant que Pierre II est en Europe, signe la loi n° 3 353, dont l'article premier déclare l'esclavage éteint au Brésil. Le texte ne prévoit ni indemnisation des propriétaires ni aide aux affranchis. Le Brésil est le dernier pays des Amériques à abolir l'esclavage.",
     "src": [
-     "Wikipedia EN, Lei Áurea",
+     "Wikipédia (anglais), Lei Áurea",
      "https://en.wikipedia.org/wiki/Lei_%C3%81urea"
     ]
    }
@@ -4937,7 +4948,7 @@ const UXTOURS=[
     "t": "Le cabildo de Caracas dépose le capitaine général",
     "x": "Le 19 avril 1810, le cabildo de Caracas dépose le capitaine général Vicente Emparán et met en place une junte, qui se réclame encore des droits de Ferdinand VII. Le Congrès proclame l'indépendance le 5 juillet 1811, avec Miranda et Bolívar parmi les figures du mouvement ; la Première République tombe en 1812.",
     "src": [
-     "Wikipedia EN, Venezuelan War of Independence",
+     "Wikipédia (anglais), Venezuelan War of Independence",
      "https://en.wikipedia.org/wiki/Venezuelan_War_of_Independence"
     ]
    },
@@ -4949,7 +4960,7 @@ const UXTOURS=[
     "t": "La Campagne admirable",
     "x": "Bolívar prend Ocaña en janvier 1813 (le 8 ou le 28 selon les sources) puis Cúcuta (28 février), et gagne le Venezuela par San Cristóbal, La Grita, Mérida et Trujillo, où il proclame le décret de guerre à mort (15 juin 1813). Après Los Horcones (22 juillet), le gouvernement royaliste capitule le 4 août et Bolívar entre à Caracas le 6 août 1813, rétablissant la république, qui tombe de nouveau en 1814.",
     "src": [
-     "Wikipedia EN, Admirable Campaign",
+     "Wikipédia (anglais), Admirable Campaign",
      "https://en.wikipedia.org/wiki/Admirable_Campaign"
     ],
     "mv": [
@@ -4968,7 +4979,7 @@ const UXTOURS=[
     "t": "L'armée des Andes franchit la cordillère",
     "x": "L'armée des Andes de San Martín quitte la région de Mendoza (El Plumerillo) à la mi-janvier 1817 (le 17 ou le 19 janvier selon les sources, les colonnes ne partant pas toutes le même jour) ; la traversée dure environ trois semaines à un mois, à près de 3 000 m d'altitude pour les passages. Environ 4 000 combattants partent, avec quelque 1 400 hommes chargés du transport, du ravitaillement et du soin (3 500 soldats selon d'autres estimations). La colonne principale passe par Los Patos, une colonne secondaire par Uspallata. Dans la vallée de Chacabuco, près de Santiago, un corps royaliste d'environ 1 500 hommes les attend ; les royalistes sont battus le 12 février 1817.",
     "src": [
-     "Wikipedia EN, Crossing of the Andes",
+     "Wikipédia (anglais), Crossing of the Andes",
      "https://en.wikipedia.org/wiki/Crossing_of_the_Andes"
     ],
     "mv": [
@@ -4987,7 +4998,7 @@ const UXTOURS=[
     "t": "Boyacá, route de Bogotá ouverte",
     "x": "Après le franchissement du páramo de Pisba début juillet 1819 et la victoire de justesse du Pantano de Vargas (25 juillet), Bolívar occupe Tunja le 4 août. Le 7 août, ses quelque 2 850 hommes battent en deux heures environ 2 670 royalistes près du pont de Boyacá ; plus de 1 600 sont capturés, dont le colonel Barreiro. Le vice-roi Sámano fuit Bogotá le 9 août et Bolívar y entre le 10.",
     "src": [
-     "Wikipedia EN, Battle of Boyacá",
+     "Wikipédia (anglais), Battle of Boyacá",
      "https://en.wikipedia.org/wiki/Battle_of_Boyac%C3%A1"
     ],
     "mv": [
@@ -5006,7 +5017,7 @@ const UXTOURS=[
     "t": "Carabobo",
     "x": "Le 24 juin 1821, les patriotes de Bolívar et de Páez, environ 6 500 hommes (6 500 à 8 000 selon les sources) dont des volontaires britanniques et irlandais (de 340 à 350 jusqu'à 1 100–1 200 selon les estimations), battent à Carabobo les 4 000 à 5 000 royalistes de Miguel de la Torre. Les pertes royalistes atteignent 2 908 hommes. La victoire assure l'indépendance du Venezuela et mène à la Grande Colombie ; Puerto Cabello, dernier bastion royaliste, tombe en novembre 1823.",
     "src": [
-     "Wikipedia EN, Battle of Carabobo",
+     "Wikipédia (anglais), Battle of Carabobo",
      "https://en.wikipedia.org/wiki/Battle_of_Carabobo"
     ]
    },
@@ -5018,7 +5029,7 @@ const UXTOURS=[
     "t": "Pichincha",
     "x": "Sucre ouvre la campagne début janvier 1822 et reprend Cuenca sans coup de feu le 21 février, atteint Latacunga début mai puis Sangolquí à la mi-mai. Le 24 mai, à environ 3 500 m sur les pentes du Pichincha, ses 2 971 hommes battent les 1 894 hommes de Melchor Aymerich ; Sucre entre à Quito le 25 mai et y accepte la reddition de toutes les forces espagnoles, Bolívar y entre le 16 juin.",
     "src": [
-     "Wikipedia EN, Battle of Pichincha",
+     "Wikipédia (anglais), Battle of Pichincha",
      "https://en.wikipedia.org/wiki/Battle_of_Pichincha"
     ],
     "mv": [
@@ -5053,7 +5064,7 @@ const UXTOURS=[
     "t": "L'entrevue de Guayaquil",
     "x": "Les 26 et 27 juillet 1822, San Martín et Bolívar se rencontrent à Guayaquil pour discuter de l'avenir du Pérou. Bolívar est favorable aux républiques, San Martín à des monarchies constitutionnelles, avec un prince européen pour le Pérou ; ils ne s'accordent pas. San Martín remet ensuite ses pouvoirs au Congrès péruvien et rentre en Argentine avant de s'installer en France.",
     "src": [
-     "Wikipedia EN, Guayaquil Conference",
+     "Wikipédia (anglais), Guayaquil Conference",
      "https://en.wikipedia.org/wiki/Guayaquil_Conference"
     ]
    },
@@ -5065,7 +5076,7 @@ const UXTOURS=[
     "t": "Ayacucho",
     "x": "Le 9 décembre 1824, Sucre bat l'armée royaliste du vice-roi José de la Serna, blessé et capturé ; les effectifs sont estimés de 5 780 à 8 500 patriotes contre 6 906 à 9 310 royalistes. Canterac négocie la capitulation. La bataille assure l'indépendance du Pérou, mais les combats continuent dans le Haut-Pérou jusqu'en 1825 et les sièges de Chiloé et du Callao jusqu'en 1826.",
     "src": [
-     "Wikipedia EN, Battle of Ayacucho",
+     "Wikipédia (anglais), Battle of Ayacucho",
      "https://en.wikipedia.org/wiki/Battle_of_Ayacucho"
     ]
    }
@@ -5084,7 +5095,7 @@ const UXTOURS=[
     "t": "Manco Inca assiège Cuzco",
     "x": "Installé comme Sapa Inca par Pizarro en 1533, Manco Inca rompt avec les Espagnols et les assiège à Cuzco pendant une dizaine de mois, de mai 1536 à mars-avril 1537, puis résiste à Ollantaytambo. Il se retire ensuite à Vitcos et à Vilcabamba, centre d'un État néo-inca qui dure jusqu'en 1572.",
     "src": [
-     "Wikipedia EN, Manco Inca Yupanqui",
+     "Wikipédia (anglais), Manco Inca Yupanqui",
      "https://en.wikipedia.org/wiki/Manco_Inca_Yupanqui"
     ]
    },
@@ -5096,7 +5107,7 @@ const UXTOURS=[
     "t": "Le parlement de Quilín",
     "x": "En 1641, le gouverneur marquis de Baides et des chefs mapuche, dont Lientur, Butapichún et Lincopichón, conviennent que les Mapuche restent libres, sans esclavage ni encomienda, et que le Biobío marque la frontière. Ces accords, surtout verbaux, ne sont connus que par des documents espagnols ; Philippe IV les ratifie en 1643.",
     "src": [
-     "Wikipedia ES, Parlamento de Quilín (1641)",
+     "Wikipédia (espagnol), Parlamento de Quilín (1641)",
      "https://es.wikipedia.org/wiki/Parlamento_de_Quil%C3%ADn_(1641)"
     ]
    },
@@ -5108,7 +5119,7 @@ const UXTOURS=[
     "t": "Le palenque de Benkos Biohó",
     "x": "Vers 1599, des fugitifs de l'esclavage menés par Benkos Biohó gagnent la forêt de la région de Carthagène. Par un décret de 1691, la Couronne garantit la liberté des habitants du palenque s'ils n'accueillent plus de fugitifs ; un accord de 1713 leur reconnaît leurs terres. On y parle encore le créole palenquero.",
     "src": [
-     "Wikipedia EN, San Basilio de Palenque",
+     "Wikipédia (anglais), San Basilio de Palenque",
      "https://en.wikipedia.org/wiki/San_Basilio_de_Palenque"
     ]
    },
@@ -5120,7 +5131,7 @@ const UXTOURS=[
     "t": "Juan Santos Atahualpa et les Asháninka",
     "x": "En 1742, Juan Santos Atahualpa soulève les Asháninka et leurs voisins (Yanesha, Shipibo, Piro…) et chasse missionnaires et Espagnols ; les expéditions espagnoles de 1746 et 1750 échouent. La région reste fermée à la colonisation pendant plus d'un siècle.",
     "src": [
-     "Wikipedia EN, Juan Santos Atahualpa",
+     "Wikipédia (anglais), Juan Santos Atahualpa",
      "https://en.wikipedia.org/wiki/Juan_Santos_Atahualpa"
     ]
    },
@@ -5132,7 +5143,7 @@ const UXTOURS=[
     "t": "Le traité des Saramaka",
     "x": "En 1762, un siècle avant l'abolition générale de l'esclavage au Suriname, les Saramaka, marrons descendants de fugitifs, obtiennent des Néerlandais un traité qui reconnaît leur liberté et leurs droits territoriaux. En 2007, la Cour interaméricaine des droits de l'homme leur reconnaît des droits collectifs sur ces terres.",
     "src": [
-     "Wikipedia EN, Saramaka",
+     "Wikipédia (anglais), Saramaka",
      "https://en.wikipedia.org/wiki/Saramaka"
     ]
    },
@@ -5144,7 +5155,7 @@ const UXTOURS=[
     "t": "Túpac Katari et Bartolina Sisa assiègent La Paz",
     "x": "À partir de mars 1781, Túpac Katari et Bartolina Sisa assiègent La Paz avec des dizaines de milliers de combattants aymaras ; après la capture de Katari, Bartolina Sisa poursuit le siège. Tous deux sont exécutés, lui en novembre 1781, elle le 5 septembre 1782, date devenue la Journée internationale des femmes autochtones.",
     "src": [
-     "Wikipedia EN, Bartolina Sisa",
+     "Wikipédia (anglais), Bartolina Sisa",
      "https://en.wikipedia.org/wiki/Bartolina_Sisa"
     ]
    },
@@ -5156,7 +5167,7 @@ const UXTOURS=[
     "t": "La révolution guna",
     "x": "Le 22 février 1925, les Guna de San Blas, menés par Nele Kantule et Simral Colman, se soulèvent contre l'assimilation forcée imposée par le Panama, qui interdit notamment les molas. L'accord du 4 mars 1925 garantit le respect de leurs coutumes ; un accord de 1938 reconnaît Guna Yala comme réserve.",
     "src": [
-     "Wikipedia EN, San Blas Rebellion",
+     "Wikipédia (anglais), San Blas Rebellion",
      "https://en.wikipedia.org/wiki/San_Blas_Rebellion"
     ]
    },
@@ -5168,7 +5179,7 @@ const UXTOURS=[
     "t": "Le soulèvement de la CONAIE",
     "x": "En mai et juin 1990, la Confédération des nationalités indigènes de l'Équateur paralyse le pays pendant une semaine. Sa première revendication est la reconnaissance d'un État plurinational ; les autres portent sur la terre, l'éducation bilingue et la réforme agraire.",
     "src": [
-     "Wikipedia EN, CONAIE",
+     "Wikipédia (anglais), CONAIE",
      "https://en.wikipedia.org/wiki/CONAIE"
     ]
    },
@@ -5180,7 +5191,7 @@ const UXTOURS=[
     "t": "L'État plurinational de Bolivie",
     "x": "Approuvée par environ 61 % des votants en janvier 2009, la nouvelle constitution fait de la Bolivie un « État plurinational » et déclare officielles 36 langues autochtones aux côtés de l'espagnol.",
     "src": [
-     "Wikipedia EN, Constitution of Bolivia",
+     "Wikipédia (anglais), Constitution of Bolivia",
      "https://en.wikipedia.org/wiki/Constitution_of_Bolivia"
     ]
    }

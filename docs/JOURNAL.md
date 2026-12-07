@@ -742,3 +742,10 @@ Audit par clics réels (`AUDIT_BASE=https://wallideb.github.io/HumanOdyssey/dev/
 - Nuages : motifs dessinés à 512 px et lissage de haute qualité.
 - Visites : Lecture enchaîne les étapes (durée selon la longueur du texte), sans pause d'événement ; frise resserrée sur les années
   de la visite, un trait par événement (doré : majeur) et un losange par étape ; case des réglages pour la frise simple.
+- Revue Impeccable (deux évaluations isolées par page : revue de design sur captures, détecteur + mesures) de l'accueil et du moteur
+  des films. Corrigé : accueil (Tab enfermé dans le menu des visites, + − 0 dans le choix des explorations, dates insécables, masque
+  de défilement, nom de l'atlas sur une ligne et bouton Film en icône au téléphone, pastille du préambule, cibles et libellés du
+  compteur) ; films (sur-titre « Visite guidée », libellés des commandes selon le mode, bornes de la frise en exploration, message
+  de visite introuvable, frise du résumé numérotée, légende des entités, bandeau d'acte sans sur-titre en double, « ? » insécable,
+  note fausse de l'écran de choix, aide de la recherche vide, cases à cocher dorées, préchargement de la texture en `fetch`, sources
+  « Wikipédia (anglais) »). Propositions et questions : `docs/A_FAIRE.md` § 3.

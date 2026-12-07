@@ -80,6 +80,12 @@
   infobulle de survol peut apparaître pendant qu'un carton est affiché.
 - Jamais testé : tablette, vrai téléphone, vrai processeur graphique.
 - Dernier audit complet par clics réels : voir la fin de `docs/JOURNAL.md`.
+- **Revue Impeccable du 7 décembre 2026** (accueil 25/36, films 27/40 ; détail dans `.impeccable/critique/`) : erreurs évidentes
+  corrigées ; à revoir avec l'utilisateur : questions éditoriales (accroche « De l'apparition d'Homo sapiens… » de l'accueil,
+  « courte introduction en Afrique » du préambule, suffixe « (région) », avertissement qui domine la fin du film, bouton « Ancienne
+  carte » de l'écran de fin) et propositions (amorce à l'arrivée en exploration libre, visites accessibles depuis la question, la
+  fin et l'exploration, aperçu dans le menu circulaire, sur-titre de scène tronqué, carton et texte empilé au téléphone, frise en
+  peigne au téléphone, « Suivre ce pays » plus visible, décalages de mise en page, poids du premier affichage).
 
 ## 4. Site
 - Signalements : choisir la boîte de réception et régler `ATLAS_SIGNAL` (voir `docs/MIGRATION.md`, G3). Pas de drapeau sur l'accueil ni

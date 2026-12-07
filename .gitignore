@@ -55,3 +55,7 @@ monde/build/
 # tracés mondiaux historical-basemaps téléchargés par monde/outils/coeurs.mjs
 /monde/.cache/
 /antiquite/build/terre_detail/
+
+# Impeccable (skill de design) : réglages locaux non versionnés
+.claude/settings.local.json
+.impeccable/config.local.json

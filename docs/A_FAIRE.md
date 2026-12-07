@@ -47,6 +47,12 @@
   rattaché (lieu et date gardés) et les rapprochements « suite » à étendre pour des visites d'un continent à l'autre.
 - Visites guidées faites (`#continent=<carte>&visite=<id>`). Accueil : au survol d'un continent du globe, pastille « Visites
   thématiques », menu circulaire (croix au centre) ; rangée de boutons pour le clavier. À faire : visites d'un continent à l'autre.
+- Retours de l'utilisateur sur dev (7 décembre 2026, version 706d9c8), traités le 7 décembre (à revoir par l'utilisateur) :
+  globe pixelisé au zoom → tuiles de détail (Natural Earth II 1:10 m, option `detail` de `refonte/globe/terre.js`) ; fondu au noir
+  en changeant de continent → photo du globe transmise à la page suivante (pas de voile) ; nuages pixelisés → dessinés plus fins ;
+  visites arrêtées par les événements → lecture étape par étape sans pause, frise des années de la visite avec repères
+  (événements, étapes), case « frise simple » dans les réglages. La pause sur événement reste en exploration libre hors visite.
+  La croix du panneau de visite quitte la visite. À mesurer : poids des tuiles chargées sur téléphone (9 tuiles en 3 × 3, de 29 à 220 Ko chacune, 77 Ko en médiane).
 - Mesurer la fluidité sur un vrai ordinateur et un vrai téléphone (objectif 60 / 30 images/s) ; Safari non testé.
 - Moteur B (MapLibre) abandonné (évaluation du 6 décembre 2026) : le moteur des films suffit pour l'exploration libre.
 - Entrées (6 décembre 2026, demande de l'utilisateur) : les six continents ouvrent le globe partout (accueil, menu, liens ; règle

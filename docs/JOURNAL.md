@@ -723,3 +723,22 @@ Audit par clics réels (`AUDIT_BASE=https://wallideb.github.io/HumanOdyssey/dev/
   les images bloquées comptaient comme erreurs : `captures.js` sert désormais une image d'essai, Océanie revérifiée TOUT PASSE),
   28 visites (seul écart : espace insécable de « 40 000 », affichage voulu), audit par clics 16 « FIN » (film 24/17, niveau de
   référence), planches de l'accueil relues.
+
+## 7 décembre 2026 (soir) — Retours sur dev : netteté, fondu au noir, nuages, visites
+- Demande (essai de dev, version 706d9c8) : globe très pixelisé en visite et après choix d'un continent ; fondu au noir en entrant
+  dans un continent alors que tout est sur le même globe ; nuages pixelisés ; en visite thématique, les événements arrêtent la
+  lecture ; frise peu détaillée, avec le choix d'une version simple ou d'une version où les événements apparaissent.
+- Netteté : la texture la plus fine (8192, 23 px par degré) ne suffit plus au-delà d'un zoom ≈ 2 sur écran Retina. Tuiles de détail
+  `refonte/globe/detail/` (288 tuiles de 15°, 1024 px, 68 px par degré, 25 Mo) tirées de Natural Earth II 1:10 m
+  (`NE2_HR_LC_SR_W.tif`, domaine public ; naciscdn.org refusé par le mandataire, copie S3 de Natural Earth utilisée) par
+  `refonte/globe/outils/tuiles.py`, même étalonnage que la base (moyennes identiques à 0,2 niveau près). `terre.js`, option
+  `detail` : fenêtre de 4 × 4 tuiles (3 × 3 ou 2 × 2 sur téléphone) autour du centre de l'écran, chargée seulement quand l'écran
+  demande plus de 1,15 × la résolution de la texture active, bords fondus ; captures avec et sans détail comparées (relief des
+  Alpes net, pas de couture ni d'écart de teinte). Vue monde et film antique ; copie dans `site/assets/terre_detail/`.
+- Passage d'une page à globe à l'autre (continent, accueil → globe) : la page quittée photographie son globe (`atlasCliche` du kit,
+  seuls les canvas d'au moins la moitié de l'écran), la suivante l'affiche dès sa tête (`tools/build_site.py`, script `PHOTO`) et
+  reprend la caméra, puis s'efface quand son globe est dessiné : plus de voile noir. Défaut trouvé : photo noire de l'accueil (le
+  repli canvas 2D dessine dans un canvas voisin).
+- Nuages : motifs dessinés à 512 px et lissage de haute qualité.
+- Visites : Lecture enchaîne les étapes (durée selon la longueur du texte), sans pause d'événement ; frise resserrée sur les années
+  de la visite, un trait par événement (doré : majeur) et un losange par étape ; case des réglages pour la frise simple.

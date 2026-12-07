@@ -115,6 +115,11 @@ Crochet de test dans les cartes : `window.__atlas` (setMode, setYear, start, sto
   partage du globe par `coeur()` de `monde/outils/coeurs.mjs`, injectée par `monde/build.py`).
 - Les liens entre pages sont dans `ATLAS_LINKS` (`refonte/ui/atlas-menu.js`) : URL d'artefacts claude.ai, remplacées par des chemins
   relatifs par `tools/build_site.py`.
+- **Globe net au zoom** : tuiles de détail `refonte/globe/detail/` (outil `refonte/globe/outils/tuiles.py`), option `detail` de
+  `terre.js`, utilisées par le moteur des films (`FILM_DETAIL`, copiées par `monde/build.py`, `antiquite/build.py` et dans
+  `site/assets/terre_detail/`).
+- **Sans fondu au noir** d'une page à globe à l'autre : `atlasPhotoPartir` / `atlasCliche` du kit et script `PHOTO` de
+  `tools/build_site.py` (site seulement) ; chaque page à globe expose `window.atlasPhoto` et appelle `atlasPhotoFin`.
 - Signalement d'une erreur : drapeau (`data-sig`) dans chaque carton et chaque fiche des cartes, dans le carton d'étape de l'accueil
   et dans la barre d'outils du film. Fenêtre commune dans le kit (`atlasSignaler`, `refonte/ui/atlas-menu.js` ; styles `.ak-sig` dans
   `atlas-kit.css`) ; chaque page décrit l'objet visé par `window.atlasSignalCtx` (cartes : `moteur/js/m2.js`). Réception réglée dans

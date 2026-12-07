@@ -46,6 +46,12 @@ html,body{margin:0;height:100%;background:#05070d;overflow:hidden;overscroll-beh
 .f-suite.on{opacity:1;visibility:visible;transform:none;transition-delay:0s}
 .f-suite{white-space:normal;text-align:left;padding-top:6px;padding-bottom:6px}
 .f-suite b{font-weight:600;color:var(--ak-gold-ink)} .f-suite .ak-ic{color:var(--ak-gold)}
+/* résumé : image de la scène (monde/donnees/<carte>/images.json), à gauche, pendant les premières secondes de chaque scène ; bureau seulement */
+.f-scimg{position:absolute;z-index:4;left:max(24px,env(safe-area-inset-left,0px));top:50%;width:min(280px,24vw);margin:0;padding:8px;border-radius:14px;transform:translate(-14px,-50%);opacity:0;visibility:hidden;transition:opacity .6s,transform .6s var(--ak-ease),visibility 0s .6s}
+.f-scimg.on{opacity:1;visibility:visible;transform:translate(0,-50%);transition-delay:0s}
+.f-scimg img{display:block;width:100%;max-height:42vh;object-fit:cover;border-radius:9px}
+.f-scimg figcaption{font:500 11px/1.35 var(--ak-f-body);color:var(--ak-muted);padding:6px 2px 0}.f-scimg a{color:inherit}
+.film:not([data-mode="film"]) .f-scimg{display:none}
 /* carton de tournant : sur le côté, l'événement reste visible au centre */
 .f-turn{position:absolute;z-index:5;left:max(24px,env(safe-area-inset-left,0px));top:50%;width:min(330px,calc(100% - 48px));max-height:calc(100% - 260px);transform:translate(-14px,-50%);opacity:0;visibility:hidden;transition:transform .32s var(--ak-ease),opacity .32s,visibility 0s .32s}
 .f-turn.on{transform:translate(0,-50%);opacity:1;visibility:visible;transition-delay:0s}
@@ -210,6 +216,7 @@ button.ak-link{font:inherit;color:inherit;text-align:left;cursor:pointer;border:
 <!--T:legende-->
  <div class="ak-clock f-clock" aria-live="off"><span class="ak-clock__era" id="era">Acte I · Les premières écritures</span><output class="ak-clock__year" id="year"></output></div>
  <!--T:pop--> <div class="f-banner" id="banner"></div>
+ <figure class="f-scimg ak-glass" id="scimg" aria-hidden="true"><img alt="" decoding="async"><figcaption><a target="_blank" rel="noopener"></a></figcaption></figure>
 
  <article class="f-turn ak-card ak-card--turn ak-glass ak-glass--strong" id="card" role="status">
   <div class="ak-card__body"><p class="ak-card__date">Tournant</p><h3 class="ak-card__title" id="cardT"></h3><p class="ak-card__text" id="cardD"></p>
@@ -777,7 +784,8 @@ function onPlan(p){ $("#planLab").textContent=RESUME?"Scène "+(p.i+1)+" / "+PLA
  if(!started||mode!=="film") return; const h="plan="+(p.i+1);
  try{ history.replaceState(null,"","#"+h); }catch(e){}
  mem.set(REPRISE,p.i>0?h:null); }
-let uYear="",uSuf="",uEra="",uRew=null,uBan="",uSub=null,uCard=-1,uPlan=-1,uAct=-1,uSec=-1,uSuite=-2;
+const SCIMG=RESUME&&FILM.images||{}, scImg=$("#scimg"), scI=scImg.querySelector("img"), scA=scImg.querySelector("a"); scI.onerror=()=>{ scImg.classList.remove("on"); if(SCIMG[uImg]) SCIMG[uImg].ko=1; };
+let uImg="", uYear="",uSuf="",uEra="",uRew=null,uBan="",uSub=null,uCard=-1,uPlan=-1,uAct=-1,uSec=-1,uSuite=-2;
 function update(st){
  const p=st.p, fy=fmtY(st.year,st.yps>30?5:1);
  majPop(st.year); if(fy[0]!==uYear){ uYear=fy[0]; yNum.nodeValue=fy[0]; } if(fy[1]!==uSuf){ uSuf=fy[1]; ySuf.textContent=fy[1]; }
@@ -785,6 +793,9 @@ function update(st){
  const era=st.rewind?"⟲ Retour en arrière":actName(p.act); if(era!==uEra){ uEra=era; requestAnimationFrame(placerPop); const a=FILM.acts[p.act]; eraEl.textContent=""; if(st.rewind||!a[0]) eraEl.textContent=era; else eraEl.append(el("span",null,MOT+" "+a[0]),el("span","f-era-t"," · "+a[1])); }
  const ban=st.bare?null:bannerAt(st), bk=ban?ban.join("|"):"";
  if(bk!==uBan){ uBan=bk; if(ban){ banner.textContent=""; if(ban[1]) banner.appendChild(el("small",null,ban[1])); banner.appendChild(el("b",null,ban[0])); } banner.classList.toggle("on",!!ban); bannerBox=null; if(ban) requestAnimationFrame(()=>{ if(!banner.classList.contains("on")) return; const q=banner.getBoundingClientRect(), s=stage.getBoundingClientRect(); bannerBox=[q.left-s.left-4,q.top-s.top-4,q.width+8,q.height+8]; dirty=true; }); }
+ { const p=st.p, si=RESUME&&!TEL&&!st.bare&&p&&st.t<9&&!st.card?SCIMG[p.i]:null, k=si&&!si.ko?String(p.i):"";   // image de la scène (résumé)
+  if(k!==uImg){ uImg=k; if(k){ scI.src=si.src; scI.alt=si.alt||""; scA.href=si.page; scA.textContent=si.credit+(si.lic?", "+si.lic:""); } scImg.classList.toggle("on",!!k); }
+  const nx=RESUME&&!TEL&&p&&SCIMG[p.i+1]; if(nx&&!nx.pre){ nx.pre=new Image(); nx.pre.src=nx.src; } }
  const sub=subsOn&&!st.bare?st.sub:""; if(sub!==uSub){ uSub=sub; subP.textContent=sub.replace(/ (av\.|apr\.) J\.-C\./g,"\u00a0$1\u00a0J.-C.").replace(/J\.-C\./g,"J.-\u2060C.").replace(/ ([;:!?»])/g,"\u00a0$1").replace(/« /g,"«\u00a0"); subP.hidden=!sub; subBox=null; if(sub) requestAnimationFrame(majSubBox); } // « J.-C. » jamais coupé en fin de ligne ; boîte mesurée une fois par phrase
  const ck=st.card&&p.turn&&!st.bare?p.i:-1;
  if(ck!==uCard){ uCard=ck; if(ck>=0){ fillCard(p); LOG.push({e:"carton",plan:p.i,g:+g.toFixed(2)}); } cardEl.classList.toggle("on",ck>=0); }
@@ -941,9 +952,16 @@ function sources(L){ const d=el("div","ak-sources","Sources : "); L.map(srcLU).f
 const court=(t,n)=>{ if(!t) return ""; let s=t.split(/ ; |\. /)[0].replace(/\.$/,""); if(s.length>n) s=s.slice(0,n).replace(/\s\S*$/,"")+"…"; return s; };   // même coupe que la fiche des cartes
 const SECF=[["Frontières et statut",[["ori","Origine"],["chu","Chute ou fin"],["col","Période coloniale, impact et influences"],["her","Héritage et postérité"]]],["Culture et religion",[["rel","Religion"],["soc","Société, pouvoir et hiérarchie"],["sym","Symboles et emblèmes"]]],["Langues",[["lng","Langues"]]],["Production et richesse",[["agr","Agriculture"],["eco","Économie"],["ric","Richesse"]]]];
 /* suivre un pays : la chronologie du pays actuel (DETAIL de la carte) devient une visite guidée sur le globe */
-function suivre(c,k){ const D=XF[c].det[k]; let ll=LIB.ll; const id="pays-"+c+"-"+k;
- const steps=D.ev.filter(e=>e[0]>=XY0).map(e=>{ if(e[5]!=null&&e[6]!=null) ll=[e[5],e[6]]; return [e[0],ll[0],ll[1],D.n,e[3],e[4],e[8]?srcLU(e[8])||[]:[]]; });
- if(!steps.length) return; TOUR={id,i:0,v:{id,pays:1,carte:FILM.carte,title:"Suivre : "+D.n,intro:"L'histoire de "+D.n+" étape par étape : la caméra et l'horloge suivent chaque événement.",steps}}; etape(0); }
+function suivre(c,k){ const X=XF[c], D=X.det[k], cpl=XMODE==="complet"; let ll=LIB.ll; const id="pays-"+c+"-"+k;
+ // chronologie du pays ; en mode Complet, comme le film de pays des cartes (startFilm) : les événements de la carte qui le touchent et ceux
+ // d'ailleurs qui le concernent (GLOBAL, « Dans le monde » : la caméra reste sur l'étape précédente)
+ const L=D.ev.filter(e=>e[0]>=XY0).map(e=>({y:e[0],ll:e[5]!=null&&e[6]!=null?[e[5],e[6]]:null,t:e[3],x:e[4],s:e[8]?srcLU(e[8])||[]:[]}));
+ if(cpl){ const ids=new Set(["M:"+k,...D.lks]);
+  for(const E of XEV||[]) if(E.y>=XY0&&!L.some(o=>o.y===E.y)){ const v=E.v.find(v=>v[0]===c&&(ids.has(v[6])||(v[7]||[]).some(x=>ids.has(x)))); if(v) L.push({y:E.y,ll:E.ll,t:v[1],x:v[2],s:v[8]?[].concat(Array.isArray(v[8][0])?v[8]:[v[8]]).map(srcLU).filter(Boolean).flat():[]}); }
+  for(const i of D.gi||[]){ const g=X.gl[i]; if(g[0]>=XY0) L.push({y:g[0],ll:null,t:g[2],x:g[3],s:[],m:1}); }
+  L.sort((a,b)=>a.y-b.y||(a.m||0)-(b.m||0)); }
+ const steps=L.map(o=>{ if(o.ll) ll=o.ll; return [o.y,ll[0],ll[1],o.m?"Dans le monde":D.n,o.t,o.x,o.s]; });
+ if(!steps.length) return; TOUR={id,i:0,v:{id,pays:1,carte:FILM.carte,title:"Suivre : "+D.n,intro:"L'histoire de "+D.n+" étape par étape : la caméra et l'horloge suivent chaque événement"+(cpl?" ; en mode Complet, avec les événements de la carte qui le touchent et ceux d'ailleurs qui le concernent.":"."),steps}}; etape(0); }
 function libre(y,cam){ if(!window.ATLAS_EXPLO) return; if(playing||intro) pause(); closeFiche(); const V=VIEW||{};
  LIB={y:clamp(y||XY0,XY0,XY1),ll:cam?cam.ll:V.ll||[10,30],z:clamp(cam?cam.z:V.z||1,.8,9)}; off={dl:0,dp:0,dz:1};
  for(const [k,u] of Object.entries(ATLAS_EXPLO)) if(!document.querySelector('script[data-explo="'+k+'"]')){ const s=document.createElement("script"); s.dataset.explo=k; s.src=u; s.onerror=()=>console.error("exploration introuvable",u); document.head.append(s); }

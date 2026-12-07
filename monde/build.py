@@ -11,6 +11,8 @@ Exploration libre (tous les instantanés, après l'an 1000), une fois les six ca
  6. node monde/outils/coeurs.mjs   (partage du globe entre cartes, couleurs communes → monde/donnees/<carte>/exploration.json ;
     résumé : tracés de topo.json complétés hors du cadre de la carte par le tracé mondial → topo_globe.json, celui de la couche)
  7. node monde/outils/fiches.js    (fiches, chronologies par pays, langues, images des cartes → monde/donnees/<carte>/fiches.json)
+ 8. python3 monde/outils/images_resumes.py   (images des scènes des résumés, Commons → monde/donnees/<carte>/images.json, à relire :
+    monde/donnees/images_resumes.md)
 Puis python3 monde/build.py → monde/monde.html (fragment, comme les autres pages) et monde/build/monde-test.html (tests).
 monde/src.html est le moteur unique des films : le film antique (antiquite/build.py) et chaque résumé de continent n'en sont que des
 couches de données ; les textes d'écran communs (monde/textes.html) portent des marques {{le}}, {{de}}… remplies par la couche."""
@@ -30,6 +32,8 @@ DE = {'asie': "d'Asie", 'afrique': "d'Afrique", 'europe': "d'Europe", 'amnord': 
 os.makedirs(ICI + '/couches', exist_ok=True); URL = {}; poids = []
 for c in DE:
     f = json.load(open(ICI + '/donnees/%s/film.json' % c, encoding='utf-8')); f['traces'] = TRACES.get(c, HB % DE[c])
+    fi = ICI + '/donnees/%s/images.json' % c   # images des scènes (monde/outils/images_resumes.py, relues)
+    f['images'] = json.load(open(fi, encoding='utf-8')) if os.path.exists(fi) else {}
     js = 'demarrer(' + json.dumps({'film': f, 'topo': json.load(open(ICI + '/donnees/%s/topo_globe.json' % c, encoding='utf-8'))}, ensure_ascii=False, separators=(',', ':')) + ');'
     open(ICI + '/couches/%s.js' % c, 'w', encoding='utf-8').write(js); poids.append('%s %d Ko' % (c, len(js) // 1024))
     URL[c] = 'couches/%s.js?v=%s' % (c, hashlib.md5(js.encode()).hexdigest()[:8])
@@ -43,7 +47,7 @@ def couche(n, js):
 FI = {c: json.load(open(ICI + '/donnees/%s/fiches.json' % c, encoding='utf-8')) for c in DE}
 for c in DE:   # Deux mondes : petit, chargé avec les tracés
     X[c] = couche('explo_' + c, 'explorer("%s",%s);explorerTW("%s",%s);' % (c, rd(ICI + '/donnees/%s/exploration.json' % c), c, json.dumps(FI[c].get('tw'), ensure_ascii=False, separators=(',', ':'))))
-F = {c: couche('fiches_' + c, 'explorerFiches("%s",%s);' % (c, json.dumps({k: FI[c][k] for k in ('ent', 'det', 'fl', 'fd')}, ensure_ascii=False, separators=(',', ':')))) for c in DE}
+F = {c: couche('fiches_' + c, 'explorerFiches("%s",%s);' % (c, json.dumps({k: FI[c][k] for k in ('ent', 'det', 'gl', 'fl', 'fd')}, ensure_ascii=False, separators=(',', ':')))) for c in DE}
 F['lang'] = couche('langues', 'explorerLangues(' + json.dumps({c: FI[c]['lang'] for c in DE}, ensure_ascii=False, separators=(',', ':')) + ');')
 def image(v):   # [src, page, crédit, licence, texte alternatif] de x_images.js (clé « année|titre »), sinon 0
     i = v.get('img') and FI[v['carte']]['img'].get('%d|%s' % (v['y'], v['t']))

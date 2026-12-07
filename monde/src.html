@@ -691,15 +691,15 @@ function draw(st){
   if(age>=0&&age<6){ const al=age<5?1:1-(age-5); ctx.globalAlpha=al; ctx.font=`600 13.5px "Instrument Sans",system-ui,sans-serif`; ctx.textAlign="left";
    /* légende du foyer : sur une ligne si elle tient, sinon le nom puis la précision coupée en lignes ; posée là où elle gêne le moins
       (à droite du point, à gauche, au-dessus, au-dessous), jamais coupée par le bord de l'écran */
-   const tx=`${S.n} · ${S.t}`, lmax=Math.min(W*.62,W-24); let lignes=[tx];
-   if(ctx.measureText(tx).width>lmax){ lignes=[S.n]; let cur=""; for(const m of S.t.split(" ")){ const e=cur?cur+" "+m:m; if(cur&&ctx.measureText(e).width>lmax){ lignes.push(cur); cur=m; } else cur=e; } if(cur) lignes.push(cur); }
+   const cite=(mentions(st.sub)||{l:[]}).l.some(L=>L.n===S.n), tx=cite?S.t:`${S.n} · ${S.t}`, lmax=Math.min(W*.62,W-24); let lignes=[tx];
+   if(ctx.measureText(tx).width>lmax){ lignes=cite?[]:[S.n]; let cur=""; for(const m of S.t.split(" ")){ const e=cur?cur+" "+m:m; if(cur&&ctx.measureText(e).width>lmax){ lignes.push(cur); cur=m; } else cur=e; } if(cur) lignes.push(cur); }
    const lw=lignes.map(s=>ctx.measureText(s).width), bw=Math.max(...lw), bh=lignes.length*17;
    const cands=[[p[0]+12,p[1]-12-(bh-17)/2],[p[0]-12-bw,p[1]-12-(bh-17)/2],[p[0]-bw/2,p[1]-14-bh],[p[0]-bw/2,p[1]+12],[p[0]-bw/2,p[1]-50-bh]]
     .map(([x,y])=>[clamp(x,6,W-6-bw),y]);
    const gene=([x,y])=>boxes.reduce((m,b)=>{ const ix=Math.min(x+bw+2,b[0]+b[2])-Math.max(x-2,b[0]), iy=Math.min(y+bh,b[1]+b[3])-Math.max(y,b[1]); return m+(ix>0&&iy>0?ix*iy:0); },0)+(y<8||y+bh>H-8?1e5:0);
    let best=cands[0], gm=Infinity; for(const c of cands){ const gc=gene(c); if(gc<gm-1){ gm=gc; best=c; } if(gc===0) break; }
    boxes.push([best[0]-2,best[1],bw+4,bh]); ctx.lineWidth=4; ctx.strokeStyle="rgba(5,7,13,.85)"; ctx.fillStyle="#ffd36b"; ctx.textAlign="left";
-   lignes.forEach((s,k)=>{ const y=best[1]+8.5+k*17; ctx.strokeText(s,best[0],y); ctx.fillText(s,best[0],y); });
+   lignes.forEach((s,k)=>{ const y=best[1]+8.5+k*17; ctx.globalAlpha=al*al; ctx.strokeText(s,best[0],y); ctx.globalAlpha=al; ctx.fillText(s,best[0],y); });   // en fondu, le contour s'efface d'abord (sinon texte boueux)
    ctx.textAlign="center"; ctx.globalAlpha=1; } }
 }
 

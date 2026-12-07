@@ -855,7 +855,7 @@ function frame(now){
 const SEGB=[]; let scrub=false;
 suite.addEventListener("click",()=>{ if(playing) pause(); });
 $("#tmB").textContent=mmss(TOTAL); $("#durT").textContent="Environ "+(RESUME?Math.round:Math.floor)(TOTAL/60)+" minutes"; range.max=Math.floor(TOTAL);
-for(const s of ACTSEG){ const b=el("button"); b.type="button"; b.style.flex=String(s.t1-s.t0); if(s.num) b.appendChild(el("b",null,s.num)); if(!RESUME||!s.num) b.append(s.name);   // résumé : 13 scènes, les noms tronqués ne se lisaient pas (le nom est dans le sur-titre et l'infobulle)
+for(const s of ACTSEG){ const b=el("button"); b.type="button"; b.style.flex=String(s.t1-s.t0); b.appendChild(el("b",null,s.num||"·"));   // numéro seul (épilogue : « · », comme la liste des chapitres) : les noms tronqués ne se lisaient pas (le nom est dans le sur-titre et l'infobulle)
  b.title=(s.num?"Acte "+s.num+" · ":"")+s.name+" ("+s.yrs+")"; b.setAttribute("aria-label",b.title); b.onclick=e=>{ if(e.detail===0){ doSeek(s.t0+.001); play(); } }; $("#segs").appendChild(b); SEGB.push(b); }
 /* bande des actes : on y glisse comme sur la frise, et un clic mène à l'endroit cliqué (avant : un clic ramenait au début de l'acte,
    un glissé ne faisait rien ; demande de l'utilisateur, décembre 2026). Au clavier, Entrée sur un acte mène toujours à son début. */

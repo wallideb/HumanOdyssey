@@ -64,7 +64,7 @@ def partager(h, up):
         else:
             rem = ('<script>createTerre.fournir(2048,"' + up + 'assets/' + url + '")</script>') if nom.endswith('.jpg') else ('<script src="' + up + 'assets/' + url + '"></script>')
             if nom.endswith('.jpg') and t in h:   # la texture se télécharge dès l'en-tête, pas seulement à l'exécution du script
-                h = h.replace('<style>', '<link rel="preload" as="image" href="' + up + 'assets/' + url + '">\n<style>', 1)
+                h = h.replace('<style>', '<link rel="preload" as="fetch" crossorigin href="' + up + 'assets/' + url + '">\n<style>', 1)
             h = re.sub(r'<script>\s*' + re.escape(t) + r'\s*</script>', lambda m: rem, h, count=1)   # sinon (cartes : icônes et menu d'un bloc) reste intégré
     return h
 os.makedirs(S + '/assets/polices'); os.makedirs(S + '/assets/lib'); css = []

@@ -214,11 +214,11 @@ function atlasMenu(opt){
 }
 
 /* ---- Petits comportements partagés ---- */
-/* Message bref en bas de l'écran : akToast("Lien copié") */
-function akToast(texte,duree){
+/* Message bref en bas de l'écran : akToast("Lien copié"[, durée, icône]) */
+function akToast(texte,duree,icone){
  let t=akToast.el;
  if(!t){t=akToast.el=document.createElement("div");t.className="ak-toast";t.setAttribute("role","status");document.body.appendChild(t);t.offsetWidth}
- t.innerHTML=(typeof akIcon==="function"?akIcon("coche",18):"")+"<span></span>";t.lastChild.textContent=texte;
+ t.innerHTML=(typeof akIcon==="function"?akIcon(icone||"coche",18):"")+"<span></span>";t.lastChild.textContent=texte;
  t.classList.add("is-on");clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove("is-on"),duree||2400);return t;
 }
 /* Bascule segmentée : <div class="ak-seg" role="radiogroup"><button role="radio" aria-checked="true" data-value="essentiel">…

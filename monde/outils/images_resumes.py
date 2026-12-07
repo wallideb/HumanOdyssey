@@ -9,6 +9,7 @@ fichier (auteur et licence relevés sur cette page). Pages HTML seulement : l'AP
 
 Sorties : monde/donnees/<carte>/images.json {rang de la scène: {src, page, credit, lic, alt, article}} (choix par défaut, à corriger
 à la main : supprimer une entrée retire l'image) et monde/donnees/images_resumes.md (page de relecture, vignettes).
+Une requête vide ("") dans images_requetes.json laisse la scène sans image ; un crédit illisible se corrige à la main.
 Usage : python3 monde/outils/images_resumes.py [cartes…]   (une requête toutes les trois secondes ; une entrée déjà présente est gardée)"""
 import html, json, os, re, sys, time, urllib.parse, urllib.request
 
@@ -25,7 +26,7 @@ def lire(url):
     except Exception as e:
         print('  échec', url, e); return ''
 
-texte = lambda h: re.sub(r'\s+', ' ', html.unescape(re.sub(r'<[^>]+>', ' ', h))).strip()
+texte = lambda h: re.sub(r'\s+', ' ', html.unescape(re.sub(r'<[^>]+>', ' ', re.sub(r'<style.*?</style>', '', h, flags=re.S)))).strip()   # sans les styles intégrés des modèles Commons
 
 def fichiers(article):   # images Commons de l'article : l'image principale (og:image), puis celles des figures, dans l'ordre
     lg, t = ('fr', article[2:]) if article[:2] in ('w:', 'f:') else ('en', article[2:] if article.startswith('e:') else article)   # w: Wikipédia (fr), e: anglaise
@@ -73,11 +74,12 @@ for c in CARTES:
     md.append('## ' + c)
     for i, S in enumerate(F['scenes']):
         k = str(i)
-        if k not in I and REQ.get(c + ':' + k):   # recherche ciblée d'abord (monde/donnees/images_requetes.json)
+        if REQ.get(c + ':' + k) == '': I.pop(k, None)   # requête vide : scène sans image (choix relu)
+        elif k not in I and REQ.get(c + ':' + k):   # recherche ciblée d'abord (monde/donnees/images_requetes.json)
             for f in recherche(REQ[c + ':' + k]):
                 im = verifier(f, 'Commons : ' + REQ[c + ':' + k])
                 if im: I[k] = dict(im, alt=S['t']); break
-        if k not in I:
+        if k not in I and REQ.get(c + ':' + k) != '':
             for a in [a for a in S.get('src') or [] if re.match(r'^[we]:', a)]:   # articles Wikipédia seulement (les autres sources sont des liens)
                 im = image(a)
                 if im: I[k] = dict(im, alt=S['t']); break

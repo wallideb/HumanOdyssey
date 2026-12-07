@@ -326,6 +326,13 @@ const ATLAS_LINKS={
 const ATLAS_PUBLIEES=null;
 /* Une seule règle « téléphone » pour toutes les pages (debout : largeur < 900 px ; couché : hauteur ≤ 560 px sur écran tactile) */
 /* Plein écran (bouton et touche F) : une seule version pour toutes les pages. Renvoie la bascule. */
+/* Lecture d'un film : l'écran ne se met pas en veille (API Screen Wake Lock, là où le navigateur la propose ; demande de
+   l'utilisateur, 7 décembre 2026). Le verrou tombe quand la page est cachée : il est repris au retour si la lecture continue. */
+let atlasVeille=null, atlasVeilleOn=false;
+function atlasEveil(on){ atlasVeilleOn=!!on; if(!navigator.wakeLock) return;
+ if(on&&!atlasVeille) navigator.wakeLock.request("screen").then(v=>{ atlasVeille=v; v.addEventListener("release",()=>{ if(atlasVeille===v) atlasVeille=null; }); if(!atlasVeilleOn) v.release(); }).catch(()=>{});
+ else if(!on&&atlasVeille){ atlasVeille.release(); atlasVeille=null; } }
+document.addEventListener("visibilitychange",()=>{ if(document.visibilityState==="visible"&&atlasVeilleOn&&!atlasVeille) atlasEveil(true); });
 function atlasPleinEcran(btn,cible){
  const d=document, el=()=>d.fullscreenElement||d.webkitFullscreenElement, ok=!!(d.fullscreenEnabled||d.webkitFullscreenEnabled)&&!!(cible.requestFullscreen||cible.webkitRequestFullscreen);
  const maj=()=>{ const on=!!el(), t=on?"Quitter le plein écran":"Plein écran"; btn.innerHTML=akIcon(on?"reduire":"plein-ecran"); btn.setAttribute("aria-label",t); btn.setAttribute("data-ak-tip",t+" (F)"); };

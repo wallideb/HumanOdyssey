@@ -435,6 +435,13 @@ const ATLAS_LINKS={
 const ATLAS_PUBLIEES=null;
 /* Une seule règle « téléphone » pour toutes les pages (debout : largeur < 900 px ; couché : hauteur ≤ 560 px sur écran tactile) */
 /* Plein écran (bouton et touche F) : une seule version pour toutes les pages. Renvoie la bascule. */
+/* Lecture d'un film : l'écran ne se met pas en veille (API Screen Wake Lock, là où le navigateur la propose ; demande de
+   l'utilisateur, 7 décembre 2026). Le verrou tombe quand la page est cachée : il est repris au retour si la lecture continue. */
+let atlasVeille=null, atlasVeilleOn=false;
+function atlasEveil(on){ atlasVeilleOn=!!on; if(!navigator.wakeLock) return;
+ if(on&&!atlasVeille) navigator.wakeLock.request("screen").then(v=>{ atlasVeille=v; v.addEventListener("release",()=>{ if(atlasVeille===v) atlasVeille=null; }); if(!atlasVeilleOn) v.release(); }).catch(()=>{});
+ else if(!on&&atlasVeille){ atlasVeille.release(); atlasVeille=null; } }
+document.addEventListener("visibilitychange",()=>{ if(document.visibilityState==="visible"&&atlasVeilleOn&&!atlasVeille) atlasEveil(true); });
 function atlasPleinEcran(btn,cible){
  const d=document, el=()=>d.fullscreenElement||d.webkitFullscreenElement, ok=!!(d.fullscreenEnabled||d.webkitFullscreenEnabled)&&!!(cible.requestFullscreen||cible.webkitRequestFullscreen);
  const maj=()=>{ const on=!!el(), t=on?"Quitter le plein écran":"Plein écran"; btn.innerHTML=akIcon(on?"reduire":"plein-ecran"); btn.setAttribute("aria-label",t); btn.setAttribute("data-ak-tip",t+" (F)"); };
@@ -1344,7 +1351,7 @@ tete.className="ac-tete"; $("#cNum").before(tete); tete.append($("#cNum"));
 function majPied(i=cur){ const compact=i!==FIN&&bRecentrer.hidden, dans=sigEt.parentNode===tete; if(compact===dans) return;
  if(compact) tete.append(sigEt,bContinuer); else pied.append(bContinuer,sigEt); pied.hidden=compact; }
 function majEtat(){ const enLecture=mode==="film"&&playing&&!libre, fin=mode==="film"&&cur===FIN;
- scene.dataset.lecture=enLecture?"1":"0";
+ scene.dataset.lecture=enLecture?"1":"0"; try{ atlasEveil(enLecture); }catch(e){}
  bLecture.innerHTML=akIcon(fin?"reprise":enLecture?"pause":"lecture");
  bLecture.setAttribute("aria-label",fin?"Revoir le film depuis le début":enLecture?"Pause":libre?"Reprendre le film":"Lecture");
  bRecentrer.hidden=!(mode==="film"&&libre); majPied();
@@ -1369,7 +1376,7 @@ function astuce(){ if(P.get("accueil.astuce")) return; P.set("accueil.astuce",1)
 /* reprise et progression (stockage local du kit) */
 function repriseIdx(){ const m=/^etape=(\d+)$/.exec(String(P.get("reprise.accueil")||"")), n=m?+m[1]-1:0; return n>0&&n<FIN?n:0; }
 function memoriser(){ if(cur>0&&cur<FIN) P.set("reprise.accueil","etape="+(cur+1)); else if(cur===0) P.set("reprise.accueil",null); }
-function filmVu(){ P.set("reprise.accueil",null); P.set("accueil.film",1); }
+function filmVu(){ try{ atlasEveil(false); }catch(e){} P.set("reprise.accueil",null); P.set("accueil.film",1); }
 
 /* ---------- états de la page ---------- */
 function changerMode(m){ if(mode===m) return false;

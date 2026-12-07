@@ -805,4 +805,8 @@ Audit par clics réels (`AUDIT_BASE=https://wallideb.github.io/HumanOdyssey/dev/
 - Kit (`refonte/ui/atlas-menu.js`) : entrée « Accueil » en tête du menu, vers l'écran de choix de l'accueil (`#explorer` : film
   d'ouverture, film antique, continents).
 - Tests adaptés : `antiquite/tools/test_film.js` (dézoom et glisser : le film continue ; « Revenir au film »),
-  `accueil/tests/parcours.js` (entrée Accueil du menu).
+  `accueil/tests/parcours.js` (entrée Accueil du menu)., `refonte/tests/fonctions.js` (entrée Accueil vérifiée à part).
+- Contrôles : site TOUT PASSE ; accueil 78 lignes ; film 70/0 ; cartes 12 [OK] ; visites TOUT PASSE ; captures Europe bureau et
+  téléphone TOUT PASSE (planches relues) ; audit par clics 16 FIN, alertes du même type qu'aux audits précédents (anciennes cartes :
+  menu sur les commandes, textes tronqués de la recherche ; accueil et film : fenêtres ouvertes par-dessus le contenu, attendu).
+  Asie en 376 et 395 vue depuis l'Europe : scène 220–589 (Jin orientaux), plus de Sui ni de Türk.

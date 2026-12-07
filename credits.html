@@ -65,7 +65,7 @@ body{margin:0;font:400 16px/1.6 var(--ak-f-body);background:var(--ak-bg);color:v
   <thead><tr><th>Ressource</th><th>Usage dans l'atlas</th><th>Licence</th></tr></thead>
   <tbody>
    <tr><td><a href="https://github.com/aourednik/historical-basemaps">historical-basemaps</a>, André Ourednik et contributeurs (état du 2 novembre 2026, commit 4b5039e)</td>
-    <td>Frontières historiques des six cartes. <b>Tracés modifiés</b> : simplifiés, découpés, certaines dénominations corrigées ou masquées lorsqu'elles sont anachroniques.</td><td>GPL-3.0</td></tr>
+    <td>Frontières historiques des six cartes et de la vue monde (mêmes tracés que la carte d'Europe, ramenés en longitude et latitude). <b>Tracés modifiés</b> : simplifiés, découpés, certaines dénominations corrigées ou masquées lorsqu'elles sont anachroniques.</td><td>GPL-3.0</td></tr>
    <tr><td><a href="https://github.com/Seshat-Global-History-Databank/cliopatria">Cliopatria</a> v0.2.1, Seshat Global History Databank
     (données : <a href="https://doi.org/10.5281/zenodo.13363121">doi:10.5281/zenodo.13363121</a> ; article : <a href="https://doi.org/10.1038/s41597-025-04516-9">doi:10.1038/s41597-025-04516-9</a>)</td>
     <td>Frontières des États du film « Le monde antique ». <b>Tracés simplifiés et bornes de dates modifiées.</b></td><td>CC BY 4.0</td></tr>
@@ -308,6 +308,8 @@ const ATLAS_LINKS={
  amsud:"cartes/amerique-du-sud.html",
  oceanie:"cartes/oceanie.html",
  /* pages annexes du site : « @site/ » est remplacé par un chemin relatif par tools/build_site.py */
+ /* vue monde (essai, docs/PLAN-VUE-MONDE.md) : pas d'artefact, page du site seulement */
+ monde:"monde/index.html",
  credits:"credits.html",
  mentions:"mentions-legales.html"
 };
@@ -326,7 +328,7 @@ function atlasPleinEcran(btn,cible){
 const ATLAS_VITESSES=[1,1.5,.75];   // vitesses de lecture des films (bouton qui les fait défiler)
 const ATLAS_TEL="(max-width:899px), (max-height:560px) and (pointer:coarse)";
 function atlasTel(){ return matchMedia(ATLAS_TEL).matches; }
-function atlasPubliee(cle){return !ATLAS_PUBLIEES||ATLAS_PUBLIEES.indexOf(cle)>=0||cle==="credits"||cle==="mentions"}
+function atlasPubliee(cle){cle=String(cle).replace(/^carte:/,"");return !ATLAS_PUBLIEES||ATLAS_PUBLIEES.indexOf(cle)>=0||cle==="credits"||cle==="mentions"}
 const ATLAS_AVENIR="À venir prochainement";
 /* Vrai = navigation dans le même onglet, avec fondu de sortie (site final). Faux = nouvel onglet (artefacts). */
 var ATLAS_SAME_TAB=window.ATLAS_SAME_TAB===true;
@@ -375,8 +377,13 @@ const atlasProgress=(function(){
 }catch(e){}})();
 
 /* ---- Liens internes ---- */
+/* Les six continents s'ouvrent sur le globe de la vue monde quand elle est publiée (décision du 6 décembre 2026) : résumé avant l'an
+   1000, ou exploration libre à l'année demandée ; « carte:<continent> » ouvre l'ancienne carte, gardée en réserve. */
+const ATLAS_GLOBE=["afrique","amnord","amsud","asie","europe","oceanie"];
 function atlasHref(cle,hash){
  let h=hash==null?"":typeof hash==="object"?Object.keys(hash).map(k=>hash[k]===true?k:k+"="+encodeURIComponent(hash[k])).join("&"):String(hash).replace(/^#/,"");
+ if(/^carte:/.test(cle))cle=cle.slice(6);
+ else if(ATLAS_GLOBE.indexOf(cle)>=0&&atlasPubliee("monde")){const a=(/(?:^|&)annee=(\d+)/.exec(h)||[])[1];h="continent="+cle+(a&&+a>=1000?"&libre&annee="+a:"");cle="monde"}
  if(!window.ATLAS_SAME_TAB){const v=Object.keys(atlasProgress.get("vu")).filter(k=>ATLAS_LINKS[k]);if(v.length)h+=(h?"&":"")+"vu="+v.join(".")}
  return(ATLAS_LINKS[cle]||"")+(h?"#"+h:"");
 }
@@ -384,7 +391,7 @@ function atlasHref(cle,hash){
    évite l'écran noir au changement de page. Une fois par page, seulement les pages publiées, jamais en mode économie de données. */
 const atlasPrecharges=new Set();
 function atlasPrefetch(cle){
- try{ if(!window.ATLAS_SAME_TAB||!ATLAS_LINKS[cle]||!atlasPubliee(cle)||atlasPrecharges.has(cle))return;
+ try{ if(!window.ATLAS_SAME_TAB||!ATLAS_LINKS[String(cle).replace(/^carte:/,"")]||!atlasPubliee(cle)||atlasPrecharges.has(cle))return;
   const c=navigator.connection; if(c&&(c.saveData||/(^|-)2g$/.test(c.effectiveType||"")))return;
   const u=new URL(atlasHref(cle),location.href); if(u.protocol==="file:"||u.href.split("#")[0]===location.href.split("#")[0])return;
   atlasPrecharges.add(cle); fetch(u.href.split("#")[0],{credentials:"same-origin",priority:"low"}).catch(()=>{});
@@ -404,7 +411,7 @@ function atlasGo(cle,hash){
  setTimeout(()=>{location.href=u},matchMedia("(prefers-reduced-motion:reduce)").matches?140:300);
 }
 function atlasLink(a){
- const k=a.getAttribute("data-atlas");if(!ATLAS_LINKS[k])return;
+ const k=a.getAttribute("data-atlas");if(!ATLAS_LINKS[k.replace(/^carte:/,"")])return;
  if(!atlasPubliee(k)){a.removeAttribute("href");a.removeAttribute("target");a.classList.add("is-avenir");a.setAttribute("aria-disabled","true");
   const st=a.querySelector(".ak-link__state");if(st)st.textContent=ATLAS_AVENIR;
   else if(!a.querySelector(".ak-avenir")&&a.classList.contains("ak-link")){const b=document.createElement("span");b.className="ak-link__state ak-avenir";b.textContent=ATLAS_AVENIR;a.appendChild(b)}
@@ -448,7 +455,7 @@ function atlasMenu(opt){
  }
  function refresh(){
   panel.innerHTML='<p class="ak-label">Films</p>'+ATLAS_PAGES.slice(0,2).map(p=>item(p,false)).join("")
-   +'<p class="ak-label">Cartes <span>'+(ATLAS_PAGES.slice(2).some(p=>atlasPubliee(p[0]))?'de l\'an 1000 à aujourd\'hui':'de l\'an 1000 à aujourd\'hui · '+ATLAS_AVENIR.toLowerCase())+'</span></p><div class="ak-menu__grid">'+ATLAS_PAGES.slice(2).map(p=>item(p,true)).join("")+'</div>'
+   +'<p class="ak-label">'+(atlasPubliee("monde")?'Continents <span>sur le globe':'Cartes <span>'+(ATLAS_PAGES.slice(2).some(p=>atlasPubliee(p[0]))?'de l\'an 1000 à aujourd\'hui':'de l\'an 1000 à aujourd\'hui · '+ATLAS_AVENIR.toLowerCase()))+'</span></p><div class="ak-menu__grid">'+ATLAS_PAGES.slice(2).map(p=>item(p,true)).join("")+'</div>'
    +'<div class="ak-menu__pied"><a data-atlas="credits"'+(page==="credits"?' aria-current="page"':'')+'>Crédits et licences</a><a data-atlas="mentions"'+(page==="mentions"?' aria-current="page"':'')+'>Mentions légales</a>'
    +'<a href="https://github.com/wallideb/HumanOdyssey" target="_blank" rel="noopener">Code source</a></div>';
   atlasLinks(panel);
@@ -543,10 +550,10 @@ const atlasSignaler=(()=>{ let M=null,q,ctx=null,retour=null,CT=true;
 
 /* Nombres : pas de retour à la ligne entre les groupes de chiffres (« 315 000 ans » ne doit pas devenir « 315 / 000 ans »).
    atlasInsecables(["#panel", …]) remplace, dans ces zones de texte et à chaque changement de leur contenu, l'espace entre
-   groupes de trois chiffres par une espace insécable. Zones de texte seulement : la carte (SVG) n'est pas surveillée. */
+   groupes de trois chiffres, et autour de « av. »/« apr. » devant « J.-C. », par une espace insécable. Zones de texte seulement : la carte (SVG) n'est pas surveillée. */
 function atlasInsecables(selecteurs){
- const T=/\d \d{3}(?!\d)/, G=/(\d) (?=\d{3}(?!\d))/g;
- const fix=n=>{ if(n.nodeType===3){ if(T.test(n.data)) n.data=n.data.replace(G,"$1 "); return; }
+ const T=/\d \d{3}(?!\d)| (av|apr)\. J\.-C\./, G=/(\d) (?=\d{3}(?!\d))/g, J=/ (av\.|apr\.) J\.-C\./g;
+ const fix=n=>{ if(n.nodeType===3){ if(T.test(n.data)) n.data=n.data.replace(G,"$1\u00a0").replace(J,"\u00a0$1\u00a0J.-C."); return; }
   if(n.nodeType===1&&!/^(SCRIPT|STYLE|TEXTAREA|INPUT|svg)$/i.test(n.tagName)) n.childNodes.forEach(fix); };
  const obs=new MutationObserver(ms=>{ for(const m of ms){ if(m.type==="characterData") fix(m.target); else m.addedNodes.forEach(fix); } });
  const monte=()=>[].concat(selecteurs).forEach(s=>document.querySelectorAll(s).forEach(z=>{ fix(z); obs.observe(z,{childList:true,subtree:true,characterData:true}); }));

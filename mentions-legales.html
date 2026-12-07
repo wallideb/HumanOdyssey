@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<script>window.ATLAS_SAME_TAB=true</script>
+<script>window.ATLAS_SAME_TAB=true;try{var P=JSON.parse(sessionStorage.getItem("atlas-photo")||"null");sessionStorage.removeItem("atlas-photo");if(P&&Date.now()-P.t<15000&&P.to===location.pathname){window.ATLAS_PHOTO=P;var d=document.documentElement;d.classList.add("ak-noveil","ak-photo");d.style.setProperty("--ak-photo","url("+JSON.stringify(P.src)+")");setTimeout(atlasPhotoFin,4000)}}catch(e){}function atlasPhotoFin(){var d=document.documentElement;if(!d.classList.contains("ak-photo")||d.classList.contains("ak-photo-fin"))return;d.classList.add("ak-photo-fin");setTimeout(function(){d.classList.remove("ak-photo","ak-photo-fin");d.style.removeProperty("--ak-photo")},600)}</script>
 <title>Mentions légales — Human Odyssey</title>
 <meta name="description" content="Éditeur, hébergeur, données personnelles et ressources tierces de Human Odyssey — Atlas des histoires humaines.">
 
-<link rel="stylesheet" href="assets/atlas-kit.css?v=2222d6e3">
+<link rel="stylesheet" href="assets/atlas-kit.css?v=0a88d171">
 <link rel="stylesheet" href="assets/polices/polices.css">
 <style>
 
@@ -170,9 +170,16 @@ const ATLAS_LINKS={
 /* Pages publiées (interrupteur unique) : null = toutes. tools/build_site.py remplace null par la liste de publication.json
    pour la version visée (main : accueil et film antique pour l'instant). Une page absente de la liste reste dans le dépôt et
    dans les menus, grisée, avec « À venir prochainement » ; ses liens ne mènent nulle part. Crédits et mentions : toujours publiés. */
-const ATLAS_PUBLIEES=["accueil", "antiquite"];
+const ATLAS_PUBLIEES=["accueil", "antiquite", "monde"];
 /* Une seule règle « téléphone » pour toutes les pages (debout : largeur < 900 px ; couché : hauteur ≤ 560 px sur écran tactile) */
 /* Plein écran (bouton et touche F) : une seule version pour toutes les pages. Renvoie la bascule. */
+/* Lecture d'un film : l'écran ne se met pas en veille (API Screen Wake Lock, là où le navigateur la propose ; demande de
+   l'utilisateur, 7 décembre 2026). Le verrou tombe quand la page est cachée : il est repris au retour si la lecture continue. */
+let atlasVeille=null, atlasVeilleOn=false;
+function atlasEveil(on){ atlasVeilleOn=!!on; if(!navigator.wakeLock) return;
+ if(on&&!atlasVeille) navigator.wakeLock.request("screen").then(v=>{ atlasVeille=v; v.addEventListener("release",()=>{ if(atlasVeille===v) atlasVeille=null; }); if(!atlasVeilleOn) v.release(); }).catch(()=>{});
+ else if(!on&&atlasVeille){ atlasVeille.release(); atlasVeille=null; } }
+document.addEventListener("visibilitychange",()=>{ if(document.visibilityState==="visible"&&atlasVeilleOn&&!atlasVeille) atlasEveil(true); });
 function atlasPleinEcran(btn,cible){
  const d=document, el=()=>d.fullscreenElement||d.webkitFullscreenElement, ok=!!(d.fullscreenEnabled||d.webkitFullscreenEnabled)&&!!(cible.requestFullscreen||cible.webkitRequestFullscreen);
  const maj=()=>{ const on=!!el(), t=on?"Quitter le plein écran":"Plein écran"; btn.innerHTML=akIcon(on?"reduire":"plein-ecran"); btn.setAttribute("aria-label",t); btn.setAttribute("data-ak-tip",t+" (F)"); };
@@ -182,7 +189,7 @@ function atlasPleinEcran(btn,cible){
 const ATLAS_VITESSES=[1,1.5,.75];   // vitesses de lecture des films (bouton qui les fait défiler)
 const ATLAS_TEL="(max-width:899px), (max-height:560px) and (pointer:coarse)";
 function atlasTel(){ return matchMedia(ATLAS_TEL).matches; }
-function atlasPubliee(cle){cle=String(cle).replace(/^carte:/,"");return !ATLAS_PUBLIEES||ATLAS_PUBLIEES.indexOf(cle)>=0||cle==="credits"||cle==="mentions"}
+function atlasPubliee(cle){cle=String(cle);const c=/^carte:/.test(cle);cle=cle.replace(/^carte:/,"");return !ATLAS_PUBLIEES||ATLAS_PUBLIEES.indexOf(cle)>=0||(!c&&ATLAS_GLOBE.indexOf(cle)>=0&&ATLAS_PUBLIEES.indexOf("monde")>=0)||cle==="credits"||cle==="mentions"}   // un continent s'ouvre sur le globe : publié avec la vue monde ; « carte:<k> » (ancienne carte) seulement si la carte l'est
 const ATLAS_AVENIR="À venir prochainement";
 /* Vrai = navigation dans le même onglet, avec fondu de sortie (site final). Faux = nouvel onglet (artefacts). */
 var ATLAS_SAME_TAB=window.ATLAS_SAME_TAB===true;
@@ -252,12 +259,22 @@ function atlasPrefetch(cle){
  }catch(e){} }
 document.addEventListener("pointerover",e=>{ const a=e.target.closest&&e.target.closest("a[data-atlas]"); if(a) atlasPrefetch(a.getAttribute("data-atlas")); },{passive:true});
 document.addEventListener("touchstart",e=>{ const a=e.target.closest&&e.target.closest("a[data-atlas]"); if(a) atlasPrefetch(a.getAttribute("data-atlas")); },{passive:true});
+/* Passage d'une page à globe à l'autre sans fondu au noir : la page qui part fournit window.atlasPhoto() → {src: image JPEG
+   en URI de données, cam: {ll:[lon,lat], R, cx, cy} en pixels CSS} ; la suivante l'affiche dès son chargement (script de tête
+   posé par tools/build_site.py, classe ak-photo du kit), part de cette caméra, puis efface la photo (atlasPhotoFin). Site seulement. */
+function atlasCliche(L){ const W=innerWidth,H=innerHeight,k=Math.min(1,1280/W),c=document.createElement("canvas"); c.width=Math.round(W*k); c.height=Math.round(H*k);
+ const x=c.getContext("2d"); x.fillStyle="#05070d"; x.fillRect(0,0,c.width,c.height);   // canvas plein écran à leur place (globe WebGL ou son repli 2D, calques ; pas les vignettes)
+ for(const e of new Set(L)){ if(!e||!e.width) continue; const r=e.getBoundingClientRect(); if(r.width>=W*.5&&getComputedStyle(e).visibility!=="hidden") x.drawImage(e,r.left*k,r.top*k,r.width*k,r.height*k); }
+ return c.toDataURL("image/jpeg",.82); }
+function atlasPhotoPartir(u){ try{ const f=window.ATLAS_SAME_TAB&&window.atlasPhoto&&window.atlasPhoto(); if(!f||!f.src) return false;
+  sessionStorage.setItem("atlas-photo",JSON.stringify({src:f.src,cam:f.cam||null,t:Date.now(),to:new URL(u,location.href).pathname})); return true; }catch(e){ return false; } }
 function atlasGo(cle,hash){
  if(!atlasPubliee(cle)){if(typeof akToast==="function")akToast(((ATLAS_PAGES.find(p=>p[0]===cle)||[])[1]||"Cette page")+" : "+ATLAS_AVENIR.toLowerCase()+".");return}
  const u=atlasHref(cle,hash);
  if(!window.ATLAS_SAME_TAB){window.open(u,"_blank","noopener");return}
  let memePage=false;try{memePage=new URL(u,location.href).href.split("#")[0]===location.href.split("#")[0]}catch(e){}
  if(memePage){location.href=u;return}
+ if(atlasPhotoPartir(u)){location.href=u;return}   /* page avec un globe : pas de voile noir, la page suivante part de sa photo */
  /* une page peut mettre en scène le départ (accueil : plongée vers le continent) ; elle appelle partir() à la fin */
  let v=document.querySelector(".ak-veil");
  if(!v){v=document.createElement("div");v.className="ak-veil";document.body.appendChild(v);v.offsetWidth}
@@ -311,7 +328,8 @@ function atlasMenu(opt){
   panel.innerHTML='<p class="ak-label">Films</p>'+ATLAS_PAGES.slice(0,2).map(p=>item(p,false)).join("")
    +'<p class="ak-label">'+(atlasPubliee("monde")?'Continents <span>sur le globe':'Cartes <span>'+(ATLAS_PAGES.slice(2).some(p=>atlasPubliee(p[0]))?'de l\'an 1000 à aujourd\'hui':'de l\'an 1000 à aujourd\'hui · '+ATLAS_AVENIR.toLowerCase()))+'</span></p><div class="ak-menu__grid">'+ATLAS_PAGES.slice(2).map(p=>item(p,true)).join("")+'</div>'
    +'<div class="ak-menu__pied"><a data-atlas="credits"'+(page==="credits"?' aria-current="page"':'')+'>Crédits et licences</a><a data-atlas="mentions"'+(page==="mentions"?' aria-current="page"':'')+'>Mentions légales</a>'
-   +'<a href="https://github.com/wallideb/HumanOdyssey" target="_blank" rel="noopener">Code source</a></div>';
+   +'<a href="https://github.com/wallideb/HumanOdyssey" target="_blank" rel="noopener">Code source</a>'
+   +(opt.ancienne&&ATLAS_LINKS[opt.ancienne]&&atlasPubliee("carte:"+opt.ancienne)?'<a data-atlas="carte:'+opt.ancienne+'" data-atlas-hash="annee=1000">Ancienne carte '+(nom(opt.ancienne)?"("+nom(opt.ancienne)+")":"")+'</a>':"")+'</div>';   // opt.ancienne : clé d'une carte gardée en réserve (vue monde)
   atlasLinks(panel);
  }
  const cibles=()=>[btn].concat([].slice.call(panel.querySelectorAll("a")));
@@ -338,11 +356,11 @@ function atlasMenu(opt){
 }
 
 /* ---- Petits comportements partagés ---- */
-/* Message bref en bas de l'écran : akToast("Lien copié") */
-function akToast(texte,duree){
+/* Message bref en bas de l'écran : akToast("Lien copié"[, durée, icône]) */
+function akToast(texte,duree,icone){
  let t=akToast.el;
  if(!t){t=akToast.el=document.createElement("div");t.className="ak-toast";t.setAttribute("role","status");document.body.appendChild(t);t.offsetWidth}
- t.innerHTML=(typeof akIcon==="function"?akIcon("coche",18):"")+"<span></span>";t.lastChild.textContent=texte;
+ t.innerHTML=(typeof akIcon==="function"?akIcon(icone||"coche",18):"")+"<span></span>";t.lastChild.textContent=texte;
  t.classList.add("is-on");clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove("is-on"),duree||2400);return t;
 }
 /* Bascule segmentée : <div class="ak-seg" role="radiogroup"><button role="radio" aria-checked="true" data-value="essentiel">…

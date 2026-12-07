@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<script>window.ATLAS_SAME_TAB=true</script>
+<script>window.ATLAS_SAME_TAB=true;try{var P=JSON.parse(sessionStorage.getItem("atlas-photo")||"null");sessionStorage.removeItem("atlas-photo");if(P&&Date.now()-P.t<15000&&P.to===location.pathname){window.ATLAS_PHOTO=P;var d=document.documentElement;d.classList.add("ak-noveil","ak-photo");d.style.setProperty("--ak-photo","url("+JSON.stringify(P.src)+")");setTimeout(atlasPhotoFin,4000)}}catch(e){}function atlasPhotoFin(){var d=document.documentElement;if(!d.classList.contains("ak-photo")||d.classList.contains("ak-photo-fin"))return;d.classList.add("ak-photo-fin");setTimeout(function(){d.classList.remove("ak-photo","ak-photo-fin");d.style.removeProperty("--ak-photo")},600)}</script>
 <title>Human Odyssey — Atlas des histoires humaines</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 
-<link rel="stylesheet" href="assets/atlas-kit.css?v=2222d6e3">
-<link rel="preload" as="image" href="assets/terre_2048.jpg?v=e64ec884">
+<link rel="stylesheet" href="assets/atlas-kit.css?v=0a88d171">
+<link rel="preload" as="fetch" crossorigin href="assets/terre_2048.jpg?v=e64ec884">
 <link rel="stylesheet" href="assets/polices/polices.css">
 <style>
 
@@ -41,6 +41,7 @@ html,body{margin:0;height:100%;background:#05070d;overflow:hidden}
 .dlb{font:500 13px var(--ak-f-mono);fill:#ffc49c;paint-order:stroke;stroke:var(--halo);stroke-width:3.4px;stroke-linejoin:round}
 .dlb.early{fill:#ddd2ff}
 .hov{font:400 22px var(--ak-f-display);fill:#f2ead6;paint-order:stroke;stroke:var(--halo);stroke-width:5px;text-anchor:middle;pointer-events:none}
+.rest{font:400 16px var(--ak-f-display);fill:rgba(242,234,214,.78);paint-order:stroke;stroke:var(--halo);stroke-width:4px;text-anchor:middle;pointer-events:none}
 .hov2{font:500 12.5px var(--ak-f-mono);fill:#ffd36b;paint-order:stroke;stroke:var(--halo);stroke-width:4px;text-anchor:middle;letter-spacing:.08em;pointer-events:none}
 /* voiles de lisibilité (aucun texte posé sur l'image sans voile) */
 .ac-voile{position:absolute;inset:0;z-index:2;pointer-events:none;opacity:0;transition:opacity .7s ease}
@@ -107,10 +108,11 @@ html,body{margin:0;height:100%;background:#05070d;overflow:hidden}
 .ac-pop__plus{display:inline-grid;place-items:center;vertical-align:middle;width:26px;height:26px;margin:-4px -6px -4px 4px;padding:0;border:0;border-radius:6px;background:none;color:var(--ak-muted);cursor:pointer}
 .ac-pop__plus::before{content:"";border-style:solid;border-width:5px 0 5px 7px;border-color:transparent transparent transparent currentColor;transition:transform .2s ease}
 .ac-pop.is-ouvert .ac-pop__plus::before{transform:rotate(90deg)} .ac-pop__plus:hover{color:var(--ak-ink)}
-.ac-pop__plus[hidden]{display:none}
+.ac-pop__plus[hidden]{display:none} .ac-pop__plus{position:relative} .ac-pop__plus::after{content:"";position:absolute;inset:-9px}   /* zone touchable de 44 px */
+a[data-atlas="credits"],a[data-atlas="mentions"]{white-space:nowrap}
 .ac-pop__n{display:inline-block}
 @media (max-width:899px),(max-height:560px) and (pointer:coarse){.ac-pop{left:50%;top:var(--pop-top,112px);transform:translateX(-50%);max-width:calc(100% - 32px);width:max-content;padding:3px 10px 4px;text-align:center}
- .ac-pop__lbl,.ac-pop__n{display:inline}.ac-pop__lbl{font-size:10px}.ac-pop__n,.ac-pop.is-vide .ac-pop__n{margin:0 0 0 6px;font:500 14px/1.2 var(--ak-f-body)}.ac-pop__note{margin-top:1px;font-size:12px;line-height:1.25;max-width:330px;text-wrap:balance}}
+ .ac-pop__lbl,.ac-pop__n{display:inline}.ac-pop__lbl{font-size:11px}.ac-pop__n,.ac-pop.is-vide .ac-pop__n{margin:0 0 0 6px;font:500 14px/1.2 var(--ak-f-body)}.ac-pop__note{margin-top:1px;font-size:12px;line-height:1.25;max-width:330px;text-wrap:balance}}
 .ac-vitesse{min-width:46px;padding:0 8px;font:500 13px var(--ak-f-mono)}
 .ac-carton .ak-card__date{justify-content:flex-start}
 .ac-carton .ak-sources{margin-top:2px}
@@ -118,7 +120,7 @@ html,body{margin:0;height:100%;background:#05070d;overflow:hidden}
 .ac-sig{margin-left:auto;color:var(--ak-muted)}
 /* « Continuer » : flèche ronde, à droite du pied du carton (décembre 2026, demande de l'utilisateur : bouton moins encombrant) */
 .ac-carton__pied{display:flex;align-items:center} #bContinuer{order:9} #bContinuer.ak-btn--icon{border-radius:999px;width:44px;height:44px}
-.ac-tete{display:flex;align-items:center;gap:4px} .ac-tete .ak-card__date{flex:1;margin:0} .ac-tete .ac-sig{margin-left:0} .ac-tete #bContinuer.ak-btn--icon{width:40px;height:40px}.ac-sig:hover{color:var(--ak-ink)}
+.ac-tete{display:flex;align-items:center;gap:4px;min-height:40px} .ac-tete .ak-card__date{flex:1;margin:0} .ac-tete .ac-sig{margin-left:0} .ac-tete #bContinuer.ak-btn--icon{width:40px;height:40px}.ac-sig:hover{color:var(--ak-ink)}
 .ac-carton__pied{flex:none;padding:12px 18px 14px;border-top:1px solid var(--ak-line)}
 .ac-carton .ak-card__text{font-size:15.5px}
 .ac-carton .ak-card__bar i{transition:width .12s linear}
@@ -141,7 +143,7 @@ html,body{margin:0;height:100%;background:#05070d;overflow:hidden}
 .ac-apercu.is-on{opacity:1;visibility:visible;transform:none;transition:opacity .16s,transform .16s,visibility 0s}
 .ac-apercu .ak-label{color:var(--ak-gold-ink)}
 /* choix des explorations */
-.ac-explorer{position:absolute;z-index:7;top:0;right:0;bottom:0;width:min(62%,900px);overflow-y:auto;overscroll-behavior:contain;-webkit-mask-image:linear-gradient(180deg,transparent 10px,#000 70px);mask-image:linear-gradient(180deg,transparent 10px,#000 70px);padding:78px max(28px,env(safe-area-inset-right,0px)) 0 28px}
+.ac-explorer{position:absolute;z-index:7;top:0;right:0;bottom:0;width:min(62%,900px);overflow-y:auto;overscroll-behavior:contain;-webkit-mask-image:linear-gradient(180deg,transparent 60px,#000 100px);mask-image:linear-gradient(180deg,transparent 60px,#000 100px);padding:78px max(28px,env(safe-area-inset-right,0px)) 0 28px}
 .ac-ex-in{display:grid;gap:22px;padding-bottom:36px}
 .ac-ex-tete{display:grid;gap:10px}
 .ac-ex-tete .ak-label,.ac-ex-sec .ak-label{color:var(--ak-gold-ink)}
@@ -157,6 +159,9 @@ html,body{margin:0;height:100%;background:#05070d;overflow:hidden}
 .ac-rad__c .ak-label{margin:0;max-width:150px}
 .ac-rad__x{width:56px;height:56px;border-radius:50%}
 .ac-rad__it{position:absolute;left:var(--cx);top:var(--cy);width:var(--iw);padding:10px 12px;border:1px solid var(--ak-line);border-radius:14px;background:rgba(11,18,32,.92);color:inherit;text-decoration:none;font:500 13.5px/1.3 var(--ak-f-body);text-align:center;opacity:0;transform:translate(-50%,-50%) scale(.3);transition:transform .45s var(--ak-ease),opacity .3s,border-color .2s;transition-delay:calc(var(--i)*45ms)}
+.ac-rad__ap{position:absolute;left:calc(var(--cx) + var(--R) + var(--iw)/2 + 40px);right:32px;top:var(--cy);transform:translateY(-50%);max-width:440px;padding:22px 24px;border:1px solid var(--ak-line);border-radius:var(--ak-r);background:rgba(11,18,32,.9);opacity:0;transition:opacity .3s}
+.ac-rad.is-on .ac-rad__ap{opacity:1}.ac-rad__ap h3{margin:6px 0 10px;font:400 26px/1.15 var(--ak-f-display);text-wrap:balance}.ac-rad__ap p{margin:0 0 16px;font-size:15px;line-height:1.55;color:var(--ak-muted)}
+@media (max-width:1099px){.ac-rad__ap{display:none}}   /* aperçu de la visite survolée : il occupe la moitié vide de l'écran (grand écran seulement) */
 .ac-rad__it small{display:block;margin-top:4px;font:500 11px var(--ak-f-mono);color:var(--ak-gold);letter-spacing:.04em}
 .ac-rad__it:hover,.ac-rad__it:focus-visible{border-color:var(--ak-gold)}
 .ac-rad.is-on .ac-rad__it{opacity:1;transform:translate(-50%,-50%) translate(var(--dx),var(--dy))}
@@ -213,10 +218,11 @@ html,body{margin:0;height:100%;background:#05070d;overflow:hidden}
  .ac-voile--e{background:linear-gradient(180deg,rgba(5,7,13,.2) 0,rgba(5,7,13,.5) 30%)}
  .ac-ouverture{left:20px;right:20px;top:74px;transform:none;width:auto;gap:15px}
  .ac-ouverture .ak-lead{font-size:16px}
+ .ac-ouverture .ac-lien{align-self:flex-start;padding:0 12px;border-radius:999px;background:rgba(5,7,13,.62)}   /* lisible sur les déserts clairs du globe */
  .ac-actions{display:grid;width:100%;gap:9px}
  .ac-actions .ak-btn{width:100%}
  .ac-large{display:none}
- .ac-etroit{display:inline}
+ #bFilm{width:44px;padding:0;justify-content:center} #bFilm .ac-etroit{display:none} .ac-haut .ak-brand{font-size:16px;gap:7px;padding-right:8px}   /* téléphone : icône seule, le nom de l'atlas tient sur une ligne */
  .ac-horloge{top:62px}
  /* téléphone couché : le carton tient entre la barre du haut et le lecteur, son texte défile (retour de l'utilisateur, 5 décembre) */
  .is-paysage .ac-carton{left:auto;right:10px;top:62px;bottom:auto;width:calc(50% - 16px);max-height:calc(100% - 146px - env(safe-area-inset-bottom,0px))}
@@ -267,13 +273,13 @@ html,body{margin:0;height:100%;background:#05070d;overflow:hidden}
  <div class="ac-haut">
   <div class="ak-autohide" id="menu"></div>
   <span class="ac-pousse"></span>
-  <button type="button" class="ak-btn ak-glass" id="bFilm"><span data-ak-icon="film" data-ak-size="18"></span><span class="ac-large" id="bFilmTxt">Revoir le film</span><span class="ac-etroit">Film</span></button>
+  <button type="button" class="ak-btn ak-glass" id="bFilm" aria-label="Revoir le film"><span data-ak-icon="film" data-ak-size="18"></span><span class="ac-large" id="bFilmTxt">Revoir le film</span><span class="ac-etroit">Film</span></button>
   <button type="button" class="ak-btn ak-btn--icon ak-glass" id="bSon" aria-pressed="true" aria-label="Musique" data-ak-tip="Musique (M)" data-ak-tip-pos="bottom"></button>
   <button type="button" class="ak-btn ak-btn--icon ak-glass ak-autohide" id="bPlein" aria-label="Plein écran" data-ak-tip="Plein écran (F)" data-ak-tip-pos="bottom" hidden></button>
  </div>
 
  <section class="ac-ouverture ac-si-ouverture" id="ouverture" aria-labelledby="oTitre">
-  <p class="ak-label">De l'apparition d'Homo sapiens au monde actuel</p>
+  <p class="ak-label">Des premiers outils de pierre au monde actuel</p>
   <h1 class="ak-display" id="oTitre">Human Odyssey<span class="ac-soustitre">Atlas des histoires humaines</span></h1>
   <p class="ak-lead" id="oPhrase"></p>
   <p class="ac-info" id="oInfo"></p>
@@ -358,7 +364,7 @@ html,body{margin:0;height:100%;background:#05070d;overflow:hidden}
     <h2 class="ak-h">À propos de cet atlas</h2>
     <p>Cet « atlas » historique de l'espèce humaine est gratuit, en accès libre, et réalisé pour informer. <b>Il peut contenir des erreurs</b> : vérifiez toute information de manière indépendante avant de vous en servir. Les cartes présentent des frontières, des dates et des localisations approximatives et simplifiées : elles aident à situer et à comparer, elles ne remplacent pas un ouvrage de référence.</p>
     <p>Les faits sont rapportés à titre informatif, sans prise de parti. Ils viennent principalement de Wikipédia ; quand elle est la seule source disponible pour un fait, elle a été jugée suffisante. Lorsque les sources divergent, une fourchette ou l'écart est indiqué dans la fiche concernée.</p>
-    <p id="exAvert"></p>
+    <p id="exAvert" class="avert"><b>Avertissement :</b> cet atlas ne couvre pas l'Antiquité au sens occidental du terme, de l'apparition de l'écriture (vers 3300 av. J.-C. en Mésopotamie) à la chute de l'Empire romain d'Occident (476). Les résumés « avant l'an 1000 » de chaque carte n'en donnent qu'un aperçu. Elle fait l'objet d'un film à part, plus général et moins détaillé, car les traces écrites et archéologiques sont très inégales d'une région du monde à l'autre : <a data-atlas='antiquite'>Le monde antique, de l'écriture à 476</a>.</p>
     <p><b>Principales sources utilisées</b></p>
     <ul>
      <li>Wikipédia, en français et en anglais : première source, consultée article par article et citée dans chaque fiche ;</li>
@@ -431,9 +437,16 @@ const ATLAS_LINKS={
 /* Pages publiées (interrupteur unique) : null = toutes. tools/build_site.py remplace null par la liste de publication.json
    pour la version visée (main : accueil et film antique pour l'instant). Une page absente de la liste reste dans le dépôt et
    dans les menus, grisée, avec « À venir prochainement » ; ses liens ne mènent nulle part. Crédits et mentions : toujours publiés. */
-const ATLAS_PUBLIEES=["accueil", "antiquite"];
+const ATLAS_PUBLIEES=["accueil", "antiquite", "monde"];
 /* Une seule règle « téléphone » pour toutes les pages (debout : largeur < 900 px ; couché : hauteur ≤ 560 px sur écran tactile) */
 /* Plein écran (bouton et touche F) : une seule version pour toutes les pages. Renvoie la bascule. */
+/* Lecture d'un film : l'écran ne se met pas en veille (API Screen Wake Lock, là où le navigateur la propose ; demande de
+   l'utilisateur, 7 décembre 2026). Le verrou tombe quand la page est cachée : il est repris au retour si la lecture continue. */
+let atlasVeille=null, atlasVeilleOn=false;
+function atlasEveil(on){ atlasVeilleOn=!!on; if(!navigator.wakeLock) return;
+ if(on&&!atlasVeille) navigator.wakeLock.request("screen").then(v=>{ atlasVeille=v; v.addEventListener("release",()=>{ if(atlasVeille===v) atlasVeille=null; }); if(!atlasVeilleOn) v.release(); }).catch(()=>{});
+ else if(!on&&atlasVeille){ atlasVeille.release(); atlasVeille=null; } }
+document.addEventListener("visibilitychange",()=>{ if(document.visibilityState==="visible"&&atlasVeilleOn&&!atlasVeille) atlasEveil(true); });
 function atlasPleinEcran(btn,cible){
  const d=document, el=()=>d.fullscreenElement||d.webkitFullscreenElement, ok=!!(d.fullscreenEnabled||d.webkitFullscreenEnabled)&&!!(cible.requestFullscreen||cible.webkitRequestFullscreen);
  const maj=()=>{ const on=!!el(), t=on?"Quitter le plein écran":"Plein écran"; btn.innerHTML=akIcon(on?"reduire":"plein-ecran"); btn.setAttribute("aria-label",t); btn.setAttribute("data-ak-tip",t+" (F)"); };
@@ -443,7 +456,7 @@ function atlasPleinEcran(btn,cible){
 const ATLAS_VITESSES=[1,1.5,.75];   // vitesses de lecture des films (bouton qui les fait défiler)
 const ATLAS_TEL="(max-width:899px), (max-height:560px) and (pointer:coarse)";
 function atlasTel(){ return matchMedia(ATLAS_TEL).matches; }
-function atlasPubliee(cle){cle=String(cle).replace(/^carte:/,"");return !ATLAS_PUBLIEES||ATLAS_PUBLIEES.indexOf(cle)>=0||cle==="credits"||cle==="mentions"}
+function atlasPubliee(cle){cle=String(cle);const c=/^carte:/.test(cle);cle=cle.replace(/^carte:/,"");return !ATLAS_PUBLIEES||ATLAS_PUBLIEES.indexOf(cle)>=0||(!c&&ATLAS_GLOBE.indexOf(cle)>=0&&ATLAS_PUBLIEES.indexOf("monde")>=0)||cle==="credits"||cle==="mentions"}   // un continent s'ouvre sur le globe : publié avec la vue monde ; « carte:<k> » (ancienne carte) seulement si la carte l'est
 const ATLAS_AVENIR="À venir prochainement";
 /* Vrai = navigation dans le même onglet, avec fondu de sortie (site final). Faux = nouvel onglet (artefacts). */
 var ATLAS_SAME_TAB=window.ATLAS_SAME_TAB===true;
@@ -513,12 +526,22 @@ function atlasPrefetch(cle){
  }catch(e){} }
 document.addEventListener("pointerover",e=>{ const a=e.target.closest&&e.target.closest("a[data-atlas]"); if(a) atlasPrefetch(a.getAttribute("data-atlas")); },{passive:true});
 document.addEventListener("touchstart",e=>{ const a=e.target.closest&&e.target.closest("a[data-atlas]"); if(a) atlasPrefetch(a.getAttribute("data-atlas")); },{passive:true});
+/* Passage d'une page à globe à l'autre sans fondu au noir : la page qui part fournit window.atlasPhoto() → {src: image JPEG
+   en URI de données, cam: {ll:[lon,lat], R, cx, cy} en pixels CSS} ; la suivante l'affiche dès son chargement (script de tête
+   posé par tools/build_site.py, classe ak-photo du kit), part de cette caméra, puis efface la photo (atlasPhotoFin). Site seulement. */
+function atlasCliche(L){ const W=innerWidth,H=innerHeight,k=Math.min(1,1280/W),c=document.createElement("canvas"); c.width=Math.round(W*k); c.height=Math.round(H*k);
+ const x=c.getContext("2d"); x.fillStyle="#05070d"; x.fillRect(0,0,c.width,c.height);   // canvas plein écran à leur place (globe WebGL ou son repli 2D, calques ; pas les vignettes)
+ for(const e of new Set(L)){ if(!e||!e.width) continue; const r=e.getBoundingClientRect(); if(r.width>=W*.5&&getComputedStyle(e).visibility!=="hidden") x.drawImage(e,r.left*k,r.top*k,r.width*k,r.height*k); }
+ return c.toDataURL("image/jpeg",.82); }
+function atlasPhotoPartir(u){ try{ const f=window.ATLAS_SAME_TAB&&window.atlasPhoto&&window.atlasPhoto(); if(!f||!f.src) return false;
+  sessionStorage.setItem("atlas-photo",JSON.stringify({src:f.src,cam:f.cam||null,t:Date.now(),to:new URL(u,location.href).pathname})); return true; }catch(e){ return false; } }
 function atlasGo(cle,hash){
  if(!atlasPubliee(cle)){if(typeof akToast==="function")akToast(((ATLAS_PAGES.find(p=>p[0]===cle)||[])[1]||"Cette page")+" : "+ATLAS_AVENIR.toLowerCase()+".");return}
  const u=atlasHref(cle,hash);
  if(!window.ATLAS_SAME_TAB){window.open(u,"_blank","noopener");return}
  let memePage=false;try{memePage=new URL(u,location.href).href.split("#")[0]===location.href.split("#")[0]}catch(e){}
  if(memePage){location.href=u;return}
+ if(atlasPhotoPartir(u)){location.href=u;return}   /* page avec un globe : pas de voile noir, la page suivante part de sa photo */
  /* une page peut mettre en scène le départ (accueil : plongée vers le continent) ; elle appelle partir() à la fin */
  let v=document.querySelector(".ak-veil");
  if(!v){v=document.createElement("div");v.className="ak-veil";document.body.appendChild(v);v.offsetWidth}
@@ -572,7 +595,8 @@ function atlasMenu(opt){
   panel.innerHTML='<p class="ak-label">Films</p>'+ATLAS_PAGES.slice(0,2).map(p=>item(p,false)).join("")
    +'<p class="ak-label">'+(atlasPubliee("monde")?'Continents <span>sur le globe':'Cartes <span>'+(ATLAS_PAGES.slice(2).some(p=>atlasPubliee(p[0]))?'de l\'an 1000 à aujourd\'hui':'de l\'an 1000 à aujourd\'hui · '+ATLAS_AVENIR.toLowerCase()))+'</span></p><div class="ak-menu__grid">'+ATLAS_PAGES.slice(2).map(p=>item(p,true)).join("")+'</div>'
    +'<div class="ak-menu__pied"><a data-atlas="credits"'+(page==="credits"?' aria-current="page"':'')+'>Crédits et licences</a><a data-atlas="mentions"'+(page==="mentions"?' aria-current="page"':'')+'>Mentions légales</a>'
-   +'<a href="https://github.com/wallideb/HumanOdyssey" target="_blank" rel="noopener">Code source</a></div>';
+   +'<a href="https://github.com/wallideb/HumanOdyssey" target="_blank" rel="noopener">Code source</a>'
+   +(opt.ancienne&&ATLAS_LINKS[opt.ancienne]&&atlasPubliee("carte:"+opt.ancienne)?'<a data-atlas="carte:'+opt.ancienne+'" data-atlas-hash="annee=1000">Ancienne carte '+(nom(opt.ancienne)?"("+nom(opt.ancienne)+")":"")+'</a>':"")+'</div>';   // opt.ancienne : clé d'une carte gardée en réserve (vue monde)
   atlasLinks(panel);
  }
  const cibles=()=>[btn].concat([].slice.call(panel.querySelectorAll("a")));
@@ -599,11 +623,11 @@ function atlasMenu(opt){
 }
 
 /* ---- Petits comportements partagés ---- */
-/* Message bref en bas de l'écran : akToast("Lien copié") */
-function akToast(texte,duree){
+/* Message bref en bas de l'écran : akToast("Lien copié"[, durée, icône]) */
+function akToast(texte,duree,icone){
  let t=akToast.el;
  if(!t){t=akToast.el=document.createElement("div");t.className="ak-toast";t.setAttribute("role","status");document.body.appendChild(t);t.offsetWidth}
- t.innerHTML=(typeof akIcon==="function"?akIcon("coche",18):"")+"<span></span>";t.lastChild.textContent=texte;
+ t.innerHTML=(typeof akIcon==="function"?akIcon(icone||"coche",18):"")+"<span></span>";t.lastChild.textContent=texte;
  t.classList.add("is-on");clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove("is-on"),duree||2400);return t;
 }
 /* Bascule segmentée : <div class="ak-seg" role="radiogroup"><button role="radio" aria-checked="true" data-value="essentiel">…
@@ -675,7 +699,7 @@ function atlasInsecables(selecteurs){
  if(document.readyState==="loading") document.addEventListener("DOMContentLoaded",monte); else monte();
  return obs; }
 </script>
-<script src="assets/terre.js?v=deb0d848"></script>
+<script src="assets/terre.js?v=7f7b078b"></script>
 <script>createTerre.fournir(2048,"assets/terre_2048.jpg?v=e64ec884")</script>
 <script>
 (()=>{
@@ -692,7 +716,7 @@ const CONFIG=Object.assign({
    rencontres avec d'autres humains, chien, agriculture, bétail, chat, cheval — d'après les articles Wikipédia cités). Seules retouches : adresses des pages retirées (ATLAS_LINKS du kit) et, dans la dernière étape,
    « dans la colonne d'exploration » devenu « dans la liste » (la colonne n'existe plus). */
 const E="https://en.wikipedia.org/wiki/";
-const INSP="Cet atlas vise à mettre en perspective les grandes Histoires qui ont mené l'espèce humaine jusqu'au monde moderne. Le but de cet outil ludique et informatif est de permettre à l'ensemble des utilisateurs de mettre en perspective ces avancées et phases asynchrones des différentes civilisations sur l'ensemble de la planète. La richesse de ces civilisations, constituées de différents peuples, États et cultures, ainsi que leurs interactions, qu'elles soient brutales ou harmonieuses, ont conduit à l'état actuel de notre monde, et nous nous devons de tirer les leçons positives et négatives de cette grande Histoire. L'information mise à disposition ici est forcément incomplète et repose sur la disponibilité des traces, sources et documents fiables. Elle ne reflète que très peu la complémentarité des êtres humains, leurs savoirs et savoir-faire, leurs relations au monde animal et végétal, et ne traite pas les aspects sociaux et sociétaux qui sont partie intégrante de l'évolution humaine. Cet atlas n'est qu'une photo dynamique, qu'il faut compléter par une étude plus approfondie des Humains et de leurs merveilleuses facultés individuelles et collectives. Ce voyage commencera par une courte introduction en Afrique, avant de vous laisser le choix de votre exploration… Bon voyage !";
+const INSP="Cet atlas vise à mettre en perspective les grandes Histoires qui ont mené l'espèce humaine jusqu'au monde moderne. Le but de cet outil ludique et informatif est de permettre à l'ensemble des utilisateurs de mettre en perspective ces avancées et phases asynchrones des différentes civilisations sur l'ensemble de la planète. La richesse de ces civilisations, constituées de différents peuples, États et cultures, ainsi que leurs interactions, qu'elles soient brutales ou harmonieuses, ont conduit à l'état actuel de notre monde, et nous nous devons de tirer les leçons positives et négatives de cette grande Histoire. L'information mise à disposition ici est forcément incomplète et repose sur la disponibilité des traces, sources et documents fiables. Elle ne reflète que très peu la complémentarité des êtres humains, leurs savoirs et savoir-faire, leurs relations au monde animal et végétal, et ne traite pas les aspects sociaux et sociétaux qui sont partie intégrante de l'évolution humaine. Cet atlas n'est qu'une photo dynamique, qu'il faut compléter par une étude plus approfondie des Humains et de leurs merveilleuses facultés individuelles et collectives. Ce voyage commencera par un court film, « Le peuplement de la Terre », avant de vous laisser le choix de votre exploration… Bon voyage !";
 
 /* Continents : lien, centre de vue, test d'appartenance (approximatif, par grandes zones lon/lat) */
 const CONT={
@@ -742,15 +766,15 @@ const STEPS=[
   x:"L'homme de Tianyuan, découvert près de Pékin, est daté par le radiocarbone de 42 000 à 39 000 ans.",s:[["Homme de Tianyuan",E+"Tianyuan_man"]]},
  {t:"Au-delà du cercle arctique",d:"il y a ≈ 32 000 ans",view:[125,58],k:"main",r:[{p:[[115.9,39.6],[122,52],[135.4,70.7]],k:"main",d:"≈ 32 000 ans"}],m:[{at:[135.4,70.7],l:"Yana · ≈ 32 000 ans"}],
   x:"Le site de Yana, en Sibérie arctique, montre que des chasseurs vivent dans le Grand Nord il y a environ 32 000 ans (27 000 ans radiocarbone).",s:[["Site de Yana",E+"Yana_Rhinoceros_Horn_Site"]]},
- {t:"Le chien, compagnon avant l'agriculture",d:"il y a ≈ 30 000 – 15 000 ans",view:[70,50],k:"main",m:[{at:[2,47],l:"Europe de l'Ouest (région)"},{at:[65,45],l:"Asie centrale (région)"},{at:[110,35],l:"Asie de l'Est (région)"},{at:[100,62],l:"Sibérie (région)"}],
+ {t:"Le chien, compagnon avant l'agriculture",d:"il y a ≈ 30 000 – 15 000 ans",view:[70,50],k:"main",m:[{at:[2,47],l:"Europe de l'Ouest"},{at:[65,45],l:"Asie centrale"},{at:[110,35],l:"Asie de l'Est"},{at:[100,62],l:"Sibérie"}],
   x:"Le chien descend du loup. Sa domestication commence il y a environ 30 000 à 15 000 ans, bien avant celle des plantes et des autres animaux. Le lieu reste débattu (Asie centrale, Asie de l'Est, Europe de l'Ouest) ; une revue de 2021 la situe en Sibérie, il y a 26 000 à 19 700 ans.",s:[["Domestication du chien",E+"Domestication_of_the_dog"]]},
  {t:"Par la Béringie, vers les Amériques",d:"il y a 23 000 – 21 000 ans",view:[-150,52],k:"main",r:[{p:[[135.4,70.7],[170,66],[-168,65.5],[-150,61],[-130,52],[-112,40],[-106.3,32.8]],k:"main",d:"23 000 – 21 000 ans"}],m:[{at:[-106.3,32.8],l:"White Sands"}],
   x:"Par la Béringie, qui reliait alors l'Asie et l'Amérique, des humains gagnent le continent américain. Les empreintes de pas de White Sands (Nouveau-Mexique) sont datées de 21 000 à 23 000 ans.",s:[["Empreintes de White Sands",E+"White_Sands_footprints"],["Peuplement des Amériques",E+"Settlement_of_the_Americas"]]},
  {t:"Jusqu'au sud de l'Amérique",d:"il y a ≈ 14 500 ans",view:[-85,-5],k:"main",r:[{p:[[-106.3,32.8],[-95,17],[-80,5],[-78,-12],[-72,-28],[-73.2,-41.5]],k:"main",d:"≈ 14 500 ans"}],m:[{at:[-73.2,-41.5],l:"Monte Verde · ≈ 14 500 ans"}],
   x:"Le site de Monte Verde (Chili), longtemps daté d'environ 14 500 ans, a fait admettre une présence humaine avant Clovis ; sa datation est contestée depuis 2026, mais d'autres sites, comme White Sands, soutiennent un peuplement pré-Clovis.",s:[["Monte Verde",E+"Monte_Verde"]]},
- {t:"L'agriculture",d:"à partir du IXe millénaire av. J.-C.",view:[42,32],k:"main",m:[{at:[40,35],l:"Croissant fertile (région)"}],
+ {t:"L'agriculture",d:"à partir du IXe millénaire av. J.-C.",view:[42,32],k:"main",m:[{at:[40,35],l:"Croissant fertile"}],
   x:"Au Proche-Orient, dans le Croissant fertile, des humains commencent à cultiver des plantes et à vivre en villages permanents, à partir du IXe millénaire av. J.-C. ; la transition s'étale sur près de 4 000 ans. L'agriculture naît aussi, séparément, dans au moins sept ou huit autres régions du monde et à des époques différentes : peut-être dès 10 000 av. J.-C. en Mélanésie, vers 2 500 av. J.-C. en Afrique subsaharienne. Avec elle viennent les villages, puis les premières villes, où commence le film « Le monde antique ».",s:[["Révolution néolithique","https://fr.wikipedia.org/wiki/R%C3%A9volution_n%C3%A9olithique"]]},
- {t:"Le bétail",d:"il y a ≈ 10 500 ans",view:[45,33],k:"main",m:[{at:[33,39],l:"Anatolie centrale (région)"},{at:[36,33.5],l:"Levant"},{at:[48,36],l:"Ouest de l'Iran"},{at:[67.617,29.383],l:"Mehrgarh"}],
+ {t:"Le bétail",d:"il y a ≈ 10 500 ans",view:[45,33],k:"main",m:[{at:[33,39],l:"Anatolie centrale"},{at:[36,33.5],l:"Levant"},{at:[48,36],l:"Ouest de l'Iran"},{at:[67.617,29.383],l:"Mehrgarh"}],
   x:"Il y a environ 10 500 ans, des aurochs sauvages sont domestiqués en Anatolie centrale, au Levant et dans l'ouest de l'Iran : ce sont les ancêtres des bovins taurins. Une autre domestication, à Mehrgarh (nord-ouest du Pakistan), il y a 7 000 à 6 000 ans, donne le zébu.",s:[["Bovins",E+"Cattle"],["Zébu",E+"Zebu"],["Mehrgarh",E+"Mehrgarh"]]},
  {t:"Le chat, gardien des greniers",d:"il y a ≈ 9 500 ans",view:[34,34],k:"main",m:[{at:[33.11,34.675],l:"Shillourokambos (Chypre)"}],
   x:"Le chat domestique descend du chat sauvage d'Afrique, au Proche-Orient. Le stockage du grain attire les souris et les rats, qui attirent les chats. À Shillourokambos, près de Limassol (Chypre), une tombe néolithique vieille d'environ 9 500 ans réunit un humain et un chat, sans doute apprivoisé plutôt que domestiqué.",s:[["Histoire du chat","https://fr.wikipedia.org/wiki/Histoire_du_chat"],["Shillourokambos",E+"Shillourokambos"]]},
@@ -763,7 +787,7 @@ const STEPS=[
  {t:"La dernière grande terre habitable",d:"1320 – 1350 apr. J.-C.",view:[-175,-30],k:"main",r:[{p:[[-159.8,-21.2],[-170,-28],[179,-35],[174.8,-41.3]],k:"main",d:"1320 – 1350 apr. J.-C."}],m:[{at:[174.8,-41.3],l:"Nouvelle-Zélande · vers 1250 – 1300 apr. J.-C."}],
   x:"Des Polynésiens atteignent la Nouvelle-Zélande à la fin du XIIIe siècle (datations radiocarbone récentes : vers 1250-1300 apr. J.-C.) ; la société maorie dite classique se met en place vers 1600.",s:[["Histoire de la Nouvelle-Zélande",E+"History_of_New_Zealand"]]},
  {t:"À vous de choisir",d:"de l'an 1000 à aujourd'hui",view:[20,10],k:"main",end:true,
-  x:"Tous les continents habitables sont peuplés. Les cartes de cet atlas reprennent l'histoire à partir de l'an 1000 : royaumes, empires, échanges et conflits, jusqu'au monde actuel. Cliquez sur un continent du globe ou choisissez votre exploration dans la liste.<span class=\"avert\"><b>Avertissement :</b> cet atlas ne couvre pas l'Antiquité au sens occidental du terme, de l'apparition de l'écriture (vers 3300 av. J.-C. en Mésopotamie) à la chute de l'Empire romain d'Occident (476). Les résumés « avant l'an 1000 » de chaque carte n'en donnent qu'un aperçu. Elle fait l'objet d'un film à part, plus général et moins détaillé, car les traces écrites et archéologiques sont très inégales d'une région du monde à l'autre : <a data-atlas='antiquite'>Le monde antique, de l'écriture à 476</a>.</span>",s:[]}
+  x:"Tous les continents habitables sont peuplés. Les cartes de cet atlas reprennent l'histoire à partir de l'an 1000 : royaumes, empires, échanges et conflits, jusqu'au monde actuel. Cliquez sur un continent du globe ou choisissez votre exploration dans la liste.<span class=\"avert\">L'Antiquité, de l'écriture à 476, a son propre film : <a data-atlas='antiquite'>Le monde antique</a>. <a href='#exAvert' data-apropos>En savoir plus</a></span>",s:[]}
 ];
 const IMAGES_ETAPES={
  "Les premiers humains": {
@@ -1246,12 +1270,16 @@ function tracer(){
  if(st&&st.m) for(const m of st.m){ if(!visible(m.at)) continue; const p=proj(m.at), op=RM?1:clamp((tAnim-(st.r?1700:400))/500,0,1);
   hm+='<g class="mk"><circle class="pulse" cx="'+p[0].toFixed(1)+'" cy="'+p[1].toFixed(1)+'" r="5"/><circle class="dot" cx="'+p[0].toFixed(1)+'" cy="'+p[1].toFixed(1)+'" r="5"/></g>';
   if(op>0) ht+=placer(p,m.l,op,pris,points.filter(q=>q!==null&&(q[0]!==p[0]||q[1]!==p[1]))); }
+ if(mode==="explorer"&&!radK){ const xl=(document.querySelector(".ac-ex-in")||{getBoundingClientRect:()=>({left:0})}).getBoundingClientRect().left, xMax=xl>innerWidth*.3?xl-8:innerWidth-8;   // nom entier ou rien : ni coupé par le bord, ni passé sous le panneau
+  for(const k in CONT) if(k!==hoverK&&ATLAS_LINKS[k]&&visible(CONT[k].c)){ const p=proj(CONT[k].c), w=CONT[k].n.length*4.6+4; if(p[0]-w<8||p[0]+w>xMax||p[1]<84) continue; hh+='<text class="rest" x="'+p[0].toFixed(1)+'" y="'+p[1].toFixed(1)+'">'+esc(CONT[k].n)+'</text>'; } }   // au repos : les continents se lisent, le globe se devine cliquable
  if(hoverK&&mode==="explorer"&&hoverLL&&visible(hoverLL)){ const p=proj(hoverLL);
-  hh='<text class="hov" x="'+p[0].toFixed(1)+'" y="'+(p[1]-14).toFixed(1)+'">'+esc(CONT[hoverK].n)+'</text><text class="hov2" x="'+p[0].toFixed(1)+'" y="'+(p[1]+6).toFixed(1)+'">'+(!ATLAS_LINKS[hoverK]?"PAS DE CARTE":!atlasPubliee(hoverK)?ATLAS_AVENIR.toUpperCase():hoverTouche?"TOUCHER ENCORE POUR EXPLORER":"CLIQUER POUR EXPLORER")+'</text>'; }
- { const L=hh&&!radK?visDe(hoverK):[], p=L.length?proj(hoverLL):null, v=p?hoverK+"|"+Math.round(p[0])+"|"+Math.round(p[1]):"";
+  hh+='<text class="hov" x="'+p[0].toFixed(1)+'" y="'+(p[1]-14).toFixed(1)+'">'+esc(CONT[hoverK].n)+'</text><text class="hov2" x="'+p[0].toFixed(1)+'" y="'+(p[1]+6).toFixed(1)+'">'+(!ATLAS_LINKS[hoverK]?"PAS DE CARTE":!atlasPubliee(hoverK)?ATLAS_AVENIR.toUpperCase():hoverTouche?"TOUCHER ENCORE POUR EXPLORER":"CLIQUER POUR EXPLORER")+'</text>'; }
+ { const L=hoverK&&hh&&!radK?visDe(hoverK):[], p=L.length?proj(hoverLL):null, v=p?hoverK+"|"+Math.round(p[0])+"|"+Math.round(p[1]):"";
   if(v!==tracer.pill){ tracer.pill=v; pill.hidden=!p; if(p){ pill.style.left=p[0]+"px"; pill.style.top=(p[1]+18)+"px"; if(pill.dataset.k!==hoverK){ pill.dataset.k=hoverK; pill.innerHTML=akIcon("visite",16)+"Visites thématiques · "+L.length; } } } }
  if(h!==tracer.h) gR.innerHTML=tracer.h=h; if(hm!==tracer.hm) gM.innerHTML=tracer.hm=hm; if(ht!==tracer.ht) gT.innerHTML=tracer.ht=ht; if(hh!==tracer.hh) gH.innerHTML=tracer.hh=hh;   // n'écrire que ce qui a changé
 }
+/* photo du globe pour la page suivante (kit : atlasPhotoPartir) : pas de fondu au noir vers le globe de la vue monde */
+window.atlasPhoto=()=>{ try{ if(!terre) return null; rendre(); return {src:atlasCliche($("#terre").parentNode.querySelectorAll("canvas")),cam:{ll:[cam.lon,cam.lat],R:lay.R*cam.z,cx:lay.cx,cy:lay.cy}}; }catch(e){ return null; } };
 function rendre(){ const R=lay.R*cam.z;
  if(terre) terre.render({lon:cam.lon,lat:cam.lat,z:cam.z,cx:lay.cx,cy:lay.cy,R});
  proj.rotate([-cam.lon,-cam.lat]).scale(R).translate([lay.cx,lay.cy]); tracer(); }
@@ -1316,7 +1344,7 @@ function ouvrirVisu(im,st,btn){ if(performance.now()-tChange<600) return; // dou
 function fermerVisu(){ if(visu.hidden) return; visu.hidden=true; vsImg.onerror=null; vsImg.removeAttribute("src");
  if(visuReprise&&mode==="film"&&cur>=0&&cur<FIN){ playing=true; majEtat(); } visuReprise=false; if(visuRetour&&visuRetour.isConnected) visuRetour.focus(); }
 function carton(i,refaire,plein){ const st=STEPS[i]; if(!refaire||plein===undefined) imageEtape(st); majPop(st);
- hDate.textContent=st.d;
+ hDate.textContent=st.d.replace(/(\d) (?=\d{3})/g,"$1\u00a0").replace(/ – /g,"\u00a0–\u00a0");   // « 30 000 – 15 000 » reste sur une ligne
  cNum.innerHTML="Étape "+(i+1)+" / "+N+'<span class="ak-sr"> : '+esc(st.d)+"</span>";
  cTitre.textContent=st.t; const court=tel&&!plein&&COURT[i].length<nu(st.x).replace(/<[^>]+>/g,"").trim().length;
  if(court){ cTexte.textContent=COURT[i]+" "; const b=document.createElement("button"); b.type="button"; b.className="ac-suite"; b.textContent="Lire la suite";
@@ -1343,7 +1371,7 @@ tete.className="ac-tete"; $("#cNum").before(tete); tete.append($("#cNum"));
 function majPied(i=cur){ const compact=i!==FIN&&bRecentrer.hidden, dans=sigEt.parentNode===tete; if(compact===dans) return;
  if(compact) tete.append(sigEt,bContinuer); else pied.append(bContinuer,sigEt); pied.hidden=compact; }
 function majEtat(){ const enLecture=mode==="film"&&playing&&!libre, fin=mode==="film"&&cur===FIN;
- scene.dataset.lecture=enLecture?"1":"0";
+ scene.dataset.lecture=enLecture?"1":"0"; try{ atlasEveil(enLecture); }catch(e){}
  bLecture.innerHTML=akIcon(fin?"reprise":enLecture?"pause":"lecture");
  bLecture.setAttribute("aria-label",fin?"Revoir le film depuis le début":enLecture?"Pause":libre?"Reprendre le film":"Lecture");
  bRecentrer.hidden=!(mode==="film"&&libre); majPied();
@@ -1368,7 +1396,7 @@ function astuce(){ if(P.get("accueil.astuce")) return; P.set("accueil.astuce",1)
 /* reprise et progression (stockage local du kit) */
 function repriseIdx(){ const m=/^etape=(\d+)$/.exec(String(P.get("reprise.accueil")||"")), n=m?+m[1]-1:0; return n>0&&n<FIN?n:0; }
 function memoriser(){ if(cur>0&&cur<FIN) P.set("reprise.accueil","etape="+(cur+1)); else if(cur===0) P.set("reprise.accueil",null); }
-function filmVu(){ P.set("reprise.accueil",null); P.set("accueil.film",1); }
+function filmVu(){ try{ atlasEveil(false); }catch(e){} P.set("reprise.accueil",null); P.set("accueil.film",1); }
 
 /* ---------- états de la page ---------- */
 function changerMode(m){ if(mode===m) return false;
@@ -1379,7 +1407,7 @@ function changerMode(m){ if(mode===m) return false;
  majEtat(); majHaut(); adresse(); return true; }
 function versFilm(i,lire){ changerMode("film"); afficher(i); playing=!!lire&&!RM&&cur<FIN; majEtat(); if(lire) sonJouer(); }   // mouvement réduit : pas d'avance automatique d'office
 function versExplorer(focus){ if(!changerMode("explorer")) return; majCartes(); vignettes(); try{ atlasPrefetch("antiquite"); }catch(e){} if(focus!==false){ const t=$("#exTitre"); try{ t.focus({preventScroll:true}); }catch(e){} } $("#explorer").scrollTop=0; }
-function majHaut(){ const r=repriseIdx(); $("#bFilmTxt").textContent=r?"Reprendre le film":"Revoir le film"; }
+function majHaut(){ const r=repriseIdx(); $("#bFilmTxt").textContent=r?"Reprendre le film":"Revoir le film"; $("#bFilm").setAttribute("aria-label",$("#bFilmTxt").textContent); }
 function majOuverture(){ const r=repriseIdx(), vu=!!P.get("accueil.film"), un=$("#bUn"), deux=$("#bDeux"), trois=$("#bTrois");
  const ic=(n,t)=>akIcon(n,18)+"<span>"+t+"</span>";
  if(r){ un.innerHTML=ic("reprise","Reprendre à l'étape "+(r+1)); un.onclick=()=>versFilm(r,true); deux.innerHTML=ic("lecture","Depuis le début"); deux.onclick=()=>versFilm(0,true); trois.hidden=false; trois.innerHTML="<span>Choisir une exploration</span>"+akIcon("fleche-suite",18); trois.onclick=()=>versExplorer(); }
@@ -1466,17 +1494,17 @@ etapes.addEventListener("focusout",()=>{ if(!balaie) apercu(null); });
 
 /* ---------- choix des explorations ---------- */
 const nomDe=k=>(ATLAS_PAGES.find(p=>p[0]===k)||[])[1]||k;
+const VISITES=[["europe-mediterranee-medievale", "europe", "Méditerranée médiévale : Byzance, Islam et croisades", 8, "De la bataille de Manzikert (1071) à la prise de Constantinople (1453), cette visite suit les rapports entre Byzance, les royaumes chrétiens d'Ibérie, les États latins et les puissances musulmanes. Les dates et les interprétations débattues sont signalées."], ["europe-reformes-guerres-religion", "europe", "Réformes et guerres de religion (1517–1648)", 8, "De l'affichage des 95 thèses à la paix de Westphalie, cette visite suit la rupture religieuse en Europe et les conflits qui en découlent. Les dates débattues et les bilans sont signalés."], ["europe-revolutions-napoleon", "europe", "Révolutions et Napoléon (1789–1815)", 8, "De la prise de la Bastille à Waterloo, cette visite suit les révolutions françaises, les campagnes de Napoléon Bonaparte et la recomposition de l'Europe. Les dates et les qualifications débattues sont signalées."], ["europe-nations-unifications", "europe", "Nations et unifications (1830–1871)", 8, "De la révolution belge à la proclamation de l'Empire allemand, cette visite suit les révolutions, les guerres et les processus d'unification qui recomposent l'Europe centrale et méridionale au XIXe siècle. Les dates et les interprétations débattues sont signalées."], ["europe-guerres-mondiales", "europe", "Guerres mondiales (1914–1945)", 8, "De l'attentat de Sarajevo à la bataille de Berlin, cette visite suit les deux guerres mondiales à travers quelques lieux-clés. Les bilans débattus sont donnés avec leur source."], ["europe-construction-europeenne", "europe", "Construction européenne et après 1989", 9, "De Zurich en 1946 à la guerre en Ukraine, cette visite suit les étapes de la construction européenne, de l'élargissement de l'Union et de la chute du rideau de fer. Les lieux sont ceux des signatures et des événements cités."], ["europe-peuples-sans-etat", "europe", "Peuples sans État et minorités d'Europe", 9, "Des communautés juives de Rhénanie aux Sâmes de Karasjok, cette visite suit l'histoire européenne du point de vue de peuples et de minorités qui n'avaient pas d'État ou en ont été privés : persécutions, expulsions et déportations, mais aussi chartes, organisations et reconnaissances. Les chiffres débattus sont donnés en fourchettes."], ["asie-soie", "asie", "Les routes de la soie", 7, "Du XIe au XVe siècle, les routes caravanières qui traversent l'Asie centrale passent successivement sous le contrôle de dynasties turques, de l'Empire mongol puis de Tamerlan. L'ouverture de la route maritime vers l'Inde par les Européens, à la fin du XVe siècle, offre une alternative aux itinéraires terrestres."], ["asie-islam", "asie", "L'expansion de l'islam après l'an 1000", 7, "Entre le XIe et le XVe siècle, l'islam progresse par la conquête en Asie du Sud et en Anatolie, puis par la conversion de dynasties mongoles et de cités marchandes en Asie du Sud-Est. Les dates de plusieurs de ces événements restent discutées."], ["asie-croisades", "asie", "Les croisades au Levant", 7, "À partir de 1097, les armées de la première croisade fondent en Syrie et en Palestine des États latins. Ceux-ci sont peu à peu repris par les puissances musulmanes, jusqu'à la chute d'Acre en 1291."], ["asie-epices", "asie", "Le commerce maritime des épices dans l'océan Indien", 7, "Du XIe au XVIIe siècle, le contrôle des détroits de Malaisie et des ports de l'Inde passe des royaumes asiatiques aux Portugais puis aux Néerlandais. Les épices, notamment le poivre, la muscade et le macis, structurent ces rivalités."], ["asie-resistances", "asie", "Les sociétés d'Asie face aux empires coloniaux", 8, "Aux XIXe et XXe siècles, princes, lettrés, paysans et peuples autochtones d'Asie répondent à la domination des empires européens, russe et japonais par la guerre, la désobéissance civile ou la construction de nations nouvelles, jusqu'aux indépendances de 1945."], ["afrique-or", "afrique", "L'or et le commerce transsaharien", 7, "Du XIe au XVIe siècle, l'or du Soudan occidental traverse le Sahara en échange du sel et d'autres biens, par des relais comme Awdaghust, Sijilmasa et Tombouctou. Cette visite suit cette route et les pouvoirs qui l'ont contrôlée, jusqu'à la défaite songhaï de 1591."], ["afrique-islam", "afrique", "L'expansion de l'islam en Afrique après l'an 1000", 8, "Après l'an 1000, l'islam gagne le Sahel, la Corne de l'Afrique et la côte orientale par le commerce, les dynasties et les mouvements de réforme. Cette visite en suit quelques jalons, de la conversion d'un roi de Gao aux jihads peuls."], ["afrique-traite", "afrique", "La traite atlantique et ses abolitions", 8, "À partir de la fin du XVe siècle, des forts et des comptoirs européens sont installés sur les côtes africaines pour la traite atlantique. Cette visite suit ces sites jusqu'aux abolitions du XIXe siècle et aux colonies créées pour des personnes libérées."], ["afrique-swahili", "afrique", "La côte swahilie et l'océan Indien", 8, "Du XIIe au XIXe siècle, les cités de la côte orientale de l'Afrique commercent avec l'Arabie, l'Inde et la Chine. Cette visite suit Sofala, Mogadiscio, Kilwa, Malindi et Mombasa jusqu'aux Omanais à Zanzibar."], ["afrique-resister", "afrique", "Résister, négocier, s'émanciper", 8, "Du XVIe au XXe siècle, des souverains, des chefs religieux, des paysannes et des partis africains répondent à la traite et à la conquête par la diplomatie, les traités, la révolte ou le vote. Cette visite suit quelques-uns de ces acteurs, du Kongo à la Guinée."], ["amnord-ouest", "amnord", "La conquête de l'Ouest vue par les nations autochtones", 13, "De la proclamation royale de 1763 au Dawes Act de 1887 et à Wounded Knee, l'expansion vers l'Ouest nord-américain est ici suivie du point de vue des nations autochtones : traités, déportations, guerres et résistances, aux États-Unis comme au Canada. Les dates et les bilans débattus sont signalés."], ["amnord-mexique", "amnord", "De Tenochtitlan à la Nouvelle-Espagne", 12, "De la fondation traditionnelle de Tenochtitlan vers 1325 à la vice-royauté de Nouvelle-Espagne, cette visite suit l'essor de la Triple Alliance, la conquête menée par Hernán Cortés avec ses alliés autochtones, les épidémies et la mise en place du système colonial. Les dates et les chiffres discutés sont signalés."], ["amnord-caraibes", "amnord", "Les Caraïbes : sucre, esclavage et révolutions", 13, "Des cacicazgos taïnos à l'abolition à Cuba en 1886, cette visite suit la colonisation des Antilles, l'essor des plantations sucrières fondées sur la traite transatlantique, la Révolution haïtienne et les abolitions successives. Les chiffres sensibles sont donnés sous forme de fourchettes et les dates débattues sont signalées."], ["amsud-inca", "amsud", "L'expansion inca et le Qhapaq Ñan", 8, "Du XVe siècle à 1532, les Incas bâtissent depuis Cuzco un empire qui s'étend de l'Équateur au Chili central, relié par un réseau de routes. Cette visite en suit les étapes, en signalant les dates que les sources discutent."], ["amsud-argent", "amsud", "L'argent de Potosí et la route des galions", 7, "À partir de 1545, l'argent du Cerro Rico alimente un circuit qui passe par le mercure de Huancavelica, les ports du Pacifique, l'isthme de Panama et les flottes de l'Atlantique. Cette visite suit ce circuit et sa voie de contournement par Buenos Aires."], ["amsud-bresil", "amsud", "Sucre, or et traite atlantique au Brésil", 8, "Du sucre du Nord-Est à l'or de Minas Gerais, l'économie coloniale du Brésil repose sur le travail d'Africains réduits en esclavage. Cette visite va des capitaineries de 1534 à la Lei Áurea de 1888."], ["amsud-libertadores", "amsud", "Les campagnes des indépendances", 8, "De 1810 à 1824, les armées de Bolívar, de Sucre et de San Martín libèrent le nord et l'ouest du continent depuis le Venezuela, le Chili et l'Équateur. Cette visite suit leurs campagnes jusqu'à Ayacucho."], ["amsud-autochtones", "amsud", "Résistances et autonomies autochtones et afro-descendantes", 9, "Du siège de Cuzco en 1536 à la constitution bolivienne de 2009, cette visite suit des peuples autochtones et des communautés afro-descendantes qui combattent, négocient des traités et obtiennent la reconnaissance de leurs terres et de leurs droits."], ["oceanie-souverainetes", "oceanie", "Souverainetés océaniennes : navigation, diplomatie et résistances", 9, "Des savoirs de navigation polynésiens à l'avis de la Cour internationale de justice sur le climat, cette visite suit des peuples du Pacifique qui négocient, signent, pétitionnent et résistent : déclarations d'indépendance, traités, constitutions, mouvements pour l'autonomie. Les dates débattues et les lectures divergentes sont signalées."], ["oceanie-premieres-nations", "oceanie", "L'Australie vue par les Premières Nations", 9, "Des échanges avec les pêcheurs makassars à la Déclaration d'Uluru, cette visite suit l'histoire de l'Australie du point de vue des peuples aborigènes et des Insulaires du détroit de Torres : contacts, violences de la frontière, mobilisations politiques, droits fonciers et reconnaissance."], ["oceanie-terres", "oceanie", "Kanak et Māori : la terre au cœur des luttes", 8, "En Nouvelle-Calédonie (Kanaky) comme en Aotearoa (Nouvelle-Zélande), la colonisation passe par la prise des terres, et les luttes kanak et māori portent d'abord sur elles : insurrections, résistance passive, marches, accords et règlements. Les positions des différentes parties sont présentées."]];   // [id, carte, titre, étapes, introduction] (monde/donnees/monde/visites.json)
+const visDe=k=>atlasPubliee("monde")?VISITES.filter(v=>v[1]===k):[];
 function carteHTML(c,film){ return '<a class="ac-carte'+(film?" ac-carte--film":"")+'" data-atlas="'+c.k+'" data-k="'+c.k+'">'
  +'<span class="ac-carte__img">'+atlasShape(c.k,film?84:72)+'<canvas width="448" height="280" data-vue="'+c.vue.join(",")+'" aria-hidden="true"></canvas><span class="ac-carte__etat" hidden></span></span>'
- +'<span class="ac-carte__corps"><span class="ac-carte__per">'+(film?esc(c.per):atlasPubliee("monde")?"Avant l'an 1000 → aujourd'hui":"An 1000 → aujourd'hui")+'</span><span class="ac-carte__nom">'+esc(film?c.n:nomDe(c.k))+'</span><span class="ac-carte__txt">'+esc(c.x)+'</span><span class="ac-carte__go"></span></span></a>'; }
+ +'<span class="ac-carte__corps"><span class="ac-carte__per">'+(film?esc(c.per):atlasPubliee("monde")?((n=>n?n+(n>1?" visites guidées":" visite guidée"):"Sur le globe")(visDe(c.k).length)):"An 1000 → aujourd'hui")+'</span><span class="ac-carte__nom">'+esc(film?c.n:nomDe(c.k))+'</span><span class="ac-carte__txt">'+esc(c.x)+'</span><span class="ac-carte__go"></span></span></a>'; }
 $("#exFilm").innerHTML=carteHTML(FILM_ANTIQUE,true);
 if(atlasPubliee("monde")){ $(".ac-modes").hidden=true; $("#exCartesLbl").textContent="six continents, sur le globe";
  $("#exLead").textContent="Chaque continent s'explore sur le globe : un résumé avant l'an 1000, puis royaumes, empires, échanges et conflits jusqu'au monde actuel. Un film à part raconte l'Antiquité."; }   // le globe n'a pas encore les modes Essentiel / Complet des cartes
 $("#exCartes").innerHTML=CARTES.map(c=>carteHTML(c,false)).join("");
-const VISITES=[["europe-mediterranee-medievale", "europe", "Méditerranée médiévale : Byzance, Islam et croisades", 8], ["europe-reformes-guerres-religion", "europe", "Réformes et guerres de religion (1517–1648)", 8], ["europe-revolutions-napoleon", "europe", "Révolutions et Napoléon (1789–1815)", 8], ["europe-nations-unifications", "europe", "Nations et unifications (1830–1871)", 8], ["europe-guerres-mondiales", "europe", "Guerres mondiales (1914–1945)", 8], ["europe-construction-europeenne", "europe", "Construction européenne et après 1989", 9], ["europe-peuples-sans-etat", "europe", "Peuples sans État et minorités d'Europe", 9], ["asie-soie", "asie", "Les routes de la soie", 7], ["asie-islam", "asie", "L'expansion de l'islam après l'an 1000", 7], ["asie-croisades", "asie", "Les croisades au Levant", 7], ["asie-epices", "asie", "Le commerce maritime des épices dans l'océan Indien", 7], ["asie-resistances", "asie", "Les sociétés d'Asie face aux empires coloniaux", 8], ["afrique-or", "afrique", "L'or et le commerce transsaharien", 7], ["afrique-islam", "afrique", "L'expansion de l'islam en Afrique après l'an 1000", 8], ["afrique-traite", "afrique", "La traite atlantique et ses abolitions", 8], ["afrique-swahili", "afrique", "La côte swahilie et l'océan Indien", 8], ["afrique-resister", "afrique", "Résister, négocier, s'émanciper", 8], ["amnord-ouest", "amnord", "La conquête de l'Ouest vue par les nations autochtones", 13], ["amnord-mexique", "amnord", "De Tenochtitlan à la Nouvelle-Espagne", 12], ["amnord-caraibes", "amnord", "Les Caraïbes : sucre, esclavage et révolutions", 13], ["amsud-inca", "amsud", "L'expansion inca et le Qhapaq Ñan", 8], ["amsud-argent", "amsud", "L'argent de Potosí et la route des galions", 7], ["amsud-bresil", "amsud", "Sucre, or et traite atlantique au Brésil", 8], ["amsud-libertadores", "amsud", "Les campagnes des indépendances", 8], ["amsud-autochtones", "amsud", "Résistances et autonomies autochtones et afro-descendantes", 9], ["oceanie-souverainetes", "oceanie", "Souverainetés océaniennes : navigation, diplomatie et résistances", 9], ["oceanie-premieres-nations", "oceanie", "L'Australie vue par les Premières Nations", 9], ["oceanie-terres", "oceanie", "Kanak et Māori : la terre au cœur des luttes", 8]];   // [id, carte, titre, étapes] (monde/donnees/monde/visites.json)
 /* visites thématiques (6 décembre 2026, demande de l'utilisateur) : au survol d'un continent du globe, une pastille « Visites thématiques » ;
    au clic, le reste du texte disparaît et les visites du continent s'ouvrent en cercle autour d'une croix qui ramène au choix précédent */
-const visDe=k=>atlasPubliee("monde")?VISITES.filter(v=>v[1]===k):[];
 const pill=$("#cPill"), rad=$("#visRad"); let radK=null, radDe=null;
 if(CARTES.some(c=>visDe(c.k).length)){ $("#exVisSec").hidden=false;
  $("#exVis").innerHTML=CARTES.filter(c=>visDe(c.k).length).map(c=>'<button class="ak-btn" type="button" data-vis="'+c.k+'">'+akIcon("visite",16)+esc(nomDe(c.k))+' · '+visDe(c.k).length+'</button>').join("");
@@ -1484,12 +1512,14 @@ if(CARTES.some(c=>visDe(c.k).length)){ $("#exVisSec").hidden=false;
 function ouvrirVis(k,de){ const L=visDe(k); if(!L.length) return; radK=k; radDe=de||null; pill.hidden=true; hoverK=null; force=true; auto=false; voler(CONT[k].c,700,1.1);   // le globe se tourne vers le continent, derrière les visites
  const r=scene.getBoundingClientRect(), W=innerWidth, H=innerHeight, tel=atlasTel(), iw=tel?112:176, R=Math.min(tel?W/2-iw/2-6:250,H/2-60), Ry=tel?Math.min(H/2-80,R*2.6):R;   // téléphone : ovale en hauteur
  const cx=tel?W/2:clamp(r.left+lay.cx,R+iw/2+8,W-R-iw/2-8), cy=tel?H/2:clamp(r.top+lay.cy,Ry+50,H-Ry-50);
- rad.style.setProperty("--cx",cx+"px"); rad.style.setProperty("--cy",cy+"px"); rad.style.setProperty("--iw",iw+"px");
+ rad.style.setProperty("--cx",cx+"px"); rad.style.setProperty("--cy",cy+"px"); rad.style.setProperty("--iw",iw+"px"); rad.style.setProperty("--R",R+"px");
  $("#radT").textContent="Visites thématiques · "+nomDe(k); $("#radX").innerHTML=akIcon("fermer",22);
  rad.querySelectorAll(".ac-rad__it").forEach(x=>x.remove());
  L.forEach((v,i)=>{ const t=-Math.PI/2+i*2*Math.PI/L.length, a=document.createElement("a"); a.className="ac-rad__it"; a.dataset.atlas="monde"; a.dataset.atlasHash="continent="+k+"&visite="+v[0];
-  a.style.cssText="--i:"+i+";--dx:"+(R*Math.cos(t)).toFixed(1)+"px;--dy:"+(Ry*Math.sin(t)).toFixed(1)+"px"; a.innerHTML=esc(v[2])+"<small>"+v[3]+" étapes</small>"; rad.appendChild(a); });
+  a.style.cssText="--i:"+i+";--dx:"+(R*Math.cos(t)).toFixed(1)+"px;--dy:"+(Ry*Math.sin(t)).toFixed(1)+"px"; a.innerHTML=esc(v[2])+"<small>"+v[3]+" étapes</small>"; const ap=()=>apercuVis(v,a); a.addEventListener("pointerenter",ap); a.addEventListener("focus",ap); rad.appendChild(a); });
+ let A=rad.querySelector(".ac-rad__ap"); if(!A){ A=document.createElement("div"); A.className="ac-rad__ap"; A.setAttribute("aria-hidden","true"); rad.appendChild(A); } apercuVis(L[0]);
  atlasLinks(rad); scene.classList.add("vis-rad"); rad.hidden=false; rad.offsetWidth; rad.classList.add("is-on"); rad.querySelector(".ac-rad__it").focus({preventScroll:true}); }
+function apercuVis(v,a){ const A=rad.querySelector(".ac-rad__ap"); if(!A) return; A.innerHTML='<p class="ak-label">Visite guidée · '+v[3]+' étapes</p><h3>'+esc(v[2])+'</h3><p>'+esc(v[4]||"")+'</p>'; const b=document.createElement("a"); b.className="ak-btn ak-btn--pri"; b.dataset.atlas="monde"; b.dataset.atlasHash="continent="+v[1]+"&visite="+v[0]; b.tabIndex=-1; b.innerHTML=akIcon("lecture",16)+"Commencer la visite"; A.appendChild(b); atlasLinks(A); }   // la liste reste au clavier ; l'aperçu suit le survol et le focus
 function fermerVis(){ if(!radK) return; radK=null; rad.classList.remove("is-on"); rad.hidden=true; scene.classList.remove("vis-rad"); if(radDe) radDe.focus({preventScroll:true}); }
 $("#radX").addEventListener("click",fermerVis); rad.addEventListener("click",e=>{ if(e.target===rad) fermerVis(); });
 pill.addEventListener("click",()=>ouvrirVis(pill.dataset.k,null)); pill.addEventListener("pointerenter",()=>clearTimeout(hoverT));
@@ -1562,22 +1592,21 @@ $$("[data-preambule]").forEach(b=>b.addEventListener("click",ouvrirPreambule));
 $("#prFermer").addEventListener("click",fermerPreambule); $("#vsFermer").addEventListener("click",fermerVisu); visu.addEventListener("click",e=>{ if(e.target===visu) fermerVisu(); }); dlg.addEventListener("click",e=>{ if(e.target===dlg) fermerPreambule(); });
 document.addEventListener("keydown",e=>{
  if(e.defaultPrevented||e.ctrlKey||e.metaKey||e.altKey) return;
- if(radK){ if(e.key==="Escape"){ e.preventDefault(); fermerVis(); } return; }   // menu des visites ouvert : Échap le ferme, rien d'autre
+ if(radK){ if(e.key==="Escape"){ e.preventDefault(); fermerVis(); }   // menu des visites ouvert : Échap le ferme, Tab tourne dans le menu, rien d'autre
+  else if(e.key==="Tab"){ e.preventDefault(); const L=[$("#radX"),...rad.querySelectorAll(".ac-rad__it")], i=L.indexOf(document.activeElement); L[(i+(e.shiftKey?-1:1)+L.length)%L.length].focus(); } return; }
  const t=e.target&&e.target.closest?e.target:document.body, k=e.key.length===1?e.key.toLowerCase():e.key;
  if(!visu.hidden){ if(k==="Escape"){ e.preventDefault(); fermerVisu(); } else if(k==="Tab"){ e.preventDefault(); (document.activeElement===$("#vsFermer")&&!vsWiki.hidden?vsWiki:$("#vsFermer")).focus(); } return; }
  if(dialogueOuvert){ if(k==="Escape"){ e.preventDefault(); fermerPreambule(); } else if(k==="Tab"){ e.preventDefault(); (document.activeElement===$("#prFermer")?$("#prTexte"):$("#prFermer")).focus(); } return; }
  if(t.closest(".ak-menu,[role=radiogroup],input,textarea,select")) return;
  if(k==="m"){ sonBascule(); return; }
  if(k==="f"){ plein(); return; }
+ if(mode!=="ouverture"&&(k==="+"||k==="="||k==="-"||k==="0")){ if(k==="0") recentrer(); else zoomer(k==="-"?cam.z/1.3:cam.z*1.3,true); return; }   // annoncés par les infobulles des boutons de zoom
  if(mode!=="film") return;
  if(k===" "||k==="k"){ if(k===" "&&t.closest("button,a,summary")) return; e.preventDefault(); lecture(); }
  else if(k==="ArrowRight"){ e.preventDefault(); if(!e.repeat) suivant(); }
  else if(k==="ArrowLeft"){ e.preventDefault(); if(!e.repeat) precedent(); }
  else if(k==="Home"){ e.preventDefault(); afficher(0); }
  else if(k==="End"){ e.preventDefault(); afficher(FIN); }
- else if(k==="+"||k==="="){ zoomer(cam.z*1.3,true); }
- else if(k==="-"){ zoomer(cam.z/1.3,true); }
- else if(k==="0"){ recentrer(); }
  else if(k==="Escape"){ if(playing&&!libre) lecture(false); }
 });
 
@@ -1599,7 +1628,7 @@ try{ atlasInsecables(["#carton","#preambule","#explorer","#ouverture"]); }catch(
 const phrases=INSP.replace(" L'information mise à disposition","\n L'information mise à disposition").replace(" Ce voyage commencera","\n Ce voyage commencera").split("\n");
 $("#prTexte").innerHTML=phrases.map(p=>"<p>"+esc(p.trim())+"</p>").join("");
 $("#oPhrase").textContent=INSP.slice(0,INSP.indexOf(". ")+1);
-{ const m=/<span class="avert">([\s\S]*)<\/span>/.exec(STEPS[FIN].x); const av=$("#exAvert"); if(m){ av.className="avert"; av.innerHTML=m[1]; atlasLinks(av); } else av.hidden=true; }
+document.addEventListener("click",e=>{ const a=e.target.closest("[data-apropos]"); if(!a) return; e.preventDefault(); versExplorer(false); requestAnimationFrame(()=>$("#exAvert").scrollIntoView({block:"center",behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth"})); });   // « En savoir plus » de la dernière étape : avertissement complet dans « À propos »
 sonInit(); sonMaj(); majOuverture(); majEtat(); majHaut();
 fit(); if(window.ResizeObserver) new ResizeObserver(fit).observe(scene); else window.addEventListener("resize",fit);
 if(!appliquerAdresse()) adresse();

@@ -696,3 +696,7 @@ Audit par clics réels (`AUDIT_BASE=https://wallideb.github.io/HumanOdyssey/dev/
   d'après celle de sa boîte englobante (`dBoite`) : la Russie vue de l'Alaska disparaissait. Outil `monde/outils/captures.js` : les
   couches `.js` étaient servies avec un mauvais type (refusées par Chromium).
 
+- Visites sur téléphone : le lieu de l'étape est recentré au-dessus du sous-titre. Contrôles avant publication sur dev : six films
+  de résumé (`captures.js <carte> tous`, bureau + téléphone, TOUT PASSE, 0 erreur console, planches Asie et Afrique relues), les
+  28 visites (0 erreur), `test_site.js` TOUT PASSE, accueil 77 lignes, film antique 70 contrôles, audit par clics 16 « FIN »
+  (signaux habituels), planches accueil et film antique relues.

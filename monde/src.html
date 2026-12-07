@@ -31,7 +31,7 @@ html,body{margin:0;height:100%;background:#05070d;overflow:hidden;overscroll-beh
 /* horloge, bandeau */
 .f-clock{position:absolute;z-index:3;left:50%;top:14px;width:max-content;max-width:100vw;transform:translateX(-50%);transition:opacity .5s ease}
 .f-clock .ak-clock__year{font-size:clamp(40px,5.2vw,72px);text-shadow:0 2px 18px rgba(0,0,0,.55)}
-.f-clock .ak-clock__era{white-space:nowrap;display:block;max-width:max(260px,calc(100vw - 960px));margin-inline:auto;overflow:hidden;text-overflow:ellipsis;text-shadow:0 1px 8px rgba(0,0,0,.8)}
+.f-clock .ak-clock__era{white-space:nowrap;display:block;max-width:var(--eraw,max(260px,calc(100vw - 960px)));margin-inline:auto;overflow:hidden;text-overflow:ellipsis;text-shadow:0 1px 8px rgba(0,0,0,.8)}
 .f-clock.rew .ak-clock__year,.f-clock.rew .ak-clock__era{color:var(--ak-gold)}
 .f-banner{position:absolute;z-index:4;left:50%;top:calc(60px + clamp(40px,5.2vw,72px));transform:translate(-50%,-6px);width:max-content;max-width:min(700px,calc(100% - 32px));text-align:center;opacity:0;transition:opacity .5s,transform .5s var(--ak-ease);pointer-events:none;text-shadow:0 2px 14px rgba(0,0,0,.9),0 0 3px rgba(0,0,0,.6)}
 .f-banner.on{opacity:1;transform:translate(-50%,0)}
@@ -196,6 +196,8 @@ button.ak-link{font:inherit;color:inherit;text-align:left;cursor:pointer;border:
 #portee fieldset{border:0;padding:0;margin:8px 0}#portee legend{padding:0;margin-bottom:4px}
 .f-choix{display:flex;flex-direction:column;gap:6px}.f-choix label{display:flex;gap:8px;align-items:flex-start}#xThemes{display:grid;grid-template-columns:1fr 1fr;gap:4px 12px}
 .f-legende{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:6px}.f-legende li{display:flex;gap:10px;align-items:center}
+.f-legend-x{position:absolute;z-index:3;right:max(12px,env(safe-area-inset-right,0px));top:68px;max-width:290px;padding:10px 13px;font-size:12.5px;line-height:1.3;pointer-events:none;transition:opacity .3s}.f-legend-x .f-legende{gap:5px}.f-legend-x .f-lg{width:16px;height:11px}
+.film:not([data-mode="libre"]) .f-legend-x{display:none}.film:has(#fiche.is-open) .f-legend-x{opacity:0}@media (max-width:899px){.f-legend-x{display:none}}   /* exploration : la légende des Réglages, aussi à l'écran */
 .f-lg{flex:none;width:22px;height:14px;border-radius:3px;background:rgba(120,160,220,.55);border:1px solid rgba(255,255,255,.7)}
 .f-lg--hach{background:repeating-linear-gradient(45deg,rgba(220,120,90,.8) 0 2px,transparent 2px 5px)}.f-lg--ev{width:12px;height:12px;border-radius:50%;background:#ffd36b;border:2px solid #ffd36b;margin:0 5px}
 .f-lg--lang{background:rgba(160,120,220,.3);border:1.5px dashed rgba(180,140,240,.95)}
@@ -572,7 +574,9 @@ let W=0,H=0,dpr=1,R0=1,narrow=false,clockBox=[0,0,0,0],popBox=[0,0,0,0];
 const ortho=d3.geoOrthographic().clipAngle(90).precision(0), flat=d3.geoEquirectangular().precision(0); // pas de rééchantillonnage : les tracés sont déjà denses (gain ≈ un tiers du temps de projection)
 const pathO=d3.geoPath(ortho,ctx), pathF=d3.geoPath(flat,ctx), GRAT=d3.geoGraticule10();
 function majSubBox(){ subBox=null; const sp=document.getElementById("subP"); if(!sp||sp.hidden) return; const q=sp.getBoundingClientRect(), s0=stage.getBoundingClientRect(); if(q.width){ subBox=[q.left-s0.left-4,q.top-s0.top-4,q.width+8,q.height+8]; dirty=true; } } // redessin : les étiquettes évitent le sous-titre même à l'arrêt
-function fit(){ const r=stage.getBoundingClientRect(); dpr=Math.min(2,devicePixelRatio||1); W=r.width; H=r.height; cv.width=Math.round(W*dpr); cv.height=Math.round(H*dpr); R0=Math.min(W,H)*.43; narrow=W<=899&&(H>560||H>=W);
+function fit(){ const r=stage.getBoundingClientRect(); dpr=Math.min(2,devicePixelRatio||1); W=r.width; H=r.height;
+ { const mb=document.querySelector("#menu .ak-brand"), tb=document.querySelector(".f-tools"), a=mb?mb.getBoundingClientRect().right-r.left:0, b=tb?tb.getBoundingClientRect().left-r.left:W;   // sur-titre de scène : toute la place libre entre le menu et les outils, centrée
+  stage.style.setProperty("--eraw",(W<=899?W-32:Math.max(260,2*Math.min(W/2-a,b-W/2)-32))+"px"); } cv.width=Math.round(W*dpr); cv.height=Math.round(H*dpr); R0=Math.min(W,H)*.43; narrow=W<=899&&(H>560||H>=W);
  stage.style.setProperty("--fh",$("#frise").offsetHeight+"px"); const c=clockEl.getBoundingClientRect(), cw=Math.min(W,narrow?300:460); clockBox=[W/2-cw/2,0,cw,c.bottom-r.top+6]; { const pe=$("#pop"), q=pe&&pe.getBoundingClientRect(); popBox=q?[q.left-r.left-4,q.top-r.top-4,q.width+8,q.height+8]:[0,0,0,0]; } majSubBox();
  try{ terre.resize(); }catch(e){} dirty=true; }
 let VIEW={ll:[45,32],z:4,year:-3400,yps:0};
@@ -979,7 +983,7 @@ function suivre(c,k){ const X=XF[c], D=X.det[k], cpl=XMODE==="complet"; let ll=L
 function libre(y,cam){ if(!window.ATLAS_EXPLO) return; if(playing||intro) pause(); closeFiche(); const V=VIEW||{};
  LIB={y:clamp(y||XY0,XY0,XY1),ll:cam?cam.ll:V.ll||[10,30],z:clamp(cam?cam.z:V.z||1,.8,9)}; off={dl:0,dp:0,dz:1};
  for(const [k,u] of Object.entries(ATLAS_EXPLO)) if(!document.querySelector('script[data-explo="'+k+'"]')){ const s=document.createElement("script"); s.dataset.explo=k; s.src=u; s.onerror=()=>console.error("exploration introuvable",u); document.head.append(s); }
- range.min=XY0; range.max=XY1; range.setAttribute("aria-label","Année"); $("#tmB").textContent=String(XY1); $("#planLab").textContent="Exploration libre"; uYear=uSuf=uEra=""; XVU.clear(); setMode("libre"); friseVisite(); modeBtn.hidden=false; try{ if(!atlasProgress.get("monde.amorce")) setTimeout(()=>{ if(mode!=="libre"||TOUR) return; atlasProgress.set("monde.amorce",1); akToast((atlasTel()?"Touchez":"Cliquez")+" un État pour sa fiche ; glissez la frise ou ▶ pour changer d'époque ; la loupe ouvre les visites guidées et la recherche.",7000,"globe"); },1800); }catch(e){} const xr=$("#xReg"); if(xr) xr.hidden=false; }   // amorce : une fois
+ range.min=XY0; range.max=XY1; range.setAttribute("aria-label","Année"); $("#tmB").textContent=String(XY1); $("#planLab").textContent="Exploration libre"; uYear=uSuf=uEra=""; XVU.clear(); setMode("libre"); friseVisite(); modeBtn.hidden=false; if(!document.querySelector(".f-legend-x")){ const L=document.querySelector("#xReg .f-legende"); if(L){ const d=el("div","f-legend-x ak-glass ak-autohide"); d.setAttribute("aria-hidden","true"); d.appendChild(L.cloneNode(true)); stage.appendChild(d); } } try{ if(!atlasProgress.get("monde.amorce")) setTimeout(()=>{ if(mode!=="libre"||TOUR) return; atlasProgress.set("monde.amorce",1); akToast((atlasTel()?"Touchez":"Cliquez")+" un État pour sa fiche ; glissez la frise ou ▶ pour changer d'époque ; la loupe ouvre les visites guidées et la recherche.",7000,"globe"); },1800); }catch(e){} const xr=$("#xReg"); if(xr) xr.hidden=false; }   // amorce : une fois
 function pasLibre(d){ XVU.clear(); cacheCarton(); LIB.y=clamp((Math.floor(LIB.y/10)+(d>0?1:LIB.y%10?0:-1))*10,XY0,XY1); dirty=true; }   // décennie suivante ou précédente
 const xent=(k,col,n)=>{ let i=XE.get(k); if(i==null){ i=ENTS.length; ENTS.push({n:n||k,col:hexrgb(col||"#8a8a8a"),hach:!!n}); XE.set(k,i); } return i; };
 const XH=new Map(), hachure=c=>{ const k=c.join(); let p=XH.get(k); if(!p){ const t=document.createElement("canvas"); t.width=t.height=8; const x=t.getContext("2d"); x.strokeStyle=`rgb(${k})`; x.lineWidth=2.2; x.beginPath(); x.moveTo(-2,10); x.lineTo(10,-2); x.moveTo(-2,2); x.lineTo(2,-2); x.moveTo(6,10); x.lineTo(10,6); x.stroke(); p=ctx.createPattern(t,"repeat"); XH.set(k,p); } return p; };   // même nom, même entité d'une carte à l'autre
@@ -1041,7 +1045,7 @@ function ficheLibre(hit){ const head=el("header","ak-fiche__head"), flag=el("spa
    const EV=XEV?XEV.filter(E=>evVu(E)&&E.v.some(v=>v[0]===R.x.c&&(v[6]===id||(v[7]||[]).includes(id)))):[];
    if(EV.length){ frag.appendChild(el("h3","f-sec","Événements"+(cpl?"":" majeurs"))); const ul=el("ul","f-evs"); for(const E of EV.slice(0,cpl?60:12)){ const li=el("li"), b=el("button","f-lien",fmtYear(E.y,1)+" · "+E.v[0][1]); b.type="button"; b.onclick=()=>{ closeFiche(); XVU.add(E); voleLibre(E.ll,2.4,E.y); cartonEv(E); }; li.appendChild(b); ul.appendChild(li); } frag.appendChild(ul); }
    const nm=ENTS[R.e].n, pays=Object.entries(D.det).filter(([k,d])=>(P&&d===P)||d.lks.includes(id)).sort((a,b)=>(b[1].n===nm)-(a[1].n===nm)).slice(0,4);   // le pays du même nom d'abord
-   for(const [k,d] of pays.reverse()){ const b=el("button","ak-btn"); b.type="button"; b.innerHTML=akIcon("visite",16); b.append("Suivre : "+d.n); b.onclick=()=>{ closeFiche(); suivre(R.x.c,k); }; acts.prepend(b); }
+   const p0=pays.length?pays[0][1]:null; for(const [k,d] of pays.reverse()){ const b=el("button",d===p0&&!TOUR?"ak-btn ak-btn--pri":"ak-btn");   /* le pays principal en bouton doré : l'action la plus riche de la fiche */ b.type="button"; b.innerHTML=akIcon("visite",16); b.append("Suivre : "+d.n); b.onclick=()=>{ closeFiche(); suivre(R.x.c,k); }; acts.prepend(b); }
    if(cpl&&F.src&&F.src.length) frag.appendChild(sources(F.src)); else if(cpl&&P&&P.w) frag.appendChild(sources(["w:"+P.w]));
    frag.appendChild(el("p","ak-fiche__dates","Tracé de la carte "+DE[R.x.c]+" (historical-basemaps) : une reconstruction, une version parmi d'autres du territoire."));
    wait.replaceWith(frag); mesureFiche(); });

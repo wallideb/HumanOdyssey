@@ -151,6 +151,9 @@ a[data-atlas="credits"],a[data-atlas="mentions"]{white-space:nowrap}
 .ac-rad__c .ak-label{margin:0;max-width:150px}
 .ac-rad__x{width:56px;height:56px;border-radius:50%}
 .ac-rad__it{position:absolute;left:var(--cx);top:var(--cy);width:var(--iw);padding:10px 12px;border:1px solid var(--ak-line);border-radius:14px;background:rgba(11,18,32,.92);color:inherit;text-decoration:none;font:500 13.5px/1.3 var(--ak-f-body);text-align:center;opacity:0;transform:translate(-50%,-50%) scale(.3);transition:transform .45s var(--ak-ease),opacity .3s,border-color .2s;transition-delay:calc(var(--i)*45ms)}
+.ac-rad__ap{position:absolute;left:calc(var(--cx) + var(--R) + var(--iw)/2 + 40px);right:32px;top:var(--cy);transform:translateY(-50%);max-width:440px;padding:22px 24px;border:1px solid var(--ak-line);border-radius:var(--ak-r);background:rgba(11,18,32,.9);opacity:0;transition:opacity .3s}
+.ac-rad.is-on .ac-rad__ap{opacity:1}.ac-rad__ap h3{margin:6px 0 10px;font:400 26px/1.15 var(--ak-f-display);text-wrap:balance}.ac-rad__ap p{margin:0 0 16px;font-size:15px;line-height:1.55;color:var(--ak-muted)}
+@media (max-width:1099px){.ac-rad__ap{display:none}}   /* aperçu de la visite survolée : il occupe la moitié vide de l'écran (grand écran seulement) */
 .ac-rad__it small{display:block;margin-top:4px;font:500 11px var(--ak-f-mono);color:var(--ak-gold);letter-spacing:.04em}
 .ac-rad__it:hover,.ac-rad__it:focus-visible{border-color:var(--ak-gold)}
 .ac-rad.is-on .ac-rad__it{opacity:1;transform:translate(-50%,-50%) translate(var(--dx),var(--dy))}
@@ -773,17 +776,17 @@ etapes.addEventListener("focusout",()=>{ if(!balaie) apercu(null); });
 
 /* ---------- choix des explorations ---------- */
 const nomDe=k=>(ATLAS_PAGES.find(p=>p[0]===k)||[])[1]||k;
+const VISITES=/*VISITES*/;   // [id, carte, titre, étapes, introduction] (monde/donnees/monde/visites.json)
+const visDe=k=>atlasPubliee("monde")?VISITES.filter(v=>v[1]===k):[];
 function carteHTML(c,film){ return '<a class="ac-carte'+(film?" ac-carte--film":"")+'" data-atlas="'+c.k+'" data-k="'+c.k+'">'
  +'<span class="ac-carte__img">'+atlasShape(c.k,film?84:72)+'<canvas width="448" height="280" data-vue="'+c.vue.join(",")+'" aria-hidden="true"></canvas><span class="ac-carte__etat" hidden></span></span>'
- +'<span class="ac-carte__corps"><span class="ac-carte__per">'+(film?esc(c.per):atlasPubliee("monde")?"Avant l'an 1000 → aujourd'hui":"An 1000 → aujourd'hui")+'</span><span class="ac-carte__nom">'+esc(film?c.n:nomDe(c.k))+'</span><span class="ac-carte__txt">'+esc(c.x)+'</span><span class="ac-carte__go"></span></span></a>'; }
+ +'<span class="ac-carte__corps"><span class="ac-carte__per">'+(film?esc(c.per):atlasPubliee("monde")?((n=>n?n+(n>1?" visites guidées":" visite guidée"):"Sur le globe")(visDe(c.k).length)):"An 1000 → aujourd'hui")+'</span><span class="ac-carte__nom">'+esc(film?c.n:nomDe(c.k))+'</span><span class="ac-carte__txt">'+esc(c.x)+'</span><span class="ac-carte__go"></span></span></a>'; }
 $("#exFilm").innerHTML=carteHTML(FILM_ANTIQUE,true);
 if(atlasPubliee("monde")){ $(".ac-modes").hidden=true; $("#exCartesLbl").textContent="six continents, sur le globe";
  $("#exLead").textContent="Chaque continent s'explore sur le globe : un résumé avant l'an 1000, puis royaumes, empires, échanges et conflits jusqu'au monde actuel. Un film à part raconte l'Antiquité."; }   // le globe n'a pas encore les modes Essentiel / Complet des cartes
 $("#exCartes").innerHTML=CARTES.map(c=>carteHTML(c,false)).join("");
-const VISITES=/*VISITES*/;   // [id, carte, titre, étapes] (monde/donnees/monde/visites.json)
 /* visites thématiques (6 décembre 2026, demande de l'utilisateur) : au survol d'un continent du globe, une pastille « Visites thématiques » ;
    au clic, le reste du texte disparaît et les visites du continent s'ouvrent en cercle autour d'une croix qui ramène au choix précédent */
-const visDe=k=>atlasPubliee("monde")?VISITES.filter(v=>v[1]===k):[];
 const pill=$("#cPill"), rad=$("#visRad"); let radK=null, radDe=null;
 if(CARTES.some(c=>visDe(c.k).length)){ $("#exVisSec").hidden=false;
  $("#exVis").innerHTML=CARTES.filter(c=>visDe(c.k).length).map(c=>'<button class="ak-btn" type="button" data-vis="'+c.k+'">'+akIcon("visite",16)+esc(nomDe(c.k))+' · '+visDe(c.k).length+'</button>').join("");
@@ -791,12 +794,14 @@ if(CARTES.some(c=>visDe(c.k).length)){ $("#exVisSec").hidden=false;
 function ouvrirVis(k,de){ const L=visDe(k); if(!L.length) return; radK=k; radDe=de||null; pill.hidden=true; hoverK=null; force=true; auto=false; voler(CONT[k].c,700,1.1);   // le globe se tourne vers le continent, derrière les visites
  const r=scene.getBoundingClientRect(), W=innerWidth, H=innerHeight, tel=atlasTel(), iw=tel?112:176, R=Math.min(tel?W/2-iw/2-6:250,H/2-60), Ry=tel?Math.min(H/2-80,R*2.6):R;   // téléphone : ovale en hauteur
  const cx=tel?W/2:clamp(r.left+lay.cx,R+iw/2+8,W-R-iw/2-8), cy=tel?H/2:clamp(r.top+lay.cy,Ry+50,H-Ry-50);
- rad.style.setProperty("--cx",cx+"px"); rad.style.setProperty("--cy",cy+"px"); rad.style.setProperty("--iw",iw+"px");
+ rad.style.setProperty("--cx",cx+"px"); rad.style.setProperty("--cy",cy+"px"); rad.style.setProperty("--iw",iw+"px"); rad.style.setProperty("--R",R+"px");
  $("#radT").textContent="Visites thématiques · "+nomDe(k); $("#radX").innerHTML=akIcon("fermer",22);
  rad.querySelectorAll(".ac-rad__it").forEach(x=>x.remove());
  L.forEach((v,i)=>{ const t=-Math.PI/2+i*2*Math.PI/L.length, a=document.createElement("a"); a.className="ac-rad__it"; a.dataset.atlas="monde"; a.dataset.atlasHash="continent="+k+"&visite="+v[0];
-  a.style.cssText="--i:"+i+";--dx:"+(R*Math.cos(t)).toFixed(1)+"px;--dy:"+(Ry*Math.sin(t)).toFixed(1)+"px"; a.innerHTML=esc(v[2])+"<small>"+v[3]+" étapes</small>"; rad.appendChild(a); });
+  a.style.cssText="--i:"+i+";--dx:"+(R*Math.cos(t)).toFixed(1)+"px;--dy:"+(Ry*Math.sin(t)).toFixed(1)+"px"; a.innerHTML=esc(v[2])+"<small>"+v[3]+" étapes</small>"; const ap=()=>apercuVis(v,a); a.addEventListener("pointerenter",ap); a.addEventListener("focus",ap); rad.appendChild(a); });
+ let A=rad.querySelector(".ac-rad__ap"); if(!A){ A=document.createElement("div"); A.className="ac-rad__ap"; A.setAttribute("aria-hidden","true"); rad.appendChild(A); } apercuVis(L[0]);
  atlasLinks(rad); scene.classList.add("vis-rad"); rad.hidden=false; rad.offsetWidth; rad.classList.add("is-on"); rad.querySelector(".ac-rad__it").focus({preventScroll:true}); }
+function apercuVis(v,a){ const A=rad.querySelector(".ac-rad__ap"); if(!A) return; A.innerHTML='<p class="ak-label">Visite guidée · '+v[3]+' étapes</p><h3>'+esc(v[2])+'</h3><p>'+esc(v[4]||"")+'</p>'; const b=document.createElement("a"); b.className="ak-btn ak-btn--pri"; b.dataset.atlas="monde"; b.dataset.atlasHash="continent="+v[1]+"&visite="+v[0]; b.tabIndex=-1; b.innerHTML=akIcon("lecture",16)+"Commencer la visite"; A.appendChild(b); atlasLinks(A); }   // la liste reste au clavier ; l'aperçu suit le survol et le focus
 function fermerVis(){ if(!radK) return; radK=null; rad.classList.remove("is-on"); rad.hidden=true; scene.classList.remove("vis-rad"); if(radDe) radDe.focus({preventScroll:true}); }
 $("#radX").addEventListener("click",fermerVis); rad.addEventListener("click",e=>{ if(e.target===rad) fermerVis(); });
 pill.addEventListener("click",()=>ouvrirVis(pill.dataset.k,null)); pill.addEventListener("pointerenter",()=>clearTimeout(hoverT));

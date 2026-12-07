@@ -26,7 +26,7 @@ MORCEAUX = {
     '/*DONNEES*/': lire(ICI, 'donnees.js'),
     '/*POPULATION*/': lire(RACINE, 'refonte/ui/population.js'),
     '/*LEGENDES*/': (lire(ICI, 'legendes.json') if os.path.exists(os.path.join(ICI, 'legendes.json')) else '{}').replace('</', '<\\/'),
-    '/*VISITES*/': json.dumps([[v['id'], v['carte'], v['title'], len(v['steps'])] for v in json.load(open(os.path.join(RACINE, 'monde/donnees/monde/visites.json'), encoding='utf8'))], ensure_ascii=False).replace('</', '<\\/'),
+    '/*VISITES*/': json.dumps([[v['id'], v['carte'], v['title'], len(v['steps']), v['intro']] for v in json.load(open(os.path.join(RACINE, 'monde/donnees/monde/visites.json'), encoding='utf8'))], ensure_ascii=False).replace('</', '<\\/'),
     '/*IMAGES_ETAPES*/': (lire(ICI, 'images.json') if os.path.exists(os.path.join(ICI, 'images.json')) else '{}').replace('</', '<\\/'),
 }
 for cle, txt in MORCEAUX.items():

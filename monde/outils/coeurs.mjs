@@ -67,6 +67,13 @@ if(process.argv[1]&&process.argv[1].endsWith('coeurs.mjs')){
   if(!fs.existsSync(f)) try{ fs.mkdirSync(HB,{recursive:true}); execSync(`curl -sSf -m 120 -o ${f} https://raw.githubusercontent.com/aourednik/historical-basemaps/master/geojson/world_${y}.geojson`,{stdio:"ignore"}); }catch(e){ return WM[y]=null; }
   return WM[y]=JSON.parse(fs.readFileSync(f)); };
  const ctr=g=>d3.geoCentroid({type:'MultiPoint',coordinates:(g.type==='Polygon'?[g.coordinates]:g.coordinates).flat(2)});
+ // morceaux du tracé mondial (états nommés dans noms) hors du cadre d'une carte, éclats côtiers écartés : [[NAME, Polygon]…]
+ const horsCadre=async(W,noms,cadre)=>{ const w=FC(W.features.filter(f=>f.geometry&&noms.has(f.properties.NAME)).map(f=>({type:'Feature',properties:{NAME:f.properties.NAME},geometry:f.geometry}))); if(!w.features.length) return [];
+  const h=await run('-i w.json k.json combine-files -simplify target=w 20% keep-shapes -erase target=w k -explode target=w -o target=w o.json format=geojson geojson-type=FeatureCollection',{'w.json':w,'k.json':cadre}), o=[];
+  for(const f of (h.features||[]).filter(f=>f.geometry&&f.geometry.type==='Polygon')){ const g={type:'Polygon',coordinates:f.geometry.coordinates}; let A=d3.geoArea(g); if(A>2*Math.PI){ g.coordinates=g.coordinates.map(r=>r.slice().reverse()); A=d3.geoArea(g); }
+   const L=d3.geoLength({type:'LineString',coordinates:g.coordinates[0]}), km=A*6371*6371, q=4*Math.PI*A/(L*L);
+   if(km<20000&&(q<.3||km<500)) continue;   // éclats le long des côtes (la côte du masque, repassée en lon/lat, ne suit pas exactement celle du tracé mondial)
+   o.push([f.properties.NAME,g,f.geometry]); } return o; };
  for(const c of Object.keys(T)){ TL[c]=JSON.parse(fs.readFileSync(D+c+'/tout_ll.json'));
   const P=JSON.parse(fs.readFileSync(D+c+'/brut.json')).proj, lc=P.m?P.lon0:-(P.r||P.rot)[0];
   const pr=P.m?d3.geoMercator().rotate([-P.lon0,0]).scale(P.s).translate(P.t):d3.geoAzimuthalEqualArea().rotate(P.r||P.rot).scale(P.s).translate(P.t);
@@ -76,14 +83,22 @@ if(process.argv[1]&&process.argv[1].endsWith('coeurs.mjs')){
   const cen={}; for(const f of TL[c].features) (cen[f.properties.s]||={})[f.properties.n]||=ctr(f.geometry);
   let nb=0;
   for(const [s,E] of Object.entries(ET[c].snaps)){ const y=String(c==='amsud'&&BSUD[s]||s).replace(/^s/,''), W=/^\d+$/.test(y)&&monde(y); if(!W) continue;
-   const noms=new Set(E.map(x=>x.n)), w=FC(W.features.filter(f=>f.geometry&&noms.has(f.properties.NAME)).map(f=>({type:'Feature',properties:{NAME:f.properties.NAME},geometry:f.geometry}))); if(!w.features.length) continue;
-   const h=await run('-i w.json k.json combine-files -simplify target=w 20% keep-shapes -erase target=w k -explode target=w -o target=w o.json format=geojson geojson-type=FeatureCollection',{'w.json':w,'k.json':cadre});
-   for(const f of (h.features||[]).filter(f=>f.geometry&&f.geometry.type==='Polygon')){ const g={type:'Polygon',coordinates:f.geometry.coordinates}; let A=d3.geoArea(g); if(A>2*Math.PI){ g.coordinates=g.coordinates.map(r=>r.slice().reverse()); A=d3.geoArea(g); }
-    const L=d3.geoLength({type:'LineString',coordinates:g.coordinates[0]}), km=A*6371*6371, q=4*Math.PI*A/(L*L);
-    if(km<20000&&(q<.3||km<500)) continue;   // éclats le long des côtes (la côte du masque, repassée en lon/lat, ne suit pas exactement celle du tracé mondial)
-    const I=E.map((x,i)=>x.n===f.properties.NAME?i:-1).filter(i=>i>=0), p=ctr(g), n=I.length<2?I[0]:I.reduce((a,i)=>cen[s]?.[i]&&(!cen[s]?.[a]||d3.geoDistance(p,cen[s][i])<d3.geoDistance(p,cen[s][a]))?i:a);   // même nom deux fois : le plus proche
-    TL[c].features.push({type:'Feature',properties:{s,n:String(n)},geometry:f.geometry}); nb++; } }
-  console.log(c,nb,'morceaux repris du tracé mondial hors du cadre de la carte'); }
+   for(const [NAME,g,geo] of await horsCadre(W,new Set(E.map(x=>x.n)),cadre)){
+    const I=E.map((x,i)=>x.n===NAME?i:-1).filter(i=>i>=0), p=ctr(g), n=I.length<2?I[0]:I.reduce((a,i)=>cen[s]?.[i]&&(!cen[s]?.[a]||d3.geoDistance(p,cen[s][i])<d3.geoDistance(p,cen[s][a]))?i:a);   // même nom deux fois : le plus proche
+    TL[c].features.push({type:'Feature',properties:{s,n:String(n)},geometry:geo}); nb++; } }
+  // résumé avant l'an 1000 : même règle pour ses tracés, découpés hors de ceux de la carte (geo_ll.json, un tracé par instantané et par nom du fond ; « 1 » = fond bc1)
+  // → geo_globe.json puis topo_globe.json (mêmes tracés, dans le même ordre : les scènes de film.json les désignent par leur rang)
+  const G=JSON.parse(fs.readFileSync(D+c+'/geo_ll.json')); let nr=0;
+  for(const s of new Set(G.features.map(f=>f.properties.s))){ const W=/^(bc)?\d+$/.test(s)&&monde(s==='1'?'bc1':s); if(!W) continue;
+   const F=G.features.filter(f=>f.properties.s===s&&f.geometry);
+   // hors des tracés de la carte pour cet instantané (pas seulement hors du masque : celui de l'Europe garde les terres voisines, sans territoires)
+   for(const [NAME,g] of await horsCadre(W,new Set(F.map(f=>f.properties.n)),FC(F.map(f=>({type:'Feature',properties:{},geometry:f.geometry}))))){ const f=F.find(f=>f.properties.n===NAME); if(!f) continue;
+    if(f.geometry.type==='Polygon') f.geometry={type:'MultiPolygon',coordinates:[f.geometry.coordinates]};
+    if(d3.geoArea({type:'Polygon',coordinates:f.geometry.coordinates[0]})>2*Math.PI!==d3.geoArea(g)>2*Math.PI) g.coordinates=g.coordinates.map(r=>r.slice().reverse());   // sens des anneaux du tracé de la carte
+    f.geometry.coordinates.push(g.coordinates); nr++; } }
+  fs.writeFileSync(D+c+'/geo_globe.json',JSON.stringify(G));
+  const tg=await ms.applyCommands('-i g.json -o t.json format=topojson quantization=30000',{'g.json':G}); fs.writeFileSync(D+c+'/topo_globe.json',tg['t.json']);
+  console.log(c,nb,'morceaux repris du tracé mondial hors du cadre de la carte ;',nr,'pour le résumé'); }
  // tracés qui portent au moins un État (un tracé sans État ne couvre rien) ; années de chaque instantané [clé, début, fin]
  const PAR={}, SY={}, GAP={};
  for(const c of Object.keys(T)){ PAR[c]={}; for(const f of TL[c].features) if(ET[c].snaps[f.properties.s][+f.properties.n].e.some(r=>r[1])) (PAR[c][f.properties.s]||=[]).push(f);

@@ -8,7 +8,8 @@ Données d'une couche (une fois par carte, ou après une correction de ses scèn
 Exploration libre (tous les instantanés, après l'an 1000), une fois les six cartes extraites (étape 1 écrit aussi tout_ll.json, etats.json) :
  5. npx mapshaper -i monde/donnees/<carte>/tout_ll.json -o format=topojson quantization=30000 monde/donnees/<carte>/topo_tout.json
     puis node monde/outils/controle.mjs <carte> 6 tout   (contrôle par points de tous les instantanés : 0 écart non expliqué attendu)
- 6. node monde/outils/coeurs.mjs   (partage du globe entre cartes, couleurs communes → monde/donnees/<carte>/exploration.json)
+ 6. node monde/outils/coeurs.mjs   (partage du globe entre cartes, couleurs communes → monde/donnees/<carte>/exploration.json ;
+    résumé : tracés de topo.json complétés hors du cadre de la carte par le tracé mondial → topo_globe.json, celui de la couche)
  7. node monde/outils/fiches.js    (fiches, chronologies par pays, langues, images des cartes → monde/donnees/<carte>/fiches.json)
 Puis python3 monde/build.py → monde/monde.html (fragment, comme les autres pages) et monde/build/monde-test.html (tests).
 monde/src.html est le moteur unique des films : le film antique (antiquite/build.py) et chaque résumé de continent n'en sont que des
@@ -29,7 +30,7 @@ DE = {'asie': "d'Asie", 'afrique': "d'Afrique", 'europe': "d'Europe", 'amnord': 
 os.makedirs(ICI + '/couches', exist_ok=True); URL = {}; poids = []
 for c in DE:
     f = json.load(open(ICI + '/donnees/%s/film.json' % c, encoding='utf-8')); f['traces'] = TRACES.get(c, HB % DE[c])
-    js = 'demarrer(' + json.dumps({'film': f, 'topo': json.load(open(ICI + '/donnees/%s/topo.json' % c, encoding='utf-8'))}, ensure_ascii=False, separators=(',', ':')) + ');'
+    js = 'demarrer(' + json.dumps({'film': f, 'topo': json.load(open(ICI + '/donnees/%s/topo_globe.json' % c, encoding='utf-8'))}, ensure_ascii=False, separators=(',', ':')) + ');'
     open(ICI + '/couches/%s.js' % c, 'w', encoding='utf-8').write(js); poids.append('%s %d Ko' % (c, len(js) // 1024))
     URL[c] = 'couches/%s.js?v=%s' % (c, hashlib.md5(js.encode()).hexdigest()[:8])
 # exploration libre (après l'an 1000) : tracés de chaque carte découpés à son cœur (monde/outils/coeurs.mjs) et événements du globe

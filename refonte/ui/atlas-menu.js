@@ -118,12 +118,22 @@ function atlasPrefetch(cle){
  }catch(e){} }
 document.addEventListener("pointerover",e=>{ const a=e.target.closest&&e.target.closest("a[data-atlas]"); if(a) atlasPrefetch(a.getAttribute("data-atlas")); },{passive:true});
 document.addEventListener("touchstart",e=>{ const a=e.target.closest&&e.target.closest("a[data-atlas]"); if(a) atlasPrefetch(a.getAttribute("data-atlas")); },{passive:true});
+/* Passage d'une page à globe à l'autre sans fondu au noir : la page qui part fournit window.atlasPhoto() → {src: image JPEG
+   en URI de données, cam: {ll:[lon,lat], R, cx, cy} en pixels CSS} ; la suivante l'affiche dès son chargement (script de tête
+   posé par tools/build_site.py, classe ak-photo du kit), part de cette caméra, puis efface la photo (atlasPhotoFin). Site seulement. */
+function atlasCliche(L){ const W=innerWidth,H=innerHeight,k=Math.min(1,1280/W),c=document.createElement("canvas"); c.width=Math.round(W*k); c.height=Math.round(H*k);
+ const x=c.getContext("2d"); x.fillStyle="#05070d"; x.fillRect(0,0,c.width,c.height);   // canvas plein écran à leur place (globe WebGL ou son repli 2D, calques ; pas les vignettes)
+ for(const e of new Set(L)){ if(!e||!e.width) continue; const r=e.getBoundingClientRect(); if(r.width>=W*.5&&getComputedStyle(e).visibility!=="hidden") x.drawImage(e,r.left*k,r.top*k,r.width*k,r.height*k); }
+ return c.toDataURL("image/jpeg",.82); }
+function atlasPhotoPartir(u){ try{ const f=window.ATLAS_SAME_TAB&&window.atlasPhoto&&window.atlasPhoto(); if(!f||!f.src) return false;
+  sessionStorage.setItem("atlas-photo",JSON.stringify({src:f.src,cam:f.cam||null,t:Date.now(),to:new URL(u,location.href).pathname})); return true; }catch(e){ return false; } }
 function atlasGo(cle,hash){
  if(!atlasPubliee(cle)){if(typeof akToast==="function")akToast(((ATLAS_PAGES.find(p=>p[0]===cle)||[])[1]||"Cette page")+" : "+ATLAS_AVENIR.toLowerCase()+".");return}
  const u=atlasHref(cle,hash);
  if(!window.ATLAS_SAME_TAB){window.open(u,"_blank","noopener");return}
  let memePage=false;try{memePage=new URL(u,location.href).href.split("#")[0]===location.href.split("#")[0]}catch(e){}
  if(memePage){location.href=u;return}
+ if(atlasPhotoPartir(u)){location.href=u;return}   /* page avec un globe : pas de voile noir, la page suivante part de sa photo */
  /* une page peut mettre en scène le départ (accueil : plongée vers le continent) ; elle appelle partir() à la fin */
  let v=document.querySelector(".ak-veil");
  if(!v){v=document.createElement("div");v.className="ak-veil";document.body.appendChild(v);v.offsetWidth}

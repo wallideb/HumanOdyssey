@@ -199,6 +199,8 @@
 .ak-toast .ak-ic{color:#ffd36b}
 .ak-veil{position:fixed;z-index:9999;inset:0;background:var(--ak-space);opacity:0;pointer-events:none;transition:opacity .3s ease}
 .ak-veil.is-on{opacity:1;pointer-events:auto}
+html.ak-photo::after{content:"";position:fixed;z-index:9998;inset:0;background:#05070d var(--ak-photo) center/cover no-repeat;pointer-events:none;transition:opacity .5s ease}
+html.ak-photo-fin::after{opacity:0}
 html:not(.ak-noveil)::before{content:"";position:fixed;z-index:9999;inset:0;background:#05070d;pointer-events:none;opacity:0;animation:ak-unveil .55s ease .05s backwards}
 @keyframes ak-unveil{from{opacity:1}to{opacity:0}}
 .ak-autohide{transition:opacity .32s ease,visibility 0s}

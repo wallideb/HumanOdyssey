@@ -553,6 +553,8 @@ function tracer(){
   if(v!==tracer.pill){ tracer.pill=v; pill.hidden=!p; if(p){ pill.style.left=p[0]+"px"; pill.style.top=(p[1]+18)+"px"; if(pill.dataset.k!==hoverK){ pill.dataset.k=hoverK; pill.innerHTML=akIcon("visite",16)+"Visites thématiques · "+L.length; } } } }
  if(h!==tracer.h) gR.innerHTML=tracer.h=h; if(hm!==tracer.hm) gM.innerHTML=tracer.hm=hm; if(ht!==tracer.ht) gT.innerHTML=tracer.ht=ht; if(hh!==tracer.hh) gH.innerHTML=tracer.hh=hh;   // n'écrire que ce qui a changé
 }
+/* photo du globe pour la page suivante (kit : atlasPhotoPartir) : pas de fondu au noir vers le globe de la vue monde */
+window.atlasPhoto=()=>{ try{ if(!terre) return null; rendre(); return {src:atlasCliche($("#terre").parentNode.querySelectorAll("canvas")),cam:{ll:[cam.lon,cam.lat],R:lay.R*cam.z,cx:lay.cx,cy:lay.cy}}; }catch(e){ return null; } };
 function rendre(){ const R=lay.R*cam.z;
  if(terre) terre.render({lon:cam.lon,lat:cam.lat,z:cam.z,cx:lay.cx,cy:lay.cy,R});
  proj.rotate([-cam.lon,-cam.lat]).scale(R).translate([lay.cx,lay.cy]); tracer(); }

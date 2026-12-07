@@ -27,6 +27,13 @@ NM = R + '/node_modules'
 POLICES = [('young-serif', [400]), ('instrument-sans', [400, 500, 600]), ('jetbrains-mono', [500])]
 GF = re.compile(r'<link rel="preconnect" href="https://fonts\.googleapis\.com">\s*|<link rel="stylesheet" href="https://fonts\.googleapis\.com/css2\?[^"]*">')
 CDN = re.compile(r'<script src="https://cdn\.jsdelivr\.net/npm/([a-z0-9-]+)@[0-9.]+/dist/([a-z0-9.-]+\.js)"></script>')
+# passage d'une page à globe à l'autre (atlasPhotoPartir du kit) : la photo de la page quittée est affichée dès la tête de la
+# suivante, sans voile noir ; la page l'efface (atlasPhotoFin) quand son globe est dessiné, au plus tard après 4 s
+PHOTO = ('try{var P=JSON.parse(sessionStorage.getItem("atlas-photo")||"null");sessionStorage.removeItem("atlas-photo");'
+         'if(P&&Date.now()-P.t<15000&&P.to===location.pathname){window.ATLAS_PHOTO=P;var d=document.documentElement;'
+         'd.classList.add("ak-noveil","ak-photo");d.style.setProperty("--ak-photo","url("+JSON.stringify(P.src)+")");setTimeout(atlasPhotoFin,4000)}}catch(e){}'
+         'function atlasPhotoFin(){var d=document.documentElement;if(!d.classList.contains("ak-photo")||d.classList.contains("ak-photo-fin"))return;'
+         'd.classList.add("ak-photo-fin");setTimeout(function(){d.classList.remove("ak-photo","ak-photo-fin");d.style.removeProperty("--ak-photo")},600)}')
 NOINDEX = os.environ.get('ATLAS_NOINDEX') == '1'  # version de travail (dev) : pages exclues des moteurs de recherche
 # Pages publiées (publication.json, décision du 4 décembre 2026) : ATLAS_CIBLE=main → accueil et film antique ; dev (défaut) → tout.
 CIBLE = os.environ.get('ATLAS_CIBLE') or 'dev'
@@ -138,7 +145,7 @@ for dst, h in SOURCES:
     head = ('<!doctype html>\n<html lang="fr">\n<head>\n<meta charset="utf-8">\n'
             '<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">\n'
             + ('<meta name="robots" content="noindex">\n' if NOINDEX else '')
-            + '<script>window.ATLAS_SAME_TAB=true</script>\n')
+            + '<script>window.ATLAS_SAME_TAB=true;' + PHOTO + '</script>\n')
     os.makedirs(os.path.dirname(S + '/' + dst), exist_ok=True)
     open(S + '/' + dst, 'w', encoding='utf-8').write(head + h + '\n</html>\n')
     bilan.append(f"{dst:34s} {len(h)//1024:5d} Ko  liens absents: {','.join(manq) or '-'}  URL d'artefact restantes: {reste}  ressources externes restantes: {externes}")

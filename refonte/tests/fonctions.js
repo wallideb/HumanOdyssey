@@ -58,7 +58,8 @@ const INTRO=()=>{ try{ for(const k of ['asie','afrique','amsud','amnord','europe
  pg=await open('a=1500&s='+encodeURIComponent(ref)); L=await E(pg,()=>({y:+document.querySelector('#range').value,fiche:window.__atlas.sel&&window.__atlas.sel.ref})); ok('anciens liens (#a=…&s=…) encore lus',L.y===1500&&L.fiche===ref,JSON.stringify(L));
  // passerelles
  await E(pg,()=>document.querySelector('#atlasb').click()); await pg.waitForTimeout(200);
- const M=await E(pg,()=>[...document.querySelectorAll('#atlasmenu a[data-atlas]:not([aria-current]):not(.ak-menu__pied a)')].map(a=>a.dataset.atlas+'→'+a.getAttribute('href')+'|'+a.target+'|'+a.rel));
+ const M=await E(pg,()=>[...document.querySelectorAll('#atlasmenu a[data-atlas]:not([aria-current]):not(.ak-menu__pied a):not(.ak-link--accueil)')].map(a=>a.dataset.atlas+'→'+a.getAttribute('href')+'|'+a.target+'|'+a.rel));
+ ok('menu de l\'atlas : entrée « Accueil » vers le choix des explorations',await E(pg,()=>{ const a=document.querySelector('#atlasmenu a.ak-link--accueil'); return !!a&&/#explorer(&|$)/.test(a.getAttribute('href')||''); }));
  ok('menu de l\'atlas : accueil, film et cinq autres cartes à la même année',M.length===7&&M.filter(x=>/[#&]annee=1500/.test(x)).length===5&&M.every(x=>/\|_blank\|noopener/.test(x))&&M.some(x=>x.startsWith('accueil→'))&&M.some(x=>x.startsWith('antiquite→')),M.join(' ; '));
  await E(pg,()=>{ document.querySelector('#atlasb').click(); document.querySelector('#resume').click(); }); await pg.waitForTimeout(700);
  ok('film d\'avant l\'an 1000 : carton à droite et frise des scènes',await E(pg,()=>!document.querySelector('#icarton').hidden&&!document.querySelector('#ifrise').hidden&&document.querySelectorAll('#ifScenes button').length>3));

@@ -83,9 +83,10 @@
 - **Revue Impeccable du 7 décembre 2026** (accueil 25/36, films 27/40 ; détail dans `.impeccable/critique/`) : erreurs évidentes
   corrigées ; décisions de l'utilisateur appliquées le 7 décembre (accroche « Des premiers outils de pierre au monde actuel »,
   avertissement de fin en une ligne + lien, « Ancienne carte » en petit au pied du menu) et quatre groupes de propositions faits
-  (envie d'explorer, téléphone, espaces morts et lisibilité, fluidité). Restent à poser à l'utilisateur : « courte introduction en
-  Afrique » du préambule, suffixe « (région) ». Non corrigé : au téléphone, le panneau de visite rétrécit quand l'introduction
+  (envie d'explorer, téléphone, espaces morts et lisibilité, fluidité). Questions éditoriales tranchées par l'utilisateur le 7 décembre (préambule : le « court film, Le peuplement de la Terre » ; suffixe
+  « (région) » retiré des étiquettes de l'accueil). Non corrigé : au téléphone, le panneau de visite rétrécit quand l'introduction
   laisse place à la première étape (voulu) ; « 2026 » colle au bord droit de la frise au téléphone (mineur).
+
 ## 4. Site
 - Signalements : choisir la boîte de réception et régler `ATLAS_SIGNAL` (voir `docs/MIGRATION.md`, G3). Pas de drapeau sur l'accueil ni
   dans le film pour l'instant (non demandé).

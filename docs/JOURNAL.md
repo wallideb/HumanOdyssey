@@ -772,3 +772,6 @@ Audit par clics réels (`AUDIT_BASE=https://wallideb.github.io/HumanOdyssey/dev/
 - Contrôles : site TOUT PASSE, accueil 77 lignes, film 70 contrôles, cartes 12 [OK], 28 visites bureau + téléphone, captures Europe
   TOUT PASSE, audit par clics 16 « FIN » (alertes du bilan sur les anciennes cartes seulement, inchangées) ; planches de l'accueil,
   du film antique et de la vue monde (Europe, téléphone) relues.
+- Passage sur dev avec l'accord de l'utilisateur (52dea7b). Puis, à sa demande : le préambule annonce « un court film, « Le
+  peuplement de la Terre » » au lieu d'« une courte introduction en Afrique » ; suffixe « (région) » retiré des six étiquettes de
+  l'accueil (« Thatta (région) », capitale connue par sa seule région en Asie, est un autre usage et reste).

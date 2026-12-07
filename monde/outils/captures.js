@@ -9,7 +9,7 @@ const srv=http.createServer((q,s)=>{ const f=path.join(B,decodeURIComponent(q.ur
  const b=await chromium.launch({args:['--use-gl=angle','--use-angle=swiftshader']}); let ko=0;
  for(const v of vues){ const ctx=await b.newContext(v==='tel'?{...devices['iPhone 13'],deviceScaleFactor:1}:{viewport:{width:1440,height:900}}); const p=await ctx.newPage(); const errs=[];
   p.on('pageerror',e=>errs.push(String(e).slice(0,200))); p.on('console',m=>{ if(m.type()==='error') errs.push(m.text().slice(0,200)); });
-  await p.route(/wikimedia|fonts\.g/,r=>r.abort());
+  await p.route(/fonts\.g/,r=>r.abort()); await p.route(/(commons|upload)\.wikimedia\.org/,r=>r.fulfill({status:200,contentType:'image/jpeg',body:fs.readFileSync(ROOT+'/refonte/terre/apercu.jpg')}));   // images des scènes : image d'essai locale
   await p.goto(U+'?gl=force'); await p.waitForTimeout(1500); const shot=async n=>p.screenshot({path:`${OUT}/${v}-${n}.png`});
   await shot('00-choix');
   // ordre des boutons : celui du moteur ; un autre continent que la couche ouverte recharge la page sur sa couche, puis la caméra vole

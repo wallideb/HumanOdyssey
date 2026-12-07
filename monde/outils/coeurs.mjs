@@ -57,15 +57,42 @@ if(process.argv[1]&&process.argv[1].endsWith('coeurs.mjs')){
     const l=o.length?o[o.length-1]:null; if(l&&l[1]===q[1]) for(let k=1,m=Math.ceil(Math.abs(q[0]-l[0]));k<m;k++) o.push([l[0]+(q[0]-l[0])*k/m,q[1]]); o.push(q); });
    const l=o[o.length-1], q=o[0]; if(l[1]===q[1]) for(let k=1,m=Math.ceil(Math.abs(q[0]-l[0]));k<m;k++) o.push([l[0]+(q[0]-l[0])*k/m,q[1]]);
    return [...o,o[0]]; })), f.geometry.type='MultiPolygon'; CR[c]=cr; }
+ // tracés sur le globe (demande de l'utilisateur, 7 décembre 2026 : projeter sur le globe, non plus par région) : chaque carte a été
+ // découpée à son cadre (masque des terres de sa région, out/geo.json) ; hors de ce cadre, un État reprend le tracé mondial
+ // historical-basemaps de la même année (avant : la Russie de la carte Asie s'arrêtait à 180°, sans la Tchoukotka). Dans le cadre, le
+ // tracé de la carte, avec ses corrections, reste seul. Tracés mondiaux téléchargés une fois dans monde/.cache/hb/.
+ const R0=new URL('../../',import.meta.url).pathname, HB=R0+'monde/.cache/hb/', {execSync}=await import('child_process'), d3=await import('d3-geo');
+ const {BASE:BSUD}=await import(R0+'amsud/overrides.mjs'), WM={}, TL={}, FC=F=>({type:'FeatureCollection',features:F});
+ const monde=y=>{ if(y in WM) return WM[y]; const f=HB+'world_'+y+'.geojson';
+  if(!fs.existsSync(f)) try{ fs.mkdirSync(HB,{recursive:true}); execSync(`curl -sSf -m 120 -o ${f} https://raw.githubusercontent.com/aourednik/historical-basemaps/master/geojson/world_${y}.geojson`,{stdio:"ignore"}); }catch(e){ return WM[y]=null; }
+  return WM[y]=JSON.parse(fs.readFileSync(f)); };
+ const ctr=g=>d3.geoCentroid({type:'MultiPoint',coordinates:(g.type==='Polygon'?[g.coordinates]:g.coordinates).flat(2)});
+ for(const c of Object.keys(T)){ TL[c]=JSON.parse(fs.readFileSync(D+c+'/tout_ll.json'));
+  const P=JSON.parse(fs.readFileSync(D+c+'/brut.json')).proj, lc=P.m?P.lon0:-(P.r||P.rot)[0];
+  const pr=P.m?d3.geoMercator().rotate([-P.lon0,0]).scale(P.s).translate(P.t):d3.geoAzimuthalEqualArea().rotate(P.r||P.rot).scale(P.s).translate(P.t);
+  const inv=q=>{ const r=pr.invert(q); if(r[0]-lc<-180) r[0]+=360; else if(r[0]-lc>=180) r[0]-=360; return r; };   // comme monde/outils/extraire.js
+  const cadre=FC(JSON.parse(fs.readFileSync(R0+({afrique:'src'}[c]||c)+'/out/geo.json')).mask.split('M').filter(Boolean).map(t=>t.replace(/Z/g,'').split('L').map(q=>inv(q.split(',').map(Number)))).filter(r=>r.length>2)
+   .map(r=>{ r.push(r[0]); if(d3.geoArea({type:'Polygon',coordinates:[r]})<2*Math.PI) r.reverse(); return {type:'Feature',properties:{},geometry:{type:'Polygon',coordinates:[r]}}; }));   // sens des anneaux attendu par mapshaper
+  const cen={}; for(const f of TL[c].features) (cen[f.properties.s]||={})[f.properties.n]||=ctr(f.geometry);
+  let nb=0;
+  for(const [s,E] of Object.entries(ET[c].snaps)){ const y=String(c==='amsud'&&BSUD[s]||s).replace(/^s/,''), W=/^\d+$/.test(y)&&monde(y); if(!W) continue;
+   const noms=new Set(E.map(x=>x.n)), w=FC(W.features.filter(f=>f.geometry&&noms.has(f.properties.NAME)).map(f=>({type:'Feature',properties:{NAME:f.properties.NAME},geometry:f.geometry}))); if(!w.features.length) continue;
+   const h=await run('-i w.json k.json combine-files -simplify target=w 20% keep-shapes -erase target=w k -explode target=w -o target=w o.json format=geojson geojson-type=FeatureCollection',{'w.json':w,'k.json':cadre});
+   for(const f of (h.features||[]).filter(f=>f.geometry&&f.geometry.type==='Polygon')){ const g={type:'Polygon',coordinates:f.geometry.coordinates}; let A=d3.geoArea(g); if(A>2*Math.PI){ g.coordinates=g.coordinates.map(r=>r.slice().reverse()); A=d3.geoArea(g); }
+    const L=d3.geoLength({type:'LineString',coordinates:g.coordinates[0]}), km=A*6371*6371, q=4*Math.PI*A/(L*L);
+    if(km<20000&&(q<.3||km<500)) continue;   // éclats le long des côtes (la côte du masque, repassée en lon/lat, ne suit pas exactement celle du tracé mondial)
+    const I=E.map((x,i)=>x.n===f.properties.NAME?i:-1).filter(i=>i>=0), p=ctr(g), n=I.length<2?I[0]:I.reduce((a,i)=>cen[s]?.[i]&&(!cen[s]?.[a]||d3.geoDistance(p,cen[s][i])<d3.geoDistance(p,cen[s][a]))?i:a);   // même nom deux fois : le plus proche
+    TL[c].features.push({type:'Feature',properties:{s,n:String(n)},geometry:f.geometry}); nb++; } }
+  console.log(c,nb,'morceaux repris du tracé mondial hors du cadre de la carte'); }
  // tracés qui portent au moins un État (un tracé sans État ne couvre rien) ; années de chaque instantané [clé, début, fin]
- const PAR={}, SY={}, FC=F=>({type:'FeatureCollection',features:F}), GAP={};
- for(const c of Object.keys(T)){ PAR[c]={}; for(const f of JSON.parse(fs.readFileSync(D+c+'/tout_ll.json')).features) if(ET[c].snaps[f.properties.s][+f.properties.n].e.some(r=>r[1])) (PAR[c][f.properties.s]||=[]).push(f);
+ const PAR={}, SY={}, GAP={};
+ for(const c of Object.keys(T)){ PAR[c]={}; for(const f of TL[c].features) if(ET[c].snaps[f.properties.s][+f.properties.n].e.some(r=>r[1])) (PAR[c][f.properties.s]||=[]).push(f);
   const o=Object.keys(ET[c].snaps).map(s=>[s,Math.min(...ET[c].snaps[s].map(x=>x.e[0][0]))]).sort((a,b)=>a[1]-b[1]); SY[c]=o.map(([s,a],i)=>[s,a,i+1<o.length?o[i+1][1]:1e4]); }
  // vide d'une carte dans son cœur, pour un instantané : là où elle ne trace aucun État
  const vide=async(o,s)=>GAP[o+'|'+s]||=(PAR[o][s]||[]).length?await run('-i k.json s.json combine-files -erase target=k s -o target=k o.json format=geojson geojson-type=FeatureCollection',{'k.json':CR[o],'s.json':FC(PAR[o][s])}):CR[o];
  for(const c of cartes){ const cr=CR[c];
   // découpe instantané par instantané (ensemble, mapshaper ajoute aux tracés les croisements d'un instantané à l'autre)
-  const T0=JSON.parse(fs.readFileSync(D+c+'/tout_ll.json')), par={}, ent={};
+  const T0=TL[c], par={}, ent={};
   for(const f of T0.features) (par[f.properties.s]||=[]).push(f);
   for(const [k,F] of Object.entries(par)){ const r=await run('-i s.json k.json combine-files -clip target=s k -o target=s o.json format=geojson',{'s.json':{type:'FeatureCollection',features:F},'k.json':cr});
    ent[k+'.json']={type:'FeatureCollection',features:r.features.filter(f=>f.geometry).map(f=>({type:'Feature',properties:{n:+f.properties.n},geometry:f.geometry}))};

@@ -585,7 +585,7 @@ function draw(st){
    ctx.setLineDash([3,4]); ctx.strokeStyle=`rgba(255,226,170,${.55*a})`; ctx.lineWidth=1; ctx.beginPath(); ctx.arc(p[0],p[1],r*.78,0,6.283); ctx.stroke(); ctx.setLineDash([]); }
   // États
   ctx.lineJoin="round";
-  for(const [R,a0] of act){ const E=ENTS[R.e]; let a=a0; if(RESUME||mode==="libre") a*=fogA(d3.geoDistance(anchor(R),c0)); else if(focus<9&&d3.geoDistance(anchor(R),c0)>focus) a*=.42;
+  for(const [R,a0] of act){ const E=ENTS[R.e]; let a=a0; if(RESUME||mode==="libre") a*=fogA(dBoite(R,c0)); else if(focus<9&&d3.geoDistance(anchor(R),c0)>focus) a*=.42;
    const [r,g,b]=E.col; ctx.beginPath(); path(R.f); ctx.fillStyle=`rgba(${r},${g},${b},${(E.hach?.16:E.ppl?.22:E.hl?.6:RESUME?.42:.5)*a})`; ctx.fill();
    if(E.hach){ const ga=ctx.globalAlpha; ctx.globalAlpha=ga*.55*a; ctx.fillStyle=hachure(E.col); ctx.fill(); ctx.globalAlpha=ga; }
    if(E.ppl) ctx.setLineDash([4,3]); ctx.strokeStyle=E.hl?`rgba(246,240,226,${.85*a})`:`rgba(${Math.min(255,r+70)},${Math.min(255,g+70)},${Math.min(255,b+70)},${(RESUME?.75:.9)*a})`; ctx.lineWidth=E.hl?1.6:1.1;
@@ -957,6 +957,10 @@ function actLibre(y){ if(y===XL.y) return XL.o; const o=[], K={};   // contours 
   out.push([M,1]); }
  XL={y,o:out}; return out; }
 const datesEv=E=>E.fin>E.y?fmtYear(E.y,1)+" – "+fmtYear(E.fin,1):fmtYear(E.y,1);
+/* distance de c0 à la boîte englobante d'un tracé (calculée une fois) : un grand État dont le centre est loin reste net là où il entre
+   dans la zone dégagée (la Russie vue de l'Alaska) ; les nuages font le voile */
+function dBoite(R,c){ if(!R.f) return d3.geoDistance(anchor(R),c); const b=R.bb||(R.bb=d3.geoBounds(R.f)), [w,s]=b[0], [e,n]=b[1], lat=clamp(c[1],s,n), x=((c[0]-w)%360+360)%360, L=((e-w)%360+360)%360;
+ const lon=x<=L?c[0]:(x-L<360-x?e:w); return d3.geoDistance([lon,lat],c); }
 function drawEv(y,vis,free,boxes){ XV=[];
  if(TOUR&&TOUR.v&&!LIB.fly){ const s=TOUR.v.steps[TOUR.i], q=vis([s[1],s[2]]); if(q){ const pu=1, t=s[3].split(",")[0];   // étape de la visite : point doré cerclé et nom du lieu (fixe : pas de redessin continu à l'arrêt)
    ctx.strokeStyle=`rgba(255,211,107,${.8*pu})`; ctx.lineWidth=2; ctx.beginPath(); ctx.arc(q[0],q[1],9+5*(1-pu),0,6.283); ctx.stroke();

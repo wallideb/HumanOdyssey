@@ -30,7 +30,10 @@
 - Zones sur le globe (7 décembre 2026) : un État n'est plus coupé à la limite de deux cartes (morceaux réunis : un remplissage, un
   contour, un nom) ; hors de son cœur, le tracé d'une carte comble le vide de la carte du lieu ; limite Europe-Asie à l'Oural et à la
   Volga au lieu du méridien 60° E. Restent des désaccords entre cartes (ex. 1500 : grand-duché de Moscou contre peuples de Sibérie),
-  départagés sur la ligne de l'Oural ; deux cartes peuvent combler le même vide (à départager si cela se voit).
+  départagés sur la ligne de l'Oural ; deux cartes peuvent combler le même vide (à départager si cela se voit). Hors du cadre de
+  sa carte, un État reprend le tracé mondial de la même année (Tchoukotka, 7 décembre) ; les instantanés sans fichier mondial de
+  même année (Océanie 1788-1885, Amérique du Nord 1763, « modern ») gardent le tracé de leur carte. Les résumés avant l'an 1000
+  ne sont pas encore repris ainsi (voir le point sur leurs frontières).
 - Exploration libre (`#continent=<carte>&libre[&annee=AAAA]`, bouton de l'écran de fin) : globe et frise des années 1000 → 2026,
   États des six cartes (couleurs communes, territoires dominés hachurés), événements, fiches renvoyant à la carte. À faire :
   parité avec les cartes (fiches complètes, drapeaux, modes Essentiel/Complet, recherche) ; noms encore différents d'une carte

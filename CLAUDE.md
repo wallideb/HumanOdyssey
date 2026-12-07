@@ -67,7 +67,7 @@ python3 moteur/build.py toutes --silencieux   # six cartes → <dossier>/<carte>
 (cd antiquite && python3 film_data.py && python3 build.py)   # film
 python3 monde/build.py                        # vue monde, six continents → monde/monde.html (+ monde/build/monde-test.html)
 node monde/outils/fusion.mjs                  # données après 1000 : événements des six cartes sur le globe (après evenements.js <carte>)
-node monde/outils/coeurs.mjs                  # exploration libre : tracés des six cartes découpés au cœur de chacune (chaîne : monde/build.py)
+node monde/outils/coeurs.mjs                  # exploration libre : tracés des six cartes découpés au cœur de chacune, complétés hors cadre par le tracé mondial (cache monde/.cache/hb/)
 node monde/outils/fiches.js                   # exploration libre : fiches, chronologies par pays, langues, images des cartes → donnees/<carte>/fiches.json
 python3 tools/build_site.py                   # site/ + site.zip ; s'arrête en erreur s'il reste une URL d'artefact ou une ressource externe
 ATLAS_CIBLE=main python3 tools/build_site.py # version publiée sur main : pages de publication.json seulement

@@ -4,7 +4,7 @@ const ROOT=require('path').resolve(__dirname,'../..'), fs=require('fs'), path=re
 const {chromium,devices}=require('playwright');
 const carte=process.argv[2]||'europe', vues=(process.argv[3]||'tous')==='tous'?['bureau','tel']:[process.argv[3]], OUT=process.argv[4]||ROOT+'/monde/build/captures/'+carte;
 fs.mkdirSync(OUT,{recursive:true}); const B=ROOT+'/monde/build';
-const srv=http.createServer((q,s)=>{ const f=path.join(B,decodeURIComponent(q.url.split('?')[0].split('#')[0])); fs.readFile(f,(e,d)=>{ if(e){ s.writeHead(404); s.end(); return; } s.writeHead(200,{'content-type':f.endsWith('.html')?'text/html; charset=utf-8':f.endsWith('.jpg')?'image/jpeg':f.endsWith('.woff2')?'font/woff2':'audio/mpeg'}); s.end(d); }); });
+const srv=http.createServer((q,s)=>{ const f=path.join(B,decodeURIComponent(q.url.split('?')[0].split('#')[0])); fs.readFile(f,(e,d)=>{ if(e){ s.writeHead(404); s.end(); return; } s.writeHead(200,{'content-type':f.endsWith('.html')?'text/html; charset=utf-8':f.endsWith('.jpg')?'image/jpeg':f.endsWith('.woff2')?'font/woff2':f.endsWith('.js')?'text/javascript':'audio/mpeg'}); s.end(d); }); });
 (async()=>{ await new Promise(r=>srv.listen(0,r)); const U='http://127.0.0.1:'+srv.address().port+'/monde-test.html';
  const b=await chromium.launch({args:['--use-gl=angle','--use-angle=swiftshader']}); let ko=0;
  for(const v of vues){ const ctx=await b.newContext(v==='tel'?{...devices['iPhone 13'],deviceScaleFactor:1}:{viewport:{width:1440,height:900}}); const p=await ctx.newPage(); const errs=[];

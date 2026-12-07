@@ -50,3 +50,5 @@ monde/build/
 /monde/donnees/*/projete_tout.json
 /monde/donnees/*/topo_tout.json
 /monde/donnees/*/etats.json
+# tracés mondiaux historical-basemaps téléchargés par monde/outils/coeurs.mjs
+/monde/.cache/

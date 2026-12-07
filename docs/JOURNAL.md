@@ -688,4 +688,11 @@ Audit par clics réels (`AUDIT_BASE=https://wallideb.github.io/HumanOdyssey/dev/
   au Groenland (anneau schématique qui se recoupe : ancre = moyenne des sommets), commentaire `//` qui avalait du code (2e fois :
   vérifier la fin de ligne après chaque commentaire inséré), frise du téléphone trop pleine en visite.
 - Vérifié : site TOUT PASSE, accueil 77 lignes, film 70 contrôles, captures de l'exploration bureau et téléphone relues.
+- Demande suivante : « projette sur le globe et non plus par région (résout les cartes aux frontières) ». Cause relevée : chaque
+  carte avait été découpée à son cadre (masque des terres de sa région) ; la Russie de la carte Asie s'arrêtait à 180° (Tchoukotka
+  absente). `monde/outils/coeurs.mjs` : hors du cadre de sa carte, un État reprend le tracé mondial historical-basemaps de la même
+  année (téléchargé une fois dans `monde/.cache/hb/`, non versionné) ; dans le cadre, le tracé de la carte et ses corrections restent
+  seuls ; éclats côtiers écartés (surface et compacité). Moteur : un État n'est plus atténué d'après la distance de son centre mais
+  d'après celle de sa boîte englobante (`dBoite`) : la Russie vue de l'Alaska disparaissait. Outil `monde/outils/captures.js` : les
+  couches `.js` étaient servies avec un mauvais type (refusées par Chromium).
 

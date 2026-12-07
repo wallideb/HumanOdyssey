@@ -99,10 +99,11 @@ html,body{margin:0;height:100%;background:#05070d;overflow:hidden}
 .ac-pop__plus{display:inline-grid;place-items:center;vertical-align:middle;width:26px;height:26px;margin:-4px -6px -4px 4px;padding:0;border:0;border-radius:6px;background:none;color:var(--ak-muted);cursor:pointer}
 .ac-pop__plus::before{content:"";border-style:solid;border-width:5px 0 5px 7px;border-color:transparent transparent transparent currentColor;transition:transform .2s ease}
 .ac-pop.is-ouvert .ac-pop__plus::before{transform:rotate(90deg)} .ac-pop__plus:hover{color:var(--ak-ink)}
-.ac-pop__plus[hidden]{display:none}
+.ac-pop__plus[hidden]{display:none} .ac-pop__plus{position:relative} .ac-pop__plus::after{content:"";position:absolute;inset:-9px}   /* zone touchable de 44 px */
+a[data-atlas="credits"],a[data-atlas="mentions"]{white-space:nowrap}
 .ac-pop__n{display:inline-block}
 @media (max-width:899px),(max-height:560px) and (pointer:coarse){.ac-pop{left:50%;top:var(--pop-top,112px);transform:translateX(-50%);max-width:calc(100% - 32px);width:max-content;padding:3px 10px 4px;text-align:center}
- .ac-pop__lbl,.ac-pop__n{display:inline}.ac-pop__lbl{font-size:10px}.ac-pop__n,.ac-pop.is-vide .ac-pop__n{margin:0 0 0 6px;font:500 14px/1.2 var(--ak-f-body)}.ac-pop__note{margin-top:1px;font-size:12px;line-height:1.25;max-width:330px;text-wrap:balance}}
+ .ac-pop__lbl,.ac-pop__n{display:inline}.ac-pop__lbl{font-size:11px}.ac-pop__n,.ac-pop.is-vide .ac-pop__n{margin:0 0 0 6px;font:500 14px/1.2 var(--ak-f-body)}.ac-pop__note{margin-top:1px;font-size:12px;line-height:1.25;max-width:330px;text-wrap:balance}}
 .ac-vitesse{min-width:46px;padding:0 8px;font:500 13px var(--ak-f-mono)}
 .ac-carton .ak-card__date{justify-content:flex-start}
 .ac-carton .ak-sources{margin-top:2px}
@@ -110,7 +111,7 @@ html,body{margin:0;height:100%;background:#05070d;overflow:hidden}
 .ac-sig{margin-left:auto;color:var(--ak-muted)}
 /* « Continuer » : flèche ronde, à droite du pied du carton (décembre 2026, demande de l'utilisateur : bouton moins encombrant) */
 .ac-carton__pied{display:flex;align-items:center} #bContinuer{order:9} #bContinuer.ak-btn--icon{border-radius:999px;width:44px;height:44px}
-.ac-tete{display:flex;align-items:center;gap:4px} .ac-tete .ak-card__date{flex:1;margin:0} .ac-tete .ac-sig{margin-left:0} .ac-tete #bContinuer.ak-btn--icon{width:40px;height:40px}.ac-sig:hover{color:var(--ak-ink)}
+.ac-tete{display:flex;align-items:center;gap:4px;min-height:40px} .ac-tete .ak-card__date{flex:1;margin:0} .ac-tete .ac-sig{margin-left:0} .ac-tete #bContinuer.ak-btn--icon{width:40px;height:40px}.ac-sig:hover{color:var(--ak-ink)}
 .ac-carton__pied{flex:none;padding:12px 18px 14px;border-top:1px solid var(--ak-line)}
 .ac-carton .ak-card__text{font-size:15.5px}
 .ac-carton .ak-card__bar i{transition:width .12s linear}
@@ -133,7 +134,7 @@ html,body{margin:0;height:100%;background:#05070d;overflow:hidden}
 .ac-apercu.is-on{opacity:1;visibility:visible;transform:none;transition:opacity .16s,transform .16s,visibility 0s}
 .ac-apercu .ak-label{color:var(--ak-gold-ink)}
 /* choix des explorations */
-.ac-explorer{position:absolute;z-index:7;top:0;right:0;bottom:0;width:min(62%,900px);overflow-y:auto;overscroll-behavior:contain;-webkit-mask-image:linear-gradient(180deg,transparent 10px,#000 70px);mask-image:linear-gradient(180deg,transparent 10px,#000 70px);padding:78px max(28px,env(safe-area-inset-right,0px)) 0 28px}
+.ac-explorer{position:absolute;z-index:7;top:0;right:0;bottom:0;width:min(62%,900px);overflow-y:auto;overscroll-behavior:contain;-webkit-mask-image:linear-gradient(180deg,transparent 60px,#000 100px);mask-image:linear-gradient(180deg,transparent 60px,#000 100px);padding:78px max(28px,env(safe-area-inset-right,0px)) 0 28px}
 .ac-ex-in{display:grid;gap:22px;padding-bottom:36px}
 .ac-ex-tete{display:grid;gap:10px}
 .ac-ex-tete .ak-label,.ac-ex-sec .ak-label{color:var(--ak-gold-ink)}
@@ -205,10 +206,11 @@ html,body{margin:0;height:100%;background:#05070d;overflow:hidden}
  .ac-voile--e{background:linear-gradient(180deg,rgba(5,7,13,.2) 0,rgba(5,7,13,.5) 30%)}
  .ac-ouverture{left:20px;right:20px;top:74px;transform:none;width:auto;gap:15px}
  .ac-ouverture .ak-lead{font-size:16px}
+ .ac-ouverture .ac-lien{align-self:flex-start;padding:0 12px;border-radius:999px;background:rgba(5,7,13,.62)}   /* lisible sur les déserts clairs du globe */
  .ac-actions{display:grid;width:100%;gap:9px}
  .ac-actions .ak-btn{width:100%}
  .ac-large{display:none}
- .ac-etroit{display:inline}
+ #bFilm{width:44px;padding:0;justify-content:center} #bFilm .ac-etroit{display:none} .ac-haut .ak-brand{font-size:16px;gap:7px;padding-right:8px}   /* téléphone : icône seule, le nom de l'atlas tient sur une ligne */
  .ac-horloge{top:62px}
  /* téléphone couché : le carton tient entre la barre du haut et le lecteur, son texte défile (retour de l'utilisateur, 5 décembre) */
  .is-paysage .ac-carton{left:auto;right:10px;top:62px;bottom:auto;width:calc(50% - 16px);max-height:calc(100% - 146px - env(safe-area-inset-bottom,0px))}
@@ -259,7 +261,7 @@ html,body{margin:0;height:100%;background:#05070d;overflow:hidden}
  <div class="ac-haut">
   <div class="ak-autohide" id="menu"></div>
   <span class="ac-pousse"></span>
-  <button type="button" class="ak-btn ak-glass" id="bFilm"><span data-ak-icon="film" data-ak-size="18"></span><span class="ac-large" id="bFilmTxt">Revoir le film</span><span class="ac-etroit">Film</span></button>
+  <button type="button" class="ak-btn ak-glass" id="bFilm" aria-label="Revoir le film"><span data-ak-icon="film" data-ak-size="18"></span><span class="ac-large" id="bFilmTxt">Revoir le film</span><span class="ac-etroit">Film</span></button>
   <button type="button" class="ak-btn ak-btn--icon ak-glass" id="bSon" aria-pressed="true" aria-label="Musique" data-ak-tip="Musique (M)" data-ak-tip-pos="bottom"></button>
   <button type="button" class="ak-btn ak-btn--icon ak-glass ak-autohide" id="bPlein" aria-label="Plein écran" data-ak-tip="Plein écran (F)" data-ak-tip-pos="bottom" hidden></button>
  </div>
@@ -619,7 +621,7 @@ function ouvrirVisu(im,st,btn){ if(performance.now()-tChange<600) return; // dou
 function fermerVisu(){ if(visu.hidden) return; visu.hidden=true; vsImg.onerror=null; vsImg.removeAttribute("src");
  if(visuReprise&&mode==="film"&&cur>=0&&cur<FIN){ playing=true; majEtat(); } visuReprise=false; if(visuRetour&&visuRetour.isConnected) visuRetour.focus(); }
 function carton(i,refaire,plein){ const st=STEPS[i]; if(!refaire||plein===undefined) imageEtape(st); majPop(st);
- hDate.textContent=st.d;
+ hDate.textContent=st.d.replace(/(\d) (?=\d{3})/g,"$1\u00a0").replace(/ – /g,"\u00a0–\u00a0");   // « 30 000 – 15 000 » reste sur une ligne
  cNum.innerHTML="Étape "+(i+1)+" / "+N+'<span class="ak-sr"> : '+esc(st.d)+"</span>";
  cTitre.textContent=st.t; const court=tel&&!plein&&COURT[i].length<nu(st.x).replace(/<[^>]+>/g,"").trim().length;
  if(court){ cTexte.textContent=COURT[i]+" "; const b=document.createElement("button"); b.type="button"; b.className="ac-suite"; b.textContent="Lire la suite";
@@ -682,7 +684,7 @@ function changerMode(m){ if(mode===m) return false;
  majEtat(); majHaut(); adresse(); return true; }
 function versFilm(i,lire){ changerMode("film"); afficher(i); playing=!!lire&&!RM&&cur<FIN; majEtat(); if(lire) sonJouer(); }   // mouvement réduit : pas d'avance automatique d'office
 function versExplorer(focus){ if(!changerMode("explorer")) return; majCartes(); vignettes(); try{ atlasPrefetch("antiquite"); }catch(e){} if(focus!==false){ const t=$("#exTitre"); try{ t.focus({preventScroll:true}); }catch(e){} } $("#explorer").scrollTop=0; }
-function majHaut(){ const r=repriseIdx(); $("#bFilmTxt").textContent=r?"Reprendre le film":"Revoir le film"; }
+function majHaut(){ const r=repriseIdx(); $("#bFilmTxt").textContent=r?"Reprendre le film":"Revoir le film"; $("#bFilm").setAttribute("aria-label",$("#bFilmTxt").textContent); }
 function majOuverture(){ const r=repriseIdx(), vu=!!P.get("accueil.film"), un=$("#bUn"), deux=$("#bDeux"), trois=$("#bTrois");
  const ic=(n,t)=>akIcon(n,18)+"<span>"+t+"</span>";
  if(r){ un.innerHTML=ic("reprise","Reprendre à l'étape "+(r+1)); un.onclick=()=>versFilm(r,true); deux.innerHTML=ic("lecture","Depuis le début"); deux.onclick=()=>versFilm(0,true); trois.hidden=false; trois.innerHTML="<span>Choisir une exploration</span>"+akIcon("fleche-suite",18); trois.onclick=()=>versExplorer(); }
@@ -865,22 +867,21 @@ $$("[data-preambule]").forEach(b=>b.addEventListener("click",ouvrirPreambule));
 $("#prFermer").addEventListener("click",fermerPreambule); $("#vsFermer").addEventListener("click",fermerVisu); visu.addEventListener("click",e=>{ if(e.target===visu) fermerVisu(); }); dlg.addEventListener("click",e=>{ if(e.target===dlg) fermerPreambule(); });
 document.addEventListener("keydown",e=>{
  if(e.defaultPrevented||e.ctrlKey||e.metaKey||e.altKey) return;
- if(radK){ if(e.key==="Escape"){ e.preventDefault(); fermerVis(); } return; }   // menu des visites ouvert : Échap le ferme, rien d'autre
+ if(radK){ if(e.key==="Escape"){ e.preventDefault(); fermerVis(); }   // menu des visites ouvert : Échap le ferme, Tab tourne dans le menu, rien d'autre
+  else if(e.key==="Tab"){ e.preventDefault(); const L=[$("#radX"),...rad.querySelectorAll(".ac-rad__it")], i=L.indexOf(document.activeElement); L[(i+(e.shiftKey?-1:1)+L.length)%L.length].focus(); } return; }
  const t=e.target&&e.target.closest?e.target:document.body, k=e.key.length===1?e.key.toLowerCase():e.key;
  if(!visu.hidden){ if(k==="Escape"){ e.preventDefault(); fermerVisu(); } else if(k==="Tab"){ e.preventDefault(); (document.activeElement===$("#vsFermer")&&!vsWiki.hidden?vsWiki:$("#vsFermer")).focus(); } return; }
  if(dialogueOuvert){ if(k==="Escape"){ e.preventDefault(); fermerPreambule(); } else if(k==="Tab"){ e.preventDefault(); (document.activeElement===$("#prFermer")?$("#prTexte"):$("#prFermer")).focus(); } return; }
  if(t.closest(".ak-menu,[role=radiogroup],input,textarea,select")) return;
  if(k==="m"){ sonBascule(); return; }
  if(k==="f"){ plein(); return; }
+ if(mode!=="ouverture"&&(k==="+"||k==="="||k==="-"||k==="0")){ if(k==="0") recentrer(); else zoomer(k==="-"?cam.z/1.3:cam.z*1.3,true); return; }   // annoncés par les infobulles des boutons de zoom
  if(mode!=="film") return;
  if(k===" "||k==="k"){ if(k===" "&&t.closest("button,a,summary")) return; e.preventDefault(); lecture(); }
  else if(k==="ArrowRight"){ e.preventDefault(); if(!e.repeat) suivant(); }
  else if(k==="ArrowLeft"){ e.preventDefault(); if(!e.repeat) precedent(); }
  else if(k==="Home"){ e.preventDefault(); afficher(0); }
  else if(k==="End"){ e.preventDefault(); afficher(FIN); }
- else if(k==="+"||k==="="){ zoomer(cam.z*1.3,true); }
- else if(k==="-"){ zoomer(cam.z/1.3,true); }
- else if(k==="0"){ recentrer(); }
  else if(k==="Escape"){ if(playing&&!libre) lecture(false); }
 });
 

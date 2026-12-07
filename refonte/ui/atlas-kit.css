@@ -208,7 +208,7 @@ html:not(.ak-noveil)::before{content:"";position:fixed;z-index:9999;inset:0;back
 
 /* Menu de l'atlas, liens illustrés */
 .ak-menu{position:relative;z-index:20;display:inline-block;font:15px/1.5 var(--ak-f-body);color:var(--ak-ink)}
-.ak-brand{display:inline-flex;align-items:center;gap:9px;height:44px;margin:0;padding:0 12px 0 9px;border-radius:12px;font:400 18px/1 var(--ak-f-display);cursor:pointer;transition:background-color .18s}
+.ak-brand{display:inline-flex;align-items:center;gap:9px;height:44px;margin:0;white-space:nowrap;padding:0 12px 0 9px;border-radius:12px;font:400 18px/1 var(--ak-f-display);cursor:pointer;transition:background-color .18s}
 .ak-brand:hover{background:var(--ak-glass-2)}
 .ak-brand small{padding-left:10px;border-left:1px solid var(--ak-line);font:500 14px/1.6 var(--ak-f-body);color:var(--ak-muted)}
 .ak-brand .ak-ic{color:var(--ak-muted);transition:transform var(--ak-t) var(--ak-ease)}

@@ -810,3 +810,7 @@ Audit par clics réels (`AUDIT_BASE=https://wallideb.github.io/HumanOdyssey/dev/
   téléphone TOUT PASSE (planches relues) ; audit par clics 16 FIN, alertes du même type qu'aux audits précédents (anciennes cartes :
   menu sur les commandes, textes tronqués de la recherche ; accueil et film : fenêtres ouvertes par-dessus le contenu, attendu).
   Asie en 376 et 395 vue depuis l'Europe : scène 220–589 (Jin orientaux), plus de Sui ni de Türk.
+- Changer de résumé en cours de route (demande de l'utilisateur) : pendant un résumé, un clic sur un État d'un autre continent ouvre
+  sa fiche (corrigée : scène et source de ce continent, au lieu de « Cliopatria ») avec « Passer au résumé d'Asie, en 395 apr. J.-C. » ;
+  le bouton recharge la page sur `#continent=<k>&annee=<a>&lecture` (photo du globe, sans fondu au noir) et le résumé de ce continent
+  reprend en lecture à cette année (bornée aux scènes du continent). Contrôle ajouté à `tools/test_site.js` (TOUT PASSE).

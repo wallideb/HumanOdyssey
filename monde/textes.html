@@ -4,6 +4,7 @@ Vue monde — {{nom}} avant l'an 1000
 Globe animé : {{le}} avant l'an 1000, scène par scène
 <!--T:outils-->
    <button class="ak-btn ak-btn--icon ak-btn--ghost" id="chapBtn" type="button" aria-label="Scènes" data-ak-tip="Scènes" data-ak-tip-pos="bottom"><span data-ak-icon="film"></span></button>
+   <button class="ak-btn ak-btn--icon ak-btn--ghost" id="chercheBtn" type="button" aria-label="Rechercher" data-ak-tip="Rechercher" data-ak-tip-pos="bottom"><span data-ak-icon="recherche"></span></button>
    <button class="ak-btn ak-btn--icon ak-btn--ghost" id="porteeBtn" type="button" aria-label="Réglages" data-ak-tip="Réglages" data-ak-tip-pos="bottom"><span data-ak-icon="reglages"></span></button>
 
 <!--T:legende-->
@@ -67,7 +68,7 @@ Scènes
    <li>Glissez pour tourner le globe, molette ou pincement pour zoomer : le film se met en pause, le bouton de lecture ramène la caméra.</li>
       <li>Cliquez une entité pour ouvrir sa fiche ; en pause, survolez un lieu pour sa note.</li>
    <li>Réglages : portée de vue (au-delà, quelques nuages voilent la Terre ; ils s'écartent quand on s'approche) ; dans l'exploration, niveau de détail des événements (Essentiel ou Complet, aussi par le bouton de la barre), thèmes, calque des langues et légende.</li>
-   <li>Exploration : un clic sur un territoire ouvre sa fiche ; « Suivre » parcourt l'histoire d'un pays étape par étape.</li>
+   <li>Exploration : un clic sur un territoire ouvre sa fiche (avec son drapeau quand la carte en a un) ; « Suivre » parcourt l'histoire d'un pays étape par étape ; la loupe cherche un État, un événement ou une visite guidée et y emmène le globe et la frise.</li>
    <li>Barre du bas : cliquez ou glissez pour aller n'importe où.</li>
   </ul>
   <h3>Ce que l'on voit</h3>
@@ -87,6 +88,13 @@ Scènes
  <p><b>Cet essai est gratuit et fait pour informer : il peut contenir des erreurs.</b> Les textes ont été rédigés principalement à partir de Wikipédia (en français et en anglais) ; quand Wikipédia est la seule source d'un fait, elle a été jugée suffisante. Les datations de la préhistoire sont des fourchettes ; « avant le présent » compte à partir de 1950. Vérifiez toute information avant de vous en servir. Toute erreur peut être signalée.</p>
  <h3>Sources des scènes</h3>
  <ul id="srcList"></ul>
+ </dialog>
+
+ <dialog id="cherche" aria-labelledby="chercheH">
+  <button class="ak-btn ak-btn--icon ak-btn--ghost f-x" type="button" data-close aria-label="Fermer"><span data-ak-icon="fermer"></span></button>
+  <h2 id="chercheH">Rechercher</h2>
+  <input type="search" id="xq" placeholder="Un État, un événement, une visite…" autocomplete="off" aria-label="Rechercher un État, un événement ou une visite">
+  <ul id="xres" aria-live="polite"></ul>
  </dialog>
 
  <dialog id="portee" aria-labelledby="porteeH">

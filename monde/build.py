@@ -42,7 +42,7 @@ for c in DE:
     X[c] = couche('explo_' + c, 'explorer("%s",%s);' % (c, rd(ICI + '/donnees/%s/exploration.json' % c)))
 # fiches, chronologies par pays, langues, images des cartes (monde/outils/fiches.js) : fiches chargées à la demande, langues avec le calque
 FI = {c: json.load(open(ICI + '/donnees/%s/fiches.json' % c, encoding='utf-8')) for c in DE}
-F = {c: couche('fiches_' + c, 'explorerFiches("%s",%s);' % (c, json.dumps({'ent': FI[c]['ent'], 'det': FI[c]['det']}, ensure_ascii=False, separators=(',', ':')))) for c in DE}
+F = {c: couche('fiches_' + c, 'explorerFiches("%s",%s);' % (c, json.dumps({k: FI[c][k] for k in ('ent', 'det', 'fl', 'fd')}, ensure_ascii=False, separators=(',', ':')))) for c in DE}
 F['lang'] = couche('langues', 'explorerLangues(' + json.dumps({c: FI[c]['lang'] for c in DE}, ensure_ascii=False, separators=(',', ':')) + ');')
 def image(v):   # [src, page, crédit, licence, texte alternatif] de x_images.js (clé « année|titre »), sinon 0
     i = v.get('img') and FI[v['carte']]['img'].get('%d|%s' % (v['y'], v['t']))

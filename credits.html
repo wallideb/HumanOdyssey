@@ -477,7 +477,9 @@ function atlasMenu(opt){
    +(p[2]&&!tuile?'<span class="ak-link__text">'+p[2]+'</span>':"")+(etat?'<span class="ak-link__state">'+etat+'</span>':"")+'</a>';
  }
  function refresh(){
-  panel.innerHTML='<p class="ak-label">Films</p>'+ATLAS_PAGES.slice(0,2).map(p=>item(p,false)).join("")
+  // accueil : retour à l'écran de choix (film d'ouverture, film antique, continents) ; demande de l'utilisateur, 7 décembre 2026
+  panel.innerHTML='<a class="ak-link ak-link--accueil" data-atlas="accueil" data-atlas-hash="explorer"><span class="ak-link__pic">'+(typeof akIcon==="function"?akIcon("accueil",26):"")+'</span><span class="ak-link__name">Accueil</span><span class="ak-link__text">Revenir au début : choisir un film ou un continent.</span></a>'
+   +'<p class="ak-label">Films</p>'+ATLAS_PAGES.slice(0,2).map(p=>item(p,false)).join("")
    +'<p class="ak-label">'+(atlasPubliee("monde")?'Continents <span>sur le globe':'Cartes <span>'+(ATLAS_PAGES.slice(2).some(p=>atlasPubliee(p[0]))?'de l\'an 1000 à aujourd\'hui':'de l\'an 1000 à aujourd\'hui · '+ATLAS_AVENIR.toLowerCase()))+'</span></p><div class="ak-menu__grid">'+ATLAS_PAGES.slice(2).map(p=>item(p,true)).join("")+'</div>'
    +'<div class="ak-menu__pied"><a data-atlas="credits"'+(page==="credits"?' aria-current="page"':'')+'>Crédits et licences</a><a data-atlas="mentions"'+(page==="mentions"?' aria-current="page"':'')+'>Mentions légales</a>'
    +'<a href="https://github.com/wallideb/HumanOdyssey" target="_blank" rel="noopener">Code source</a>'

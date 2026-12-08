@@ -72,7 +72,7 @@ html,body{margin:0;height:100%;background:#05070d;overflow:hidden;overscroll-beh
 .film.tel[data-mode="libre"] .f-turn{top:auto;bottom:calc(var(--fh,90px) + 30px)}   /* exploration sur téléphone : le carton en bas, le lieu de l'événement (centre du globe) reste visible */   /* téléphone : en visite, la frise garde la place du bouton d'étape (le niveau de détail reste dans les réglages) */   /* visite sous-titrée : le panneau ne garde que le titre et la navigation, le texte est en sous-titre */
 .film[data-mode="libre"]:has(#fiche.is-open):not(.f-fo) .f-low{left:calc((100% - 424px)/2);width:min(760px,calc(100% - 472px))}
 .film[data-mode="libre"].f-fo:has(#fiche.is-open) .f-low{bottom:calc(var(--sous,0px) + 10px);transform:translate(-50%,0)}
-.f-auto{gap:6px}.f-auto[aria-pressed="true"]{background:#ffd36b;color:#1d1705}.film:not([data-mode="libre"]) #autoBtn{display:none}.film.tel #autoBtn,.film.tel:has(#fiche.is-open) #card{display:none}.film.tel .f-vis-nav .f-auto span{display:none}
+.f-auto{gap:6px}.f-auto[aria-pressed="true"]{background:#ffd36b;color:#1d1705}.film:not([data-mode="libre"]) #autoBtn{display:none}.film.tel #autoBtn,.film.tel:has(#fiche.is-open) #card{display:none}.film.tel .f-vis-nav .f-auto span{display:none}.film:has(.f-vis-nav) #autoBtn{display:none}
 .f-vis-nav{display:flex;gap:8px;padding:10px 20px 16px;border-top:1px solid var(--ak-line)}.f-vis-nav .ak-btn--pri{flex:1;justify-content:center}
 @media (max-width:720px){.film[data-mode="libre"] #fiche{max-height:54%}.film[data-mode="libre"].f-fo .f-clock{opacity:0;visibility:hidden}}   /* exploration sur téléphone : le globe garde le haut de l'écran, la date est dans le panneau */
 /* écrans de titre et de fin */

@@ -839,3 +839,10 @@ Audit par clics réels (`AUDIT_BASE=https://wallideb.github.io/HumanOdyssey/dev/
   leur taille).
 - Audit par clics : le globe (`monde/index.html`) entre dans `tools/ux_tout.sh` (scénario `globe` de `tools/ux_scenarios.js` :
   résumé, réglages, période, exploration libre enchaînée, fiche, recherche, visite enchaînée, période après 1000, menu) ; 18 parcours.
+- Bouton « Enchaîner » : un seul à l'écran (celui de la barre est masqué tant que le panneau de visite est ouvert).
+- Contrôles : site TOUT PASSE ; film 70/0 ; audit par clics 18 FIN (globe bureau 6 alertes, téléphone 15 : fenêtres et panneaux
+  ouverts par-dessus la barre, attendu ; anciennes cartes : mêmes alertes qu'aux audits précédents), planches du globe relues.
+- Fluidité (conteneur sans carte graphique : le globe passe par son rendu de secours par pixel, `passe` de `terre.js`, choisi
+  exprès quand WebGL est émulé) : exploration libre et parcours par période ≈ 50–58 images/s caméra immobile ; résumé, caméra
+  toujours en mouvement, ≈ 12–14 images/s, dont ≈ 23 ms par image pour le globe de secours et ≈ 18 ms pour les tracés (mesures
+  sous profileur). Le chemin WebGL d'un vrai appareil n'est pas mesurable ici.

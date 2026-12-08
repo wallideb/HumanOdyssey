@@ -822,3 +822,20 @@ Audit par clics réels (`AUDIT_BASE=https://wallideb.github.io/HumanOdyssey/dev/
   étape et la suivante ; déplacer la frise met fin au parcours. Au passage : les messages (`akToast`) passent sous l'horloge, plus
   jamais sur les sous-titres ; le sous-titre d'un résumé ne reste plus affiché en exploration libre ; `ecran()` ne projette plus avant
   le premier dessin. Contrôle ajouté à `tools/test_site.js`.
+
+## 8 décembre 2026 — enchaînement automatique, parcours par période corrigé, audit du globe
+- « Enchaîner » (demande de l'utilisateur) : en exploration libre, chaque carton reste affiché le temps de le lire (5 à 16 s selon la
+  longueur, barre de progression), puis la lecture reprend seule ; en visite guidée, les étapes s'enchaînent de même. Bouton
+  « Enchaîner » dans la barre de lecture (bureau) et dans le panneau de visite, case dans les Réglages (seul accès sur téléphone, où
+  la barre est pleine). Choix gardé d'une visite à l'autre (`monde.auto`), désactivé par défaut.
+- « Une période, plusieurs continents » après l'an 1000 (défaut signalé : monde entier visible, événements du monde entier, parcours
+  impossible à finir) : seuls les événements du continent de l'étape s'affichent et arrêtent la lecture (`horsTour`, région `coeur`),
+  les États des autres continents sont estompés, le zoom est au moins celui du continent, la liste des événements déjà vus est remise
+  à zéro à chaque étape.
+- « Événements manquants en changeant de continent » : non reproduit (chaque continent a sur le globe autant d'événements que sa carte :
+  Europe 256, Asie 162, Afrique 148, Amérique du Nord 254, Amérique du Sud 144, Océanie 149). Causes possibles : liste des événements
+  déjà vus conservée d'une étape à l'autre (corrigé), repères affichés six ans seulement après l'événement, mode Essentiel.
+- Téléphone : carton masqué sous une fiche ouverte ; bouton « Enchaîner » de la visite en icône seule (les autres boutons gardent
+  leur taille).
+- Audit par clics : le globe (`monde/index.html`) entre dans `tools/ux_tout.sh` (scénario `globe` de `tools/ux_scenarios.js` :
+  résumé, réglages, période, exploration libre enchaînée, fiche, recherche, visite enchaînée, période après 1000, menu) ; 18 parcours.

@@ -8,7 +8,7 @@ const {chromium}=require('playwright'),http=require('http'),fs=require('fs'),pat
 const R=ROOT+'/site',T={'.html':'text/html; charset=utf-8','.jpg':'image/jpeg','.mp3':'audio/mpeg','.css':'text/css','.js':'text/javascript','.woff2':'font/woff2','.json':'application/json'};
 const [pg,vue='bureau',OUT=ROOT+'/refonte/audit']=process.argv.slice(2);
 const VP={bureau:{width:1440,height:900},moyen:{width:1024,height:700},tel:{width:390,height:844}}[vue],tel=vue==='tel';
-const nom=pg.replace(/^.*\//,'').replace('.html','')+'-'+vue; fs.mkdirSync(OUT,{recursive:true});
+const nom=(pg.startsWith('monde/')?'monde':pg.replace(/^.*\//,'').replace('.html',''))+'-'+vue; fs.mkdirSync(OUT,{recursive:true});
 
 /* ---------- contrôles génériques, exécutés dans la page ---------- */
 function controle(tel){
@@ -76,6 +76,6 @@ const etat=p=>p.evaluate(()=>{const q=s=>document.querySelector(s),c=q('#evcard'
   console.log(String(n).padStart(2,'0'),titre.padEnd(26),'an',String(e.an).padEnd(16),'|',D.length?D.map(d=>d[0]).join(', '):'—');return e};
  const existe=s=>p.evaluate(s=>{const e=document.querySelector(s);return !!e&&!e.hidden&&e.getBoundingClientRect().width>0},s);
  await p.goto(B+pg,{waitUntil:'load'});await sl(2600);
- const sc=require('./ux_scenarios.js');await (pg.startsWith('cartes')?sc.carte:pg.startsWith('films')?sc.film:sc.accueil)({p,etape,clic,carton,existe,sl,reveil,etat:()=>etat(p),tel,vue,B,ctx});
+ const sc=require('./ux_scenarios.js');await (pg.startsWith('cartes')?sc.carte:pg.startsWith('films')?sc.film:pg.startsWith('monde')?sc.globe:sc.accueil)({p,etape,clic,carton,existe,sl,reveil,etat:()=>etat(p),tel,vue,B,ctx});
  fs.writeFileSync(path.join(OUT,nom+'.json'),JSON.stringify(J,null,1));
  const tot=J.reduce((s,x)=>s+x.defauts.length,0);console.log('FIN',nom,':',J.length,'étapes,',tot,'signalement(s)');await b.close();srv.close()})();

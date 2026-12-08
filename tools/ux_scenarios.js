@@ -136,3 +136,32 @@ exports.film=async({p,etape,clic,existe,sl,tel})=>{
  await etape('menu-atlas','.ak-brand');
  await etape('vers-carte',['.ak-menu [data-atlas="asie"]',()=>sl(3500)],()=>!p.url().includes('monde/index.html#continent=asie')&&'le menu n\'ouvre pas le globe sur l\'Asie');   // continents → globe (règle du kit)
 };
+
+/* globe (vue monde) : résumé, réglages, « une période, plusieurs continents », exploration libre avec enchaînement, fiche, recherche,
+   visite guidée enchaînée, menu. Chaque entrée recharge la page par son adresse (comme un lien de l'accueil). */
+exports.globe=async({p,etape,clic,existe,sl,tel,B})=>{
+ const ouvre=async h=>{await p.goto('about:blank');await p.goto(B+'monde/index.html#'+h,{waitUntil:'load'});await sl(5000)};
+ const periode=(a,b,c)=>[()=>clic('#tourBtn'),async()=>{await p.fill('#tourA',a);await p.selectOption('#tourAe','1');await p.fill('#tourB',b);await p.selectOption('#tourBe','1');return clic('#tourC label:has-text("'+c+'") input')}];
+ await ouvre('continent=europe');await etape('accueil-europe',[]);
+ await ouvre('continent=europe&annee=395');await etape('resume-395',[]);
+ await etape('resume-lecture',['#play',()=>sl(6000)]);
+ await etape('reglages','#porteeBtn');await p.keyboard.press('Escape');await sl(400);
+ await etape('periode-fenetre',periode('380','420','Asie'));
+ await etape('periode-europe',['#tourGo',()=>sl(5000)]);
+ await ouvre('continent=europe&libre&annee=1450');await etape('libre-1450',[]);
+ const auto=async sel=>{if((await p.evaluate(()=>document.querySelector('[data-auto]').getAttribute('aria-pressed')))!=='true')return clic(sel)};   // n'active « Enchaîner » que s'il ne l'est pas déjà (le choix est gardé d'une page à l'autre)
+ await etape('libre-enchainer',[...(tel?['#porteeBtn',()=>auto('#xAuto'),async()=>{await p.keyboard.press('Escape');await sl(400)}]:[()=>auto('#autoBtn')]),'#play',()=>p.waitForSelector('#card.on',{timeout:60000}).then(()=>true,()=>'aucun carton en 60 s'),()=>sl(1500)]);
+ await etape('libre-carton-suivant',[()=>sl(20000)]);
+ await etape('libre-pause','#play');
+ await etape('libre-fiche',[async()=>{const v=p.viewportSize(),lit=()=>p.evaluate(()=>document.querySelector('#play').getAttribute('aria-label'));   // quelques points du globe, jusqu'à tomber sur un État
+  for(const [x,y] of [[.5,.45],[.53,.53],[.44,.53],[.6,.45],[.47,.6]]){if(tel)await p.touchscreen.tap(v.width*x,v.height*y);else await p.mouse.click(v.width*x,v.height*y);await sl(800);if(await existe('#fiche.is-open'))return true;if(await lit()==='Pause')await clic('#play')}
+  return 'pas de fiche au clic sur le globe'}]);
+ await p.keyboard.press('Escape');await sl(400);
+ await etape('recherche','#chercheBtn');await p.keyboard.press('Escape');await sl(400);
+ await ouvre('continent=europe&visite=europe-mediterranee-medievale');await etape('visite',[]);
+ await etape('visite-enchainer',[()=>auto('.f-vis-nav .f-auto'),()=>sl(30000)]);
+ await ouvre('continent=europe&libre&annee=1400');
+ await etape('periode-libre',[...periode('1400','1450','Asie'),'#tourGo',()=>sl(8000)]);
+ await etape('periode-libre-suite',[()=>sl(25000)]);
+ await etape('menu-atlas','.ak-brand');
+};

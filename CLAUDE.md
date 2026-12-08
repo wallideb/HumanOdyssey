@@ -90,7 +90,7 @@ node tools/test_signal.js                      # drapeau de signalement (carton 
 node monde/outils/captures.js <carte> tous     # vue monde : parcours complet bureau + téléphone (11 à 27 min selon le continent), « TOUT PASSE »
 python3 tools/planche.py monde/build/captures/<carte> tel 4 390   # planches de la vue monde (bureau : « bureau 2 900 »)
 node monde/outils/oracle.js <page-test.html[#continent=x]> <sortie.json> [captures]   # moteur des films : plans calculés ; --comparer a.json b.json avant/après
-bash tools/ux_tout.sh                          # audit par clics réels, 8 pages × bureau/téléphone, ≈ 40 min, 16 lignes « FIN »
+bash tools/ux_tout.sh                          # audit par clics réels, 9 pages (dont le globe) × bureau/téléphone, ≈ 45 min, 18 lignes « FIN »
 node tools/ux_bilan.js refonte/audit           # bilan de l'audit
 python3 tools/planche.py refonte/audit <page>-<bureau|tel> 2 1000   # planches de captures à relire à l'œil
 ```
@@ -125,6 +125,7 @@ Crochet de test dans les cartes : `window.__atlas` (setMode, setYear, start, sto
   l'utilisateur. Sur grand écran, images et cartons sont posés près du lieu montré (`placerPres`).
   Résumés : un clic sur un État d'un autre continent ouvre sa fiche, d'où « Passer au résumé de … » reprend ce résumé à l'année
   montrée (`#continent=<k>&annee=<a>&lecture`).
+  « Enchaîner » (`AUTO`, `setAuto`, case `#xAuto` des Réglages) : cartons de l'exploration libre et étapes des visites sans pause.
   « Une période, plusieurs continents » (bouton globe de la barre d'outils) : étapes `TOURP` de `monde/src.html`, résumés avant 1000
   (`#continent=<k>&tour=…`), exploration libre après.
 - Signalement d'une erreur : drapeau (`data-sig`) dans chaque carton et chaque fiche des cartes, dans le carton d'étape de l'accueil

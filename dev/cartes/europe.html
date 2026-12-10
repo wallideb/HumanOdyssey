@@ -2,13 +2,14 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-2ZgUPpafE8Emx5guesoco9N/XexosxLL2dwUCdRLn4I=' 'sha256-SYz/zAbqVNnT4e8jbCHwbvtzstE3kCG1WxM9dRZaKZg=' 'sha256-fwXd4XAbzf0Hwm+/1eQMlTJfWxkudebMtOuK7pL3eEg='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://*.wikimedia.org; media-src 'self' blob:; font-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex">
 <script>window.ATLAS_SAME_TAB=true;try{var P=JSON.parse(sessionStorage.getItem("atlas-photo")||"null");sessionStorage.removeItem("atlas-photo");if(P&&Date.now()-P.t<15000&&P.to===location.pathname){window.ATLAS_PHOTO=P;var d=document.documentElement;d.classList.add("ak-noveil","ak-photo");d.style.setProperty("--ak-photo","url("+JSON.stringify(P.src)+")");setTimeout(atlasPhotoFin,4000)}}catch(e){}function atlasPhotoFin(){var d=document.documentElement;if(!d.classList.contains("ak-photo")||d.classList.contains("ak-photo-fin"))return;d.classList.add("ak-photo-fin");setTimeout(function(){d.classList.remove("ak-photo","ak-photo-fin");d.style.removeProperty("--ak-photo")},600)}</script>
 <title>Royaumes et empires d'Europe</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 
-<link rel="stylesheet" href="../assets/atlas-kit.css?v=0a88d171">
+<link rel="stylesheet" href="../assets/atlas-kit.css?v=a0f0040c">
 <link rel="stylesheet" href="../assets/polices/polices.css">
 <style>
 
@@ -1327,15 +1328,14 @@ const ATLAS_LINKS={
    pour la version visée (main : accueil et film antique pour l'instant). Une page absente de la liste reste dans le dépôt et
    dans les menus, grisée, avec « À venir prochainement » ; ses liens ne mènent nulle part. Crédits et mentions : toujours publiés. */
 const ATLAS_PUBLIEES=null;
-/* Une seule règle « téléphone » pour toutes les pages (debout : largeur < 900 px ; couché : hauteur ≤ 560 px sur écran tactile) */
-/* Plein écran (bouton et touche F) : une seule version pour toutes les pages. Renvoie la bascule. */
 /* Lecture d'un film : l'écran ne se met pas en veille (API Screen Wake Lock, là où le navigateur la propose ; demande de
    l'utilisateur, 7 décembre 2026). Le verrou tombe quand la page est cachée : il est repris au retour si la lecture continue. */
-let atlasVeille=null, atlasVeilleOn=false;
+let atlasVeille=null, atlasVeilleOn=false, atlasVeilleP=false;   // P : demande en cours (pas de second verrou jamais libéré)
 function atlasEveil(on){ atlasVeilleOn=!!on; if(!navigator.wakeLock) return;
- if(on&&!atlasVeille) navigator.wakeLock.request("screen").then(v=>{ atlasVeille=v; v.addEventListener("release",()=>{ if(atlasVeille===v) atlasVeille=null; }); if(!atlasVeilleOn) v.release(); }).catch(()=>{});
+ if(on&&!atlasVeille&&!atlasVeilleP){ atlasVeilleP=true; navigator.wakeLock.request("screen").then(v=>{ atlasVeilleP=false; atlasVeille=v; v.addEventListener("release",()=>{ if(atlasVeille===v) atlasVeille=null; }); if(!atlasVeilleOn) v.release(); }).catch(()=>{ atlasVeilleP=false; }); }
  else if(!on&&atlasVeille){ atlasVeille.release(); atlasVeille=null; } }
 document.addEventListener("visibilitychange",()=>{ if(document.visibilityState==="visible"&&atlasVeilleOn&&!atlasVeille) atlasEveil(true); });
+/* Plein écran (bouton et touche F) : une seule version pour toutes les pages. Renvoie la bascule. */
 function atlasPleinEcran(btn,cible){
  const d=document, el=()=>d.fullscreenElement||d.webkitFullscreenElement, ok=!!(d.fullscreenEnabled||d.webkitFullscreenEnabled)&&!!(cible.requestFullscreen||cible.webkitRequestFullscreen);
  const maj=()=>{ const on=!!el(), t=on?"Quitter le plein écran":"Plein écran"; btn.innerHTML=akIcon(on?"reduire":"plein-ecran"); btn.setAttribute("aria-label",t); btn.setAttribute("data-ak-tip",t+" (F)"); };
@@ -1343,6 +1343,7 @@ function atlasPleinEcran(btn,cible){
  btn.hidden=!ok; maj(); btn.onclick=basculer; d.addEventListener("fullscreenchange",maj); d.addEventListener("webkitfullscreenchange",maj);
  return basculer; }
 const ATLAS_VITESSES=[1,1.5,.75];   // vitesses de lecture des films (bouton qui les fait défiler)
+/* Une seule règle « téléphone » pour toutes les pages (debout : largeur < 900 px ; couché : hauteur ≤ 560 px sur écran tactile) */
 const ATLAS_TEL="(max-width:899px), (max-height:560px) and (pointer:coarse)";
 function atlasTel(){ return matchMedia(ATLAS_TEL).matches; }
 function atlasPubliee(cle){cle=String(cle);const c=/^carte:/.test(cle);cle=cle.replace(/^carte:/,"");return !ATLAS_PUBLIEES||ATLAS_PUBLIEES.indexOf(cle)>=0||(!c&&ATLAS_GLOBE.indexOf(cle)>=0&&ATLAS_PUBLIEES.indexOf("monde")>=0)||cle==="credits"||cle==="mentions"}   // un continent s'ouvre sur le globe : publié avec la vue monde ; « carte:<k> » (ancienne carte) seulement si la carte l'est
@@ -1413,8 +1414,6 @@ function atlasPrefetch(cle){
   const u=new URL(atlasHref(cle),location.href); if(u.protocol==="file:"||u.href.split("#")[0]===location.href.split("#")[0])return;
   atlasPrecharges.add(cle); fetch(u.href.split("#")[0],{credentials:"same-origin",priority:"low"}).catch(()=>{});
  }catch(e){} }
-document.addEventListener("pointerover",e=>{ const a=e.target.closest&&e.target.closest("a[data-atlas]"); if(a) atlasPrefetch(a.getAttribute("data-atlas")); },{passive:true});
-document.addEventListener("touchstart",e=>{ const a=e.target.closest&&e.target.closest("a[data-atlas]"); if(a) atlasPrefetch(a.getAttribute("data-atlas")); },{passive:true});
 /* Passage d'une page à globe à l'autre sans fondu au noir : la page qui part fournit window.atlasPhoto() → {src: image JPEG
    en URI de données, cam: {ll:[lon,lat], R, cx, cy} en pixels CSS} ; la suivante l'affiche dès son chargement (script de tête
    posé par tools/build_site.py, classe ak-photo du kit), part de cette caméra, puis efface la photo (atlasPhotoFin). Site seulement. */
@@ -1449,7 +1448,7 @@ function atlasLink(a){
 function atlasLinks(racine){(racine||document).querySelectorAll("a[data-atlas]").forEach(atlasLink)}
 (function(){
  const lien=e=>e.target&&e.target.closest?e.target.closest("a[data-atlas]"):null;
- ["pointerover","focusin","touchstart","auxclick"].forEach(t=>document.addEventListener(t,e=>{const a=lien(e);if(a)atlasLink(a)},{capture:true,passive:true}));
+ ["pointerover","focusin","touchstart","auxclick"].forEach(t=>document.addEventListener(t,e=>{const a=lien(e);if(!a)return;atlasLink(a);if(t==="pointerover"||t==="touchstart")atlasPrefetch(a.getAttribute("data-atlas"))},{capture:true,passive:true}));   // survol ou toucher : page préchargée
  document.addEventListener("click",e=>{const a=lien(e);if(!a)return;atlasLink(a);
   if(!atlasPubliee(a.getAttribute("data-atlas"))){e.preventDefault();e.stopPropagation();atlasGo(a.getAttribute("data-atlas"));return}
   if(window.ATLAS_SAME_TAB&&e.button===0&&!e.metaKey&&!e.ctrlKey&&!e.shiftKey&&!e.altKey&&!e.defaultPrevented){e.preventDefault();atlasGo(a.getAttribute("data-atlas"),a.getAttribute("data-atlas-hash")||"")}},true);
@@ -1487,6 +1486,7 @@ function atlasMenu(opt){
    +'<p class="ak-label">'+(atlasPubliee("monde")?'Continents <span>sur le globe':'Cartes <span>'+(ATLAS_PAGES.slice(2).some(p=>atlasPubliee(p[0]))?'de l\'an 1000 à aujourd\'hui':'de l\'an 1000 à aujourd\'hui · '+ATLAS_AVENIR.toLowerCase()))+'</span></p><div class="ak-menu__grid">'+ATLAS_PAGES.slice(2).map(p=>item(p,true)).join("")+'</div>'
    +'<div class="ak-menu__pied"><a data-atlas="credits"'+(page==="credits"?' aria-current="page"':'')+'>Crédits et licences</a><a data-atlas="mentions"'+(page==="mentions"?' aria-current="page"':'')+'>Mentions légales</a>'
    +'<a href="https://github.com/wallideb/HumanOdyssey" target="_blank" rel="noopener">Code source</a>'
+   +(atlasGuide.cle&&ATLAS_GUIDES[atlasGuide.cle]?'<a href="#" data-guide>Revoir le guide</a>':'')
    +(opt.ancienne&&ATLAS_LINKS[opt.ancienne]&&atlasPubliee("carte:"+opt.ancienne)?'<a data-atlas="carte:'+opt.ancienne+'" data-atlas-hash="annee=1000">Ancienne carte '+(nom(opt.ancienne)?"("+nom(opt.ancienne)+")":"")+'</a>':"")+'</div>';   // opt.ancienne : clé d'une carte gardée en réserve (vue monde)
   atlasLinks(panel);
  }
@@ -1498,7 +1498,7 @@ function atlasMenu(opt){
  btn.addEventListener("click",toggle);
  el.querySelector(".ak-menu__scrim").addEventListener("click",()=>close(false));
  document.addEventListener("pointerdown",e=>{if(ouvert&&!el.contains(e.target))close(false)});
- panel.addEventListener("click",e=>{const a=e.target.closest("a");if(!a)return;if(a.hasAttribute("aria-current"))e.preventDefault();close(true)});
+ panel.addEventListener("click",e=>{const a=e.target.closest("a");if(!a)return;if(a.hasAttribute("aria-current")||a.hasAttribute("data-guide"))e.preventDefault();close(!a.hasAttribute("data-guide"));if(a.hasAttribute("data-guide"))atlasGuide(atlasGuide.cle,true)});
  el.addEventListener("keydown",e=>{
   if(!ouvert)return;const f=cibles(),i=f.indexOf(document.activeElement);let n=-1;
   if(e.key==="Escape"){e.preventDefault();e.stopPropagation();close(true);return}
@@ -1512,6 +1512,53 @@ function atlasMenu(opt){
  refresh();if(opt.mount)opt.mount.appendChild(el);
  return{el,open,close,toggle,refresh};
 }
+
+/* ---- Guide de la page : lancé une fois au premier passage (atlasGuide("accueil")), rejoué depuis le menu (atlasGuide(clé,true)).
+   Une étape = {id, cible (sélecteur mis en lumière, facultatif), texte (sous-titre)} ; voix : ajouter plus tard
+   voix:"chemin.mp3" à une étape, la lecture suit alors la voix au lieu du temps de lecture. Textes : ATLAS_GUIDES (une seule liste). */
+const ATLAS_GUIDES={
+ accueil:[
+  {id:"accueil-1",texte:"Bienvenue dans Human Odyssey, un atlas gratuit des histoires humaines, des premiers outils de pierre au monde actuel."},
+  {id:"accueil-2",cible:"#bUn",texte:"Le film d'ouverture raconte, en une vingtaine d'étapes, comment notre espèce a peuplé la Terre. « Commencer » le lance."},
+  {id:"accueil-3",cible:"#bDeux",texte:"« Passer le film » mène directement au choix des explorations : le film du monde antique et les six continents sur le globe."},
+  {id:"accueil-4",cible:".ak-brand",texte:"Le menu, en haut à gauche, mène partout : les films, les continents, les crédits et les mentions légales."},
+  {id:"accueil-5",texte:"La planète se manipule à tout moment : faites-la glisser, zoomez à la molette ou en pinçant. Bonne exploration !"}],
+ monde:[
+  {id:"monde-1",cible:".f-ask",texte:"Chaque continent se découvre en deux temps : un résumé commenté avant l'an 1000, puis l'exploration libre, de l'an 1000 à nos jours."},
+  {id:"monde-2",cible:".f-tools",texte:"La barre d'outils : recherche, réglages, une période sur plusieurs continents, plein écran, aide, crédits et signalement d'une erreur."},
+  {id:"monde-3",texte:"Sur le globe, cliquez un État pour ouvrir sa fiche. Faites glisser pour tourner, zoomez à la molette ou en pinçant : le film continue."},
+  {id:"monde-4",texte:"En bas, la frise déplace dans le temps. En exploration libre, chaque événement s'ouvre en carton ; « Enchaîner » les fait défiler sans s'arrêter."},
+  {id:"monde-5",texte:"Les visites guidées suivent un thème, étape par étape. Ce guide se rejoue depuis le menu, en haut à gauche."}],
+ antiquite:[
+  {id:"antiquite-1",texte:"Ce film parcourt le monde antique, de l'écriture à 476 : une vue d'ensemble, moins détaillée que les continents."},
+  {id:"antiquite-2",cible:".f-tools",texte:"La barre d'outils : chapitres, réglages, plein écran, aide, crédits et signalement d'une erreur."},
+  {id:"antiquite-3",texte:"Pendant la lecture, la barre du bas met en pause, change de plan, de vitesse, et affiche ou masque les sous-titres."},
+  {id:"antiquite-4",texte:"Faites glisser ou zoomez sur le globe sans arrêter le film ; « Revenir au film » recadre la vue. Ce guide se rejoue depuis le menu."}]};
+const atlasGuide=(()=>{ let G=null,L=null,i=0,cle="",t0=0,dur=0,pris=0,arret=false,son=null,raf=0;
+ const $g=s=>G.querySelector(s), ic=(n,t)=>typeof akIcon==="function"?akIcon(n,t||18):"";
+ function monte(){ G=document.createElement("div"); G.className="ak-guide ak-scene";   /* ak-scene : thème sombre du kit, comme les films */ G.hidden=true;
+  G.innerHTML='<div class="ak-guide__spot is-plein"></div><div class="ak-guide__bar ak-glass ak-glass--strong" role="dialog" aria-label="Guide de la page"><p class="ak-guide__n"></p><p class="ak-guide__t" aria-live="polite"></p><div class="ak-guide__prog"><i></i></div><div class="ak-guide__nav"><button type="button" class="ak-btn ak-btn--ghost" data-g="passer">Passer le guide</button><span></span><button type="button" class="ak-btn ak-btn--icon" data-g="prec" aria-label="Étape précédente">'+ic("precedent")+'</button><button type="button" class="ak-btn ak-btn--icon" data-g="pause" aria-label="Pause">'+ic("pause")+'</button><button type="button" class="ak-btn ak-btn--pri" data-g="suiv">Suivant</button></div></div>';
+  document.body.appendChild(G);
+  G.addEventListener("click",e=>{ const b=e.target.closest("[data-g]"); if(!b) return; const g=b.dataset.g; if(g==="passer") fin(); else if(g==="prec") va(i-1); else if(g==="suiv") va(i+1); else pauseG(!arret); });
+  G.addEventListener("keydown",e=>{ e.stopPropagation(); if(e.key==="Escape") fin(); else if(e.key==="ArrowRight") va(i+1); else if(e.key==="ArrowLeft") va(i-1); });
+  addEventListener("resize",()=>{ if(L) vise(); });
+  document.addEventListener("pointerdown",e=>{ if(L&&!G.contains(e.target)) fin(); },true); }   /* le visiteur agit ailleurs (panneau, lecture) : le guide se retire */
+ function vise(){ const sp=$g(".ak-guide__spot"), c=L[i].cible&&document.querySelector(L[i].cible), r=c&&c.getClientRects().length?c.getBoundingClientRect():null;
+  sp.classList.toggle("is-plein",!r||!r.width); if(r&&r.width){ const m=6, x=Math.max(2,r.left-m), y=Math.max(2,r.top-m); Object.assign(sp.style,{left:x+"px",top:y+"px",width:Math.min(innerWidth-2,r.right+m)-x+"px",height:Math.min(innerHeight-2,r.bottom+m)-y+"px"}); /* anneau gardé dans l'écran */ } }
+ function pauseG(on){ arret=on; const b=$g('[data-g="pause"]'); b.innerHTML=ic(on?"lecture":"pause"); b.setAttribute("aria-label",on?"Reprendre":"Pause");
+  if(son){ on?son.pause():son.play().catch(()=>{}); } else if(!on) t0=performance.now()-pris*dur; }
+ function va(n){ if(n<0) return; if(n>=L.length) return fin(); i=n; const E=L[i]; if(son){ son.pause(); son=null; }
+  $g(".ak-guide__n").textContent="Guide · "+(i+1)+" / "+L.length; $g(".ak-guide__t").textContent=E.texte;
+  $g('[data-g="suiv"]').textContent=i===L.length-1?"Terminer":"Suivant"; $g('[data-g="prec"]').disabled=i===0; vise();
+  pris=0; dur=Math.min(14,Math.max(4.5,2+E.texte.split(/\s+/).length/2.8))*1000; t0=performance.now();   // temps de lecture ; une voix le remplace
+  if(E.voix){ son=new Audio(E.voix); son.onended=()=>va(i+1); if(!arret) son.play().catch(()=>{ son=null; }); } }
+ function tic(){ raf=requestAnimationFrame(tic); if(!L) return; if(son){ pris=son.duration?son.currentTime/son.duration:0; } else if(!arret){ pris=(performance.now()-t0)/dur; if(pris>=1) return va(i+1); }
+  $g(".ak-guide__prog i").style.width=Math.min(100,pris*100)+"%"; }
+ function fin(){ if(!L) return; atlasProgress.set("guide."+cle,1); L=null; if(son){ son.pause(); son=null; } cancelAnimationFrame(raf); G.hidden=true; }
+ function lance(k,force){ const E=ATLAS_GUIDES[k]; lance.cle=k; if(!E||L||(!force&&atlasProgress.get("guide."+k))) return false; if(!G) monte(); cle=k; L=E; arret=false; G.hidden=false; pauseG(false); va(0); raf=requestAnimationFrame(tic);
+  setTimeout(()=>{ const b=$g('[data-g="suiv"]'); if(b&&L) b.focus({preventScroll:true}); },60); return true; }
+ lance.actif=()=>!!L; lance.stop=()=>fin();
+ return lance; })();
 
 /* ---- Petits comportements partagés ---- */
 /* Message bref en bas de l'écran : akToast("Lien copié"[, durée, icône]) */
@@ -1561,7 +1608,8 @@ const atlasSignaler=(()=>{ let M=null,q,ctx=null,retour=null,CT=true;
    +'<p class="signote" id="signote"></p></div>';
   document.body.appendChild(M); q=i=>M.querySelector("#"+i);
   q("sigx").onclick=ferme; M.addEventListener("click",e=>{ if(e.target===M) ferme(); });
-  M.addEventListener("keydown",e=>{ e.stopPropagation(); if(e.key==="Escape") ferme(); });
+  M.addEventListener("keydown",e=>{ e.stopPropagation(); if(e.key==="Escape") ferme();
+   else if(e.key==="Tab"){ const f=[...M.querySelectorAll("button,textarea,input,a[href]")].filter(x=>!x.disabled&&x.offsetParent), i=f.indexOf(document.activeElement), n=e.shiftKey?(i<=0?f.length-1:i-1):(i>=f.length-1?0:i+1); if(f.length){ e.preventDefault(); f[n].focus(); } } });   // le focus reste dans la fenêtre (aria-modal)
   M.addEventListener("keyup",e=>e.stopPropagation());
   q("sigmsg").addEventListener("input",maj); if(CT) q("sigct").addEventListener("input",maj);
   q("sigcp").onclick=()=>{ const t=texte(), st=q("sigst"), ok=()=>{ st.textContent="Signalement copié."; }, repli=()=>{ const ta=document.createElement("textarea"); ta.value=t; ta.style.cssText="position:fixed;opacity:0"; M.appendChild(ta); ta.select(); let r=false; try{ r=document.execCommand("copy"); }catch(e){} ta.remove(); st.textContent=r?"Signalement copié.":"Copie impossible ici : sélectionnez le texte à la main."; };
@@ -3863,15 +3911,15 @@ EVENTS.push(
 EVENTS.push(
 [1648,"Traités de Westphalie","Les traités de Westphalie, négociés à Münster et Osnabrück depuis 1644, sont signés le 24 octobre 1648 entre l'empereur, les princes allemands, la France et la Suède, et mettent fin à la guerre de Trente Ans. Ils fixent un nouvel équilibre entre l'Empire, la France et la Suède, et reconnaissent les Provinces-Unies et la Confédération suisse comme républiques indépendantes.","hre",["Herodote - 24 octobre 1648","https://www.herodote.net/24_octobre_1648-evenement-16481024.php"],"politique",7.63,51.96,0,["hre","dutch_rep","switzerland","habsburg_nl","sweden"]],
 [1648,"Soulèvement cosaque de Khmelnytsky","En 1648, Bohdan Khmelnytsky prend la tête des Cosaques de la Sich zaporogue, avec l'appui des Tatars de Crimée, et soulève une grande partie de l'Ukraine contre la noblesse polonaise de la Pologne-Lituanie. La première phase du conflit se conclut par le traité de Zboriv, signé en août 1649.","cossacks","e:Timeline of Russian history","conflit",35.18,47.84,0,["cossacks","poland_lit","crimea"]],
-[1649,"Fin de la guerre civile anglaise","Charles Ier est exécuté à Whitehall le 30 janvier 1649, après sa condamnation pour haute trahison par une cour de commissaires. La république (Commonwealth) est déclarée le 19 mai 1649. La guerre est généralement considérée comme terminée en Angleterre par la bataille de Worcester (3 septembre 1651), mais la conquête de l'Irlande se poursuit jusqu'en avril 1653.","england",["Wikibooks DE (miroir) - Geschichte Europas","https://wikipedia.jakami.de/content/wikibooks_de_all_nopic_2025-10/Geschichte_Europas/_%C3%9Cberblick"],"conflit",-0.13,51.51,0,["england"]],
+[1649,"Fin de la guerre civile anglaise","Charles Ier est exécuté à Whitehall le 30 janvier 1649, après sa condamnation pour haute trahison par une cour de commissaires. La république (Commonwealth) est déclarée le 19 mai 1649. La guerre est généralement considérée comme terminée en Angleterre par la bataille de Worcester (3 septembre 1651), mais la conquête de l'Irlande se poursuit jusqu'en avril 1653.","england",["Wikibooks DE - Geschichte Europas","https://de.wikibooks.org/wiki/Geschichte_Europas/_%C3%9Cberblick"],"conflit",-0.13,51.51,0,["england"]],
 [1683,"Bataille de Vienne","Après un siège de Vienne du 14 juillet au 11 septembre 1683, l'armée de secours commandée par le roi Jean III Sobieski de Pologne attaque le 12 septembre sur le Kahlenberg et défait l'armée du grand vizir Kara Mustafa. Les Ottomans se retirent et ne menacent plus Vienne ; les effectifs et les pertes sont donnés en fourchettes variables selon les sources.","ottoman","e:Timeline of the Ottoman Empire","conflit",16.37,48.21,0,["ottoman","austria","poland_lit"]],
 [1688,"Guerre de la Ligue d'Augsbourg","De 1688 à 1697, Louis XIV affronte la ligue d'Augsbourg, union défensive de l'empereur, de princes allemands, de l'Espagne et de la Suède, à laquelle se joignent les Provinces-Unies et l'Angleterre de Guillaume III d'Orange. Les troupes françaises ravagent le Palatinat en 1688–1689, en incendiant Heidelberg et en rasant Mannheim. Le traité de Ryswick (1697) laisse à la France l'Alsace, dont Strasbourg.","france","w:Guerre de la Ligue d'Augsbourg","conflit",8.69,49.41,1697,["france","hre","dutch_rep","england"]],
 [1688,"Révolution glorieuse","Guillaume d'Orange débarque en Angleterre le 5 novembre 1688. Jacques II quitte le pays en décembre 1688 ; le 6 février 1689, le Parlement déclare qu'il a abdiqué par son départ. La couronne est offerte à Guillaume et Marie II le 13 février 1689, et le Bill of Rights, adopté en décembre 1689, établit une monarchie constitutionnelle.","england",["World History Encyclopedia - Glorious Revolution","https://worldhistory.org/timeline/Glorious_Revolution"],"politique",-0.13,51.51,0,["england","dutch_rep"]],
 [1699,"Traité de Karlowitz","Signé le 26 janvier 1699 à Karlowitz, le traité met fin à la Grande Guerre turque (1683–1699). Les Ottomans cèdent à l'Autriche la plus grande partie de la Hongrie ottomane et perdent une part importante de leur territoire européen ; la Pologne-Lituanie récupère la Podolie.","ottoman","e:Timeline of the Ottoman Empire","politique",19.93,45.19,0,["ottoman","hungary","austria"]],
 [1701,"Guerre de Succession d'Espagne","La guerre de Succession d'Espagne (1701–1714) oppose la France et l'Espagne de Philippe V, petit-fils de Louis XIV, à une coalition de puissances européennes dont l'Autriche et l'Angleterre. La paix d'Utrecht (1713) reconnaît Philippe V comme roi d'Espagne et de ses possessions américaines ; la Grande-Bretagne obtient Gibraltar et Minorque, la Savoie la Sicile. Le traité de Rastatt (mars 1714), complété par celui de Baden (septembre 1714), conclut la paix entre la France et l'Autriche, qui reçoit Milan, Naples, la Sardaigne et les Pays-Bas espagnols.","spain","w:Guerre de Succession d'Espagne","conflit",5.12,52.09,1714,["spain","france","austria","england","dutch_rep"]],
 [1721,"Traité de Nystad","Signé le 30 août 1721 (10 septembre dans le calendrier grégorien), le traité de Nystad met fin à la Grande Guerre du Nord entre la Russie de Pierre Ier et la Suède. La Suède cède à la Russie l'Estonie, la Livonie, l'Ingrie et une grande partie de la Carélie, dont Riga, Narva et Vyborg.","sweden","e:Timeline of Russian history","politique",21.41,60.79,0,["sweden","russia","estonia","latvia","finland"]],
-[1740,"Guerre de Succession d'Autriche","Après la mort de Charles VI, sa fille Marie-Thérèse hérite des États des Habsbourg, mais plusieurs princes contestent cette succession. La Prusse de Frédéric II s'empare de la Silésie, qui lui est cédée par le traité de Breslau (1742), confirmé en 1745 puis en 1748, tandis que la France, la Bavière et l'Espagne soutiennent l'électeur de Bavière contre Marie-Thérèse. Le traité d'Aix-la-Chapelle (1748) met fin au conflit, et la Silésie reste prussienne.","austria",["Wikibooks DE (miroir) - Geschichte Europas","https://wikipedia.jakami.de/content/wikibooks_de_all_nopic_2025-10/Geschichte_Europas/_%C3%9Cberblick"],"conflit",16.37,48.21,1748,["austria","prussia","hre","france","gb"]],
-[1760,"Révolution industrielle britannique","La révolution industrielle commence en Grande-Bretagne vers 1760 et se prolonge jusque vers 1840 ; la date est débattue, et certains historiens soulignent le caractère graduel des transformations. La filature mécanisée se développe avec la spinning jenny (1764), le waterframe (1769) et la mule (1779), la machine à vapeur gagne en efficacité et entre dans le textile à partir des années 1790, et la fonte au coke, produite à Coalbrookdale dès 1709, se diffuse peu à peu.","gb",["Wikibooks DE (miroir) - Geschichte Europas","https://wikipedia.jakami.de/content/wikibooks_de_all_nopic_2025-10/Geschichte_Europas/_%C3%9Cberblick"],"economie",-2.24,53.48,0,["gb"]],
+[1740,"Guerre de Succession d'Autriche","Après la mort de Charles VI, sa fille Marie-Thérèse hérite des États des Habsbourg, mais plusieurs princes contestent cette succession. La Prusse de Frédéric II s'empare de la Silésie, qui lui est cédée par le traité de Breslau (1742), confirmé en 1745 puis en 1748, tandis que la France, la Bavière et l'Espagne soutiennent l'électeur de Bavière contre Marie-Thérèse. Le traité d'Aix-la-Chapelle (1748) met fin au conflit, et la Silésie reste prussienne.","austria",["Wikibooks DE - Geschichte Europas","https://de.wikibooks.org/wiki/Geschichte_Europas/_%C3%9Cberblick"],"conflit",16.37,48.21,1748,["austria","prussia","hre","france","gb"]],
+[1760,"Révolution industrielle britannique","La révolution industrielle commence en Grande-Bretagne vers 1760 et se prolonge jusque vers 1840 ; la date est débattue, et certains historiens soulignent le caractère graduel des transformations. La filature mécanisée se développe avec la spinning jenny (1764), le waterframe (1769) et la mule (1779), la machine à vapeur gagne en efficacité et entre dans le textile à partir des années 1790, et la fonte au coke, produite à Coalbrookdale dès 1709, se diffuse peu à peu.","gb",["Wikibooks DE - Geschichte Europas","https://de.wikibooks.org/wiki/Geschichte_Europas/_%C3%9Cberblick"],"economie",-2.24,53.48,0,["gb"]],
 [1751,"Premier volume de l'Encyclopédie","L'Encyclopédie, dirigée par Denis Diderot, avec Jean Le Rond d'Alembert jusqu'en 1758, commence à paraître en 1751 avec son premier volume. La publication se poursuit jusqu'en 1772.","france","w:Encyclopédie","culture",2.35,48.85,1772,["france"]],
 [1772,"Premier partage de la Pologne","Premier des trois partages de la Pologne-Lituanie, réalisé par la Russie, la Prusse et l'Autriche. Ces puissances se partagent environ 30 % du territoire et un tiers de la population, et le Sejm ratifie la cession en 1773. Les partages de 1793 et de 1795 achèvent la disparition de l'État polono-lituanien.","poland_lit","e:Timeline of Polish history","conquete",21.01,52.23,0,["poland_lit","russia","prussia","austria"]],
 [1774,"Traité de Küçük Kaynarca","Signé le 21 juillet 1774 (10 juillet du calendrier julien) à l'issue de la guerre russo-turque de 1768–1774, le traité de Küçük Kaynarca constitue une défaite majeure de l'Empire ottoman. La Russie obtient les forteresses de Kertch et d'Azov et repousse sa frontière jusqu'au Boug méridional, avec l'estuaire Dniepr-Boug et Kinburn ; elle reçoit le droit de représenter les orthodoxes de Moldavie, de Valachie et des îles de l'Égée. Le khanat de Crimée devient indépendant, soumis au sultan-calife pour le seul domaine religieux ; la Russie l'annexe en 1783.","ottoman","e:Timeline of Russian history","politique",27.08,43.97,0,["ottoman","russia","crimea"]],
@@ -3921,7 +3969,7 @@ EVENTS.push(
 [1922,"Traité de création de l'URSS","Le traité de création de l'URSS, qui unit les territoires des républiques soviétiques fondatrices dans une même fédération, est approuvé le 29 décembre 1922 par leurs délégations, puis adopté le 30 décembre 1922 par le Ier congrès des Soviets de l'URSS.","ussr","e:Timeline of Russian history","politique",37.62,55.75,0,["ussr","ukraine","belarus"]],
 [1922,"Fin de la dynastie ottomane","Le 1er novembre 1922, la Grande Assemblée nationale de Turquie abolit le sultanat ; Mehmed VI quitte Istanbul le 17 novembre. Le califat, resté à la dynastie, est aboli le 3 mars 1924 et la famille ottomane est exilée.","ottoman","e:Timeline of the Ottoman Empire","politique",32.85,39.93,1924,["ottoman","turkey"]],
 [1932,"Holodomor","La famine de 1932–1933 frappe la RSS d'Ukraine. Les estimations des historiens vont de 2,6 à 5 millions de morts ; une déclaration commune de 2003, signée par 25 pays à l'ONU, avance 7 à 10 millions. L'Ukraine et 33 autres États membres de l'ONU reconnaissent la famine comme génocide ; la qualification d'intention reste débattue.","ukraine","e:Holodomor","catastrophe",30.52,50.45,1933,["ukraine","ussr"]],
-[1936,"Guerre civile espagnole","La guerre civile espagnole oppose à partir de juillet 1936 les forces républicaines aux insurgés conduits par Franco ; elle se termine en 1939 par la victoire des insurgés.","spain",["Wikibooks DE (miroir) - Geschichte Europas","https://wikipedia.jakami.de/content/wikibooks_de_all_nopic_2025-10/Geschichte_Europas/_%C3%9Cberblick"],"conflit",-3.7,40.42,1939,["spain","france"]],
+[1936,"Guerre civile espagnole","La guerre civile espagnole oppose à partir de juillet 1936 les forces républicaines aux insurgés conduits par Franco ; elle se termine en 1939 par la victoire des insurgés.","spain",["Wikibooks DE - Geschichte Europas","https://de.wikibooks.org/wiki/Geschichte_Europas/_%C3%9Cberblick"],"conflit",-3.7,40.42,1939,["spain","france"]],
 [1939,"Pacte germano-soviétique","Le 23 août 1939, l'Allemagne et l'URSS signent à Moscou un pacte de non-agression, dit Molotov–Ribbentrop.","ussr","e:Timeline of Russian history","politique",37.62,55.75,0,["ussr","germany","poland"]],
 [1939,"Invasion de la Pologne","Le 1er septembre 1939, l'Allemagne et la Slovaquie attaquent la Pologne sans déclaration de guerre préalable. Le Royaume-Uni et la France, alliés de la Pologne, déclarent la guerre à l'Allemagne le 3 septembre, et la Seconde Guerre mondiale commence en Europe.","poland","w:Chronologie de la Seconde Guerre mondiale","conflit",19.0,52.0,1945,["poland","germany"]],
 [1940,"Massacre de Katyn","Le 5 mars 1940, le Politburo soviétique ordonne l'exécution de 25 700 prisonniers polonais, notamment d'anciens officiers, fonctionnaires et policiers ; les documents soviétiques déclassifiés en 1990 recensent 21 857 exécutés. En avril 1990, Moscou reconnaît la responsabilité de la police politique soviétique.","ussr","e:Timeline of Russian history","catastrophe",31.79,54.79,0,["ussr","poland"]],
@@ -7889,8 +7937,8 @@ function uxRestore(){
  const g=n=>UXH.get(n); let y=Math.round(+(g("annee")??g("a")));
  const ek=g("evenement"), ev=ek?(EV.find(v=>evSlug(v)===ek)||EV.find(v=>evKey(v)===ek)):null; if(ev&&!(y>=Y0&&y<=Y1)) y=ev.y;
  if(y>=Y0&&y<=Y1) setYear(y);
- const s=g("fiche")??g("s"); if(s&&(POWERS[s]||ENT[s]||(s.startsWith("M:")&&MOD[s.slice(2)]))){ try{ selectRef(s,nameOf(s)); }catch(e){} }
- const hh=g("h"); if(hh){ hh.split(",").forEach(t=>{ if(PTYPE[t]) UXOFF.add(t); }); uxThemeApply(); }
+ const s=g("fiche")??g("s"); const own=Object.hasOwn; if(s&&(own(POWERS,s)||own(ENT,s)||(s.startsWith("M:")&&own(MOD,s.slice(2))))){ try{ selectRef(s,nameOf(s)); }catch(e){} }
+ const hh=g("h"); if(hh){ hh.split(",").forEach(t=>{ if(Object.hasOwn(PTYPE,t)) UXOFF.add(t); }); uxThemeApply(); }
  eraShown=uxEra(year)[2];
  const z=+g("z"); if(z>1){ k=Math.min(CFG.maxK||8,z); tx=+g("x")||0; ty=+g("y")||0; applyT(); commitT(); if(!trans) drawOverlays(); }
  if(ev){ if(year!==ev.y) setYear(ev.y); const zc=$("#optZoom").checked; if(z>1) $("#optZoom").checked=false; showEvent(ev,false); $("#optZoom").checked=zc; }

@@ -846,3 +846,21 @@ Audit par clics réels (`AUDIT_BASE=https://wallideb.github.io/HumanOdyssey/dev/
   exprès quand WebGL est émulé) : exploration libre et parcours par période ≈ 50–58 images/s caméra immobile ; résumé, caméra
   toujours en mouvement, ≈ 12–14 images/s, dont ≈ 23 ms par image pour le globe de secours et ≈ 18 ms pour les tracés (mesures
   sous profileur). Le chemin WebGL d'un vrai appareil n'est pas mesurable ici.
+
+## 10 décembre 2026 — audit du site entier (sécurité, performances, code), textes d'écran, guide de première visite
+- Sécurité (aucune faille grave trouvée) : CSP par empreintes des scripts intégrés (`tools/build_site.py`, images Commons via
+  `*.wikimedia.org`), action de publication sans jeton persistant ni scripts npm tiers (`--ignore-scripts`), branche passée par
+  variable d'environnement, clés lues dans l'adresse vérifiées par `Object.hasOwn` (`monde/build.py`, `moteur/js/ux.js`).
+- Code : verrou de veille sans double demande, écouteurs de préchargement fusionnés, piège du focus dans la fenêtre de signalement,
+  nouvel essai possible si les fiches ne se chargent pas, touche Début en exploration libre, attente bornée de la photo du globe,
+  texture de détail libérée au passage au rendu de secours ; fichiers morts retirés (`moteur/js/atlas_links.js`,
+  `refonte/globe/cotes_50m.js`). Contrôle de syntaxe de chaque script intégré ajouté au build.
+- Performances (mesures dans le conteneur) : variable `--p` de la frise écrite seulement quand elle change (−22 à −35 % de temps de
+  tâche pendant la lecture du film) ; `TOPO` du film et données d'exploration en `JSON.parse` (lecture 40 à 60 % plus rapide) ;
+  pas de tuiles de détail avant l'étalonnage du globe (1 à 2 Mo évités sans vraie carte graphique). Non faits (changent le rendu
+  ou la structure) : retirer la texture 8192, cache des tracés en exploration libre, nuages fabriqués en plusieurs fois.
+- Textes d'écran (Impeccable clarify) : aide devenue fausse (« le film se met en pause » → la lecture continue, « Revenir au film »),
+  « Revenir au résumé », « Scène précédente / suivante » dans les résumés, « Le globe · <continent> » au lieu de « Vue monde »,
+  « Explorer de l'an 1000 à nos jours » partout, question d'entrée raccourcie, contexte de signalement lisible, fin du film antique.
+- Affichage : barre d'outils de l'exploration libre resserrée sur téléphone étroit (l'icône drapeau sortait de l'écran).
+- Guide de première visite sous-titré (accueil 5 étapes, globe 5, film 4), prêt pour des voix (`voix` par étape).

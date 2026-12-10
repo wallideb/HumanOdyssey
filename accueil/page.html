@@ -231,7 +231,7 @@ a[data-atlas="credits"],a[data-atlas="mentions"]{white-space:nowrap}
  .ac-etapes{grid-column:1/-1;grid-row:2;height:24px;gap:3px;margin:0 4px}
  /* le panneau défilant commence sous le globe et reçoit lui-même le doigt : sur iPhone (WebKit), un conteneur en
     pointer-events:none ne défile pas, même si son contenu reçoit le toucher (retour de l'utilisateur, décembre 2026) */
- .ac-explorer{width:auto;left:0;top:30dvh;padding:0;pointer-events:auto;background:linear-gradient(180deg,rgba(5,7,13,0) 0,rgba(5,7,13,.93) 56px)}
+ .ac-explorer{width:auto;left:0;top:30dvh;padding:0;pointer-events:auto;-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 36px);mask-image:linear-gradient(180deg,transparent 0,#000 36px);background:linear-gradient(180deg,rgba(5,7,13,0) 0,rgba(5,7,13,.93) 56px)}
  .ac-ex-in{margin-top:0;padding:44px 16px 28px;gap:20px;pointer-events:auto}
  .ac-cartes{grid-template-columns:minmax(0,1fr);gap:10px}
  .ac-carte,.ac-carte--film{flex-direction:row}

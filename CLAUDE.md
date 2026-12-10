@@ -128,6 +128,12 @@ Crochet de test dans les cartes : `window.__atlas` (setMode, setYear, start, sto
   « Enchaîner » (`AUTO`, `setAuto`, case `#xAuto` des Réglages) : cartons de l'exploration libre et étapes des visites sans pause.
   « Une période, plusieurs continents » (bouton globe de la barre d'outils) : étapes `TOURP` de `monde/src.html`, résumés avant 1000
   (`#continent=<k>&tour=…`), exploration libre après.
+- **Guide de première visite** (accueil, globe, film antique) : `ATLAS_GUIDES` et `atlasGuide` du kit (`refonte/ui/atlas-menu.js`,
+  styles `.ak-guide` dans `atlas-kit.css`) ; sous-titres par étape (`{id, cible, texte}`, champ `voix` prévu pour un mp3 : la
+  lecture avance à la fin du son) ; lancé une fois par page (`guide.<page>` dans `atlasProgress`), « Revoir le guide » au pied du
+  menu ; quitté dès que le visiteur lance la lecture. Échap = passer, ← → = étapes.
+- **Sécurité** : `tools/build_site.py` pose une CSP par empreintes des scripts intégrés et vérifie leur syntaxe (`node --check`) ;
+  jamais de commentaire `//` ajouté au milieu d'une ligne de code minifiée (il masque la suite de la ligne).
 - Signalement d'une erreur : drapeau (`data-sig`) dans chaque carton et chaque fiche des cartes, dans le carton d'étape de l'accueil
   et dans la barre d'outils du film. Fenêtre commune dans le kit (`atlasSignaler`, `refonte/ui/atlas-menu.js` ; styles `.ak-sig` dans
   `atlas-kit.css`) ; chaque page décrit l'objet visé par `window.atlasSignalCtx` (cartes : `moteur/js/m2.js`). Réception réglée dans

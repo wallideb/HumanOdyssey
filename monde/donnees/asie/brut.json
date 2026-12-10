@@ -432,7 +432,7 @@
     },
     {
      "raw": "Saami",
-     "nom": "Sames",
+     "nom": "Sâmes",
      "desc": "Éleveurs de rennes et pêcheurs du nord de la Fennoscandie.",
      "ppl": true,
      "hl": false,
@@ -441,7 +441,7 @@
     },
     {
      "raw": "Finno-Ugric taiga hunter-gatherers",
-     "nom": "Peuples ouraliens",
+     "nom": "Peuples ouraliens de la taïga",
      "desc": "Peuples ouraliens de la taïga (ancêtres des Khantys, Mansis, Samoyèdes).",
      "ppl": true,
      "hl": false,
@@ -833,7 +833,7 @@
     },
     {
      "raw": "Sámi",
-     "nom": "Sames",
+     "nom": "Sâmes",
      "desc": "Éleveurs de rennes et pêcheurs du nord de la Fennoscandie.",
      "ppl": true,
      "hl": false,
@@ -842,7 +842,7 @@
     },
     {
      "raw": "Finno-Ugric taiga hunter-gatherers",
-     "nom": "Peuples ouraliens",
+     "nom": "Peuples ouraliens de la taïga",
      "desc": "Peuples ouraliens de la taïga (ancêtres des Khantys, Mansis, Samoyèdes).",
      "ppl": true,
      "hl": false,
@@ -1174,7 +1174,7 @@
     },
     {
      "raw": "Saami",
-     "nom": "Sames",
+     "nom": "Sâmes",
      "desc": "Éleveurs de rennes et pêcheurs du nord de la Fennoscandie.",
      "ppl": true,
      "hl": false,
@@ -1183,7 +1183,7 @@
     },
     {
      "raw": "Finno-Ugric taiga hunter-gatherers",
-     "nom": "Peuples ouraliens",
+     "nom": "Peuples ouraliens de la taïga",
      "desc": "Peuples ouraliens de la taïga (ancêtres des Khantys, Mansis, Samoyèdes).",
      "ppl": true,
      "hl": false,
@@ -1550,7 +1550,7 @@
     },
     {
      "raw": "Saami",
-     "nom": "Sames",
+     "nom": "Sâmes",
      "desc": "Éleveurs de rennes et pêcheurs du nord de la Fennoscandie.",
      "ppl": true,
      "hl": false,
@@ -1559,7 +1559,7 @@
     },
     {
      "raw": "Finno-Ugric taiga hunter-gatherers",
-     "nom": "Peuples ouraliens",
+     "nom": "Peuples ouraliens de la taïga",
      "desc": "Peuples ouraliens de la taïga (ancêtres des Khantys, Mansis, Samoyèdes).",
      "ppl": true,
      "hl": false,
@@ -1981,7 +1981,7 @@
     },
     {
      "raw": "Saami",
-     "nom": "Sames",
+     "nom": "Sâmes",
      "desc": "Éleveurs de rennes et pêcheurs du nord de la Fennoscandie.",
      "ppl": true,
      "hl": false,
@@ -1990,7 +1990,7 @@
     },
     {
      "raw": "Finno-Ugric taiga hunter-gatherers",
-     "nom": "Peuples ouraliens",
+     "nom": "Peuples ouraliens de la taïga",
      "desc": "Peuples ouraliens de la taïga (ancêtres des Khantys, Mansis, Samoyèdes).",
      "ppl": true,
      "hl": false,
@@ -2233,7 +2233,7 @@
    "ents": [
     {
      "raw": "Cyprus",
-     "nom": "Byzance",
+     "nom": "Empire byzantin",
      "desc": "",
      "ppl": false,
      "hl": false,
@@ -2548,7 +2548,7 @@
     },
     {
      "raw": "Sámi",
-     "nom": "Sames",
+     "nom": "Sâmes",
      "desc": "Éleveurs de rennes et pêcheurs du nord de la Fennoscandie.",
      "ppl": true,
      "hl": false,
@@ -2584,7 +2584,7 @@
     },
     {
      "raw": "Volga Bulgars",
-     "nom": "Bulgares de la Volga",
+     "nom": "Bulgarie de la Volga",
      "desc": "État turc de la moyenne Volga, converti à l'islam en 922.",
      "ppl": false,
      "hl": false,
@@ -2638,7 +2638,7 @@
     },
     {
      "raw": "Finno-Ugric taiga hunter-gatherers",
-     "nom": "Peuples ouraliens",
+     "nom": "Peuples ouraliens de la taïga",
      "desc": "Peuples ouraliens de la taïga (ancêtres des Khantys, Mansis, Samoyèdes).",
      "ppl": true,
      "hl": false,
@@ -2800,7 +2800,7 @@
    "ents": [
     {
      "raw": "Cyprus",
-     "nom": "Byzance",
+     "nom": "Empire byzantin",
      "desc": "",
      "ppl": false,
      "hl": false,
@@ -3115,7 +3115,7 @@
     },
     {
      "raw": "Sámi",
-     "nom": "Sames",
+     "nom": "Sâmes",
      "desc": "Éleveurs de rennes et pêcheurs du nord de la Fennoscandie.",
      "ppl": true,
      "hl": false,
@@ -3151,7 +3151,7 @@
     },
     {
      "raw": "Volga Bulgars",
-     "nom": "Bulgares de la Volga",
+     "nom": "Bulgarie de la Volga",
      "desc": "État turc de la moyenne Volga, converti à l'islam en 922.",
      "ppl": false,
      "hl": false,
@@ -3205,7 +3205,7 @@
     },
     {
      "raw": "Finno-Ugric taiga hunter-gatherers",
-     "nom": "Peuples ouraliens",
+     "nom": "Peuples ouraliens de la taïga",
      "desc": "Peuples ouraliens de la taïga (ancêtres des Khantys, Mansis, Samoyèdes).",
      "ppl": true,
      "hl": false,
@@ -3350,7 +3350,7 @@
    "ents": [
     {
      "raw": "Cyprus",
-     "nom": "Byzance",
+     "nom": "Empire byzantin",
      "desc": "",
      "ppl": false,
      "hl": false,
@@ -3665,7 +3665,7 @@
     },
     {
      "raw": "Sámi",
-     "nom": "Sames",
+     "nom": "Sâmes",
      "desc": "Éleveurs de rennes et pêcheurs du nord de la Fennoscandie.",
      "ppl": true,
      "hl": false,
@@ -3701,7 +3701,7 @@
     },
     {
      "raw": "Volga Bulgars",
-     "nom": "Bulgares de la Volga",
+     "nom": "Bulgarie de la Volga",
      "desc": "État turc de la moyenne Volga, converti à l'islam en 922.",
      "ppl": false,
      "hl": false,
@@ -3755,7 +3755,7 @@
     },
     {
      "raw": "Finno-Ugric taiga hunter-gatherers",
-     "nom": "Peuples ouraliens",
+     "nom": "Peuples ouraliens de la taïga",
      "desc": "Peuples ouraliens de la taïga (ancêtres des Khantys, Mansis, Samoyèdes).",
      "ppl": true,
      "hl": false,
@@ -3926,7 +3926,7 @@
    "ents": [
     {
      "raw": "Cyprus",
-     "nom": "Byzance",
+     "nom": "Empire byzantin",
      "desc": "",
      "ppl": false,
      "hl": false,
@@ -4241,7 +4241,7 @@
     },
     {
      "raw": "Sámi",
-     "nom": "Sames",
+     "nom": "Sâmes",
      "desc": "Éleveurs de rennes et pêcheurs du nord de la Fennoscandie.",
      "ppl": true,
      "hl": false,
@@ -4277,7 +4277,7 @@
     },
     {
      "raw": "Volga Bulgars",
-     "nom": "Bulgares de la Volga",
+     "nom": "Bulgarie de la Volga",
      "desc": "État turc de la moyenne Volga, converti à l'islam en 922.",
      "ppl": false,
      "hl": false,
@@ -4331,7 +4331,7 @@
     },
     {
      "raw": "Finno-Ugric taiga hunter-gatherers",
-     "nom": "Peuples ouraliens",
+     "nom": "Peuples ouraliens de la taïga",
      "desc": "Peuples ouraliens de la taïga (ancêtres des Khantys, Mansis, Samoyèdes).",
      "ppl": true,
      "hl": false,
@@ -4443,7 +4443,7 @@
    "ents": [
     {
      "raw": "Cyprus",
-     "nom": "Byzance",
+     "nom": "Empire byzantin",
      "desc": "",
      "ppl": false,
      "hl": false,
@@ -4758,7 +4758,7 @@
     },
     {
      "raw": "Sámi",
-     "nom": "Sames",
+     "nom": "Sâmes",
      "desc": "Éleveurs de rennes et pêcheurs du nord de la Fennoscandie.",
      "ppl": true,
      "hl": false,
@@ -4794,7 +4794,7 @@
     },
     {
      "raw": "Volga Bulgars",
-     "nom": "Bulgares de la Volga",
+     "nom": "Bulgarie de la Volga",
      "desc": "État turc de la moyenne Volga, converti à l'islam en 922.",
      "ppl": false,
      "hl": false,
@@ -4848,7 +4848,7 @@
     },
     {
      "raw": "Finno-Ugric taiga hunter-gatherers",
-     "nom": "Peuples ouraliens",
+     "nom": "Peuples ouraliens de la taïga",
      "desc": "Peuples ouraliens de la taïga (ancêtres des Khantys, Mansis, Samoyèdes).",
      "ppl": true,
      "hl": false,
@@ -4990,7 +4990,7 @@
    "ents": [
     {
      "raw": "Cyprus",
-     "nom": "Byzance",
+     "nom": "Empire byzantin",
      "desc": "",
      "ppl": false,
      "hl": false,
@@ -5197,7 +5197,7 @@
     },
     {
      "raw": "Sami",
-     "nom": "Sames",
+     "nom": "Sâmes",
      "desc": "Éleveurs de rennes et pêcheurs du nord de la Fennoscandie.",
      "ppl": true,
      "hl": false,
@@ -5215,7 +5215,7 @@
     },
     {
      "raw": "Finno-Ugric taiga hunter-gatherers",
-     "nom": "Peuples ouraliens",
+     "nom": "Peuples ouraliens de la taïga",
      "desc": "Peuples ouraliens de la taïga (ancêtres des Khantys, Mansis, Samoyèdes).",
      "ppl": true,
      "hl": false,
@@ -5233,7 +5233,7 @@
     },
     {
      "raw": "Volga Bulgars",
-     "nom": "Bulgares de la Volga",
+     "nom": "Bulgarie de la Volga",
      "desc": "État turc de la moyenne Volga, converti à l'islam en 922.",
      "ppl": false,
      "hl": false,
@@ -5553,7 +5553,7 @@
    "ents": [
     {
      "raw": "Cyprus",
-     "nom": "Byzance",
+     "nom": "Empire byzantin",
      "desc": "",
      "ppl": false,
      "hl": false,
@@ -5760,7 +5760,7 @@
     },
     {
      "raw": "Sami",
-     "nom": "Sames",
+     "nom": "Sâmes",
      "desc": "Éleveurs de rennes et pêcheurs du nord de la Fennoscandie.",
      "ppl": true,
      "hl": false,
@@ -5778,7 +5778,7 @@
     },
     {
      "raw": "Finno-Ugric taiga hunter-gatherers",
-     "nom": "Peuples ouraliens",
+     "nom": "Peuples ouraliens de la taïga",
      "desc": "Peuples ouraliens de la taïga (ancêtres des Khantys, Mansis, Samoyèdes).",
      "ppl": true,
      "hl": false,
@@ -5796,7 +5796,7 @@
     },
     {
      "raw": "Volga Bulgars",
-     "nom": "Bulgares de la Volga",
+     "nom": "Bulgarie de la Volga",
      "desc": "État turc de la moyenne Volga, converti à l'islam en 922.",
      "ppl": false,
      "hl": false,
@@ -6139,7 +6139,7 @@
    "ents": [
     {
      "raw": "Cyprus",
-     "nom": "Byzance",
+     "nom": "Empire byzantin",
      "desc": "",
      "ppl": false,
      "hl": false,
@@ -6283,7 +6283,7 @@
     },
     {
      "raw": "Hadramaut",
-     "nom": "Hadramaout (région)",
+     "nom": "Hadramaout",
      "desc": "Région d'Arabie du Sud ; l'ancien royaume a été annexé par Himyar vers 290.",
      "ppl": false,
      "hl": false,
@@ -6391,7 +6391,7 @@
     },
     {
      "raw": "Finno-Ugric taiga hunter-gatherers",
-     "nom": "Peuples ouraliens",
+     "nom": "Peuples ouraliens de la taïga",
      "desc": "Peuples ouraliens de la taïga (ancêtres des Khantys, Mansis, Samoyèdes).",
      "ppl": true,
      "hl": false,
@@ -6418,7 +6418,7 @@
     },
     {
      "raw": "Volga Bulgars",
-     "nom": "Bulgares de la Volga",
+     "nom": "Bulgarie de la Volga",
      "desc": "État turc de la moyenne Volga, converti à l'islam en 922.",
      "ppl": false,
      "hl": false,
@@ -6427,7 +6427,7 @@
     },
     {
      "raw": "Prussians",
-     "nom": "Prussians",
+     "nom": "Prussiens (Baltes)",
      "desc": "",
      "ppl": false,
      "hl": false,
@@ -6436,7 +6436,7 @@
     },
     {
      "raw": "Samis",
-     "nom": "Sames",
+     "nom": "Sâmes",
      "desc": "Éleveurs de rennes et pêcheurs du nord de la Fennoscandie.",
      "ppl": true,
      "hl": false,

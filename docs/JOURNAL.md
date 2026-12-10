@@ -920,3 +920,17 @@ Audit par clics réels (`AUDIT_BASE=https://wallideb.github.io/HumanOdyssey/dev/
   transmise à la page suivante était noire, parce que le globe n'était pas redessiné avant la photo (caméra immobile) et qu'un
   canevas WebGL ne se lit que juste après son dessin. `atlasPhoto` (moteur des films, accueil) force le dessin (`terre.render._k=null`).
   Vérifié avec WebGL forcé (`?gl=force`) : centre de la photo noir avant, couleur de la Terre après.
+- **Résumé → exploration libre, sans carte vide puis pleine** (question de l'utilisateur sur l'Afrique, 10 décembre 2026) :
+  - zone dégagée de départ : celle qui couvre toutes les entités de la dernière scène du résumé vues du centre de la caméra, au moins
+    celle de la dernière image (`libre()` de `monde/src.html`, curseur porté à 6 000 km au plus) ; non mémorisée, le curseur la réduit ;
+  - entités de la fin du résumé que les cartes ne tracent pas (aires de peuples, Madagascar, Nouvelle-Zélande…) : gardées sous les
+    cartes et effacées de 1000 à 1040 (`fondu()`), sans fiche ni clic ; une entité dont le point d'ancrage tombe dans un tracé des
+    cartes, ou de même nom, n'est pas redessinée ; leurs noms passent après ceux des cartes ;
+  - noms harmonisés entre résumés et cartes (une entité, un nom) : résumés (`brut.json` et `film.json`, champ du nom seulement) :
+    Fatimides, Mapungubwe, Hadramaout, Peuples ouraliens de la taïga, Bulgarie de la Volga, Sâmes, Prussiens (Baltes), Empire byzantin,
+    Judicats de Sardaigne, Hongrie, Lombards du Sud, Royaumes gaéliques d'Irlande, Duché de Souabe (Empire), Chimor, Wari, Tiwanaku ;
+    cartes (`ALIAS` de `monde/outils/coeurs.mjs`, bornés au nom juste à la date) : Empire du Ghana (→ 1600), Royaumes du Manden,
+    Empire byzantin (→ 1454), Sâmes, Tangoutes (Xia) (→ 1038), Đại Cồ Việt (→ 1054), Mataram (Medang) (→ 1019), Califat de Cordoue
+    (→ 1031), Premier Empire bulgare (→ 1018), État libre islandais (→ 1262), Royaumes géorgiens (→ 1008), Royaume de France (→ 1792).
+  Contrôle : transition sur les six continents (zone 3 900 à 6 000 km, fondu 1 → 0,32 en 1025), paires résumé ↔ carte relues ;
+  test_site, test_film 70/0, accueil 78 lignes, signalement ; audit du globe 8 et 10 signalements (inchangés), planches relues.

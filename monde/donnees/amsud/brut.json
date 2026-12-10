@@ -1732,7 +1732,7 @@
    "ents": [
     {
      "raw": "Chimú Empire",
-     "nom": "Chimor (Chimú)",
+     "nom": "Chimor",
      "desc": "Chimor : royaume de la côte nord du Pérou, de capitale Chan Chan, héritier des Moche, apparu vers 900 (plus tard selon d'autres synthèses) ; soumis par les Incas dans les années 1470.",
      "ppl": false,
      "hl": true,
@@ -1741,7 +1741,7 @@
     },
     {
      "raw": "Huari Empire",
-     "nom": "Empire wari (déclin)",
+     "nom": "Wari",
      "desc": "Empire wari : État né vers 600 dans le bassin d'Ayacucho, de capitale Huari, étendu sur une grande partie du Pérou, fin vers 1100.",
      "ppl": false,
      "hl": true,
@@ -1750,7 +1750,7 @@
     },
     {
      "raw": "Tiahuanaco Empire",
-     "nom": "Tiwanaku (effondrement vers 1000)",
+     "nom": "Tiwanaku",
      "desc": "Tiwanaku : État du sud du lac Titicaca (site fondé vers 110), important d'environ 375 à 1000, avec champs surélevés et colonies comme Moquegua ; effondrement vers 1000.",
      "ppl": false,
      "hl": true,

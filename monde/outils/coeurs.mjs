@@ -37,7 +37,11 @@ if(process.argv[1]&&process.argv[1].endsWith('coeurs.mjs')){
  // une même entité (même nom) a la même couleur sur tout le globe : celle de la première carte qui la nomme (ordre de T)
  for(const c of Object.keys(T)){ ET[c]=JSON.parse(fs.readFileSync(D+c+'/etats.json')); for(const [id,n] of Object.entries(ET[c].nom)) coul[n.toLowerCase()]||=ET[c].col[id]; }
  // une même entité nommée autrement d'une carte à l'autre (paires relevées le long des lignes de partage) : [nom, nom commun, de, à]
- const ALIAS=[['Russie (tsarat)','Tsarat de Russie'],['Moscovie','Grand-duché de Moscou'],['Aq Qoyunlu (Moutons blancs)','Aq Qoyunlu'],['Russie','URSS',1922,1991]];
+ const ALIAS=[['Russie (tsarat)','Tsarat de Russie'],['Moscovie','Grand-duché de Moscou'],['Aq Qoyunlu (Moutons blancs)','Aq Qoyunlu'],['Russie','URSS',1922,1991],
+  // mêmes entités que les résumés à l'an 1000, sous le nom juste à la date (utilisateur, 10 décembre 2026)
+  ['Ghana','Empire du Ghana',null,1600],["Manden (avant l'empire)",'Royaumes du Manden'],['Byzance','Empire byzantin',null,1454],['Sames','Sâmes'],
+  ['Xia occidentaux','Tangoutes (Xia)',null,1038],['Đại Việt','Đại Cồ Việt',null,1054],['Kahuripan','Mataram (Medang)',null,1019],['Cordoue','Califat de Cordoue',null,1031],
+  ['Bulgarie','Premier Empire bulgare',null,1018],['Islande','État libre islandais',null,1262],['Géorgie','Royaumes géorgiens',null,1008],['France','Royaume de France',null,1792]];
  const lib=(E,r)=>r[3]||E.nom[r[1]]||r[1], cl={};
  for(const c of Object.keys(T)) for(const S of Object.values(ET[c].snaps)) for(const f of S){ const o=[];
   for(let i=0;i<f.e.length;i++){ const r=f.e[i], fin=i+1<f.e.length?f.e[i+1][0]:1e4, A=r[1]&&ALIAS.find(x=>x[0]===lib(ET[c],r)&&r[0]<(x[3]??1e4)&&fin>(x[2]??-1e4));

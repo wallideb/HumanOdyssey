@@ -1030,9 +1030,9 @@ function twCompteur(ll){ const coeur=(XL.raw||[]).filter(R=>R.x.cz), sous=coeur.
 let XMODE=mem.get("monde.mode")==="complet"?"complet":"essentiel", XOFF=new Set(mem.get("monde.themes")||[]), XLANG=null, XLANGON=false, XLY=null, XLA=[]; const XF={}, XVU=new Set();
 /* enchaînement automatique (demande de l'utilisateur, 8 décembre 2026) : en exploration libre, chaque carton reste affiché le temps de le lire
    puis la lecture reprend ; en visite guidée, les étapes s'enchaînent sans attendre ▶. Réglages, carton et panneau de visite. */
-let AUTO=mem.get("monde.auto")===1;
+let AUTO=(v=>v===1||(v==null&&TEL))(mem.get("monde.auto"));
 const dureeCarton=E=>clamp(3+E.v[0].slice(1,3).join(" ").split(/\s+/).length/3.2,5,16)*1000;   // ≈ 3 mots par seconde
-function setAuto(on){ AUTO=!!on; mem.set("monde.auto",AUTO?1:null); for(const b of document.querySelectorAll("[data-auto]")) b.setAttribute("aria-pressed",AUTO?"true":"false"); const r=$("#xAuto"); if(r) r.checked=AUTO; if(AUTO&&mode==="libre"&&!playing&&(LIB.ev||TOUR&&TOUR.v)){ if(LIB.ev){ LIB.hold=performance.now(); LIB.holdD=dureeCarton(LIB.ev); playing=true; repos.on(); setPlayUI(); dirty=true; } else play(); } }
+function setAuto(on){ AUTO=!!on; mem.set("monde.auto",AUTO?1:0); for(const b of document.querySelectorAll("[data-auto]")) b.setAttribute("aria-pressed",AUTO?"true":"false"); const r=$("#xAuto"); if(r) r.checked=AUTO; if(AUTO&&mode==="libre"&&!playing&&(LIB.ev||TOUR&&TOUR.v)){ if(LIB.ev){ LIB.hold=performance.now(); LIB.holdD=dureeCarton(LIB.ev); playing=true; repos.on(); setPlayUI(); dirty=true; } else play(); } }
 const evVu=E=>(XMODE==="complet"||E.maj)&&!XOFF.has(E.th);
 const XTK=el("div","f-xticks"); rule.appendChild(XTK); let XTICKS=mem.get("monde.reperes")!==false;   // repères de la frise (exploration, visites)
 const regEv=E=>E.reg||(E.reg=regionOf(E.ll));   // continent d'un événement (cœur de carte, monde/outils/coeurs.mjs)

@@ -875,3 +875,10 @@ Audit par clics réels (`AUDIT_BASE=https://wallideb.github.io/HumanOdyssey/dev/
   vidée à chaque mouvement ; `digits(null)` pour un rendu identique au pixel près, vérifié par comparaison de captures) ; motifs de
   nuages fabriqués un par un aux temps morts (accepté « si rendu identique » : mêmes graines, captures identiques). Mesure en
   exploration libre, 6 s de lecture : ≈ 35–44 → 45–48 images/s, calcul 650–870 → 405–500 ms.
+- Source Wikibooks vérifiée en ligne (accord de l'utilisateur) : le miroir `wikipedia.jakami.de` répond « Page not found » (404) ;
+  l'original `de.wikibooks.org/wiki/Geschichte_Europas/_Überblick` existe (plan chronologique en anglais : guerre civile anglaise
+  1642-1649, succession d'Autriche 1740-1748, révolution industrielle britannique 1750, guerre d'Espagne 1936-1939). Lien et nom
+  de la source remplacés par l'original (4 événements, `europe/`, `monde/donnees/`). La date de 1760 retenue pour la révolution
+  industrielle reste celle de Wikipédia (règle des sources).
+- « Enchaîner » coché par défaut sur téléphone (décision de l'utilisateur) tant que le visiteur n'a rien choisi ; décoché, le
+  choix est gardé (`monde.auto` = 0).

@@ -125,7 +125,8 @@ Crochet de test dans les cartes : `window.__atlas` (setMode, setYear, start, sto
   l'utilisateur. Sur grand écran, images et cartons sont posés près du lieu montré (`placerPres`).
   Résumés : un clic sur un État d'un autre continent ouvre sa fiche, d'où « Passer au résumé de … » reprend ce résumé à l'année
   montrée (`#continent=<k>&annee=<a>&lecture`).
-  « Enchaîner » (`AUTO`, `setAuto`, case `#xAuto` des Réglages) : cartons de l'exploration libre et étapes des visites sans pause.
+  « Enchaîner » (`AUTO`, `setAuto`, case `#xAuto` des Réglages) : cartons de l'exploration libre et étapes des visites sans pause ;
+  coché par défaut sur téléphone tant que le visiteur n'a rien choisi.
   « Une période, plusieurs continents » (bouton globe de la barre d'outils) : étapes `TOURP` de `monde/src.html`, résumés avant 1000
   (`#continent=<k>&tour=…`), exploration libre après.
 - **Guide de première visite** (accueil, globe, film antique) : `ATLAS_GUIDES` et `atlasGuide` du kit (`refonte/ui/atlas-menu.js`,

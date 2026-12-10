@@ -381,7 +381,7 @@
     /* ---------- détail : tuiles de 15° (1024 px, 68 px par degré) autour du centre de l'écran ----------
        utilisées seulement quand l'écran demande plus de pixels par degré que la texture de base ; mêmes couleurs que celle-ci */
     function detail() {   // → true si la fenêtre de détail est à mélanger
-      if (!o.detail || view.R * RAD * view.dpr * clamp(view.scale, 0.3, 1) <= stats.texture / 360 * 1.15) return false;
+      if (!o.detail || (o.adaptive && stats.benchMs == null) || view.R * RAD * view.dpr * clamp(view.scale, 0.3, 1) <= stats.texture / 360 * 1.15) return false;
       if (!det) {
         var n = Math.max(view.W, view.H) >= o.large && !(root.navigator && navigator.deviceMemory < 4) ? 4 : glv === 2 ? 3 : 2;
         while (n > 1 && n * DT > stats.maxTexture) n--;
@@ -460,6 +460,7 @@
     function tropLent(raison) {
       lent = true; chargeId++;
       if (texA) gl.deleteTexture(texA.tex); if (texB) gl.deleteTexture(texB.tex); texA = texB = null;
+      if (det) { gl.deleteTexture(det.tex); det = null; }
       repli(raison);
     }
 

@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-2ZgUPpafE8Emx5guesoco9N/XexosxLL2dwUCdRLn4I=' 'sha256-Oy3QDQI7IuWGRu3IPd0LI7zV5KqAMsdpK/UDm0Mhj5M=' 'sha256-fwXd4XAbzf0Hwm+/1eQMlTJfWxkudebMtOuK7pL3eEg='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://*.wikimedia.org; media-src 'self' blob:; font-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-2ZgUPpafE8Emx5guesoco9N/XexosxLL2dwUCdRLn4I=' 'sha256-Oy3QDQI7IuWGRu3IPd0LI7zV5KqAMsdpK/UDm0Mhj5M=' 'sha256-PYz9ZJUeJwdwqQph0o++cI2gVjSaukVSRQu1e6JG3m4='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://*.wikimedia.org; media-src 'self' blob:; font-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex">
 <script>window.ATLAS_SAME_TAB=true;try{var P=JSON.parse(sessionStorage.getItem("atlas-photo")||"null");sessionStorage.removeItem("atlas-photo");if(P&&Date.now()-P.t<15000&&P.to===location.pathname){window.ATLAS_PHOTO=P;var d=document.documentElement;d.classList.add("ak-noveil","ak-photo");d.style.setProperty("--ak-photo","url("+JSON.stringify(P.src)+")");setTimeout(atlasPhotoFin,4000)}}catch(e){}function atlasPhotoFin(){var d=document.documentElement;if(!d.classList.contains("ak-photo")||d.classList.contains("ak-photo-fin"))return;d.classList.add("ak-photo-fin");setTimeout(function(){d.classList.remove("ak-photo","ak-photo-fin");d.style.removeProperty("--ak-photo")},600)}</script>
@@ -1519,8 +1519,12 @@ function atlasMenu(opt){
 const ATLAS_GUIDES={
  accueil:[
   {id:"accueil-1",texte:"Bienvenue dans Human Odyssey, un atlas gratuit des histoires humaines, des premiers outils de pierre au monde actuel."},
-  {id:"accueil-2",cible:"#bUn",texte:"Le film d'ouverture raconte, en une vingtaine d'étapes, comment notre espèce a peuplé la Terre. « Commencer » le lance."},
-  {id:"accueil-3",cible:"#bDeux",texte:"« Passer le film » mène directement au choix des explorations : le film du monde antique et les six continents sur le globe."},
+  {id:"accueil-2",cible:"#bUn",texte:t=>/^Reprendre/.test(t)?"Le film d'ouverture raconte, en une vingtaine d'étapes, comment notre espèce a peuplé la Terre. « "+t+" » le reprend là où vous l'aviez laissé."
+   :/exploration/.test(t)?"« Choisir une exploration » mène au choix des explorations : le film du monde antique et les six continents sur le globe."
+   :"Le film d'ouverture raconte, en une vingtaine d'étapes, comment notre espèce a peuplé la Terre. « Commencer » le lance."},
+  {id:"accueil-3",cible:"#bDeux",texte:t=>t==="Revoir le film"?"« Revoir le film » relance le film d'ouverture : en une vingtaine d'étapes, comment notre espèce a peuplé la Terre."
+   :t==="Depuis le début"?"« Depuis le début » relance le film au début ; « Choisir une exploration », juste en dessous, mène au choix des explorations : le film du monde antique et les six continents sur le globe."
+   :"« Passer le film » mène directement au choix des explorations : le film du monde antique et les six continents sur le globe."},
   {id:"accueil-4",cible:".ak-brand",texte:"Le menu, en haut à gauche, mène partout : les films, les continents, les crédits et les mentions légales."},
   {id:"accueil-5",texte:"La planète se manipule à tout moment : faites-la glisser, zoomez à la molette ou en pinçant. Bonne exploration !"}],
  monde:[
@@ -1547,10 +1551,10 @@ const atlasGuide=(()=>{ let G=null,L=null,i=0,cle="",t0=0,dur=0,pris=0,arret=fal
   sp.classList.toggle("is-plein",!r||!r.width); if(r&&r.width){ const m=6, x=Math.max(2,r.left-m), y=Math.max(2,r.top-m); Object.assign(sp.style,{left:x+"px",top:y+"px",width:Math.min(innerWidth-2,r.right+m)-x+"px",height:Math.min(innerHeight-2,r.bottom+m)-y+"px"}); /* anneau gardé dans l'écran */ } }
  function pauseG(on){ arret=on; const b=$g('[data-g="pause"]'); b.innerHTML=ic(on?"lecture":"pause"); b.setAttribute("aria-label",on?"Reprendre":"Pause");
   if(son){ on?son.pause():son.play().catch(()=>{}); } else if(!on) t0=performance.now()-pris*dur; }
- function va(n){ if(n<0) return; if(n>=L.length) return fin(); i=n; const E=L[i]; if(son){ son.pause(); son=null; }
-  $g(".ak-guide__n").textContent="Guide · "+(i+1)+" / "+L.length; $g(".ak-guide__t").textContent=E.texte;
+ function va(n){ if(n<0) return; if(n>=L.length) return fin(); i=n; const E=L[i], c=E.cible&&document.querySelector(E.cible), T=typeof E.texte==="function"?E.texte(c?c.textContent.trim():""):E.texte; if(son){ son.pause(); son=null; }   /* texte en fonction : il suit le libellé affiché par la cible (boutons de l'accueil selon que le film a été vu) */
+  $g(".ak-guide__n").textContent="Guide · "+(i+1)+" / "+L.length; $g(".ak-guide__t").textContent=T;
   $g('[data-g="suiv"]').textContent=i===L.length-1?"Terminer":"Suivant"; $g('[data-g="prec"]').disabled=i===0; vise();
-  pris=0; dur=Math.min(14,Math.max(4.5,2+E.texte.split(/\s+/).length/2.8))*1000; t0=performance.now();   // temps de lecture ; une voix le remplace
+  pris=0; dur=Math.min(14,Math.max(4.5,2+T.split(/\s+/).length/2.8))*1000; t0=performance.now();   // temps de lecture ; une voix le remplace
   if(E.voix){ son=new Audio(E.voix); son.onended=()=>va(i+1); if(!arret) son.play().catch(()=>{ son=null; }); } }
  function tic(){ raf=requestAnimationFrame(tic); if(!L) return; if(son){ pris=son.duration?son.currentTime/son.duration:0; } else if(!arret){ pris=(performance.now()-t0)/dur; if(pris>=1) return va(i+1); }
   $g(".ak-guide__prog i").style.width=Math.min(100,pris*100)+"%"; }

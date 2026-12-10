@@ -1172,7 +1172,7 @@ function suivreZone(){ if(mode!=="libre"||!VIEW||!VIEW.ll) return; const c=VIEW.
  if(k===zoneK) return; zoneK=k; clearTimeout(zoneT); zoneT=setTimeout(majTicks,250);
  const t=performance.now(); if(t-zoneC<300||typeof coeur!=="function") return; zoneC=t;
  const f1=c[1]*Math.PI/180, sf=Math.sin(f1), cf=Math.cos(f1);
- for(const r of [0,F/2,F]) for(let j=0;j<(r?16:1);j++){ const th=j*Math.PI/8, f2=Math.asin(clamp(sf*Math.cos(r)+cf*Math.sin(r)*Math.cos(th),-1,1)), l2=c[0]+Math.atan2(Math.sin(th)*Math.sin(r)*cf,Math.cos(r)-sf*Math.sin(f2))*180/Math.PI;
+ for(const r of [0,F]) for(let j=0;j<(r?16:1);j++){   /* shortcut: centre + bord seulement ; une enclave d'une autre carte entièrement dans la zone, sans toucher ces 17 points, ne se charge pas */ const th=j*Math.PI/8, f2=Math.asin(clamp(sf*Math.cos(r)+cf*Math.sin(r)*Math.cos(th),-1,1)), l2=c[0]+Math.atan2(Math.sin(th)*Math.sin(r)*cf,Math.cos(r)-sf*Math.sin(f2))*180/Math.PI;
   chargerExplo(coeur(((l2+540)%360)-180,f2*180/Math.PI)); } }
 function majTicks(){ XTK.textContent=""; if(!XTICKS||!LIB) return; const [a,b]=FR, f=y=>((y-a)/(b-a)*100).toFixed(3)+"%", fr=document.createDocumentFragment();
  for(const E of XEV||[]) if(E.y>=a&&E.y<=b&&evVu(E)&&(TOURP||enZone(E.ll))){ const i=el("i",E.maj?"is-major":null); i.style.left=f(E.y); fr.appendChild(i); }

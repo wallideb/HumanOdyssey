@@ -897,7 +897,7 @@ Audit par clics réels (`AUDIT_BASE=https://wallideb.github.io/HumanOdyssey/dev/
   (Afrique) aucun nuage, tous les événements du monde affichés, site lent, rayon des nuages sans effet. La portée en exploration
   libre est maintenant le réglage seul (le zoom l'emportait) ; au-delà de la zone dégagée (fondu sur 30 %), ni tracé, ni nom, ni clic,
   ni événement, ni repère de frise (`enZone`). Les couches de continent se chargent de proche en proche : centre de la vue et deux
-  couronnes (F/2, F, 16 directions) → `coeur()` → `chargerExplo` (au départ : événements et continent choisi ; la recherche charge
+  une couronne au bord (16 directions) → `coeur()` → `chargerExplo` (au départ : événements et continent choisi ; la recherche charge
   tout). Résumés : mêmes règles, un État voisin n'est cliquable que dans la zone dégagée (`tools/test_site.js` clique Rouran).
 - **« Suivre ce pays » (Islande)** : la lecture n'était pas figée, mais chaque étape tient 6 à 24 s sans rien qui bouge ; barre de
   temps de lecture de l'étape (`#visBar`) dans le panneau de visite.

@@ -750,7 +750,7 @@ let det=null;
 /* parcours « une période, plusieurs continents » (demande de l'utilisateur, 7 décembre 2026) : étapes {c continent, a début, b fin,
    k "r" résumé (avant 1000) ou "l" exploration libre} ; une étape de résumé d'un autre continent recharge la page (#continent=…&tour=…) */
 let TOURP=null;
-function tourLire(){ const m=/(?:^|&)tour=([\w.\-]+)/.exec(location.hash.slice(1)); TOURP=m?m[1].split(".").map(x=>{ const [c,a,b,k]=x.split("_"); return {c,a:+a,b:+b,k}; }).filter(l=>CONT[l.c]&&isFinite(l.a)&&isFinite(l.b)&&/^[rl]$/.test(l.k)):null; if(TOURP&&!TOURP.length) TOURP=null; return TOURP; }
+function tourLire(){ const m=/(?:^|&)tour=([\w.\-]+)/.exec(location.hash.slice(1)); TOURP=m?m[1].split(".").map(x=>{ const [c,a,b,k]=x.split("_"); return {c,a:+a,b:+b,k}; }).filter(l=>Object.hasOwn(CONT,l.c)&&isFinite(l.a)&&isFinite(l.b)&&/^[rl]$/.test(l.k)):null; if(TOURP&&!TOURP.length) TOURP=null; return TOURP; }
 function tourEtape(){ const l=TOURP[0], n=TOURP[1];
  if(l.k==="r"){ if(l.c!==FILM.carte){ location.hash="continent="+l.c+"&tour="+TOURP.map(l=>[l.c,l.a,l.b,l.k].join("_")).join("."); return; }
   const t=timeOfYear(l.a); if(t==null) return tourSuite(); begin(t,false); }

@@ -24,9 +24,13 @@ jobs:
     steps:
       - name: Branche autorisée (main ou dev seulement)
         if: github.ref_name != 'main' && github.ref_name != 'dev'
-        run: echo "::error::Publication réservée à main et dev (branche ${{ github.ref_name }})" && exit 1
+        env:
+          BRANCHE: ${{ github.ref_name }}   # par variable, jamais insérée dans le script (injection)
+        run: echo "::error::Publication réservée à main et dev (branche $BRANCHE)" && exit 1
 
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: false   # pas de jeton dans .git/config pendant npm (scripts tiers)
 
       - uses: actions/setup-python@v5
         with:
@@ -39,8 +43,8 @@ jobs:
 
       - name: Dépendances
         run: |
-          npm ci
-          npm install --no-save playwright@1.63.0   # version fixe (celle des tests locaux)
+          npm ci --ignore-scripts   # aucun script d'installation tiers : la construction n'en a pas besoin
+          npm install --no-save --ignore-scripts playwright@1.63.0   # version fixe (celle des tests locaux)
           npx playwright install --with-deps chromium
 
       - name: Construction

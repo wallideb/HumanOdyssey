@@ -12,8 +12,8 @@ function uxRestore(){
  const g=n=>UXH.get(n); let y=Math.round(+(g("annee")??g("a")));
  const ek=g("evenement"), ev=ek?(EV.find(v=>evSlug(v)===ek)||EV.find(v=>evKey(v)===ek)):null; if(ev&&!(y>=Y0&&y<=Y1)) y=ev.y;
  if(y>=Y0&&y<=Y1) setYear(y);
- const s=g("fiche")??g("s"); if(s&&(POWERS[s]||ENT[s]||(s.startsWith("M:")&&MOD[s.slice(2)]))){ try{ selectRef(s,nameOf(s)); }catch(e){} }
- const hh=g("h"); if(hh){ hh.split(",").forEach(t=>{ if(PTYPE[t]) UXOFF.add(t); }); uxThemeApply(); }
+ const s=g("fiche")??g("s"); const own=Object.hasOwn; if(s&&(own(POWERS,s)||own(ENT,s)||(s.startsWith("M:")&&own(MOD,s.slice(2))))){ try{ selectRef(s,nameOf(s)); }catch(e){} }
+ const hh=g("h"); if(hh){ hh.split(",").forEach(t=>{ if(Object.hasOwn(PTYPE,t)) UXOFF.add(t); }); uxThemeApply(); }
  eraShown=uxEra(year)[2];
  const z=+g("z"); if(z>1){ k=Math.min(CFG.maxK||8,z); tx=+g("x")||0; ty=+g("y")||0; applyT(); commitT(); if(!trans) drawOverlays(); }
  if(ev){ if(year!==ev.y) setYear(ev.y); const zc=$("#optZoom").checked; if(z>1) $("#optZoom").checked=false; showEvent(ev,false); $("#optZoom").checked=zc; }

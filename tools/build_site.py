@@ -5,6 +5,7 @@ Usage : python3 tools/build_site.py   →  site/  (+ site.zip)
         ATLAS_CIBLE=main python3 tools/build_site.py  →  seulement les pages publiées sur main (publication.json)
 Chaque page source est un fragment d'artefact ; on ajoute le squelette HTML et on remplace
 les huit URL d'artefact (une occurrence par fichier, dans ATLAS_LINKS) par des chemins relatifs."""
+import base64, hashlib
 import json, os, re, shutil, sys
 R = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PAGES = {  # clé : (source, chemin final, URL d'artefact)
@@ -147,8 +148,15 @@ for dst, h in SOURCES:
             '<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">\n'
             + ('<meta name="robots" content="noindex">\n' if NOINDEX else '')
             + '<script>window.ATLAS_SAME_TAB=true;' + PHOTO + '</script>\n')
+    page = head + h + '\n</html>\n'
+    # Content-Security-Policy : scripts du site et scripts intégrés de cette page seulement (empreintes), images Commons
+    sha = sorted({"'sha256-" + base64.b64encode(hashlib.sha256(m.encode()).digest()).decode() + "'" for m in re.findall(r'<script(?![^>]*\bsrc=)[^>]*>(.*?)</script>', page, re.S)})
+    csp = ("default-src 'self'; script-src 'self' " + ' '.join(sha) + "; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: "
+           "https://*.wikimedia.org; media-src 'self' blob:; font-src 'self' data:; connect-src 'self'; "
+           "object-src 'none'; base-uri 'none'; form-action 'none'")
+    page = page.replace('<meta charset="utf-8">\n', '<meta charset="utf-8">\n<meta http-equiv="Content-Security-Policy" content="' + csp + '">\n', 1)
     os.makedirs(os.path.dirname(S + '/' + dst), exist_ok=True)
-    open(S + '/' + dst, 'w', encoding='utf-8').write(head + h + '\n</html>\n')
+    open(S + '/' + dst, 'w', encoding='utf-8').write(page)
     bilan.append(f"{dst:34s} {len(h)//1024:5d} Ko  liens absents: {','.join(manq) or '-'}  URL d'artefact restantes: {reste}  ressources externes restantes: {externes}")
 for pq in ('flag-icons', 'world-atlas'):   # avis de licence des données copiées dans les pages (drapeaux, contours)
     shutil.copy(NM + '/' + pq + '/LICENSE', S + '/assets/lib/LICENCE-' + pq + '.txt')

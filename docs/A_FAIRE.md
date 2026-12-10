@@ -57,7 +57,8 @@
 - Moteur B (MapLibre) abandonné (évaluation du 6 décembre 2026) : le moteur des films suffit pour l'exploration libre.
 - Entrées (6 décembre 2026, demande de l'utilisateur) : les six continents ouvrent le globe partout (accueil, menu, liens ; règle
   `atlasHref` du kit) quand la vue monde est publiée ; les anciennes cartes restent en réserve (`carte:<continent>`, lien discret
-  de l'écran de fin des résumés). Le globe n'a pas encore les modes Essentiel / Complet (masqués sur l'accueil).
+  de l'écran de fin des résumés). Le globe a ses modes Essentiel / Complet (bouton de la frise et Réglages, mémorisés) ;
+  le choix de l'accueil reste masqué quand le globe est publié.
 - Frontières des résumés moins précises que celles des cartes (nombreuses lignes droites, ex. Europe avant l'an 1000) : remarque
   de l'utilisateur du 6 décembre 2026, « on reverra après ». Cause à vérifier (densification et quantification dans
   `monde/outils/extraire.js`, simplification des tracés).

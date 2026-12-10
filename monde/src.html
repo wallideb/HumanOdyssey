@@ -555,7 +555,7 @@ function motif(k){ return SPRK[k]||(SPRK[k]=(()=>{ const w=320, h=160, c=documen
  x.putImageData(im,0,0); return c; })()); }
 (function prepare(k){ if(k<NSPR&&!SPR) (window.requestIdleCallback||setTimeout)(()=>{ motif(k); prepare(k+1); }); })(0);   /* motifs fabriqués un par un aux temps morts (≈ 20 ms chacun) ; motifs() complète s'il en manque */
 function drawFog(cx,cy,Rz,tflat,rad,P,c0){ if(rad>=Math.PI*.98) return; const r2=rad*1.6, dr=.5*Math.PI/180, S=motifs();
- ctx.save(); ctx.imageSmoothingQuality="high"; if(tflat<.5){ ctx.beginPath(); ctx.arc(cx,cy,Rz+1,0,6.283); ctx.clip(); }
+ ctx.save(); ctx.imageSmoothingQuality="high"; if(tflat<=0){ ctx.beginPath(); ctx.arc(cx,cy,Rz+1,0,6.283); ctx.clip(); } else if(tflat<1){ ctx.beginPath(); d3.geoPath(P,ctx)({type:"Sphere"}); ctx.clip(); }
  for(const n of NUA){ const d=d3.geoDistance(n.ll,c0); if(d<rad*.5||d>2.2) continue; const k=smooth(rad,r2,d); if(k<.02) continue;
   const ll=k<.999?d3.geoInterpolate(c0,n.ll)(Math.min(3,(d+(1-k)*rad*.45)/d)):n.ll;   // la caméra arrive : le nuage s'écarte
   if(P===ortho&&d3.geoDistance(ll,c0)>1.52) continue; const q=P(ll); if(!q) continue;
@@ -603,7 +603,10 @@ const stage=$("#stage"), cv=$("#cv"), ctx=cv.getContext("2d"); stage.classList.t
 const terre=createTerre($("#terre"),{adaptive:!/[?&]gl=force/.test(location.search),textures:[4096,8192].filter(s=>FILM_TEXTURES&&FILM_TEXTURES[s]).map(s=>({size:s,url:FILM_TEXTURES[s]})),detail:FILM_DETAIL});
 let W=0,H=0,dpr=1,R0=1,narrow=false,clockBox=[0,0,0,0],popBox=[0,0,0,0];
 const ortho=d3.geoOrthographic().clipAngle(90).precision(0), flat=d3.geoEquirectangular().precision(0); // pas de rééchantillonnage : les tracés sont déjà denses (gain ≈ un tiers du temps de projection)
-const pathO=d3.geoPath(ortho,ctx), pathF=d3.geoPath(flat,ctx), GRAT=d3.geoGraticule10(), pathS=[d3.geoPath(ortho).digits(null),d3.geoPath(flat).digits(null)], PCK=[], PCM=[];   /* exploration libre : tracés gardés tant que la caméra ne bouge pas */
+const pathO=d3.geoPath(ortho,ctx), pathF=d3.geoPath(flat,ctx), GRAT=d3.geoGraticule10(), pathS=[d3.geoPath(ortho).digits(null),d3.geoPath(flat).digits(null),null], PCK=[], PCM=[];   /* exploration libre : tracés gardés tant que la caméra ne bouge pas */
+/* passage du globe à la carte (zoom 2,25 → 2,8) : une seule projection intermédiaire, la même que le fond (terre.js, morphInv) ; pas deux images en fondu */
+const morphM=d3.geoProjectionMutator(t=>(l,f)=>{ const c=Math.cos(f); return [(1-t)*c*Math.sin(l)+t*l,(1-t)*Math.sin(f)+t*f]; }), morph=morphM(.5).precision(0), pathM=d3.geoPath(morph,ctx); pathS[2]=d3.geoPath(morph).digits(null);
+function projDe(t,rot,Rz,cx,cy){ let P=ortho; if(t>=1) P=flat; else if(t>0){ morphM(t); const c0=-t/(1-t); morph.clipAngle(c0<=-.985?null:Math.acos(c0)*180/Math.PI); P=morph; } return P.rotate(rot).scale(Rz).translate([cx,cy]); }   /* au-delà de l'angle de coupe, le dessin se replierait */
 function majSubBox(){ subBox=null; const sp=document.getElementById("subP"); if(!sp||sp.hidden) return; const q=sp.getBoundingClientRect(), s0=stage.getBoundingClientRect(); if(q.width){ subBox=[q.left-s0.left-4,q.top-s0.top-4,q.width+8,q.height+8]; dirty=true; } } // redessin : les étiquettes évitent le sous-titre même à l'arrêt
 function fit(){ const r=stage.getBoundingClientRect(); dpr=Math.min(2,devicePixelRatio||1); W=r.width; H=r.height;
  { const mb=document.querySelector("#menu .ak-brand"), tb=document.querySelector(".f-tools"), a=mb?mb.getBoundingClientRect().right-r.left:0, b=tb?tb.getBoundingClientRect().left-r.left:W;   // sur-titre de scène : toute la place libre entre le menu et les outils, centrée
@@ -625,8 +628,8 @@ function draw(st){
   if(VOIS.length){ const vs=voisinsAt(year), k=vY+"|"+VOIS.length+"|"+act.map(([R])=>R.sc).join(); if(k!==vKey){ vKey=k; const noms=new Set(act.map(([R])=>ENTS[R.e].n)); vAct=[]; for(const R of ROWS) if(R.vo&&vs.has(R.vo+R.vs)&&!noms.has(ENTS[R.e].n)) vAct.push([R,1]); } act.unshift(...vAct); } }   // autres continents dessous ; un État déjà montré ne l'est pas deux fois
  const cul=[]; for(const C of CULT){ const a=smooth(C.a-w*1.5,C.a+w*.3,year)*(1-smooth(C.b+1-w*.3,C.b+1+w*1.5,year)); if(a>.01) cul.push([C,a]); }
  const focus=(!RESUME&&st.p&&(st.p.kind==="foyer"||st.p.kind==="bascule"))?1.05/z:9, c0=[ll[0],ll[1]];
- for(const [pm,alpha] of tflat<=0?[[0,1]]:tflat>=1?[[1,1]]:[[0,1-tflat],[1,tflat]]){
-  const P=pm?flat:ortho, path=pm?pathF:pathO; P.rotate(rot).scale(Rz).translate([cx,cy]);
+ { const pm=tflat<=0?0:tflat>=1?1:2, alpha=1;
+  const P=projDe(tflat,rot,Rz,cx,cy), path=[pathO,pathF,pathM][pm];
   const ck=mode==="libre"?[rot,Rz,cx,cy].join():null, PC=ck&&ck===PCK[pm]?PCM[pm]||(PCM[pm]=new Map()):(PCK[pm]=ck,PCM[pm]=null); if(PC&&PC.size>2*act.length+50) PC.clear();   /* les années passent : on ne garde que l'ordre de grandeur des États affichés */
   const trace=R=>{ if(!PC){ ctx.beginPath(); path(R.f); return null; } let q=PC.get(R); if(!q) PC.set(R,q=new Path2D(pathS[pm](R.f)||"")); return q; };   /* deuxième image immobile et suivantes : Path2D réutilisé */
   ctx.save(); ctx.globalAlpha=alpha;
@@ -660,12 +663,12 @@ function draw(st){
     GHOST.push({R:best,y:year<best.a?best.a:best.b}); } }
   ctx.restore();
  }
- if(RESUME||mode==="libre"){ const P=tflat>=.5?flat:ortho; P.rotate(rot).scale(Rz).translate([cx,cy]); drawFog(cx,cy,Rz,tflat,fog,P,c0); }
+ if(RESUME||mode==="libre"){ const P=projDe(tflat,rot,Rz,cx,cy); drawFog(cx,cy,Rz,tflat,fog,P,c0); }
  VIEW={ll,z,year,yps,rot,Rz,tflat,act,cul,cx,cy,fog};
  const ghosts=[...new Map(GHOST.splice(0).map(x=>[x.R,x])).values()];
  if(st.bare) return;
  // étiquettes et étincelles, dans la projection dominante
- const P=tflat>=.5?flat:ortho; P.rotate(rot).scale(Rz).translate([cx,cy]);
+ const P=projDe(tflat,rot,Rz,cx,cy);
  const vis=ll2=>{ const p=P(ll2); if(!p) return null; if(P===ortho&&d3.geoDistance(ll2,c0)>1.25) return null; if(p[0]<-40||p[0]>W+40||p[1]<-40||p[1]>H+40) return null; return p; };
  ctx.textAlign="center"; ctx.textBaseline="middle"; ctx.lineJoin="round";
  const boxes=[clockBox,popBox], cand=[]; if(mode==="libre"&&TOUR&&TOUR.v&&!LIB.fly){ const s=TOUR.v.steps[TOUR.i], q=vis([s[1],s[2]]); if(q){ ctx.font=`700 14px "Instrument Sans",system-ui,sans-serif`; boxes.push([q[0]-12,q[1]-12,ctx.measureText(s[3].split(",")[0]).width+30,24]); } } const kpx=(Rz/6371)**2;   // l'étape de la visite d'abord : les étiquettes l'évitent
@@ -847,7 +850,7 @@ function preload(p){ if(!p||!p.turn) return; const im=FILM_IMAGES[p.turn[0]]; if
 /* grand écran : image ou carton posés près du lieu montré (remarque de l'utilisateur, 7 décembre 2026 : images « placées bizarrement »,
    collées au bord gauche) : à droite ou à gauche du point, à la hauteur qui recouvre le moins d'étiquettes, hors des commandes ;
    les étiquettes l'évitent ensuite (boîte dans draw). Téléphone et écran étroit : place fixe (CSS). */
-function ecran(ll){ if(!VIEW||!VIEW.rot||!ll) return null; if(VIEW.tflat<.5&&d3.geoDistance(ll,VIEW.ll)>1.4) return null; const P=VIEW.tflat>=.5?flat:ortho; P.rotate(VIEW.rot).scale(VIEW.Rz).translate([VIEW.cx,VIEW.cy]); return P(ll); }
+function ecran(ll){ if(!VIEW||!VIEW.rot||!ll) return null; if(VIEW.tflat<.5&&d3.geoDistance(ll,VIEW.ll)>1.4) return null; const P=projDe(VIEW.tflat,VIEW.rot,VIEW.Rz,VIEW.cx,VIEW.cy); return P(ll); }
 const OCC=document.createElement("canvas");
 function occupation(){ const s=16, w=Math.ceil(W/s), h=Math.ceil(H/s); OCC.width=w; OCC.height=h; const x=OCC.getContext("2d",{willReadFrequently:true}); x.drawImage(cv,0,0,w,h);   // ce qui est dessiné (tracés, noms, points, flèches), en réduit
  const d=x.getImageData(0,0,w,h).data, I=new Float32Array((w+1)*(h+1)); for(let j=0;j<h;j++){ let r=0; for(let i=0;i<w;i++){ r+=d[(j*w+i)*4+3]/255; I[(j+1)*(w+1)+i+1]=I[j*(w+1)+i+1]+r; } }
@@ -1002,7 +1005,7 @@ function pick(e){
  const r=cv.getBoundingClientRect(), x=e.clientX-r.left, y=e.clientY-r.top; const V=VIEW; if(!V.act) return null;
  if(mode==="libre") for(const v of XV) if(Math.hypot(v.q[0]-x,v.q[1]-y)<9) return {V:v.E};
  if(e.type==="pointermove"&&CURP) for(const L of PINS[CURP.i]) if(L.pos&&Math.hypot(L.pos[0]-x,L.pos[1]-y)<9) return {L};
- const P=V.tflat>=.5?flat:ortho; P.rotate(V.rot).scale(V.Rz).translate([V.cx,V.cy]); const pth=V.pth||(V.pth=d3.geoPath(P)), mem=V.p2||(V.p2=new Map());
+ const P=projDe(V.tflat,V.rot,V.Rz,V.cx,V.cy); const pth=V.pth||(V.pth=d3.geoPath(P)), mem=V.p2||(V.p2=new Map());
  ctx.setTransform(dpr,0,0,dpr,0,0);
  for(let k=V.act.length-1;k>=0;k--){ const [R,a]=V.act[k]; if(a<.3) continue; let q=mem.get(R); if(q===undefined){ const d=pth(R.f); q=d?new Path2D(d):null; mem.set(R,q); } if(q&&ctx.isPointInPath(q,x*dpr,y*dpr)) return {R}; }
  for(const [C,a] of V.cul){ if(a<.3) continue; const p=P(C.ll); if(!p) continue; if(P===ortho&&d3.geoDistance(C.ll,V.ll)>1.4) continue; if(Math.hypot(p[0]-x,p[1]-y)<Math.max(12,V.Rz*C.km/6371*.8)) return {C}; }
@@ -1318,7 +1321,7 @@ render(); dirty=false; requestAnimationFrame(frame);
 if(window.ATLAS_PHOTO&&window.atlasPhotoFin){ let n=0; const f=()=>terre.stats.texture||++n>70?requestAnimationFrame(()=>requestAnimationFrame(fin)):setTimeout(f,60), fin=()=>{ atlasPhotoFin(); const t=performance.now()+500; if(vol) vol.t0=t; if(LIB&&LIB.fly) LIB.fly.t0=t; }; f(); }   // photo de la page quittée : effacée quand le globe est dessiné ; le vol part de sa vue à la fin du fondu (sinon deux globes)
 window.__film={libre,ENTS,lib:()=>LIB,actLibre,visite,etape,tour:()=>TOUR,XC,PLANS,FILM,voler,TOTAL,ACTSEG,SPARK,LOG,images:FILM_IMAGES,terre,seek,play,pause,begin,toggle,stateAt,timeOfYear,
  state:()=>stateAt(g), g:()=>g, musique:()=>({charge:!!MUS.a,mort:MUS.mort,joue:!!MUS.a&&!MUS.a.paused,volume:MUS.a?+MUS.a.volume.toFixed(3):0,tics:MUS.cote,cadence:MUS.a?MUS.a.playbackRate:null}), mode:()=>mode, playing:()=>playing, frames:()=>frames,
- locate:n=>{ const V=VIEW, P=V.tflat>=.5?flat:ortho; P.rotate(V.rot).scale(V.Rz).translate([V.cx,V.cy]); for(const [R] of V.act) if(ENTS[R.e].n.includes(n)) return P(anchor(R)); for(const [C] of V.cul) if(C.n.includes(n)) return P(C.ll); return null; },
+ locate:n=>{ const V=VIEW, P=projDe(V.tflat,V.rot,V.Rz,V.cx,V.cy); for(const [R] of V.act) if(ENTS[R.e].n.includes(n)) return P(anchor(R)); for(const [C] of V.cul) if(C.n.includes(n)) return P(C.ll); return null; },
  advance:d=>{ if(mode==="film"){ advance(d); render(); dirty=false; } }, speed:()=>speed, view:()=>VIEW};
 })();
 }

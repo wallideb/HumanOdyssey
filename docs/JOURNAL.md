@@ -882,3 +882,14 @@ Audit par clics réels (`AUDIT_BASE=https://wallideb.github.io/HumanOdyssey/dev/
   industrielle reste celle de Wikipédia (règle des sources).
 - « Enchaîner » coché par défaut sur téléphone (décision de l'utilisateur) tant que le visiteur n'a rien choisi ; décoché, le
   choix est gardé (`monde.auto` = 0).
+- **Double carte au zoom (retour de l'utilisateur, Europe et Asie)** : entre les zooms 2,25 et 2,8, le passage du globe à la carte
+  plane (décision « globe 3D avec zoom qui aplatit en carte ») était un fondu enchaîné : globe et carte plane dessinés l'un sur
+  l'autre en transparence, décalés, d'où une deuxième carte « aplanie » et un effet de trouble. Remplacé par une vraie déformation :
+  une seule image, chaque point glisse de sa place sur le globe à sa place sur la carte (x = (1-t)·cosφ·sinλ + t·λ,
+  y = (1-t)·sinφ + t·φ, coupée là où le dessin se replierait). Fond : shader de `refonte/globe/terre.js` (inverse par dichotomie)
+  et rendu de secours sans WebGL (`morphInv`, écart à l'écran < 0,01 px vérifié) ; tracés, noms, nuages : projection d3
+  `projDe` de `monde/src.html`. Captures du passage relues (bureau, téléphone, sans WebGL).
+- **Guide de l'accueil (retour de l'utilisateur)** : les étapes 2 et 3 citaient « Commencer » et « Passer le film » même quand les
+  boutons disaient « Choisir une exploration » / « Revoir le film » (film déjà vu) ou « Reprendre à l'étape N » / « Depuis le
+  début » (film interrompu) ; pas un effet de cache. Un texte d'étape peut maintenant être une fonction du libellé affiché par sa
+  cible (`atlasGuide`, `ATLAS_GUIDES`) : les trois états vérifiés, bureau et téléphone, y compris en rouvrant le guide.

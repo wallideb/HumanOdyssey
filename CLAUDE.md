@@ -120,6 +120,8 @@ Crochet de test dans les cartes : `window.__atlas` (setMode, setYear, start, sto
   `site/assets/terre_detail/`).
 - **Sans fondu au noir** d'une page à globe à l'autre : `atlasPhotoPartir` / `atlasCliche` du kit et script `PHOTO` de
   `tools/build_site.py` (site seulement) ; chaque page à globe expose `window.atlasPhoto` et appelle `atlasPhotoFin`.
+- **Globe → carte** (zoom 2,25 → 2,8) : une seule image déformée, jamais deux en fondu ; même formule dans le shader de `terre.js`
+  (`morphInv` pour le secours 2D) et dans `projDe` de `monde/src.html` : les deux doivent rester identiques.
 - **Films, caméra** : glisser, pincer ou zoomer ne met pas en pause ; la caméra reste où l'utilisateur l'a laissée (`det` de
   `monde/src.html`) jusqu'à la scène suivante ou « Revenir au film ». La zone dégagée (nuages) suit le cadre du film, pas le zoom de
   l'utilisateur. Sur grand écran, images et cartons sont posés près du lieu montré (`placerPres`).

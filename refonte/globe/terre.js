@@ -10,6 +10,18 @@
   var RAD = Math.PI / 180, PI = Math.PI, HALF = Math.PI / 2, TAU = Math.PI * 2;
   function clamp(x, a, b) { return x < a ? a : x > b ? b : x; }
   function smooth(a, b, x) { var t = clamp((x - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); }
+  /* passage du globe à la carte (0 < t < 1) : x = (1-t)·cosφ·sinλ + t·λ, y = (1-t)·sinφ + t·φ, repère tourné ; inverse par dichotomie
+     (y ne dépend que de φ, x croît avec |λ| jusqu'au repli) → direction [x, y, z], ou null hors de la Terre. Même calcul que le shader. */
+  function morphInv(x, y, t) {
+    var u = 1 - t, c0 = -t / u, lo = -HALF, hi = HALF, m, i;
+    if (Math.abs(y) > u + t * HALF) return null;
+    for (i = 0; i < 20; i++) { m = (lo + hi) / 2; if (u * Math.sin(m) + t * m < y) lo = m; else hi = m; }
+    var ph = (lo + hi) / 2, cf = Math.cos(ph), L = c0 <= -cf ? PI : Math.acos(c0 / cf), ax = Math.abs(x);
+    if (ax > u * cf * Math.sin(L) + t * L + 1e-4) return null;   // marge : φ approché, bord du repli très sensible
+    for (lo = 0, hi = L, i = 0; i < 20; i++) { m = (lo + hi) / 2; if (u * cf * Math.sin(m) + t * m < ax) lo = m; else hi = m; }
+    var la = (x < 0 ? -1 : 1) * (lo + hi) / 2;
+    return [cf * Math.sin(la), Math.sin(ph), cf * Math.cos(la)];
+  }
   function wrap180(d) { return ((d + 180) % 360 + 360) % 360 - 180; }
 
   /* ------------------------------------------------------------------ *
@@ -130,7 +142,7 @@
     " vec2 p=vec2(px.x-uC.x,uC.y-px.y)/uR;",
     " float aa=uPx.x/uR,apl=uRot.w;",
     " vec3 col=vec3(0.);",
-    " if(apl<1.){",                                             // ---- globe orthographique
+    " if(apl<=0.){",                                            // ---- globe orthographique
     "  float r=length(p);",
     "  vec2 pc=p/max(r,1.);",
     "  vec3 n=vec3(pc,sqrt(max(0.,1.-dot(pc,pc))));",
@@ -151,13 +163,29 @@
     "  }",
     "  col=mix(fond,t,disque);",
     " }",
-    " if(apl>0.){",                                             // ---- carte plane (équirectangulaire tournée)
+    " else if(apl<1.){",                                        // ---- passage : une seule image, chaque point glisse du globe à la carte
+    "  float u=1.-apl,c0=-apl/u,ym=u+apl*PI*.5,lo=-PI*.5,hi=PI*.5,ax=abs(p.y);",   // x=u·cosφ·sinλ+apl·λ, y=u·sinφ+apl·φ (même formule que la page)
+    "  for(int i=0;i<20;i++){float m=.5*(lo+hi);if(u*sin(m)+apl*m<p.y)lo=m;else hi=m;}",   // φ par dichotomie (y croît avec φ)
+    "  float ph=.5*(lo+hi),cf=cos(ph),L=c0<=-cf?PI:acos(c0/cf),xm=u*cf*sin(L)+apl*L;",   // au-delà de L le dessin se replierait
+    "  ax=abs(p.x);lo=0.;hi=L;",
+    "  for(int i=0;i<20;i++){float m=.5*(lo+hi);if(u*cf*sin(m)+apl*m<ax)lo=m;else hi=m;}",
+    "  float la=sign(p.x)*.5*(lo+hi);",
+    "  vec3 n=vec3(cf*sin(la),sin(ph),cf*cos(la));",
+    "  vec3 t=terre(uvDe(n));",
+    "  float dedans=clamp((xm-ax)/aa+.5,0.,1.)*clamp((ym-abs(p.y))/aa+.5,0.,1.);",
+    "  float jour=smoothstep(-.45,.95,dot(n,uLight));",
+    "  t*=mix(1.,mix(.46,1.10,jour)*mix(.66,1.,smoothstep(0.,.42,n.z)),uFx.x*u);",
+    "  t+=u*uFx.y*vec3(.20,.42,.78)*pow(1.-clamp(n.z,0.,1.),3.2)*(.25+.75*jour)*.62;",
+    "  vec3 fond=vec3(0.);",
+    "  if(dedans<1.){float h=max(max(ax-xm,abs(p.y)-ym),0.);fond=ciel(px)+u*uFx.y*(vec3(.30,.56,1.)*.50*exp(-h/.030)+vec3(.55,.78,1.)*.30*exp(-h/.0065));}",
+    "  col=mix(fond,t,dedans);",
+    " }",
+    " else{",                                                   // ---- carte plane (équirectangulaire tournée)
     "  float cf=cos(p.y);",
     "  vec3 n=vec3(cf*sin(p.x),sin(p.y),cf*cos(p.x));",
     "  vec3 t=terre(uvDe(n));",
     "  float dedans=clamp((PI-abs(p.x))/aa+.5,0.,1.)*clamp((PI*.5-abs(p.y))/aa+.5,0.,1.);",
-    "  vec3 base=apl<1.?col:ciel(px);",
-    "  col=mix(base,t,apl*dedans);",
+    "  col=mix(ciel(px),t,dedans);",
     " }",
     " col+=(hash1(gl_FragCoord.xy)-.5)/255.;",                  // tramage : pas de bandes dans les dégradés sombres
     " SORTIE=vec4(col,1.);",
@@ -574,6 +602,7 @@
             var Xs = ((i + .5) * s2 - cx) * inv, Xn, Yn, Zn, sh = 1;
             if (mode === 0) { var q = Xs * Xs + Ys * Ys; if (q > 1.1) continue; Xn = Xs; Yn = Ys; if (q > 1) { q = 1 / Math.sqrt(q); Xn *= q; Yn *= q; Zn = 0; } else Zn = Math.sqrt(1 - q);   // un peu au-delà du bord : le découpage circulaire reste net
               var jour = smooth(-.45, .95, Xn * L[0] + Yn * L[1] + Zn * L[2]); sh = 1 + sh0 * ((.46 + .64 * jour) * (.66 + .34 * smooth(0, .42, Zn)) - 1); }
+            else if (mode === 2) { var w = morphInv(Xs, Ys, view.flat); if (!w) continue; Xn = w[0]; Yn = w[1]; Zn = w[2]; }
             else { if (Ys > HALF || Ys < -HALF || Xs > PI || Xs < -PI) continue; var cphi = Math.cos(Ys); Xn = cphi * Math.sin(Xs); Yn = Math.sin(Ys); Zn = cphi * Math.cos(Xs); }
             var la = Math.asin(clamp(Zn * sp + Yn * cp, -1, 1)), lo = l0 + Math.atan2(Xn, Zn * cp - Yn * sp);
             var u = ((lo / PI + 1) * .5 * TW) | 0; u = ((u % TW) + TW) % TW; var v = ((.5 - la / PI) * TH) | 0; if (v < 0) v = 0; else if (v >= TH) v = TH - 1;
@@ -589,7 +618,7 @@
         var k = cv.width / view.W, R = view.R, cx = view.cx, cy = view.cy, g;
         ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = 1; ctx.drawImage(fondCiel(), 0, 0);
         if (!tex) return;
-        if (view.flat < 1) {
+        if (view.flat <= 0) {
           ctx.setTransform(k, 0, 0, k, 0, 0);
           if (o.atmosphere) { g = ctx.createRadialGradient(cx, cy, R * .99, cx, cy, R * 1.075); g.addColorStop(0, "rgba(96,160,255," + .42 * o.atmosphere + ")"); g.addColorStop(.35, "rgba(96,160,255," + .13 * o.atmosphere + ")"); g.addColorStop(1, "rgba(96,160,255,0)"); ctx.fillStyle = g; ctx.beginPath(); ctx.arc(cx, cy, R * 1.075, 0, TAU); ctx.fill(); }
           ctx.save(); ctx.beginPath(); ctx.arc(cx, cy, R, 0, TAU); ctx.clip(); ctx.setTransform(1, 0, 0, 1, 0, 0); passe(0);
@@ -597,7 +626,8 @@
           if (o.atmosphere) { g = ctx.createRadialGradient(cx, cy, R * .8, cx, cy, R); g.addColorStop(0, "rgba(90,150,235,0)"); g.addColorStop(1, "rgba(90,150,235," + .26 * o.atmosphere + ")"); ctx.fillStyle = g; ctx.fillRect(cx - R, cy - R, 2 * R, 2 * R); }
           ctx.restore();
         }
-        if (view.flat > 0) { ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = view.flat; passe(1); ctx.globalAlpha = 1; }
+        else if (view.flat < 1) { ctx.setTransform(1, 0, 0, 1, 0, 0); passe(2); }   // passage : une seule image déformée, comme le shader
+        else { ctx.setTransform(1, 0, 0, 1, 0, 0); passe(1); }
       }
       return { resize: resizeR, setImage: setImage, draw: draw, canvas: cv };
     }

@@ -277,7 +277,7 @@
       // image inchangée (caméra, taille, réglages) : on ne relance pas le nuanceur plein écran (l'hôte redessine sa couche à chaque image,
       // la Terre seulement si elle bouge) ; textures, tuiles et taille redessinent d'elles-mêmes (dessiner)
       var k = [view.lon, view.lat, view.R, view.cx, view.cy, view.flat, canvas.width, canvas.height, o.shade, o.atmosphere, o.stars, o.nebula].join();
-      if (k === render._k && !texB) return view;
+      if (k === render._k && !texB) return view;   // render._k = null force le dessin : une photo (atlasPhoto) d'un canevas WebGL ne se lit que juste après son dessin, sinon elle est noire
       render._k = k; dessiner();
       return view;
     }

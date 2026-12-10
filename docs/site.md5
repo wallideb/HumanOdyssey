@@ -28,7 +28,7 @@ a026792141f59e565ff6d4200a42783e  ./assets/polices/jetbrains-mono-vietnamese-500
 e99980f23c2352b4b0163dfde5e0ae04  ./assets/polices/polices.css
 de140f3124a8f2bba06adeaee59d4ab9  ./assets/polices/young-serif-latin-400-normal.woff2
 e5cce58aeb58044daf99c5d95d262d71  ./assets/polices/young-serif-latin-ext-400-normal.woff2
-41b9e13ec63207d107de8911c3363eb8  ./assets/terre.js
+2f739ed2ba8241ff0c29618861f70d8a  ./assets/terre.js
 e64ec8844c1c7ae30150aaf2b55e0736  ./assets/terre_2048.jpg
 ab5eba9f3886c3280686f79a96b3030e  ./assets/terre_4096.jpg
 a8d2cf5f860f380d64230b27bdd53a90  ./assets/terre_8192.jpg
@@ -327,8 +327,8 @@ f01c80f0b5b84760c4a48f34d8af0e95  ./cartes/afrique.html
 d2199e9c813638baac020e71e3f378a1  ./cartes/europe.html
 4f8d3e5b507e0887e89309e0c2175b8f  ./cartes/oceanie.html
 58d5c7c535414f044164c75e1347b606  ./credits.html
-1e243bf45decf40bca4860d0a8a6ff65  ./films/antiquite.html
-f38cb4adf106fa64e460a7af11a9162a  ./index.html
+7ab333c1228c7a00662e02f95967c1e2  ./films/antiquite.html
+f2c18dfe490a0fb1cb79280a7d642b60  ./index.html
 941aa004e3d14a20e5e19d7df3702efd  ./mentions-legales.html
 7f0e43aa1828f9c8aa5a7b42e78584d9  ./monde/couches/afrique.js
 df1190e4a993b3d42a08049d444b6776  ./monde/couches/amnord.js
@@ -351,4 +351,4 @@ cd48258b0679c48472d4768910c71536  ./monde/couches/fiches_oceanie.js
 944c5ed005b2a78a76b7646a2f3f62a4  ./monde/couches/langues.js
 09a62cd80f138bcaaed87233a6825ae3  ./monde/couches/oceanie.js
 510be9cd14235e292d44f145e54f8b53  ./monde/couches/visites.js
-b517e9b5d544800c309f1adfc612c6b9  ./monde/index.html
+4873d50e86d5fac008bb4c321fbf7fb4  ./monde/index.html

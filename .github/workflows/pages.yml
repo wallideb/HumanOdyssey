@@ -13,9 +13,11 @@ on:
 permissions:
   contents: write
 
-# Une seule publication à la fois : main et dev écrivent sur la même branche gh-pages.
+# Une file par branche : une publication de dev n'annule plus celle de main (et l'inverse). Les deux écrivent sur gh-pages
+# à des endroits distincts (racine / dev/) : une poussée refusée parce que l'autre branche vient de publier est refaite
+# sur une copie fraîche (étape « Publication »).
 concurrency:
-  group: gh-pages
+  group: pages-${{ github.ref_name }}
   cancel-in-progress: false
 
 jobs:
@@ -70,19 +72,8 @@ jobs:
         run: |
           git config --global user.name "github-actions[bot]"
           git config --global user.email "41898299+github-actions[bot]@users.noreply.github.com"
-          if git ls-remote --exit-code --heads origin gh-pages >/dev/null; then
-            git clone --depth 1 --branch gh-pages "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" pub
-          else
-            mkdir pub && git -C pub init -b gh-pages && git -C pub remote add origin "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git"
-          fi
-          if [ "$BRANCHE" = main ]; then
-            # racine = site de main ; on garde .git et le dossier dev/
-            find pub -mindepth 1 -maxdepth 1 ! -name .git ! -name dev -exec rm -rf {} +
-            cp -a site/. pub/
-          else
-            rm -rf pub/dev && cp -a site pub/dev
-            if [ ! -f pub/index.html ]; then
-              cat > pub/index.html <<'HTML'
+          URL="https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git"
+          cat > attente.html <<'HTML'
           <!doctype html>
           <html lang="fr">
           <head>
@@ -99,11 +90,26 @@ jobs:
           </body>
           </html>
           HTML
+          for essai in 1 2 3; do
+            rm -rf pub
+            if git ls-remote --exit-code --heads "$URL" gh-pages >/dev/null; then
+              git clone --depth 1 --branch gh-pages "$URL" pub
+            else
+              mkdir pub && git -C pub init -b gh-pages && git -C pub remote add origin "$URL"
             fi
-          fi
-          touch pub/.nojekyll
-          cd pub
-          git add -A
-          if git diff --cached --quiet; then echo "Rien de nouveau à publier."; exit 0; fi
-          git commit -q -m "Publication $BRANCHE ${GITHUB_SHA::7}"
-          git push origin gh-pages
+            if [ "$BRANCHE" = main ]; then
+              # racine = site de main ; on garde .git et le dossier dev/
+              find pub -mindepth 1 -maxdepth 1 ! -name .git ! -name dev -exec rm -rf {} +
+              cp -a site/. pub/
+            else
+              rm -rf pub/dev && cp -a site pub/dev
+              [ -f pub/index.html ] || cp attente.html pub/index.html
+            fi
+            touch pub/.nojekyll
+            git -C pub add -A
+            if git -C pub diff --cached --quiet; then echo "Rien de nouveau à publier."; exit 0; fi
+            git -C pub commit -q -m "Publication $BRANCHE ${GITHUB_SHA::7}"
+            if git -C pub push origin gh-pages; then exit 0; fi
+            echo "gh-pages a changé pendant la publication (autre branche) : nouvel essai"; sleep $((essai * 10))
+          done
+          exit 1

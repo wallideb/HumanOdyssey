@@ -829,7 +829,7 @@ let vol=null; // vol de la caméra vers le continent choisi
 function voler(){ if(playing) pause(); closeFiche(); vol={t0:performance.now(),dur:RM?10:2600,from:phCam()||(mode==="ask"?askPose():titlePose()),to:"ask"}; setMode("vol"); }
 /* arrivée d'une autre page à globe (photo du kit, atlasPhotoPartir) : la caméra part de la vue quittée ; une seule fois */
 function phCam(){ const P=window.ATLAS_PHOTO, c=P&&P.cam; if(!c||!c.ll) return null; P.cam=null; return {ll:c.ll,z:clamp(c.R/R0,.3,12),cx:c.cx,cy:c.cy}; }
-window.atlasPhoto=()=>{ try{ render(); return {src:atlasCliche([...$("#terre").parentNode.querySelectorAll("canvas")]),cam:{ll:VIEW.ll,R:VIEW.Rz,cx:VIEW.cx,cy:VIEW.cy}}; }catch(e){ return null; } };
+window.atlasPhoto=()=>{ try{ terre.render._k=null; render(); return {src:atlasCliche([...$("#terre").parentNode.querySelectorAll("canvas")]),cam:{ll:VIEW.ll,R:VIEW.Rz,cx:VIEW.cx,cy:VIEW.cy}}; }catch(e){ return null; } };
 function setG(t){ g=clamp(t,0,TOTAL-.01); off={dl:0,dp:0,dz:1}; det=null; $("#retour").hidden=true; dirty=true; }
 /* saut : tout l'affichage est recalculé à partir du seul instant g (année, caméra, carton, bandeau, sous-titre, étincelles) */
 function doSeek(t){ TOURP=null; intro=null; if(mode!=="film"){ started=true; setMode("film"); } closeFiche(); setG(t); }
@@ -1112,7 +1112,7 @@ const datesEv=E=>E.fin>E.y?fmtYear(E.y,1)+" – "+fmtYear(E.fin,1):fmtYear(E.y,1
    dans la zone dégagée (la Russie vue de l'Alaska) ; les nuages font le voile */
 function dBoite(R,c){ if(!R.f) return d3.geoDistance(anchor(R),c); const b=R.f.bb||(R.f.bb=d3.geoBounds(R.f)), [w,s]=b[0], [e,n]=b[1], lat=clamp(c[1],s,n), x=((c[0]-w)%360+360)%360, L=((e-w)%360+360)%360;
  const lon=x<=L?c[0]:(x-L<360-x?e:w); return d3.geoDistance([lon,lat],c); }
-function drawEv(y,vis,free,boxes){ XV=[];
+function drawEv(y,vis,free,boxes){ const avant=new Set(XV.map(v=>v.E)), now=performance.now(); XV=[];
  if(TOUR&&TOUR.v&&!LIB.fly){ const s=TOUR.v.steps[TOUR.i], q=vis([s[1],s[2]]); if(q){ const t=s[3].split(",")[0];   // étape de la visite : point doré cerclé et nom du lieu (fixe : pas de redessin continu à l'arrêt)
    ctx.strokeStyle="rgba(255,211,107,.8)"; ctx.lineWidth=2; ctx.beginPath(); ctx.arc(q[0],q[1],9,0,6.283); ctx.stroke();
    ctx.fillStyle="#ffd36b"; ctx.strokeStyle="rgba(5,7,13,.9)"; ctx.beginPath(); ctx.arc(q[0],q[1],5,0,6.283); ctx.fill(); ctx.stroke();
@@ -1124,6 +1124,7 @@ function drawEv(y,vis,free,boxes){ XV=[];
   const g=ctxF;   // points sous les noms d'États (sinon « P●gne-Lituanie ») et sous les nuages ; leurs noms restent au-dessus
   if(LIB.ev===E){ g.globalAlpha=1; g.strokeStyle="rgba(255,211,107,.9)"; g.lineWidth=2; g.beginPath(); g.arc(q[0],q[1],11,0,6.283); g.stroke(); } const dd=d3.geoDistance(E.ll,c0); if(dd>F*1.3) continue; const a=(y<=E.fin+1?1:1-(y-E.fin-1)/5)*(1-smooth(F,F*1.3,dd));
   ctx.globalAlpha=g.globalAlpha=a; g.fillStyle=E.maj?"#ffd36b":"#f6e7c0"; ctx.strokeStyle=g.strokeStyle="rgba(5,7,13,.9)"; g.lineWidth=2; g.beginPath(); g.arc(q[0],q[1],E.maj?5:3.6,0,6.283); g.fill(); g.stroke(); XV.push({q,E});
+  if(!avant.has(E)) E._w=now; const age=(now-E._w)/1000; if(!RM&&age<3.2){ dirty=true; g.lineWidth=2.6; for(let k=0;k<3;k++){ const t=age-k*.45; if(t<0||t>2.2) continue; g.strokeStyle=`rgba(255,211,107,${(1-t/2.2)*.9})`; g.beginPath(); g.arc(q[0],q[1],6+t*26,0,6.283); g.stroke(); } }   // vague à l'apparition, comme les foyers d'écriture du film
   if(a>.6&&(E.maj||VIEW.z>=2)){ const t=E.v[0][1]; ctx.font=`600 13px "Instrument Sans",system-ui,sans-serif`; const tw=ctx.measureText(t).width;
    if(free(q[0]+8,q[1]-9,tw+4,18)){ boxes.push([q[0]+8,q[1]-9,tw+4,18]); ctx.lineWidth=3.5; ctx.strokeText(t,q[0]+9,q[1]); ctx.fillStyle="#fff3cf"; ctx.fillText(t,q[0]+9,q[1]); } } }
  ctx.globalAlpha=ctxF.globalAlpha=1; ctx.textAlign="center"; }

@@ -911,3 +911,12 @@ Audit par clics réels (`AUDIT_BASE=https://wallideb.github.io/HumanOdyssey/dev/
   lecture immobile : 14 → 0 redessins du globe en 4 s.
 - **Mentions légales** : section « Responsabilité » (contenus fondés sur des informations en libre accès, non-responsabilité pour
   les affirmations établies sans vérification, rappel du drapeau de signalement).
+- **Publication (10 décembre 2026)** : une file par branche (`pages-<branche>` dans `.github/workflows/pages.yml`) ; deux poussées
+  simultanées sur dev et main ne s'annulent plus. Les deux écrivent sur gh-pages à des endroits distincts : une poussée refusée est
+  refaite sur une copie fraîche (3 essais).
+- **Exploration libre : vague autour d'un événement qui apparaît** (demande de l'utilisateur, sans son) : trois cercles dorés qui
+  s'élargissent et s'effacent (≈ 3 s), comme les foyers d'écriture du film antique ; rien si le système demande moins d'animations.
+- **Écran noir entre deux pages à globe** (fin du film antique → continent ; retour de l'utilisateur) : avec WebGL, la photo
+  transmise à la page suivante était noire, parce que le globe n'était pas redessiné avant la photo (caméra immobile) et qu'un
+  canevas WebGL ne se lit que juste après son dessin. `atlasPhoto` (moteur des films, accueil) force le dessin (`terre.render._k=null`).
+  Vérifié avec WebGL forcé (`?gl=force`) : centre de la photo noir avant, couleur de la Terre après.

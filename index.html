@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-2ZgUPpafE8Emx5guesoco9N/XexosxLL2dwUCdRLn4I=' 'sha256-B0iH+4TACk7c35g78ZgmYGRoHUQG7EouOCV7lXkfCoc=' 'sha256-PZo3sbtDEfS7oYuqQGAJ6KiY/mRm89JQtRF0kCJtNHk=' 'sha256-TmFOeBRGAWZ7TcZIGqOARaNgDdkE3Yz02suFPggDlQ8=' 'sha256-cci5KBOCBKh6Lp2HLwy2/jB2sciQrS8Q3ORxpSXQY/Y='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://*.wikimedia.org; media-src 'self' blob:; font-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-2ZgUPpafE8Emx5guesoco9N/XexosxLL2dwUCdRLn4I=' 'sha256-B0iH+4TACk7c35g78ZgmYGRoHUQG7EouOCV7lXkfCoc=' 'sha256-TmFOeBRGAWZ7TcZIGqOARaNgDdkE3Yz02suFPggDlQ8=' 'sha256-WN44a82pAOBZeM8gNixEjCedVJXAc5CS6SXQG/oCSX0=' 'sha256-cci5KBOCBKh6Lp2HLwy2/jB2sciQrS8Q3ORxpSXQY/Y='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://*.wikimedia.org; media-src 'self' blob:; font-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <script>window.ATLAS_SAME_TAB=true;try{var P=JSON.parse(sessionStorage.getItem("atlas-photo")||"null");sessionStorage.removeItem("atlas-photo");if(P&&Date.now()-P.t<15000&&P.to===location.pathname){window.ATLAS_PHOTO=P;var d=document.documentElement;d.classList.add("ak-noveil","ak-photo");d.style.setProperty("--ak-photo","url("+JSON.stringify(P.src)+")");setTimeout(atlasPhotoFin,4000)}}catch(e){}function atlasPhotoFin(){var d=document.documentElement;if(!d.classList.contains("ak-photo")||d.classList.contains("ak-photo-fin"))return;d.classList.add("ak-photo-fin");setTimeout(function(){d.classList.remove("ak-photo","ak-photo-fin");d.style.removeProperty("--ak-photo")},600)}</script>
 <title>Human Odyssey — Atlas des histoires humaines</title>
@@ -753,7 +753,7 @@ function atlasInsecables(selecteurs){
  if(document.readyState==="loading") document.addEventListener("DOMContentLoaded",monte); else monte();
  return obs; }
 </script>
-<script src="assets/terre.js?v=41b9e13e"></script>
+<script src="assets/terre.js?v=2f739ed2"></script>
 <script>createTerre.fournir(2048,"assets/terre_2048.jpg?v=e64ec884")</script>
 <script>
 (()=>{
@@ -1333,7 +1333,7 @@ function tracer(){
  if(h!==tracer.h) gR.innerHTML=tracer.h=h; if(hm!==tracer.hm) gM.innerHTML=tracer.hm=hm; if(ht!==tracer.ht) gT.innerHTML=tracer.ht=ht; if(hh!==tracer.hh) gH.innerHTML=tracer.hh=hh;   // n'écrire que ce qui a changé
 }
 /* photo du globe pour la page suivante (kit : atlasPhotoPartir) : pas de fondu au noir vers le globe de la vue monde */
-window.atlasPhoto=()=>{ try{ if(!terre) return null; rendre(); return {src:atlasCliche($("#terre").parentNode.querySelectorAll("canvas")),cam:{ll:[cam.lon,cam.lat],R:lay.R*cam.z,cx:lay.cx,cy:lay.cy}}; }catch(e){ return null; } };
+window.atlasPhoto=()=>{ try{ if(!terre) return null; terre.render._k=null; rendre(); return {src:atlasCliche($("#terre").parentNode.querySelectorAll("canvas")),cam:{ll:[cam.lon,cam.lat],R:lay.R*cam.z,cx:lay.cx,cy:lay.cy}}; }catch(e){ return null; } };
 function rendre(){ const R=lay.R*cam.z;
  if(terre) terre.render({lon:cam.lon,lat:cam.lat,z:cam.z,cx:lay.cx,cy:lay.cy,R});
  proj.rotate([-cam.lon,-cam.lat]).scale(R).translate([lay.cx,lay.cy]); tracer(); }

@@ -15,7 +15,8 @@ Site statique, en français, publié sur GitHub Pages :
   données après l'an 1000 réunies sur le globe et le temps dans `monde/donnees/monde/` (événements, liens entre continents, visites) ;
   **exploration libre** 1000 → 2026 dans la même page (`#continent=<carte>&libre[&annee=AAAA]`, bouton de l'écran de fin) : tous les
   instantanés des six cartes en lon/lat, chaque point du globe à une seule carte (`monde/outils/coeurs.mjs` → `exploration.json`),
-  chargés à l'entrée (`couches/explo_<carte>.js`, `couches/evenements.js`) ; **visites guidées** de `visites.json` sur le globe
+  chargés à la demande, de proche en proche autour de la zone dégagée (`suivreZone`/`chargerExplo` de `monde/src.html` :
+  `couches/explo_<carte>.js`, `couches/evenements.js` ; les nuages = données non affichées, rayon = réglage seul) ; **visites guidées** de `visites.json` sur le globe
   (`#continent=<carte>&visite=<id>[&etape=n]`, menu « Visites guidées » de l'accueil, liste injectée par `accueil/build.py`).
 Chaque page est un fichier HTML autonome (données et code intégrés). Dans `site/`, polices et bibliothèques sont copiées dans
 `assets/` par `tools/build_site.py`, qui en sort aussi le code et la texture communs (kit, `terre.js`, `terre_2048.jpg`, avec `?v=`
@@ -125,6 +126,7 @@ Crochet de test dans les cartes : `window.__atlas` (setMode, setYear, start, sto
 - **Films, caméra** : glisser, pincer ou zoomer ne met pas en pause ; la caméra reste où l'utilisateur l'a laissée (`det` de
   `monde/src.html`) jusqu'à la scène suivante ou « Revenir au film ». La zone dégagée (nuages) suit le cadre du film, pas le zoom de
   l'utilisateur. Sur grand écran, images et cartons sont posés près du lieu montré (`placerPres`).
+  Calques, de bas en haut : `#terre`, `#cv` (tracés), `#nuages`, `#noms` (`ctxN` : noms et repères).
   Résumés : un clic sur un État d'un autre continent ouvre sa fiche, d'où « Passer au résumé de … » reprend ce résumé à l'année
   montrée (`#continent=<k>&annee=<a>&lecture`).
   « Enchaîner » (`AUTO`, `setAuto`, case `#xAuto` des Réglages) : cartons de l'exploration libre et étapes des visites sans pause ;

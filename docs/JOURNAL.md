@@ -893,3 +893,21 @@ Audit par clics réels (`AUDIT_BASE=https://wallideb.github.io/HumanOdyssey/dev/
   boutons disaient « Choisir une exploration » / « Revoir le film » (film déjà vu) ou « Reprendre à l'étape N » / « Depuis le
   début » (film interrompu) ; pas un effet de cache. Un texte d'étape peut maintenant être une fonction du libellé affiché par sa
   cible (`atlasGuide`, `ATLAS_GUIDES`) : les trois états vérifiés, bureau et téléphone, y compris en rouvrant le guide.
+- **Exploration libre : nuages = données non affichées (retour de l'utilisateur, 10 décembre 2026)** : sur certains continents
+  (Afrique) aucun nuage, tous les événements du monde affichés, site lent, rayon des nuages sans effet. La portée en exploration
+  libre est maintenant le réglage seul (le zoom l'emportait) ; au-delà de la zone dégagée (fondu sur 30 %), ni tracé, ni nom, ni clic,
+  ni événement, ni repère de frise (`enZone`). Les couches de continent se chargent de proche en proche : centre de la vue et deux
+  couronnes (F/2, F, 16 directions) → `coeur()` → `chargerExplo` (au départ : événements et continent choisi ; la recherche charge
+  tout). Résumés : mêmes règles, un État voisin n'est cliquable que dans la zone dégagée (`tools/test_site.js` clique Rouran).
+- **« Suivre ce pays » (Islande)** : la lecture n'était pas figée, mais chaque étape tient 6 à 24 s sans rien qui bouge ; barre de
+  temps de lecture de l'étape (`#visBar`) dans le panneau de visite.
+- **Optimisation WebGL et affichage** (sources : emscripten, « Optimizing WebGL », emscripten.org/docs/optimizing/Optimizing-WebGL.html ;
+  MDN, « WebGL best practices ») : globe non redessiné quand la caméra ne bouge pas ; contexte `alpha:true` ; texture de détail
+  allouée une fois (plus de réallocation à chaque déplacement, `texSubImage2D`), mipmaps regroupés, arrivée d'une tuile = une image
+  au prochain `requestAnimationFrame` ; nuages sur un calque à part (`#nuages`) redessiné seulement quand la vue change.
+  Calques de `monde/src.html`, de bas en haut : `#terre`, `#cv` (tracés, points d'événements), `#nuages`, `#noms` (noms, lieux,
+  noms d'événements) : un nom n'est plus coupé par un nuage ; un nom d'État évite les points d'événements (décalé d'une ligne).
+  Mesures sans GPU (Chromium sans tête) : glisser 3,7 s → 2,0 s de JS (rendu de secours), 2,6 s → 1,0 s (WebGL logiciel) ;
+  lecture immobile : 14 → 0 redessins du globe en 4 s.
+- **Mentions légales** : section « Responsabilité » (contenus fondés sur des informations en libre accès, non-responsabilité pour
+  les affirmations établies sans vérification, rappel du drapeau de signalement).

@@ -233,7 +233,7 @@
     var baseImg = null;                                     // image de base (pour le repli 2D et après une restauration de contexte)
     var c2d = null;                                         // rendu de repli
     var ro = null, chargeId = 0;
-    var det = null, dcache = new Map(), DT = 1024, DPAS = 15;   // détail : texture de la fenêtre, images des tuiles (les plus récentes)
+    var det = null, dcache = new Map(), DT = 1024, DPAS = 15, vide = null;   // détail : texture de la fenêtre, images des tuiles (les plus récentes)
 
     /* ---------- dimensions ---------- */
     function resize() {
@@ -274,7 +274,11 @@
       if (mort) return view;
       if ((root.devicePixelRatio || 1) !== render._dpr) { render._dpr = root.devicePixelRatio || 1; resize(); }
       poser(cam); lastCam = true;
-      dessiner();
+      // image inchangée (caméra, taille, réglages) : on ne relance pas le nuanceur plein écran (l'hôte redessine sa couche à chaque image,
+      // la Terre seulement si elle bouge) ; textures, tuiles et taille redessinent d'elles-mêmes (dessiner)
+      var k = [view.lon, view.lat, view.R, view.cx, view.cy, view.flat, canvas.width, canvas.height, o.shade, o.atmosphere, o.stars, o.nebula].join();
+      if (k === render._k && !texB) return view;
+      render._k = k; dessiner();
       return view;
     }
 
@@ -296,7 +300,7 @@
       return s;
     }
     function initGL() {
-      var attrs = { alpha: false, antialias: false, depth: false, stencil: false, premultipliedAlpha: false, preserveDrawingBuffer: false, powerPreference: "high-performance" };
+      var attrs = { alpha: true, antialias: false, depth: false, stencil: false, premultipliedAlpha: false, preserveDrawingBuffer: false, powerPreference: "high-performance" };
       var g = null; glv = 0;
       try { g = canvas.getContext("webgl2", attrs); if (g) glv = 2; } catch (e) { g = null; }
       if (!g) { try { g = canvas.getContext("webgl", attrs) || canvas.getContext("experimental-webgl", attrs); if (g) glv = 1; } catch (e) { g = null; } }
@@ -419,18 +423,22 @@
         gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
         gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR);
         if (extAniso && stats.anisotropy > 1) gl.texParameterf(gl.TEXTURE_2D, extAniso.TEXTURE_MAX_ANISOTROPY_EXT, stats.anisotropy);
+        gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, n * DT, n * DT, 0, gl.RGBA, gl.UNSIGNED_BYTE, null);   // allouée une fois (alpha 0)
       }
       var c = invert(view.W / 2, view.H / 2) || [view.lon, view.lat], n = det.n, h = n / 2, marge = n > 2 ? h - 0.5 : 0.75;
       var ci = (c[0] + 180) / DPAS, cj = (90 - c[1]) / DPAS, j0 = clamp(Math.round(cj - h), 0, 12 - n);
       var di = ((ci - det.i0 - h) % 24 + 36) % 24 - 12;   // écart au centre de la fenêtre, en tuiles (le tour du monde compris)
       if (det.i0 < 0 || Math.abs(di) > marge || (Math.abs(cj - det.j0 - h) > marge && j0 !== det.j0)) {   // fenêtre déplacée
         det.i0 = ((Math.round(ci - h) % 24) + 24) % 24; det.j0 = j0; stats.detail = 0;
-        gl.activeTexture(gl.TEXTURE3); gl.bindTexture(gl.TEXTURE_2D, det.tex);
-        gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, n * DT, n * DT, 0, gl.RGBA, gl.UNSIGNED_BYTE, null);   // vide : alpha 0
-        for (var a = 0; a < n; a++) for (var b = 0; b < n; b++) tuile((det.i0 + a) % 24, det.j0 + b, true);
-        mipmaps();
+        // fenêtre déplacée : pas de réallocation (texImage2D au rendu : à éviter, emscripten « Optimizing WebGL ») ; les cases sans tuile en mémoire sont vidées
+        for (var a = 0; a < n; a++) for (var b = 0; b < n; b++) if (!tuile((det.i0 + a) % 24, det.j0 + b, true)) {
+          if (!vide) vide = new Uint8Array(DT * DT * 4);
+          gl.activeTexture(gl.TEXTURE3); gl.bindTexture(gl.TEXTURE_2D, det.tex); gl.texSubImage2D(gl.TEXTURE_2D, 0, a * DT, b * DT, DT, DT, gl.RGBA, gl.UNSIGNED_BYTE, vide);
+        }
+        det.mip = true;
       }
       gl.activeTexture(gl.TEXTURE0);
+      if (det.mip && stats.detail > 0) { det.mip = false; mipmaps(); }
       return !!det && stats.detail > 0;
     }
     function tuile(i, j, lot) {   // pose la tuile si elle est en mémoire, sinon la demande
@@ -442,7 +450,7 @@
           if (!img) return dcache.delete(k);
           dcache.set(k, img);
           for (var it = dcache.keys(), x; dcache.size > 40 && !(x = it.next()).done;) { var v = dcache.get(x.value); if (v) { if (v.close) v.close(); dcache.delete(x.value); } }
-          if (det && gl && !perdu && tuile(i, j, false) && lastCam) dessiner();
+          if (det && gl && !perdu && tuile(i, j, false) && lastCam && !raf) raf = root.requestAnimationFrame(tic);   // plusieurs tuiles d'un coup : une seule image
         });
         return false;
       }
@@ -455,7 +463,7 @@
         gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, false); gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, false);
         gl.pixelStorei(gl.UNPACK_COLORSPACE_CONVERSION_WEBGL, gl.NONE);
         gl.texSubImage2D(gl.TEXTURE_2D, 0, a * DT, b * DT, gl.RGBA, gl.UNSIGNED_BYTE, im);
-        if (!lot) mipmaps();
+        det.mip = true;   // mipmaps refaites une fois, à l'image suivante, même si plusieurs tuiles arrivent
         gl.activeTexture(gl.TEXTURE0);
         stats.detail++; return true;
       } catch (e) { o.detail = null; gl.activeTexture(gl.TEXTURE0); return false; }   // image d'une autre origine (page en file://)

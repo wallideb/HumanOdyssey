@@ -52,7 +52,7 @@ const srv=http.createServer((q,s)=>{let p=path.join(R,decodeURIComponent(q.url.s
   await p.evaluate(()=>__film.play());await p.waitForTimeout(800);await p.mouse.move(640,400);
   for(let i=0;i<6;i++){await p.mouse.wheel(0,400);await p.waitForTimeout(150)}
   await p.mouse.down();await p.mouse.move(260,400,{steps:12});await p.mouse.up();await p.waitForTimeout(800);
-  const q=await p.evaluate(()=>__film.locate('Jin')),y=await p.evaluate(()=>Math.round(__film.state().year));
+  const q=await p.evaluate(()=>__film.locate('Rouran')),y=await p.evaluate(()=>Math.round(__film.state().year));
   if(q)await p.mouse.click(q[0],q[1]);await p.waitForTimeout(700);const bt=await p.$('[data-passer="asie"]');
   say(!!bt,'clic sur l\'Asie pendant le résumé Europe : bouton '+(bt?await bt.textContent():'absent'));
   if(bt){await Promise.all([p.waitForNavigation({timeout:15000}).catch(()=>0),bt.click()]);await p.waitForTimeout(3000);

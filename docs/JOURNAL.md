@@ -864,3 +864,9 @@ Audit par clics réels (`AUDIT_BASE=https://wallideb.github.io/HumanOdyssey/dev/
   « Explorer de l'an 1000 à nos jours » partout, question d'entrée raccourcie, contexte de signalement lisible, fin du film antique.
 - Affichage : barre d'outils de l'exploration libre resserrée sur téléphone étroit (l'icône drapeau sortait de l'écran).
 - Guide de première visite sous-titré (accueil 5 étapes, globe 5, film 4), prêt pour des voix (`voix` par étape).
+  Il se retire au premier clic ailleurs (l'audit le montrait par-dessus « Aide », « À propos » et le préambule).
+- Affichage (relecture des planches) : messages du kit (`akToast`) limités à la moitié de l'écran par `left:50%` (7 lignes sur
+  téléphone) : `width:max-content` ; fondu du haut de « Choisir une exploration » qui estompait le titre et masquait le sur-titre
+  sur téléphone.
+- Contrôles : site TOUT PASSE ; film 70/0 ; accueil 78 ; six cartes 12 [OK] ; signalement 28 drapeaux ; images 422 cartons ;
+  audit par clics 18 FIN, puis accueil, film et globe relancés après les derniers correctifs ; planches relues.

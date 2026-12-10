@@ -243,7 +243,8 @@ const atlasGuide=(()=>{ let G=null,L=null,i=0,cle="",t0=0,dur=0,pris=0,arret=fal
   document.body.appendChild(G);
   G.addEventListener("click",e=>{ const b=e.target.closest("[data-g]"); if(!b) return; const g=b.dataset.g; if(g==="passer") fin(); else if(g==="prec") va(i-1); else if(g==="suiv") va(i+1); else pauseG(!arret); });
   G.addEventListener("keydown",e=>{ e.stopPropagation(); if(e.key==="Escape") fin(); else if(e.key==="ArrowRight") va(i+1); else if(e.key==="ArrowLeft") va(i-1); });
-  addEventListener("resize",()=>{ if(L) vise(); }); }
+  addEventListener("resize",()=>{ if(L) vise(); });
+  document.addEventListener("pointerdown",e=>{ if(L&&!G.contains(e.target)) fin(); },true); }   /* le visiteur agit ailleurs (panneau, lecture) : le guide se retire */
  function vise(){ const sp=$g(".ak-guide__spot"), c=L[i].cible&&document.querySelector(L[i].cible), r=c&&c.getClientRects().length?c.getBoundingClientRect():null;
   sp.classList.toggle("is-plein",!r||!r.width); if(r&&r.width){ const m=6, x=Math.max(2,r.left-m), y=Math.max(2,r.top-m); Object.assign(sp.style,{left:x+"px",top:y+"px",width:Math.min(innerWidth-2,r.right+m)-x+"px",height:Math.min(innerHeight-2,r.bottom+m)-y+"px"}); /* anneau gardé dans l'écran */ } }
  function pauseG(on){ arret=on; const b=$g('[data-g="pause"]'); b.innerHTML=ic(on?"lecture":"pause"); b.setAttribute("aria-label",on?"Reprendre":"Pause");

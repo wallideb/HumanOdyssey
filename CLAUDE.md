@@ -131,7 +131,7 @@ Crochet de test dans les cartes : `window.__atlas` (setMode, setYear, start, sto
 - **Guide de première visite** (accueil, globe, film antique) : `ATLAS_GUIDES` et `atlasGuide` du kit (`refonte/ui/atlas-menu.js`,
   styles `.ak-guide` dans `atlas-kit.css`) ; sous-titres par étape (`{id, cible, texte}`, champ `voix` prévu pour un mp3 : la
   lecture avance à la fin du son) ; lancé une fois par page (`guide.<page>` dans `atlasProgress`), « Revoir le guide » au pied du
-  menu ; quitté dès que le visiteur lance la lecture. Échap = passer, ← → = étapes.
+  menu ; quitté dès que le visiteur lance la lecture ou clique ailleurs. Échap = passer, ← → = étapes.
 - **Sécurité** : `tools/build_site.py` pose une CSP par empreintes des scripts intégrés et vérifie leur syntaxe (`node --check`) ;
   jamais de commentaire `//` ajouté au milieu d'une ligne de code minifiée (il masque la suite de la ligne).
 - Signalement d'une erreur : drapeau (`data-sig`) dans chaque carton et chaque fiche des cartes, dans le carton d'étape de l'accueil

@@ -157,7 +157,7 @@ a[data-atlas="credits"],a[data-atlas="mentions"]{white-space:nowrap}
 .ac-rad__it small{display:block;margin-top:4px;font:500 11px var(--ak-f-mono);color:var(--ak-gold);letter-spacing:.04em}
 .ac-rad__it:hover,.ac-rad__it:focus-visible{border-color:var(--ak-gold)}
 .ac-rad.is-on .ac-rad__it{opacity:1;transform:translate(-50%,-50%) translate(var(--dx),var(--dy))}
-.ac.vis-rad .ac-ex,.ac.vis-rad #explorer{opacity:0;pointer-events:none;transition:opacity .25s}
+.ac.vis-rad #explorer{opacity:0;pointer-events:none;transition:opacity .25s}
 @media (prefers-reduced-motion:reduce){.ac-rad__it{transition:opacity .2s;transition-delay:0s}}
 .ac-cartes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
 .ac-carte{position:relative;display:flex;flex-direction:column;min-width:0;border:1px solid var(--ak-line);border-radius:14px;background:rgba(11,18,32,.72);overflow:hidden;color:inherit;text-decoration:none;transition:border-color .2s,transform .28s var(--ak-ease),background-color .2s}
@@ -682,7 +682,7 @@ function memoriser(){ if(cur>0&&cur<FIN) P.set("reprise.accueil","etape="+(cur+1
 function filmVu(){ try{ atlasEveil(false); }catch(e){} P.set("reprise.accueil",null); P.set("accueil.film",1); }
 
 /* ---------- états de la page ---------- */
-function changerMode(m){ if(mode===m) return false;
+function changerMode(m){ if(mode===m) return false; if(atlasGuide.actif()) atlasGuide.stop();   // guide quitté dès que le visiteur avance
  if(mode==="film"){ cur=-1; playing=false; libre=false; }
  mode=m; scene.dataset.mode=m; disposer(m); hoverK=null; apercu(null);
  if(m==="explorer"){ shown=routesJusqua(FIN,true); auto=true; voler([cam.lon,12],1300,1); }
@@ -915,6 +915,7 @@ document.addEventListener("click",e=>{ const a=e.target.closest("[data-apropos]"
 sonInit(); sonMaj(); majOuverture(); majEtat(); majHaut();
 fit(); if(window.ResizeObserver) new ResizeObserver(fit).observe(scene); else window.addEventListener("resize",fit);
 if(!appliquerAdresse()) adresse();
+atlasGuide.cle="accueil"; setTimeout(()=>{ if(mode==="ouverture") atlasGuide("accueil"); },1500);   // guide de premier passage (kit)
 setTimeout(vignettes,RM?0:2600);
 requestAnimationFrame(t=>{ prevT=t; tick(t); });
 

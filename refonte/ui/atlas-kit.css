@@ -289,3 +289,16 @@ a.is-avenir .ak-link__state{color:var(--ak-muted);font-style:italic}
 /* la mention passe sous le texte : elle ne couvre ni l'image d'une tuile ni le texte d'une ligne */
 a.is-avenir.ak-link:not(.ak-link--tile) .ak-link__state{grid-row:auto;grid-column:2;font-size:12.5px}
 .ak-link--tile.is-avenir .ak-link__state{position:static;order:9;padding:0 3px;background:none;color:var(--ak-muted);font-size:12px;line-height:1.25}
+/* ---- Guide de la page (premier passage) : zone mise en lumière + sous-titre, au rythme de lecture (plus tard : de la voix) ---- */
+.ak-guide{position:fixed;inset:0;z-index:9000;pointer-events:none}.ak-guide.ak-scene{background:none}
+.ak-guide__spot{position:fixed;border-radius:14px;box-shadow:0 0 0 2px var(--ak-gold),0 0 0 100vmax rgba(5,7,13,.58);transition:left .45s var(--ak-ease),top .45s var(--ak-ease),width .45s var(--ak-ease),height .45s var(--ak-ease),opacity .3s}
+.ak-guide__spot.is-plein{left:50%!important;top:50%!important;width:0!important;height:0!important;box-shadow:0 0 0 100vmax rgba(5,7,13,.5)}
+.ak-guide__bar{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);width:min(640px,calc(100% - 24px));padding:16px 18px 12px;pointer-events:auto;color:var(--ak-ink)}
+.ak-guide__n{margin:0 0 6px;font:500 12px/1.2 var(--ak-f-mono);letter-spacing:.06em;color:var(--ak-gold);text-transform:uppercase}
+.ak-guide__t{margin:0;font:400 18px/1.45 var(--ak-f-body);text-wrap:pretty;min-height:2.9em}
+.ak-guide__prog{height:2px;margin:12px 0 10px;border-radius:2px;background:var(--ak-line);overflow:hidden}
+.ak-guide__prog i{display:block;height:100%;width:0;background:var(--ak-gold)}
+.ak-guide__nav{display:flex;align-items:center;gap:8px}
+.ak-guide__nav span{flex:1}
+@media (max-width:899px){.ak-guide__bar{bottom:calc(12px + env(safe-area-inset-bottom,0px));padding:14px 14px 10px}.ak-guide__t{font-size:16.5px}.ak-guide__nav .ak-btn--ghost{padding:0 10px}}
+@media (prefers-reduced-motion:reduce){.ak-guide__spot{transition:opacity .2s}}

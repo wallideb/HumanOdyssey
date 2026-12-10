@@ -6,7 +6,7 @@ Globe animé : {{le}} avant l'an 1000, scène par scène
    <button class="ak-btn ak-btn--icon ak-btn--ghost" id="chapBtn" type="button" aria-label="Scènes" data-ak-tip="Scènes" data-ak-tip-pos="bottom"><span data-ak-icon="film"></span></button>
    <button class="ak-btn ak-btn--icon ak-btn--ghost" id="chercheBtn" type="button" aria-label="Rechercher" data-ak-tip="Rechercher" data-ak-tip-pos="bottom"><span data-ak-icon="recherche"></span></button>
    <button class="ak-btn ak-btn--icon ak-btn--ghost" id="porteeBtn" type="button" aria-label="Réglages" data-ak-tip="Réglages" data-ak-tip-pos="bottom"><span data-ak-icon="reglages"></span></button>
-   <button class="ak-btn ak-btn--icon ak-btn--ghost" id="tourBtn" type="button" aria-label="Une période sur plusieurs continents" data-ak-tip="Une période, plusieurs continents" data-ak-tip-pos="bottom"><span data-ak-icon="globe"></span></button>
+   <button class="ak-btn ak-btn--icon ak-btn--ghost" id="tourBtn" type="button" aria-label="Comparer une période sur plusieurs continents" data-ak-tip="Une période, plusieurs continents" data-ak-tip-pos="bottom"><span data-ak-icon="globe"></span></button>
 
 <!--T:legende-->
  <div class="f-legend ak-glass ak-autohide" aria-hidden="true" id="legende"></div>
@@ -15,9 +15,9 @@ Globe animé : {{le}} avant l'an 1000, scène par scène
 <!--T:ecrans-->
  <section class="f-screen" id="start" aria-labelledby="f-h1">
   <div class="f-title">
-   <p class="ak-label">Human Odyssey · vue monde (essai)</p>
+   <p class="ak-label">Human Odyssey · le globe</p>
    <h1 class="ak-display" id="f-h1">Après le monde antique</h1>
-   <p class="ak-lead">Choisissez un continent : la caméra s'y rend, puis vous pourrez voir son histoire avant l'an 1000 avant de l'explorer à partir de l'an 1000.</p>
+   <p class="ak-lead">Choisissez un continent : la caméra s'y rend, puis vous choisissez : son résumé avant l'an 1000, ou l'exploration libre de l'an 1000 à nos jours.</p>
    <div class="ak-next" id="conts"></div>
    <p class="f-meta"><span>Premier essai de la vue monde : les six continents avant l'an 1000. La suite, de l'an 1000 à aujourd'hui, s'explore librement sur le même globe.</span></p>
   </div>
@@ -25,14 +25,14 @@ Globe animé : {{le}} avant l'an 1000, scène par scène
 
  <section class="f-screen" id="ask" aria-labelledby="f-h3">
   <div class="f-ask">
-   <p class="ak-label">Vue monde · {{nom}}</p>
+   <p class="ak-label">Le globe · {{nom}}</p>
    <h2 class="ak-display" id="f-h3">{{Le}}</h2>
-   <p class="ak-lead">Voulez-vous voir le résumé avant l'an 1000, centré sur {{le}}, avant de poursuivre l'exploration librement ?</p>
+   <p class="ak-lead">Voir d'abord le résumé avant l'an 1000, centré sur {{le}}, ou explorer librement de l'an 1000 à nos jours ?</p>
    <p class="f-meta"><span><i data-ak-icon="temps" data-ak-size="16"></i><span id="durT">Environ 8 minutes</span></span><span id="nbS">13 scènes</span><span>Sous-titré</span></p>
    <div class="f-cta">
     <button class="ak-btn ak-btn--pri ak-btn--lg" id="go" type="button"><span data-ak-icon="lecture" data-ak-size="18"></span>Voir le résumé</button>
     <button class="ak-btn ak-btn--lg" id="resume" type="button" hidden></button>
-    <a class="ak-btn ak-btn--lg" data-atlas="{{carte}}" data-atlas-hash="annee=1000"><span data-ak-icon="carte" data-ak-size="18"></span>Explorer à partir de l'an 1000</a>
+    <a class="ak-btn ak-btn--lg" data-atlas="{{carte}}" data-atlas-hash="annee=1000"><span data-ak-icon="carte" data-ak-size="18"></span>Explorer de l'an 1000 à nos jours</a>
     <button class="ak-btn ak-btn--lg ak-btn--ghost" data-visites type="button" hidden><span data-ak-icon="visite" data-ak-size="18"></span>Visites guidées</button>
     <button class="ak-btn ak-btn--lg ak-btn--ghost" id="back" type="button"><span data-ak-icon="globe" data-ak-size="18"></span>Autre continent</button>
    </div>
@@ -68,8 +68,8 @@ Scènes
   <h3>Souris et écran tactile</h3>
   <ul>
    <li>Cliquez ou touchez l'image pour mettre en pause ou reprendre ; les commandes s'effacent pendant la lecture et reviennent au moindre geste.</li>
-   <li>Glissez pour tourner le globe, molette ou pincement pour zoomer : le film se met en pause, le bouton de lecture ramène la caméra.</li>
-      <li>Cliquez une entité pour ouvrir sa fiche ; en pause, survolez un lieu pour sa note.</li>
+   <li>Glissez pour tourner le globe, molette ou pincement pour zoomer : la lecture continue et la caméra reste où vous l'avez laissée ; « Revenir au film » la ramène.</li>
+      <li>Cliquez un État ou un peuple pour ouvrir sa fiche ; en pause, survolez un lieu pour sa note.</li>
    <li>Réglages : portée de vue (au-delà, quelques nuages voilent la Terre ; ils s'écartent quand on s'approche) ; dans l'exploration, niveau de détail des événements (Essentiel ou Complet, aussi par le bouton de la barre), thèmes, calque des langues et légende.</li>
    <li>Exploration : un clic sur un territoire ouvre sa fiche (avec son drapeau quand la carte en a un) ; « Suivre » parcourt l'histoire d'un pays étape par étape ; la loupe cherche un État, un événement ou une visite guidée et y emmène le globe et la frise.</li>
    <li>Barre du bas : cliquez ou glissez pour aller n'importe où.</li>

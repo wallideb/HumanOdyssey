@@ -46,7 +46,7 @@ def couche(n, js):
 # fiches, chronologies par pays, langues, images des cartes (monde/outils/fiches.js) : fiches chargées à la demande, langues avec le calque
 FI = {c: json.load(open(ICI + '/donnees/%s/fiches.json' % c, encoding='utf-8')) for c in DE}
 for c in DE:   # Deux mondes : petit, chargé avec les tracés
-    X[c] = couche('explo_' + c, 'explorer("%s",%s);explorerTW("%s",%s);' % (c, rd(ICI + '/donnees/%s/exploration.json' % c), c, json.dumps(FI[c].get('tw'), ensure_ascii=False, separators=(',', ':'))))
+    X[c] = couche('explo_' + c, 'explorer("%s",JSON.parse(%s));explorerTW("%s",%s);' % (c, json.dumps(json.dumps(json.loads(rd(ICI + '/donnees/%s/exploration.json' % c)), ensure_ascii=False, separators=(',', ':')), ensure_ascii=False).replace('</', '<\\/'), c, json.dumps(FI[c].get('tw'), ensure_ascii=False, separators=(',', ':'))))
 F = {c: couche('fiches_' + c, 'explorerFiches("%s",%s);' % (c, json.dumps({k: FI[c][k] for k in ('ent', 'det', 'gl', 'fl', 'fd')}, ensure_ascii=False, separators=(',', ':')))) for c in DE}
 F['lang'] = couche('langues', 'explorerLangues(' + json.dumps({c: FI[c]['lang'] for c in DE}, ensure_ascii=False, separators=(',', ':')) + ');')
 def image(v):   # [src, page, crédit, licence, texte alternatif] de x_images.js (clé « année|titre »), sinon 0

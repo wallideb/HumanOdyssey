@@ -11,7 +11,6 @@ Module de rendu WebGL sans dépendance pour l'accueil et le film de l'Atlas. Un 
 | `terre_4096.jpg` / `.js` | 1,33 Mo / 1,77 Mo | texture intermédiaire (fichier voisin) |
 | `terre_8192.jpg` / `.js` | 4,84 Mo / 6,45 Mo | texture fine (fichier voisin, écrans larges seulement) |
 | `detail/<i>_<j>.jpg` | 288 tuiles, 25 Mo | tuiles de détail (option `detail`) : 15° × 15°, 1024 px (68 px par degré), i = colonne depuis 180° O, j = rangée depuis 90° N |
-| `demo.html`, `cotes_50m.js` | | démonstration (côtes vectorielles Natural Earth 1:50 m pour contrôler le calage) |
 | `outils/etalonner.py` | | régénère les textures depuis `refonte/terre/NE2_50M_LC_SR_W.tif` (10 s, pic mémoire ≈ 1,2 Go) |
 | `outils/tuiles.py` | | régénère `detail/` depuis Natural Earth II 1:10 m (`NE2_HR_LC_SR_W.tif`, adresse dans l'outil ; ≈ 1 min) avec l'étalonnage de `etalonner.py` |
 | `outils/test.js` | | `node outils/test.js [captures]` : calage, aplatissement, repli, perte de contexte, débit, captures |

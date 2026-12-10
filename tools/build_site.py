@@ -6,7 +6,7 @@ Usage : python3 tools/build_site.py   →  site/  (+ site.zip)
 Chaque page source est un fragment d'artefact ; on ajoute le squelette HTML et on remplace
 les huit URL d'artefact (une occurrence par fichier, dans ATLAS_LINKS) par des chemins relatifs."""
 import base64, hashlib
-import json, os, re, shutil, sys
+import json, os, re, shutil, subprocess, sys
 R = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PAGES = {  # clé : (source, chemin final, URL d'artefact)
  'accueil':  ('accueil/Atlas-des-histoires-humaines.html', 'index.html',                    'https://claude.ai/artifact/Ng7WKDWzFdJPaTYdemjCSt'),
@@ -157,6 +157,9 @@ for dst, h in SOURCES:
     page = page.replace('<meta charset="utf-8">\n', '<meta charset="utf-8">\n<meta http-equiv="Content-Security-Policy" content="' + csp + '">\n', 1)
     os.makedirs(os.path.dirname(S + '/' + dst), exist_ok=True)
     open(S + '/' + dst, 'w', encoding='utf-8').write(page)
+    for i, js in enumerate(re.findall(r'<script(?![^>]*\bsrc=)[^>]*>(.*?)</script>', page, re.S)):   # syntaxe de chaque script intégré
+        r = subprocess.run(['node', '--check', '-'], input=js, capture_output=True, text=True)
+        if r.returncode: sys.exit('ÉCHEC : erreur de syntaxe dans ' + dst + ' (script ' + str(i) + ') :\n' + r.stderr[:800])
     bilan.append(f"{dst:34s} {len(h)//1024:5d} Ko  liens absents: {','.join(manq) or '-'}  URL d'artefact restantes: {reste}  ressources externes restantes: {externes}")
 for pq in ('flag-icons', 'world-atlas'):   # avis de licence des données copiées dans les pages (drapeaux, contours)
     shutil.copy(NM + '/' + pq + '/LICENSE', S + '/assets/lib/LICENCE-' + pq + '.txt')

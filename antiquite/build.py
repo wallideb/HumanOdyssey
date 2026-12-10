@@ -16,7 +16,7 @@ if os.path.exists('film_images.json'):
 lieux = rd('lieux.json') if os.path.exists('lieux.json') else '{}'
 for k, v in [('/*DEMARRER*/', 'demarrer();'), ('/*LIEUX*/', json.dumps(json.loads(lieux), ensure_ascii=False, separators=(',', ':'))), ('/*AKCSS*/', rd(R + 'ui/atlas-kit.css')), ('/*POPULATION*/', rd(R + 'ui/population.js')), ('/*AKICONS*/', rd(R + 'ui/atlas-icons.js')), ('/*AKMENU*/', rd(R + 'ui/atlas-menu.js')),
              ('/*TERRE*/', rd(R + 'globe/terre.js')), ('/*TERRE2048*/', rd(R + 'globe/terre_2048.js')), ('/*IMAGES*/', img),
-             ('/*TOPO*/', rd('build/topo.json')), ('/*META*/', rd('build/meta.json')), ('/*FILM*/', rd('build/film.json')), ('/*ANC*/', rd('build/anc.json'))]:
+             ('/*TOPO*/', 'JSON.parse(' + json.dumps(json.dumps(json.loads(rd('build/topo.json')), ensure_ascii=False, separators=(',', ':')), ensure_ascii=False).replace('</', '<\\/') + ')'), ('/*META*/', rd('build/meta.json')), ('/*FILM*/', rd('build/film.json')), ('/*ANC*/', rd('build/anc.json'))]:
     assert s.count(k) == 1, k
     s = s.replace(k, v)
 open('Le-monde-antique.html', 'w', encoding='utf-8').write(s)

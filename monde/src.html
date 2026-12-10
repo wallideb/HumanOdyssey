@@ -541,8 +541,9 @@ const NSPR=10, NUA=(()=>{ let r=7; const rnd=()=>(r=(r*16807)%2147483647)/214748
  return L; })();
 /* motifs : bruit fractal (5 octaves) dans une enveloppe de 3 à 7 lobes, nul au bord du cadre ; plus dense = plus blanc. Faits au premier
    besoin (le film antique n'en a pas) : ≈ 50 ms une fois. */
-let SPR=null;
-function motifs(){ return SPR||(SPR=[...Array(NSPR)].map((_,k)=>{ const w=320, h=160, c=document.createElement("canvas"); c.width=w; c.height=h; const x=c.getContext("2d"), im=x.createImageData(w,h), D=im.data;
+let SPR=null; const SPRK=[];
+function motifs(){ return SPR||(SPR=[...Array(NSPR)].map((_,k)=>motif(k))); }
+function motif(k){ return SPRK[k]||(SPRK[k]=(()=>{ const w=320, h=160, c=document.createElement("canvas"); c.width=w; c.height=h; const x=c.getContext("2d"), im=x.createImageData(w,h), D=im.data;
  let r=31+k*977; const rnd=()=>(r=(r*16807)%2147483647)/2147483647, V=new Float32Array(32*32).map(()=>rnd()), wisp=k%3===0;
  const vn=(u,v)=>{ const i=Math.floor(u), j=Math.floor(v), a=u-i, b=v-j, fa=a*a*(3-2*a), fb=b*b*(3-2*b), I=i&31, J=j&31, I1=(i+1)&31, J1=(j+1)&31;
   return lerp(lerp(V[J*32+I],V[J*32+I1],fa),lerp(V[J1*32+I],V[J1*32+I1],fa),fb); };
@@ -551,7 +552,8 @@ function motifs(){ return SPR||(SPR=[...Array(NSPR)].map((_,k)=>{ const w=320, h
  for(let py=0;py<h;py++) for(let px=0;px<w;px++){ const u=px/w, v=py/h; let env=0; for(const [cx,cy,sx,sy] of L) env=Math.max(env,Math.exp(-(((u-cx)/sx)**2+((v-cy)/sy*.5)**2)));
   const n=fbm(u*7,v*3.5), d=env*.95+(n-.5)*1.1, edge=Math.min(u,1-u,v,1-v)*10, al=smooth(.32,.78,d)*Math.min(1,edge), o=(py*w+px)*4, l=222+30*smooth(.45,.95,d);
   D[o]=l; D[o+1]=l+2; D[o+2]=l+6; D[o+3]=al*235; }
- x.putImageData(im,0,0); return c; })); }
+ x.putImageData(im,0,0); return c; })()); }
+(function prepare(k){ if(k<NSPR&&!SPR) (window.requestIdleCallback||setTimeout)(()=>{ motif(k); prepare(k+1); }); })(0);   /* motifs fabriqués un par un aux temps morts (≈ 20 ms chacun) ; motifs() complète s'il en manque */
 function drawFog(cx,cy,Rz,tflat,rad,P,c0){ if(rad>=Math.PI*.98) return; const r2=rad*1.6, dr=.5*Math.PI/180, S=motifs();
  ctx.save(); ctx.imageSmoothingQuality="high"; if(tflat<.5){ ctx.beginPath(); ctx.arc(cx,cy,Rz+1,0,6.283); ctx.clip(); }
  for(const n of NUA){ const d=d3.geoDistance(n.ll,c0); if(d<rad*.5||d>2.2) continue; const k=smooth(rad,r2,d); if(k<.02) continue;
@@ -601,7 +603,7 @@ const stage=$("#stage"), cv=$("#cv"), ctx=cv.getContext("2d"); stage.classList.t
 const terre=createTerre($("#terre"),{adaptive:!/[?&]gl=force/.test(location.search),textures:[4096,8192].filter(s=>FILM_TEXTURES&&FILM_TEXTURES[s]).map(s=>({size:s,url:FILM_TEXTURES[s]})),detail:FILM_DETAIL});
 let W=0,H=0,dpr=1,R0=1,narrow=false,clockBox=[0,0,0,0],popBox=[0,0,0,0];
 const ortho=d3.geoOrthographic().clipAngle(90).precision(0), flat=d3.geoEquirectangular().precision(0); // pas de rééchantillonnage : les tracés sont déjà denses (gain ≈ un tiers du temps de projection)
-const pathO=d3.geoPath(ortho,ctx), pathF=d3.geoPath(flat,ctx), GRAT=d3.geoGraticule10();
+const pathO=d3.geoPath(ortho,ctx), pathF=d3.geoPath(flat,ctx), GRAT=d3.geoGraticule10(), pathS=[d3.geoPath(ortho).digits(null),d3.geoPath(flat).digits(null)], PCK=[], PCM=[];   /* exploration libre : tracés gardés tant que la caméra ne bouge pas */
 function majSubBox(){ subBox=null; const sp=document.getElementById("subP"); if(!sp||sp.hidden) return; const q=sp.getBoundingClientRect(), s0=stage.getBoundingClientRect(); if(q.width){ subBox=[q.left-s0.left-4,q.top-s0.top-4,q.width+8,q.height+8]; dirty=true; } } // redessin : les étiquettes évitent le sous-titre même à l'arrêt
 function fit(){ const r=stage.getBoundingClientRect(); dpr=Math.min(2,devicePixelRatio||1); W=r.width; H=r.height;
  { const mb=document.querySelector("#menu .ak-brand"), tb=document.querySelector(".f-tools"), a=mb?mb.getBoundingClientRect().right-r.left:0, b=tb?tb.getBoundingClientRect().left-r.left:W;   // sur-titre de scène : toute la place libre entre le menu et les outils, centrée
@@ -625,6 +627,8 @@ function draw(st){
  const focus=(!RESUME&&st.p&&(st.p.kind==="foyer"||st.p.kind==="bascule"))?1.05/z:9, c0=[ll[0],ll[1]];
  for(const [pm,alpha] of tflat<=0?[[0,1]]:tflat>=1?[[1,1]]:[[0,1-tflat],[1,tflat]]){
   const P=pm?flat:ortho, path=pm?pathF:pathO; P.rotate(rot).scale(Rz).translate([cx,cy]);
+  const ck=mode==="libre"?[rot,Rz,cx,cy].join():null, PC=ck&&ck===PCK[pm]?PCM[pm]||(PCM[pm]=new Map()):(PCK[pm]=ck,PCM[pm]=null); if(PC&&PC.size>2*act.length+50) PC.clear();   /* les années passent : on ne garde que l'ordre de grandeur des États affichés */
+  const trace=R=>{ if(!PC){ ctx.beginPath(); path(R.f); return null; } let q=PC.get(R); if(!q) PC.set(R,q=new Path2D(pathS[pm](R.f)||"")); return q; };   /* deuxième image immobile et suivantes : Path2D réutilisé */
   ctx.save(); ctx.globalAlpha=alpha;
   if(pm===0){ ctx.beginPath(); ctx.arc(cx,cy,Rz,0,6.283); ctx.clip(); }
   ctx.strokeStyle="rgba(255,255,255,.055)"; ctx.lineWidth=.5; ctx.beginPath(); path(GRAT); ctx.stroke();
@@ -637,11 +641,11 @@ function draw(st){
   // États
   ctx.lineJoin="round";
   for(const [R,a0] of act){ const E=ENTS[R.e]; let a=a0; if(RESUME||mode==="libre") a*=fogA(dBoite(R,c0)); if(mode==="libre"&&TOURP&&TOURP[0].k==="l"&&R.x&&R.x.c!==TOURP[0].c) a*=.22;   /* parcours d'une période : les autres continents en retrait */ else if(focus<9&&d3.geoDistance(anchor(R),c0)>focus) a*=.42;
-   const tw=mode==="libre"&&XTWON&&R.x?twCol(R):null, [r,g,b]=tw||E.col, hach=!tw&&E.hach; ctx.beginPath(); path(R.f); ctx.fillStyle=`rgba(${r},${g},${b},${(tw?.55:hach?.16:E.ppl?.22:E.hl?.6:RESUME?.42:.5)*a})`; ctx.fill();
-   if(hach){ const ga=ctx.globalAlpha; ctx.globalAlpha=ga*.55*a; ctx.fillStyle=hachure(E.col); ctx.fill(); ctx.globalAlpha=ga; }
+   const tw=mode==="libre"&&XTWON&&R.x?twCol(R):null, [r,g,b]=tw||E.col, hach=!tw&&E.hach; const q=trace(R); ctx.fillStyle=`rgba(${r},${g},${b},${(tw?.55:hach?.16:E.ppl?.22:E.hl?.6:RESUME?.42:.5)*a})`; q?ctx.fill(q):ctx.fill();
+   if(hach){ const ga=ctx.globalAlpha; ctx.globalAlpha=ga*.55*a; ctx.fillStyle=hachure(E.col); q?ctx.fill(q):ctx.fill(); ctx.globalAlpha=ga; }
    if(E.ppl) ctx.setLineDash([4,3]); ctx.strokeStyle=E.hl?`rgba(246,240,226,${.85*a})`:`rgba(${Math.min(255,r+70)},${Math.min(255,g+70)},${Math.min(255,b+70)},${(RESUME?.75:.9)*a})`; ctx.lineWidth=E.hl?1.6:1.1;
-   if(R.multi){ ctx.save(); ctx.beginPath(); ctx.rect(0,0,W,H); path(R.f); ctx.clip("evenodd"); ctx.lineWidth*=2; ctx.beginPath(); path(R.f); ctx.stroke(); ctx.restore(); } else ctx.stroke(); ctx.setLineDash([]);
-   if(mode==="libre"&&enAvant(R)){ ctx.strokeStyle="rgba(255,211,107,.95)"; ctx.lineWidth=2.2; ctx.beginPath(); path(R.f); ctx.stroke(); } }
+   if(R.multi){ ctx.save(); ctx.beginPath(); ctx.rect(0,0,W,H); path(R.f); ctx.clip("evenodd"); ctx.lineWidth*=2; ctx.beginPath(); path(R.f); ctx.stroke(); ctx.restore(); } else q?ctx.stroke(q):ctx.stroke(); ctx.setLineDash([]);
+   if(mode==="libre"&&enAvant(R)){ ctx.strokeStyle="rgba(255,211,107,.95)"; ctx.lineWidth=2.2; const q2=trace(R); q2?ctx.stroke(q2):ctx.stroke(); } }
   if(mode==="libre"&&XLANGON&&XLANG) for(const A of langAt(year)){ const [r,g2,b]=A.col; ctx.beginPath(); path(A.f); ctx.fillStyle=`rgba(${r},${g2},${b},.3)`; ctx.fill(); ctx.setLineDash([5,4]); ctx.strokeStyle=`rgba(${r},${g2},${b},.9)`; ctx.lineWidth=1.2; ctx.stroke(); ctx.setLineDash([]); }   // calque des langues (aires schématiques des cartes)
   drawArrows(st,P,mode,c0);
   // cités par le sous-titre : contour doré qui pulse (États), halo ravivé (aires culturelles), esquisse pointillée (État absent à cette date)

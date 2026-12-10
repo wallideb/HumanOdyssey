@@ -870,3 +870,8 @@ Audit par clics réels (`AUDIT_BASE=https://wallideb.github.io/HumanOdyssey/dev/
   sur téléphone.
 - Contrôles : site TOUT PASSE ; film 70/0 ; accueil 78 ; six cartes 12 [OK] ; signalement 28 drapeaux ; images 422 cartons ;
   audit par clics 18 FIN, puis accueil, film et globe relancés après les derniers correctifs ; planches relues.
+- Décisions de l'utilisateur sur les performances restantes : texture 8192 gardée ; tracés de l'exploration libre gardés en `Path2D`
+  tant que la caméra ne bouge pas (accepté « si cela ne coûte rien en ressources » : mémoire bornée à deux fois les États affichés,
+  vidée à chaque mouvement ; `digits(null)` pour un rendu identique au pixel près, vérifié par comparaison de captures) ; motifs de
+  nuages fabriqués un par un aux temps morts (accepté « si rendu identique » : mêmes graines, captures identiques). Mesure en
+  exploration libre, 6 s de lecture : ≈ 35–44 → 45–48 images/s, calcul 650–870 → 405–500 ms.

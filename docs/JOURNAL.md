@@ -934,3 +934,14 @@ Audit par clics réels (`AUDIT_BASE=https://wallideb.github.io/HumanOdyssey/dev/
     (→ 1031), Premier Empire bulgare (→ 1018), État libre islandais (→ 1262), Royaumes géorgiens (→ 1008), Royaume de France (→ 1792).
   Contrôle : transition sur les six continents (zone 3 900 à 6 000 km, fondu 1 → 0,32 en 1025), paires résumé ↔ carte relues ;
   test_site, test_film 70/0, accueil 78 lignes, signalement ; audit du globe 8 et 10 signalements (inchangés), planches relues.
+- **Finition des pages publiées (« polish », 11 décembre 2026)** : accueil, film antique, globe, crédits, mentions légales.
+  - sur-titres qui répétaient le nom de la page déjà donné par le menu retirés (globe ×2, film, crédits, mentions) ; celui de
+    l'accueil (« Des premiers outils de pierre au monde actuel ») gardé, il porte l'accroche ; `.ak-label` équilibré (`text-wrap:balance`,
+    plus de mot seul en fin de ligne) ;
+  - espaces insécables avant `: ; ? ! »` et après `«` dans le texte des pages (pas dans les chaînes du code) : plus de « : » seul en
+    début de ligne sur téléphone ;
+  - globe, écrans d'accueil et de fin : liens secondaires (Visites guidées, Autre continent, Accueil de l'atlas) sur une ligne à part
+    (`.f-cta--sec`), icône posée sur la marge du texte, côte à côte sur téléphone (sinon la bulle du guide les cachait) ;
+  - crédits : colonne « Licence » élargie (`min-width:9.5em`, plus de retour à la ligne tous les deux mots).
+  Contrôle : captures bureau et téléphone des écrans d'accueil et de fin relues ; test_site, test_film 70/0, accueil 78 lignes, signalement ;
+  audit du globe 8 et 10 signalements (inchangés).

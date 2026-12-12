@@ -8,7 +8,7 @@
 <title>Crédits et licences — Human Odyssey</title>
 <meta name="description" content="Sources, données, outils, polices, images et licences de Human Odyssey — Atlas des histoires humaines.">
 
-<link rel="stylesheet" href="assets/atlas-kit.css?v=a0f0040c">
+<link rel="stylesheet" href="assets/atlas-kit.css?v=c194acd7">
 <link rel="stylesheet" href="assets/polices/polices.css">
 <style>
 
@@ -30,6 +30,7 @@ body{margin:0;font:400 16px/1.6 var(--ak-f-body);background:var(--ak-bg);color:v
 .pg-t th{font:500 12px var(--ak-f-mono);letter-spacing:.06em;text-transform:uppercase;color:var(--ak-muted)}
 .pg-imgs{max-height:none}
 .pg-imgs td:first-child{white-space:nowrap;color:var(--ak-muted)}
+.pg-t td:last-child{min-width:9.5em}
 .pg details{margin:10px 0;border:1px solid var(--ak-line);border-radius:10px;padding:8px 12px}
 .pg summary{cursor:pointer;font-weight:500}
 .pg pre{white-space:pre-wrap;font:500 12.5px/1.5 var(--ak-f-mono);color:var(--ak-muted);margin:8px 0 0}
@@ -39,9 +40,8 @@ body{margin:0;font:400 16px/1.6 var(--ak-f-body);background:var(--ak-bg);color:v
 </style>
 <div id="menu" class="pg-menu"></div>
 <main class="pg">
- <p class="ak-label">Human Odyssey — Atlas des histoires humaines</p>
  <h1>Crédits et licences</h1>
- <p class="pg-lead">L'atlas est gratuit et fait pour informer. Il repose sur des données, des outils et des images publiés par d'autres :
+ <p class="pg-lead">L'atlas est gratuit et fait pour informer. Il repose sur des données, des outils et des images publiés par d'autres :
   tous sont cités ici, que leur licence l'exige ou non. Ce texte n'est pas un avis juridique.</p>
  <nav class="pg-sommaire" aria-label="Sommaire">
   <a href="#licences">Licences de l'atlas</a><a href="#donnees">Données</a><a href="#textes">Textes et sources</a><a href="#images">Images</a>
@@ -50,15 +50,15 @@ body{margin:0;font:400 16px/1.6 var(--ak-f-body);background:var(--ak-bg);color:v
 
  <h2 id="licences">Licences de l'atlas</h2>
  <ul>
-  <li><b>Code, données des cartes et tracés dérivés</b> : <a href="https://www.gnu.org/licenses/gpl-3.0.html">GNU GPL 3.0</a>. Les frontières
-   dérivent de historical-basemaps, publié sous GPL-3.0 : les tracés dérivés restent sous cette licence, et leurs sources sont publiques.</li>
-  <li><b>Textes</b> (récits, fiches, cartons, visites guidées, script du film) : <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.fr">CC BY-SA 4.0</a>.
+  <li><b>Code, données des cartes et tracés dérivés</b> : <a href="https://www.gnu.org/licenses/gpl-3.0.html">GNU GPL 3.0</a>. Les frontières
+   dérivent de historical-basemaps, publié sous GPL-3.0 : les tracés dérivés restent sous cette licence, et leurs sources sont publiques.</li>
+  <li><b>Textes</b> (récits, fiches, cartons, visites guidées, script du film) : <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.fr">CC BY-SA 4.0</a>.
    Textes rédigés à partir des articles de Wikipédia liés dans chaque fiche, modifiés. Creative Commons a déclaré CC BY-SA 4.0
    <a href="https://creativecommons.org/2015/10/08/cc-by-sa-4-0-now-one-way-compatible-with-gplv3/">compatible à sens unique avec la GPL-3.0</a>.</li>
-  <li><b>Musique et autres créations propres</b> : CC BY-SA 4.0.</li>
-  <li><b>Images des événements</b> : hors de ces licences ; chacune reste sous sa propre licence, indiquée sous l'image et dans la liste ci-dessous.</li>
+  <li><b>Musique et autres créations propres</b> : CC BY-SA 4.0.</li>
+  <li><b>Images des événements</b> : hors de ces licences ; chacune reste sous sa propre licence, indiquée sous l'image et dans la liste ci-dessous.</li>
  </ul>
- <p>Code source, données et historique : <a href="https://github.com/wallideb/HumanOdyssey">github.com/wallideb/HumanOdyssey</a>
+ <p>Code source, données et historique : <a href="https://github.com/wallideb/HumanOdyssey">github.com/wallideb/HumanOdyssey</a>
   (fichiers <code>LICENSE</code> et <code>LICENSE-TEXTES.md</code>).</p>
 
  <h2 id="donnees">Données géographiques et historiques</h2>
@@ -66,31 +66,31 @@ body{margin:0;font:400 16px/1.6 var(--ak-f-body);background:var(--ak-bg);color:v
   <thead><tr><th>Ressource</th><th>Usage dans l'atlas</th><th>Licence</th></tr></thead>
   <tbody>
    <tr><td><a href="https://github.com/aourednik/historical-basemaps">historical-basemaps</a>, André Ourednik et contributeurs (état du 2 novembre 2026, commit 4b5039e)</td>
-    <td>Frontières historiques des six cartes et de la vue monde (mêmes tracés que la carte d'Europe, ramenés en longitude et latitude). <b>Tracés modifiés</b> : simplifiés, découpés, certaines dénominations corrigées ou masquées lorsqu'elles sont anachroniques.</td><td>GPL-3.0</td></tr>
+    <td>Frontières historiques des six cartes et de la vue monde (mêmes tracés que la carte d'Europe, ramenés en longitude et latitude). <b>Tracés modifiés</b> : simplifiés, découpés, certaines dénominations corrigées ou masquées lorsqu'elles sont anachroniques.</td><td>GPL-3.0</td></tr>
    <tr><td><a href="https://github.com/Seshat-Global-History-Databank/cliopatria">Cliopatria</a> v0.2.1, Seshat Global History Databank
-    (données : <a href="https://doi.org/10.5281/zenodo.13363121">doi:10.5281/zenodo.13363121</a> ; article : <a href="https://doi.org/10.1038/s41597-025-04516-9">doi:10.1038/s41597-025-04516-9</a>)</td>
-    <td>Frontières des États du film « Le monde antique ». <b>Tracés simplifiés et bornes de dates modifiées.</b></td><td>CC BY 4.0</td></tr>
+    (données : <a href="https://doi.org/10.5281/zenodo.13363121">doi:10.5281/zenodo.13363121</a> ; article : <a href="https://doi.org/10.1038/s41597-025-04516-9">doi:10.1038/s41597-025-04516-9</a>)</td>
+    <td>Frontières des États du film « Le monde antique ». <b>Tracés simplifiés et bornes de dates modifiées.</b></td><td>CC BY 4.0</td></tr>
    <tr><td><a href="https://www.naturalearthdata.com/">Natural Earth</a> (Made with Natural Earth)</td>
-    <td>Fonds de carte, côtes, pays, régions, fleuves et lacs ; textures de la Terre de l'accueil, des films et de la vue monde (Natural Earth II, 1:50 m, et 1:10 m pour les tuiles de détail au zoom, retouchées).</td><td>Domaine public</td></tr>
+    <td>Fonds de carte, côtes, pays, régions, fleuves et lacs ; textures de la Terre de l'accueil, des films et de la vue monde (Natural Earth II, 1:50 m, et 1:10 m pour les tuiles de détail au zoom, retouchées).</td><td>Domaine public</td></tr>
    <tr><td><a href="https://github.com/topojson/world-atlas">world-atlas</a> 2.0.2, Mike Bostock (version TopoJSON de Natural Earth)</td>
-    <td>Contours des terres et des pays de l'accueil et du film.</td><td>ISC (avis ci-dessous) ; données Natural Earth</td></tr>
+    <td>Contours des terres et des pays de l'accueil et du film.</td><td>ISC (avis ci-dessous) ; données Natural Earth</td></tr>
    <tr><td><a href="https://github.com/lipis/flag-icons">flag-icons</a> 7.6.0, Panayiotis Lipiridis et contributeurs</td>
     <td>Drapeaux des pays actuels dans les fiches (copiés dans les pages).</td><td>MIT (avis ci-dessous)</td></tr>
    <tr><td><a href="https://glottolog.org/">Glottolog</a>, édité par Harald Hammarström, Robert Forkel, Martin Haspelmath et Sebastian Bank
-    (version consultée non notée ; version en ligne en décembre 2026 : 5.4)</td>
-    <td>Classification des familles de langues (calque « Langues »).</td><td>CC BY 4.0</td></tr>
+    (version consultée non notée ; version en ligne en décembre 2026 : 5.4)</td>
+    <td>Classification des familles de langues (calque « Langues »).</td><td>CC BY 4.0</td></tr>
   </tbody>
  </table>
 
  <h2 id="textes">Textes et sources</h2>
  <p>Les textes sont rédigés principalement à partir de Wikipédia, en français et en anglais
   (<a href="https://creativecommons.org/licenses/by-sa/4.0/deed.fr">CC BY-SA 4.0</a>), parfois complétée par d'autres sources de référence.
-  Chaque fiche et chaque événement donnent le lien de leur source ; la rubrique « Sources » de chaque carte et la fenêtre « Sources »
+  Chaque fiche et chaque événement donnent le lien de leur source ; la rubrique « Sources » de chaque carte et la fenêtre « Sources »
   du film en donnent la liste. Les dates du film ont été recoupées avec une synthèse de 22 références, citées dans le film.</p>
 
  <h2 id="images">Images (Wikimedia Commons)</h2>
  <p>Images hébergées et servies par <a href="https://commons.wikimedia.org/">Wikimedia Commons</a>, redimensionnées par Commons et
-  parfois recadrées à l'affichage (vignettes). Auteur et licence de chaque fichier, tels que relevés sur sa page Commons :</p>
+  parfois recadrées à l'affichage (vignettes). Auteur et licence de chaque fichier, tels que relevés sur sa page Commons :</p>
  <p>116 images au total.</p>
 <details><summary>Film « Le monde antique » : 24 images</summary><table class="pg-t pg-imgs"><thead><tr><th>Tournant</th><th>Auteur (page du fichier)</th><th>Licence</th></tr></thead><tbody><tr><td>Naissance de l&#x27;écriture</td><td><a href="https://commons.wikimedia.org/wiki/File:Clay_tablet,_late_Uruk_period,_3300-3100_BCE._Proto-cuneiform_signs,_food_issue_list_%22_rations%22_written_by_combining_a_human_head_and_a_bowl._Purchased_via_Christie%27s_in_1989,_with_contribution_from_the_British_Museum_Friends.jpg">Osama Shukir Muhammed Amin FRCP(Glasg)</a></td><td>CC BY-SA 4.0</td></tr><tr><td>Unification de l&#x27;Égypte</td><td><a href="https://commons.wikimedia.org/wiki/File:Narmer_Palette.jpg">anonymous</a></td><td>Public domain</td></tr><tr><td>Villes planifiées de l&#x27;Indus</td><td><a href="https://commons.wikimedia.org/wiki/File:Mohenjodaro_-_view_of_the_stupa_mound.JPG">Saqib Qayyum</a></td><td>CC BY-SA 3.0</td></tr><tr><td>Akkad, souvent présenté comme le premier empire</td><td><a href="https://commons.wikimedia.org/wiki/File:Adda_Seal_Akkadian_Empire_2300_BC.jpg">Nic McPhee from Morris, Minnesota, USA</a></td><td>CC BY-SA 2.0</td></tr><tr><td>Fin de la phase urbaine de l&#x27;Indus</td><td><a href="https://commons.wikimedia.org/wiki/File:Indus_Valley_Civilization,_Mature_Phase_(2600-1900_BCE).png">Avantiputra7</a></td><td>CC BY-SA 3.0</td></tr><tr><td>Sac de Babylone</td><td><a href="https://commons.wikimedia.org/wiki/File:Babylone_1.PNG">Near_East_topographic_map-blank.svg : Sémhur derivative work: Zunkir ( talk )</a></td><td>CC BY-SA 3.0</td></tr><tr><td>Un système international</td><td><a href="https://commons.wikimedia.org/wiki/File:Five_Amarna_letters_on_display_at_the_British_Museum,_LondonA.jpg">Osama Shukir Muhammed Amin FRCP(Glasg)</a></td><td>CC BY-SA 4.0</td></tr><tr><td>Écriture chinoise</td><td><a href="https://commons.wikimedia.org/wiki/File:CMOC_Treasures_of_Ancient_China_exhibit_-_oracle_bone_inscription.jpg">Editor at Large</a></td><td>CC BY-SA 2.5</td></tr><tr><td>Crise de la fin de l&#x27;âge du bronze</td><td><a href="https://commons.wikimedia.org/wiki/File:Bronze_Age_End.svg">Alexikoua</a></td><td>CC BY-SA 3.0</td></tr><tr><td>Alphabet phénicien</td><td><a href="https://commons.wikimedia.org/wiki/File:Ahiram_sarcophag_from_Biblos_XIII-XBC.jpg">Matson Photo Service, photographer, published in 1936</a></td><td>Public domain</td></tr><tr><td>Conquête Zhou</td><td><a href="https://commons.wikimedia.org/wiki/File:Early_Western_Zhou_Bronze_Gui_01.jpg">Gary Lee Todd, Ph.D.</a></td><td>CC0</td></tr><tr><td>Chute de Ninive</td><td><a href="https://commons.wikimedia.org/wiki/File:Fall_of_nineveh.jpg">(Mu-tamajo) むーたんじょ</a></td><td>CC BY-SA 4.0</td></tr><tr><td>Le plus grand empire de son temps</td><td><a href="https://commons.wikimedia.org/wiki/File:%DA%A9%D8%AA%DB%8C%D8%A8%D9%87_%D8%AF%D8%A7%D8%B1%DB%8C%D9%88%D8%B4_(_%D8%A8%DB%8C%D8%B3%D8%AA%D9%88%D9%86(.jpg">Korosh.091</a></td><td>CC BY-SA 4.0</td></tr><tr><td>Des traditions de pensée en Grèce, en Inde et en Chine</td><td><a href="https://commons.wikimedia.org/wiki/File:Confuciustombqufu.jpg">Rolf Müller ( User:Rolfmueller )</a></td><td>CC BY-SA 3.0</td></tr><tr><td>Fin de l&#x27;empire perse</td><td><a href="https://commons.wikimedia.org/wiki/File:Battle_of_Issus_mosaic_-_Museo_Archeologico_Nazionale_-_Naples_2013-05-16_16-25-06_BW.jpg">Unknown author Unknown author</a></td><td>Public domain</td></tr><tr><td>Premier empire à couvrir l&#x27;essentiel du sous-continent</td><td><a href="https://commons.wikimedia.org/wiki/File:Sarnath_capital.jpg">Chrisi1964</a></td><td>CC BY-SA 4.0</td></tr><tr><td>Unification de la Chine</td><td><a href="https://commons.wikimedia.org/wiki/File:51714-Terracota-Army.jpg">xiquinhosilva</a></td><td>CC BY 2.0</td></tr><tr><td>Destruction de Carthage</td><td><a href="https://commons.wikimedia.org/wiki/File:City_of_Carthage_circa_149_BC.png">Harrias</a></td><td>CC BY-SA 4.0</td></tr><tr><td>L&#x27;Égypte devient romaine</td><td><a href="https://commons.wikimedia.org/wiki/File:Medinaceli_Actium_reliefs_06.jpg">Mark Landon</a></td><td>CC BY 4.0</td></tr><tr><td>L&#x27;Eurasie reliée d&#x27;un bout à l&#x27;autre</td><td><a href="https://commons.wikimedia.org/wiki/File:Silk_road_Kazakhstan.svg">User:Kelvin Case User:Turkish Flame User:SmallJarsWithGreenLabels</a></td><td>CC BY-SA 4.0</td></tr><tr><td>Chute des Han</td><td><a href="https://commons.wikimedia.org/wiki/File:Yellow_Turban_Rebellion.jpg">SY</a></td><td>CC BY-SA 4.0</td></tr><tr><td>Les empires changent de dieux</td><td><a href="https://commons.wikimedia.org/wiki/File:Aksum,_iscrizione_di_re_ezana,_in_greco,_sabeo_e_ge%27ez,_330-350_dc_ca._10.jpg">Sailko</a></td><td>CC BY 3.0</td></tr><tr><td>Partage de l&#x27;Empire romain</td><td><a href="https://commons.wikimedia.org/wiki/File:Disco_de_Teodosio.jpg">Ángel M. Felicísimo</a></td><td>CC BY 3.0</td></tr><tr><td>Fin de l&#x27;Empire romain d&#x27;Occident</td><td><a href="https://commons.wikimedia.org/wiki/File:Pannonia_SPQR.png">Thomas Pusch</a></td><td>CC BY-SA 3.0</td></tr></tbody></table></details>
 <details><summary>Accueil « Le peuplement de la Terre » : 23 images</summary><table class="pg-t pg-imgs"><thead><tr><th>Étape</th><th>Auteur (page du fichier)</th><th>Licence</th></tr></thead><tbody><tr><td>Les premiers humains</td><td><a href="https://commons.wikimedia.org/wiki/File:LD_350-1_mandible.jpg">Brian Villmoare</a></td><td>CC BY 4.0</td></tr><tr><td>Avant nous, d&#x27;autres humains quittent l&#x27;Afrique</td><td><a href="https://commons.wikimedia.org/wiki/File:Altruistic_behaviour_of_Homo_erectus.jpg">Mauricio Antón. Published by Bartolini-Lucenti, S et al.</a></td><td>CC BY 4.0</td></tr><tr><td>Homo sapiens, une espèce née en Afrique</td><td><a href="https://commons.wikimedia.org/wiki/File:Jebel_Irhoud-1_NMNH.jpg">Jonathan Chen</a></td><td>CC BY-SA 4.0</td></tr><tr><td>Premières sorties vers le Levant</td><td><a href="https://commons.wikimedia.org/wiki/File:Skhul_5_cast,_norma_frontalis.jpg">Rama</a></td><td>CC BY-SA 3.0 fr</td></tr><tr><td>Traverser la mer jusqu&#x27;en Australie</td><td><a href="https://commons.wikimedia.org/wiki/File:Glen_Namundja.jpg">Mark Roy from Jabiru, Australia</a></td><td>CC BY 2.0</td></tr><tr><td>Homo sapiens en Europe</td><td><a href="https://commons.wikimedia.org/wiki/File:Bacho_Kiro_Cave.jpg">Auteur inconnu</a></td><td>CC BY 2.5</td></tr><tr><td>Jusqu&#x27;en Asie orientale</td><td><a href="https://commons.wikimedia.org/wiki/File:Schematic_of_Populations_in_Eurasia_from_45_to_10_kaBP_(migration_routes).png">Wikiuser1314</a></td><td>CC BY 4.0</td></tr><tr><td>Au-delà du cercle arctique</td><td><a href="https://commons.wikimedia.org/wiki/File:Excavation_of_the_Northern_Point_area_(NP)_of_the_Yana_site_complex.jpg">Pitulko VV and Pavlova EY (2022) Structural Properties of Syngenetic Ice-Rich Permafrost, as Revealed by Archaeological </a></td><td>CC BY-SA 4.0</td></tr><tr><td>Par la Béringie, vers les Amériques</td><td><a href="https://commons.wikimedia.org/wiki/File:Human_fossil_tracks_at_White_Sands_New_Mexico.jpg">US Geological Service</a></td><td>Public domain</td></tr><tr><td>Jusqu&#x27;au sud de l&#x27;Amérique</td><td><a href="https://commons.wikimedia.org/wiki/File:Monte_Verde_2012.jpg">Geología Valdivia</a></td><td>CC BY 2.0</td></tr><tr><td>Les navigateurs du Pacifique</td><td><a href="https://commons.wikimedia.org/wiki/File:Carte_lapita.png">Christophe cagé</a></td><td>CC BY-SA 3.0</td></tr><tr><td>Madagascar, peuplée tardivement</td><td><a href="https://commons.wikimedia.org/wiki/File:Atlas_Van_der_Hagen-KW1049B13_070-INSULA_LAVRENTII,_Vulgo_MADAGASCAR.jpeg">Dirk Jansz van Santen</a></td><td>Public domain</td></tr><tr><td>La dernière grande terre habitable</td><td><a href="https://commons.wikimedia.org/wiki/File:Early_Maori_objects_from_Wairau_Bar,_Canterbury_Museum,_2016-01-27.jpg">Szilas</a></td><td>Public domain</td></tr><tr><td>Les premiers outils de pierre</td><td><a href="https://commons.wikimedia.org/wiki/File:Canto_tallado_2-Guelmim-Es_Semara.jpg">José-Manuel Benito Álvarez (España) —&gt; Locutus Borg</a></td><td>Public domain</td></tr><tr><td>La maîtrise du feu</td><td><a href="https://commons.wikimedia.org/wiki/File:Font-de-Gaume.jpg">Charles Robert Knight</a></td><td>Public domain</td></tr><tr><td>Des signes et des parures</td><td><a href="https://commons.wikimedia.org/wiki/File:BBC-shell-beads.jpg">Chenshilwood at English Wikipedia</a></td><td>CC BY 2.5</td></tr><tr><td>Rencontres avec d&#x27;autres humains</td><td><a href="https://commons.wikimedia.org/wiki/File:Brno,_Neanderthal_Mother_(detail_of_diorama).jpg">Jaroslav A. Polák from Brno, Czech Republic</a></td><td>CC0</td></tr><tr><td>Le chien, compagnon avant l&#x27;agriculture</td><td><a href="https://commons.wikimedia.org/wiki/File:Canis_variabilis_mandible.tif">Esther J. Lee , D. Andrew Merriwether, Alexei K. Kasparov, Pavel A. Nikolskiy, Marina V. Sotnikova, Elena Yu Pavlova, Vl</a></td><td>CC BY-SA 4.0</td></tr><tr><td>L&#x27;agriculture</td><td><a href="https://commons.wikimedia.org/wiki/File:Asikli_Hoyuk_sarah_c_murray_6176.jpg">Sarah Murray from Palo Alto, CA</a></td><td>CC BY-SA 2.0</td></tr><tr><td>Le bétail</td><td><a href="https://commons.wikimedia.org/wiki/File:Copenhagen_Aurochse.jpg">Marcus Sümnick from Rostock, Germany</a></td><td>CC BY-SA 2.0</td></tr><tr><td>Le chat, gardien des greniers</td><td><a href="https://commons.wikimedia.org/wiki/File:African_Wild_Cat_(Felis_lybica)_(6549450873)_(cropped).jpg">Bernard DUPONT from FRANCE</a></td><td>CC BY-SA 2.0</td></tr><tr><td>Le cheval, domestiqué deux fois (1)</td><td><a href="https://commons.wikimedia.org/wiki/File:Przewalskis_horse_02.jpg">Claudia Feh</a></td><td>CC BY-SA 4.0</td></tr><tr><td>Le cheval, domestiqué deux fois (2)</td><td><a href="https://commons.wikimedia.org/wiki/File:%C3%84gyptischer_Maler_um_1355_v._Chr._001.jpg">Peintre égyptien, vers 1355 av. J.-C. (coffre de Toutânkhamon)</a></td><td>Domaine public</td></tr></tbody></table></details>
@@ -103,7 +103,7 @@ body{margin:0;font:400 16px/1.6 var(--ak-f-body);background:var(--ak-bg);color:v
 
  <h2 id="musique">Musique</h2>
  <p>Musique de l'accueil composée pour l'atlas par programme (scripts <code>antiquite/musique/gen*.py</code> du dépôt), sans œuvre
-  tierce : CC BY-SA 4.0.</p>
+  tierce : CC BY-SA 4.0.</p>
 
  <h2 id="bibliotheques">Bibliothèques et polices copiées dans le site</h2>
  <table class="pg-t">
@@ -120,9 +120,9 @@ body{margin:0;font:400 16px/1.6 var(--ak-f-body);background:var(--ak-bg);color:v
 
  <h2 id="outils">Outils de construction et de test</h2>
  <ul>
-  <li><a href="https://github.com/mbloch/mapshaper">mapshaper</a> (Matthew Bloch), simplification des tracés : MPL-2.0.</li>
-  <li><a href="https://github.com/svg/svgo">svgo</a>, optimisation des drapeaux : MIT.</li>
-  <li><a href="https://playwright.dev/">Playwright</a> (Microsoft), tests automatiques et captures : Apache-2.0.</li>
+  <li><a href="https://github.com/mbloch/mapshaper">mapshaper</a> (Matthew Bloch), simplification des tracés : MPL-2.0.</li>
+  <li><a href="https://github.com/svg/svgo">svgo</a>, optimisation des drapeaux : MIT.</li>
+  <li><a href="https://playwright.dev/">Playwright</a> (Microsoft), tests automatiques et captures : Apache-2.0.</li>
   <li><a href="https://www.python.org/">Python</a> et <a href="https://nodejs.org/">Node.js</a>, scripts de construction.</li>
   <li>Réalisé avec l'aide de Claude (Anthropic) pour la conception, la rédaction et le code.</li>
  </ul>

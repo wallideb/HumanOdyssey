@@ -8,7 +8,7 @@
 <title>Vue monde — {{nom}} avant l'an 1000</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 
-<link rel="stylesheet" href="../assets/atlas-kit.css?v=a0f0040c">
+<link rel="stylesheet" href="../assets/atlas-kit.css?v=c194acd7">
 <link rel="preload" as="fetch" crossorigin href="../assets/terre_2048.jpg?v=e64ec884">
 <link rel="stylesheet" href="../assets/polices/polices.css">
 <style>
@@ -117,6 +117,7 @@ html,body{margin:0;height:100%;background:#05070d;overflow:hidden;overscroll-beh
 .f-end .ak-next{text-align:left}
 .f-end .ak-link{background:rgba(11,18,32,.74)}
 .f-end .f-cta{margin:22px 0 0}
+.f-cta--sec{margin:-10px 0 20px -22px;gap:0 10px}.f-end .f-cta--sec{margin:4px 0 0 -22px}@media (max-width:720px){.f-screen .f-cta--sec{margin-left:-12px}.f-cta--sec .ak-btn{min-height:44px;padding:0 12px}}   /* liens sans cadre : icône sur la marge du texte */
 /* fenêtres : aide, chapitres, à propos */
 .film dialog{width:min(720px,calc(100vw - 24px));max-height:calc(100dvh - 24px);border:1px solid var(--ak-line);border-radius:14px;background:var(--ak-space-2);color:var(--ak-ink);padding:20px 22px;box-shadow:0 20px 60px rgba(0,0,0,.55);user-select:text;-webkit-user-select:text}
 .film dialog::backdrop{background:rgba(5,7,13,.62)}
@@ -224,7 +225,7 @@ body .ak-toast{bottom:auto;top:calc(var(--clk,110px) + 6px)}   /* messages sous 
 
 <div class="ak-scene ak-stage film" id="stage" data-mode="charge" data-play="0">
  <canvas id="terre" aria-hidden="true"></canvas>
- <canvas id="cv" role="img" aria-label="Globe animé : {{le}} avant l'an 1000, scène par scène"></canvas>
+ <canvas id="cv" role="img" aria-label="Globe animé : {{le}} avant l'an 1000, scène par scène"></canvas>
  <canvas id="nuages" aria-hidden="true"></canvas>
  <canvas id="noms" aria-hidden="true"></canvas>
  <div class="f-shade" aria-hidden="true"></div>
@@ -286,24 +287,24 @@ body .ak-toast{bottom:auto;top:calc(var(--clk,110px) + 6px)}   /* messages sous 
 
  <section class="f-screen" id="start" aria-labelledby="f-h1">
   <div class="f-title">
-   <p class="ak-label">Human Odyssey · le globe</p>
    <h1 class="ak-display" id="f-h1">Après le monde antique</h1>
-   <p class="ak-lead">Choisissez un continent : la caméra s'y rend, puis vous choisissez : son résumé avant l'an 1000, ou l'exploration libre de l'an 1000 à nos jours.</p>
+   <p class="ak-lead">Choisissez un continent : la caméra s'y rend, puis vous choisissez : son résumé avant l'an 1000, ou l'exploration libre de l'an 1000 à nos jours.</p>
    <div class="ak-next" id="conts"></div>
-   <p class="f-meta"><span>Premier essai de la vue monde : les six continents avant l'an 1000. La suite, de l'an 1000 à aujourd'hui, s'explore librement sur le même globe.</span></p>
+   <p class="f-meta"><span>Premier essai de la vue monde : les six continents avant l'an 1000. La suite, de l'an 1000 à aujourd'hui, s'explore librement sur le même globe.</span></p>
   </div>
  </section>
 
  <section class="f-screen" id="ask" aria-labelledby="f-h3">
   <div class="f-ask">
-   <p class="ak-label">Le globe · {{nom}}</p>
    <h2 class="ak-display" id="f-h3">{{Le}}</h2>
-   <p class="ak-lead">Voir d'abord le résumé avant l'an 1000, centré sur {{le}}, ou explorer librement de l'an 1000 à nos jours ?</p>
+   <p class="ak-lead">Voir d'abord le résumé avant l'an 1000, centré sur {{le}}, ou explorer librement de l'an 1000 à nos jours ?</p>
    <p class="f-meta"><span><i data-ak-icon="temps" data-ak-size="16"></i><span id="durT">Environ 8 minutes</span></span><span id="nbS">13 scènes</span><span>Sous-titré</span></p>
    <div class="f-cta">
     <button class="ak-btn ak-btn--pri ak-btn--lg" id="go" type="button"><span data-ak-icon="lecture" data-ak-size="18"></span>Voir le résumé</button>
     <button class="ak-btn ak-btn--lg" id="resume" type="button" hidden></button>
     <a class="ak-btn ak-btn--lg" data-atlas="{{carte}}" data-atlas-hash="annee=1000"><span data-ak-icon="carte" data-ak-size="18"></span>Explorer de l'an 1000 à nos jours</a>
+   </div>
+   <div class="f-cta f-cta--sec">
     <button class="ak-btn ak-btn--lg ak-btn--ghost" data-visites type="button" hidden><span data-ak-icon="visite" data-ak-size="18"></span>Visites guidées</button>
     <button class="ak-btn ak-btn--lg ak-btn--ghost" id="back" type="button"><span data-ak-icon="globe" data-ak-size="18"></span>Autre continent</button>
    </div>
@@ -315,10 +316,12 @@ body .ak-toast{bottom:auto;top:calc(var(--clk,110px) + 6px)}   /* messages sous 
   <div class="f-end">
    <p class="ak-label">Fin du résumé · l'an 1000</p>
    <h2 class="ak-display" id="f-h2">{{Le}}, à partir de l'an 1000</h2>
-   <p class="ak-lead">La suite : le globe en exploration libre, de l'an 1000 à nos jours, avec les États et les événements de tous les continents.</p>
+   <p class="ak-lead">La suite : le globe en exploration libre, de l'an 1000 à nos jours, avec les États et les événements de tous les continents.</p>
    <div class="f-cta">
     <button class="ak-btn ak-btn--pri ak-btn--lg" id="libreBtn" type="button" hidden><span data-ak-icon="globe" data-ak-size="18"></span>Explorer le globe, de l'an 1000 à nos jours</button>
     <button class="ak-btn ak-btn--lg" id="again" type="button"><span data-ak-icon="reprise" data-ak-size="18"></span>Revoir le résumé</button>
+   </div>
+   <div class="f-cta f-cta--sec">
     <button class="ak-btn ak-btn--lg ak-btn--ghost" data-visites type="button" hidden><span data-ak-icon="visite" data-ak-size="18"></span>Visites guidées</button>
     <button class="ak-btn ak-btn--lg ak-btn--ghost" id="back2" type="button"><span data-ak-icon="globe" data-ak-size="18"></span>Autre continent</button>
     <a class="ak-btn ak-btn--lg ak-btn--ghost" data-atlas="accueil"><span data-ak-icon="accueil" data-ak-size="18"></span>Accueil de l'atlas</a>
@@ -347,12 +350,12 @@ body .ak-toast{bottom:auto;top:calc(var(--clk,110px) + 6px)}   /* messages sous 
   </dl>
   <h3>Souris et écran tactile</h3>
   <ul>
-   <li>Cliquez ou touchez l'image pour mettre en pause ou reprendre ; les commandes s'effacent pendant la lecture et reviennent au moindre geste.</li>
-   <li>Glissez pour tourner le globe, molette ou pincement pour zoomer : la lecture continue et la caméra reste où vous l'avez laissée ; « Revenir au film » la ramène.</li>
-      <li>Cliquez un État ou un peuple pour ouvrir sa fiche ; en pause, survolez un lieu pour sa note.</li>
-   <li>Réglages : portée de vue (au-delà, quelques nuages voilent la Terre ; ils s'écartent quand on s'approche) ; dans l'exploration, niveau de détail des événements (Essentiel ou Complet, aussi par le bouton de la barre), thèmes, calque des langues et légende.</li>
-   <li>Exploration : un clic sur un territoire ouvre sa fiche (avec son drapeau quand la carte en a un) ; « Suivre » parcourt l'histoire d'un pays étape par étape ; la loupe cherche un État, un événement ou une visite guidée et y emmène le globe et la frise.</li>
-   <li>Barre du bas : cliquez ou glissez pour aller n'importe où.</li>
+   <li>Cliquez ou touchez l'image pour mettre en pause ou reprendre ; les commandes s'effacent pendant la lecture et reviennent au moindre geste.</li>
+   <li>Glissez pour tourner le globe, molette ou pincement pour zoomer : la lecture continue et la caméra reste où vous l'avez laissée ; « Revenir au film » la ramène.</li>
+      <li>Cliquez un État ou un peuple pour ouvrir sa fiche ; en pause, survolez un lieu pour sa note.</li>
+   <li>Réglages : portée de vue (au-delà, quelques nuages voilent la Terre ; ils s'écartent quand on s'approche) ; dans l'exploration, niveau de détail des événements (Essentiel ou Complet, aussi par le bouton de la barre), thèmes, calque des langues et légende.</li>
+   <li>Exploration : un clic sur un territoire ouvre sa fiche (avec son drapeau quand la carte en a un) ; « Suivre » parcourt l'histoire d'un pays étape par étape ; la loupe cherche un État, un événement ou une visite guidée et y emmène le globe et la frise.</li>
+   <li>Barre du bas : cliquez ou glissez pour aller n'importe où.</li>
   </ul>
   <h3>Ce que l'on voit</h3>
   <ul class="f-leglist f-legend2" id="legende2"></ul>
@@ -361,16 +364,16 @@ body .ak-toast{bottom:auto;top:calc(var(--clk,110px) + 6px)}   /* messages sous 
  <dialog id="about" aria-labelledby="aboutH">
   <button class="ak-btn ak-btn--icon ak-btn--ghost f-x" type="button" data-close aria-label="Fermer"><span data-ak-icon="fermer"></span></button>
  <h2 id="aboutH">À propos et sources</h2>
- <p>Premier essai de la vue monde : le résumé « avant l'an 1000 » de chaque continent, ici {{le}}, joué sur le globe du film « Le monde antique ». Les scènes, leurs textes, leurs dates, leurs lieux et leurs flèches sont ceux du film d'introduction de la carte {{de}} ; seul le rythme change : le texte défile en sous-titres, phrase par phrase, l'horloge atteint chaque année citée quand la phrase la prononce, et la caméra s'approche des lieux nommés.</p>
+ <p>Premier essai de la vue monde : le résumé « avant l'an 1000 » de chaque continent, ici {{le}}, joué sur le globe du film « Le monde antique ». Les scènes, leurs textes, leurs dates, leurs lieux et leurs flèches sont ceux du film d'introduction de la carte {{de}} ; seul le rythme change : le texte défile en sous-titres, phrase par phrase, l'horloge atteint chaque année citée quand la phrase la prononce, et la caméra s'approche des lieux nommés.</p>
  <h3>Ce que l'on voit</h3>
  <ul>
-  <li><b>Entités</b> : {{traces}} Ce sont des reconstructions : une version parmi d'autres des territoires. Les tracés en pointillés sont des peuples sans frontière établie.</li>
-  <li><b>Flèches</b> : schématiques ; seuls leurs points de départ et d'arrivée sont sourcés.</li>
-  <li><b>Nuages</b> : au-delà de la portée de vue (réglable), quelques nuages voilent la Terre et les tracés pâlissent ; ils s'écartent quand la caméra arrive.</li>
-  <li>Fond de carte (relief et côtes actuelles) : Natural Earth, domaine public (« Made with Natural Earth »).</li>
+  <li><b>Entités</b> : {{traces}} Ce sont des reconstructions : une version parmi d'autres des territoires. Les tracés en pointillés sont des peuples sans frontière établie.</li>
+  <li><b>Flèches</b> : schématiques ; seuls leurs points de départ et d'arrivée sont sourcés.</li>
+  <li><b>Nuages</b> : au-delà de la portée de vue (réglable), quelques nuages voilent la Terre et les tracés pâlissent ; ils s'écartent quand la caméra arrive.</li>
+  <li>Fond de carte (relief et côtes actuelles) : Natural Earth, domaine public (« Made with Natural Earth »).</li>
  </ul>
  <h3>Sources et limites</h3>
- <p><b>Cet essai est gratuit et fait pour informer : il peut contenir des erreurs.</b> Les textes ont été rédigés principalement à partir de Wikipédia (en français et en anglais) ; quand Wikipédia est la seule source d'un fait, elle a été jugée suffisante. Les datations de la préhistoire sont des fourchettes ; « avant le présent » compte à partir de 1950. Vérifiez toute information avant de vous en servir. Toute erreur peut être signalée.</p>
+ <p><b>Cet essai est gratuit et fait pour informer : il peut contenir des erreurs.</b> Les textes ont été rédigés principalement à partir de Wikipédia (en français et en anglais) ; quand Wikipédia est la seule source d'un fait, elle a été jugée suffisante. Les datations de la préhistoire sont des fourchettes ; « avant le présent » compte à partir de 1950. Vérifiez toute information avant de vous en servir. Toute erreur peut être signalée.</p>
  <h3>Sources des scènes</h3>
  <ul id="srcList"></ul>
  </dialog>
@@ -387,26 +390,26 @@ body .ak-toast{bottom:auto;top:calc(var(--clk,110px) + 6px)}   /* messages sous 
   <h2 id="porteeH">Réglages</h2>
   <h3>Portée de vue</h3>
   <p>Au-delà de cette distance du centre de l'image, quelques nuages voilent la Terre. Pendant le résumé, la portée s'élargit d'elle-même pour couvrir toute la scène.</p>
-  <p><label for="porteeR">Distance : <output id="porteeV"></output></label><input id="porteeR" type="range" min="500" max="6000" step="100"></p>
+  <p><label for="porteeR">Distance : <output id="porteeV"></output></label><input id="porteeR" type="range" min="500" max="6000" step="100"></p>
   <div id="xReg" hidden>
    <h3>Événements</h3>
-   <p class="f-choix"><label><input type="radio" name="xmode" value="essentiel"> Essentiel : les événements majeurs, avec une pause sur chacun</label>
-    <label><input type="radio" name="xmode" value="complet"> Complet : tous les événements des cartes</label></p>
-   <p>La lecture s'arrête sur les événements de la zone dégagée, au centre de l'image ; ceux de la zone sous les nuages restent visibles sans pause. Une visite guidée, elle, enchaîne ses étapes sans s'arrêter sur les événements.</p>
-   <p class="f-choix"><label><input type="checkbox" id="xAuto"> Enchaîner : chaque carton reste affiché le temps de le lire (5 à 16 secondes), puis la lecture reprend seule ; en visite guidée, les étapes s'enchaînent de même. Décochée, la lecture s'arrête sur chaque carton et chaque étape.</label></p>
-   <p class="f-choix"><label><input type="checkbox" id="xTicks"> Repères sur la frise : un trait par événement (doré : majeur), un losange par étape de visite ; décochée, frise simple</label></p>
+   <p class="f-choix"><label><input type="radio" name="xmode" value="essentiel"> Essentiel : les événements majeurs, avec une pause sur chacun</label>
+    <label><input type="radio" name="xmode" value="complet"> Complet : tous les événements des cartes</label></p>
+   <p>La lecture s'arrête sur les événements de la zone dégagée, au centre de l'image ; ceux de la zone sous les nuages restent visibles sans pause. Une visite guidée, elle, enchaîne ses étapes sans s'arrêter sur les événements.</p>
+   <p class="f-choix"><label><input type="checkbox" id="xAuto"> Enchaîner : chaque carton reste affiché le temps de le lire (5 à 16 secondes), puis la lecture reprend seule ; en visite guidée, les étapes s'enchaînent de même. Décochée, la lecture s'arrête sur chaque carton et chaque étape.</label></p>
+   <p class="f-choix"><label><input type="checkbox" id="xTicks"> Repères sur la frise : un trait par événement (doré : majeur), un losange par étape de visite ; décochée, frise simple</label></p>
    <fieldset><legend>Thèmes affichés</legend><div id="xThemes" class="f-choix"></div></fieldset>
    <h3>Calques</h3>
-   <p class="f-choix"><label><input type="checkbox" id="xLang"> Langues : aires schématiques des grandes langues, reprises des cartes</label></p>
-   <p class="f-choix"><label><input type="checkbox" id="xTW"> Deux mondes (Amériques, Afrique, Océanie) : en brun, nations et pouvoirs locaux ; en bleu, empires, colonies et puissances extérieures ; ailleurs en gris. Un compteur donne leur part de la carte regardée (approximatif).</label></p>
+   <p class="f-choix"><label><input type="checkbox" id="xLang"> Langues : aires schématiques des grandes langues, reprises des cartes</label></p>
+   <p class="f-choix"><label><input type="checkbox" id="xTW"> Deux mondes (Amériques, Afrique, Océanie) : en brun, nations et pouvoirs locaux ; en bleu, empires, colonies et puissances extérieures ; ailleurs en gris. Un compteur donne leur part de la carte regardée (approximatif).</label></p>
    <h3>Légende</h3>
-   <ul class="f-legende"><li><span class="f-lg f-lg--plein"></span>Territoire d'un État ou d'un peuple (tracé historical-basemaps)</li><li><span class="f-lg f-lg--hach"></span>Territoire sous l'autorité d'une autre puissance (hachures à sa couleur)</li><li><span class="f-lg f-lg--ev"></span>Événement (cercle doré : celui du carton ouvert ; contour doré : les États qu'il concerne)</li><li><span class="f-lg f-lg--lang"></span>Aire d'une langue (pointillés)</li></ul>
+   <ul class="f-legende"><li><span class="f-lg f-lg--plein"></span>Territoire d'un État ou d'un peuple (tracé historical-basemaps)</li><li><span class="f-lg f-lg--hach"></span>Territoire sous l'autorité d'une autre puissance (hachures à sa couleur)</li><li><span class="f-lg f-lg--ev"></span>Événement (cercle doré : celui du carton ouvert ; contour doré : les États qu'il concerne)</li><li><span class="f-lg f-lg--lang"></span>Aire d'une langue (pointillés)</li></ul>
   </div>
  </dialog>
  <dialog id="tourDlg" aria-labelledby="tourH">
   <button class="ak-btn ak-btn--icon ak-btn--ghost f-x" type="button" data-close aria-label="Fermer"><span data-ak-icon="fermer"></span></button>
   <h2 id="tourH">Une période, plusieurs continents</h2>
-  <p>Choisissez une période et des continents : la lecture montre la période sur le premier continent, puis reprend au début de la période sur le suivant. Avant l'an 1000, ce sont les résumés commentés ; après l'an 1000, l'exploration libre et ses événements.</p>
+  <p>Choisissez une période et des continents : la lecture montre la période sur le premier continent, puis reprend au début de la période sur le suivant. Avant l'an 1000, ce sont les résumés commentés ; après l'an 1000, l'exploration libre et ses événements.</p>
   <p class="f-tour-ans"><span><label>De <input id="tourA" type="number" step="1" min="1"></label><select id="tourAe" aria-label="Ère du début"><option value="-1">av. J.-C.</option><option value="1">apr. J.-C.</option></select></span>
    <span><label>à <input id="tourB" type="number" step="1" min="1"></label><select id="tourBe" aria-label="Ère de la fin"><option value="-1">av. J.-C.</option><option value="1">apr. J.-C.</option></select></span></p>
   <fieldset><legend>Continents, dans l'ordre où vous les cochez</legend><div id="tourC" class="f-choix"></div></fieldset>

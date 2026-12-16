@@ -958,3 +958,6 @@ Audit par clics réels (`AUDIT_BASE=https://wallideb.github.io/HumanOdyssey/dev/
     « une période, plusieurs continents » garde sa règle.
   - mode Complet, « il faut cliquer 4 ou 5 fois » (État libre d'Irlande, 1922) : chaque clic marchait, mais le carton suivant de la
     même année s'ouvrait aussitôt, sans transition. Date du carton : « 1922 · 1 sur 4 cette année » ; entrée du carton rejouée.
+  - État cité par un carton mais pas encore tracé (Prise d'Aoudaghost, 1054 : les Almoravides n'apparaissent qu'au tracé de 1100,
+    les instantanés de historical-basemaps étant espacés d'un siècle à cette époque) : son prochain tracé connu, à moins de 150 ans,
+    en pointillés dorés avec « Almoravides (tracé de 1100) » (`esquisse()` de `monde/src.html`, choix de l'utilisateur).

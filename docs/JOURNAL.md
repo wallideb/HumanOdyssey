@@ -983,3 +983,9 @@ Audit par clics réels (`AUDIT_BASE=https://wallideb.github.io/HumanOdyssey/dev/
     Sobieski le 12 septembre) ; Tondibi 1591, le Songhaï finit l'année de la bataille (« vers 1430 – 1591 ») et n'a donc plus de tracé :
     `esquisse()` cherche aussi le dernier tracé quand l'État cité ne revient pas (« Songhaï (tracé de 1590) »), étiquette décalée sous
     le nom qui occupe la place ; téléphone : épées plus petites, jamais deux paires l'une sur l'autre (les plus grands États d'abord).
+- Audit par clics complet (18 « FIN ») et planches relues. Corrigé : les visites guidées ouvertes par l'adresse (`&visite=…`,
+  menu de l'accueil, recherche) ne démarraient plus depuis le chargement à la demande (d527b86) : `visites.js` n'était plus chargé
+  à l'entrée dans l'exploration ; l'esquisse d'un État cité cherche en arrière sur 10 ans seulement (Grunwald montrait
+  « Lituanie (tracé de 1300) ») et son étiquette se décale à droite si le carton occupe la place (Tondibi). Ré-audit du globe :
+  bureau 10, téléphone 15 signalements (référence audit2 : 8 et 17) ; test_site TOUT PASSE.
+

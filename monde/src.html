@@ -721,8 +721,8 @@ function draw(st){
   if(C.vu==null||st.g<C.vu-1) C.vu=st.g; const age=st.g-C.vu, cite=MNc&&MNc.c.has(ci); const f=cite?1:age<6?1-smooth(4.5,6,age):0; if(f<=.02) continue;
   M.forEach((n,j)=>glyphe(n,q[0]+(j-(M.length-1)/2)*20,q[1]+17,7.5,clamp((a-.4)/.4,0,1)*.9*f)); } }
  if(mode==="libre"&&LIB&&LIB.esq){ const q=vis(LIB.esq.ll); if(q){ const tx=LIB.esq.n+" (tracé de "+fmtYear(LIB.esq.y,1)+")"; ctx.font=`italic 600 13px "Instrument Sans",system-ui,sans-serif`; const tw=ctx.measureText(tx).width;
-   const dy=[0,20,-20,40].find(d=>free(q[0]-tw/2-3,q[1]+d-9,tw+6,18));   /* sous le nom de l'État qui occupe la place, s'il le faut */
-   if(dy!=null){ const y2=q[1]+dy; boxes.push([q[0]-tw/2-3,y2-9,tw+6,18]); ctx.textAlign="center"; ctx.lineWidth=3.5; ctx.strokeStyle="rgba(5,7,13,.85)"; ctx.strokeText(tx,q[0],y2); ctx.fillStyle="#ffd36b"; ctx.fillText(tx,q[0],y2); } } }
+   let x2=q[0]; const dy=[0,20,-20,40].find(d=>free(x2-tw/2-3,q[1]+d-9,tw+6,18))??(x2+=tw/2,[0,20,-20,40].find(d=>free(x2-tw/2-3,q[1]+d-9,tw+6,18)));   /* sous le nom de l'État qui occupe la place, sinon décalée à droite (carton ouvert à gauche) */
+   if(dy!=null){ const y2=q[1]+dy; boxes.push([x2-tw/2-3,y2-9,tw+6,18]); ctx.textAlign="center"; ctx.lineWidth=3.5; ctx.strokeStyle="rgba(5,7,13,.85)"; ctx.strokeText(tx,x2,y2); ctx.fillStyle="#ffd36b"; ctx.fillText(tx,x2,y2); } } }
  { const MN=mentions(st.sub); if(MN){ const pu=RM?1:.5+.5*Math.sin(performance.now()/260);
    for(const {R,y:yy} of ghosts){ const q=vis(anchor(R)); if(!q) continue; if(MN.l.some(L=>ENTS[R.e].n.startsWith(L.n))) continue; const E=ENTS[R.e], tx=E.n+" ("+(yy<year?"jusqu'en ":"à partir de ")+fmtYear(yy,1)+")";
     ctx.font=`italic 600 13px "Instrument Sans",system-ui,sans-serif`; const tw=ctx.measureText(tx).width; if(!free(q[0]-tw/2-3,q[1]-9,tw+6,18)) continue; boxes.push([q[0]-tw/2-3,q[1]-9,tw+6,18]);
@@ -1074,7 +1074,7 @@ const cardDate=cardEl.querySelector(".ak-card__date");
 function esquisse(E){ const v=E.v[0], ids=[v[6],...(v[7]||[])].filter(Boolean); if(!ids.length) return null; const idsR=R=>R.ids||(R.x?[R.x.id]:[]);
  const vus=new Set(actLibre(LIB.y).flatMap(([R])=>idsR(R))), manque=new Set(ids.filter(i=>!vus.has(i))); if(!manque.size) return null;
  const SY=[...new Set(XA.flatMap(c=>XC[c]?XC[c].ord.map(q=>XC[c].snaps[q].y):[]))], Ys=SY.filter(y=>y>E.y&&y<=E.y+150).sort((a,b)=>a-b)
-  .concat([E.y-1],SY.filter(y=>y<E.y-1&&y>=E.y-150).sort((a,b)=>b-a));   /* sinon le dernier tracé : État disparu l'année même (Songhaï, Tondibi 1591) */
+  .concat([E.y-1],SY.filter(y=>y<E.y-1&&y>=E.y-10).sort((a,b)=>b-a));   /* sinon le dernier tracé : État disparu l'année même (Songhaï, Tondibi 1591) */
  let best=null; for(const Y of Ys){ const L=actLibre(Y).map(([R])=>R).filter(R=>R.f&&idsR(R).some(i=>manque.has(i))); if(L.length){ const big=L.reduce((a,R)=>R.area>a.area?R:a); best={L,y:Y,n:ENTS[big.e].n,ll:anchor(big)}; break; } }
  actLibre(LIB.y); return best; }   // tracés assemblés comme à l'affichage (morceaux des cartes voisines compris), à la date du tracé suivant
 function cartonEv(E){ LIB.ev=E; const v=E.v[0]; const AN=XEV.filter(X=>X.y===E.y&&(X===E||arret(X)));   // plusieurs arrêts la même année (mode Complet) : rang affiché, sinon le carton suivant passe inaperçu
@@ -1116,7 +1116,7 @@ function suivre(c,k){ const X=XF[c], D=X.det[k], cpl=XMODE==="complet"; let ll=L
 function libre(y,cam){ if(!window.ATLAS_EXPLO) return; if(playing||intro) pause(); closeFiche(); subP.hidden=true; uSub=null; subBox=null; const V=VIEW||{};
  LIB={y:clamp(y||XY0,XY0,XY1),ll:cam?cam.ll:V.ll||[10,30],z:clamp(cam?cam.z:V.z||1,.8,9)}; LIB.zc=LIB.z; off={dl:0,dp:0,dz:1}; det=null;
  if(RESUME&&mode!=="libre"){ const z=FILM.scenes.length-1; let f=VIEW.fog>0&&VIEW.fog<3?VIEW.fog:0; for(const R of ROWS) if(!R.vo&&R.sc===z&&R.f) f=Math.max(f,d3.geoDistance(anchor(R),LIB.ll)); portee=clamp(Math.round(f*6371/100)*100,portee,6000); majPortee(); }   // depuis le résumé : la zone dégagée couvre d'abord tout le continent (ses entités de l'an 1000), au moins celle de la dernière image ; le curseur la réduit (utilisateur, 10 décembre 2026)
- chargerExplo("ev"); chargerExplo(FILM.carte); zoneK="";   // les autres continents : quand la zone dégagée les atteint (suivreZone)
+ chargerExplo("ev"); chargerExplo("vis"); chargerExplo(FILM.carte); zoneK="";   // les autres continents : quand la zone dégagée les atteint (suivreZone)
  range.min=XY0; range.max=XY1; range.setAttribute("aria-label","Année"); $("#tmB").textContent=String(XY1); $("#planLab").textContent="Exploration libre"; uYear=uSuf=uEra=""; XVU.clear(); setMode("libre"); friseVisite(); modeBtn.hidden=false; if(!document.querySelector(".f-legend-x")){ const L=document.querySelector("#xReg .f-legende"); if(L){ const d=el("div","f-legend-x ak-glass ak-autohide"); d.setAttribute("aria-hidden","true"); d.appendChild(L.cloneNode(true)); stage.appendChild(d); } } try{ if(!atlasProgress.get("monde.amorce")) setTimeout(()=>{ if(mode!=="libre"||TOUR) return; atlasProgress.set("monde.amorce",1); akToast((atlasTel()?"Touchez":"Cliquez")+" un État pour sa fiche ; glissez la frise ou ▶ pour changer d'époque ; la loupe ouvre les visites guidées et la recherche.",7000,"globe"); },1800); }catch(e){} const xr=$("#xReg"); if(xr) xr.hidden=false; }   // amorce : une fois
 function pasLibre(d){ XVU.clear(); cacheCarton(); LIB.y=clamp((Math.floor(LIB.y/10)+(d>0?1:LIB.y%10?0:-1))*10,XY0,XY1); dirty=true; }   // décennie suivante ou précédente
 const xent=(k,col,n)=>{ let i=XE.get(k); if(i==null){ i=ENTS.length; ENTS.push({n:n||k,col:hexrgb(col||"#8a8a8a"),hach:!!n}); XE.set(k,i); } return i; };

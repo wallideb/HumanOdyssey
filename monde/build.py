@@ -54,6 +54,17 @@ def image(v):   # [src, page, crédit, licence, texte alternatif] de x_images.js
     return [i['src'], i.get('page', ''), i.get('credit', ''), i.get('lic', ''), i.get('alt', '')] if i else 0
 # version d'un événement : [carte, titre, texte, fin, Essentiel, thème, entité, entités mises en avant, source, image]
 EV = [[e['y'], e['ll'], [[v['carte'], v['t'], v['x'], v.get('fin') or 0, 1 if v.get('major') else 0, v.get('type') or '', v.get('ent') or '', v.get('cad') or [], v.get('src') or '', image(v)] for v in e['versions']]] for e in json.load(open(ICI + '/donnees/monde/evenements.json', encoding='utf-8'))]
+# guerres (guerres.json : belligérants, années d'entrée et de sortie comprises) et tournants mondiaux (tournants.json) : 4e élément {g, m}
+GU = json.load(open(ICI + '/donnees/monde/guerres.json', encoding='utf-8'))
+TO = set(json.load(open(ICI + '/donnees/monde/tournants.json', encoding='utf-8'))['ids'])
+_ids = [e['id'] for e in json.load(open(ICI + '/donnees/monde/evenements.json', encoding='utf-8'))]
+for k in (set(GU) - {'_lisez'}) | TO:
+    if k not in _ids: raise SystemExit('guerres.json / tournants.json : événement inconnu ' + k)
+for e, i in zip(EV, _ids):
+    o = {}
+    if i in GU: o['g'] = [[b['cles'], int(b['de'][:4]), int((b.get('a') or GU[i]['fin'])[:4])] for b in GU[i]['belligerants']]   # le globe compte en années
+    if i in TO: o['m'] = 1
+    if o: e.append(o)
 X['vis'] = couche('visites', 'explorerVisites(' + json.dumps([{k: v[k] for k in ('id', 'carte', 'title', 'intro')} | {'steps': [[e['y'], e['lon'], e['lat'], e['place'], e['t'], e['x'], e.get('src') or []] for e in v['steps']]} for v in json.load(open(ICI + '/donnees/monde/visites.json', encoding='utf-8'))], ensure_ascii=False, separators=(',', ':')) + ');')   # visites guidées (fusion.mjs)
 X['ev'] = couche('evenements', 'explorerEv(' + json.dumps(EV, ensure_ascii=False, separators=(',', ':')) + ');')
 # le continent est lu dans l'adresse (#continent=asie) ; changer de continent recharge la page

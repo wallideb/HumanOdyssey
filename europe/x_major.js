@@ -44,5 +44,8 @@ const MAJOR=[
 [1989,"Chute du mur de Berlin"],
 [1991,"Dissolution de l'URSS"],
 [1995,"Massacre de Srebrenica"],
-[2022,"Attaque à grande échelle de l'Ukraine par la Russie"]
-];
+[2022,"Attaque à grande échelle de l'Ukraine par la Russie"],
+[1789,"Abolition des privilèges et Déclaration des droits"],
+[1918,"Armistice de Rethondes"],
+[2010,"Crise de la dette dans la zone euro"],
+[2020,"Pandémie de Covid-19"]];

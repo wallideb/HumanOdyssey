@@ -961,3 +961,21 @@ Audit par clics réels (`AUDIT_BASE=https://wallideb.github.io/HumanOdyssey/dev/
   - État cité par un carton mais pas encore tracé (Prise d'Aoudaghost, 1054 : les Almoravides n'apparaissent qu'au tracé de 1100,
     les instantanés de historical-basemaps étant espacés d'un siècle à cette époque) : son prochain tracé connu, à moins de 150 ans,
     en pointillés dorés avec « Almoravides (tracé de 1100) » (`esquisse()` de `monde/src.html`, choix de l'utilisateur).
+  - Esquisse des Almoravides : pointillés doublés au sud (vers le Mali), dus à une bande étroite d'une autre carte le long du tracé
+    principal. `lignes()` : un segment est intérieur s'il a l'État des deux côtés à 0,05° ou à 0,3°, testé près d'une autre pièce
+    seulement (boîte + 0,5°), et non plus près des lignes de partage entre continents.
+- Guerres et tournants mondiaux (demande de l'utilisateur, 16 décembre 2026) :
+  - **États en guerre** (choix « États en rouge + épées ») : `monde/donnees/monde/guerres.json`, 27 conflits majeurs de l'Essentiel,
+    belligérants et années d'entrée et de sortie relevés dans Wikipédia en français (article cité dans « source » ; un belligérant sans
+    tracé à cette date ou sans date d'entrée dans l'article n'est pas listé). Seconde Guerre mondiale : Pologne, Allemagne, Royaume-Uni,
+    France… en 1939, puis chacun à son entrée (URSS 1941, États-Unis 1941…) ; Japon et Chine depuis 1937 (guerre sino-japonaise).
+    Clés `carte|id[|nom]` (le nom quand l'identifiant couvre aussi des colonies : « france » de la carte d'Afrique = Algérie, AOF…).
+    Sur le globe (`enGuerre`, `guerreR` de `monde/src.html`) : remplissage rouge qui bat, contour rouge, épées croisées au-dessus du
+    nom (une paire par État), tant que l'événement est montré (Essentiel/Complet, thèmes) ; légende complétée.
+  - **Tournants mondiaux** (`monde/donnees/monde/tournants.json`, liste validée par l'utilisateur) : arrêt de l'exploration libre où
+    que l'on regarde, « Tournant mondial » dans la date du carton, trois ondes dorées partent du lieu et font le tour du globe
+    (pas d'ondes si mouvement réduit). Passés dans l'Essentiel : Déclaration des droits, Rethondes, krach de 1929, Hiroshima,
+    11 septembre, crise de la dette (Grèce), Covid-19, guerre sino-japonaise.
+  - Événements ajoutés (sources Wikipédia FR) : « Début de la guerre du Viêt Nam » (1955, carte d'Asie) ; « Faillite de Lehman
+    Brothers, crise financière mondiale » (2008, carte d'Amérique du Nord). Données reconstruites : `moteur/build.py`,
+    `evenements.js`, `fusion.mjs`, `monde/build.py` (contrôle : tout identifiant de `guerres.json`/`tournants.json` doit exister).

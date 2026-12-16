@@ -206,7 +206,7 @@ body .ak-toast{bottom:auto;top:calc(var(--clk,110px) + 6px)}   /* messages sous 
 .film:not([data-mode="libre"]) .f-legend-x{display:none}.film:has(#fiche.is-open) .f-legend-x{opacity:0}@media (max-width:899px){.f-legend-x{display:none}}   /* exploration : la légende des Réglages, aussi à l'écran */
 .f-lg{flex:none;width:22px;height:14px;border-radius:3px;background:rgba(120,160,220,.55);border:1px solid rgba(255,255,255,.7)}
 .f-lg--hach{background:repeating-linear-gradient(45deg,rgba(220,120,90,.8) 0 2px,transparent 2px 5px)}.f-lg--ev{width:12px;height:12px;border-radius:50%;background:#ffd36b;border:2px solid #ffd36b;margin:0 5px}
-.f-lg--lang{background:rgba(160,120,220,.3);border:1.5px dashed rgba(180,140,240,.95)}
+.f-lg--lang{background:rgba(160,120,220,.3);border:1.5px dashed rgba(180,140,240,.95)}.f-lg--guerre{background:rgba(226,52,46,.4);border:1.5px solid rgba(255,96,80,.95)}
 .f-faits{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;margin:12px 0}.f-faits dt{color:var(--ak-muted)}.f-faits dd{margin:0}
 .f-sub{font-weight:600;margin:10px 0 2px}.f-evs{list-style:none;padding:0;margin:0}
 .f-lien{background:none;border:0;padding:4px 0;color:inherit;text-align:left;font:inherit;text-decoration:underline;text-decoration-color:rgba(255,211,107,.6);cursor:pointer}
@@ -484,8 +484,8 @@ const MENT=new Map();
 const THEMES=[["guerre",/\b(guerres?|bataille|conqui|conquet|envahi|invasion|assieg|pill|rasee?s?\b|renvers|tombe\b|ecras|repouss|soumet|sac\b|detrui|revolte|absorbe|avale)/],
  ["union",/\b(unifi|s'unissent|alliance|allies?\b|marient|mariage|federent|traite\b|paix\b)/],["commerce",/\b(commerc|echang|marchand|navires?|routes?\b|soie|epices|ambre|caravan|comptoir)/]];
 const MODES=CULT.map(C=>{ const t=sansAcc(C.n+" "+C.t); return [/chass|cueill|pech/.test(t)?"chasse":null,/agricult|agricol|riz|cultiv|village|manioc|mais\b|banan|\bmil\b/.test(t)?"agri":null,/eleveur|pastor|nomad|cheva/.test(t)?"elev":null].filter(Boolean); });
-function glyphe(type,x,y,s,a){ ctx.save(); ctx.translate(x,y); ctx.globalAlpha=a; ctx.lineCap="round"; ctx.lineJoin="round";
- ctx.fillStyle="rgba(5,7,13,.72)"; ctx.beginPath(); ctx.arc(0,0,s*1.05,0,6.283); ctx.fill(); ctx.strokeStyle="#ffd36b"; ctx.fillStyle="#ffd36b"; ctx.lineWidth=Math.max(1.4,s*.16);
+function glyphe(type,x,y,s,a,c="#ffd36b"){ ctx.save(); ctx.translate(x,y); ctx.globalAlpha=a; ctx.lineCap="round"; ctx.lineJoin="round";
+ ctx.fillStyle="rgba(5,7,13,.72)"; ctx.beginPath(); ctx.arc(0,0,s*1.05,0,6.283); ctx.fill(); ctx.strokeStyle=c; ctx.fillStyle=c; ctx.lineWidth=Math.max(1.4,s*.16);
  const k=s*.62;
  if(type==="guerre"){ for(const sg of [1,-1]){ ctx.beginPath(); ctx.moveTo(-k*sg,k); ctx.lineTo(k*sg,-k); ctx.stroke(); ctx.beginPath(); ctx.moveTo(-k*sg*.55-k*.25*sg,k*.55-k*.25); ctx.lineTo(-k*sg*.55+k*.25*sg,k*.55+k*.25); ctx.stroke(); } }
  else if(type==="union"){ ctx.beginPath(); ctx.arc(-k*.38,0,k*.62,0,6.283); ctx.stroke(); ctx.beginPath(); ctx.arc(k*.38,0,k*.62,0,6.283); ctx.stroke(); }
@@ -655,13 +655,20 @@ function draw(st){
    ctx.setLineDash([3,4]); ctx.strokeStyle=`rgba(255,226,170,${.55*a})`; ctx.lineWidth=1; ctx.beginPath(); ctx.arc(p[0],p[1],r*.78,0,6.283); ctx.stroke(); ctx.setLineDash([]); }
   // États
   ctx.lineJoin="round";
+  const GU=mode==="libre"?enGuerre(year):null, pw=RM?.7:.5+.5*Math.sin(performance.now()/320), EPEES=new Map();
   for(const [R,a0] of act){ const E=ENTS[R.e]; let a=a0; if(mode==="libre"&&TOURP&&TOURP[0].k==="l"&&R.x&&R.x.c!==TOURP[0].c) a*=.22;   /* parcours d'une période : les autres continents en retrait */ else if(focus<9&&d3.geoDistance(anchor(R),c0)>focus) a*=.42;
    const tw=mode==="libre"&&XTWON&&R.x?twCol(R):null, [r,g,b]=tw||E.col, hach=!tw&&E.hach; const q=trace(R); ctx.fillStyle=`rgba(${r},${g},${b},${(tw?.55:hach?.16:E.ppl?.22:E.hl?.6:RESUME?.42:.5)*a})`; q?ctx.fill(q):ctx.fill();
    if(hach){ const ga=ctx.globalAlpha; ctx.globalAlpha=ga*.55*a; ctx.fillStyle=hachure(E.col); q?ctx.fill(q):ctx.fill(); ctx.globalAlpha=ga; }
    if(E.ppl) ctx.setLineDash([4,3]); ctx.strokeStyle=E.hl?`rgba(246,240,226,${.85*a})`:`rgba(${Math.min(255,r+70)},${Math.min(255,g+70)},${Math.min(255,b+70)},${(RESUME?.75:.9)*a})`; ctx.lineWidth=E.hl?1.6:1.1;
    contour(R,q); ctx.setLineDash([]);
+   if(GU&&GU.size&&guerreR(GU,R)){ const q2=trace(R); ctx.fillStyle=`rgba(222,38,34,${(.3+.35*pw)*a})`; q2?ctx.fill(q2):ctx.fill(); ctx.strokeStyle=`rgba(255,80,64,${(.7+.3*pw)*a})`; ctx.lineWidth=2.4; contour(R,q2);
+    const ke=R.x?R.x.c+"|"+R.x.id:R.e, o=EPEES.get(ke); if(a>.35&&(!o||R.area>o.area)) EPEES.set(ke,R); }   /* une paire d'épées par État, sur son plus grand tracé */
    if(mode==="libre"&&enAvant(R)){ ctx.strokeStyle="rgba(255,211,107,.95)"; ctx.lineWidth=2.2; contour(R,trace(R)); } }
+  if(EPEES.size){ for(const R of EPEES.values()){ const q=P(anchor(R)); if(q) glyphe("guerre",q[0],q[1]-30,12,.7+.3*pw,"#ff5a48"); } dirty=!RM||dirty; }   /* épées croisées au-dessus du nom */
   if(mode==="libre"&&LIB&&LIB.esq){ const pu=RM?1:.62+.38*Math.sin(performance.now()/260); ctx.setLineDash([7,5]); for(const R of LIB.esq.L){ ctx.beginPath(); path(R.multi?lignes(R):R.f); ctx.strokeStyle="rgba(5,7,13,.6)"; ctx.lineWidth=4.5; ctx.stroke(); ctx.strokeStyle=`rgba(255,211,107,${pu})`; ctx.lineWidth=2.2; ctx.stroke(); } ctx.setLineDash([]); dirty=!RM; }
+  if(mode==="libre"&&LIB&&LIB.onde&&LIB.ev){ const t=(performance.now()-LIB.onde)/1000;   /* tournant mondial : trois ondes partent du lieu et font le tour du globe */
+   for(let k=0;k<3;k++){ const u=(t-k*.6)/3.4; if(u<=0||u>=1) continue; ctx.beginPath(); path(d3.geoCircle().center(LIB.ev.ll).radius(1+u*120).precision(2)()); ctx.strokeStyle=`rgba(255,211,107,${.9*(1-u)})`; ctx.lineWidth=.8+2.6*(1-u); ctx.stroke(); }
+   if(t<5) dirty=true; else LIB.onde=0; }
   if(mode==="libre"&&XLANGON&&XLANG) for(const A of langAt(year)){ const [r,g2,b]=A.col; ctx.beginPath(); path(A.f); ctx.fillStyle=`rgba(${r},${g2},${b},.3)`; ctx.fill(); ctx.setLineDash([5,4]); ctx.strokeStyle=`rgba(${r},${g2},${b},.9)`; ctx.lineWidth=1.2; ctx.stroke(); ctx.setLineDash([]); }   // calque des langues (aires schématiques des cartes)
   drawArrows(st,P,mode,c0);
   // cités par le sous-titre : contour doré qui pulse (États), halo ravivé (aires culturelles), esquisse pointillée (État absent à cette date)
@@ -1033,7 +1040,7 @@ function pick(e){
 const XA=["europe","asie","afrique","amnord","amsud","oceanie"], XY0=1000, XY1=2026, FR=[XY0,XY1], XC={}, XR=new Map(), XE=new Map();
 let LIB=null, XEV=null, XV=[];
 window.explorer=(c,d)=>{ for(const k in d.snaps) d.snaps[k].y=Math.min(...d.snaps[k].map(s=>s.e[0][0])); d.ord=Object.keys(d.snaps).sort((a,b)=>d.snaps[a].y-d.snaps[b].y); d.geo={}; XC[c]=d; XL={y:null,o:null}; XIDX=null; dirty=true; if($("#cherche").open&&mode==="libre") chercher(); };
-window.explorerEv=L=>{ XEV=L.map(([y,ll,v])=>({y,ll,v,fin:Math.max(y,...v.map(w=>w[3]||0)),maj:v.some(w=>w[4]),th:v[0][5]||"politique",im:(v.find(w=>w[9])||[])[9]||null})).sort((a,b)=>a.y-b.y); XIDX=null; majTicks(); dirty=true; };
+window.explorerEv=L=>{ XEV=L.map(([y,ll,v,o])=>({y,ll,v,g:o&&o.g,m:o&&o.m,fin:Math.max(y,...v.map(w=>w[3]||0)),maj:v.some(w=>w[4]),th:v[0][5]||"politique",im:(v.find(w=>w[9])||[])[9]||null})).sort((a,b)=>a.y-b.y); XIDX=null; majTicks(); dirty=true; };
 /* Essentiel / Complet (mêmes listes que les cartes : Essentiel = événements de x_major.js) ; thèmes masqués ; fiches et langues des cartes
    (monde/outils/fiches.js), chargées à la demande. Lecture : pause sur chaque événement retenu de la zone dégagée (hors des nuages). */
 const XTH=[["politique","Politique"],["conflit","Conflits"],["conquete","Conquêtes"],["fondation","Fondations"],["independance","Indépendances"],["economie","Économie"],["autochtone","Peuples autochtones"],["catastrophe","Catastrophes"],["culture","Culture"]];
@@ -1057,7 +1064,7 @@ const regEv=E=>E.reg||(E.reg=regionOf(E.ll));   // continent d'un événement (c
 const horsTour=E=>TOURP&&TOURP[0].k==="l"&&regEv(E)!==TOURP[0].c;   // parcours d'une période : les événements du continent de l'étape seulement
 // pauses : seulement les événements du continent regardé (centre de la vue) ; ceux des autres continents de la zone dégagée restent
 // affichés et cliquables sans arrêter la lecture (utilisateur, 16 décembre 2026 : l'Afrique avec 4 700 km arrêtait sur l'Europe)
-const arret=E=>evVu(E)&&!horsTour(E)&&(TOURP||d3.geoDistance(E.ll,VIEW.ll)<=VIEW.fog&&regEv(E)===regionOf(VIEW.ll));
+const arret=E=>evVu(E)&&!horsTour(E)&&(E.m||TOURP||d3.geoDistance(E.ll,VIEW.ll)<=VIEW.fog&&regEv(E)===regionOf(VIEW.ll));
 function pauseEv(y0,y1){ if(!XEV||!VIEW||TOUR) return null; for(const E of XEV){ if(E.y<y0) continue; if(E.y>y1) break; if(XVU.has(E)||!arret(E)) continue; XVU.add(E); return E; } return null; }
 const cardDate=cardEl.querySelector(".ak-card__date");
 /* État cité par le carton mais pas encore tracé à cette date (les tracés des cartes vont d'instantané en instantané : 1000, 1100…) :
@@ -1068,15 +1075,18 @@ function esquisse(E){ const v=E.v[0], ids=[v[6],...(v[7]||[])].filter(Boolean); 
  let best=null; for(const Y of Ys){ const L=actLibre(Y).map(([R])=>R).filter(R=>R.f&&idsR(R).some(i=>manque.has(i))); if(L.length){ const big=L.reduce((a,R)=>R.area>a.area?R:a); best={L,y:Y,n:ENTS[big.e].n,ll:anchor(big)}; break; } }
  actLibre(LIB.y); return best; }   // tracés assemblés comme à l'affichage (morceaux des cartes voisines compris), à la date du tracé suivant
 function cartonEv(E){ LIB.ev=E; const v=E.v[0]; const AN=XEV.filter(X=>X.y===E.y&&(X===E||arret(X)));   // plusieurs arrêts la même année (mode Complet) : rang affiché, sinon le carton suivant passe inaperçu
- cardDate.textContent=datesEv(E)+(AN.length>1?" · "+(AN.indexOf(E)+1)+" sur "+AN.length+" cette année":"")+(E.v.length>1?" · "+E.v.length+" récits":"");
+ cardDate.textContent=(E.m?"Tournant mondial · ":"")+datesEv(E)+(AN.length>1?" · "+(AN.indexOf(E)+1)+" sur "+AN.length+" cette année":"")+(E.v.length>1?" · "+E.v.length+" récits":"");
  if(cardEl.classList.contains("on")){ cardEl.style.transition="none"; cardEl.classList.remove("on"); void cardEl.offsetWidth; cardEl.style.transition=""; }   /* carton suivant : l'entrée est rejouée */
  $("#cardT").textContent=v[1]; $("#cardD").textContent=v[2];
  const old=cardEl.querySelector("figure"); if(old) old.remove(); const im=E.im;
  if(im){ const fig=el("figure","ak-card__img"), img=el("img"); img.alt=im[4]||""; img.onerror=()=>fig.remove(); img.src=im[0]; fig.appendChild(img); const fc=el("figcaption");
   if(im[1]){ const a=el("a",null,im[2]||"Wikimedia Commons"); a.href=im[1]; a.target="_blank"; a.rel="noopener"; fc.appendChild(a); } else fc.append(im[2]||""); if(im[3]) fc.append(", "+im[3]); fig.appendChild(fc); cardEl.prepend(fig); }
  { const q=()=>LIB.fly&&LIB.fly.b.ll===E.ll?(LIB.c||[W/2,H/2]):ecran(E.ll); placerPres(cardEl,q()); const im2=cardEl.querySelector("figure img"); if(im2) im2.addEventListener("load",()=>{ if(LIB&&LIB.ev===E) placerPres(cardEl,q()); }); }   // grand écran : près du lieu de l'événement (après le vol s'il y en a un)
- LIB.cad=new Set([v[6],...(v[7]||[])].filter(Boolean)); LIB.esq=esquisse(E); if(TEL) voleLibre(E.ll,LIB.z,E.y);   /* téléphone : le lieu au-dessus du carton */ cardBar.style.width="0%"; uCard=-2; cardEl.classList.add("on"); LOG.push({e:"carton libre",y:E.y,t:v[1]}); dirty=true; }
-function cacheCarton(){ if(!LIB) return; LIB.hold=0; if(!LIB.ev) return; LIB.ev=null; LIB.cad=null; LIB.esq=null; cardEl.classList.remove("on"); dirty=true; }
+ LIB.cad=new Set([v[6],...(v[7]||[])].filter(Boolean)); LIB.esq=esquisse(E); LIB.onde=E.m&&!RM?performance.now():0; if(TEL) voleLibre(E.ll,LIB.z,E.y);   /* téléphone : le lieu au-dessus du carton */ cardBar.style.width="0%"; uCard=-2; cardEl.classList.add("on"); LOG.push({e:"carton libre",y:E.y,t:v[1]}); dirty=true; }
+function cacheCarton(){ if(!LIB) return; LIB.hold=0; if(!LIB.ev) return; LIB.ev=null; LIB.cad=null; LIB.esq=null; LIB.onde=0; cardEl.classList.remove("on"); dirty=true; }
+let GUC=null;   /* États en guerre : clés carte|id, de leur entrée en guerre à leur sortie (guerres.json) */
+const enGuerre=y=>{ if(GUC&&GUC.y===y&&GUC.n===XEV) return GUC.s; const s=new Set(), Y=Math.floor(y); if(XEV) for(const E of XEV) if(E.g&&Y>=E.y&&evVu(E)) for(const [k,a,b] of E.g) if(Y>=a&&Y<=b) k.forEach(i=>s.add(i)); GUC={y,n:XEV,s}; return s; };
+const guerreR=(G,R)=>(R.cis||(R.x?[R.x.c+"|"+R.x.id]:[])).some(k=>G.has(k)||G.has(k+"|"+ENTS[R.e].n));   /* carte|id, ou carte|id|nom quand l'identifiant couvre aussi des colonies */
 const enAvant=R=>LIB&&LIB.cad&&(R.ids?R.ids.some(i=>LIB.cad.has(i)):R.x&&LIB.cad.has(R.x.id));   // entités de l'événement du carton
 function chargerFiches(c,f){ if(XF[c]) return setTimeout(()=>f(XF[c])); const q=XF["_"+c]||(XF["_"+c]=[]); q.push(f); if(q.length>1) return;   // setTimeout : rappel toujours après la construction de la fiche
  const s=document.createElement("script"); s.src=ATLAS_FICHES[c]; s.onerror=()=>{ delete XF["_"+c]; s.remove(); console.error("fiches introuvables",c); };   /* un nouveau clic retente */ document.head.append(s); }
@@ -1124,7 +1134,7 @@ function actLibre(y){ if(y===XL.y) return XL.o; const o=[], K={};   // contours 
  // zones sur le globe : les morceaux d'un même État, d'une carte à l'autre, n'en font qu'un (un remplissage, un contour, un nom)
  const by=new Map(); for(const R of o){ const L=by.get(R.e); if(L) L.push(R); else by.set(R.e,[R]); }
  const out=[]; for(const [e,L] of by){ if(L.length===1){ out.push([L[0],1]); continue; } const key=L.map(R=>R.k).join("~"); let M=XM.get(key);
-  if(!M){ const big=L.reduce((a,R)=>R.area>a.area?R:a); M={f:{type:"Feature",properties:{},geometry:{type:"MultiPolygon",coordinates:L.flatMap(R=>R.f.geometry.type==="Polygon"?[R.f.geometry.coordinates]:R.f.geometry.coordinates)}},e,area:L.reduce((a,R)=>a+R.area,0),x:big.x,ids:[...new Set(L.map(R=>R.x.id))],anc:anchor(big),multi:1}; XM.set(key,M); }
+  if(!M){ const big=L.reduce((a,R)=>R.area>a.area?R:a); M={f:{type:"Feature",properties:{},geometry:{type:"MultiPolygon",coordinates:L.flatMap(R=>R.f.geometry.type==="Polygon"?[R.f.geometry.coordinates]:R.f.geometry.coordinates)}},e,area:L.reduce((a,R)=>a+R.area,0),x:big.x,ids:[...new Set(L.map(R=>R.x.id))],cis:L.map(R=>R.x.c+"|"+R.x.id),anc:anchor(big),multi:1}; XM.set(key,M); }
   out.push([M,1]); }
  XL={y,o:out,raw:o}; return out; }
 /* résumé → exploration (utilisateur, 10 décembre 2026) : les entités de la fin du résumé que les cartes ne tracent pas (aires de

@@ -1,6 +1,6 @@
 # Événements racontés par plusieurs cartes (produit par monde/outils/fusion.mjs)
 
-1113 événements des six cartes → 1094 événements sur le globe ; 19 sont racontés par plusieurs cartes.
+1115 événements des six cartes → 1096 événements sur le globe ; 19 sont racontés par plusieurs cartes.
 Écarts à relire : 2 de date, 11 de lieu (plus de 300 km). Liens « partie de » : 3, « suite » : 1.
 Un écart de lieu est souvent voulu : chaque carte place le fait là où il touche son continent (traité signé en Europe, ligne de partage en Amérique).
 
@@ -11,7 +11,7 @@ Un écart de lieu est souvent voulu : chaque carte place le fait là où il touc
   - europe · 1884–1885 · Conférence de Berlin · (13.4, 52.5) · Essentiel
   - afrique · 1885 · Conférence de Berlin · (13.1, -5.8) · Essentiel
 - **2020-pandemie-de-covid-19** — écart de lieu : 8645 km
-  - europe · 2020–2022 · Pandémie de Covid-19 · (9.7, 45.7)
+  - europe · 2020–2022 · Pandémie de Covid-19 · (9.7, 45.7) · Essentiel
   - asie · 2020 · Pandémie de Covid-19 · (114.3, 30.6)
 - **1494-traite-de-tordesillas** — écart de lieu : 6476 km
   - europe · 1494 · Traité de Tordesillas · (-5.0, 41.5)

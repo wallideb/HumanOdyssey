@@ -1,0 +1,864 @@
+{
+ "_lisez": "Guerres affichées sur le globe (États en rouge qui bat, épées croisées) : clé = identifiant de evenements.json ; « cles » = carte|identifiant[|nom] des tracés du globe ; « de »/« a » = entrée et sortie (AAAA ou AAAA-MM, mois quand l'article le donne ; le globe compte en années), « a » absent = fin de la guerre. Belligérants et dates relevés dans Wikipédia en français (« source ») le 16 décembre 2026 ; un belligérant sans tracé sur le globe à cette date ou sans date d'entrée dans l'article n'est pas listé.",
+ "1071-bataille-de-manzikert": {
+  "source": "https://fr.wikipedia.org/wiki/Bataille_de_Manzikert",
+  "fin": "1071-08",
+  "belligerants": [
+   {
+    "nom": "Empire byzantin",
+    "cles": [
+     "europe|byzantium",
+     "europe|byzantine",
+     "asie|byzantine"
+    ],
+    "de": "1071-08"
+   },
+   {
+    "nom": "Seldjoukides",
+    "cles": [
+     "asie|seljuk"
+    ],
+    "de": "1071-08"
+   }
+  ]
+ },
+ "1096-depart-de-la-premiere-croisade": {
+  "source": "https://fr.wikipedia.org/wiki/Première_croisade",
+  "fin": "1099",
+  "belligerants": [
+   {
+    "nom": "Croisés (royaume de France)",
+    "cles": [
+     "europe|france"
+    ],
+    "de": "1096"
+   },
+   {
+    "nom": "Croisés (Saint-Empire)",
+    "cles": [
+     "europe|hre"
+    ],
+    "de": "1096"
+   },
+   {
+    "nom": "États pontificaux",
+    "cles": [
+     "europe|papal"
+    ],
+    "de": "1096"
+   },
+   {
+    "nom": "Royaume d'Angleterre",
+    "cles": [
+     "europe|england"
+    ],
+    "de": "1096"
+   },
+   {
+    "nom": "Empire byzantin",
+    "cles": [
+     "europe|byzantium",
+     "europe|byzantine",
+     "asie|byzantine"
+    ],
+    "de": "1096"
+   },
+   {
+    "nom": "Seldjoukides",
+    "cles": [
+     "asie|seljuk"
+    ],
+    "de": "1096"
+   },
+   {
+    "nom": "Califat fatimide",
+    "cles": [
+     "afrique|fatimid"
+    ],
+    "de": "1096"
+   }
+  ]
+ },
+ "1121-bataille-de-didgori": {
+  "source": "https://fr.wikipedia.org/wiki/Bataille_de_Didgori",
+  "fin": "1121-08",
+  "belligerants": [
+   {
+    "nom": "Royaume de Géorgie",
+    "cles": [
+     "europe|georgia"
+    ],
+    "de": "1121-08"
+   },
+   {
+    "nom": "Seldjoukides",
+    "cles": [
+     "asie|seljuk"
+    ],
+    "de": "1121-08"
+   }
+  ]
+ },
+ "1260-ain-djalout": {
+  "source": "https://fr.wikipedia.org/wiki/Bataille_d'Aïn_Djalout",
+  "fin": "1260-09",
+  "belligerants": [
+   {
+    "nom": "Mamelouks",
+    "cles": [
+     "asie|mamluk"
+    ],
+    "de": "1260-09"
+   },
+   {
+    "nom": "Ayyoubides",
+    "cles": [
+     "afrique|ayyubid"
+    ],
+    "de": "1260-09"
+   },
+   {
+    "nom": "Empire mongol (Ilkhanat)",
+    "cles": [
+     "asie|mongol"
+    ],
+    "de": "1260-09"
+   },
+   {
+    "nom": "Royaume de Géorgie",
+    "cles": [
+     "europe|georgia"
+    ],
+    "de": "1260-09"
+   }
+  ]
+ },
+ "1389-bataille-de-kosovo": {
+  "source": "https://fr.wikipedia.org/wiki/Bataille_de_Kosovo_Polje",
+  "fin": "1389-06",
+  "belligerants": [
+   {
+    "nom": "Empire ottoman",
+    "cles": [
+     "asie|ottoman",
+     "europe|ottoman"
+    ],
+    "de": "1389-06"
+   },
+   {
+    "nom": "Serbie",
+    "cles": [
+     "europe|serbia"
+    ],
+    "de": "1389-06"
+   }
+  ]
+ },
+ "1410-bataille-de-grunwald": {
+  "source": "https://fr.wikipedia.org/wiki/Bataille_de_Grunwald",
+  "fin": "1410-07",
+  "belligerants": [
+   {
+    "nom": "Ordre Teutonique",
+    "cles": [
+     "europe|teutonic"
+    ],
+    "de": "1410-07"
+   },
+   {
+    "nom": "Pologne et Lituanie",
+    "cles": [
+     "europe|poland"
+    ],
+    "de": "1410-07"
+   },
+   {
+    "nom": "Moldavie",
+    "cles": [
+     "europe|moldavia"
+    ],
+    "de": "1410-07"
+   }
+  ]
+ },
+ "1529-le-jihad-de-gragn": {
+  "source": "https://fr.wikipedia.org/wiki/Ahmed_Ibn_Ibrahim_Al-Ghazi",
+  "fin": "1543-02",
+  "belligerants": [
+   {
+    "nom": "Sultanat d'Adal",
+    "cles": [
+     "afrique|adal"
+    ],
+    "de": "1529"
+   },
+   {
+    "nom": "Éthiopie",
+    "cles": [
+     "afrique|ethiopia"
+    ],
+    "de": "1529"
+   }
+  ]
+ },
+ "1553-bataille-de-tucapel": {
+  "source": "https://fr.wikipedia.org/wiki/Bataille_de_Tucapel",
+  "fin": "1553-12",
+  "belligerants": [
+   {
+    "nom": "Mapuches",
+    "cles": [
+     "amsud|mapuche"
+    ],
+    "de": "1553-12"
+   },
+   {
+    "nom": "Empire espagnol (vice-royauté du Pérou)",
+    "cles": [
+     "amsud|peru_v"
+    ],
+    "de": "1553-12"
+   }
+  ]
+ },
+ "1591-bataille-de-tondibi": {
+  "source": "https://fr.wikipedia.org/wiki/Bataille_de_Tondibi",
+  "fin": "1591-03",
+  "belligerants": [
+   {
+    "nom": "Sultanat saadien",
+    "cles": [
+     "afrique|saadi"
+    ],
+    "de": "1591-03"
+   }
+  ]
+ },
+ "1598-bataille-de-curalaba": {
+  "source": "https://fr.wikipedia.org/wiki/Bataille_de_Curalaba",
+  "fin": "1598-12",
+  "belligerants": [
+   {
+    "nom": "Mapuches",
+    "cles": [
+     "amsud|mapuche"
+    ],
+    "de": "1598-12"
+   },
+   {
+    "nom": "Empire espagnol (vice-royauté du Pérou)",
+    "cles": [
+     "amsud|peru_v"
+    ],
+    "de": "1598-12"
+   }
+  ]
+ },
+ "1618-guerre-de-trente-ans": {
+  "source": "https://fr.wikipedia.org/wiki/Guerre_de_Trente_Ans",
+  "fin": "1648-10",
+  "belligerants": [
+   {
+    "nom": "Saint-Empire",
+    "cles": [
+     "europe|hre"
+    ],
+    "de": "1618-05"
+   },
+   {
+    "nom": "Espagne",
+    "cles": [
+     "europe|spain|Espagne"
+    ],
+    "de": "1618"
+   },
+   {
+    "nom": "Danemark-Norvège",
+    "cles": [
+     "europe|denmark|Danemark-Norvège"
+    ],
+    "de": "1625",
+    "a": "1629"
+   },
+   {
+    "nom": "Suède",
+    "cles": [
+     "europe|sweden"
+    ],
+    "de": "1630"
+   },
+   {
+    "nom": "France",
+    "cles": [
+     "europe|france|Royaume de France"
+    ],
+    "de": "1635"
+   }
+  ]
+ },
+ "1683-bataille-de-vienne": {
+  "source": "https://fr.wikipedia.org/wiki/Siège_de_Vienne_(1683)",
+  "fin": "1683-09",
+  "belligerants": [
+   {
+    "nom": "Empire ottoman",
+    "cles": [
+     "asie|ottoman",
+     "europe|ottoman"
+    ],
+    "de": "1683-07"
+   },
+   {
+    "nom": "Saint-Empire",
+    "cles": [
+     "europe|hre",
+     "europe|austria"
+    ],
+    "de": "1683-07"
+   },
+   {
+    "nom": "République des Deux Nations",
+    "cles": [
+     "europe|poland_lit"
+    ],
+    "de": "1683-09"
+   }
+  ]
+ },
+ "1824-ayacucho": {
+  "source": "https://fr.wikipedia.org/wiki/Bataille_d'Ayacucho",
+  "fin": "1824-12",
+  "belligerants": [
+   {
+    "nom": "Vice-royauté du Pérou (Espagne)",
+    "cles": [
+     "amsud|peru_v"
+    ],
+    "de": "1824-12"
+   },
+   {
+    "nom": "Grande-Colombie",
+    "cles": [
+     "amsud|gran_colombia"
+    ],
+    "de": "1824-12"
+   }
+  ]
+ },
+ "1839-premiere-guerre-de-l-opium": {
+  "source": "https://fr.wikipedia.org/wiki/Première_guerre_de_l'opium",
+  "fin": "1842-08",
+  "belligerants": [
+   {
+    "nom": "Royaume-Uni",
+    "cles": [
+     "europe|uk"
+    ],
+    "de": "1839-09"
+   },
+   {
+    "nom": "Qing",
+    "cles": [
+     "asie|qing"
+    ],
+    "de": "1839-09"
+   }
+  ]
+ },
+ "1861-guerre-de-secession": {
+  "source": "https://fr.wikipedia.org/wiki/Guerre_de_Sécession",
+  "fin": "1865-04",
+  "belligerants": [
+   {
+    "nom": "Union",
+    "cles": [
+     "amnord|M:United States of America"
+    ],
+    "de": "1861-04"
+   },
+   {
+    "nom": "États confédérés",
+    "cles": [
+     "amnord|csa"
+    ],
+    "de": "1861-04"
+   }
+  ]
+ },
+ "1864-guerre-de-la-triple-alliance": {
+  "source": "https://fr.wikipedia.org/wiki/Guerre_de_la_Triple-Alliance",
+  "fin": "1870-03",
+  "belligerants": [
+   {
+    "nom": "Paraguay",
+    "cles": [
+     "amsud|paraguay_c"
+    ],
+    "de": "1864-11"
+   },
+   {
+    "nom": "Empire du Brésil",
+    "cles": [
+     "amsud|brazil_emp"
+    ],
+    "de": "1864-11"
+   },
+   {
+    "nom": "Argentine",
+    "cles": [
+     "amsud|M:Argentina"
+    ],
+    "de": "1865-04"
+   },
+   {
+    "nom": "Uruguay",
+    "cles": [
+     "amsud|M:Uruguay"
+    ],
+    "de": "1865-05"
+   }
+  ]
+ },
+ "1879-guerre-du-pacifique": {
+  "source": "https://fr.wikipedia.org/wiki/Guerre_du_Pacifique_(1879-1884)",
+  "fin": "1883-10",
+  "belligerants": [
+   {
+    "nom": "Chili",
+    "cles": [
+     "amsud|M:Chile"
+    ],
+    "de": "1879-02"
+   },
+   {
+    "nom": "Bolivie",
+    "cles": [
+     "amsud|M:Bolivia"
+    ],
+    "de": "1879-03",
+    "a": "1880"
+   },
+   {
+    "nom": "Pérou",
+    "cles": [
+     "amsud|M:Peru"
+    ],
+    "de": "1879"
+   }
+  ]
+ },
+ "1885-prise-de-khartoum-par-les-mahdistes": {
+  "source": "https://fr.wikipedia.org/wiki/Siège_de_Khartoum",
+  "fin": "1885-01",
+  "belligerants": [
+   {
+    "nom": "Khédivat d'Égypte",
+    "cles": [
+     "afrique|egypt"
+    ],
+    "de": "1884-03"
+   }
+  ]
+ },
+ "1896-victoire-d-adoua": {
+  "source": "https://fr.wikipedia.org/wiki/Bataille_d'Adoua",
+  "fin": "1896-03",
+  "belligerants": [
+   {
+    "nom": "Éthiopie",
+    "cles": [
+     "afrique|ethiopia"
+    ],
+    "de": "1896-03"
+   },
+   {
+    "nom": "Italie",
+    "cles": [
+     "europe|italy"
+    ],
+    "de": "1896-03"
+   }
+  ]
+ },
+ "1914-entree-en-guerre-des-grandes-puissances": {
+  "source": "https://fr.wikipedia.org/wiki/Première_Guerre_mondiale",
+  "fin": "1918-11",
+  "belligerants": [
+   {
+    "nom": "Autriche-Hongrie",
+    "cles": [
+     "europe|austria_hungary"
+    ],
+    "de": "1914-07"
+   },
+   {
+    "nom": "Serbie",
+    "cles": [
+     "europe|serbia"
+    ],
+    "de": "1914-07"
+   },
+   {
+    "nom": "Allemagne",
+    "cles": [
+     "europe|germany"
+    ],
+    "de": "1914-08"
+   },
+   {
+    "nom": "Russie",
+    "cles": [
+     "asie|russia|Empire russe",
+     "europe|russia|Empire russe"
+    ],
+    "de": "1914-08",
+    "a": "1918-03"
+   },
+   {
+    "nom": "France",
+    "cles": [
+     "europe|M:France"
+    ],
+    "de": "1914-08"
+   },
+   {
+    "nom": "Belgique",
+    "cles": [
+     "europe|belgium"
+    ],
+    "de": "1914-08"
+   },
+   {
+    "nom": "Royaume-Uni",
+    "cles": [
+     "europe|uk"
+    ],
+    "de": "1914-08"
+   },
+   {
+    "nom": "Japon",
+    "cles": [
+     "asie|japan|Empire du Japon"
+    ],
+    "de": "1914-08"
+   },
+   {
+    "nom": "Empire ottoman",
+    "cles": [
+     "asie|ottoman",
+     "europe|ottoman"
+    ],
+    "de": "1914-11"
+   },
+   {
+    "nom": "Italie",
+    "cles": [
+     "europe|italy"
+    ],
+    "de": "1915-05"
+   },
+   {
+    "nom": "Bulgarie",
+    "cles": [
+     "europe|bulgaria"
+    ],
+    "de": "1915-10"
+   },
+   {
+    "nom": "Portugal",
+    "cles": [
+     "europe|M:Portugal"
+    ],
+    "de": "1916-03"
+   },
+   {
+    "nom": "Roumanie",
+    "cles": [
+     "europe|romania"
+    ],
+    "de": "1916-08"
+   },
+   {
+    "nom": "États-Unis",
+    "cles": [
+     "amnord|M:United States of America"
+    ],
+    "de": "1917-04"
+   },
+   {
+    "nom": "Grèce",
+    "cles": [
+     "europe|greece"
+    ],
+    "de": "1917-06"
+   }
+  ]
+ },
+ "1937-guerre-sino-japonaise": {
+  "source": "https://fr.wikipedia.org/wiki/Seconde_guerre_sino-japonaise",
+  "fin": "1945-09",
+  "belligerants": [
+   {
+    "nom": "Japon",
+    "cles": [
+     "asie|japan|Empire du Japon"
+    ],
+    "de": "1937-07"
+   },
+   {
+    "nom": "République de Chine",
+    "cles": [
+     "asie|roc|Rép. de Chine"
+    ],
+    "de": "1937-07"
+   }
+  ]
+ },
+ "1939-invasion-de-la-pologne": {
+  "source": "https://fr.wikipedia.org/wiki/Seconde_Guerre_mondiale",
+  "fin": "1945-09",
+  "belligerants": [
+   {
+    "nom": "Pologne",
+    "cles": [
+     "europe|M:Poland"
+    ],
+    "de": "1939-09"
+   },
+   {
+    "nom": "Allemagne",
+    "cles": [
+     "europe|germany"
+    ],
+    "de": "1939-09"
+   },
+   {
+    "nom": "Royaume-Uni",
+    "cles": [
+     "europe|uk"
+    ],
+    "de": "1939-09"
+   },
+   {
+    "nom": "France",
+    "cles": [
+     "europe|M:France"
+    ],
+    "de": "1939-09"
+   },
+   {
+    "nom": "Australie",
+    "cles": [
+     "oceanie|aus_c"
+    ],
+    "de": "1939-09"
+   },
+   {
+    "nom": "Nouvelle-Zélande",
+    "cles": [
+     "oceanie|nz_c"
+    ],
+    "de": "1939-09"
+   },
+   {
+    "nom": "Canada",
+    "cles": [
+     "amnord|M:Canada"
+    ],
+    "de": "1939"
+   },
+   {
+    "nom": "Afrique du Sud",
+    "cles": [
+     "afrique|union_sa"
+    ],
+    "de": "1939"
+   },
+   {
+    "nom": "Norvège",
+    "cles": [
+     "europe|norway"
+    ],
+    "de": "1940-04"
+   },
+   {
+    "nom": "Pays-Bas",
+    "cles": [
+     "europe|netherlands"
+    ],
+    "de": "1940-05"
+   },
+   {
+    "nom": "Belgique",
+    "cles": [
+     "europe|belgium"
+    ],
+    "de": "1940-05"
+   },
+   {
+    "nom": "Luxembourg",
+    "cles": [
+     "europe|luxembourg"
+    ],
+    "de": "1940-05"
+   },
+   {
+    "nom": "Italie",
+    "cles": [
+     "europe|italy"
+    ],
+    "de": "1940-06"
+   },
+   {
+    "nom": "Grèce",
+    "cles": [
+     "europe|greece"
+    ],
+    "de": "1940-10"
+   },
+   {
+    "nom": "Bulgarie",
+    "cles": [
+     "europe|bulgaria"
+    ],
+    "de": "1941-03"
+   },
+   {
+    "nom": "Yougoslavie",
+    "cles": [
+     "europe|yugoslavia"
+    ],
+    "de": "1941-04"
+   },
+   {
+    "nom": "Hongrie",
+    "cles": [
+     "europe|M:Hungary"
+    ],
+    "de": "1941-04"
+   },
+   {
+    "nom": "URSS",
+    "cles": [
+     "asie|ussr",
+     "europe|ussr"
+    ],
+    "de": "1941-06"
+   },
+   {
+    "nom": "Roumanie",
+    "cles": [
+     "europe|romania"
+    ],
+    "de": "1941-06"
+   },
+   {
+    "nom": "Finlande",
+    "cles": [
+     "europe|finland"
+    ],
+    "de": "1941-06",
+    "a": "1944"
+   },
+   {
+    "nom": "États-Unis",
+    "cles": [
+     "amnord|M:United States of America"
+    ],
+    "de": "1941-12"
+   },
+   {
+    "nom": "Thaïlande",
+    "cles": [
+     "asie|siam"
+    ],
+    "de": "1941-12"
+   }
+  ]
+ },
+ "1954-guerre-d-algerie": {
+  "source": "https://fr.wikipedia.org/wiki/Guerre_d'Algérie",
+  "fin": "1962-07",
+  "belligerants": [
+   {
+    "nom": "France",
+    "cles": [
+     "europe|M:France"
+    ],
+    "de": "1954-11"
+   },
+   {
+    "nom": "Algérie (FLN)",
+    "cles": [
+     "afrique|M:Algeria",
+     "afrique|france|Algérie"
+    ],
+    "de": "1954-11"
+   }
+  ]
+ },
+ "1955-debut-de-la-guerre-du-viet-nam": {
+  "source": "https://fr.wikipedia.org/wiki/Guerre_du_Viêt_Nam",
+  "fin": "1975-04",
+  "belligerants": [
+   {
+    "nom": "Viêt Nam (Nord et Sud)",
+    "cles": [
+     "asie|M:Vietnam"
+    ],
+    "de": "1955-11"
+   },
+   {
+    "nom": "États-Unis",
+    "cles": [
+     "amnord|M:United States of America"
+    ],
+    "de": "1965",
+    "a": "1973"
+   },
+   {
+    "nom": "Chine",
+    "cles": [
+     "asie|M:China"
+    ],
+    "de": "1965-08",
+    "a": "1973-08"
+   },
+   {
+    "nom": "République khmère",
+    "cles": [
+     "asie|M:Cambodia"
+    ],
+    "de": "1970-10"
+   }
+  ]
+ },
+ "2022-attaque-a-grande-echelle-de-l-ukraine-par-la-russie": {
+  "source": "https://fr.wikipedia.org/wiki/Invasion_de_l'Ukraine_par_la_Russie_en_2022",
+  "fin": "2026",
+  "belligerants": [
+   {
+    "nom": "Russie",
+    "cles": [
+     "asie|M:Russia",
+     "europe|M:Russia"
+    ],
+    "de": "2022-02"
+   },
+   {
+    "nom": "Ukraine",
+    "cles": [
+     "europe|M:Ukraine"
+    ],
+    "de": "2022-02"
+   },
+   {
+    "nom": "Corée du Nord",
+    "cles": [
+     "asie|M:North Korea"
+    ],
+    "de": "2024-11"
+   }
+  ]
+ }
+}

@@ -664,7 +664,8 @@ function draw(st){
    if(GU&&GU.size&&guerreR(GU,R)){ const q2=trace(R); ctx.fillStyle=`rgba(222,38,34,${(.3+.35*pw)*a})`; q2?ctx.fill(q2):ctx.fill(); ctx.strokeStyle=`rgba(255,80,64,${(.7+.3*pw)*a})`; ctx.lineWidth=2.4; contour(R,q2);
     const ke=R.x?R.x.c+"|"+R.x.id:R.e, o=EPEES.get(ke); if(a>.35&&(!o||R.area>o.area)) EPEES.set(ke,R); }   /* une paire d'épées par État, sur son plus grand tracé */
    if(mode==="libre"&&enAvant(R)){ ctx.strokeStyle="rgba(255,211,107,.95)"; ctx.lineWidth=2.2; contour(R,trace(R)); } }
-  if(EPEES.size){ for(const R of EPEES.values()){ const q=P(anchor(R)); if(q) glyphe("guerre",q[0],q[1]-30,12,.7+.3*pw,"#ff5a48"); } dirty=!RM||dirty; }   /* épées croisées au-dessus du nom */
+  if(EPEES.size){ const es=TEL?8.5:12, mis=[]; for(const R of [...EPEES.values()].sort((u,v)=>v.area-u.area)){ const q=P(anchor(R)); if(!q) continue; const x=q[0], y=q[1]-es*2.5;   /* les plus grands d'abord ; pas deux paires d'épées l'une sur l'autre */
+   if(mis.some(([u,v])=>Math.hypot(u-x,v-y)<es*2.6)) continue; mis.push([x,y]); glyphe("guerre",x,y,es,.7+.3*pw,"#ff5a48"); } dirty=!RM||dirty; }   /* épées croisées au-dessus du nom */
   if(mode==="libre"&&LIB&&LIB.esq){ const pu=RM?1:.62+.38*Math.sin(performance.now()/260); ctx.setLineDash([7,5]); for(const R of LIB.esq.L){ ctx.beginPath(); path(R.multi?lignes(R):R.f); ctx.strokeStyle="rgba(5,7,13,.6)"; ctx.lineWidth=4.5; ctx.stroke(); ctx.strokeStyle=`rgba(255,211,107,${pu})`; ctx.lineWidth=2.2; ctx.stroke(); } ctx.setLineDash([]); dirty=!RM; }
   if(mode==="libre"&&LIB&&LIB.onde&&LIB.ev){ const t=(performance.now()-LIB.onde)/1000;   /* tournant mondial : trois ondes partent du lieu et font le tour du globe */
    for(let k=0;k<3;k++){ const u=(t-k*.6)/3.4; if(u<=0||u>=1) continue; ctx.beginPath(); path(d3.geoCircle().center(LIB.ev.ll).radius(1+u*120).precision(2)()); ctx.strokeStyle=`rgba(255,211,107,${.9*(1-u)})`; ctx.lineWidth=.8+2.6*(1-u); ctx.stroke(); }
@@ -720,7 +721,8 @@ function draw(st){
   if(C.vu==null||st.g<C.vu-1) C.vu=st.g; const age=st.g-C.vu, cite=MNc&&MNc.c.has(ci); const f=cite?1:age<6?1-smooth(4.5,6,age):0; if(f<=.02) continue;
   M.forEach((n,j)=>glyphe(n,q[0]+(j-(M.length-1)/2)*20,q[1]+17,7.5,clamp((a-.4)/.4,0,1)*.9*f)); } }
  if(mode==="libre"&&LIB&&LIB.esq){ const q=vis(LIB.esq.ll); if(q){ const tx=LIB.esq.n+" (tracé de "+fmtYear(LIB.esq.y,1)+")"; ctx.font=`italic 600 13px "Instrument Sans",system-ui,sans-serif`; const tw=ctx.measureText(tx).width;
-   if(free(q[0]-tw/2-3,q[1]-9,tw+6,18)){ boxes.push([q[0]-tw/2-3,q[1]-9,tw+6,18]); ctx.textAlign="center"; ctx.lineWidth=3.5; ctx.strokeStyle="rgba(5,7,13,.85)"; ctx.strokeText(tx,q[0],q[1]); ctx.fillStyle="#ffd36b"; ctx.fillText(tx,q[0],q[1]); } } }
+   const dy=[0,20,-20,40].find(d=>free(q[0]-tw/2-3,q[1]+d-9,tw+6,18));   /* sous le nom de l'État qui occupe la place, s'il le faut */
+   if(dy!=null){ const y2=q[1]+dy; boxes.push([q[0]-tw/2-3,y2-9,tw+6,18]); ctx.textAlign="center"; ctx.lineWidth=3.5; ctx.strokeStyle="rgba(5,7,13,.85)"; ctx.strokeText(tx,q[0],y2); ctx.fillStyle="#ffd36b"; ctx.fillText(tx,q[0],y2); } } }
  { const MN=mentions(st.sub); if(MN){ const pu=RM?1:.5+.5*Math.sin(performance.now()/260);
    for(const {R,y:yy} of ghosts){ const q=vis(anchor(R)); if(!q) continue; if(MN.l.some(L=>ENTS[R.e].n.startsWith(L.n))) continue; const E=ENTS[R.e], tx=E.n+" ("+(yy<year?"jusqu'en ":"à partir de ")+fmtYear(yy,1)+")";
     ctx.font=`italic 600 13px "Instrument Sans",system-ui,sans-serif`; const tw=ctx.measureText(tx).width; if(!free(q[0]-tw/2-3,q[1]-9,tw+6,18)) continue; boxes.push([q[0]-tw/2-3,q[1]-9,tw+6,18]);
@@ -1071,7 +1073,8 @@ const cardDate=cardEl.querySelector(".ak-card__date");
    son prochain tracé connu, à moins de 150 ans, en pointillés dorés, comme l'« État absent à cette date » des résumés */
 function esquisse(E){ const v=E.v[0], ids=[v[6],...(v[7]||[])].filter(Boolean); if(!ids.length) return null; const idsR=R=>R.ids||(R.x?[R.x.id]:[]);
  const vus=new Set(actLibre(LIB.y).flatMap(([R])=>idsR(R))), manque=new Set(ids.filter(i=>!vus.has(i))); if(!manque.size) return null;
- const Ys=[...new Set(XA.flatMap(c=>XC[c]?XC[c].ord.map(q=>XC[c].snaps[q].y):[]))].filter(y=>y>E.y&&y<=E.y+150).sort((a,b)=>a-b);
+ const SY=[...new Set(XA.flatMap(c=>XC[c]?XC[c].ord.map(q=>XC[c].snaps[q].y):[]))], Ys=SY.filter(y=>y>E.y&&y<=E.y+150).sort((a,b)=>a-b)
+  .concat([E.y-1],SY.filter(y=>y<E.y-1&&y>=E.y-150).sort((a,b)=>b-a));   /* sinon le dernier tracé : État disparu l'année même (Songhaï, Tondibi 1591) */
  let best=null; for(const Y of Ys){ const L=actLibre(Y).map(([R])=>R).filter(R=>R.f&&idsR(R).some(i=>manque.has(i))); if(L.length){ const big=L.reduce((a,R)=>R.area>a.area?R:a); best={L,y:Y,n:ENTS[big.e].n,ll:anchor(big)}; break; } }
  actLibre(LIB.y); return best; }   // tracés assemblés comme à l'affichage (morceaux des cartes voisines compris), à la date du tracé suivant
 function cartonEv(E){ LIB.ev=E; const v=E.v[0]; const AN=XEV.filter(X=>X.y===E.y&&(X===E||arret(X)));   // plusieurs arrêts la même année (mode Complet) : rang affiché, sinon le carton suivant passe inaperçu

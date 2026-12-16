@@ -979,3 +979,7 @@ Audit par clics réels (`AUDIT_BASE=https://wallideb.github.io/HumanOdyssey/dev/
   - Événements ajoutés (sources Wikipédia FR) : « Début de la guerre du Viêt Nam » (1955, carte d'Asie) ; « Faillite de Lehman
     Brothers, crise financière mondiale » (2008, carte d'Amérique du Nord). Données reconstruites : `moteur/build.py`,
     `evenements.js`, `fusion.mjs`, `monde/build.py` (contrôle : tout identifiant de `guerres.json`/`tournants.json` doit exister).
+  - Vérifications demandées par l'utilisateur : Vienne 1683, entrée de la Pologne en septembre confirmée par l'article (arrivée de
+    Sobieski le 12 septembre) ; Tondibi 1591, le Songhaï finit l'année de la bataille (« vers 1430 – 1591 ») et n'a donc plus de tracé :
+    `esquisse()` cherche aussi le dernier tracé quand l'État cité ne revient pas (« Songhaï (tracé de 1590) »), étiquette décalée sous
+    le nom qui occupe la place ; téléphone : épées plus petites, jamais deux paires l'une sur l'autre (les plus grands États d'abord).

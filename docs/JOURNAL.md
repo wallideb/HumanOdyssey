@@ -956,3 +956,5 @@ Audit par clics réels (`AUDIT_BASE=https://wallideb.github.io/HumanOdyssey/dev/
   - exploration libre : seuls les événements du continent regardé (centre de la vue, `regionOf`) arrêtent la lecture ; ceux des autres
     continents dans la zone dégagée restent affichés et cliquables (l'Afrique à 4 700 km s'arrêtait sur l'Europe). Le parcours
     « une période, plusieurs continents » garde sa règle.
+  - mode Complet, « il faut cliquer 4 ou 5 fois » (État libre d'Irlande, 1922) : chaque clic marchait, mais le carton suivant de la
+    même année s'ouvrait aussitôt, sans transition. Date du carton : « 1922 · 1 sur 4 cette année » ; entrée du carton rejouée.

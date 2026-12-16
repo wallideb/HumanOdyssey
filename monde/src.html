@@ -1054,9 +1054,13 @@ const regEv=E=>E.reg||(E.reg=regionOf(E.ll));   // continent d'un événement (c
 const horsTour=E=>TOURP&&TOURP[0].k==="l"&&regEv(E)!==TOURP[0].c;   // parcours d'une période : les événements du continent de l'étape seulement
 // pauses : seulement les événements du continent regardé (centre de la vue) ; ceux des autres continents de la zone dégagée restent
 // affichés et cliquables sans arrêter la lecture (utilisateur, 16 décembre 2026 : l'Afrique avec 4 700 km arrêtait sur l'Europe)
-function pauseEv(y0,y1){ if(!XEV||!VIEW||TOUR) return null; for(const E of XEV){ if(E.y<y0) continue; if(E.y>y1) break; if(XVU.has(E)||!evVu(E)||horsTour(E)||!TOURP&&(d3.geoDistance(E.ll,VIEW.ll)>VIEW.fog||regEv(E)!==regionOf(VIEW.ll))) continue; XVU.add(E); return E; } return null; }
+const arret=E=>evVu(E)&&!horsTour(E)&&(TOURP||d3.geoDistance(E.ll,VIEW.ll)<=VIEW.fog&&regEv(E)===regionOf(VIEW.ll));
+function pauseEv(y0,y1){ if(!XEV||!VIEW||TOUR) return null; for(const E of XEV){ if(E.y<y0) continue; if(E.y>y1) break; if(XVU.has(E)||!arret(E)) continue; XVU.add(E); return E; } return null; }
 const cardDate=cardEl.querySelector(".ak-card__date");
-function cartonEv(E){ LIB.ev=E; const v=E.v[0]; cardDate.textContent=datesEv(E)+(E.v.length>1?" · "+E.v.length+" récits":""); $("#cardT").textContent=v[1]; $("#cardD").textContent=v[2];
+function cartonEv(E){ LIB.ev=E; const v=E.v[0]; const AN=XEV.filter(X=>X.y===E.y&&(X===E||arret(X)));   // plusieurs arrêts la même année (mode Complet) : rang affiché, sinon le carton suivant passe inaperçu
+ cardDate.textContent=datesEv(E)+(AN.length>1?" · "+(AN.indexOf(E)+1)+" sur "+AN.length+" cette année":"")+(E.v.length>1?" · "+E.v.length+" récits":"");
+ if(cardEl.classList.contains("on")){ cardEl.style.transition="none"; cardEl.classList.remove("on"); void cardEl.offsetWidth; cardEl.style.transition=""; }   /* carton suivant : l'entrée est rejouée */
+ $("#cardT").textContent=v[1]; $("#cardD").textContent=v[2];
  const old=cardEl.querySelector("figure"); if(old) old.remove(); const im=E.im;
  if(im){ const fig=el("figure","ak-card__img"), img=el("img"); img.alt=im[4]||""; img.onerror=()=>fig.remove(); img.src=im[0]; fig.appendChild(img); const fc=el("figcaption");
   if(im[1]){ const a=el("a",null,im[2]||"Wikimedia Commons"); a.href=im[1]; a.target="_blank"; a.rel="noopener"; fc.appendChild(a); } else fc.append(im[2]||""); if(im[3]) fc.append(", "+im[3]); fig.appendChild(fc); cardEl.prepend(fig); }

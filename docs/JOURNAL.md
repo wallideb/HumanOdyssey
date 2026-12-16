@@ -945,3 +945,14 @@ Audit par clics réels (`AUDIT_BASE=https://wallideb.github.io/HumanOdyssey/dev/
   - crédits : colonne « Licence » élargie (`min-width:9.5em`, plus de retour à la ligne tous les deux mots).
   Contrôle : captures bureau et téléphone des écrans d'accueil et de fin relues ; test_site, test_film 70/0, accueil 78 lignes, signalement ;
   audit du globe 8 et 10 signalements (inchangés).
+- **Retours sur le globe (16 décembre 2026)** :
+  - « Continuer » dans les cartons de l'exploration libre sur téléphone : la flèche y était masquée (règle des films) ; toucher le
+    carton ne faisait rien, il fallait deux touches sur lecture (pause puis lecture). Flèche réaffichée en exploration libre seulement ;
+  - vitesse ×2 ajoutée (`ATLAS_VITESSES` du kit : ×1 → ×1,5 → ×2 → ×0,75), pour les films, l'accueil et le globe ;
+  - États à cheval sur deux continents (Turquie, Russie…) : le contour doré de mise en avant traçait la ligne de partage entre leurs
+    morceaux. Contour commun (`contour()`, `lignes()` de `monde/src.html`) : les segments qui ont le même État des deux côtés (test à
+    0,3°, près des lignes de partage seulement) ne sont plus tracés ; l'ancien masque « pair-impair » laissait un trait fin là où les
+    morceaux de deux cartes se chevauchent ou laissent un vide (grilles des cœurs décalées, bords des données) ;
+  - exploration libre : seuls les événements du continent regardé (centre de la vue, `regionOf`) arrêtent la lecture ; ceux des autres
+    continents dans la zone dégagée restent affichés et cliquables (l'Afrique à 4 700 km s'arrêtait sur l'Europe). Le parcours
+    « une période, plusieurs continents » garde sa règle.

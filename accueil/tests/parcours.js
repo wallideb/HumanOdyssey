@@ -194,8 +194,8 @@ const BRUIT=/Failed to load resource/;   // ligne réseau du navigateur pour un 
  /* M. vitesse, compteur d'humains, image agrandie (3 décembre 2026) */
  { const s=await ouvrir(b,'bureau',{hash:'etape=20'}), {pg}=s; const IMG=require('fs').readFileSync(require('path').resolve(__dirname,'../../refonte/globe/terre_4096.jpg'));
   await s.ctx.route(/(commons|upload)\.wikimedia\.org/,r=>r.fulfill({status:200,contentType:'image/jpeg',body:IMG})); await pg.reload(); await pg.waitForTimeout(2500);
-  const v=[]; for(let i=0;i<3;i++){ await pg.click('#bVitesse'); v.push(await pg.textContent('#bVitesse')); }
-  ok('M : vitesse ×1,5 puis ×0,75 puis ×1',v.join(' ')==='×1,5 ×0,75 ×1',v.join(' '));
+  const v=[]; for(let i=0;i<4;i++){ await pg.click('#bVitesse'); v.push(await pg.textContent('#bVitesse')); }
+  ok('M : vitesse ×1,5 puis ×2 puis ×0,75 puis ×1',v.join(' ')==='×1,5 ×2 ×0,75 ×1',v.join(' '));
   const pop=await pg.evaluate(()=>({vis:!document.querySelector('#pop').hidden,t:document.querySelector('#popN').textContent}));
   ok('M : compteur d\'humains affiché (étape du cheval)',pop.vis&&/million/.test(pop.t),pop.t);
   const img=await pg.$('.ac-agrandir');

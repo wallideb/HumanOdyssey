@@ -181,7 +181,7 @@ html,body{margin:0;height:100%;background:#05070d;overflow:hidden;overscroll-beh
 /* téléphone : le film ne s'arrête pas aux cartons, la flèche « Continuer » n'a pas lieu d'être */
 .film.tel .f-xticks i{display:none}   /* téléphone : pas de traits d'événements sur la frise (un peigne illisible) ; les losanges des étapes de visite restent */
 .film.tel.f-tour .f-subs p{font-size:14px;line-height:1.38}
-.film.tel .f-turn-go{display:none}.film.tel .f-turn .ak-card__body{padding-right:12px}.film.tel .f-turn .ak-card__title,.film.tel .f-turn .ak-card__date{padding-right:0}
+.film.tel .f-turn-go{display:none}.film.tel[data-mode="libre"] .f-turn-go{display:inline-flex}.film.tel[data-mode="libre"] #cardT{padding-right:40px}.film.tel .f-turn .ak-card__body{padding-right:12px}.film.tel .f-turn .ak-card__title,.film.tel .f-turn .ak-card__date{padding-right:0}
 /* vue monde : choix du continent, question avant le résumé, lieux, flèches */
 .f-title .ak-next{margin:18px 0 6px;grid-template-columns:repeat(2,minmax(0,1fr))}
 .f-title .ak-link{background:rgba(11,18,32,.74)}
@@ -642,6 +642,7 @@ function draw(st){
  { const pm=tflat<=0?0:tflat>=1?1:2, alpha=1;
   const P=projDe(tflat,rot,Rz,cx,cy), path=[pathO,pathF,pathM][pm];
   const ck=mode==="libre"?[rot,Rz,cx,cy].join():null, PC=ck&&ck===PCK[pm]?PCM[pm]||(PCM[pm]=new Map()):(PCK[pm]=ck,PCM[pm]=null); if(PC&&PC.size>2*act.length+50) PC.clear();   /* les années passent : on ne garde que l'ordre de grandeur des États affichés */
+  const contour=(R,q)=>{ if(R.multi){ ctx.beginPath(); path(lignes(R)); ctx.stroke(); } else q?ctx.stroke(q):ctx.stroke(); };
   const trace=R=>{ if(!PC){ ctx.beginPath(); path(R.f); return null; } let q=PC.get(R); if(!q) PC.set(R,q=new Path2D(pathS[pm](R.f)||"")); return q; };   /* deuxième image immobile et suivantes : Path2D réutilisé */
   ctx.save(); ctx.globalAlpha=alpha;
   if(pm===0){ ctx.beginPath(); ctx.arc(cx,cy,Rz,0,6.283); ctx.clip(); }
@@ -658,8 +659,8 @@ function draw(st){
    const tw=mode==="libre"&&XTWON&&R.x?twCol(R):null, [r,g,b]=tw||E.col, hach=!tw&&E.hach; const q=trace(R); ctx.fillStyle=`rgba(${r},${g},${b},${(tw?.55:hach?.16:E.ppl?.22:E.hl?.6:RESUME?.42:.5)*a})`; q?ctx.fill(q):ctx.fill();
    if(hach){ const ga=ctx.globalAlpha; ctx.globalAlpha=ga*.55*a; ctx.fillStyle=hachure(E.col); q?ctx.fill(q):ctx.fill(); ctx.globalAlpha=ga; }
    if(E.ppl) ctx.setLineDash([4,3]); ctx.strokeStyle=E.hl?`rgba(246,240,226,${.85*a})`:`rgba(${Math.min(255,r+70)},${Math.min(255,g+70)},${Math.min(255,b+70)},${(RESUME?.75:.9)*a})`; ctx.lineWidth=E.hl?1.6:1.1;
-   if(R.multi){ ctx.save(); ctx.beginPath(); ctx.rect(0,0,W,H); path(R.f); ctx.clip("evenodd"); ctx.lineWidth*=2; ctx.beginPath(); path(R.f); ctx.stroke(); ctx.restore(); } else q?ctx.stroke(q):ctx.stroke(); ctx.setLineDash([]);
-   if(mode==="libre"&&enAvant(R)){ ctx.strokeStyle="rgba(255,211,107,.95)"; ctx.lineWidth=2.2; const q2=trace(R); q2?ctx.stroke(q2):ctx.stroke(); } }
+   contour(R,q); ctx.setLineDash([]);
+   if(mode==="libre"&&enAvant(R)){ ctx.strokeStyle="rgba(255,211,107,.95)"; ctx.lineWidth=2.2; contour(R,trace(R)); } }
   if(mode==="libre"&&XLANGON&&XLANG) for(const A of langAt(year)){ const [r,g2,b]=A.col; ctx.beginPath(); path(A.f); ctx.fillStyle=`rgba(${r},${g2},${b},.3)`; ctx.fill(); ctx.setLineDash([5,4]); ctx.strokeStyle=`rgba(${r},${g2},${b},.9)`; ctx.lineWidth=1.2; ctx.stroke(); ctx.setLineDash([]); }   // calque des langues (aires schématiques des cartes)
   drawArrows(st,P,mode,c0);
   // cités par le sous-titre : contour doré qui pulse (États), halo ravivé (aires culturelles), esquisse pointillée (État absent à cette date)
@@ -1051,7 +1052,9 @@ const evVu=E=>(XMODE==="complet"||E.maj)&&!XOFF.has(E.th);
 const XTK=el("div","f-xticks"); rule.appendChild(XTK); let XTICKS=mem.get("monde.reperes")!==false;   // repères de la frise (exploration, visites)
 const regEv=E=>E.reg||(E.reg=regionOf(E.ll));   // continent d'un événement (cœur de carte, monde/outils/coeurs.mjs)
 const horsTour=E=>TOURP&&TOURP[0].k==="l"&&regEv(E)!==TOURP[0].c;   // parcours d'une période : les événements du continent de l'étape seulement
-function pauseEv(y0,y1){ if(!XEV||!VIEW||TOUR) return null; for(const E of XEV){ if(E.y<y0) continue; if(E.y>y1) break; if(XVU.has(E)||!evVu(E)||horsTour(E)||!TOURP&&d3.geoDistance(E.ll,VIEW.ll)>VIEW.fog) continue; XVU.add(E); return E; } return null; }
+// pauses : seulement les événements du continent regardé (centre de la vue) ; ceux des autres continents de la zone dégagée restent
+// affichés et cliquables sans arrêter la lecture (utilisateur, 16 décembre 2026 : l'Afrique avec 4 700 km arrêtait sur l'Europe)
+function pauseEv(y0,y1){ if(!XEV||!VIEW||TOUR) return null; for(const E of XEV){ if(E.y<y0) continue; if(E.y>y1) break; if(XVU.has(E)||!evVu(E)||horsTour(E)||!TOURP&&(d3.geoDistance(E.ll,VIEW.ll)>VIEW.fog||regEv(E)!==regionOf(VIEW.ll))) continue; XVU.add(E); return E; } return null; }
 const cardDate=cardEl.querySelector(".ak-card__date");
 function cartonEv(E){ LIB.ev=E; const v=E.v[0]; cardDate.textContent=datesEv(E)+(E.v.length>1?" · "+E.v.length+" récits":""); $("#cardT").textContent=v[1]; $("#cardD").textContent=v[2];
  const old=cardEl.querySelector("figure"); if(old) old.remove(); const im=E.im;
@@ -1107,11 +1110,22 @@ function actLibre(y){ if(y===XL.y) return XL.o; const o=[], K={};   // contours 
  // zones sur le globe : les morceaux d'un même État, d'une carte à l'autre, n'en font qu'un (un remplissage, un contour, un nom)
  const by=new Map(); for(const R of o){ const L=by.get(R.e); if(L) L.push(R); else by.set(R.e,[R]); }
  const out=[]; for(const [e,L] of by){ if(L.length===1){ out.push([L[0],1]); continue; } const key=L.map(R=>R.k).join("~"); let M=XM.get(key);
-  if(!M){ const big=L.reduce((a,R)=>R.area>a.area?R:a); M={f:{type:"Feature",properties:{},geometry:{type:"MultiPolygon",coordinates:L.flatMap(R=>R.f.geometry.type==="Polygon"?[R.f.geometry.coordinates]:R.f.geometry.coordinates)}},e,area:L.reduce((a,R)=>a+R.area,0),x:big.x,ids:[...new Set(L.map(R=>R.x.id))],anc:anchor(big),multi:1}; XM.set(key,M); }
+  if(!M){ const big=L.reduce((a,R)=>R.area>a.area?R:a); M={f:{type:"Feature",properties:{},geometry:{type:"MultiPolygon",coordinates:L.flatMap(R=>R.f.geometry.type==="Polygon"?[R.f.geometry.coordinates]:R.f.geometry.coordinates)}},e,area:L.reduce((a,R)=>a+R.area,0),x:big.x,ids:[...new Set(L.map(R=>R.x.id))],cs:new Set(L.map(R=>R.k.split("|")[1].split("@")[1]||R.x.c)),anc:anchor(big),multi:1}; XM.set(key,M); }
   out.push([M,1]); }
  XL={y,o:out,raw:o}; return out; }
 /* résumé → exploration (utilisateur, 10 décembre 2026) : les entités de la fin du résumé que les cartes ne tracent pas (aires de
    peuples…) restent sous elles, puis s'effacent en 40 ans ; ni fiche ni clic */
+/* État en plusieurs morceaux (une carte par continent) : contour sans les segments intérieurs, ceux qui ont le même État des deux
+   côtés (Turquie, Russie…) ; les morceaux de deux cartes ne se touchent pas exactement (grilles des cœurs décalées, bords des
+   données), d'où un test à 0,3° de part et d'autre, seulement à moins de 2° d'une ligne de partage. Calculé une fois par État. */
+const dansP=(Q,x,y)=>{ let c=false; for(const r of Q) for(let i=0,j=r.length-1;i<r.length;j=i++){ const a=r[i], b=r[j]; if((a[1]>y)!==(b[1]>y)&&x<(b[0]-a[0])*(y-a[1])/(b[1]-a[1])+a[0]) c=!c; } return c; };   // en lon/lat (plan) : suffit à 0,3° près
+const lignes=M=>{ if(M.ln) return M.ln; const P=M.f.geometry.coordinates, bb=P.map(Q=>d3.extent(Q[0],q=>q[0]).concat(d3.extent(Q[0],q=>q[1]))), cs=M.cs, o=[];
+ const dans=(x,y)=>P.some((Q,k)=>x>=bb[k][0]&&x<=bb[k][1]&&y>=bb[k][2]&&y<=bb[k][3]&&dansP(Q,x,y));
+ const inter=(a,b)=>{ const dx=b[0]-a[0], dy=b[1]-a[1], l=Math.hypot(dx,dy); if(!l||l>90) return false; const mx=(a[0]+b[0])/2, my=(a[1]+b[1])/2;
+  if(new Set([[0,0],[2,0],[-2,0],[0,2],[0,-2]].map(([u,v])=>coeur(mx+u,my+v)).filter(c=>cs.has(c))).size<2) return false;
+  const nx=-dy/l*.3, ny=dx/l*.3; return dans(mx+nx,my+ny)&&dans(mx-nx,my-ny); };
+ for(const Q of P) for(const r of Q){ let cur=[r[0]]; for(let i=1;i<r.length;i++){ if(inter(r[i-1],r[i])){ if(cur.length>1) o.push(cur); cur=[r[i]]; } else cur.push(r[i]); } if(cur.length>1) o.push(cur); }
+ return M.ln={type:"MultiLineString",coordinates:o}; };
 let FD={k:null,L:[]};
 function fondu(y,o){ if(!RESUME||y>=XY0+40) return o; const k=XA.map(c=>XC[c]?1:0).join("")+VOIS.length;
  if(FD.k!==k){ const vs=voisinsAt(XY0), z=FILM.scenes.length-1, n=new Set(o.map(([R])=>ENTS[R.e].n)); FD={k,L:ROWS.filter(R=>R.f&&(R.vo?vs.has(R.vo+R.vs):R.sc===z)&&!n.has(ENTS[R.e].n)&&!o.some(([X])=>d3.geoContains(X.f,anchor(R))))}; }

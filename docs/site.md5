@@ -326,10 +326,10 @@ d01b1bc5110e86d7e39306c9ac674e2d  ./cartes/amerique-du-nord.html
 7fe9640bfcbff71534e0c22dd445ec72  ./cartes/asie.html
 b23afd7a698a28b03bbc661091ac83f1  ./cartes/europe.html
 40165020ba363964d5d97694f6fb9cbc  ./cartes/oceanie.html
-0b47154aeb2f1cd4bf9c85934fe7be39  ./credits.html
-99fca4a02f0ee525ea424bceab820ddf  ./films/antiquite.html
-b36f1db00514f17e6e68d6c2c93cd35f  ./index.html
-68cc9259eef3be0c9542c54c7af2914d  ./mentions-legales.html
+3e919a69be880f9c98390d9fb9e9531b  ./credits.html
+4a9886371911822a7e810b790caa2c50  ./films/antiquite.html
+7732f6eea142647cd3945ec68875a65b  ./index.html
+9237872de30399f70b7cc6296a1bb47c  ./mentions-legales.html
 668bae5fe7eb11f9370c5a3fd76148cb  ./monde/couches/afrique.js
 df1190e4a993b3d42a08049d444b6776  ./monde/couches/amnord.js
 73b6d3f9e98b1e9045ac3a0a7a98289c  ./monde/couches/amsud.js
@@ -351,4 +351,4 @@ cd48258b0679c48472d4768910c71536  ./monde/couches/fiches_oceanie.js
 944c5ed005b2a78a76b7646a2f3f62a4  ./monde/couches/langues.js
 09a62cd80f138bcaaed87233a6825ae3  ./monde/couches/oceanie.js
 510be9cd14235e292d44f145e54f8b53  ./monde/couches/visites.js
-fc92ef14db2dc3111230debcb155bb5d  ./monde/index.html
+bbd4078b997844a66d7dd0e28e5e7fb9  ./monde/index.html

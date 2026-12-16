@@ -1124,7 +1124,7 @@ function actLibre(y){ if(y===XL.y) return XL.o; const o=[], K={};   // contours 
  // zones sur le globe : les morceaux d'un même État, d'une carte à l'autre, n'en font qu'un (un remplissage, un contour, un nom)
  const by=new Map(); for(const R of o){ const L=by.get(R.e); if(L) L.push(R); else by.set(R.e,[R]); }
  const out=[]; for(const [e,L] of by){ if(L.length===1){ out.push([L[0],1]); continue; } const key=L.map(R=>R.k).join("~"); let M=XM.get(key);
-  if(!M){ const big=L.reduce((a,R)=>R.area>a.area?R:a); M={f:{type:"Feature",properties:{},geometry:{type:"MultiPolygon",coordinates:L.flatMap(R=>R.f.geometry.type==="Polygon"?[R.f.geometry.coordinates]:R.f.geometry.coordinates)}},e,area:L.reduce((a,R)=>a+R.area,0),x:big.x,ids:[...new Set(L.map(R=>R.x.id))],cs:new Set(L.map(R=>R.k.split("|")[1].split("@")[1]||R.x.c)),anc:anchor(big),multi:1}; XM.set(key,M); }
+  if(!M){ const big=L.reduce((a,R)=>R.area>a.area?R:a); M={f:{type:"Feature",properties:{},geometry:{type:"MultiPolygon",coordinates:L.flatMap(R=>R.f.geometry.type==="Polygon"?[R.f.geometry.coordinates]:R.f.geometry.coordinates)}},e,area:L.reduce((a,R)=>a+R.area,0),x:big.x,ids:[...new Set(L.map(R=>R.x.id))],anc:anchor(big),multi:1}; XM.set(key,M); }
   out.push([M,1]); }
  XL={y,o:out,raw:o}; return out; }
 /* résumé → exploration (utilisateur, 10 décembre 2026) : les entités de la fin du résumé que les cartes ne tracent pas (aires de
@@ -1133,12 +1133,12 @@ function actLibre(y){ if(y===XL.y) return XL.o; const o=[], K={};   // contours 
    côtés (Turquie, Russie…) ; les morceaux de deux cartes ne se touchent pas exactement (grilles des cœurs décalées, bords des
    données), d'où un test à 0,3° de part et d'autre, seulement à moins de 2° d'une ligne de partage. Calculé une fois par État. */
 const dansP=(Q,x,y)=>{ let c=false; for(const r of Q) for(let i=0,j=r.length-1;i<r.length;j=i++){ const a=r[i], b=r[j]; if((a[1]>y)!==(b[1]>y)&&x<(b[0]-a[0])*(y-a[1])/(b[1]-a[1])+a[0]) c=!c; } return c; };   // en lon/lat (plan) : suffit à 0,3° près
-const lignes=M=>{ if(M.ln) return M.ln; const P=M.f.geometry.coordinates, bb=P.map(Q=>d3.extent(Q[0],q=>q[0]).concat(d3.extent(Q[0],q=>q[1]))), cs=M.cs, o=[];
+const lignes=M=>{ if(M.ln) return M.ln; const P=M.f.geometry.coordinates, bb=P.map(Q=>d3.extent(Q[0],q=>q[0]).concat(d3.extent(Q[0],q=>q[1]))), o=[];
  const dans=(x,y)=>P.some((Q,k)=>x>=bb[k][0]&&x<=bb[k][1]&&y>=bb[k][2]&&y<=bb[k][3]&&dansP(Q,x,y));
- const inter=(a,b)=>{ const dx=b[0]-a[0], dy=b[1]-a[1], l=Math.hypot(dx,dy); if(!l||l>90) return false; const mx=(a[0]+b[0])/2, my=(a[1]+b[1])/2;
-  if(new Set([[0,0],[2,0],[-2,0],[0,2],[0,-2]].map(([u,v])=>coeur(mx+u,my+v)).filter(c=>cs.has(c))).size<2) return false;
-  const nx=-dy/l*.3, ny=dx/l*.3; return dans(mx+nx,my+ny)&&dans(mx-nx,my-ny); };
- for(const Q of P) for(const r of Q){ let cur=[r[0]]; for(let i=1;i<r.length;i++){ if(inter(r[i-1],r[i])){ if(cur.length>1) o.push(cur); cur=[r[i]]; } else cur.push(r[i]); } if(cur.length>1) o.push(cur); }
+ const inter=(a,b,p)=>{ const dx=b[0]-a[0], dy=b[1]-a[1], l=Math.hypot(dx,dy); if(!l||l>90) return false; const mx=(a[0]+b[0])/2, my=(a[1]+b[1])/2;
+  if(!bb.some((B,k)=>k!==p&&mx>=B[0]-.5&&mx<=B[1]+.5&&my>=B[2]-.5&&my<=B[3]+.5)) return false;   /* arête commune possible seulement près d'une autre pièce */
+  return [.05,.3].some(e=>{ const nx=-dy/l*e, ny=dx/l*e; return dans(mx+nx,my+ny)&&dans(mx-nx,my-ny); }); };   /* .05 : bandes étroites ; .3 : jours entre deux cartes */
+ P.forEach((Q,p)=>{ for(const r of Q){ let cur=[r[0]]; for(let i=1;i<r.length;i++){ if(inter(r[i-1],r[i],p)){ if(cur.length>1) o.push(cur); cur=[r[i]]; } else cur.push(r[i]); } if(cur.length>1) o.push(cur); } });
  return M.ln={type:"MultiLineString",coordinates:o}; };
 let FD={k:null,L:[]};
 function fondu(y,o){ if(!RESUME||y>=XY0+40) return o; const k=XA.map(c=>XC[c]?1:0).join("")+VOIS.length;

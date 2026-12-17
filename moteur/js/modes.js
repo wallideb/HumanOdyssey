@@ -30,7 +30,7 @@ MSW.addEventListener("click",e=>{ const b=e.target.closest("button[data-mode]");
 setMode((UXH.get("mode")==="complet"||UXH.get("mode")==="essentiel")?UXH.get("mode"):(lsGet("atlas-mode")||"essentiel"));
 modeReady=true;
 /* résumé d'une fiche pour le mode Essentiel : deux ou trois phrases tirées des rubriques existantes (aucun texte nouveau) */
-function essSentences(t){ return String(t||"").replace(/<[^>]+>/g,"").split(/(?<=[.!?…»])\s+(?=[A-ZÀ-ÖØ-Þ«(])/).map(s=>s.trim()).filter(Boolean); }
+function essSentences(t){ return String(t||"").replace(/<[^>]+>/g,"").split(/(?<=[.!?…]|[.!?…][\s\u00a0]?»)\s+(?=[A-ZÀ-ÖØ-Þ«(])/).map(s=>s.trim()).filter(Boolean); }
 function essHTML(isM,m,e){
  const src=isM?[m[7]]:[e.ori,e.chu,e.col,e.soc], out=[]; let len=0;
  for(const pass of [0,1]) for(const t of src){ const S=essSentences(t); const s=pass===0?S[0]:S[1]; if(!s||out.includes(s)) continue; if(out.length>=3||(out.length&&len+s.length>520)) break; out.push(s); len+=s.length; }

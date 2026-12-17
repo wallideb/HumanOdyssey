@@ -53,7 +53,7 @@ Un écart de lieu est souvent voulu : chaque carte place le fait là où il touc
   - europe · 1552 · Prise de Kazan · (49.1, 55.8)
   - asie · 1552 · Prise de Kazan · (49.1, 55.8)
 - **1941-attaque-de-pearl-harbor**
-  - amnord · 1941 · Attaque de Pearl Harbor · (-158.0, 21.4)
+  - amnord · 1941 · Attaque de Pearl Harbor · (-158.0, 21.4) · Essentiel
   - oceanie · 1941 · Pearl Harbor · (-158.0, 21.4)
 - **1453-prise-de-constantinople-par-mehmed-ii**
   - europe · 1453 · Prise de Constantinople par Mehmed II · (29.0, 41.0) · Essentiel

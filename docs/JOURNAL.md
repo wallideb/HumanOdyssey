@@ -988,4 +988,17 @@ Audit par clics réels (`AUDIT_BASE=https://wallideb.github.io/HumanOdyssey/dev/
   à l'entrée dans l'exploration ; l'esquisse d'un État cité cherche en arrière sur 10 ans seulement (Grunwald montrait
   « Lituanie (tracé de 1300) ») et son étiquette se décale à droite si le carton occupe la place (Tondibi). Ré-audit du globe :
   bureau 10, téléphone 15 signalements (référence audit2 : 8 et 17) ; test_site TOUT PASSE.
+- Relecture des planches des six anciennes cartes (139 planches, trois relecteurs) et revue du code récent du globe :
+  - cartes : barre du haut qui sortait de l'écran sur téléphone (bouton jour/nuit coupé) : logo seul sous 420 px, comme le globe
+    (`moteur/css/m2.css`) ; « Deux mondes » : « peuples d'Océanie » (minuscule en tête seulement, `moteur/js/twoworlds.js`) ;
+    résumé Essentiel des fiches : « » » ne termine une phrase qu'après un point (`essSentences`, fiche Bavière coupée net).
+  - événements : rien d'oublié (1 115 événements des cartes → 1 096 sur le globe + 19 racontés deux fois ; 276 majeurs tous appariés) ;
+    « Attaque de Pearl Harbor » ajoutée à l'Essentiel (entrée des États-Unis dans la guerre, demandée le 16 décembre).
+  - globe : esquisse calculée à l'année de l'événement (ouverture depuis la recherche) ; cache des États en guerre par année, mode et
+    thèmes (thème masqué pris en compte, plus de recalcul à chaque image) ; redessin qui n'est plus annulé par l'esquisse en mouvement
+    réduit ; contours des États en plusieurs pièces gardés tant que la géométrie ne change pas (147 géométries pour 218 contours sur
+    1900-2026) ; clés de belligérants corrigées (`asie|russia|URSS`, `europe|byzantium`) et contrôlées par `monde/build.py`
+    (clé portée par un tracé, sortie après entrée).
+  - non corrigé (cartes en réserve) : sur téléphone, le carton n'est pas recadré au-dessus du lieu (Cahokia caché) ; chevauchements
+    d'étiquettes ; jour d'un pixel entre les pièces de deux cartes (visible sous le rouge de l'URSS).
 

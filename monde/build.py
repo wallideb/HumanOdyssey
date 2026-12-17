@@ -60,6 +60,14 @@ TO = set(json.load(open(ICI + '/donnees/monde/tournants.json', encoding='utf-8')
 _ids = [e['id'] for e in json.load(open(ICI + '/donnees/monde/evenements.json', encoding='utf-8'))]
 for k in (set(GU) - {'_lisez'}) | TO:
     if k not in _ids: raise SystemExit('guerres.json / tournants.json : événement inconnu ' + k)
+_tr = {}   # clés « id » et « id|nom » de chaque carte, telles que ses tracés les portent
+for _c in ('europe', 'asie', 'afrique', 'amnord', 'amsud', 'oceanie'):
+    _tr[_c] = {x for L in json.load(open(ICI + '/donnees/' + _c + '/exploration.json', encoding='utf-8'))['snaps'].values() for f in L for e in f['e'] if e[1] for x in (e[1], e[1] + '|' + e[3])}
+for k, g in GU.items():
+    for b in ([] if k == '_lisez' else g['belligerants']):
+        if (b.get('a') or g['fin']) < b['de']: raise SystemExit('guerres.json : sortie avant entrée, ' + k + ' / ' + b['nom'])
+        for c in b['cles']:
+            if c.split('|', 1)[1] not in _tr[c.split('|')[0]]: raise SystemExit('guerres.json : aucun tracé ne porte la clé ' + c + ' (' + k + ')')
 for e, i in zip(EV, _ids):
     o = {}
     if i in GU: o['g'] = [[b['cles'], int(b['de'][:4]), int((b.get('a') or GU[i]['fin'])[:4])] for b in GU[i]['belligerants']]   # le globe compte en années

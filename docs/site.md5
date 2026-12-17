@@ -320,12 +320,12 @@ ecbc8af2839843ecba5d4059a659c423  ./assets/terre_detail/9_6.jpg
 1603fb44390fbfee73deea6bddd84619  ./assets/terre_detail/9_7.jpg
 a35956a91790a2bfdd8c72ad8d3842a0  ./assets/terre_detail/9_8.jpg
 f72ff287d50d5caf23b1b124a9dea297  ./assets/terre_detail/9_9.jpg
-2683148689311dff388af1752742af8f  ./cartes/afrique.html
-16591aa0a36521c6a43a035365cd9ccc  ./cartes/amerique-du-nord.html
-3591abf46c4aed1ec61ae59590dec29b  ./cartes/amerique-du-sud.html
-c0791cec297483571911d3109cbdb031  ./cartes/asie.html
-374ce0d5791f4cab37ddd96e24fcd141  ./cartes/europe.html
-40165020ba363964d5d97694f6fb9cbc  ./cartes/oceanie.html
+3a3c094469cecb9a2106599136c2fa41  ./cartes/afrique.html
+955ea1c98eb63c3bf150fda11d3ee8a6  ./cartes/amerique-du-nord.html
+02519ab238ae9c1b599ecb451140c1d3  ./cartes/amerique-du-sud.html
+0632e6a7d02e1490a614eefc89578c49  ./cartes/asie.html
+422826ed5591a3f229ff8b0947444f8c  ./cartes/europe.html
+628c9114d582cc4a59d8d3e5f9c5b14e  ./cartes/oceanie.html
 3e919a69be880f9c98390d9fb9e9531b  ./credits.html
 4a9886371911822a7e810b790caa2c50  ./films/antiquite.html
 7732f6eea142647cd3945ec68875a65b  ./index.html
@@ -335,7 +335,7 @@ df1190e4a993b3d42a08049d444b6776  ./monde/couches/amnord.js
 73b6d3f9e98b1e9045ac3a0a7a98289c  ./monde/couches/amsud.js
 d7678fc388fdf33a22122552f7f86dd5  ./monde/couches/asie.js
 088843d6e6a537a33a9524988930d862  ./monde/couches/europe.js
-06f6939b8ac08beb5c37709847ca0ea3  ./monde/couches/evenements.js
+7b4ec818ecaef7360672fb3c86cbfb53  ./monde/couches/evenements.js
 d2bfaece67aafbe7f43ed9eca7acdceb  ./monde/couches/explo_afrique.js
 e268392f1337c2ea65ce8b700909e2db  ./monde/couches/explo_amnord.js
 44f4e81c9650d6099d4cbc1525bf8ea6  ./monde/couches/explo_amsud.js
@@ -351,4 +351,4 @@ cd48258b0679c48472d4768910c71536  ./monde/couches/fiches_oceanie.js
 944c5ed005b2a78a76b7646a2f3f62a4  ./monde/couches/langues.js
 09a62cd80f138bcaaed87233a6825ae3  ./monde/couches/oceanie.js
 510be9cd14235e292d44f145e54f8b53  ./monde/couches/visites.js
-8894d137553df0328c69c2a2f85414c7  ./monde/index.html
+5f653a09b17d98bd1c63202e2a8a7220  ./monde/index.html

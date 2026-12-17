@@ -8,7 +8,7 @@
  /* libellés : constante facultative des données TWCFG={a:"…",b:"…",…} */
  const TW=Object.assign({a:"Nations autochtones",b:"Empires et États",bouton:"Deux mondes",titre:"Regard autochtone : nations autochtones et États sur deux frises qui se rejoignent",aria:"Frise des deux mondes : nations autochtones et États",compteur:"Terres sous contrôle autochtone en",unite:"de terres autochtones",note:"Part de la surface de la carte, d'après ses tracés (approximatif). Le reste : empires, colonies et États.",perte:"terres autochtones qui changent de contrôle",rencontre:"rencontre des deux mondes",autre:"autre contrôle",radio:"Peuples autochtones (terres non cédées)"},(()=>{ const c=typeof TWCFG!=="undefined"&&TWCFG?TWCFG:{}; if(!c.a||c.a==="Nations autochtones") return c;
   /* autre vocabulaire (ex. « Pouvoirs africains ») : les libellés non fournis sont dérivés de a et b, sans le mot « autochtone » */
-  const la=c.a.toLowerCase(), lb=(c.b||"empires et États").toLowerCase();
+  const min=t=>t[0].toLowerCase()+t.slice(1), la=min(c.a), lb=min(c.b||"empires et États");   /* minuscule en tête seulement : « peuples d'Océanie » */
   return Object.assign({titre:`${c.a} et ${lb} sur deux frises qui se rejoignent`,aria:`Frise des deux mondes : ${la} et ${lb}`,compteur:`Part de la carte tenue par les ${la} en`,unite:`: ${la}`,note:"Part de la surface de la carte, d'après ses tracés (approximatif).",perte:"territoires qui changent de contrôle",radio:`${c.a} (territoires sous leur contrôle)`},c); })());
  { const l=$("#fmautl"); if(l){ l.hidden=false; $("#fmautt").textContent=TW.radio; } }
  /* TWCFG.M : les pays actuels (« M:pays », absents de ENT) comptent du côté « a » (ex. Afrique : États indépendants = pouvoirs africains) */

@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-/F8YqXRvbjXZhy0cD2bl2nhWGSP05gh0MvD9jJmYYjA=' 'sha256-2ZgUPpafE8Emx5guesoco9N/XexosxLL2dwUCdRLn4I=' 'sha256-2ibAqufKlnUzOxRhPjR3De9nMQQGZgEZHblsoJ+Xy+E=' 'sha256-SMVcjHTe81eZ4eZRV+HEiP4kV02sy0/svTdVo9U/cqo='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://*.wikimedia.org; media-src 'self' blob:; font-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-2ZgUPpafE8Emx5guesoco9N/XexosxLL2dwUCdRLn4I=' 'sha256-2ibAqufKlnUzOxRhPjR3De9nMQQGZgEZHblsoJ+Xy+E=' 'sha256-GiKBtrFlrWf9eQGpYgqntjILwfJQFWshZyPLk+hZGR0=' 'sha256-SMVcjHTe81eZ4eZRV+HEiP4kV02sy0/svTdVo9U/cqo='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://*.wikimedia.org; media-src 'self' blob:; font-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <script>window.ATLAS_SAME_TAB=true;try{var P=JSON.parse(sessionStorage.getItem("atlas-photo")||"null");sessionStorage.removeItem("atlas-photo");if(P&&Date.now()-P.t<15000&&P.to===location.pathname){window.ATLAS_PHOTO=P;var d=document.documentElement;d.classList.add("ak-noveil","ak-photo");d.style.setProperty("--ak-photo","url("+JSON.stringify(P.src)+")");setTimeout(atlasPhotoFin,4000)}}catch(e){}function atlasPhotoFin(){var d=document.documentElement;if(!d.classList.contains("ak-photo")||d.classList.contains("ak-photo-fin"))return;d.classList.add("ak-photo-fin");setTimeout(function(){d.classList.remove("ak-photo","ak-photo-fin");d.style.removeProperty("--ak-photo")},600)}</script>
 <title>Le monde antique</title>
@@ -1117,7 +1117,7 @@ function draw(st){
    if(mode==="libre"&&enAvant(R)){ ctx.strokeStyle="rgba(255,211,107,.95)"; ctx.lineWidth=2.2; contour(R,trace(R)); } }
   if(EPEES.size){ const es=TEL?8.5:12, mis=[]; for(const R of [...EPEES.values()].sort((u,v)=>v.area-u.area)){ const q=P(anchor(R)); if(!q) continue; const x=q[0], y=q[1]-es*2.5;   /* les plus grands d'abord ; pas deux paires d'épées l'une sur l'autre */
    if(mis.some(([u,v])=>Math.hypot(u-x,v-y)<es*2.6)) continue; mis.push([x,y]); glyphe("guerre",x,y,es,.7+.3*pw,"#ff5a48"); } dirty=!RM||dirty; }   /* épées croisées au-dessus du nom */
-  if(mode==="libre"&&LIB&&LIB.esq){ const pu=RM?1:.62+.38*Math.sin(performance.now()/260); ctx.setLineDash([7,5]); for(const R of LIB.esq.L){ ctx.beginPath(); path(R.multi?lignes(R):R.f); ctx.strokeStyle="rgba(5,7,13,.6)"; ctx.lineWidth=4.5; ctx.stroke(); ctx.strokeStyle=`rgba(255,211,107,${pu})`; ctx.lineWidth=2.2; ctx.stroke(); } ctx.setLineDash([]); dirty=!RM; }
+  if(mode==="libre"&&LIB&&LIB.esq){ const pu=RM?1:.62+.38*Math.sin(performance.now()/260); ctx.setLineDash([7,5]); for(const R of LIB.esq.L){ ctx.beginPath(); path(R.multi?lignes(R):R.f); ctx.strokeStyle="rgba(5,7,13,.6)"; ctx.lineWidth=4.5; ctx.stroke(); ctx.strokeStyle=`rgba(255,211,107,${pu})`; ctx.lineWidth=2.2; ctx.stroke(); } ctx.setLineDash([]); dirty=!RM||dirty; }
   if(mode==="libre"&&LIB&&LIB.onde&&LIB.ev){ const t=(performance.now()-LIB.onde)/1000;   /* tournant mondial : trois ondes partent du lieu et font le tour du globe */
    for(let k=0;k<3;k++){ const u=(t-k*.6)/3.4; if(u<=0||u>=1) continue; ctx.beginPath(); path(d3.geoCircle().center(LIB.ev.ll).radius(1+u*120).precision(2)()); ctx.strokeStyle=`rgba(255,211,107,${.9*(1-u)})`; ctx.lineWidth=.8+2.6*(1-u); ctx.stroke(); }
    if(t<5) dirty=true; else LIB.onde=0; }
@@ -1523,7 +1523,7 @@ const cardDate=cardEl.querySelector(".ak-card__date");
 /* État cité par le carton mais pas encore tracé à cette date (les tracés des cartes vont d'instantané en instantané : 1000, 1100…) :
    son prochain tracé connu, à moins de 150 ans, en pointillés dorés, comme l'« État absent à cette date » des résumés */
 function esquisse(E){ const v=E.v[0], ids=[v[6],...(v[7]||[])].filter(Boolean); if(!ids.length) return null; const idsR=R=>R.ids||(R.x?[R.x.id]:[]);
- const vus=new Set(actLibre(LIB.y).flatMap(([R])=>idsR(R))), manque=new Set(ids.filter(i=>!vus.has(i))); if(!manque.size) return null;
+ const vus=new Set(actLibre(E.y).flatMap(([R])=>idsR(R))), manque=new Set(ids.filter(i=>!vus.has(i))); if(!manque.size) return null;
  const SY=[...new Set(XA.flatMap(c=>XC[c]?XC[c].ord.map(q=>XC[c].snaps[q].y):[]))], Ys=SY.filter(y=>y>E.y&&y<=E.y+150).sort((a,b)=>a-b)
   .concat([E.y-1],SY.filter(y=>y<E.y-1&&y>=E.y-10).sort((a,b)=>b-a));   /* sinon le dernier tracé : État disparu l'année même (Songhaï, Tondibi 1591) */
  let best=null; for(const Y of Ys){ const L=actLibre(Y).map(([R])=>R).filter(R=>R.f&&idsR(R).some(i=>manque.has(i))); if(L.length){ const big=L.reduce((a,R)=>R.area>a.area?R:a); best={L,y:Y,n:ENTS[big.e].n,ll:anchor(big)}; break; } }
@@ -1539,7 +1539,7 @@ function cartonEv(E){ LIB.ev=E; const v=E.v[0]; const AN=XEV.filter(X=>X.y===E.y
  LIB.cad=new Set([v[6],...(v[7]||[])].filter(Boolean)); LIB.esq=esquisse(E); LIB.onde=E.m&&!RM?performance.now():0; if(TEL) voleLibre(E.ll,LIB.z,E.y);   /* téléphone : le lieu au-dessus du carton */ cardBar.style.width="0%"; uCard=-2; cardEl.classList.add("on"); LOG.push({e:"carton libre",y:E.y,t:v[1]}); dirty=true; }
 function cacheCarton(){ if(!LIB) return; LIB.hold=0; if(!LIB.ev) return; LIB.ev=null; LIB.cad=null; LIB.esq=null; LIB.onde=0; cardEl.classList.remove("on"); dirty=true; }
 let GUC=null;   /* États en guerre : clés carte|id, de leur entrée en guerre à leur sortie (guerres.json) */
-const enGuerre=y=>{ if(GUC&&GUC.y===y&&GUC.n===XEV) return GUC.s; const s=new Set(), Y=Math.floor(y); if(XEV) for(const E of XEV) if(E.g&&Y>=E.y&&evVu(E)) for(const [k,a,b] of E.g) if(Y>=a&&Y<=b) k.forEach(i=>s.add(i)); GUC={y,n:XEV,s}; return s; };
+const enGuerre=y=>{ const Y=Math.floor(y), c=Y+"|"+XMODE+"|"+[...XOFF]; if(GUC&&GUC.c===c&&GUC.n===XEV) return GUC.s; const s=new Set(); if(XEV) for(const E of XEV) if(E.g&&Y>=E.y&&evVu(E)) for(const [k,a,b] of E.g) if(Y>=a&&Y<=b) k.forEach(i=>s.add(i)); GUC={c,n:XEV,s}; return s; };   /* refait à chaque année, mode ou thème masqué */
 const guerreR=(G,R)=>(R.cis||(R.x?[R.x.c+"|"+R.x.id]:[])).some(k=>G.has(k)||G.has(k+"|"+ENTS[R.e].n));   /* carte|id, ou carte|id|nom quand l'identifiant couvre aussi des colonies */
 const enAvant=R=>LIB&&LIB.cad&&(R.ids?R.ids.some(i=>LIB.cad.has(i)):R.x&&LIB.cad.has(R.x.id));   // entités de l'événement du carton
 function chargerFiches(c,f){ if(XF[c]) return setTimeout(()=>f(XF[c])); const q=XF["_"+c]||(XF["_"+c]=[]); q.push(f); if(q.length>1) return;   // setTimeout : rappel toujours après la construction de la fiche
@@ -1595,15 +1595,16 @@ function actLibre(y){ if(y===XL.y) return XL.o; const o=[], K={};   // contours 
    peuples…) restent sous elles, puis s'effacent en 40 ans ; ni fiche ni clic */
 /* État en plusieurs morceaux (une carte par continent) : contour sans les segments intérieurs, ceux qui ont le même État des deux
    côtés (Turquie, Russie…) ; les morceaux de deux cartes ne se touchent pas exactement (grilles des cœurs décalées, bords des
-   données), d'où un test à 0,3° de part et d'autre, seulement à moins de 2° d'une ligne de partage. Calculé une fois par État. */
+   données), d'où un test à 0,05° et 0,3° de part et d'autre, seulement près d'une autre pièce (boîte + 0,5°). Gardé d'un instantané à
+   l'autre tant que la géométrie est la même (empreinte : nombre de sommets et somme des coordonnées). */
 const dansP=(Q,x,y)=>{ let c=false; for(const r of Q) for(let i=0,j=r.length-1;i<r.length;j=i++){ const a=r[i], b=r[j]; if((a[1]>y)!==(b[1]>y)&&x<(b[0]-a[0])*(y-a[1])/(b[1]-a[1])+a[0]) c=!c; } return c; };   // en lon/lat (plan) : suffit à 0,3° près
-const lignes=M=>{ if(M.ln) return M.ln; const P=M.f.geometry.coordinates, bb=P.map(Q=>d3.extent(Q[0],q=>q[0]).concat(d3.extent(Q[0],q=>q[1]))), o=[];
+const LN=new Map(), lignes=M=>{ if(M.ln) return M.ln; let v=0, h=0; for(const Q of M.f.geometry.coordinates) for(const r of Q) for(const q of r){ v++; h+=q[0]*7+q[1]; } const K=v+"|"+h; if(LN.has(K)) return M.ln=LN.get(K); const P=M.f.geometry.coordinates, bb=P.map(Q=>d3.extent(Q[0],q=>q[0]).concat(d3.extent(Q[0],q=>q[1]))), o=[];
  const dans=(x,y)=>P.some((Q,k)=>x>=bb[k][0]&&x<=bb[k][1]&&y>=bb[k][2]&&y<=bb[k][3]&&dansP(Q,x,y));
  const inter=(a,b,p)=>{ const dx=b[0]-a[0], dy=b[1]-a[1], l=Math.hypot(dx,dy); if(!l||l>90) return false; const mx=(a[0]+b[0])/2, my=(a[1]+b[1])/2;
   if(!bb.some((B,k)=>k!==p&&mx>=B[0]-.5&&mx<=B[1]+.5&&my>=B[2]-.5&&my<=B[3]+.5)) return false;   /* arête commune possible seulement près d'une autre pièce */
   return [.05,.3].some(e=>{ const nx=-dy/l*e, ny=dx/l*e; return dans(mx+nx,my+ny)&&dans(mx-nx,my-ny); }); };   /* .05 : bandes étroites ; .3 : jours entre deux cartes */
  P.forEach((Q,p)=>{ for(const r of Q){ let cur=[r[0]]; for(let i=1;i<r.length;i++){ if(inter(r[i-1],r[i],p)){ if(cur.length>1) o.push(cur); cur=[r[i]]; } else cur.push(r[i]); } if(cur.length>1) o.push(cur); } });
- return M.ln={type:"MultiLineString",coordinates:o}; };
+ M.ln={type:"MultiLineString",coordinates:o}; LN.set(K,M.ln); return M.ln; };
 let FD={k:null,L:[]};
 function fondu(y,o){ if(!RESUME||y>=XY0+40) return o; const k=XA.map(c=>XC[c]?1:0).join("")+VOIS.length;
  if(FD.k!==k){ const vs=voisinsAt(XY0), z=FILM.scenes.length-1, n=new Set(o.map(([R])=>ENTS[R.e].n)); FD={k,L:ROWS.filter(R=>R.f&&(R.vo?vs.has(R.vo+R.vs):R.sc===z)&&!n.has(ENTS[R.e].n)&&!o.some(([X])=>d3.geoContains(X.f,anchor(R))))}; }

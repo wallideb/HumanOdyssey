@@ -1,108 +1,114 @@
 {
 "film-accueil-01": {
-"d": 15.01,
-"h": "f8f4cfe71b",
+"d": 11.6,
+"h": "9046bc648e",
+"r": 0.72,
 "s": [
 [
 0.0,
 "L'histoire commence en Afrique de l'Est, au bord du lac Turkana."
 ],
 [
-4.38,
+3.65,
 "Au Kenya, sur le site de Lomekwi, on a trouvé des outils de pierre taillée."
 ],
 [
-9.27,
+6.77,
 "Ils ont 3,3 millions d'années. C'est plus vieux que le plus ancien fossile connu du genre Homo."
 ]
 ]
 },
 "film-accueil-02": {
-"d": 10.77,
-"h": "b313032f67",
+"d": 9.68,
+"h": "4741b9ff1d",
+"r": 0.81,
 "s": [
 [
 0.0,
 "Un peu plus au nord, en Éthiopie, dans l'Afar : une mâchoire."
 ],
 [
-4.33,
+4.11,
 "C'est le plus ancien fossile connu du genre Homo, le nôtre. Elle a environ 2,8 millions d'années."
 ]
 ]
 },
 "film-accueil-03": {
-"d": 11.68,
-"h": "265de613f0",
+"d": 8.8,
+"h": "30c12238f2",
+"r": 0.7,
 "s": [
 [
 0.0,
 "Bien avant notre espèce, d'autres humains quittent l'Afrique."
 ],
 [
-3.8,
+3.03,
 "On retrouve leurs os et leurs outils dans le Caucase, à Dmanisi, en Géorgie."
 ],
 [
-8.77,
+6.78,
 "Ils ont environ 1,8 million d'années."
 ]
 ]
 },
 "film-accueil-04": {
-"d": 18.05,
-"h": "49488198c8",
+"d": 14.72,
+"h": "42ea1914f1",
+"r": 0.76,
 "s": [
 [
 0.0,
 "Tout au sud de l'Afrique, dans la grotte de Wonderwerk, des traces de feu ont au moins un million d'années."
 ],
 [
-5.78,
+5.13,
 "Les indices deviennent nombreux il y a 400 000 à 300 000 ans."
 ],
 [
-10.28,
+7.95,
 "Le feu sert à cuire."
 ],
 [
-12.08,
+9.49,
 "Au Proche-Orient, sur le Golan, on a retrouvé des dents de poisson chauffées il y a environ 780 000 ans."
 ]
 ]
 },
 "film-accueil-05": {
-"d": 17.7,
-"h": "38c8019d94",
+"d": 13.2,
+"h": "b496276036",
+"r": 0.78,
 "s": [
 [
 0.0,
 "Homo sapiens, notre espèce, apparaît à l'échelle de tout le continent africain."
 ],
 [
-5.37,
+3.91,
 "Les plus anciens fossiles viennent du nord-ouest, à Jebel Irhoud, au Maroc : environ 315 000 ans."
 ],
 [
-12.42,
+9.07,
 "Et de l'est, à Omo Kibish, en Éthiopie : au moins 233 000 ans."
 ]
 ]
 },
 "film-accueil-06": {
-"d": 12.74,
-"h": "e4fea01e89",
+"d": 10.08,
+"h": "795e9f92fb",
+"r": 0.85,
 "s": [
 [
 0.0,
 "Très tôt, des Homo sapiens passent d'Afrique au Levant."
 ],
 [
-3.46,
+2.85,
 "Leurs fossiles, retrouvés en Israël, ont environ 100 000 ans, et parfois davantage."
 ],
 [
-9.47,
+7.13,
 "Mais dans la région, les Néandertaliens les remplacent."
 ]
 ]
@@ -130,19 +136,20 @@
 ]
 },
 "film-accueil-08": {
-"d": 13.43,
-"h": "607e92fb53",
+"d": 10.8,
+"h": "c82e7f7e19",
+"r": 0.81,
 "s": [
 [
 0.0,
 "Voici la grande dispersion."
 ],
 [
-2.02,
+1.54,
 "Il y a environ 70 000 à 50 000 ans, des humains quittent l'Afrique, longent les côtes de l'Arabie, puis gagnent l'Asie du Sud."
 ],
 [
-9.8,
+7.95,
 "L'essentiel de l'ascendance des humains hors d'Afrique vient de là."
 ]
 ]

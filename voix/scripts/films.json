@@ -178,10 +178,10 @@
  {
   "id": "film-accueil-23",
   "titre": "La dernière grande terre habitable",
-  "texte": "La dernière grande terre habitable, c'est la Nouvelle-Zélande. Des Polynésiens l'atteignent à la fin du XIIIe siècle.",
-  "voix": "La dernière grande terre habitable, c'est la Nouvelle-Zélande. Des Polynésiens l'atteignent à la fin du treizième siècle.",
-  "s": 9.3,
-  "avant": 195
+  "texte": "La dernière grande terre habitable, c'est la Nouvelle-Zélande. Des Polynésiens l'atteignent à la fin du XIIIe siècle. Le peuplement principal commence un peu plus tard, entre 1320 et 1350.",
+  "voix": "La dernière grande terre habitable, c'est la Nouvelle-Zélande. Des Polynésiens l'atteignent à la fin du treizième siècle. Le peuplement principal commence un peu plus tard, entre 1320 et 1350.",
+  "s": 14.8,
+  "avant": 226
  },
  {
   "id": "film-accueil-24",

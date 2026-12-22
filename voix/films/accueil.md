@@ -45,6 +45,6 @@ Dans le Pacifique, les Austronésiens de la culture Lapita avancent d'île en î
 ## 22
 De l'autre côté de l'océan Indien, Madagascar. L'île est peuplée par des navigateurs austronésiens et par des Africains. Un peuplement durable y est attesté au milieu du premier millénaire. Des indices plus anciens sont débattus.
 ## 23
-La dernière grande terre habitable, c'est la Nouvelle-Zélande. Des Polynésiens l'atteignent à la fin du XIIIe siècle.
+La dernière grande terre habitable, c'est la Nouvelle-Zélande. Des Polynésiens l'atteignent à la fin du XIIIe siècle. Le peuplement principal commence un peu plus tard, entre 1320 et 1350.
 ## 24
 Voilà : tous les continents habitables sont peuplés. À vous de choisir la suite. Touchez un continent sur le globe, et l'histoire reprend, jusqu'au monde d'aujourd'hui.

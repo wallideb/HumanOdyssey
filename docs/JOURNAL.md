@@ -1018,3 +1018,5 @@ Audit par clics réels (`AUDIT_BASE=https://wallideb.github.io/HumanOdyssey/dev/
     regardé quand la lecture reprend, sauf si le visiteur a déplacé le globe. Avant, sur téléphone, on restait sur l'autre continent.
   - **Textes à dire** (`voix/`) : 133 plans réécrits pour l'oreille (38 000 signes contre 61 000 à l'écran), événements, visites et guides
     convertis (chiffres romains, abréviations, unités, parenthèses). `voix.py` contrôle nombres, mots de caméra et signes imprononçables.
+  - **Nouvelle-Zélande** (accueil, étape 23), vérifiée sur Wikipédia : arrivée 1250-1300, peuplement principal à partir de 1320-1350 (en) ;
+    « entre 1250 et 1350 » (fr). Étiquette 1320-1350 → 1250-1350 ; le texte dit maintenant les deux.

@@ -7,7 +7,7 @@ let ok=0, ko=0; const errs=[];
 const check=(nom,cond,detail)=>{ if(cond){ ok++; console.log('ok   '+nom); } else { ko++; console.log('ÉCHEC '+nom+(detail!==undefined?' → '+JSON.stringify(detail).slice(0,300):'')); } };
 (async()=>{
  const b=await chromium.launch();
- const page=async(w,h,hash='',tactile=false)=>{ const c=await b.newContext({viewport:{width:w,height:h},hasTouch:tactile,isMobile:tactile}); const p=await c.newPage();
+ const page=async(w,h,hash='',tactile=false)=>{ const c=await b.newContext({viewport:{width:w,height:h},hasTouch:tactile,isMobile:tactile}); await c.addInitScript(()=>{ try{ if(!localStorage.getItem('atlas-progress')) localStorage.setItem('atlas-progress','{"guide.antiquite":1}'); }catch(e){} }); const p=await c.newPage();   /* guide de première visite déjà vu : il recouvre les boutons cliqués ici */
   p.on('pageerror',e=>errs.push('page: '+e.message)); p.on('console',m=>{ if(m.type()==='error') errs.push('console: '+m.text().slice(0,160)); });
   await p.goto(URL+hash); await p.waitForTimeout(800); return p; };
  const muet=p=>p.evaluate(()=>{ __film.terre.render=()=>{}; }); // tests de logique : sans le rendu de la Terre (plus rapide)

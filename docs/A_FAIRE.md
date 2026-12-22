@@ -12,9 +12,11 @@
   relu à la main, et quatre corrections douteuses ont été reprises (champ `reprise`).
 - **Arbitrages** (`arbitrages/`) : 32 réponses sur 38, toutes appliquées (`arbitrages/reponses.json`, détail dans `docs/JOURNAL.md`,
   sections du 1er décembre). Restent U12 et G1 à G5 : voir `docs/MIGRATION.md`.
-- **Voix off du film** : reportée après la mise en place du dépôt (pas de place pour télécharger une voix auparavant). Piste : Piper
-  avec une voix française, narration générée hors ligne puis branchée dans le film ; à défaut, synthèse vocale du navigateur.
-  Demander l'accord de l'utilisateur avant tout téléchargement.
+- **Voix de l'atlas** (demande de l'utilisateur, 22 décembre 2026 : lire le texte et suivre la carte en même temps, c'est trop) : textes à
+  dire prêts dans `voix/` (133 plans de films réécrits pour l'oreille, 1 115 récits d'événements, 28 visites, guides). À relire par l'utilisateur
+  (`voix/films/*.md`). Restent : choix de la voix (aucun téléchargement sans son accord), enregistrement de `voix/scripts/films.json`
+  puis des 276 événements de l'Essentiel, et le branchement dans le moteur des films (durée d'un plan = durée du son, sous-titres =
+  texte dit). 206 textes d'événements ou d'étapes de visite dépassent 30 secondes : à raccourcir à l'oreille.
 
 ## 1 bis. Vue monde (`docs/PLAN-VUE-MONDE.md`, état au 6 décembre 2026)
 - Moteur unique des films fait (`monde/src.html`, couches de données) ; les six résumés « avant l'an 1000 » sont dans une seule page

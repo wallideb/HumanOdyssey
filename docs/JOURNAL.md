@@ -1004,3 +1004,17 @@ Audit par clics réels (`AUDIT_BASE=https://wallideb.github.io/HumanOdyssey/dev/
 
 - 22 décembre 2026 : « Attaque de Pearl Harbor » ajoutée aux tournants mondiaux (demande de l'utilisateur ; 20 tournants) : la lecture s'y
   arrête depuis tous les continents (Hawaï relève de l'Océanie), vérifié depuis l'Amérique du Nord (bureau) et l'Europe (téléphone).
+- 22 décembre 2026 (revue graphique, performances, textes de la voix ; demande de l'utilisateur) :
+  - **Tracés du globe** (`tracer`, `monde/src.html` : film antique, résumés, exploration) : sommets gardés en vecteurs unitaires, une seule
+    matrice par image, sommets à moins d'un demi-pixel sautés ; d3 en secours des anneaux autour d'un pôle ou passant aux antipodes.
+    Comparé à d3 forme par forme (120 vues, quatre jeux de données) : écart d'au plus un liseré de pixel ; calcul des tracés 4 fois plus
+    court. Travail du processeur par image, vue téléphone : film 27 → 9 ms, exploration 6,4 → 2,3 ms (conteneur sans carte graphique).
+  - Contours des États en plusieurs pièces et graticule gardés tant que la caméra ne bouge pas ; battement des guerres et de l'esquisse
+    limité à 30 images par seconde ; calques moins fins (2 → 1,5 → 1 point par pixel) si 45 images durent plus de 26 ms.
+  - **Téléphone** : la barre d'outils sortait de l'écran (résumés à 390 px, globe et film de 421 à 560 px : signalement et crédits hors
+    d'atteinte), le bouton son dépassait la frise en exploration libre : tout tient de 360 à 430 px (mesuré). Date du carton plus
+    recouverte par la flèche. Textes de 11 px passés à 12 ; « av./apr. J.-C. » plus lisible ; curseur de portée doré.
+  - **Tournant mondial d'un autre continent** : la caméra y va (grand écran aussi : il était au bord du globe), puis revient au continent
+    regardé quand la lecture reprend, sauf si le visiteur a déplacé le globe. Avant, sur téléphone, on restait sur l'autre continent.
+  - **Textes à dire** (`voix/`) : 133 plans réécrits pour l'oreille (38 000 signes contre 61 000 à l'écran), événements, visites et guides
+    convertis (chiffres romains, abréviations, unités, parenthèses). `voix.py` contrôle nombres, mots de caméra et signes imprononçables.

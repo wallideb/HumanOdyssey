@@ -159,7 +159,7 @@ input[type=checkbox],input[type=radio]{accent-color:var(--ak-gold)}
 .ak-clock{position:relative;display:inline-flex;flex-direction:column;align-items:center;gap:4px;text-align:center;color:var(--ak-ink);pointer-events:none}
 .ak-clock::before{content:"";position:absolute;z-index:-1;inset:-14px -64px -18px;background:radial-gradient(closest-side,var(--ak-veil),transparent);border-radius:50%}
 .ak-clock__year{font:400 clamp(46px,6.4vw,84px)/.92 var(--ak-f-display);letter-spacing:-.01em;white-space:nowrap;font-variant-numeric:tabular-nums lining-nums}
-.ak-clock__year small{font-size:.3em;letter-spacing:.02em;margin-left:.3em;color:var(--ak-muted)}
+.ak-clock__year small{font-size:max(13px,.3em);letter-spacing:.02em;margin-left:.3em;color:var(--ak-ink);opacity:.85}
 .ak-clock__era{color:var(--ak-gold-ink)}
 .ak-clock__sub{font:400 14px/1.3 var(--ak-f-body);color:var(--ak-muted)}
 
@@ -285,7 +285,7 @@ a.is-avenir .ak-link__pic,a.is-avenir .ak-link__name,a.is-avenir .ak-link__text{
 a.is-avenir:hover,.ak-next a.is-avenir:hover{background:transparent;border-color:var(--ak-line)}
 .ak-menu a.is-avenir:hover{border-color:transparent}
 a.is-avenir .ak-link__state{color:var(--ak-muted);font-style:italic}
-.ak-link--tile.is-avenir .ak-link__state{color:#e9e4d8;background:rgba(5,7,13,.6);font-size:11.5px}
+.ak-link--tile.is-avenir .ak-link__state{color:#e9e4d8;background:rgba(5,7,13,.6);font-size:12px}
 /* la mention passe sous le texte : elle ne couvre ni l'image d'une tuile ni le texte d'une ligne */
 a.is-avenir.ak-link:not(.ak-link--tile) .ak-link__state{grid-row:auto;grid-column:2;font-size:12.5px}
 .ak-link--tile.is-avenir .ak-link__state{position:static;order:9;padding:0 3px;background:none;color:var(--ak-muted);font-size:12px;line-height:1.25}

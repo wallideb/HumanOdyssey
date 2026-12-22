@@ -55,6 +55,7 @@ Pages annexes : `credits.html` et `mentions-legales.html` (source `pages/`).
 | `refonte/tests/`, `tools/` | Tests et outils (voir plus bas) ; `tools/ponctuels/` : scripts de mise au point anciens, non adaptés au dépôt |
 | `relecture/`, `arbitrages/`, `corrections/` | Suivi éditorial : décisions de l'utilisateur, lignes à relire |
 | `pages/` | Pages annexes du site : `credits.html`, `mentions-legales.html` (fragments + `pages.css`, assemblés par `tools/build_site.py`, qui y insère le kit, la liste des images et les avis de licence) |
+| `voix/` | **Textes à dire** (voix de l'atlas, audio à produire) : `films/<film>.md` (versions parlées écrites à la main, une section par plan), `voix.py` → `scripts/*.json` (id = nom du fichier audio, texte sans abréviation, durée estimée) et `BILAN.md` |
 | `site/` | Site assemblé (produit par `tools/build_site.py`, non versionné si le déploiement passe par une action) |
 | `docs/` | Journal, migration, reste à faire, archives |
 
@@ -71,6 +72,7 @@ node monde/outils/fusion.mjs                  # données après 1000 : événeme
 node monde/outils/coeurs.mjs                  # exploration libre et résumés (topo_globe.json) : tracés des six cartes découpés au cœur de chacune, complétés hors cadre par le tracé mondial (cache monde/.cache/hb/)
 node monde/outils/fiches.js                   # exploration libre : fiches, chronologies par pays, langues, images des cartes → donnees/<carte>/fiches.json
 python3 monde/outils/images_resumes.py        # images des scènes des résumés (Commons, requêtes de donnees/images_requetes.json) → donnees/<carte>/images.json, à relire
+python3 voix/voix.py                          # textes à dire : contrôle (nombres et mots de caméra présents dans la scène) et voix/scripts/*.json ; à relancer si un texte change
 python3 tools/build_site.py                   # site/ + site.zip ; s'arrête en erreur s'il reste une URL d'artefact ou une ressource externe
 ATLAS_CIBLE=main python3 tools/build_site.py # version publiée sur main : pages de publication.json seulement
 ```
@@ -123,6 +125,8 @@ Crochet de test dans les cartes : `window.__atlas` (setMode, setYear, start, sto
   `tools/build_site.py` (site seulement) ; chaque page à globe expose `window.atlasPhoto` et appelle `atlasPhotoFin`.
 - **Globe → carte** (zoom 2,25 → 2,8) : une seule image déformée, jamais deux en fondu ; même formule dans le shader de `terre.js`
   (`morphInv` pour le secours 2D) et dans `projDe` de `monde/src.html` : les deux doivent rester identiques.
+- **Tracés du globe** : `tracer` de `monde/src.html` (sommets en vecteurs unitaires, une matrice par image) ; même formule que `projDe`,
+  d3 en secours pour les anneaux autour d'un pôle ou passant aux antipodes. Toute forme se dessine par `path`/`garde` de `draw`.
 - **Films, caméra** : glisser, pincer ou zoomer ne met pas en pause ; la caméra reste où l'utilisateur l'a laissée (`det` de
   `monde/src.html`) jusqu'à la scène suivante ou « Revenir au film ». La zone dégagée (nuages) suit le cadre du film, pas le zoom de
   l'utilisateur. Sur grand écran, images et cartons sont posés près du lieu montré (`placerPres`).

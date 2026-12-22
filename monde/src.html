@@ -18,9 +18,10 @@ html,body{margin:0;height:100%;background:#05070d;overflow:hidden;overscroll-beh
 .f-top{position:absolute;z-index:20;top:max(12px,env(safe-area-inset-top,0px));left:max(12px,env(safe-area-inset-left,0px));right:max(12px,env(safe-area-inset-right,0px));display:flex;justify-content:space-between;align-items:flex-start;gap:8px;pointer-events:none}
 .f-top>*{pointer-events:auto}
 .f-tools{display:flex;gap:2px;padding:2px;border-radius:12px}
-@media (max-width:420px){.f-top .ak-brand>span{display:none}.film[data-mode="libre"] .f-tools .ak-btn--icon{width:min(40px,calc((100vw - 124px) / 7))}} /* téléphone étroit : le logo seul (nom dans aria-label) ; en exploration libre, sept boutons : ils se resserrent pour tenir à l'écran */
+@media (max-width:560px){.f-top .ak-brand>span{display:none}.f-tools:has(#tourBtn:not([hidden])) .ak-btn--icon{width:min(40px,calc((100vw - 126px) / 7))}} /* téléphone debout : le logo seul (nom dans aria-label) ; jusqu'à sept boutons : ils se resserrent pour tenir à l'écran */
+@media (max-width:420px){.film[data-mode="libre"] .ak-frise__speed{min-width:36px;padding:0 4px}.film[data-mode="libre"] #modeBtn{padding:0 6px}.film[data-mode="libre"] .ak-frise .ak-btn--icon:not(#play){width:min(40px,calc((100vw - 190px) / 5))}}
 .f-bulle{position:absolute;z-index:7;max-width:300px;padding:10px 12px;border-radius:12px;background:var(--ak-glass-2);border:1px solid var(--ak-line);box-shadow:var(--ak-shadow);color:var(--ak-ink);font:400 13.5px/1.4 var(--ak-f-body);pointer-events:none;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
-.f-bulle b{display:block;font:400 16px/1.2 var(--ak-f-display)}.f-bulle__d{display:block;margin:2px 0 4px;font:500 11.5px var(--ak-f-mono);color:var(--ak-gold-ink)}.f-bulle p{margin:0;color:var(--ak-muted)}
+.f-bulle b{display:block;font:400 16px/1.2 var(--ak-f-display)}.f-bulle__d{display:block;margin:2px 0 4px;font:500 12px var(--ak-f-mono);color:var(--ak-gold-ink)}.f-bulle p{margin:0;color:var(--ak-muted)}
 .f-bulle figure{margin:-10px -12px 8px;border-radius:12px 12px 0 0;overflow:hidden}.f-bulle img{display:block;width:100%;max-height:150px;object-fit:cover}.f-bulle figcaption{padding:3px 8px;font-size:10.5px;color:var(--ak-muted)}
 .f-legend{position:absolute;z-index:3;right:max(12px,env(safe-area-inset-right,0px));top:68px;display:grid;gap:6px;padding:10px 13px;font-size:12.5px;line-height:1.25;pointer-events:none}
 .f-legend i,.f-leglist i{display:inline-block;width:14px;height:10px;border-radius:2px;margin-right:8px;vertical-align:-1px}
@@ -51,7 +52,7 @@ html,body{margin:0;height:100%;background:#05070d;overflow:hidden;overscroll-beh
 .f-scimg{position:absolute;z-index:4;left:max(24px,env(safe-area-inset-left,0px));top:50%;width:min(280px,24vw);margin:0;padding:8px;border-radius:14px;transform:translate(-14px,-50%);opacity:0;visibility:hidden;transition:opacity .6s,transform .6s var(--ak-ease),visibility 0s .6s}
 .f-scimg.on{opacity:1;visibility:visible;transform:translate(0,-50%);transition-delay:0s}
 .f-scimg img{display:block;width:100%;max-height:42vh;object-fit:cover;border-radius:9px}
-.f-scimg figcaption{font:500 11px/1.35 var(--ak-f-body);color:var(--ak-muted);padding:6px 2px 0}.f-scimg a{color:inherit}
+.f-scimg figcaption{font:500 12px/1.35 var(--ak-f-body);color:var(--ak-muted);padding:6px 2px 0}.f-scimg a{color:inherit}
 .film:not([data-mode="film"]) .f-scimg{display:none}
 .f-retour{position:absolute;z-index:6;left:max(16px,env(safe-area-inset-left,0px));bottom:calc(var(--fh,90px) + 30px);gap:7px}.film:not([data-mode="film"]) .f-retour{display:none}.film.tel .f-retour{left:50%;bottom:auto;top:calc(var(--clk,110px) + 4px);transform:translateX(-50%)}   /* téléphone : sous l'horloge, les sous-titres occupent le bas */   /* en bas à gauche : visible tant que la caméra est laissée hors du film */
 .f-turn.pres,.f-scimg.pres{transform:translate(0,6px)}.f-turn.pres.on,.f-scimg.pres.on{transform:none}   /* grand écran : posés près du lieu montré (placerPres) */
@@ -181,7 +182,7 @@ html,body{margin:0;height:100%;background:#05070d;overflow:hidden;overscroll-beh
 /* téléphone : le film ne s'arrête pas aux cartons, la flèche « Continuer » n'a pas lieu d'être */
 .film.tel .f-xticks i{display:none}   /* téléphone : pas de traits d'événements sur la frise (un peigne illisible) ; les losanges des étapes de visite restent */
 .film.tel.f-tour .f-subs p{font-size:14px;line-height:1.38}
-.film.tel .f-turn-go{display:none}.film.tel[data-mode="libre"] .f-turn-go{display:inline-flex}.film.tel[data-mode="libre"] #cardT{padding-right:40px}.film.tel .f-turn .ak-card__body{padding-right:12px}.film.tel .f-turn .ak-card__title,.film.tel .f-turn .ak-card__date{padding-right:0}
+.film.tel .f-turn-go{display:none}.film.tel[data-mode="libre"] .f-turn-go{display:inline-flex}.film.tel[data-mode="libre"] .f-turn :is(#cardT,.ak-card__date){padding-right:44px}.film.tel .f-turn .ak-card__body{padding-right:12px}.film.tel .f-turn .ak-card__title,.film.tel .f-turn .ak-card__date{padding-right:0}
 /* vue monde : choix du continent, question avant le résumé, lieux, flèches */
 .f-title .ak-next{margin:18px 0 6px;grid-template-columns:repeat(2,minmax(0,1fr))}
 .f-title .ak-link{background:rgba(11,18,32,.74)}
@@ -194,10 +195,10 @@ button.ak-link{font:inherit;color:inherit;text-align:left;cursor:pointer;border:
 .f-ask .f-cta{margin-top:18px;display:flex;flex-wrap:wrap;gap:10px}
 .f-leg-ar{display:inline-block;width:22px;height:0;border-top:3px solid;margin-right:8px;vertical-align:3px}
 .f-leg-pin{display:inline-block;width:9px;height:9px;border-radius:50%;background:#fff3cf;box-shadow:0 0 0 2px rgba(5,7,13,.9);margin:0 10px 0 3px}
-#portee input[type=range]{width:100%}
+#portee input[type=range]{width:100%;height:32px;accent-color:var(--ak-gold)}
 #portee output{font:500 15px var(--ak-f-mono)}
 #portee h3,.f-sec{font:600 13px var(--ak-f-mono);letter-spacing:.06em;text-transform:uppercase;color:var(--ak-muted);margin:18px 0 6px}
-#portee fieldset{border:0;padding:0;margin:8px 0}#portee legend{padding:0;margin-bottom:4px}
+:is(#portee,#tourDlg) fieldset{border:0;padding:0;margin:8px 0}:is(#portee,#tourDlg) legend{padding:0;margin-bottom:4px}
 body .ak-toast{bottom:auto;top:calc(var(--clk,110px) + 6px)}   /* messages sous l'horloge : jamais sur les sous-titres */
 .f-tour-ans{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.f-tour-ans input,.f-tour-ans select{font:500 16px var(--ak-f-ui);padding:7px 10px;border-radius:10px;border:1px solid var(--ak-line);background:var(--ak-space-1,#0b0f1a);color:var(--ak-ink)}.f-tour-ans input{width:6em}.f-tour-ans>span,.f-tour-ans label{display:flex;gap:8px;align-items:center}.f-tour-ans>span label{min-width:2.4em}#tourDlg fieldset{border:1px solid var(--ak-line);border-radius:10px;padding:8px 12px}.f-tour-err{color:#ffb4a0;min-height:1em}#tourC label b{min-width:1.2em;color:var(--ak-gold,#f3c969)}
 .f-choix{display:flex;flex-direction:column;gap:6px}.f-choix label{display:flex;gap:8px;align-items:flex-start}#xThemes{display:grid;grid-template-columns:1fr 1fr;gap:4px 12px}
@@ -611,19 +612,49 @@ const CONT={europe:{ll:[15,50],z:1.55},afrique:{ll:[20,3],z:1.1},asie:{ll:[90,35
 const stage=$("#stage"), cv=$("#cv"), ctxF=cv.getContext("2d"), NOMS=$("#noms"), ctxN=NOMS.getContext("2d"); let ctx=ctxF; stage.classList.toggle("tel",TEL);
 /* « ?gl=force » dans l'adresse : garde WebGL même émulé (tests sans carte graphique) */
 const terre=createTerre($("#terre"),{adaptive:!/[?&]gl=force/.test(location.search),textures:[4096,8192].filter(s=>FILM_TEXTURES&&FILM_TEXTURES[s]).map(s=>({size:s,url:FILM_TEXTURES[s]})),detail:FILM_DETAIL});
-let W=0,H=0,dpr=1,R0=1,narrow=false,clockBox=[0,0,0,0],popBox=[0,0,0,0];
+let W=0,H=0,dpr=1,nette=2,lents=0,R0=1,narrow=false,clockBox=[0,0,0,0],popBox=[0,0,0,0];
 const ortho=d3.geoOrthographic().clipAngle(90).precision(0), flat=d3.geoEquirectangular().precision(0); // pas de rééchantillonnage : les tracés sont déjà denses (gain ≈ un tiers du temps de projection)
-const pathO=d3.geoPath(ortho,ctx), pathF=d3.geoPath(flat,ctx), GRAT=d3.geoGraticule10(), pathS=[d3.geoPath(ortho).digits(null),d3.geoPath(flat).digits(null),null], PCK=[], PCM=[];   /* exploration libre : tracés gardés tant que la caméra ne bouge pas */
+const pathO=d3.geoPath(ortho,ctx), pathF=d3.geoPath(flat,ctx), GRAT=d3.geoGraticule10(), PCK=[], PCM=[];   /* exploration libre : tracés gardés tant que la caméra ne bouge pas */
 /* passage du globe à la carte (zoom 2,25 → 2,8) : une seule projection intermédiaire, la même que le fond (terre.js, morphInv) ; pas deux images en fondu */
-const morphM=d3.geoProjectionMutator(t=>(l,f)=>{ const c=Math.cos(f); return [(1-t)*c*Math.sin(l)+t*l,(1-t)*Math.sin(f)+t*f]; }), morph=morphM(.5).precision(0), pathM=d3.geoPath(morph,ctx); pathS[2]=d3.geoPath(morph).digits(null);
+const morphM=d3.geoProjectionMutator(t=>(l,f)=>{ const c=Math.cos(f); return [(1-t)*c*Math.sin(l)+t*l,(1-t)*Math.sin(f)+t*f]; }), morph=morphM(.5).precision(0), pathM=d3.geoPath(morph,ctx), pathD=[pathO,pathF,pathM];
 function projDe(t,rot,Rz,cx,cy){ let P=ortho; if(t>=1) P=flat; else if(t>0){ morphM(t); const c0=-t/(1-t); morph.clipAngle(c0<=-.985?null:Math.acos(c0)*180/Math.PI); P=morph; } return P.rotate(rot).scale(Rz).translate([cx,cy]); }   /* au-delà de l'angle de coupe, le dessin se replierait */
+/* tracés : sommets gardés en vecteurs unitaires (une fois par géométrie), tournés d'une seule matrice à chaque image ; même formule que projDe
+   (t = 0 globe, 1 carte plane : x = (1-t)·X + t·λ, y = (1-t)·Y + t·φ), sommets à moins d'un demi-pixel du précédent sautés. Cinq à dix fois
+   moins de calcul que d3, qui reste le secours des cas rares : anneau autour d'un pôle de la vue, ou visible et passant aux antipodes. */
+const VEC=new WeakMap(), VX={l:new Float64Array(4096),f:new Float64Array(4096)};
+function vecteurs(G){ let v=VEC.get(G); if(v) return v; const g0=G.type==="Feature"?G.geometry:G, C=g0.coordinates, lignes=/Line/.test(g0.type);
+ const poly=g0.type==="Polygon"?[C]:g0.type==="MultiPolygon"?C:null, L=poly?poly.flat():g0.type==="LineString"?[C]:C; let n=0; for(const r of L) n+=r.length;
+ const p=new Float32Array(n*3), fin=[], de=poly&&poly.flatMap(Q=>Q.map((r,k)=>[Q,k])); let k=0; const D=Math.PI/180; for(const r of L){ for(const q of r){ const c=Math.cos(q[1]*D); p[k++]=c*Math.cos(q[0]*D); p[k++]=c*Math.sin(q[0]*D); p[k++]=Math.sin(q[1]*D); } fin.push(k/3); }
+ VEC.set(G,v={p,fin,de,lignes}); return v; }
+let VUE=null;   // vue courante : {t, rot, R, cx, cy, matrice}
+function vueTrace(t,rot,R,cx,cy){ const D=Math.PI/180, a=-rot[0]*D, b=-rot[1]*D, ca=Math.cos(a), sa=Math.sin(a), cb=Math.cos(b), sb=Math.sin(b), c0=t>=1?-1:-t/(1-t);
+ VUE={t,R,cx,cy,ca,sa,cb,sb,coupe:c0>-.985?c0:null}; }
+function tracer(g,G,pm){ const {p,fin,de,lignes}=vecteurs(G), {t,R,cx,cy,ca,sa,cb,sb,coupe}=VUE, u=1-t, PI=Math.PI; let i0=0, ia=-1, fait=null;
+ for(const i1 of fin){ ia++; const n=i1-i0; if(VX.l.length<n){ VX.l=new Float64Array(n*2); VX.f=new Float64Array(n*2); } const XS=VX.l, YS=VX.f;   // écran de chaque sommet ; YS = NaN : caché (lignes)
+  let vus=0, loin=false, tour=0, lp=0, zm=-2, zp=0, ap=null; const lim=[];
+  for(let i=0,k=i0*3;i<n;i++,k+=3){ const x=p[k], y=p[k+1], z=p[k+2], e=x*ca+y*sa; let X=y*ca-x*sa, Y=z*cb-e*sb, Z=e*cb+z*sb;
+   if(coupe!==null){ if(Z<coupe){ if(Z<-.94) loin=true; if(lignes){ YS[i]=NaN; continue; }   // caché : ramené sur le bord visible, dans la même direction
+      const h=Math.hypot(X,Y)||1e-9, s=Math.sqrt(1-coupe*coupe)/h; X*=s; Y*=s; Z=coupe; if(ap!==null){ const a=Math.atan2(Y,X); let d=a-ap; if(d>PI) d-=2*PI; else if(d<-PI) d+=2*PI; if(Math.abs(d)>.05) lim.push([i,ap,d]); ap=a; } else ap=Math.atan2(Y,X); }
+     else { vus++; ap=null; } }
+   if(t===0){ XS[i]=X; YS[i]=Y; continue; }
+   let l=Math.atan2(X,Z); if(coupe===null){ if(i){ const d=l-(lp-tour); if(d>PI) tour-=2*PI; else if(d<-PI) tour+=2*PI; } l+=tour; if(Z>zm){ zm=Z; zp=tour; } lp=l; vus++; }
+   XS[i]=u*X+t*l; YS[i]=u*Y+t*Math.asin(Y>1?1:Y<-1?-1:Y); }
+  i0=i1; if(!vus||(de&&de[ia][0]===fait&&de[ia][1])) continue;
+  if(!lignes&&(coupe!==null?loin:Math.abs(tour)>1)){ const [Q,k]=de[ia], q=pathD[pm]; q.context(g); q({type:"Polygon",coordinates:k?[Q[k].slice().reverse()]:Q}); q.context(ctxF); if(!k) fait=Q; continue; }   // polygone entier, trous compris
+  const dx=cx-R*t*(coupe===null?zp:0), pas=n>8?.5:0; let px=1e9, py=1e9, m=0, on=false, il=0;
+  for(let i=0;i<n;i++){ if(YS[i]!==YS[i]){ on=false; continue; }
+   while(il<lim.length&&lim[il][0]===i){ const [,a,d]=lim[il++], N=Math.ceil(Math.abs(d)/.05), s=Math.sqrt(1-coupe*coupe); for(let q=1;q<N;q++){ const A=a+d*q/N, X=s*Math.cos(A), Y=s*Math.sin(A); g.lineTo(cx+R*(u*X+t*Math.atan2(X,coupe)),cy-R*(u*Y+t*Math.asin(Y))); } }   // arc du bord entre deux sommets cachés éloignés
+   const x=dx+R*XS[i], y=cy-R*YS[i];
+   if(!on||(lignes&&coupe===null&&Math.abs(x-px)>R*PI)){ g.moveTo(x,y); on=true; m=1; } else if(Math.abs(x-px)<pas&&Math.abs(y-py)<pas&&i<n-1) continue; else { g.lineTo(x,y); m++; }
+   px=x; py=y; }
+  if(!lignes){ if(m<3) g.lineTo(px+.6,py+.6); g.closePath(); } } }
 function majSubBox(){ subBox=null; const sp=document.getElementById("subP"); if(!sp||sp.hidden) return; const q=sp.getBoundingClientRect(), s0=stage.getBoundingClientRect(); if(q.width){ subBox=[q.left-s0.left-4,q.top-s0.top-4,q.width+8,q.height+8]; dirty=true; } } // redessin : les étiquettes évitent le sous-titre même à l'arrêt
-function fit(){ const r=stage.getBoundingClientRect(); dpr=Math.min(2,devicePixelRatio||1); W=r.width; H=r.height;
+function fit(){ const r=stage.getBoundingClientRect(); dpr=Math.min(nette,devicePixelRatio||1); W=r.width; H=r.height;
  { const mb=document.querySelector("#menu .ak-brand"), tb=document.querySelector(".f-tools"), a=mb?mb.getBoundingClientRect().right-r.left:0, b=tb?tb.getBoundingClientRect().left-r.left:W;   // sur-titre de scène : toute la place libre entre le menu et les outils, centrée
   stage.style.setProperty("--eraw",(W<=899?W-32:Math.max(260,2*Math.min(W/2-a,b-W/2)-32))+"px"); } NOMS.width=cv.width=Math.round(W*dpr); NOMS.height=cv.height=Math.round(H*dpr); R0=Math.min(W,H)*.43; narrow=W<=899&&(H>560||H>=W);
  if(narrow||TEL) for(const id of ["card","scimg"]){ const e=document.getElementById(id); e.classList.remove("pres"); e.style.left=e.style.top=""; e._box=null; }   // écran devenu étroit : place fixe (CSS)
  stage.style.setProperty("--fh",$("#frise").offsetHeight+"px"); const c=clockEl.getBoundingClientRect(), cw=Math.min(W,narrow?300:460); clockBox=[W/2-cw/2,0,cw,c.bottom-r.top+6]; document.documentElement.style.setProperty("--clk",clockBox[3]+"px"); { const pe=$("#pop"), q=pe&&pe.getBoundingClientRect(); popBox=q?[q.left-r.left-4,q.top-r.top-4,q.width+8,q.height+8]:[0,0,0,0]; } majSubBox();
- try{ terre.resize(); }catch(e){} dirty=true; }
+ try{ terre.resize(); terre.render._k=null; }catch(e){} dirty=true; }
 let VIEW={ll:[45,32],z:4,year:-3400,yps:0};
 function rowAlpha(R,y,w){ return smooth(R.a-w,R.a+w*.2,y)*(1-smooth(R.b+1-w*.2,R.b+1+w,y)); }
 let GHOST=[];
@@ -640,13 +671,13 @@ function draw(st){
  const focus=(!RESUME&&st.p&&(st.p.kind==="foyer"||st.p.kind==="bascule"))?1.05/z:9, c0=[ll[0],ll[1]];
  if(RESUME||mode==="libre") act=act.map(([R,a])=>[R,a*fogA(dBoite(R,c0))]).filter(x=>x[1]>.01);   // hors de la zone dégagée : ni tracé, ni nom, ni clic (copie : actLibre garde son cache)
  { const pm=tflat<=0?0:tflat>=1?1:2, alpha=1;
-  const P=projDe(tflat,rot,Rz,cx,cy), path=[pathO,pathF,pathM][pm];
-  const ck=mode==="libre"?[rot,Rz,cx,cy].join():null, PC=ck&&ck===PCK[pm]?PCM[pm]||(PCM[pm]=new Map()):(PCK[pm]=ck,PCM[pm]=null); if(PC&&PC.size>2*act.length+50) PC.clear();   /* les années passent : on ne garde que l'ordre de grandeur des États affichés */
-  const contour=(R,q)=>{ if(R.multi){ ctx.beginPath(); path(lignes(R)); ctx.stroke(); } else q?ctx.stroke(q):ctx.stroke(); };
-  const trace=R=>{ if(!PC){ ctx.beginPath(); path(R.f); return null; } let q=PC.get(R); if(!q) PC.set(R,q=new Path2D(pathS[pm](R.f)||"")); return q; };   /* deuxième image immobile et suivantes : Path2D réutilisé */
+  const P=projDe(tflat,rot,Rz,cx,cy), path=G=>tracer(ctx,G,pm); vueTrace(tflat,rot,Rz,cx,cy);
+  const ck=mode==="libre"?[rot,Rz,cx,cy].join():null, PC=ck&&ck===PCK[pm]?PCM[pm]||(PCM[pm]=new Map()):(PCK[pm]=ck,PCM[pm]=null); if(PC&&PC.size>3*act.length+60) PC.clear();   /* les années passent : on ne garde que l'ordre de grandeur des États affichés */
+  const garde=G=>{ if(!PC){ ctx.beginPath(); path(G); return null; } let q=PC.get(G); if(!q){ PC.set(G,q=new Path2D()); tracer(q,G,pm); } return q; }, trace=R=>garde(R.f);
+  const contour=(R,q)=>{ if(R.multi) q=garde(lignes(R)); q?ctx.stroke(q):ctx.stroke(); };   /* deuxième image immobile et suivantes : Path2D réutilisé */
   ctx.save(); ctx.globalAlpha=alpha;
   if(pm===0){ ctx.beginPath(); ctx.arc(cx,cy,Rz,0,6.283); ctx.clip(); }
-  ctx.strokeStyle="rgba(255,255,255,.055)"; ctx.lineWidth=.5; ctx.beginPath(); path(GRAT); ctx.stroke();
+  ctx.strokeStyle="rgba(255,255,255,.055)"; ctx.lineWidth=.5; { const q=garde(GRAT); q?ctx.stroke(q):ctx.stroke(); }
   // aires culturelles
   for(const [C,a] of cul){ const p=P(C.ll); if(!p) continue; if(pm===0&&d3.geoDistance(C.ll,c0)>1.4) continue;
    const r=Math.max(10,Rz*C.km/6371); const g=ctx.createRadialGradient(p[0],p[1],0,p[0],p[1],r);
@@ -665,10 +696,10 @@ function draw(st){
     const ke=R.x?R.x.c+"|"+R.x.id:R.e, o=EPEES.get(ke); if(a>.35&&(!o||R.area>o.area)) EPEES.set(ke,R); }   /* une paire d'épées par État, sur son plus grand tracé */
    if(mode==="libre"&&enAvant(R)){ ctx.strokeStyle="rgba(255,211,107,.95)"; ctx.lineWidth=2.2; contour(R,trace(R)); } }
   if(EPEES.size){ const es=TEL?8.5:12, mis=[]; for(const R of [...EPEES.values()].sort((u,v)=>v.area-u.area)){ const q=P(anchor(R)); if(!q) continue; const x=q[0], y=q[1]-es*2.5;   /* les plus grands d'abord ; pas deux paires d'épées l'une sur l'autre */
-   if(mis.some(([u,v])=>Math.hypot(u-x,v-y)<es*2.6)) continue; mis.push([x,y]); glyphe("guerre",x,y,es,.7+.3*pw,"#ff5a48"); } dirty=!RM||dirty; }   /* épées croisées au-dessus du nom */
-  if(mode==="libre"&&LIB&&LIB.esq){ const pu=RM?1:.62+.38*Math.sin(performance.now()/260); ctx.setLineDash([7,5]); for(const R of LIB.esq.L){ ctx.beginPath(); path(R.multi?lignes(R):R.f); ctx.strokeStyle="rgba(5,7,13,.6)"; ctx.lineWidth=4.5; ctx.stroke(); ctx.strokeStyle=`rgba(255,211,107,${pu})`; ctx.lineWidth=2.2; ctx.stroke(); } ctx.setLineDash([]); dirty=!RM||dirty; }
+   if(mis.some(([u,v])=>Math.hypot(u-x,v-y)<es*2.6)) continue; mis.push([x,y]); glyphe("guerre",x,y,es,.7+.3*pw,"#ff5a48"); } pouls=!RM; }   /* épées croisées au-dessus du nom */
+  if(mode==="libre"&&LIB&&LIB.esq){ const pu=RM?1:.62+.38*Math.sin(performance.now()/260); ctx.setLineDash([7,5]); for(const R of LIB.esq.L){ ctx.beginPath(); path(R.multi?lignes(R):R.f); ctx.strokeStyle="rgba(5,7,13,.6)"; ctx.lineWidth=4.5; ctx.stroke(); ctx.strokeStyle=`rgba(255,211,107,${pu})`; ctx.lineWidth=2.2; ctx.stroke(); } ctx.setLineDash([]); pouls=!RM; }
   if(mode==="libre"&&LIB&&LIB.onde&&LIB.ev){ const t=(performance.now()-LIB.onde)/1000;   /* tournant mondial : trois ondes partent du lieu et font le tour du globe */
-   for(let k=0;k<3;k++){ const u=(t-k*.6)/3.4; if(u<=0||u>=1) continue; ctx.beginPath(); path(d3.geoCircle().center(LIB.ev.ll).radius(1+u*120).precision(2)()); ctx.strokeStyle=`rgba(255,211,107,${.9*(1-u)})`; ctx.lineWidth=.8+2.6*(1-u); ctx.stroke(); }
+   for(let k=0;k<3;k++){ const u=(t-k*.6)/3.4; if(u<=0||u>=1) continue; ctx.beginPath(); pathD[pm](d3.geoCircle().center(LIB.ev.ll).radius(1+u*120).precision(2)()); ctx.strokeStyle=`rgba(255,211,107,${.9*(1-u)})`; ctx.lineWidth=.8+2.6*(1-u); ctx.stroke(); }
    if(t<5) dirty=true; else LIB.onde=0; }
   if(mode==="libre"&&XLANGON&&XLANG) for(const A of langAt(year)){ const [r,g2,b]=A.col; ctx.beginPath(); path(A.f); ctx.fillStyle=`rgba(${r},${g2},${b},.3)`; ctx.fill(); ctx.setLineDash([5,4]); ctx.strokeStyle=`rgba(${r},${g2},${b},.9)`; ctx.lineWidth=1.2; ctx.stroke(); ctx.setLineDash([]); }   // calque des langues (aires schématiques des cartes)
   drawArrows(st,P,mode,c0);
@@ -773,7 +804,7 @@ function draw(st){
 }
 
 /* ---------- état de lecture ---------- */
-let g=0, playing=false, lastT=0, started=false, mode="title", intro=null, pend=null, dirty=true, speed=1, frames=0;
+let g=0, playing=false, lastT=0, started=false, mode="title", intro=null, pend=null, dirty=true, pouls=false, tDessin=0, speed=1, frames=0;
 let off={dl:0,dp:0,dz:1}; // décalage manuel de caméra (glisser, molette, pincement)
 /* film : glisser, pincer ou zoomer ne met plus le film en pause (question de l'utilisateur, 7 décembre 2026) : le film continue (année,
    sous-titres, tracés de tous les continents sur le même globe) et la caméra reste où on l'a laissée, jusqu'à la scène suivante ou au
@@ -849,7 +880,7 @@ function setG(t){ g=clamp(t,0,TOTAL-.01); off={dl:0,dp:0,dz:1}; det=null; $("#re
 /* saut : tout l'affichage est recalculé à partir du seul instant g (année, caméra, carton, bandeau, sous-titre, étincelles) */
 function doSeek(t){ TOURP=null; intro=null; if(mode!=="film"){ started=true; setMode("film"); } closeFiche(); setG(t); }
 function seek(t){ doSeek(t); render(); dirty=false; }
-function play(){ if(mode==="title") return RESUME?voler():begin(); if(mode==="ask"||mode==="vol") return begin(0); if(mode==="end") doSeek(0); if(mode==="libre") cacheCarton(); intro=null; if(!AC) audio(); playing=true; lastT=performance.now(); repos.on(); setPlayUI(); dirty=true; }
+function play(){ if(mode==="title") return RESUME?voler():begin(); if(mode==="ask"||mode==="vol") return begin(0); if(mode==="end") doSeek(0); if(mode==="libre") repartir(); intro=null; if(!AC) audio(); playing=true; lastT=performance.now(); repos.on(); setPlayUI(); dirty=true; }
 function pause(){ if(intro){ intro=null; } playing=false; repos.off(); setPlayUI(); dirty=true; }
 /* signaler une erreur : drapeau de la barre d'outils (fenêtre commune : atlasSignaler, atlas-menu.js) ; objet = chapitre et année affichés */
 window.atlasSignalCtx=q=>{ if(q!=="film") return null; if(playing||intro) pause(); const txt=e=>[...e.childNodes].map(n=>n.textContent.trim()).filter(Boolean).join(" "), ch=txt($("#era")), an=txt($("#year"));
@@ -953,14 +984,16 @@ function frame(now){
   if(Math.abs(c[0]-T[0])+Math.abs(c[1]-T[1])>.5){ const k=Math.min(1,dt*6); c[0]+=(T[0]-c[0])*k; c[1]+=(T[1]-c[1])*k; dirty=true; } }
  if(LIB&&LIB.fly&&mode==="libre"){ const f=LIB.fly, u=ease(clamp((now-f.t0)/f.dur,0,1)); LIB.ll=d3.geoInterpolate(f.a.ll,f.b.ll)(u); LIB.z=Math.exp(lerp(Math.log(f.a.z),Math.log(f.b.z),u)); LIB.zc=Math.exp(lerp(Math.log(f.a.zc),Math.log(f.b.zc),u)); LIB.y=lerp(f.a.y,f.b.y,u); if(u>=1) LIB.fly=null; dirty=true; }
  else if(playing&&mode==="libre"&&TOUR&&TOUR.v){ TOUR.lu=(TOUR.lu||0)+dt*speed; const s=TOUR.v.steps[TOUR.i], d=clamp(3+(s[5]||"").length/15,6,24), vb=$("#visBar"); if(vb) vb.firstChild.style.width=Math.min(100,TOUR.lu/d*100).toFixed(1)+"%"; if(TOUR.lu>=d){ if(TOUR.i<TOUR.v.steps.length-1) etape(TOUR.i+1,true); else pause(); } }   // visite : temps de lecture de l'étape, puis vol vers la suivante
- else if(playing&&mode==="libre"&&LIB.hold){ const r=(now-LIB.hold)/LIB.holdD*speed; cardBar.style.width=Math.min(100,r*100)+"%"; if(r>=1) cacheCarton(); }   // carton tenu (enchaînement automatique), puis la lecture reprend
+ else if(playing&&mode==="libre"&&LIB.hold){ const r=(now-LIB.hold)/LIB.holdD*speed; cardBar.style.width=Math.min(100,r*100)+"%"; if(r>=1) repartir(); }   // carton tenu (enchaînement automatique), puis la lecture reprend
  else if(playing&&mode==="libre"){ const y1=Math.min(XY1,LIB.y+dt*speed*8), E=pauseEv(LIB.y,y1); if(E){ LIB.y=E.y; cartonEv(E); if(AUTO){ LIB.hold=now; LIB.holdD=dureeCarton(E); } else pause(); } else { LIB.y=y1; if(TOURP&&y1>=TOURP[0].b) tourSuite(); else if(y1>=XY1) pause(); } dirty=true; }
  else if(playing){ advance(dt*speed);
   if(det&&stateAt(g).p.act!==det.a) rattacher();   // scène suivante : la caméra revient au film
   dirty=true; }
  if(mode==="film"&&!det&&!drag&&!pinch&&(off.dl||off.dp||off.dz!==1)){ const k=Math.exp(-dt*5); off.dl*=k; off.dp*=k; off.dz=1+(off.dz-1)*k; if(Math.abs(off.dl)+Math.abs(off.dp)<.02&&Math.abs(off.dz-1)<.002) off={dl:0,dp:0,dz:1}; dirty=true; }
  try{ musTick(dt,(playing&&mode==="film")?stateAt(g):null); }catch(e){}
- if(!dirty) return; dirty=false; render(); frames++;
+ if(!dirty&&!(pouls&&now-tDessin>=33)) return;   // rouge des guerres, esquisse : battement seul → 30 images par seconde
+ if(!dirty) lents=0; else if(now-tDessin<200){ lents=now-tDessin>26?lents+1:Math.max(0,lents-2); if(lents>45&&dpr>1){ nette=Math.max(1,dpr-.5); lents=0; fit(); } }   // appareil trop lent (45 images de plus de 26 ms) : calques moins fins, jamais sous un point par pixel CSS
+ dirty=pouls=false; tDessin=now; render(); frames++;
 }
 
 /* ---------- barre de progression ---------- */
@@ -1085,8 +1118,10 @@ function cartonEv(E){ LIB.ev=E; const v=E.v[0]; const AN=XEV.filter(X=>X.y===E.y
  if(im){ const fig=el("figure","ak-card__img"), img=el("img"); img.alt=im[4]||""; img.onerror=()=>fig.remove(); img.src=im[0]; fig.appendChild(img); const fc=el("figcaption");
   if(im[1]){ const a=el("a",null,im[2]||"Wikimedia Commons"); a.href=im[1]; a.target="_blank"; a.rel="noopener"; fc.appendChild(a); } else fc.append(im[2]||""); if(im[3]) fc.append(", "+im[3]); fig.appendChild(fc); cardEl.prepend(fig); }
  { const q=()=>LIB.fly&&LIB.fly.b.ll===E.ll?(LIB.c||[W/2,H/2]):ecran(E.ll); placerPres(cardEl,q()); const im2=cardEl.querySelector("figure img"); if(im2) im2.addEventListener("load",()=>{ if(LIB&&LIB.ev===E) placerPres(cardEl,q()); }); }   // grand écran : près du lieu de l'événement (après le vol s'il y en a un)
- LIB.cad=new Set([v[6],...(v[7]||[])].filter(Boolean)); LIB.esq=esquisse(E); LIB.onde=E.m&&!RM?performance.now():0; if(TEL) voleLibre(E.ll,LIB.z,E.y);   /* téléphone : le lieu au-dessus du carton */ cardBar.style.width="0%"; uCard=-2; cardEl.classList.add("on"); LOG.push({e:"carton libre",y:E.y,t:v[1]}); dirty=true; }
-function cacheCarton(){ if(!LIB) return; LIB.hold=0; if(!LIB.ev) return; LIB.ev=null; LIB.cad=null; LIB.esq=null; LIB.onde=0; cardEl.classList.remove("on"); dirty=true; }
+ LIB.cad=new Set([v[6],...(v[7]||[])].filter(Boolean)); LIB.esq=esquisse(E); LIB.onde=E.m&&!RM?performance.now():0;
+ const loin=E.m&&!TOURP&&!LIB.fly&&regEv(E)!==regionOf(LIB.ll), vu=LIB.ret; if(loin&&!vu) LIB.ret={ll:LIB.ll.slice(),z:LIB.z}; if(TEL||loin) voleLibre(E.ll,LIB.z,E.y); if(LIB.ret) LIB.ret.la=LIB.fly?LIB.fly.b.ll:LIB.ll;   /* téléphone : le lieu au-dessus du carton ; tournant mondial d'un autre continent : la caméra y va, puis revient (repartir) */ cardBar.style.width="0%"; uCard=-2; cardEl.classList.add("on"); LOG.push({e:"carton libre",y:E.y,t:v[1]}); dirty=true; }
+function cacheCarton(){ if(!LIB) return; LIB.hold=0; LIB.ret=null; if(!LIB.ev) return; LIB.ev=null; LIB.cad=null; LIB.esq=null; LIB.onde=0; cardEl.classList.remove("on"); dirty=true; }
+function repartir(){ const q=LIB&&LIB.ret; cacheCarton(); if(q&&!TOUR&&d3.geoDistance([LIB.ll[0]+off.dl,LIB.ll[1]+off.dp],q.la)<.05) voleLibre(q.ll,q.z,LIB.y); }   /* la lecture reprend : retour au continent regardé, sauf si le visiteur a déplacé le globe */
 let GUC=null;   /* États en guerre : clés carte|id, de leur entrée en guerre à leur sortie (guerres.json) */
 const enGuerre=y=>{ const Y=Math.floor(y), c=Y+"|"+XMODE+"|"+[...XOFF]; if(GUC&&GUC.c===c&&GUC.n===XEV) return GUC.s; const s=new Set(); if(XEV) for(const E of XEV) if(E.g&&Y>=E.y&&evVu(E)) for(const [k,a,b] of E.g) if(Y>=a&&Y<=b) k.forEach(i=>s.add(i)); GUC={c,n:XEV,s}; return s; };   /* refait à chaque année, mode ou thème masqué */
 const guerreR=(G,R)=>(R.cis||(R.x?[R.x.c+"|"+R.x.id]:[])).some(k=>G.has(k)||G.has(k+"|"+ENTS[R.e].n));   /* carte|id, ou carte|id|nom quand l'identifiant couvre aussi des colonies */
@@ -1284,7 +1319,7 @@ $("#play").onclick=toggle;
 $("#next").onclick=()=>{ if(mode==="libre") return TOUR&&TOUR.v?etape(TOUR.i+1):pasLibre(1); const p=stateAt(g).p, n=PLANS[p.i+1]; if(mode==="title") return begin(); doSeek(n?n.t0+.001:TOTAL-.05); };
 $("#prev").onclick=()=>{ if(mode==="libre") return TOUR&&TOUR.v?etape(TOUR.i-1):pasLibre(-1); const st=stateAt(g), p=st.p; doSeek(st.t>3||!p.i?p.t0+.001:PLANS[p.i-1].t0+.001); };
 $("#retour").onclick=()=>rattacher();
-$("#cardGo").onclick=()=>{ if(mode==="libre"){ cacheCarton(); return play(); } const st=stateAt(g), p=st.p; if(st.card&&p.vu){ cardVu=p.i; dirty=true; } else if(st.card){ g=p.t0+p.move+p.tc+p.card+.002; dirty=true; } if(!playing) play(); };
+$("#cardGo").onclick=()=>{ if(mode==="libre") return play(); const st=stateAt(g), p=st.p; if(st.card&&p.vu){ cardVu=p.i; dirty=true; } else if(st.card){ g=p.t0+p.move+p.tc+p.card+.002; dirty=true; } if(!playing) play(); };
 function setSnd(v,quiet){ sndOn=v; const b=$("#snd"); b.setAttribute("aria-pressed",String(v)); b.innerHTML=akIcon(v?"son":"son-coupe"); b.setAttribute("aria-label",v?"Son activé":"Son coupé"); if(v&&!quiet){ audio(); chime(); } mem.set("son",v?null:false); }
 function setSubs(v){ subsOn=v; $("#cc").setAttribute("aria-pressed",String(v)); dirty=true; mem.set("antiquite.st",v?1:0); if(mode==="libre"&&TOUR&&TOUR.v&&fiche.classList.contains("is-open")) panneau(); }
 const SPEEDS=ATLAS_VITESSES;

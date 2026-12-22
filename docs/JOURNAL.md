@@ -1002,3 +1002,5 @@ Audit par clics réels (`AUDIT_BASE=https://wallideb.github.io/HumanOdyssey/dev/
   - non corrigé (cartes en réserve) : sur téléphone, le carton n'est pas recadré au-dessus du lieu (Cahokia caché) ; chevauchements
     d'étiquettes ; jour d'un pixel entre les pièces de deux cartes (visible sous le rouge de l'URSS).
 
+- 22 décembre 2026 : « Attaque de Pearl Harbor » ajoutée aux tournants mondiaux (demande de l'utilisateur ; 20 tournants) : la lecture s'y
+  arrête depuis tous les continents (Hawaï relève de l'Océanie), vérifié depuis l'Amérique du Nord (bureau) et l'Europe (téléphone).

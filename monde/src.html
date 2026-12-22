@@ -19,7 +19,8 @@ html,body{margin:0;height:100%;background:#05070d;overflow:hidden;overscroll-beh
 .f-top>*{pointer-events:auto}
 .f-tools{display:flex;gap:2px;padding:2px;border-radius:12px}
 @media (max-width:560px){.f-top .ak-brand>span{display:none}.f-tools:has(#tourBtn:not([hidden])) .ak-btn--icon{width:min(40px,calc((100vw - 126px) / 7))}} /* téléphone debout : le logo seul (nom dans aria-label) ; jusqu'à sept boutons : ils se resserrent pour tenir à l'écran */
-@media (max-width:420px){.film[data-mode="libre"] .ak-frise__speed{min-width:36px;padding:0 4px}.film[data-mode="libre"] #modeBtn{padding:0 6px}.film[data-mode="libre"] .ak-frise .ak-btn--icon:not(#play){width:min(40px,calc((100vw - 190px) / 5))}}
+.film[data-mode="libre"] #vx{display:none}
+@media (max-width:420px){.film:not([data-mode="libre"]):has(#vx:not([hidden])) #toEnd{display:none}.film[data-mode="libre"] .ak-frise__speed{min-width:36px;padding:0 4px}.film[data-mode="libre"] #modeBtn{padding:0 6px}.film[data-mode="libre"] .ak-frise .ak-btn--icon:not(#play){width:min(40px,calc((100vw - 190px) / 5))}}
 .f-bulle{position:absolute;z-index:7;max-width:300px;padding:10px 12px;border-radius:12px;background:var(--ak-glass-2);border:1px solid var(--ak-line);box-shadow:var(--ak-shadow);color:var(--ak-ink);font:400 13.5px/1.4 var(--ak-f-body);pointer-events:none;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
 .f-bulle b{display:block;font:400 16px/1.2 var(--ak-f-display)}.f-bulle__d{display:block;margin:2px 0 4px;font:500 12px var(--ak-f-mono);color:var(--ak-gold-ink)}.f-bulle p{margin:0;color:var(--ak-muted)}
 .f-bulle figure{margin:-10px -12px 8px;border-radius:12px 12px 0 0;overflow:hidden}.f-bulle img{display:block;width:100%;max-height:150px;object-fit:cover}.f-bulle figcaption{padding:3px 8px;font-size:10.5px;color:var(--ak-muted)}
@@ -265,6 +266,7 @@ body .ak-toast{bottom:auto;top:calc(var(--clk,110px) + 6px)}   /* messages sous 
   </div>
   <div class="ak-frise__end">
    <button class="ak-btn ak-btn--ghost ak-frise__speed" id="speed" type="button" aria-label="Vitesse de lecture : ×1" data-ak-tip="Vitesse">×1</button>
+   <button class="ak-btn ak-btn--icon ak-btn--ghost" id="vx" type="button" aria-pressed="false" aria-label="Voix" data-ak-tip="Voix (V)" hidden><svg class="ak-ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3"/></svg></button>
    <button class="ak-btn ak-btn--icon ak-btn--ghost" id="cc" type="button" aria-pressed="true" aria-label="Sous-titres" data-ak-tip="Sous-titres (C)"><svg class="ak-ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5.5" width="18" height="13" rx="2.5"/><path d="M7 11h4M14 11h3M7 14.5h2M12 14.5h5"/></svg></button>
    <button class="ak-btn ak-btn--icon ak-btn--ghost" id="snd" type="button" aria-pressed="true" aria-label="Son" data-ak-tip="Son (M)"></button>
   </div>
@@ -371,18 +373,22 @@ const lecture=s=>phrases(s).reduce((a,x)=>a+.6+x.length/19,0);
 /* plans : une scène = un plan ; durée = temps de lecture × 1,25 sur ordinateur (le téléphone garde la règle du film antique) */
 if(RESUME){ FILM.acts=FILM.scenes.map((S,i)=>[String(i+1),S.t]);
 FILM.plans=FILM.scenes.map((S,i)=>[i,S.y0,S.y1,(i?2.2:0)+Math.max(6,lecture(S.x))*1.25,S.cam,"foyer",S.t,null,S.x]); }
-const PLANS=FILM.plans.map((p,i)=>{ const raw=Array.isArray(p[4])?[[p[4][0],p[4][1]]]:p[4].path, z=Array.isArray(p[4])?p[4][2]:p[4].z;
+/* voix (voix/enregistrer.py) : FILM.voix = [[durée, [[instant, phrase], …], son] ou 0] par plan ; le plan dure le temps du son, le sous-titre est le texte dit, le carton d'un
+   tournant accompagne la lecture au lieu de l'arrêter. Sans voix : textes et durées d'origine. */
+const VOIX=!!FILM.voix&&atlasVoix.on();
+const PLANS=FILM.plans.map((p,i)=>{ const vx=VOIX&&FILM.voix[i]||null; if(vx){ p=p.slice(); p[8]=vx[1].map(x=>x[1]).join(" "); } const raw=Array.isArray(p[4])?[[p[4][0],p[4][1]]]:p[4].path, z=Array.isArray(p[4])?p[4][2]:p[4].z;
  const mv=i===0?0:(RM?1.0:TEL?1.6:2.2);
- return {i,act:p[0],y0:p[1],y1:p[2],dur:TEL?mv+Math.max(3.5,lecture(p[8]||"")):p[3],cam:{path:raw.map(q=>[q[0],q[1]]),kw:raw.map(q=>q[2]||null),z},kind:p[5],where:p[6],turn:p[7],text:p[8],move:mv,card:p[7]&&!TEL?5:0,vu:p[7]&&TEL?clamp(3+p[7][0].length/14,4.5,7):0}; });
+ return {i,act:p[0],y0:p[1],y1:p[2],vx,dur:vx?mv+vx[0]+1:TEL?mv+Math.max(3.5,lecture(p[8]||"")):p[3],cam:{path:raw.map(q=>[q[0],q[1]]),kw:raw.map(q=>q[2]||null),z},kind:p[5],where:p[6],turn:p[7],text:p[8],move:mv,card:p[7]&&!TEL&&!vx?5:0,vu:p[7]&&(TEL||vx)?clamp(3+p[7][0].length/14,4.5,7):0}; });
 // retour en arrière : quand le nouveau plan commence avant la fin du précédent, l'horloge remonte le temps, plus lentement si l'écart est grand
 for(const p of PLANS){ const q=PLANS[p.i-1]; p.back=q?Math.max(0,q.y1-p.y0):0; if(p.back>=20&&!RM){ const ex=clamp(p.back/350,.6,1.6); p.move+=ex; p.dur+=ex; } }
 let T=0; for(const p of PLANS){ p.t0=T; p.len=p.dur+p.card; T+=p.len; } const TOTAL=T;
 for(const p of PLANS){
  p.main=p.dur-p.move; // temps de parole (hors déplacement et hors carton)
- const tt=k=>.3+k*(p.main-.6); // fraction du texte → instant de parole
+ const VS=p.vx&&p.vx[1].map(([t,s],j,A)=>[A.slice(0,j).reduce((a,x)=>a+x[1].length+1,0),s.length+1,t,(A[j+1]||[p.vx[0]])[0]-t]);
+ const tt=VS?k=>{ const c=k*p.text.length; let q=VS[0]; for(const x of VS) if(x[0]<=c) q=x; return .3+q[2]+Math.min(1,(c-q[0])/q[1])*q[3]; }:k=>.3+k*(p.main-.6); // fraction du texte → instant de parole (voix : instants du son)
  // sous-titres : une phrase à la fois, durée proportionnelle à sa longueur, après le déplacement de caméra
- const ss=phrases(p.text); const tot=ss.reduce((a,s)=>a+s.length,0); let acc=0;
- p.subs=ss.map(s=>{ const o={s,t:tt(acc/tot)}; acc+=s.length; return o; });
+ const ss=p.vx?p.vx[1].map(x=>x[1]):phrases(p.text); const tot=ss.reduce((a,s)=>a+s.length,0); let acc=0;
+ p.subs=ss.map((s,j)=>{ const o={s,t:p.vx?.3+p.vx[1][j][0]:tt(acc/tot)}; acc+=s.length; return o; });
  // horloge calée sur le texte : chaque année citée (« en 323 », « vers 2004 ») est atteinte quand la phrase la prononce
  const dir=Math.sign(p.y1-p.y0), sg=p.y1<=0?-1:p.y0>0?1:0; const kf=[[0,p.y0]];
  /* l'année citée est atteinte quand sa phrase s'affiche (+ une fraction si elle est loin dans la phrase) : le spectateur lit la phrase
@@ -855,7 +861,7 @@ function tictac(){ if(!AC) return; const t=AC.currentTime, f=MUS.cote++%2?1650:2
  n.connect(bp); bp.connect(gn); gn.connect(AC.destination); n.start(t); }
 function musTick(dt,st){ const actif=sndOn&&mode==="film"&&!document.hidden, recul=actif&&playing&&st&&st.rewind;   // en pause (geste, fiche, zoom), la musique continue, comme à l'accueil
  if(actif) musInit(); const a=MUS.a;
- if(a){ const cible=actif&&!recul?1:0; MUS.g=clamp(MUS.g+(cible>MUS.g?dt/1.8:-dt/.35),0,1); const v=clamp(MUS.vol*MUS.g,0,1); if(Math.abs(a.volume-v)>.004) a.volume=v;
+ if(a){ const cible=actif&&!recul?1:0; MUS.g=clamp(MUS.g+(cible>MUS.g?dt/1.8:-dt/.35),0,1); const v=clamp(MUS.vol*MUS.g*atlasVoix.musique(dt),0,1); if(Math.abs(a.volume-v)>.004) a.volume=v;
   if(cible&&a.paused){ const p=a.play(); if(p&&p.catch) p.catch(()=>{}); } else if(!cible&&MUS.g===0&&!a.paused) a.pause(); }
  if(recul){ MUS.tic-=dt; if(MUS.tic<=0){ tictac(); MUS.tic=.5; } } else MUS.tic=0; }
 document.addEventListener("visibilitychange",()=>{ if(document.hidden&&MUS.a&&!MUS.a.paused){ MUS.g=0; MUS.a.volume=0; MUS.a.pause(); } });
@@ -892,6 +898,8 @@ function begin(t,auto){ if(auto!==false) audio(); const from=mode==="ask"?askPos
  intro={t0:performance.now(),dur:1900,from}; stage.dataset.play="1"; dirty=true; }
 function finish(){ if(TOURP) return tourSuite(); playing=false; setPlayUI(); setMode("end"); try{ atlasPrefetch(RESUME?FILM.carte:"accueil"); }catch(e){} mem.set(REPRISE,null); LOG.push({e:"fin"}); }
 $("#toEnd").onclick=()=>{ if(mode==="libre"){ pause(); closeFiche(); return setMode("end"); } doSeek(TOTAL); finish(); };   // bouton ⏭ du lecteur : écran de fin (demande de l'utilisateur, 4 décembre)
+function pasVoix(d){ if(!VOIX||!sndOn||mode!=="film") return d; const st=stateAt(g), p=st.p, r=st.t-p.move-.3; if(!p.vx) return d; const n=PLANS[p.i+1]; if(n&&n.vx&&!p.pv){ p.pv=1; atlasVoix.prevoir("voix/"+n.vx[2]); }
+ return atlasVoix.pas("voix/"+p.vx[2],r,p.vx[0],d,speed); }
 function advance(d){ const g0=g; g+=d; if(g>=TOTAL-.01){ g=TOTAL-.01; finish(); return; } if(TOURP&&TOURP[0].k==="r"&&stateAt(g).year>=TOURP[0].b) return tourSuite(); for(const S of SPARK) if(S.g!=null&&g0<S.g&&g>=S.g) chime(); }
 function bannerAt(st){ const p=st.p; if(st.t>=4.2||st.card) return null; const prev=PLANS[p.i-1], newAct=!prev||prev.act!==p.act, a=FILM.acts[p.act];
  if(RESUME){ if(newAct) return [a[1],(p.back>=20&&prev?"On remonte à "+fmtYear(p.y0,1)+" · ":"")+FILM.scenes[p.i].d]; }
@@ -986,9 +994,10 @@ function frame(now){
  else if(playing&&mode==="libre"&&TOUR&&TOUR.v){ TOUR.lu=(TOUR.lu||0)+dt*speed; const s=TOUR.v.steps[TOUR.i], d=clamp(3+(s[5]||"").length/15,6,24), vb=$("#visBar"); if(vb) vb.firstChild.style.width=Math.min(100,TOUR.lu/d*100).toFixed(1)+"%"; if(TOUR.lu>=d){ if(TOUR.i<TOUR.v.steps.length-1) etape(TOUR.i+1,true); else pause(); } }   // visite : temps de lecture de l'étape, puis vol vers la suivante
  else if(playing&&mode==="libre"&&LIB.hold){ const r=(now-LIB.hold)/LIB.holdD*speed; cardBar.style.width=Math.min(100,r*100)+"%"; if(r>=1) repartir(); }   // carton tenu (enchaînement automatique), puis la lecture reprend
  else if(playing&&mode==="libre"){ const y1=Math.min(XY1,LIB.y+dt*speed*8), E=pauseEv(LIB.y,y1); if(E){ LIB.y=E.y; cartonEv(E); if(AUTO){ LIB.hold=now; LIB.holdD=dureeCarton(E); } else pause(); } else { LIB.y=y1; if(TOURP&&y1>=TOURP[0].b) tourSuite(); else if(y1>=XY1) pause(); } dirty=true; }
- else if(playing){ advance(dt*speed);
+ else if(playing){ advance(pasVoix(dt*speed));
   if(det&&stateAt(g).p.act!==det.a) rattacher();   // scène suivante : la caméra revient au film
   dirty=true; }
+ if(!(playing&&mode==="film"&&sndOn)) atlasVoix.stop();
  if(mode==="film"&&!det&&!drag&&!pinch&&(off.dl||off.dp||off.dz!==1)){ const k=Math.exp(-dt*5); off.dl*=k; off.dp*=k; off.dz=1+(off.dz-1)*k; if(Math.abs(off.dl)+Math.abs(off.dp)<.02&&Math.abs(off.dz-1)<.002) off={dl:0,dp:0,dz:1}; dirty=true; }
  try{ musTick(dt,(playing&&mode==="film")?stateAt(g):null); }catch(e){}
  if(!dirty&&!(pouls&&now-tDessin>=33)) return;   // rouge des guerres, esquisse : battement seul → 30 images par seconde
@@ -1325,7 +1334,9 @@ function setSubs(v){ subsOn=v; $("#cc").setAttribute("aria-pressed",String(v)); 
 const SPEEDS=ATLAS_VITESSES;
 // La vitesse ne touche que le film et les sous-titres : la musique garde sa cadence (×1) et le tic-tac suit le temps réel.
 function setSpeed(v){ speed=v; if(MUS.a) MUS.a.playbackRate=1; const t="×"+String(v).replace(".",","); $("#speed").textContent=t; $("#speed").setAttribute("aria-label","Vitesse de lecture : "+t); }
-$("#snd").onclick=()=>setSnd(!sndOn); $("#cc").onclick=()=>setSubs(!subsOn);
+$("#snd").onclick=()=>setSnd(!sndOn);
+{ const b=$("#vx"); b.hidden=!(FILM.voix&&atlasVoix.dispo()); b.setAttribute("aria-pressed",String(VOIX));   /* textes et durées changent avec la voix : la page reprend au même plan */
+ b.onclick=()=>{ atlasVoix.basculer(); if(mode==="film") history.replaceState(null,"","#"+(RESUME?"continent="+FILM.carte+"&":"")+"plan="+(stateAt(g).p.i+1)+(playing?"&lecture":"")); if(typeof atlasPhotoPartir==="function") atlasPhotoPartir(location.href); location.reload(); }; } $("#cc").onclick=()=>setSubs(!subsOn);
 $("#speed").onclick=()=>setSpeed(SPEEDS[(SPEEDS.indexOf(speed)+1)%SPEEDS.length]);
 $("#go").onclick=()=>begin(0); $("#again").onclick=()=>{ doSeek(0); play(); };
 if(RESUME){ const retour=()=>{ pause(); vol={t0:performance.now(),dur:RM?10:1800,from:mode==="ask"?askPose():{ll:VIEW.ll,z:VIEW.z,cx:VIEW.cx,cy:VIEW.cy},to:"title"}; setMode("vol"); }; $("#back").onclick=retour; $("#back2").onclick=retour; }
@@ -1342,7 +1353,7 @@ addEventListener("keydown",e=>{ const t=e.target; if(e.ctrlKey||e.metaKey||e.alt
  if(t===range) return;
  const k=e.key.toLowerCase();
  if(e.key==="ArrowRight"){ e.preventDefault(); $("#next").click(); } else if(e.key==="ArrowLeft"){ e.preventDefault(); $("#prev").click(); }
- else if(k==="f") fullscreen(); else if(k==="m") setSnd(!sndOn); else if(k==="c") setSubs(!subsOn); else if(e.key==="Home"){ if(mode==="libre"){ LIB.y=XY0; XVU.clear(); cacheCarton(); dirty=true; } else doSeek(0); } });
+ else if(k==="f") fullscreen(); else if(k==="m") setSnd(!sndOn); else if(k==="c") setSubs(!subsOn); else if(k==="v"&&!$("#vx").hidden&&mode==="film") $("#vx").click(); else if(e.key==="Home"){ if(mode==="libre"){ LIB.y=XY0; XVU.clear(); cacheCarton(); dirty=true; } else doSeek(0); } });
 // glisser pour tourner, molette ou pincement pour zoomer ; clic : fiche d'un État ou d'un halo, sinon lecture / pause
 const pts=new Map(); let drag=null, pinch=null, wasIdle=false;
 const pdist=()=>{ const a=[...pts.values()]; return Math.hypot(a[0][0]-a[1][0],a[0][1]-a[1][1])||1; };

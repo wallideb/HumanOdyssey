@@ -7,7 +7,7 @@ let ok=0, ko=0; const errs=[];
 const check=(nom,cond,detail)=>{ if(cond){ ok++; console.log('ok   '+nom); } else { ko++; console.log('ÉCHEC '+nom+(detail!==undefined?' → '+JSON.stringify(detail).slice(0,300):'')); } };
 (async()=>{
  const b=await chromium.launch();
- const page=async(w,h,hash='',tactile=false)=>{ const c=await b.newContext({viewport:{width:w,height:h},hasTouch:tactile,isMobile:tactile}); await c.addInitScript(()=>{ try{ if(!localStorage.getItem('atlas-progress')) localStorage.setItem('atlas-progress','{"guide.antiquite":1}'); }catch(e){} }); const p=await c.newPage();   /* guide de première visite déjà vu : il recouvre les boutons cliqués ici */
+ const page=async(w,h,hash='',tactile=false)=>{ const c=await b.newContext({viewport:{width:w,height:h},hasTouch:tactile,isMobile:tactile}); await c.addInitScript(()=>{ try{ if(!localStorage.getItem('atlas-progress')) localStorage.setItem('atlas-progress','{"guide.antiquite":1,"voix":false}'); }catch(e){} }); const p=await c.newPage();   /* guide de première visite déjà vu : il recouvre les boutons cliqués ici */
   p.on('pageerror',e=>errs.push('page: '+e.message)); p.on('console',m=>{ if(m.type()==='error') errs.push('console: '+m.text().slice(0,160)); });
   await p.goto(URL+hash); await p.waitForTimeout(800); return p; };
  const muet=p=>p.evaluate(()=>{ __film.terre.render=()=>{}; }); // tests de logique : sans le rendu de la Terre (plus rapide)
@@ -161,7 +161,7 @@ const check=(nom,cond,detail)=>{ if(cond){ ok++; console.log('ok   '+nom); } els
   check(t+'écran de fin sans débordement',!(await deb())&&await p.evaluate(()=>__film.mode()==='end'&&[...document.querySelectorAll('#nextGrid a')].every(a=>{ const r=a.getBoundingClientRect(); return r.left>=0&&r.right<=innerWidth+1; })));
   await p.context().close(); }
  /* ---- F. mouvement réduit ---- */
- { const c=await b.newContext({viewport:{width:1280,height:720},reducedMotion:'reduce'}); p=await c.newPage(); p.on('pageerror',e=>errs.push('page: '+e.message)); await p.goto(URL); await p.waitForTimeout(800);
+ { const c=await b.newContext({viewport:{width:1280,height:720},reducedMotion:'reduce'}); await c.addInitScript(()=>{ try{ localStorage.setItem('atlas-progress','{"voix":false}'); }catch(e){} }); p=await c.newPage(); p.on('pageerror',e=>errs.push('page: '+e.message)); await p.goto(URL); await p.waitForTimeout(800);
   await p.click('#go'); await p.waitForTimeout(500); const m=await p.evaluate(()=>[__film.mode(),__film.playing(),__film.g()>0.1]);
   await p.evaluate(()=>{ __film.terre.render=()=>{}; __film.pause(); __film.seek(0); let n=0; while(__film.mode()==='film'&&n++<20000) __film.advance(.25); });
   check('mouvement réduit : départ sans travelling, parcours complet jusqu\'à la fin',m[0]==='film'&&m[1]&&m[2]&&await p.evaluate(()=>__film.mode()==='end'),m); await c.close(); }

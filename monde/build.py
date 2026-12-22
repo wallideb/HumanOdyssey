@@ -18,6 +18,7 @@ monde/src.html est le moteur unique des films : le film antique (antiquite/build
 couches de données ; les textes d'écran communs (monde/textes.html) portent des marques {{le}}, {{de}}… remplies par la couche."""
 import json, os, re, sys, glob, shutil, hashlib
 ICI = os.path.dirname(os.path.abspath(__file__)); RAC = os.path.dirname(ICI); R = RAC + '/refonte/'
+sys.path.insert(0, RAC + '/voix'); from voix import couche as couche_voix, voisins as voix_voisins
 rd = lambda f: open(f, encoding='utf-8').read()
 def textes(s, f):   # textes d'écran de l'exploration (blocs <!--T:nom-->) dans le moteur unique monde/src.html
     for n, v in re.findall(r'<!--T:(\w+)-->\n(.*?)\n(?=<!--T:\w+-->\n|\Z)', open(f, encoding='utf-8').read(), re.S):
@@ -34,6 +35,7 @@ for c in DE:
     f = json.load(open(ICI + '/donnees/%s/film.json' % c, encoding='utf-8')); f['traces'] = TRACES.get(c, HB % DE[c])
     fi = ICI + '/donnees/%s/images.json' % c   # images des scènes (monde/outils/images_resumes.py, relues)
     f['images'] = json.load(open(fi, encoding='utf-8')) if os.path.exists(fi) else {}
+    f['voix'] = couche_voix(c) or None   # voix/enregistrer.py
     js = 'demarrer(' + json.dumps({'film': f, 'topo': json.load(open(ICI + '/donnees/%s/topo_globe.json' % c, encoding='utf-8'))}, ensure_ascii=False, separators=(',', ':')) + ');'
     open(ICI + '/couches/%s.js' % c, 'w', encoding='utf-8').write(js); poids.append('%s %d Ko' % (c, len(js) // 1024))
     URL[c] = 'couches/%s.js?v=%s' % (c, hashlib.md5(js.encode()).hexdigest()[:8])
@@ -102,5 +104,6 @@ for n, src in (('terre_4096.jpg', R + 'globe/terre_4096.jpg'), ('terre_8192.jpg'
         if os.path.exists(src) and not os.path.exists(os.path.join(d, n)): shutil.copyfile(src, os.path.join(d, n))
 for d in (ICI, ICI + '/build'):   # tuiles de détail du globe (option detail de terre.js)
     if not os.path.isdir(d + '/terre_detail'): shutil.copytree(R + 'globe/detail', d + '/terre_detail')
+voix_voisins(ICI + '/build')
 shutil.rmtree(ICI + '/build/couches', ignore_errors=True); shutil.copytree(ICI + '/couches', ICI + '/build/couches')
 print('monde', len(s) // 1024, 'Ko ; couches :', ', '.join(poids))

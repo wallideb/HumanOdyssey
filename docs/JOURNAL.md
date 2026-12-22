@@ -1020,3 +1020,8 @@ Audit par clics réels (`AUDIT_BASE=https://wallideb.github.io/HumanOdyssey/dev/
     convertis (chiffres romains, abréviations, unités, parenthèses). `voix.py` contrôle nombres, mots de caméra et signes imprononçables.
   - **Nouvelle-Zélande** (accueil, étape 23), vérifiée sur Wikipédia : arrivée 1250-1300, peuplement principal à partir de 1320-1350 (en) ;
     « entre 1250 et 1350 » (fr). Étiquette 1320-1350 → 1250-1350 ; le texte dit maintenant les deux.
+- 22 décembre 2026 (voix, Piper, dev seulement ; demande de l'utilisateur) :
+  - `voix/enregistrer.py` : chaque phrase dite à part (instants exacts), niveau égalisé, mp3 48 kbit/s ; noms propres relus en phonétique
+    (« Fès » dit « fè », « Goths » à l'anglaise…) et corrigés par `prononciation.py` (seulement pour la voix).
+  - Accueil, film antique et six résumés : le son mène l'horloge, la caméra et les années suivent les phrases dites, la musique baisse
+    pendant la voix, la carte d'un tournant n'arrête plus le film ; bouton Voix (V). Sans son (coupé, absent, refusé), le film avance seul.

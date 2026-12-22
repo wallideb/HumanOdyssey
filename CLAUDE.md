@@ -55,7 +55,7 @@ Pages annexes : `credits.html` et `mentions-legales.html` (source `pages/`).
 | `refonte/tests/`, `tools/` | Tests et outils (voir plus bas) ; `tools/ponctuels/` : scripts de mise au point anciens, non adaptés au dépôt |
 | `relecture/`, `arbitrages/`, `corrections/` | Suivi éditorial : décisions de l'utilisateur, lignes à relire |
 | `pages/` | Pages annexes du site : `credits.html`, `mentions-legales.html` (fragments + `pages.css`, assemblés par `tools/build_site.py`, qui y insère le kit, la liste des images et les avis de licence) |
-| `voix/` | **Textes à dire** (voix de l'atlas, audio à produire) : `films/<film>.md` (versions parlées écrites à la main, une section par plan), `voix.py` → `scripts/*.json` (id = nom du fichier audio, texte sans abréviation, durée estimée) et `BILAN.md` |
+| `voix/` | **Voix de l'atlas** : `films/<film>.md` (versions parlées écrites à la main, une section par plan), `voix.py` → `scripts/*.json` (id = nom du fichier audio, texte sans abréviation) et `BILAN.md` ; `enregistrer.py` (Piper, voix « siwis ») → `audio/*.mp3` et `audio/index.json` (durée, instant de chaque phrase) ; `prononciation.py` : graphies des noms mal lus |
 | `site/` | Site assemblé (produit par `tools/build_site.py`, non versionné si le déploiement passe par une action) |
 | `docs/` | Journal, migration, reste à faire, archives |
 
@@ -73,6 +73,7 @@ node monde/outils/coeurs.mjs                  # exploration libre et résumés (
 node monde/outils/fiches.js                   # exploration libre : fiches, chronologies par pays, langues, images des cartes → donnees/<carte>/fiches.json
 python3 monde/outils/images_resumes.py        # images des scènes des résumés (Commons, requêtes de donnees/images_requetes.json) → donnees/<carte>/images.json, à relire
 python3 voix/voix.py                          # textes à dire : contrôle (nombres et mots de caméra présents dans la scène) et voix/scripts/*.json ; à relancer si un texte change
+python3 voix/enregistrer.py films             # sons des films (pip install piper-tts, ffmpeg) : seuls les textes changés sont refaits ; puis reconstruire accueil, film, monde
 python3 tools/build_site.py                   # site/ + site.zip ; s'arrête en erreur s'il reste une URL d'artefact ou une ressource externe
 ATLAS_CIBLE=main python3 tools/build_site.py # version publiée sur main : pages de publication.json seulement
 ```
@@ -82,6 +83,7 @@ La construction est déterministe : `docs/site.md5` donne l'empreinte attendue d
 
 ## Tester (Playwright et Chromium doivent être installés)
 ```bash
+node tools/test_voix.js                        # voix des films (accueil, film, résumés) : son, horloge, saut, coupure
 node tools/test_site.js                        # site assemblé : liens, navigation, erreurs console
 bash refonte/tests/tout.sh rapide              # fonctions des six cartes : 12 lignes [OK] attendues
 node refonte/tests/continuer.js refonte/vivant/<carte>.html --limite=900   # lecture complète avec « Continuer »
@@ -137,6 +139,10 @@ Crochet de test dans les cartes : `window.__atlas` (setMode, setYear, start, sto
   coché par défaut sur téléphone tant que le visiteur n'a rien choisi.
   « Une période, plusieurs continents » (bouton globe de la barre d'outils) : étapes `TOURP` de `monde/src.html`, résumés avant 1000
   (`#continent=<k>&tour=…`), exploration libre après.
+- **Voix des films** (publiée sur dev seulement : clé « voix » de `publication.json`) : lecteur commun `atlasVoix` du kit ; quand le son joue,
+  il mène l'horloge (`atlasVoix.pas`), sinon le film avance seul. Moteur des films : `FILM.voix` (injecté par les constructions,
+  `couche()` de `voix/voix.py`) remplace textes, durées et instants des plans ; bouton `#vx` (touche V) = même plan, page rechargée.
+  Les tests des pages coupent la voix (`voix:false` dans `atlas-progress`). Exploration libre et visites : pas encore de voix.
 - **Guide de première visite** (accueil, globe, film antique) : `ATLAS_GUIDES` et `atlasGuide` du kit (`refonte/ui/atlas-menu.js`,
   styles `.ak-guide` dans `atlas-kit.css`) ; sous-titres par étape (`{id, cible, texte}`, champ `voix` prévu pour un mp3 : la
   lecture avance à la fin du son) ; lancé une fois par page (`guide.<page>` dans `atlasProgress`), « Revoir le guide » au pied du

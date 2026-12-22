@@ -10,7 +10,7 @@ async function ouvrir(b,vue,opt={}){
  pg.on('pageerror',e=>errs.push('page : '+e.message));
  pg.on('console',m=>{ if(m.type()==='error') errs.push('console : '+m.text()); });
  await pg.addInitScript(o=>{ window.__ouvertures=[]; window.open=(u)=>{ window.__ouvertures.push(String(u)); return null; };
-  if(o.stock) try{ if(!localStorage.getItem('test-seme')){ localStorage.setItem('test-seme','1'); localStorage.setItem('atlas-progress',JSON.stringify(o.stock)); } }catch(e){}   // semé une seule fois
+  try{ if(!localStorage.getItem('test-seme')){ localStorage.setItem('test-seme','1'); localStorage.setItem('atlas-progress',JSON.stringify({voix:false,...o.stock})); } }catch(e){}   // sans voix : tools/test_voix.js s'en charge   // semé une seule fois
   if(o.config) window.ATLAS_ACCUEIL=o.config; },{stock:opt.stock||null,config:opt.config||null});
  await pg.goto((opt.url||PAGE)+(opt.hash?'#'+opt.hash:'')); await pg.waitForFunction(()=>!!window.__accueil); await pg.waitForTimeout(opt.attente==null?800:opt.attente);
  return {pg,ctx,errs,etat:()=>pg.evaluate(()=>window.__accueil.etat())};

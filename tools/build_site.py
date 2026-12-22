@@ -43,6 +43,7 @@ _PUB = json.load(open(R + '/publication.json', encoding='utf-8'))
 if CIBLE not in _PUB: sys.exit('ATLAS_CIBLE inconnue : %r (attendu : main ou dev)' % CIBLE)   # une cible inconnue ne doit pas tout publier
 PUBLIEES = _PUB[CIBLE]
 def publiee(k): return PUBLIEES is None or k in PUBLIEES
+if publiee('voix') and os.path.isdir(R + '/voix/audio'): ASSETS['voix/'] = 'voix/audio'   # sons des films (voix/enregistrer.py) ; main : seulement si publication.json le dit
 shutil.rmtree(S, ignore_errors=True)
 os.makedirs(S + '/assets'); bilan = []
 for a, src in ASSETS.items(): (shutil.copytree if a.endswith('/') else shutil.copy)(R + '/' + src, S + '/assets/' + a)

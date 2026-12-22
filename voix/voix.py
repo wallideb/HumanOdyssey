@@ -93,6 +93,12 @@ def guides():
     s = open(RAC + '/refonte/ui/atlas-menu.js', encoding='utf-8').read()
     return [{'id': 'guide-' + m[1], 'titre': m[1], 'texte': m[2], 'voix': parle(m[2]), 's': duree(parle(m[2]))} for m in re.finditer(r'\{id:"([\w-]+)",[^{}]*?(?:texte|\n   ):"([^"]*)"\}', s)]   # texte variable selon l'état de la page : la dernière variante, celle de la première visite
 
+def couche(film):   # pour les constructions : [durée, [[instant, phrase], …], son] par plan (0 : pas de son), ou [] si le film n'est pas enregistré
+    f = ICI + '/audio/index.json'; X = json.load(open(f, encoding='utf-8')) if os.path.exists(f) else {}
+    S = sections(ICI + '/films/%s.md' % film); L = [X.get('film-%s-%02d' % (film, i)) for i in range(1, len(S) + 1)]
+    return [x and [x['d'], x['s'], 'film-%s-%02d.mp3?v=%s' % (film, i, x['h'])] or 0 for i, x in enumerate(L, 1)] if any(L) else []
+def voisins(d):   # sons à côté d'une page d'essai (lien : jamais versionné)
+    if os.path.isdir(d) and not os.path.lexists(d + '/voix'): os.symlink(ICI + '/audio', d + '/voix')
 def essai():
     for a, b in {'Vers 1250 av. J.-C., à Anyang': 'Vers 1250 avant Jésus-Christ, à Anyang', 'Louis XIV (1643–1715) règne': 'Louis quatorze, 1643 à 1715, règne',
                  'au XIIe siècle': 'au douzième siècle', 'François Ier et Henri VIII.': 'François premier et Henri huit.', 'le 1er mai, 45 000 km²': 'le premier mai, 45000 kilomètres carrés',

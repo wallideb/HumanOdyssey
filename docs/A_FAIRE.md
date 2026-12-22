@@ -12,11 +12,11 @@
   relu à la main, et quatre corrections douteuses ont été reprises (champ `reprise`).
 - **Arbitrages** (`arbitrages/`) : 32 réponses sur 38, toutes appliquées (`arbitrages/reponses.json`, détail dans `docs/JOURNAL.md`,
   sections du 1er décembre). Restent U12 et G1 à G5 : voir `docs/MIGRATION.md`.
-- **Voix de l'atlas** (demande de l'utilisateur, 22 décembre 2026 : lire le texte et suivre la carte en même temps, c'est trop) : textes à
-  dire prêts dans `voix/` (133 plans de films réécrits pour l'oreille, 1 115 récits d'événements, 28 visites, guides). À relire par l'utilisateur
-  (`voix/films/*.md`). Restent : choix de la voix (aucun téléchargement sans son accord), enregistrement de `voix/scripts/films.json`
-  puis des 276 événements de l'Essentiel, et le branchement dans le moteur des films (durée d'un plan = durée du son, sous-titres =
-  texte dit). 206 textes d'événements ou d'étapes de visite dépassent 30 secondes : à raccourcir à l'oreille.
+- **Voix de l'atlas** (22 décembre 2026) : choix de l'utilisateur, Piper, sur dev seulement. Les huit films sont enregistrés (voix « siwis »,
+  133 sons, 43 min, 16 Mo) et branchés. À faire : avis de l'utilisateur sur la voix (siwis, jessica, pierre : `--voix`) et sur les
+  prononciations ; événements de l'Essentiel (276), visites, guides ; raccourcir les 206 textes de plus de 30 secondes ; puis main
+  (ajouter « voix » à `publication.json`). Licence à garder en tête : les modèles français récents de Piper sont affinés depuis la voix
+  anglaise « lessac » (MODEL_CARD), dont le corpus a sa propre licence de recherche (non vérifiée ici) ; l'atlas est gratuit.
 
 ## 1 bis. Vue monde (`docs/PLAN-VUE-MONDE.md`, état au 6 décembre 2026)
 - Moteur unique des films fait (`monde/src.html`, couches de données) ; les six résumés « avant l'an 1000 » sont dans une seule page

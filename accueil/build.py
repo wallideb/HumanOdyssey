@@ -14,6 +14,8 @@ Ne pas modifier la sortie à la main : modifier page.html puis relancer ce scrip
 """
 import base64, glob, json, os, sys
 ICI = os.path.dirname(os.path.abspath(__file__)); RACINE = os.path.dirname(ICI)
+sys.path.insert(0, RACINE + '/voix'); from voix import couche as couche_voix, voisins as voix_voisins
+voix_voisins(ICI)
 lire = lambda *p: open(os.path.join(*p), encoding='utf8').read()
 page = lire(ICI, 'page.html')
 MORCEAUX = {
@@ -24,6 +26,7 @@ MORCEAUX = {
     '/*TERRE*/': lire(RACINE, 'refonte/globe/terre.js'),
     '/*TERRE_2048*/': lire(RACINE, 'refonte/globe/terre_2048.js'),
     '/*DONNEES*/': lire(ICI, 'donnees.js'),
+    '/*VOIX*/': json.dumps(couche_voix('accueil'), ensure_ascii=False).replace('</', '<\\/'),
     '/*POPULATION*/': lire(RACINE, 'refonte/ui/population.js'),
     '/*LEGENDES*/': (lire(ICI, 'legendes.json') if os.path.exists(os.path.join(ICI, 'legendes.json')) else '{}').replace('</', '<\\/'),
     '/*VISITES*/': json.dumps([[v['id'], v['carte'], v['title'], len(v['steps']), v['intro']] for v in json.load(open(os.path.join(RACINE, 'monde/donnees/monde/visites.json'), encoding='utf8'))], ensure_ascii=False).replace('</', '<\\/'),

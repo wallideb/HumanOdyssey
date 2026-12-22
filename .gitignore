@@ -59,3 +59,8 @@ monde/build/
 # Impeccable (skill de design) : réglages locaux non versionnés
 .claude/settings.local.json
 .impeccable/config.local.json
+voix/.cache/
+
+# liens vers les sons à côté des pages d essai
+/accueil/voix
+/antiquite/build/voix

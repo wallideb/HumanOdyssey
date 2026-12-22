@@ -90,6 +90,7 @@ html,body{margin:0;height:100%;background:#05070d;overflow:hidden}
 /* nombre estimé d'humains vivants, en haut à gauche (sur téléphone : sous l'horloge, placé par placerPop) */
 .ac-pop{position:absolute;z-index:3;left:max(12px,env(safe-area-inset-left,0px));top:66px;max-width:240px;padding:8px 12px 9px;border-radius:12px}
 .ac-pop[hidden]{display:none}
+[data-mode="explorer"] #bVoix{display:none}   /* choix des explorations : pas de voix, et la barre tient sur téléphone */
 .ac-pop__lbl{display:block;font:500 12px/1.2 var(--ak-f-mono);letter-spacing:.06em;text-transform:uppercase;color:var(--ak-muted)}
 .ac-pop__n{display:block;margin-top:3px;font:400 22px/1.15 var(--ak-f-display);color:var(--ak-ink)}
 .ac-pop.is-vide .ac-pop__n{font:500 15px/1.2 var(--ak-f-body);color:var(--ak-muted)}
@@ -266,6 +267,7 @@ a[data-atlas="credits"],a[data-atlas="mentions"]{white-space:nowrap}
   <div class="ak-autohide" id="menu"></div>
   <span class="ac-pousse"></span>
   <button type="button" class="ak-btn ak-glass" id="bFilm" aria-label="Revoir le film"><span data-ak-icon="film" data-ak-size="18"></span><span class="ac-large" id="bFilmTxt">Revoir le film</span><span class="ac-etroit">Film</span></button>
+  <button type="button" class="ak-btn ak-btn--icon ak-glass" id="bVoix" aria-pressed="true" aria-label="Voix" data-ak-tip="Voix (V)" data-ak-tip-pos="bottom" hidden><svg class="ak-ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3"/></svg></button>
   <button type="button" class="ak-btn ak-btn--icon ak-glass" id="bSon" aria-pressed="true" aria-label="Musique" data-ak-tip="Musique (M)" data-ak-tip-pos="bottom"></button>
   <button type="button" class="ak-btn ak-btn--icon ak-glass ak-autohide" id="bPlein" aria-label="Plein écran" data-ak-tip="Plein écran (F)" data-ak-tip-pos="bottom" hidden></button>
  </div>
@@ -420,6 +422,7 @@ const CONFIG=Object.assign({
 
 /*DONNEES*/
 const IMAGES_ETAPES=/*IMAGES_ETAPES*/;
+const VOIX_ETAPES=/*VOIX*/; /* [durée, phrases, son] par étape (voix/enregistrer.py) */
 /* légendes des images agrandies : {titre d'étape: [{fichier, legende, wiki}]} (accueil/legendes.json) */
 const LEGENDES=/*LEGENDES*/;
 /*POPULATION*/
@@ -471,7 +474,7 @@ const COURT=STEPS.map(s=>{ const d=document.createElement("div"); d.innerHTML=nu
  return t.slice(0,fin).trim(); });
 const DUR_BUREAU=STEPS.map(s=>clamp(4500+60*nu(s.x).length,9000,20000)), DUR_TEL=COURT.map(c=>1500+clamp(1000+45*c.length,4000,12000));
 const DUR=DUR_BUREAU.slice(); let MINUTES=1;
-function majDurees(){ const src=tel?DUR_TEL:DUR_BUREAU; src.forEach((d,i)=>DUR[i]=d); MINUTES=Math.max(1,Math.round(DUR.slice(0,FIN).reduce((a,b)=>a+b,0)/60000));
+function majDurees(){ const src=tel?DUR_TEL:DUR_BUREAU; src.forEach((d,i)=>DUR[i]=atlasVoix.on()&&VOIX_ETAPES[i]?1900+VOIX_ETAPES[i][0]*1000:d); MINUTES=Math.max(1,Math.round(DUR.slice(0,FIN).reduce((a,b)=>a+b,0)/60000));
  if(typeof etapes!=="undefined"&&etapes) [...etapes.children].forEach((b,i)=>b.style.flex=DUR[i]); }
 
 /* ---------- la planète (terre.js) et la projection des tracés ---------- */
@@ -723,7 +726,7 @@ function tick(now){
   for(const o of shown) if(!o.old&&o.t<1){ o.t=RM?1:clamp((tAnim-700)/1800,0,1); bouge=true; }
   if(tAnim<2700) bouge=true;
   if(attente&&tAnim>=1300){ attente=false; $("#carton").classList.remove("is-attente"); }
-  if(playing&&!libre&&cur<FIN){ tLect+=v; if(tLect>=DUR[cur]) afficher(cur+1); }
+  if(!(playing&&!libre&&cur<FIN)) atlasVoix.stop(); else { tLect+=pasVoix(v); if(tLect>=DUR[cur]) afficher(cur+1); }
   majBarre();
  }
  if(bouge){ rendre(); nRendu++; }
@@ -851,9 +854,14 @@ function sonInit(){ if(!CONFIG.musique){ sonMort(); return; } try{ const a=new A
 function sonJouer(){ const a=son.a; if(!a||!son.veut||document.hidden) return; son.actif=true; if(!a.paused) return; let p; try{ p=a.play(); }catch(e){ son.actif=false; return; }
  if(p&&p.catch) p.catch(e=>{ son.actif=false; if(e&&e.name==="NotSupportedError") sonMort(); }); }
 function sonBascule(){ if(!son.a) return; son.veut=!son.veut; P.set("son",son.veut?null:false); if(son.veut) sonJouer(); sonMaj(); }
+/* voix de l'étape : commence une seconde après le départ de la caméra ; le son mène l'horloge (atlasVoix, kit) */
+function pasVoix(v){ const x=VOIX_ETAPES[cur]; if(!x||!atlasVoix.on()) return v; if(tLect===0&&VOIX_ETAPES[cur+1]&&cur+1<FIN) atlasVoix.prevoir("voix/"+VOIX_ETAPES[cur+1][2]);
+ return atlasVoix.pas("voix/"+x[2],tLect/1000-1,x[0],v/1000,vitesse)*1000; }
+const bVoix=$("#bVoix"); function voixMaj(){ const v=atlasVoix.on(); bVoix.hidden=!atlasVoix.dispo()||!VOIX_ETAPES.length; bVoix.setAttribute("aria-pressed",String(v)); bVoix.setAttribute("aria-label",v?"Couper la voix":"Activer la voix"); bVoix.setAttribute("data-ak-tip",(v?"Couper la voix":"Activer la voix")+" (V)"); }
+bVoix.addEventListener("click",()=>{ const k=cur>=0?tLect/DUR[cur]:0; atlasVoix.basculer(); voixMaj(); majDurees(); if(cur>=0) tLect=k*DUR[cur]; majInfo(); }); voixMaj();
 function sonTick(dt){ const a=son.a; if(!a||(!son.actif&&a.paused)) return; const cibleG=son.veut&&son.actif?1:0;
  son.g=clamp(son.g+(cibleG>son.g?dt/1800:-dt/450),0,1);
- const d=a.duration, t=a.currentTime, env=d>8?clamp(Math.min(t,d-t)/2.5,0,1):1, v=clamp(CONFIG.volume*son.g*env,0,1);
+ const d=a.duration, t=a.currentTime, env=d>8?clamp(Math.min(t,d-t)/2.5,0,1):1, v=clamp(CONFIG.volume*son.g*env*atlasVoix.musique(dt/1000),0,1);
  if(Math.abs(a.volume-v)>.004) a.volume=v;
  if(!cibleG&&son.g===0&&!a.paused){ a.pause(); son.actif=false; } }
 document.addEventListener("visibilitychange",()=>{ const a=son.a;
@@ -881,7 +889,7 @@ document.addEventListener("keydown",e=>{
  if(!visu.hidden){ if(k==="Escape"){ e.preventDefault(); fermerVisu(); } else if(k==="Tab"){ e.preventDefault(); (document.activeElement===$("#vsFermer")&&!vsWiki.hidden?vsWiki:$("#vsFermer")).focus(); } return; }
  if(dialogueOuvert){ if(k==="Escape"){ e.preventDefault(); fermerPreambule(); } else if(k==="Tab"){ e.preventDefault(); (document.activeElement===$("#prFermer")?$("#prTexte"):$("#prFermer")).focus(); } return; }
  if(t.closest(".ak-menu,[role=radiogroup],input,textarea,select")) return;
- if(k==="m"){ sonBascule(); return; }
+ if(k==="m"){ sonBascule(); return; } if(k==="v"&&!bVoix.hidden){ bVoix.click(); return; }
  if(k==="f"){ plein(); return; }
  if(mode!=="ouverture"&&(k==="+"||k==="="||k==="-"||k==="0")){ if(k==="0") recentrer(); else zoomer(k==="-"?cam.z/1.3:cam.z*1.3,true); return; }   // annoncés par les infobulles des boutons de zoom
  if(mode!=="film") return;

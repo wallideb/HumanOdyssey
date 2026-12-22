@@ -4,6 +4,8 @@
 import base64, json, re, os, glob, sys, filecmp
 R = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'refonte') + '/'
 rd = lambda f: open(f, encoding='utf-8').read()
+sys.path.insert(0, os.path.dirname(R.rstrip('/')) + '/voix'); from voix import couche as couche_voix, voisins as voix_voisins
+voix_voisins('build')
 def textes(s, f):   # textes d'écran de l'exploration (blocs <!--T:nom-->) dans le moteur unique monde/src.html
     for n, v in re.findall(r'<!--T:(\w+)-->\n(.*?)\n(?=<!--T:\w+-->\n|\Z)', open(f, encoding='utf-8').read(), re.S):
         assert s.count('<!--T:%s-->' % n) == 1, n; s = s.replace('<!--T:%s-->' % n, v)
@@ -16,7 +18,7 @@ if os.path.exists('film_images.json'):
 lieux = rd('lieux.json') if os.path.exists('lieux.json') else '{}'
 for k, v in [('/*DEMARRER*/', 'demarrer();'), ('/*LIEUX*/', json.dumps(json.loads(lieux), ensure_ascii=False, separators=(',', ':'))), ('/*AKCSS*/', rd(R + 'ui/atlas-kit.css')), ('/*POPULATION*/', rd(R + 'ui/population.js')), ('/*AKICONS*/', rd(R + 'ui/atlas-icons.js')), ('/*AKMENU*/', rd(R + 'ui/atlas-menu.js')),
              ('/*TERRE*/', rd(R + 'globe/terre.js')), ('/*TERRE2048*/', rd(R + 'globe/terre_2048.js')), ('/*IMAGES*/', img),
-             ('/*TOPO*/', 'JSON.parse(' + json.dumps(json.dumps(json.loads(rd('build/topo.json')), ensure_ascii=False, separators=(',', ':')), ensure_ascii=False).replace('</', '<\\/') + ')'), ('/*META*/', rd('build/meta.json')), ('/*FILM*/', rd('build/film.json')), ('/*ANC*/', rd('build/anc.json'))]:
+             ('/*TOPO*/', 'JSON.parse(' + json.dumps(json.dumps(json.loads(rd('build/topo.json')), ensure_ascii=False, separators=(',', ':')), ensure_ascii=False).replace('</', '<\\/') + ')'), ('/*META*/', rd('build/meta.json')), ('/*FILM*/', json.dumps({**json.loads(rd('build/film.json')), 'voix': couche_voix('antiquite') or None}, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/')), ('/*ANC*/', rd('build/anc.json'))]:
     assert s.count(k) == 1, k
     s = s.replace(k, v)
 open('Le-monde-antique.html', 'w', encoding='utf-8').write(s)

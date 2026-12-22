@@ -1,67 +1,101 @@
 #!/usr/bin/env python3
-"""Voix de l'atlas : enregistre voix/scripts/<lot>.json avec Piper (voix française synthétique, hors ligne) → voix/audio/<id>.mp3 et voix/audio/index.json.
-  pip install piper-tts  (ffmpeg nécessaire)
-  python3 voix/enregistrer.py films [--voix siwis|jessica|pierre] [--filtre film-europe]   seuls les textes changés sont refaits
-  python3 voix/enregistrer.py --noms        transcription phonétique des noms propres, pour compléter prononciation.py
-index.json : id → {d: durée (s), h: empreinte, s: [[instant, sous-titre], …]} ; les phrases sont dites une par une, d'où des instants exacts.
-Modèles : dépôt officiel de Piper et sa copie sherpa-onnx sur GitHub, gardés dans voix/.cache (non versionné)."""
-import argparse, hashlib, io, json, os, re, subprocess, sys, tarfile, urllib.request, wave
+"""Voix de l'atlas : enregistre voix/scripts/<lot>.json avec Pocket TTS (Kyutai, voix « estelle » ; synthèse hors ligne, sur processeur)
+→ voix/audio/<id>.mp3 et voix/audio/index.json.
+  pip install pocket-tts "tokenizers<1" num2words transformers phonemizer espeakng-loader scipy     (ffmpeg nécessaire)
+  python3 voix/enregistrer.py films [--filtre film-europe] [--part 0/2]   seuls les textes changés sont refaits ; --part : partage entre processus
+Chaque scène est dite d'un seul tenant (phrase par phrase, la voix est saccadée), puis réécoutée : un modèle transcrit les phonèmes, comparés à
+ceux du texte (espeak-ng). Une scène où une phrase manque est redite, trois fois au plus. L'instant de chaque phrase vient de cette comparaison.
+index.json : id → {d: durée (s), h: empreinte, r: ressemblance de la phrase la moins bien reconnue, s: [[instant, sous-titre], …]}."""
+import argparse, bisect, difflib, fcntl, hashlib, io, json, os, re, subprocess, sys, wave
 ICI = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, ICI)
 from voix import parle
 from prononciation import NOMS
-VOIX = {'siwis': ('siwis', None), 'jessica': ('upmc', 0), 'pierre': ('upmc', 1)}   # SIWIS : CC BY 4.0 ; UPMC : CC BY-SA 4.0
-URL = 'https://github.com/k2-fsa/sherpa-onnx/releases/download/tts-models/vits-piper-fr_FR-%s-medium.tar.bz2'
-LENTEUR, PAUSE = 1.08, .42   # débit un peu posé ; silence entre deux phrases (s)
-RE = re.compile('|'.join(r'(?<![\w-])' + re.escape(k) + r"(?![\w-])" for k in sorted(NOMS, key=len, reverse=True)))
-# homographes que espeak-ng tranche mal : l'est (point cardinal), fils (enfants), os au pluriel, essaiment
-PIEGES = [(r"(?<=[ld]')[Ee]st\b", 'este'), (r'\b(côte|rive|Côte) est\b', r'\1 este'), (r'\b(petits?-)?fils\b', r'\1fisse'), (r'\b([Dd]es|[Ll]eurs|[Ll]es) os\b', r'\1 eaux'), (r'\bessaiment\b', 'essaime')]
-def dire(t):
-    t = parle(t).replace("Tu'i", 'Tui')
-    for a, b in PIEGES: t = re.sub(a, b, t)
-    return RE.sub(lambda m: NOMS[m[0]], t)
+VOIX, MODELE, ECOUTE = 'estelle', 'french_24l', 'facebook/wav2vec2-lv-60-espeak-cv-ft'
+RE = re.compile('|'.join(r'(?<![\w-])' + re.escape(k) + r"(?![\w-])" for k in sorted(NOMS, key=len, reverse=True)) or r'(?!)')
+
+# ---------- texte à dire : nombres en toutes lettres (en chiffres, le modèle les saute), noms mal lus ----------
+def nombres(t):
+    from num2words import num2words
+    m = lambda n: num2words(int(n), lang='fr')
+    t = re.sub(r'(\d+),(\d+)', lambda x: m(x[1]) + ' virgule ' + m(x[2]), t)
+    return re.sub(r'\d+', lambda x: m(x[0]), t).replace('un empreintes', 'une empreintes')
+def dire(t): return RE.sub(lambda m: NOMS[m[0]], nombres(parle(t).replace("Tu'i", 'Toui')))
 def phrases(t):   # même coupure que le moteur des films
     o, a = [], 0
     for m in re.finditer(r'[.!?»]\s+(?=[«A-ZÀ-ÖØ-Þ])', t):
         if not re.search(r'\b(av|apr|env|cf|St|S)\.$', t[a:m.start() + 1]): o.append(t[a:m.start() + 1].strip()); a = m.end()
     return [x for x in o + [t[a:].strip()] if x]
-def modele(nom):
-    d = ICI + '/.cache'; f = d + '/fr_FR-%s-medium.onnx' % nom
-    if not os.path.exists(f):
-        os.makedirs(d, exist_ok=True)
-        with tarfile.open(fileobj=io.BytesIO(urllib.request.urlopen(URL % nom).read())) as t:
-            for m in t.getmembers():
-                b = os.path.basename(m.name)
-                if m.isfile() and (b.endswith(('.onnx', '.onnx.json')) or b == 'MODEL_CARD'): open(d + '/' + (nom + '-' if b == 'MODEL_CARD' else '') + b, 'wb').write(t.extractfile(m).read())
-    from piper import PiperVoice
-    return PiperVoice.load(f)
-def noms(v):
-    vus = {}
-    for x in json.load(open(ICI + '/scripts/films.json', encoding='utf-8')):
-        for ph in phrases(x['texte']):
-            for m in re.finditer(r"[A-ZÀ-ÖØ-Þ][\w'-]*\w", parle(ph)): vus[m[0]] = 1
-    for k in sorted(vus): i = ''.join(''.join(s) for s in v.phonemize(dire(k))); print(k + ('' if dire(k) == k else ' > ' + dire(k)), i, '  <-- son étranger' if re.search('[ɹʊθðʌɒɐɜɪ]|ɾ', i) else '')
+
+# ---------- oreille : phonèmes attendus et entendus, dans un alphabet réduit (un signe par son) ----------
+RED = {'ɑ̃': 'A', 'ɛ̃': 'E', 'œ̃': 'E', 'ɔ̃': 'O', '̃': '', 'ɡ': 'g', 'ɹ': 'ʁ', 'r': 'ʁ', 'ɚ': 'ʁ', 'ɑ': 'a', 'ɐ': 'a', 'ɒ': 'ɔ', 'ɪ': 'i', 'ʊ': 'u', 'ɛ': 'e', 'ɔ': 'o', 'œ': 'ø', 'ə': 'ø'}
+def reduit(s):
+    s = re.sub(r'[ˈˌː\s\-‿͡.,;:!?ʲ]', '', s)
+    for a, b in RED.items(): s = s.replace(a, b)
+    return s
+class Oreille:
+    def __init__(self):
+        import espeakng_loader
+        from phonemizer.backend.espeak.wrapper import EspeakWrapper
+        EspeakWrapper.set_library(espeakng_loader.get_library_path()); EspeakWrapper.set_data_path(espeakng_loader.get_data_path())
+        from phonemizer.backend import EspeakBackend
+        from huggingface_hub import hf_hub_download
+        from transformers import Wav2Vec2ForCTC
+        self.b = EspeakBackend('fr-fr', language_switch='remove-flags', words_mismatch='ignore')
+        self.v = {i: s for s, i in json.load(open(hf_hub_download(ECOUTE, 'vocab.json'))).items()}; self.m = Wav2Vec2ForCTC.from_pretrained(ECOUTE).eval()
+    def attendu(self, t): return reduit(self.b.phonemize([t], strip=True)[0])
+    def entendu(self, a, hz):   # [(phonème, instant)]
+        import torch
+        from scipy.signal import resample_poly
+        x = torch.from_numpy(resample_poly(a, 16000, hz).copy()).float(); x = (x - x.mean()) / (x.std() + 1e-7)
+        with torch.no_grad(): p = self.m(x[None]).logits[0].argmax(-1).tolist()
+        o, q, k = [], None, len(x) / 16000 / len(p)
+        for i, c in enumerate(p):
+            if c != q and not self.v[c].startswith('<'): o += [(z, i * k) for z in reduit(self.v[c])]
+            q = c
+        return o
+def aligner(P, H, duree):   # P : phonèmes attendus de chaque phrase ; H : entendus → (ressemblance de la phrase la plus faible, instant de chaque phrase)
+    A = ''.join(P); B = ''.join(h for h, _ in H); lien = {}
+    for i, j, n in difflib.SequenceMatcher(None, A, B, autojunk=False).get_matching_blocks():
+        for k in range(n): lien[i + k] = j + k
+    r, T, a = 1.0, [], 0
+    for p in P:
+        z = [i for i in range(a, a + len(p)) if i in lien]; r = min(r, (len(z) + 2) / (len(p) + 2))
+        T.append(max(0.0, H[lien[z[0]]][1] - .12 - .06 * (z[0] - a)) if z else None); a += len(p)
+    T[0] = 0.0
+    for j in range(1, len(T)): T[j] = max(T[j - 1] + .2, T[j] if T[j] is not None else T[j - 1] + duree / len(T))
+    return round(r, 2), T
+def essai():
+    assert nombres('Vers 2334, 1,8 million, 45000 ans') == 'Vers deux mille trois cent trente-quatre, un virgule huit million, quarante-cinq mille ans'
+    r, T = aligner(['abcdefgh', 'ijklmnop'], [(c, i / 10) for i, c in enumerate('abcdefghijklmnop')], 1.6); assert r == 1 and T[0] == 0 and abs(T[1] - .68) < .01
+    assert aligner(['abcdefgh', 'ijklmnop'], [(c, i / 10) for i, c in enumerate('abcdefgh')], .8)[0] < .3   # phrase absente
+
 if __name__ == '__main__':
-    ap = argparse.ArgumentParser(); ap.add_argument('lot', nargs='?', default='films'); ap.add_argument('--voix', default='siwis', choices=VOIX); ap.add_argument('--filtre', default=''); ap.add_argument('--noms', action='store_true'); ap.add_argument('--sortie', default=ICI + '/audio')
-    o = ap.parse_args(); nom, loc = VOIX[o.voix]; v = modele(nom)
-    if o.noms: noms(v); sys.exit()
-    from piper import SynthesisConfig
-    cfg = SynthesisConfig(speaker_id=loc, length_scale=LENTEUR); hz = v.config.sample_rate; os.makedirs(o.sortie, exist_ok=True)
-    idx_f = o.sortie + '/index.json'; IDX = json.load(open(idx_f, encoding='utf-8')) if os.path.exists(idx_f) else {}
-    lot = json.load(open(ICI + '/scripts/%s.json' % o.lot, encoding='utf-8')); faits = 0
+    ap = argparse.ArgumentParser(); ap.add_argument('lot', nargs='?', default='films'); ap.add_argument('--filtre', default=''); ap.add_argument('--part', default='0/1'); ap.add_argument('--sortie', default=ICI + '/audio')
+    o = ap.parse_args(); essai(); k, n = map(int, o.part.split('/')); os.makedirs(o.sortie, exist_ok=True); idx = o.sortie + '/index.json'
+    lire = lambda: json.load(open(idx, encoding='utf-8')) if os.path.exists(idx) else {}
+    lot = json.load(open(ICI + '/scripts/%s.json' % o.lot, encoding='utf-8')); I = lire(); F = []
     for x in lot:
-        if not x['id'].startswith(o.filtre): continue
-        P = phrases(x['texte']); D = [dire(p) for p in P]; f = o.sortie + '/' + x['id'] + '.mp3'
-        h = hashlib.md5(json.dumps([o.voix, LENTEUR, PAUSE, P, D]).encode()).hexdigest()[:10]
-        if IDX.get(x['id'], {}).get('h') == h and os.path.exists(f): continue
-        pcm, t, S = b'', 0.0, []
-        for p, q in zip(P, D):
+        P = phrases(x['texte']); D = [dire(p) for p in P]; h = hashlib.md5(json.dumps([VOIX, MODELE, P, D]).encode()).hexdigest()[:10]
+        if x['id'].startswith(o.filtre) and not (I.get(x['id'], {}).get('h') == h and os.path.exists(o.sortie + '/' + x['id'] + '.mp3')): F.append((x['id'], P, D, h))
+    F = F[k::n]
+    if F:
+        import torch
+        from pocket_tts import TTSModel
+        m = TTSModel.load_model(language=MODELE); voix = m.get_state_for_audio_prompt(VOIX); ore = Oreille(); hz = m.sample_rate
+    for id_, P, D, h in F:
+        PH = [ore.attendu(d) for d in D]; best = None
+        for graine in range(3):
+            torch.manual_seed(graine); a = m.generate_audio(voix, ' '.join(D)).reshape(-1).numpy(); r, T = aligner(PH, ore.entendu(a, hz), len(a) / hz)
+            if best is None or r > best[0]: best = r, T, a
+            if r >= .7: break
+        r, T, a = best; S = []
+        for t, p in zip(T, P):
             if S and len(S[-1][1]) + len(p) < 110 and len(S[-1][1]) < 60: S[-1][1] += ' ' + p   # phrases courtes : un seul sous-titre
             else: S.append([round(t, 2), p])
-            a = b''.join(c.audio_int16_bytes for c in v.synthesize(q, cfg)); assert len(a) > hz * .2, (x['id'], q)
-            pcm += a + b'\0\0' * int(hz * PAUSE); t = len(pcm) / 2 / hz
         w = io.BytesIO()
-        with wave.open(w, 'wb') as k: k.setnchannels(1); k.setsampwidth(2); k.setframerate(hz); k.writeframes(pcm)
-        subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', '-', '-af', 'loudnorm=I=-17:TP=-2:LRA=9', '-ar', '22050', '-ac', '1', '-b:a', '48k', '-map_metadata', '-1', f], input=w.getvalue(), check=True)
-        IDX[x['id']] = {'d': round(t - PAUSE, 2), 'h': h, 's': S}; faits += 1
-        json.dump(IDX, open(idx_f, 'w', encoding='utf-8'), ensure_ascii=False, indent=0, sort_keys=True)
-    ids = {x['id'] for x in lot}; print(faits, 'enregistré(s),', len(ids & set(IDX)), 'sur', len(ids), ';', round(sum(IDX[i]['d'] for i in ids if i in IDX) / 60, 1), 'min')
+        with wave.open(w, 'wb') as q: q.setnchannels(1); q.setsampwidth(2); q.setframerate(hz); q.writeframes((a.clip(-1, 1) * 32767).astype('<i2').tobytes())
+        subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', '-', '-af', 'loudnorm=I=-17:TP=-2:LRA=9', '-ar', '24000', '-ac', '1', '-b:a', '56k', '-map_metadata', '-1', o.sortie + '/' + id_ + '.mp3'], input=w.getvalue(), check=True)
+        with open('/tmp/voix.verrou', 'w') as v:   # plusieurs processus écrivent le même index
+            fcntl.flock(v, fcntl.LOCK_EX); I = lire(); I[id_] = {'d': round(len(a) / hz, 2), 'h': h, 'r': r, 's': S}; json.dump(I, open(idx, 'w', encoding='utf-8'), ensure_ascii=False, indent=0, sort_keys=True)
+        print(id_, r, 'À ÉCOUTER' if r < .6 else '', flush=True)
+    I = lire(); L = [I[x['id']] for x in lot if x['id'] in I]; print(len(F), 'enregistré(s),', len(L), 'sur', len(lot), ';', round(sum(x['d'] for x in L) / 60, 1), 'min ; phrase la plus faible :', min((x.get('r', 0) for x in L), default=0))

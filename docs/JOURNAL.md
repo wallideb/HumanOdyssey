@@ -1025,3 +1025,6 @@ Audit par clics réels (`AUDIT_BASE=https://wallideb.github.io/HumanOdyssey/dev/
     (« Fès » dit « fè », « Goths » à l'anglaise…) et corrigés par `prononciation.py` (seulement pour la voix).
   - Accueil, film antique et six résumés : le son mène l'horloge, la caméra et les années suivent les phrases dites, la musique baisse
     pendant la voix, la carte d'un tournant n'arrête plus le film ; bouton Voix (V). Sans son (coupé, absent, refusé), le film avance seul.
+- 22 décembre 2026 (suite) : voix Piper remplacée par **Pocket TTS, « estelle »** (choisie sur extrait par l'utilisateur, contre Supertonic 3
+  et Kokoro). Scènes dites d'un seul tenant ; nombres en toutes lettres (en chiffres, le modèle les saute) ; chaque scène réécoutée par un
+  modèle de phonèmes, redite si une phrase manque ; `prononciation.py` réduit aux noms que cette voix dit mal, mesurés un par un.

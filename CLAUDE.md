@@ -55,7 +55,7 @@ Pages annexes : `credits.html` et `mentions-legales.html` (source `pages/`).
 | `refonte/tests/`, `tools/` | Tests et outils (voir plus bas) ; `tools/ponctuels/` : scripts de mise au point anciens, non adaptés au dépôt |
 | `relecture/`, `arbitrages/`, `corrections/` | Suivi éditorial : décisions de l'utilisateur, lignes à relire |
 | `pages/` | Pages annexes du site : `credits.html`, `mentions-legales.html` (fragments + `pages.css`, assemblés par `tools/build_site.py`, qui y insère le kit, la liste des images et les avis de licence) |
-| `voix/` | **Voix de l'atlas** : `films/<film>.md` (versions parlées écrites à la main, une section par plan), `voix.py` → `scripts/*.json` (id = nom du fichier audio, texte sans abréviation) et `BILAN.md` ; `enregistrer.py` (Piper, voix « siwis ») → `audio/*.mp3` et `audio/index.json` (durée, instant de chaque phrase) ; `prononciation.py` : graphies des noms mal lus |
+| `voix/` | **Voix de l'atlas** : `films/<film>.md` (versions parlées écrites à la main, une section par plan), `voix.py` → `scripts/*.json` (id = nom du fichier audio, texte sans abréviation) et `BILAN.md` ; `enregistrer.py` (Pocket TTS de Kyutai, voix « estelle », choisie par l'utilisateur, débit d'origine) → `audio/*.mp3` et `audio/index.json` (durée, instant de chaque phrase, note de relecture automatique) ; `prononciation.py` : graphies des noms mal lus |
 | `site/` | Site assemblé (produit par `tools/build_site.py`, non versionné si le déploiement passe par une action) |
 | `docs/` | Journal, migration, reste à faire, archives |
 
@@ -73,7 +73,7 @@ node monde/outils/coeurs.mjs                  # exploration libre et résumés (
 node monde/outils/fiches.js                   # exploration libre : fiches, chronologies par pays, langues, images des cartes → donnees/<carte>/fiches.json
 python3 monde/outils/images_resumes.py        # images des scènes des résumés (Commons, requêtes de donnees/images_requetes.json) → donnees/<carte>/images.json, à relire
 python3 voix/voix.py                          # textes à dire : contrôle (nombres et mots de caméra présents dans la scène) et voix/scripts/*.json ; à relancer si un texte change
-python3 voix/enregistrer.py films             # sons des films (pip install piper-tts, ffmpeg) : seuls les textes changés sont refaits ; puis reconstruire accueil, film, monde
+python3 voix/enregistrer.py films             # sons des films (paquets : en tête du fichier) : seuls les textes changés sont refaits ; puis reconstruire accueil, film, monde
 python3 tools/build_site.py                   # site/ + site.zip ; s'arrête en erreur s'il reste une URL d'artefact ou une ressource externe
 ATLAS_CIBLE=main python3 tools/build_site.py # version publiée sur main : pages de publication.json seulement
 ```

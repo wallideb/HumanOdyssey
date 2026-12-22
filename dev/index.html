@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-2ZgUPpafE8Emx5guesoco9N/XexosxLL2dwUCdRLn4I=' 'sha256-97wPxXxlfz8V+Q1rsy4ib3W5SL3DMZLCbrcBZP04hbk=' 'sha256-B0iH+4TACk7c35g78ZgmYGRoHUQG7EouOCV7lXkfCoc=' 'sha256-THzzXRGUSIK1aqLtyOoDL4i98eG3Y2OobVwjzX6FERo=' 'sha256-cci5KBOCBKh6Lp2HLwy2/jB2sciQrS8Q3ORxpSXQY/Y='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://*.wikimedia.org; media-src 'self' blob:; font-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-2ZgUPpafE8Emx5guesoco9N/XexosxLL2dwUCdRLn4I=' 'sha256-B0iH+4TACk7c35g78ZgmYGRoHUQG7EouOCV7lXkfCoc=' 'sha256-DGEPrRSRkVdpKeUizh1vS7ajR9vRG3EyP2+3bCKkbuQ=' 'sha256-cci5KBOCBKh6Lp2HLwy2/jB2sciQrS8Q3ORxpSXQY/Y=' 'sha256-fLmhZ4uvW9o4+MFqRrnQK0aDMfO2IgERn5755jy6T6g='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://*.wikimedia.org; media-src 'self' blob:; font-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex">
 <script>window.ATLAS_SAME_TAB=true;try{var P=JSON.parse(sessionStorage.getItem("atlas-photo")||"null");sessionStorage.removeItem("atlas-photo");if(P&&Date.now()-P.t<15000&&P.to===location.pathname){window.ATLAS_PHOTO=P;var d=document.documentElement;d.classList.add("ak-noveil","ak-photo");d.style.setProperty("--ak-photo","url("+JSON.stringify(P.src)+")");setTimeout(atlasPhotoFin,4000)}}catch(e){}function atlasPhotoFin(){var d=document.documentElement;if(!d.classList.contains("ak-photo")||d.classList.contains("ak-photo-fin"))return;d.classList.add("ak-photo-fin");setTimeout(function(){d.classList.remove("ak-photo","ak-photo-fin");d.style.removeProperty("--ak-photo")},600)}</script>
@@ -100,6 +100,8 @@ html,body{margin:0;height:100%;background:#05070d;overflow:hidden}
 /* nombre estimé d'humains vivants, en haut à gauche (sur téléphone : sous l'horloge, placé par placerPop) */
 .ac-pop{position:absolute;z-index:3;left:max(12px,env(safe-area-inset-left,0px));top:66px;max-width:240px;padding:8px 12px 9px;border-radius:12px}
 .ac-pop[hidden]{display:none}
+@media (max-width:389px){.ac .ak-brand>span{display:none}}   /* téléphone étroit : le logo seul, trois boutons à droite */
+[data-mode="explorer"] #bVoix{display:none}   /* choix des explorations : pas de voix, et la barre tient sur téléphone */
 .ac-pop__lbl{display:block;font:500 12px/1.2 var(--ak-f-mono);letter-spacing:.06em;text-transform:uppercase;color:var(--ak-muted)}
 .ac-pop__n{display:block;margin-top:3px;font:400 22px/1.15 var(--ak-f-display);color:var(--ak-ink)}
 .ac-pop.is-vide .ac-pop__n{font:500 15px/1.2 var(--ak-f-body);color:var(--ak-muted)}
@@ -276,6 +278,7 @@ a[data-atlas="credits"],a[data-atlas="mentions"]{white-space:nowrap}
   <div class="ak-autohide" id="menu"></div>
   <span class="ac-pousse"></span>
   <button type="button" class="ak-btn ak-glass" id="bFilm" aria-label="Revoir le film"><span data-ak-icon="film" data-ak-size="18"></span><span class="ac-large" id="bFilmTxt">Revoir le film</span><span class="ac-etroit">Film</span></button>
+  <button type="button" class="ak-btn ak-btn--icon ak-glass" id="bVoix" aria-pressed="true" aria-label="Voix" data-ak-tip="Voix (V)" data-ak-tip-pos="bottom" hidden><svg class="ak-ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3"/></svg></button>
   <button type="button" class="ak-btn ak-btn--icon ak-glass" id="bSon" aria-pressed="true" aria-label="Musique" data-ak-tip="Musique (M)" data-ak-tip-pos="bottom"></button>
   <button type="button" class="ak-btn ak-btn--icon ak-glass ak-autohide" id="bPlein" aria-label="Plein écran" data-ak-tip="Plein écran (F)" data-ak-tip-pos="bottom" hidden></button>
  </div>
@@ -650,6 +653,27 @@ const ATLAS_GUIDES={
   {id:"antiquite-2",cible:".f-tools",texte:"La barre d'outils : chapitres, réglages, plein écran, aide, crédits et signalement d'une erreur."},
   {id:"antiquite-3",texte:"Pendant la lecture, la barre du bas met en pause, change de plan, de vitesse, et affiche ou masque les sous-titres."},
   {id:"antiquite-4",texte:"Faites glisser ou zoomez sur le globe sans arrêter le film ; « Revenir au film » recadre la vue. Ce guide se rejoue depuis le menu."}]};
+/* Voix des films (textes et sons : voix/) : un seul lecteur, pour l'accueil et le moteur des films. La page demande à chaque image le pas à
+   faire (atlasVoix.pas) : quand le son joue, c'est lui qui mène l'horloge, sinon le film avance seul (son absent, coupé ou refusé).
+   Un seul élément audio, débloqué par le premier geste (iOS). Publiée selon publication.json (clé « voix »). */
+const atlasVoix=(()=>{ let a=null,src="",att=0,refus=false,mort="",g=1,fin=-1;
+ const dispo=()=>atlasPubliee("voix"), on=()=>dispo()&&atlasProgress.get("voix")!==false;
+ const init=()=>{ if(!a){ a=new Audio(); a.preload="auto"; a.addEventListener("error",()=>{ mort=src; }); } return a; };
+ const stop=()=>{ if(a&&!a.paused) a.pause(); }, joue=()=>!!a&&!a.paused&&!a.ended;
+ const geste=()=>{ refus=false; if(!a&&on()){ const p=init().play(); if(p&&p.catch) p.catch(()=>{}); a.pause(); } };
+ for(const e of ["pointerdown","keydown"]) document.addEventListener(e,geste,true);
+ document.addEventListener("visibilitychange",()=>{ if(document.hidden) stop(); });
+ /* url : son de la scène ; r : instant voulu dans ce son (s) ; d : sa durée ; dt : pas prévu (s, vitesse v comprise) → pas à faire */
+ function pas(url,r,d,dt,v){ const p=pas0(url,r,d,dt,v); fin=r+p; return p; }
+ function pas0(url,r,d,dt,v){ if(r<0||r>=d||refus||mort===url){ if(r<0||r>=d) stop(); return dt; }
+  init(); if(src!==url){ src=url; att=0; a.src=url; } if(a.playbackRate!==v) a.playbackRate=v;
+  if(a.paused&&!a.ended){ if(Math.abs(a.currentTime-r)>.2) a.currentTime=r; const p=a.play(); if(p&&p.catch) p.catch(e=>{ if(e&&e.name==="NotAllowedError") refus=true; }); }
+  if(a.readyState<3){ att+=dt/v; return att<4?0:dt; }   // son en chargement : le film attend, quatre secondes au plus
+  const e=a.currentTime-r; if(a.ended) return dt; if(Math.abs(r-fin)>.05&&Math.abs(e)>.2){ a.currentTime=r; return 0; }   // le visiteur a sauté : le son le suit
+  return Math.max(0,Math.abs(e)>.6?e:dt+(e-dt)*.25); }   // sinon le film suit le son, même si l'appareil affiche peu d'images
+ return {dispo,on,pas,stop,joue,basculer:()=>{ const v=!on(); atlasProgress.set("voix",v?null:false); if(!v) stop(); return v; },
+  prevoir:u=>{ if(u&&u!==src&&/^http/.test(location.protocol)) fetch(u).catch(()=>{}); },
+  musique:dt=>g+=((joue()?.35:1)-g)*Math.min(1,dt*3)}; })();   // volume de la musique : baissé pendant la voix (dt en secondes)
 const atlasGuide=(()=>{ let G=null,L=null,i=0,cle="",t0=0,dur=0,pris=0,arret=false,son=null,raf=0;
  const $g=s=>G.querySelector(s), ic=(n,t)=>typeof akIcon==="function"?akIcon(n,t||18):"";
  function monte(){ G=document.createElement("div"); G.className="ak-guide ak-scene";   /* ak-scene : thème sombre du kit, comme les films */ G.hidden=true;
@@ -1009,6 +1033,7 @@ const IMAGES_ETAPES={
   }
  ]
 };
+const VOIX_ETAPES=[[15.01, [[0.0, "L'histoire commence en Afrique de l'Est, au bord du lac Turkana."], [4.38, "Au Kenya, sur le site de Lomekwi, on a trouvé des outils de pierre taillée."], [9.27, "Ils ont 3,3 millions d'années. C'est plus vieux que le plus ancien fossile connu du genre Homo."]], "film-accueil-01.mp3?v=f8f4cfe71b"], [10.77, [[0.0, "Un peu plus au nord, en Éthiopie, dans l'Afar : une mâchoire."], [4.33, "C'est le plus ancien fossile connu du genre Homo, le nôtre. Elle a environ 2,8 millions d'années."]], "film-accueil-02.mp3?v=b313032f67"], [11.68, [[0.0, "Bien avant notre espèce, d'autres humains quittent l'Afrique."], [3.8, "On retrouve leurs os et leurs outils dans le Caucase, à Dmanisi, en Géorgie."], [8.77, "Ils ont environ 1,8 million d'années."]], "film-accueil-03.mp3?v=265de613f0"], [18.05, [[0.0, "Tout au sud de l'Afrique, dans la grotte de Wonderwerk, des traces de feu ont au moins un million d'années."], [5.78, "Les indices deviennent nombreux il y a 400 000 à 300 000 ans."], [10.28, "Le feu sert à cuire."], [12.08, "Au Proche-Orient, sur le Golan, on a retrouvé des dents de poisson chauffées il y a environ 780 000 ans."]], "film-accueil-04.mp3?v=49488198c8"], [17.7, [[0.0, "Homo sapiens, notre espèce, apparaît à l'échelle de tout le continent africain."], [5.37, "Les plus anciens fossiles viennent du nord-ouest, à Jebel Irhoud, au Maroc : environ 315 000 ans."], [12.42, "Et de l'est, à Omo Kibish, en Éthiopie : au moins 233 000 ans."]], "film-accueil-05.mp3?v=38c8019d94"], [12.74, [[0.0, "Très tôt, des Homo sapiens passent d'Afrique au Levant."], [3.46, "Leurs fossiles, retrouvés en Israël, ont environ 100 000 ans, et parfois davantage."], [9.47, "Mais dans la région, les Néandertaliens les remplacent."]], "film-accueil-06.mp3?v=e4fea01e89"], [17.13, [[0.0, "À la pointe sud de l'Afrique, la grotte de Blombos."], [3.67, "Il y a environ 73 000 ans, quelqu'un y trace des lignes au crayon d'ocre."], [8.53, "On y a aussi trouvé plus de 70 perles de coquillage."], [13.06, "Le langage ne laisse pas de traces, mais ces objets montrent une pensée symbolique."]], "film-accueil-07.mp3?v=74b74daafa"], [13.43, [[0.0, "Voici la grande dispersion."], [2.02, "Il y a environ 70 000 à 50 000 ans, des humains quittent l'Afrique, longent les côtes de l'Arabie, puis gagnent l'Asie du Sud."], [9.8, "L'essentiel de l'ascendance des humains hors d'Afrique vient de là."]], "film-accueil-08.mp3?v=607e92fb53"], [18.41, [[0.0, "Hors d'Afrique, Homo sapiens n'est pas seul."], [3.1, "Il rencontre les Néandertaliens et les Dénisoviens, du nom d'une grotte de l'Altaï, et a des enfants avec eux."], [9.99, "Nous en gardons la trace : un à quatre pour cent d'ADN néandertalien chez les populations non africaines, et, en Océanie, quatre à six pour cent venus des Dénisoviens."]], "film-accueil-09.mp3?v=518b22e0c8"], [10.99, [[0.0, "Par l'Asie du Sud-Est, des humains franchissent la mer, de bras de mer en bras de mer."], [5.38, "Ils atteignent le nord de l'Australie. L'abri de Madjedbebe est occupé depuis au moins 50 000 ans."]], "film-accueil-10.mp3?v=65a1b5aa54"], [11.75, [[0.0, "À l'ouest, l'Europe."], [1.99, "La grotte de Bacho Kiro, en Bulgarie, garde des restes d'Homo sapiens vieux d'environ 45 000 ans."], [8.63, "À cette époque, les Néandertaliens vivent encore en Europe."]], "film-accueil-11.mp3?v=d382ca03d3"], [7.37, [[0.0, "À l'autre bout de l'Eurasie, près de Pékin, on a découvert l'homme de Tianyuan."], [4.81, "Il a vécu il y a environ 40 000 ans."]], "film-accueil-12.mp3?v=b6adf02866"], [9.65, [[0.0, "Encore plus au nord, au-delà du cercle arctique : le site de Yana, en Sibérie."], [5.59, "Des chasseurs vivent dans le Grand Nord il y a environ 32 000 ans."]], "film-accueil-13.mp3?v=5488f48b6f"], [17.81, [[0.0, "Un compagnon nous rejoint : le chien, qui descend du loup."], [3.91, "Sa domestication commence il y a 30 000 à 15 000 ans, bien avant celle des plantes et des autres animaux."], [10.56, "Où ? En Asie centrale, en Asie de l'Est, en Europe de l'Ouest, en Sibérie ?"], [16.46, "Le débat reste ouvert."]], "film-accueil-14.mp3?v=7ecb2f3a4d"], [14.69, [[0.0, "Entre la Sibérie et l'Alaska, la mer est basse, et une terre relie les deux continents : la Béringie."], [6.52, "Des humains gagnent l'Amérique."], [9.07, "Au Nouveau-Mexique, à White Sands, leurs empreintes de pas sont datées de 21 000 à 23 000 ans."]], "film-accueil-15.mp3?v=7c39663410"], [14.31, [[0.0, "Ils descendent jusqu'au sud. Au Chili, le site de Monte Verde a longtemps été daté d'environ 14 500 ans."], [7.74, "Cette datation est contestée depuis 2026, mais d'autres sites, comme White Sands, montrent une présence ancienne."]], "film-accueil-16.mp3?v=2de3a2c0d0"], [19.5, [[0.0, "Au Proche-Orient, dans le Croissant fertile, des humains commencent à cultiver des plantes et à vivre dans des villages permanents."], [7.22, "La transition s'étale sur près de 4 000 ans."], [10.35, "L'agriculture naît aussi, séparément, dans au moins sept ou huit autres régions du monde."], [16.41, "Avec elle viennent les villages, puis les premières villes."]], "film-accueil-17.mp3?v=ead222c621"], [13.53, [[0.0, "Il y a environ 10 500 ans, en Anatolie, au Levant et dans l'ouest de l'Iran, on domestique l'aurochs."], [6.64, "C'est l'ancêtre de nos vaches. Plus à l'est, à Mehrgarh, au Pakistan, une autre domestication donne le zébu."]], "film-accueil-18.mp3?v=9a9d3b26fc"], [12.88, [[0.0, "Le grain stocké attire les souris. Les souris attirent les chats."], [4.68, "Sur l'île de Chypre, une tombe vieille d'environ 9 500 ans réunit un humain et un chat, sans doute apprivoisé plutôt que domestiqué."]], "film-accueil-19.mp3?v=f8d1d8f223"], [20.14, [[0.0, "Le cheval a été domestiqué deux fois."], [3.01, "D'abord au nord du Kazakhstan, à Botai, vers 3500 av. J.-C., pour sa viande et son lait."], [9.7, "Cette lignée n'a pas donné nos chevaux."], [12.65, "Puis plus à l'ouest, entre le Don et la Volga, vers 2200 av. J.-C. : ceux-là sont les ancêtres des chevaux d'aujourd'hui."]], "film-accueil-20.mp3?v=1106da6e29"], [10.33, [[0.0, "Dans le Pacifique, les Austronésiens de la culture Lapita avancent d'île en île, entre 1600 et 500 av. J.-C."], [8.28, "Ils ouvrent la voie vers la Polynésie."]], "film-accueil-21.mp3?v=069049dcf5"], [13.51, [[0.0, "De l'autre côté de l'océan Indien, Madagascar."], [3.01, "L'île est peuplée par des navigateurs austronésiens et par des Africains."], [7.35, "Un peuplement durable y est attesté au milieu du premier millénaire."], [11.29, "Des indices plus anciens sont débattus."]], "film-accueil-22.mp3?v=1775ba66bf"], [13.79, [[0.0, "La dernière grande terre habitable, c'est la Nouvelle-Zélande."], [3.97, "Des Polynésiens l'atteignent à la fin du XIIIe siècle."], [7.4, "Le peuplement principal commence un peu plus tard, entre 1320 et 1350."]], "film-accueil-23.mp3?v=7fa41e8020"], [9.98, [[0.0, "Voilà : tous les continents habitables sont peuplés. À vous de choisir la suite."], [5.12, "Touchez un continent sur le globe, et l'histoire reprend, jusqu'au monde d'aujourd'hui."]], "film-accueil-24.mp3?v=2b59ef11cc"]]; /* [durée, phrases, son] par étape (voix/enregistrer.py) */
 /* légendes des images agrandies : {titre d'étape: [{fichier, legende, wiki}]} (accueil/legendes.json) */
 const LEGENDES={
  "Les premiers humains": [
@@ -1243,7 +1268,7 @@ const COURT=STEPS.map(s=>{ const d=document.createElement("div"); d.innerHTML=nu
  return t.slice(0,fin).trim(); });
 const DUR_BUREAU=STEPS.map(s=>clamp(4500+60*nu(s.x).length,9000,20000)), DUR_TEL=COURT.map(c=>1500+clamp(1000+45*c.length,4000,12000));
 const DUR=DUR_BUREAU.slice(); let MINUTES=1;
-function majDurees(){ const src=tel?DUR_TEL:DUR_BUREAU; src.forEach((d,i)=>DUR[i]=d); MINUTES=Math.max(1,Math.round(DUR.slice(0,FIN).reduce((a,b)=>a+b,0)/60000));
+function majDurees(){ const src=tel?DUR_TEL:DUR_BUREAU; src.forEach((d,i)=>DUR[i]=atlasVoix.on()&&VOIX_ETAPES[i]?1900+VOIX_ETAPES[i][0]*1000:d); MINUTES=Math.max(1,Math.round(DUR.slice(0,FIN).reduce((a,b)=>a+b,0)/60000));
  if(typeof etapes!=="undefined"&&etapes) [...etapes.children].forEach((b,i)=>b.style.flex=DUR[i]); }
 
 /* ---------- la planète (terre.js) et la projection des tracés ---------- */
@@ -1495,7 +1520,7 @@ function tick(now){
   for(const o of shown) if(!o.old&&o.t<1){ o.t=RM?1:clamp((tAnim-700)/1800,0,1); bouge=true; }
   if(tAnim<2700) bouge=true;
   if(attente&&tAnim>=1300){ attente=false; $("#carton").classList.remove("is-attente"); }
-  if(playing&&!libre&&cur<FIN){ tLect+=v; if(tLect>=DUR[cur]) afficher(cur+1); }
+  if(!(playing&&!libre&&cur<FIN)) atlasVoix.stop(); else { tLect+=pasVoix(v); if(tLect>=DUR[cur]) afficher(cur+1); }
   majBarre();
  }
  if(bouge){ rendre(); nRendu++; }
@@ -1623,9 +1648,14 @@ function sonInit(){ if(!CONFIG.musique){ sonMort(); return; } try{ const a=new A
 function sonJouer(){ const a=son.a; if(!a||!son.veut||document.hidden) return; son.actif=true; if(!a.paused) return; let p; try{ p=a.play(); }catch(e){ son.actif=false; return; }
  if(p&&p.catch) p.catch(e=>{ son.actif=false; if(e&&e.name==="NotSupportedError") sonMort(); }); }
 function sonBascule(){ if(!son.a) return; son.veut=!son.veut; P.set("son",son.veut?null:false); if(son.veut) sonJouer(); sonMaj(); }
+/* voix de l'étape : commence une seconde après le départ de la caméra ; le son mène l'horloge (atlasVoix, kit) */
+function pasVoix(v){ const x=VOIX_ETAPES[cur]; if(!x||!atlasVoix.on()) return v; if(tLect===0&&VOIX_ETAPES[cur+1]&&cur+1<FIN) atlasVoix.prevoir("assets/voix/"+VOIX_ETAPES[cur+1][2]);
+ return atlasVoix.pas("assets/voix/"+x[2],tLect/1000-1,x[0],v/1000,vitesse)*1000; }
+const bVoix=$("#bVoix"); function voixMaj(){ const v=atlasVoix.on(); bVoix.hidden=!atlasVoix.dispo()||!VOIX_ETAPES.length; bVoix.setAttribute("aria-pressed",String(v)); bVoix.setAttribute("aria-label",v?"Couper la voix":"Activer la voix"); bVoix.setAttribute("data-ak-tip",(v?"Couper la voix":"Activer la voix")+" (V)"); }
+bVoix.addEventListener("click",()=>{ const k=cur>=0?tLect/DUR[cur]:0; atlasVoix.basculer(); voixMaj(); majDurees(); if(cur>=0) tLect=k*DUR[cur]; majInfo(); }); voixMaj();
 function sonTick(dt){ const a=son.a; if(!a||(!son.actif&&a.paused)) return; const cibleG=son.veut&&son.actif?1:0;
  son.g=clamp(son.g+(cibleG>son.g?dt/1800:-dt/450),0,1);
- const d=a.duration, t=a.currentTime, env=d>8?clamp(Math.min(t,d-t)/2.5,0,1):1, v=clamp(CONFIG.volume*son.g*env,0,1);
+ const d=a.duration, t=a.currentTime, env=d>8?clamp(Math.min(t,d-t)/2.5,0,1):1, v=clamp(CONFIG.volume*son.g*env*atlasVoix.musique(dt/1000),0,1);
  if(Math.abs(a.volume-v)>.004) a.volume=v;
  if(!cibleG&&son.g===0&&!a.paused){ a.pause(); son.actif=false; } }
 document.addEventListener("visibilitychange",()=>{ const a=son.a;
@@ -1653,7 +1683,7 @@ document.addEventListener("keydown",e=>{
  if(!visu.hidden){ if(k==="Escape"){ e.preventDefault(); fermerVisu(); } else if(k==="Tab"){ e.preventDefault(); (document.activeElement===$("#vsFermer")&&!vsWiki.hidden?vsWiki:$("#vsFermer")).focus(); } return; }
  if(dialogueOuvert){ if(k==="Escape"){ e.preventDefault(); fermerPreambule(); } else if(k==="Tab"){ e.preventDefault(); (document.activeElement===$("#prFermer")?$("#prTexte"):$("#prFermer")).focus(); } return; }
  if(t.closest(".ak-menu,[role=radiogroup],input,textarea,select")) return;
- if(k==="m"){ sonBascule(); return; }
+ if(k==="m"){ sonBascule(); return; } if(k==="v"&&!bVoix.hidden){ bVoix.click(); return; }
  if(k==="f"){ plein(); return; }
  if(mode!=="ouverture"&&(k==="+"||k==="="||k==="-"||k==="0")){ if(k==="0") recentrer(); else zoomer(k==="-"?cam.z/1.3:cam.z*1.3,true); return; }   // annoncés par les infobulles des boutons de zoom
  if(mode!=="film") return;

@@ -90,6 +90,7 @@ html,body{margin:0;height:100%;background:#05070d;overflow:hidden}
 /* nombre estimé d'humains vivants, en haut à gauche (sur téléphone : sous l'horloge, placé par placerPop) */
 .ac-pop{position:absolute;z-index:3;left:max(12px,env(safe-area-inset-left,0px));top:66px;max-width:240px;padding:8px 12px 9px;border-radius:12px}
 .ac-pop[hidden]{display:none}
+@media (max-width:389px){.ac .ak-brand>span{display:none}}   /* téléphone étroit : le logo seul, trois boutons à droite */
 [data-mode="explorer"] #bVoix{display:none}   /* choix des explorations : pas de voix, et la barre tient sur téléphone */
 .ac-pop__lbl{display:block;font:500 12px/1.2 var(--ak-f-mono);letter-spacing:.06em;text-transform:uppercase;color:var(--ak-muted)}
 .ac-pop__n{display:block;margin-top:3px;font:400 22px/1.15 var(--ak-f-display);color:var(--ak-ink)}

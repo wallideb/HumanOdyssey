@@ -114,23 +114,24 @@
 ]
 },
 "film-accueil-07": {
-"d": 17.13,
-"h": "74b74daafa",
+"d": 13.12,
+"h": "553a882449",
+"r": 0.75,
 "s": [
 [
 0.0,
 "À la pointe sud de l'Afrique, la grotte de Blombos."
 ],
 [
-3.67,
+2.52,
 "Il y a environ 73 000 ans, quelqu'un y trace des lignes au crayon d'ocre."
 ],
 [
-8.53,
+6.45,
 "On y a aussi trouvé plus de 70 perles de coquillage."
 ],
 [
-13.06,
+9.65,
 "Le langage ne laisse pas de traces, mais ces objets montrent une pensée symbolique."
 ]
 ]
@@ -155,1468 +156,1539 @@
 ]
 },
 "film-accueil-09": {
-"d": 18.41,
-"h": "518b22e0c8",
+"d": 16.8,
+"h": "b6e4213aaa",
+"r": 0.85,
 "s": [
 [
 0.0,
 "Hors d'Afrique, Homo sapiens n'est pas seul."
 ],
 [
-3.1,
+2.5,
 "Il rencontre les Néandertaliens et les Dénisoviens, du nom d'une grotte de l'Altaï, et a des enfants avec eux."
 ],
 [
-9.99,
+8.03,
 "Nous en gardons la trace : un à quatre pour cent d'ADN néandertalien chez les populations non africaines, et, en Océanie, quatre à six pour cent venus des Dénisoviens."
 ]
 ]
 },
 "film-accueil-10": {
-"d": 10.99,
-"h": "65a1b5aa54",
+"d": 9.28,
+"h": "5ceb7e9672",
+"r": 0.74,
 "s": [
 [
 0.0,
 "Par l'Asie du Sud-Est, des humains franchissent la mer, de bras de mer en bras de mer."
 ],
 [
-5.38,
+4.11,
 "Ils atteignent le nord de l'Australie. L'abri de Madjedbebe est occupé depuis au moins 50 000 ans."
 ]
 ]
 },
 "film-accueil-11": {
-"d": 11.75,
-"h": "d382ca03d3",
+"d": 9.92,
+"h": "89c90d41d7",
+"r": 0.82,
 "s": [
 [
 0.0,
 "À l'ouest, l'Europe."
 ],
 [
-1.99,
+1.96,
 "La grotte de Bacho Kiro, en Bulgarie, garde des restes d'Homo sapiens vieux d'environ 45 000 ans."
 ],
 [
-8.63,
+7.05,
 "À cette époque, les Néandertaliens vivent encore en Europe."
 ]
 ]
 },
 "film-accueil-12": {
-"d": 7.37,
-"h": "b6adf02866",
+"d": 5.76,
+"h": "1424885102",
+"r": 0.74,
 "s": [
 [
 0.0,
 "À l'autre bout de l'Eurasie, près de Pékin, on a découvert l'homme de Tianyuan."
 ],
 [
-4.81,
+3.65,
 "Il a vécu il y a environ 40 000 ans."
 ]
 ]
 },
 "film-accueil-13": {
-"d": 9.65,
-"h": "5488f48b6f",
+"d": 7.92,
+"h": "ff63f9f233",
+"r": 0.78,
 "s": [
 [
 0.0,
 "Encore plus au nord, au-delà du cercle arctique : le site de Yana, en Sibérie."
 ],
 [
-5.59,
+4.71,
 "Des chasseurs vivent dans le Grand Nord il y a environ 32 000 ans."
 ]
 ]
 },
 "film-accueil-14": {
-"d": 17.81,
-"h": "7ecb2f3a4d",
+"d": 13.04,
+"h": "45ad23a000",
+"r": 0.84,
 "s": [
 [
 0.0,
 "Un compagnon nous rejoint : le chien, qui descend du loup."
 ],
 [
-3.91,
+3.15,
 "Sa domestication commence il y a 30 000 à 15 000 ans, bien avant celle des plantes et des autres animaux."
 ],
 [
-10.56,
+7.69,
 "Où ? En Asie centrale, en Asie de l'Est, en Europe de l'Ouest, en Sibérie ?"
 ],
 [
-16.46,
+11.62,
 "Le débat reste ouvert."
 ]
 ]
 },
 "film-accueil-15": {
-"d": 14.69,
-"h": "7c39663410",
+"d": 12.48,
+"h": "87c730c769",
+"r": 0.84,
 "s": [
 [
 0.0,
 "Entre la Sibérie et l'Alaska, la mer est basse, et une terre relie les deux continents : la Béringie."
 ],
 [
-6.52,
+5.85,
 "Des humains gagnent l'Amérique."
 ],
 [
-9.07,
+7.45,
 "Au Nouveau-Mexique, à White Sands, leurs empreintes de pas sont datées de 21 000 à 23 000 ans."
 ]
 ]
 },
 "film-accueil-16": {
-"d": 14.31,
-"h": "2de3a2c0d0",
+"d": 11.2,
+"h": "159f5da0a7",
+"r": 0.84,
 "s": [
 [
 0.0,
 "Ils descendent jusqu'au sud. Au Chili, le site de Monte Verde a longtemps été daté d'environ 14 500 ans."
 ],
 [
-7.74,
+5.71,
 "Cette datation est contestée depuis 2026, mais d'autres sites, comme White Sands, montrent une présence ancienne."
 ]
 ]
 },
 "film-accueil-17": {
-"d": 19.5,
-"h": "ead222c621",
+"d": 15.52,
+"h": "92dcce0bc0",
+"r": 0.81,
 "s": [
 [
 0.0,
 "Au Proche-Orient, dans le Croissant fertile, des humains commencent à cultiver des plantes et à vivre dans des villages permanents."
 ],
 [
-7.22,
+6.19,
 "La transition s'étale sur près de 4 000 ans."
 ],
 [
-10.35,
+8.91,
 "L'agriculture naît aussi, séparément, dans au moins sept ou huit autres régions du monde."
 ],
 [
-16.41,
+13.1,
 "Avec elle viennent les villages, puis les premières villes."
 ]
 ]
 },
 "film-accueil-18": {
-"d": 13.53,
-"h": "9a9d3b26fc",
+"d": 11.76,
+"h": "6424b41b39",
+"r": 0.79,
 "s": [
 [
 0.0,
 "Il y a environ 10 500 ans, en Anatolie, au Levant et dans l'ouest de l'Iran, on domestique l'aurochs."
 ],
 [
-6.64,
+5.95,
 "C'est l'ancêtre de nos vaches. Plus à l'est, à Mehrgarh, au Pakistan, une autre domestication donne le zébu."
 ]
 ]
 },
 "film-accueil-19": {
-"d": 12.88,
-"h": "f8d1d8f223",
+"d": 10.48,
+"h": "90b55c224a",
+"r": 0.75,
 "s": [
 [
 0.0,
 "Le grain stocké attire les souris. Les souris attirent les chats."
 ],
 [
-4.68,
+3.71,
 "Sur l'île de Chypre, une tombe vieille d'environ 9 500 ans réunit un humain et un chat, sans doute apprivoisé plutôt que domestiqué."
 ]
 ]
 },
 "film-accueil-20": {
-"d": 20.14,
-"h": "1106da6e29",
+"d": 15.68,
+"h": "8f120f7ee5",
+"r": 0.79,
 "s": [
 [
 0.0,
 "Le cheval a été domestiqué deux fois."
 ],
 [
-3.01,
+2.22,
 "D'abord au nord du Kazakhstan, à Botai, vers 3500 av. J.-C., pour sa viande et son lait."
 ],
 [
-9.7,
+7.71,
 "Cette lignée n'a pas donné nos chevaux."
 ],
 [
-12.65,
+9.77,
 "Puis plus à l'ouest, entre le Don et la Volga, vers 2200 av. J.-C. : ceux-là sont les ancêtres des chevaux d'aujourd'hui."
 ]
 ]
 },
 "film-accueil-21": {
-"d": 10.33,
-"h": "069049dcf5",
+"d": 8.48,
+"h": "37ae97232e",
+"r": 0.88,
 "s": [
 [
 0.0,
 "Dans le Pacifique, les Austronésiens de la culture Lapita avancent d'île en île, entre 1600 et 500 av. J.-C."
 ],
 [
-8.28,
+6.52,
 "Ils ouvrent la voie vers la Polynésie."
 ]
 ]
 },
 "film-accueil-22": {
-"d": 13.51,
-"h": "1775ba66bf",
+"d": 11.04,
+"h": "7e212f926b",
+"r": 0.72,
 "s": [
 [
 0.0,
 "De l'autre côté de l'océan Indien, Madagascar."
 ],
 [
-3.01,
+2.71,
 "L'île est peuplée par des navigateurs austronésiens et par des Africains."
 ],
 [
-7.35,
+6.21,
 "Un peuplement durable y est attesté au milieu du premier millénaire."
 ],
 [
-11.29,
+9.08,
 "Des indices plus anciens sont débattus."
 ]
 ]
 },
 "film-accueil-23": {
-"d": 13.79,
-"h": "7fa41e8020",
+"d": 9.76,
+"h": "9b0b983049",
+"r": 0.84,
 "s": [
 [
 0.0,
 "La dernière grande terre habitable, c'est la Nouvelle-Zélande."
 ],
 [
-3.97,
+2.77,
 "Des Polynésiens l'atteignent à la fin du XIIIe siècle."
 ],
 [
-7.4,
+5.31,
 "Le peuplement principal commence un peu plus tard, entre 1320 et 1350."
 ]
 ]
 },
 "film-accueil-24": {
-"d": 9.98,
-"h": "2b59ef11cc",
+"d": 8.0,
+"h": "fa728eb9b8",
+"r": 0.69,
 "s": [
 [
 0.0,
 "Voilà : tous les continents habitables sont peuplés. À vous de choisir la suite."
 ],
 [
-5.12,
+3.93,
 "Touchez un continent sur le globe, et l'histoire reprend, jusqu'au monde d'aujourd'hui."
 ]
 ]
 },
 "film-afrique-01": {
-"d": 24.7,
-"h": "9e38d2cd88",
+"d": 19.6,
+"h": "0b519146f6",
+"r": 0.81,
 "s": [
 [
 0.0,
 "L'humanité commence ici. Au Kenya, à Lomekwi, les premiers outils de pierre connus ont 3,3 millions d'années."
 ],
 [
-8.44,
+6.17,
 "Au nord-ouest, au Maroc, à Jebel Irhoud, les plus anciens fossiles d'Homo sapiens ont environ 315 000 ans."
 ],
 [
-15.58,
+12.37,
 "Pendant des centaines de millénaires, on y maîtrise le feu, on y crée des parures et des pigments."
 ],
 [
-21.27,
+16.9,
 "Puis des groupes quittent l'Afrique, et peuplent le reste du monde."
 ]
 ]
 },
 "film-afrique-02": {
-"d": 20.14,
-"h": "28512a5c3f",
+"d": 16.72,
+"h": "acb8f1b193",
+"r": 0.84,
 "s": [
 [
 0.0,
 "Imaginez le Sahara vert : une savane, parsemée de lacs. Ses habitants domestiquent le bœuf."
 ],
 [
-6.27,
+5.35,
 "Sur les rochers du Tassili et de l'Ennedi, ils peignent les animaux et leurs troupeaux."
 ],
 [
-11.71,
+9.87,
 "Vers 4000 av. J.-C., le climat s'assèche."
 ],
 [
-15.73,
+13.08,
 "Les pasteurs se replient vers le Nil, vers le Sahel, et vers les montagnes."
 ]
 ]
 },
 "film-afrique-03": {
-"d": 21.93,
-"h": "d1fdf55390",
+"d": 17.44,
+"h": "401576b17c",
+"r": 0.87,
 "s": [
 [
 0.0,
 "Le long du Nil, l'Égypte est unifiée vers 3100 av. J.-C."
 ],
 [
-5.09,
+3.64,
 "Elle élève les pyramides de Gizeh, écrit en hiéroglyphes, et vit au rythme de la crue du fleuve."
 ],
 [
-11.24,
+8.41,
 "Plus au sud, en Nubie, le royaume de Kerma, riche en or, rivalise avec elle."
 ],
 [
-17.53,
+13.76,
 "Vers 1504 av. J.-C., les pharaons annexent la Nubie."
 ]
 ]
 },
 "film-afrique-04": {
-"d": 24.33,
-"h": "c8bed06ab7",
+"d": 17.84,
+"h": "684f85110f",
+"r": 0.75,
 "s": [
 [
 0.0,
 "Regardez les hauts plateaux, entre le Cameroun et le Nigeria : les Grassfields."
 ],
 [
-5.4,
+3.98,
 "De là, des agriculteurs de langues bantoues se déplacent, par étapes, pendant des millénaires."
 ],
 [
-11.02,
+8.19,
 "Ils gagnent la forêt équatoriale, puis les Grands Lacs, autour du lac Victoria, puis l'Afrique australe."
 ],
 [
-17.28,
+13.19,
 "Ils apportent l'agriculture, la poterie et le fer."
 ],
 [
-21.2,
+15.56,
 "Aujourd'hui, on parle plus de quatre cents langues bantoues."
 ]
 ]
 },
 "film-afrique-05": {
-"d": 23.54,
-"h": "61296845e3",
+"d": 18.56,
+"h": "b52230f6c4",
+"r": 0.84,
 "s": [
 [
 0.0,
 "Vers 750 av. J.-C., les rois de Kouch, venus du sud, conquièrent l'Égypte."
 ],
 [
-6.26,
+5.45,
 "Ils y règnent comme pharaons, jusqu'à ce que les Assyriens les repoussent."
 ],
 [
-10.4,
+8.37,
 "Leur royaume se déplace alors plus au sud, à Méroé. On y travaille le fer."
 ],
 [
-15.87,
+12.97,
 "On y bâtit plus de deux cents pyramides."
 ],
 [
-18.49,
+14.8,
 "On y invente une écriture, que l'on sait lire, mais dont la langue reste mal comprise."
 ]
 ]
 },
 "film-afrique-06": {
-"d": 25.48,
-"h": "38543ce931",
+"d": 21.04,
+"h": "1b8c66e9c6",
+"r": 0.87,
 "s": [
 [
 0.0,
 "En Afrique de l'Ouest, le fer apparaît."
 ],
 [
-3.04,
+2.36,
 "La culture de Nok, dans l'actuel Nigeria, a peut-être inventé seule cette technique."
 ],
 [
-8.48,
+7.13,
 "Elle modèle aussi de remarquables têtes en terre cuite."
 ],
 [
-11.96,
+9.75,
 "Plus au nord-ouest, à Dhar Tichitt, des villages de pierre."
 ],
 [
-15.89,
+13.43,
 "Sur le Niger, vers 250 av. J.-C., la ville de Djenné-Djeno."
 ],
 [
-21.51,
+17.66,
 "Ces villes naissent des échanges entre agriculteurs, pasteurs et pêcheurs."
 ]
 ]
 },
 "film-afrique-07": {
-"d": 29.66,
-"h": "7aea6d72aa",
+"d": 21.76,
+"h": "81111a759c",
+"r": 0.78,
 "s": [
 [
 0.0,
 "Sur la côte, en face de l'Italie, Carthage devient la grande puissance de la Méditerranée occidentale."
 ],
 [
-6.76,
+5.14,
 "Elle affronte Rome, et Hannibal traverse les Alpes. Mais en 146 av. J.-C., Carthage est détruite."
 ],
 [
-14.92,
+11.33,
 "Autour d'elle, des royaumes berbères gouvernent le Maghreb."
 ],
 [
-18.96,
+13.91,
 "À l'est, en Égypte, Alexandrie, la ville d'Alexandre, est la capitale intellectuelle du monde grec."
 ],
 [
-26.06,
+18.9,
 "Jusqu'à la mort de Cléopâtre, en 30 av. J.-C."
 ]
 ]
 },
 "film-afrique-08": {
-"d": 26.4,
-"h": "6ef9ed05d4",
+"d": 21.44,
+"h": "fba133dcc1",
+"r": 0.81,
 "s": [
 [
 0.0,
 "Rome tient tout le littoral, de l'Égypte jusqu'au Maroc."
 ],
 [
-3.88,
+2.66,
 "L'Afrique du Nord nourrit l'Empire, et se couvre de villes : Leptis Magna, Timgad, Volubilis."
 ],
 [
-10.84,
+8.91,
 "Un Africain, Septime Sévère, devient empereur. Le christianisme se répand tôt, avec Augustin, à Hippone."
 ],
 [
-18.85,
+14.95,
 "À l'est, sur les hauts plateaux d'Éthiopie, Aksoum contrôle la mer Rouge, frappe sa monnaie, et devient chrétien sous le roi Ezana."
 ]
 ]
 },
 "film-afrique-09": {
-"d": 23.83,
-"h": "8697e5a7db",
+"d": 16.96,
+"h": "88d6ff3408",
+"r": 0.84,
 "s": [
 [
 0.0,
 "Le dromadaire se répand au Sahara. Avec lui, on peut traverser le désert."
 ],
 [
-5.4,
+3.56,
 "Le grand commerce se prépare. Au sud du désert, au Sahel, les Soninké forment l'empire du Ghana."
 ],
 [
-12.56,
+8.75,
 "Au nord, les Vandales arrivent d'Espagne et prennent Carthage, en 439."
 ],
 [
-17.92,
+12.59,
 "Un siècle plus tard, l'empereur Justinien, depuis Constantinople, reprend la région."
 ]
 ]
 },
 "film-afrique-10": {
-"d": 20.15,
-"h": "abdf027e6f",
+"d": 16.24,
+"h": "bae424603d",
+"r": 0.84,
 "s": [
 [
 0.0,
 "Sur le Nil, au VIe siècle, trois royaumes nubiens deviennent chrétiens."
 ],
 [
-4.98,
+3.32,
 "Aksoum domine encore la mer Rouge. À l'autre bout du continent, des navigateurs atteignent Madagascar."
 ],
 [
-11.79,
+8.87,
 "Ils viennent d'Asie du Sud-Est, et se mêlent à des populations d'Afrique de l'Est."
 ],
 [
-16.25,
+13.16,
 "La langue malgache en garde la trace : c'est une langue austronésienne."
 ]
 ]
 },
 "film-afrique-11": {
-"d": 27.42,
-"h": "492a7ad4d9",
+"d": 20.8,
+"h": "cfb2aad2ca",
+"r": 0.77,
 "s": [
 [
 0.0,
 "En 639, les armées arabes entrent en Égypte. Elles fondent Fostat, mais échouent devant la Nubie."
 ],
 [
-6.89,
+6.17,
 "Un traité réglera leurs échanges pendant six siècles. Vers l'ouest, elles fondent Kairouan."
 ],
 [
-13.52,
+10.61,
 "Les Berbères résistent, avec Koceïla, puis avec la Kahina. Carthage est prise en 698."
 ],
 [
-20.61,
+15.94,
 "Au VIIIe siècle, le Maghreb se partage en États indépendants de Bagdad : Tahert, Fès, Kairouan."
 ]
 ]
 },
 "film-afrique-12": {
-"d": 27.54,
-"h": "f929b74565",
+"d": 21.04,
+"h": "a837d4d736",
+"r": 0.83,
 "s": [
 [
 0.0,
 "Suivez les caravanes."
 ],
 [
-1.98,
+1.96,
 "Elles partent du nord, de Sijilmassa, traversent le Sahara, et rejoignent Aoudaghost, ou Gao, sur le Niger."
 ],
 [
-9.73,
+7.49,
 "Elles apportent du sel, du cuivre, des tissus. Elles repartent avec de l'or, de l'ivoire, et des esclaves."
 ],
 [
-17.39,
+13.43,
 "Dans la forêt, au sud, les bronzes d'Igbo-Ukwu révèlent une société riche."
 ],
 [
-22.38,
+17.2,
 "Et sur la côte est, Shanga, puis Kilwa, naissent du commerce de l'océan Indien."
 ]
 ]
 },
 "film-afrique-13": {
-"d": 29.42,
-"h": "dceb3c47e2",
+"d": 18.8,
+"h": "bf0133a28b",
+"r": 0.67,
 "s": [
 [
 0.0,
 "L'Afrique, en l'an 1000. Au nord, les Fatimides règnent depuis Le Caire, qu'ils viennent de fonder."
 ],
 [
-6.95,
+4.59,
 "À l'ouest, le Ghana est à son apogée. Au centre, le Kanem s'étend autour du lac Tchad."
 ],
 [
-14.24,
+9.11,
 "Sur le Nil, les royaumes nubiens restent chrétiens. En Éthiopie, Aksoum n'est plus."
 ],
 [
-21.1,
+13.01,
 "Sur la côte est, les cités swahilies prospèrent."
 ],
 [
-24.74,
+15.46,
 "Et tout au sud, dans la vallée du Limpopo, naît le royaume de Mapungubwe."
 ]
 ]
 },
 "film-amnord-01": {
-"d": 26.21,
-"h": "45e0b41fa0",
+"d": 18.96,
+"h": "bd8e93d156",
+"r": 0.8,
 "s": [
 [
 0.0,
 "Ici, à gauche, la Sibérie. À droite, l'Alaska. Entre les deux, aujourd'hui, la mer."
 ],
 [
-7.52,
+5.07,
 "Mais quand le niveau des océans était plus bas, une terre les reliait : la Béringie."
 ],
 [
-12.58,
+9.47,
 "Une petite population venue de Sibérie s'y installe, puis se répand dans les Amériques."
 ],
 [
-18.46,
+13.21,
 "Quand, exactement ? La date est débattue. Il y a environ 11 000 ans, la mer recouvre le passage."
 ]
 ]
 },
 "film-amnord-02": {
-"d": 21.49,
-"h": "467556d2a2",
+"d": 16.72,
+"h": "4354f59a58",
+"r": 0.75,
 "s": [
 [
 0.0,
 "Comment descendre vers le sud ? Deux immenses calottes de glace couvrent le nord du continent."
 ],
 [
-5.69,
+4.51,
 "Première hypothèse : la côte, le long du Pacifique."
 ],
 [
-9.71,
+7.89,
 "Seconde hypothèse : un corridor entre les glaces, ouvert il y a environ 13 000 ans."
 ],
 [
-15.44,
+11.77,
 "Personne n'a tranché. Mais il y a 14 000 ans au plus tard, des humains vivent déjà en Amérique."
 ]
 ]
 },
 "film-amnord-03": {
-"d": 21.46,
-"h": "254b9ba41a",
+"d": 15.84,
+"h": "5b7447a125",
+"r": 0.73,
 "s": [
 [
 0.0,
 "Au Nouveau-Mexique, au bord d'un ancien lac, 61 empreintes de pas humains : White Sands."
 ],
 [
-6.06,
+5.01,
 "En 2021, on les a datées de 21 000 à 23 000 ans."
 ],
 [
-10.34,
+8.19,
 "Ce seraient peut-être les plus anciennes traces humaines des Amériques."
 ],
 [
-14.22,
+11.03,
 "Depuis, plusieurs études ont confirmé ces dates, d'autres les ont contestées."
 ],
 [
-19.41,
+14.28,
 "Le sujet reste débattu."
 ]
 ]
 },
 "film-amnord-04": {
-"d": 19.75,
-"h": "230e9228ae",
+"d": 15.76,
+"h": "b748cf1979",
+"r": 0.77,
 "s": [
 [
 0.0,
 "Il y a environ 13 000 ans, une même culture couvre l'Amérique du Nord, du Canada jusqu'au Mexique."
 ],
 [
-6.56,
+5.19,
 "On l'appelle Clovis, du nom d'une ville proche du site où on l'a reconnue."
 ],
 [
-11.22,
+9.83,
 "Longtemps, on a cru que c'était la première."
 ],
 [
-14.17,
+11.8,
 "On sait aujourd'hui que des sites sont plus anciens, comme les grottes de Paisley, dans l'Oregon."
 ]
 ]
 },
 "film-amnord-05": {
-"d": 13.82,
-"h": "a4f03b07a7",
+"d": 10.48,
+"h": "0aadc9fbf6",
+"r": 0.81,
 "s": [
 [
 0.0,
 "Pendant plusieurs millénaires, d'environ 8000 à 1000 av. J.-C., c'est la période archaïque."
 ],
 [
-5.9,
+4.53,
 "Peu à peu, dans tout le continent, on s'établit plus longtemps au même endroit."
 ],
 [
-10.19,
+7.88,
 "On commence à cultiver. Les sociétés grandissent."
 ]
 ]
 },
 "film-amnord-06": {
-"d": 18.63,
-"h": "3dc76adee4",
+"d": 14.56,
+"h": "daffb2876b",
+"r": 0.82,
 "s": [
 [
 0.0,
 "Dans le sud du bassin du Mississippi, en Louisiane, voici Poverty Point."
 ],
 [
-5.02,
+4.49,
 "Vers 1600 av. J.-C., on y élève six levées de terre, en arcs concentriques, et un grand tertre en forme d'oiseau, haut de plus de vingt mètres."
 ],
 [
-14.49,
+11.76,
 "La pierre vient de très loin, parfois de 1 000 km."
 ]
 ]
 },
 "film-amnord-07": {
-"d": 18.18,
-"h": "c56d5d053e",
+"d": 13.2,
+"h": "c9c9c85bb6",
+"r": 0.78,
 "s": [
 [
 0.0,
 "Au fond du golfe du Mexique, les Olmèques. Leur premier grand centre est San Lorenzo."
 ],
 [
-6.35,
+4.43,
 "Puis vient La Venta. Leurs sculpteurs taillent dans le basalte des têtes colossales."
 ],
 [
-11.47,
+8.39,
 "Ont-ils inventé une écriture ? Des symboles le laissent penser."
 ],
 [
-16.42,
+11.8,
 "La question n'est pas tranchée."
 ]
 ]
 },
 "film-amnord-08": {
-"d": 20.69,
-"h": "86be2cb1cc",
+"d": 16.0,
+"h": "df3f824c5c",
+"r": 0.83,
 "s": [
 [
 0.0,
 "Plus au nord, dans la vallée de l'Ohio, la culture Adena."
 ],
 [
-3.62,
+3.5,
 "Ses habitants chassent, cueillent et cultivent des plantes locales, comme la courge et le tournesol."
 ],
 [
-9.73,
+7.71,
 "Pour leurs morts, ils élèvent de grands tertres. Celui de Grave Creek atteint 19 mètres."
 ],
 [
-16.01,
+12.36,
 "Le cuivre leur vient des Grands Lacs, les coquillages, du golfe du Mexique."
 ]
 ]
 },
 "film-amnord-09": {
-"d": 27.02,
-"h": "4e3bdf1708",
+"d": 19.44,
+"h": "dddfc5932a",
+"r": 0.77,
 "s": [
 [
 0.0,
 "Toujours dans l'Ohio, la tradition Hopewell prend la suite. Son réseau d'échanges est immense."
 ],
 [
-6.24,
+5.51,
 "Au nord, il touche le lac Ontario. Au sud, il descend jusqu'à Crystal River, en Floride."
 ],
 [
-13.86,
+10.11,
 "L'obsidienne, cette pierre noire, vient même de Yellowstone, à environ 3 200 km de marche."
 ],
 [
-21.0,
+15.18,
 "À Newark, de vastes ouvrages de terre. Vers l'an 500, ces échanges cessent."
 ]
 ]
 },
 "film-amnord-10": {
-"d": 25.86,
-"h": "32650bd0a3",
+"d": 20.0,
+"h": "b8a479fee8",
+"r": 0.82,
 "s": [
 [
 0.0,
 "Au Mexique, près de l'actuelle Mexico, une ville géante : Teotihuacan."
 ],
 [
-5.63,
+4.68,
 "À son apogée, elle compte entre 100 000 et 200 000 habitants."
 ],
 [
-9.9,
+7.73,
 "Deux pyramides la dominent : celle du Soleil, et celle de la Lune."
 ],
 [
-14.57,
+10.77,
 "Son influence porte loin, à l'est : en 378, un homme lié à Teotihuacan prend la cité maya de Tikal."
 ],
 [
-22.52,
+17.7,
 "Vers 550, son centre est incendié."
 ]
 ]
 },
 "film-amnord-11": {
-"d": 29.83,
-"h": "ce624041f4",
+"d": 21.92,
+"h": "cc5316cc2b",
+"r": 0.73,
 "s": [
 [
 0.0,
 "Au sud-est du Mexique et au Guatemala, les cités mayas. Il n'y a pas un empire, mais des royaumes rivaux."
 ],
 [
-8.12,
+5.28,
 "Tikal devient la plus puissante du centre. Au nord, Calakmul lui dispute sa place."
 ],
 [
-14.86,
+9.83,
 "Les plus grandes cités comptent de 50 000 à 120 000 habitants."
 ],
 [
-18.9,
+13.19,
 "Au IXe siècle, le cœur de la région connaît un effondrement politique."
 ],
 [
-23.84,
+17.06,
 "Les Mayas, eux, ne disparaissent pas : leur dernière cité indépendante tombe à la fin du XVIIe siècle."
 ]
 ]
 },
 "film-amnord-12": {
-"d": 24.7,
-"h": "d528fd2988",
+"d": 19.36,
+"h": "65575e546f",
+"r": 0.85,
 "s": [
 [
 0.0,
 "Tout au nord, dans l'Arctique, la culture de Dorset."
 ],
 [
-3.57,
+2.82,
 "Elle vit au Groenland, dans l'archipel canadien, jusqu'à Terre-Neuve."
 ],
 [
-7.97,
+6.57,
 "On l'a reconnue à Cape Dorset, d'où son nom. Vers l'an 1000, d'autres arrivent."
 ],
 [
-14.46,
+10.75,
 "Suivez les flèches : partis d'Alaska, les Thulé longent la mer de Beaufort, passent le détroit de Smith, et gagnent le Groenland."
 ],
 [
-22.36,
+17.08,
 "Ce sont les ancêtres des Inuits groenlandais."
 ]
 ]
 },
 "film-amnord-13": {
-"d": 23.39,
-"h": "06052034a3",
+"d": 18.08,
+"h": "643d5ad805",
+"r": 0.79,
 "s": [
 [
 0.0,
 "Par l'est, d'autres voyageurs."
 ],
 [
-2.89,
+2.32,
 "Vers 982, Erik le Rouge quitte l'Islande et s'installe dans le sud du Groenland."
 ],
 [
-9.33,
+6.61,
 "Des colons le suivent. Plus loin encore, à la pointe nord de Terre-Neuve, voici L'Anse aux Meadows."
 ],
 [
-16.03,
+11.95,
 "Des Norrois y ont abattu des arbres vers 1021."
 ],
 [
-19.54,
+14.9,
 "Des Européens ont donc atteint l'Amérique, bien avant Christophe Colomb."
 ]
 ]
 },
 "film-amsud-01": {
-"d": 25.27,
-"h": "a7ea2681d2",
+"d": 19.04,
+"h": "ebb6cd4429",
+"r": 0.73,
 "s": [
 [
 0.0,
 "Quand les humains arrivent-ils en Amérique du Sud ? Plusieurs sites répondent, et tous sont discutés."
 ],
 [
-6.46,
+4.44,
 "Dans le sud du Chili, Monte Verde : un camp de tentes en bois, conservé sous la tourbe."
 ],
 [
-11.98,
+8.19,
 "Au Brésil, Pedra Furada. Sur la côte du Pérou, Huaca Prieta."
 ],
 [
-17.47,
+12.61,
 "Et tout au sud, en Patagonie, la grotte Fell : des pointes en queue de poisson, avec des restes de cheval et de paresseux géant."
 ]
 ]
 },
 "film-amsud-02": {
-"d": 25.65,
-"h": "59d497c18c",
+"d": 18.4,
+"h": "b7a6611c68",
+"r": 0.8,
 "s": [
 [
 0.0,
 "Ici, on domestique très tôt. Au nord du Pérou, la courge, l'arachide, puis le coton."
 ],
 [
-7.27,
+4.51,
 "En Bolivie, dans les Llanos de Moxos, on a repéré des traces de manioc et de maïs."
 ],
 [
-13.18,
+9.03,
 "Dans les Andes, le lama, l'alpaga et le cochon d'Inde."
 ],
 [
-17.24,
+11.97,
 "Et sur la côte désertique, plus au sud, les Chinchorro vivent de la mer."
 ],
 [
-22.35,
+15.74,
 "Ils pratiquent l'une des plus anciennes momifications connues."
 ]
 ]
 },
 "film-amsud-03": {
-"d": 22.07,
-"h": "985a936dca",
+"d": 17.52,
+"h": "2205fde9cf",
+"r": 0.84,
 "s": [
 [
 0.0,
 "Sur la côte du Pérou, dans la vallée de Supe, voici Caral."
 ],
 [
-4.54,
+3.1,
 "Il y a plus de quatre mille ans, on y élève de grandes plates-formes et des places circulaires."
 ],
 [
-9.93,
+7.17,
 "Pas de poterie, mais du coton, du poisson, et des champs irrigués."
 ],
 [
-14.05,
+11.01,
 "Plus au nord, en Équateur, la culture Valdivia, elle, fait de la céramique."
 ],
 [
-19.47,
+15.26,
 "Ses petites figurines de femmes sont célèbres."
 ]
 ]
 },
 "film-amsud-04": {
-"d": 21.84,
-"h": "053e697ad8",
+"d": 18.08,
+"h": "12098f9eb1",
+"r": 0.78,
 "s": [
 [
 0.0,
 "Dans les montagnes du Pérou, à plus de 3 000 mètres, Chavín de Huántar."
 ],
 [
-4.67,
+4.14,
 "Des galeries, une place ronde, et un monolithe de quatre mètres et demi, figurant une divinité à crocs."
 ],
 [
-10.79,
+9.15,
 "Son style se répand dans les Andes, vers le sud jusqu'à Pucará."
 ],
 [
-14.95,
+12.39,
 "En Équateur, la culture Chorrera façonne des vases qui sifflent, et échange des coquillages contre de l'obsidienne."
 ]
 ]
 },
 "film-amsud-05": {
-"d": 23.34,
-"h": "18bc6366a4",
+"d": 16.64,
+"h": "d5b4523b57",
+"r": 0.74,
 "s": [
 [
 0.0,
 "Sur la côte sud du Pérou, le désert."
 ],
 [
-3.07,
+2.62,
 "Les Paracas y enterrent leurs morts assis, enveloppés de textiles brodés, parmi les plus fins des Andes."
 ],
 [
-9.41,
+7.25,
 "Après eux viennent les Nazca. En retirant les cailloux rouges du sol, ils tracent d'immenses lignes."
 ],
 [
-16.04,
+11.65,
 "À quoi servaient-elles ? Personne ne le sait."
 ],
 [
-19.61,
+13.74,
 "Leurs aqueducs souterrains, eux, fonctionnent encore par endroits."
 ]
 ]
 },
 "film-amsud-06": {
-"d": 20.57,
-"h": "a1f773da27",
+"d": 15.36,
+"h": "99ba634ac7",
+"r": 0.78,
 "s": [
 [
 0.0,
 "Sur la côte nord, les Moche."
 ],
 [
-2.65,
+1.64,
 "Ils irriguent leurs vallées, et bâtissent en briques crues les huacas du Soleil et de la Lune."
 ],
 [
-8.01,
+5.99,
 "À Sipán, on a retrouvé la tombe d'un seigneur, avec de nombreux objets d'or et d'argent."
 ],
 [
-13.8,
+10.13,
 "Un seul État ?"
 ],
 [
-15.33,
+11.27,
 "Beaucoup de chercheurs en doutent : plutôt des pouvoirs distincts, qui partagent une même culture."
 ]
 ]
 },
 "film-amsud-07": {
-"d": 26.03,
-"h": "98dbc4e7e6",
+"d": 19.92,
+"h": "c2aa783692",
+"r": 0.81,
 "s": [
 [
 0.0,
 "L'Amazonie n'est pas une forêt vide. Des communautés agricoles y ont enrichi la terre : c'est la terre noire."
 ],
 [
-7.57,
+5.39,
 "À l'ouest, dans l'Acre, plus de 450 fossés géants dessinent des carrés et des cercles."
 ],
 [
-13.24,
+10.51,
 "Au sud, dans les Llanos de Moxos, au moins 189 tertres sont reliés par des chaussées et des canaux."
 ],
 [
-19.97,
+15.38,
 "Et à l'embouchure du fleuve, sur l'île de Marajó, une société produit une céramique remarquable."
 ]
 ]
 },
 "film-amsud-08": {
-"d": 24.52,
-"h": "e327d34a5e",
+"d": 19.36,
+"h": "514accb73a",
+"r": 0.83,
 "s": [
 [
 0.0,
 "Une grande partie du continent vit sans État."
 ],
 [
-3.07,
+2.36,
 "En Patagonie, à la Cueva de las Manos, des chasseurs peignent la roche depuis des millénaires."
 ],
 [
-8.69,
+7.21,
 "Plus au sud encore, les Yagans circulent en canoë."
 ],
 [
-12.38,
+10.13,
 "Sur la côte du Brésil, des ramasseurs laissent d'énormes amas de coquillages : les Sambaquis."
 ],
 [
-18.33,
+15.04,
 "Tout au nord, d'autres pêcheurs occupent l'île de Trinité, dès 5500 av. J.-C. au moins."
 ]
 ]
 },
 "film-amsud-09": {
-"d": 23.28,
-"h": "41896f7af8",
+"d": 19.04,
+"h": "953c7b9858",
+"r": 0.76,
 "s": [
 [
 0.0,
 "Deux puissances dans les Andes."
 ],
 [
-2.15,
+1.82,
 "Au bord du lac Titicaca, à plus de 3 800 mètres, Tiwanaku : une ville de 10 000 à 20 000 habitants, vers l'an 800."
 ],
 [
-10.13,
+8.55,
 "Plus au nord, les Wari. Leur capitale est Huari, près de l'actuelle Ayacucho."
 ],
 [
-15.86,
+12.99,
 "Un réseau de routes relie leurs centres, comme plus tard celui des Incas."
 ],
 [
-20.25,
+16.08,
 "Entre les deux, des relations étroites, de commerce ou de guerre."
 ]
 ]
 },
 "film-amsud-10": {
-"d": 18.88,
-"h": "7e5d9566c5",
+"d": 14.32,
+"h": "cbbc2b71c7",
+"r": 0.88,
 "s": [
 [
 0.0,
 "Deux grandes familles de langues se dispersent."
 ],
 [
-2.83,
+2.1,
 "Partis d'Amazonie, les Tupi descendent vers le sud, puis occupent la côte du Brésil."
 ],
 [
-8.56,
+6.57,
 "Au nord, d'autres migrants, de langue arawak, quittent le bas Orinoco."
 ],
 [
-13.57,
+10.74,
 "Ils prennent la mer, et gagnent d'île en île les Petites Antilles, puis Porto Rico."
 ]
 ]
 },
 "film-amsud-11": {
-"d": 22.95,
-"h": "8b92732f99",
+"d": 18.72,
+"h": "17dab8ebec",
+"r": 0.77,
 "s": [
 [
 0.0,
 "Vers l'an 1000, les deux grands pouvoirs des Andes déclinent."
 ],
 [
-3.68,
+2.34,
 "Tiwanaku se vide en quelques décennies. Les Wari suivent."
 ],
 [
-7.74,
+6.13,
 "Sur la côte nord, un nouveau pouvoir naît : Chimor, avec Chan Chan pour capitale."
 ],
 [
-13.84,
+10.77,
 "Les Incas le soumettront dans les années 1470."
 ],
 [
-17.46,
+13.96,
 "À l'est, dans les basses terres, les tertres de Casarabe et les villages de Marajó sont toujours habités."
 ]
 ]
 },
 "film-antiquite-01": {
-"d": 21.26,
-"h": "4a6539133b",
+"d": 16.48,
+"h": "ba25c92a70",
+"r": 0.8,
 "s": [
 [
 0.0,
 "Il y a plus de cinq mille ans, entre le Tigre et l'Euphrate, des cités grandissent autour d'édifices à la fois religieux et administratifs."
 ],
 [
-8.4,
+6.55,
 "Il faut y tenir des comptes : le grain, le bétail, les rations."
 ],
 [
-13.16,
+10.11,
 "Alors, on trace des signes sur l'argile."
 ],
 [
-16.54,
+12.32,
 "À Uruk, dans le sud de la Mésopotamie, les premières tablettes notent d'abord des nombres."
 ]
 ]
 },
 "film-antiquite-02": {
-"d": 19.42,
-"h": "2291383982",
+"d": 14.48,
+"h": "0b06b08141",
+"r": 0.71,
 "s": [
 [
 0.0,
 "Regardons vers l'ouest, le long du Nil."
 ],
 [
-3.15,
+2.46,
 "Presque au même moment, à Abydos, de petites étiquettes portent déjà des signes."
 ],
 [
-8.47,
+7.01,
 "L'écriture est-elle née une fois, ou deux ? Personne ne le sait."
 ],
 [
-13.22,
+10.11,
 "Vers 3100, au terme d'un long processus, toute la vallée ne forme plus qu'un royaume : l'Égypte."
 ]
 ]
 },
 "film-antiquite-03": {
-"d": 5.91,
-"h": "c0103708dd",
+"d": 5.12,
+"h": "6607ef6df5",
+"r": 0.85,
 "s": [
 [
 0.0,
 "À l'est de la Mésopotamie, en Élam, une autre écriture apparaît."
 ],
 [
-4.37,
+3.65,
 "Elle n'est toujours pas déchiffrée."
 ]
 ]
 },
 "film-antiquite-04": {
-"d": 14.88,
-"h": "dfbd8296a0",
+"d": 11.6,
+"h": "dedcb51dc5",
+"r": 0.82,
 "s": [
 [
 0.0,
 "Ailleurs, pas d'écriture, mais d'autres mondes."
 ],
 [
-3.32,
+2.42,
 "De l'autre côté de l'océan, sur la côte du Pérou, les cités monumentales de Caral."
 ],
 [
-8.78,
+6.63,
 "Au nord de la mer Noire, les éleveurs nomades des steppes. Plus à l'est, les villages de l'Indus."
 ]
 ]
 },
 "film-antiquite-05": {
-"d": 12.65,
-"h": "2ca8d93f94",
+"d": 9.84,
+"h": "2a010e7d18",
+"r": 0.78,
 "s": [
 [
 0.0,
 "Dans la vallée de l'Indus, deux grandes villes : Harappa, au nord, et Mohenjo-daro, plus près de la mer."
 ],
 [
-7.12,
+5.73,
 "Leurs rues sont droites, et elles ont des égouts. Leurs signes, eux, restent muets."
 ]
 ]
 },
 "film-antiquite-06": {
-"d": 22.31,
-"h": "589c14caba",
+"d": 15.68,
+"h": "ba3b5bf819",
+"r": 0.85,
 "s": [
 [
 0.0,
 "Retour en Mésopotamie. Vers 2334, Sargon d'Akkad soumet les cités sumériennes, une à une."
 ],
 [
-8.21,
+5.77,
 "Pour la première fois peut-être, un seul pouvoir gouverne des peuples et des villes qui ne sont pas les siens."
 ],
 [
-14.17,
+10.19,
 "L'empire ne dure pas. Au sud, la ville d'Ur reprend le flambeau."
 ],
 [
-19.42,
+13.72,
 "Vers 2004, elle tombe à son tour."
 ]
 ]
 },
 "film-antiquite-07": {
-"d": 9.88,
-"h": "2eb4df89b7",
+"d": 7.76,
+"h": "1827bbedec",
+"r": 0.85,
 "s": [
 [
 0.0,
 "En pleine Méditerranée, une île : la Crète. De grands palais y commercent par la mer."
 ],
 [
-6.34,
+4.55,
 "Leur écriture, le linéaire A, reste indéchiffrée."
 ]
 ]
 },
 "film-antiquite-08": {
-"d": 10.77,
-"h": "5ac23fdc58",
+"d": 9.04,
+"h": "1ee31ce924",
+"r": 0.83,
 "s": [
 [
 0.0,
 "Très loin à l'est, dans le nord de la Chine, le site d'Erlitou : des palais, des bronzes, peut-être une capitale."
 ],
 [
-6.91,
+5.71,
 "Certains y voient la dynastie Xia. Le débat reste ouvert."
 ]
 ]
 },
 "film-antiquite-09": {
-"d": 11.51,
-"h": "fc0f32093f",
+"d": 9.52,
+"h": "b53c6199ca",
+"r": 0.8,
 "s": [
 [
 0.0,
 "Au même moment, les grandes villes de l'Indus se vident peu à peu."
 ],
 [
-4.08,
+2.89,
 "La vie continue dans les villages. Le climat ? Des rivières déplacées ?"
 ],
 [
-9.56,
+7.64,
 "Les causes restent discutées."
 ]
 ]
 },
 "film-antiquite-10": {
-"d": 23.29,
-"h": "126259f8c5",
+"d": 17.52,
+"h": "86bbf04614",
+"r": 0.78,
 "s": [
 [
 0.0,
 "Au Proche-Orient, trois puissances. À Babylone, Hammurabi fait graver ses lois dans la pierre."
 ],
 [
-6.54,
+4.73,
 "En Égypte, le Moyen Empire s'achève et le pays se divise : les Hyksôs règnent sur le Delta."
 ],
 [
-13.52,
+9.59,
 "Au nord, en Anatolie, les Hittites étendent leur pouvoir jusqu'en Syrie."
 ],
 [
-17.89,
+13.6,
 "Vers 1595, leur roi, Mursili Ier, pille Babylone."
 ]
 ]
 },
 "film-antiquite-11": {
-"d": 20.32,
-"h": "f122967ba2",
+"d": 16.32,
+"h": "cdca56569b",
+"r": 0.76,
 "s": [
 [
 0.0,
 "L'Égypte au sud, les Hittites au nord, le Mitanni, l'Assyrie et Babylone à l'est : ces royaumes forment un premier système de grandes puissances, en contact avec les Mycéniens de Grèce."
 ],
 [
-12.25,
+10.53,
 "Les rois s'écrivent, marient leurs enfants, échangent de l'or et du cuivre."
 ],
 [
-17.02,
+14.1,
 "Entre eux, une langue commune : l'akkadien."
 ]
 ]
 },
 "film-antiquite-12": {
-"d": 13.16,
-"h": "86d4332515",
+"d": 9.28,
+"h": "c370c62f67",
+"r": 0.76,
 "s": [
 [
 0.0,
 "En Chine, vers 1250, les rois Shang interrogent leurs ancêtres."
 ],
 [
-5.32,
+3.43,
 "Les questions sont gravées sur des os et des carapaces de tortue."
 ],
 [
-9.13,
+6.31,
 "Trouvées à Anyang, ce sont les plus anciens textes chinois connus."
 ]
 ]
 },
 "film-antiquite-13": {
-"d": 11.66,
-"h": "258443e171",
+"d": 9.52,
+"h": "810f1f229f",
+"r": 0.84,
 "s": [
 [
 0.0,
 "Dans le Pacifique, les navigateurs Lapita gagnent des îles où personne n'a jamais vécu."
 ],
 [
-5.62,
+4.49,
 "De l'autre côté de l'océan, au Mexique, les Olmèques sculptent des têtes colossales, dans le basalte."
 ]
 ]
 },
 "film-antiquite-14": {
-"d": 20.2,
-"h": "916822f7ba",
+"d": 15.52,
+"h": "7deb9e3f9d",
+"r": 0.81,
 "s": [
 [
 0.0,
 "En peu de temps, toute la Méditerranée orientale vacille. L'empire hittite disparaît."
 ],
 [
-6.54,
+4.77,
 "Les palais mycéniens brûlent. Sur la côte syrienne, Ougarit est détruite."
 ],
 [
-11.84,
+9.15,
 "L'Égypte résiste, affaiblie. Ailleurs, les sociétés se transforment plus qu'elles ne s'effondrent."
 ],
 [
-18.4,
+13.86,
 "Aucune cause ne suffit seule."
 ]
 ]
 },
 "film-antiquite-15": {
-"d": 21.83,
-"h": "7372b5b4ad",
+"d": 18.0,
+"h": "4d06ed26ba",
+"r": 0.79,
 "s": [
 [
 0.0,
 "Sur la côte du Levant, les cités phéniciennes écrivent avec une vingtaine de signes seulement."
 ],
 [
-5.89,
+4.69,
 "Cet alphabet voyage avec leurs navires, vers l'ouest, jusqu'à Carthage, fondée selon la tradition en 814."
 ],
 [
-13.19,
+11.13,
 "Il est l'ancêtre probable de l'alphabet grec, dont vient le nôtre, l'alphabet latin."
 ],
 [
-18.67,
+15.52,
 "Et, par l'araméen, celui de l'hébreu et de l'arabe."
 ]
 ]
 },
 "film-antiquite-16": {
-"d": 11.38,
-"h": "8b660eada2",
+"d": 8.08,
+"h": "a39ccf9ebe",
+"r": 0.75,
 "s": [
 [
 0.0,
 "En Chine, vers 1046, les Zhou renversent les Shang. Puis leur pouvoir s'étiole."
 ],
 [
-7.04,
+4.45,
 "Après 771, le pays se morcelle en principautés rivales."
 ]
 ]
 },
 "film-antiquite-17": {
-"d": 18.02,
-"h": "5fbcd76655",
+"d": 14.72,
+"h": "e4c666a047",
+"r": 0.9,
 "s": [
 [
 0.0,
 "Au nord de la Mésopotamie, l'Assyrie se lance dans une conquête méthodique : des routes, des gouverneurs, des peuples entiers déportés."
 ],
 [
-7.97,
+6.91,
 "À son apogée, elle tient le Proche-Orient, de l'Égypte jusqu'à l'Iran."
 ],
 [
-12.53,
+10.49,
 "En 612, sa capitale, Ninive, tombe sous les coups des Babyloniens et des Mèdes."
 ]
 ]
 },
 "film-antiquite-18": {
-"d": 8.34,
-"h": "38da67ba9b",
+"d": 7.12,
+"h": "78d14d5dec",
+"r": 0.78,
 "s": [
 [
 0.0,
@@ -1625,1149 +1697,1203 @@
 ]
 },
 "film-antiquite-19": {
-"d": 19.52,
-"h": "8e4e422a8f",
+"d": 15.44,
+"h": "484cfd352b",
+"r": 0.84,
 "s": [
 [
 0.0,
 "Les cités grecques essaiment tout autour de la Méditerranée."
 ],
 [
-3.78,
+3.16,
 "En Italie, les Étrusques dominent le centre."
 ],
 [
-7.23,
+5.79,
 "Rome, fondée selon la tradition en 753, n'est encore qu'une ville."
 ],
 [
-12.58,
+9.65,
 "Bien plus à l'est, dans la plaine du Gange, seize États se disputent le pouvoir : des royaumes, et des républiques."
 ]
 ]
 },
 "film-antiquite-20": {
-"d": 11.99,
-"h": "3bd79d63dd",
+"d": 9.12,
+"h": "4c31963d2b",
+"r": 0.82,
 "s": [
 [
 0.0,
 "Plus au nord, autour de la Baltique, on échange l'ambre."
 ],
 [
-3.91,
+3.01,
 "Au cœur de l'Europe, la culture de Hallstatt, souvent dite proto-celtique, travaille le fer et le sel."
 ],
 [
-10.42,
+7.76,
 "Elle n'a pas d'écriture."
 ]
 ]
 },
 "film-antiquite-21": {
-"d": 14.75,
-"h": "8d6e0c0aba",
+"d": 12.4,
+"h": "a4feb012ef",
+"r": 0.86,
 "s": [
 [
 0.0,
 "En une génération, trois rois, Cyrus, Cambyse puis Darius, bâtissent l'empire perse."
 ],
 [
-6.25,
+5.13,
 "Il s'étend de l'Égypte, à l'ouest, jusqu'à l'Indus, à l'est."
 ],
 [
-10.85,
+8.87,
 "Ils le gouvernent par provinces, et tolèrent souvent les cultes locaux."
 ]
 ]
 },
 "film-antiquite-22": {
-"d": 17.04,
-"h": "35e62e1737",
+"d": 12.64,
+"h": "86fc2742d4",
+"r": 0.83,
 "s": [
 [
 0.0,
 "Trois foyers de pensée, d'un bout à l'autre de l'Eurasie."
 ],
 [
-3.37,
+2.72,
 "À l'ouest, les Grecs repoussent les Perses, et Socrate enseigne."
 ],
 [
-7.96,
+6.21,
 "En Inde, c'est le Bouddha. En Chine, où commence la période des Royaumes combattants, c'est Confucius."
 ],
 [
-15.1,
+10.96,
 "Le tout à peu près au même siècle."
 ]
 ]
 },
 "film-antiquite-23": {
-"d": 22.02,
-"h": "061c5fb4cd",
+"d": 17.28,
+"h": "06f4b79b35",
+"r": 0.79,
 "s": [
 [
 0.0,
 "En 334, Alexandre quitte la Macédoine. Suivez sa route : l'Anatolie, l'Égypte, Babylone, la Perse."
 ],
 [
-9.21,
+8.25,
 "En 326, huit ans plus tard, il atteint l'Indus. Il meurt à Babylone en 323, à trente-deux ans."
 ],
 [
-18.07,
+14.38,
 "Son empire ne lui survit pas : ses généraux se le partagent."
 ]
 ]
 },
 "film-antiquite-24": {
-"d": 16.54,
-"h": "6dc45f22d7",
+"d": 11.2,
+"h": "c0b1390aa5",
+"r": 0.77,
 "s": [
 [
 0.0,
 "En Inde, Chandragupta fonde l'empire maurya."
 ],
 [
-3.66,
+2.6,
 "Son petit-fils, Ashoka, mène une guerre sanglante contre le Kalinga, sur la côte est."
 ],
 [
-9.74,
+6.65,
 "Puis il fait graver, sur des rochers et des piliers, une éthique de compassion et de non-violence : le dhamma."
 ]
 ]
 },
 "film-antiquite-25": {
-"d": 16.58,
-"h": "a706051a0e",
+"d": 12.24,
+"h": "cc28c38457",
+"r": 0.89,
 "s": [
 [
 0.0,
 "En Chine, un royaume de l'ouest, Qin, avale les six autres. En 221, son roi se proclame premier empereur."
 ],
 [
-8.97,
+6.37,
 "Il unifie l'écriture, les poids et les mesures. Sa dynastie s'effondre vite."
 ],
 [
-14.6,
+10.8,
 "Les Han prennent la suite."
 ]
 ]
 },
 "film-antiquite-26": {
-"d": 22.35,
-"h": "2c34093ebf",
+"d": 16.24,
+"h": "b295c1afaa",
+"r": 0.81,
 "s": [
 [
 0.0,
 "Deux villes face à face : Rome, au nord, Carthage, au sud."
 ],
 [
-5.02,
+4.09,
 "Pendant plus d'un siècle, elles se disputent la Méditerranée occidentale."
 ],
 [
-9.64,
+7.33,
 "Trois guerres, et Hannibal qui passe en Italie avec ses éléphants."
 ],
 [
-13.73,
+10.47,
 "En 146, Carthage est rasée. Corinthe, en Grèce, la même année."
 ],
 [
-19.85,
+14.18,
 "À l'ouest, Rome n'a plus de rival."
 ]
 ]
 },
 "film-antiquite-27": {
-"d": 15.45,
-"h": "03e5b4574d",
+"d": 10.96,
+"h": "db64191264",
+"r": 0.76,
 "s": [
 [
 0.0,
 "En Iran, les Parthes prennent peu à peu la place des héritiers d'Alexandre."
 ],
 [
-4.5,
+3.23,
 "Au nord de la Chine, les Xiongnu fédèrent les steppes. Rome, elle, absorbe un à un les royaumes grecs."
 ],
 [
-12.28,
+8.34,
 "En 30, l'Égypte de Cléopâtre devient romaine."
 ]
 ]
 },
 "film-antiquite-28": {
-"d": 18.99,
-"h": "566504f171",
+"d": 14.32,
+"h": "0e8e582969",
+"r": 0.8,
 "s": [
 [
 0.0,
 "Voyez cette chaîne d'empires, d'ouest en est : Rome, les Parthes, les Kouchans, les Han."
 ],
 [
-6.67,
+4.81,
 "Au nord, les nomades des steppes. Ils ne se connaissent que de loin."
 ],
 [
-11.15,
+7.93,
 "Pourtant, la soie, les épices et l'argent passent de main en main, par les routes d'Asie centrale, et par la mer, de l'Égypte jusqu'à l'Inde."
 ]
 ]
 },
 "film-antiquite-29": {
-"d": 17.7,
-"h": "bb646ffe2a",
+"d": 14.16,
+"h": "270483f466",
+"r": 0.78,
 "s": [
 [
 0.0,
 "De l'autre côté de l'Atlantique, au Mexique, Teotihuacan grandit très vite."
 ],
 [
-5.15,
+3.83,
 "Elle deviendra l'une des plus grandes villes du monde."
 ],
 [
-8.03,
+6.11,
 "Plus à l'est, les cités mayas de cette époque déclinent, avant un nouvel essor."
 ],
 [
-13.22,
+10.52,
 "Au sud, sur la côte du Pérou, la culture moche apparaît vers l'an 100."
 ]
 ]
 },
 "film-antiquite-30": {
-"d": 13.64,
-"h": "b9e8996af1",
+"d": 11.76,
+"h": "2ffc362c9a",
+"r": 0.83,
 "s": [
 [
 0.0,
 "En Amérique du Nord, les bâtisseurs de tertres de la tradition Hopewell échangent du cuivre, des coquillages et de l'obsidienne, sur des milliers de kilomètres."
 ],
 [
-9.46,
+8.15,
 "Tout au nord, dans l'Arctique, les Paléo-Inuits vivent de la chasse en mer."
 ]
 ]
 },
 "film-antiquite-31": {
-"d": 18.61,
-"h": "7b60186361",
+"d": 14.0,
+"h": "fabbbcf2f6",
+"r": 0.88,
 "s": [
 [
 0.0,
 "En Afrique, sur le Nil, Méroé fond le fer. Plus à l'est, Aksoum commerce par la mer Rouge."
 ],
 [
-7.26,
+5.15,
 "À l'ouest, sur le Niger, Djenné-Djenno grandit."
 ],
 [
-10.87,
+8.21,
 "Au sud, autour des Grands Lacs, des agriculteurs bantous diffusent le fer jusqu'à la côte orientale, et jusqu'à l'Afrique australe."
 ]
 ]
 },
 "film-antiquite-32": {
-"d": 15.43,
-"h": "279c3000b0",
+"d": 13.28,
+"h": "4c72a65209",
+"r": 0.86,
 "s": [
 [
 0.0,
 "En Chine, à partir de 184, la révolte des Turbans jaunes ébranle les Han."
 ],
 [
-5.89,
+4.85,
 "En 220, la dynastie prend fin."
 ],
 [
-9.13,
+7.43,
 "Trois États se disputent le pays : Wei, au nord, Shu Han, à l'ouest, et Wu, au sud-est."
 ]
 ]
 },
 "film-antiquite-33": {
-"d": 9.14,
-"h": "dedb1aa4a4",
+"d": 8.72,
+"h": "9d65202f22",
+"r": 0.87,
 "s": [
 [
 0.0,
 "En Iran, les Sassanides remplacent les Parthes."
 ],
 [
-3.36,
+2.63,
 "À l'ouest, Rome traverse un demi-siècle de crise : usurpations, invasions, monnaie dévaluée."
 ]
 ]
 },
 "film-antiquite-34": {
-"d": 20.52,
-"h": "0c7ba4a3db",
+"d": 14.32,
+"h": "c3aa2f15cb",
+"r": 0.86,
 "s": [
 [
 0.0,
 "En Inde, l'empire gupta s'étend. À Aksoum, le roi Ezana se convertit au christianisme."
 ],
 [
-7.42,
+4.51,
 "En 330, Constantin fonde Constantinople, entre l'Europe et l'Asie."
 ],
 [
-13.61,
+8.39,
 "En 380, le christianisme nicéen devient la religion de l'Empire romain."
 ],
 [
-18.87,
+12.8,
 "Les empires changent de dieux."
 ]
 ]
 },
 "film-antiquite-35": {
-"d": 15.82,
-"h": "2aaa771925",
+"d": 13.52,
+"h": "eb998fd844",
+"r": 0.88,
 "s": [
 [
 0.0,
 "Venus des steppes, les Huns poussent les Goths vers le Danube."
 ],
 [
-3.9,
+3.18,
 "En 395, à la mort de Théodose, l'Empire romain est partagé entre ses deux fils : Arcadius à l'est, Honorius à l'ouest."
 ],
 [
-12.96,
+11.3,
 "En 410, les Wisigoths pillent Rome."
 ]
 ]
 },
 "film-antiquite-36": {
-"d": 16.53,
-"h": "215a77daba",
+"d": 12.64,
+"h": "2087b82f02",
+"r": 0.81,
 "s": [
 [
 0.0,
 "À l'ouest, les royaumes s'installent : Francs, Goths, Vandales."
 ],
 [
-4.76,
+3.85,
 "En 476, Romulus Augustule, dernier empereur en Italie, est déposé."
 ],
 [
-11.1,
+8.73,
 "Cette date est une convention d'historiens. À l'est, l'empire continue."
 ]
 ]
 },
 "film-antiquite-37": {
-"d": 21.09,
-"h": "e57dcd2645",
+"d": 16.48,
+"h": "b201e485f1",
+"r": 0.8,
 "s": [
 [
 0.0,
 "Pour la plupart des peuples de la Terre, 476 n'est pas une fin."
 ],
 [
-5.09,
+3.48,
 "L'Empire romain d'Orient, que nous appelons Byzance, la Perse, l'Inde des Gupta, la Chine, Aksoum, Teotihuacan et les Mayas continuent leur histoire."
 ],
 [
-15.17,
+12.07,
 "Et partout, des peuples sans écriture, des Grands Lacs africains aux îles du Pacifique, poursuivent la leur."
 ]
 ]
 },
 "film-asie-01": {
-"d": 26.1,
-"h": "c55d9652fb",
+"d": 20.16,
+"h": "27bb1329de",
+"r": 0.79,
 "s": [
 [
 0.0,
 "L'Asie, en un seul regard. Au centre, l'Indus et ses grandes villes, dont l'écriture reste indéchiffrée."
 ],
 [
-7.63,
+5.99,
 "À l'est, la Chine des Shang, qui écrit déjà."
 ],
 [
-11.34,
+8.45,
 "À l'ouest, l'Empire perse, qui s'étend jusqu'à l'Indus avant d'être conquis par Alexandre."
 ],
 [
-16.92,
+12.67,
 "En Inde, l'empereur Ashoka diffuse le bouddhisme."
 ],
 [
-20.7,
+15.66,
 "Et en 221 av. J.-C., le premier empereur, Qin, unifie la Chine."
 ]
 ]
 },
 "film-asie-02": {
-"d": 20.89,
-"h": "6b8a156465",
+"d": 14.4,
+"h": "f608f2babe",
+"r": 0.82,
 "s": [
 [
 0.0,
 "Vers l'an 1. À l'est, la Chine des Han."
 ],
 [
-4.3,
+2.54,
 "Elle repousse les nomades xiongnu et avance vers l'ouest, jusqu'au bassin du Tarim."
 ],
 [
-9.67,
+6.23,
 "De là, la soie traverse l'empire des Parthes, en Iran, et gagne le monde romain."
 ],
 [
-15.37,
+10.57,
 "Une autre route passe par la mer : la mousson porte les navires entre la mer Rouge et l'Inde."
 ]
 ]
 },
 "film-asie-03": {
-"d": 23.64,
-"h": "74b6690ad0",
+"d": 17.2,
+"h": "37f39ad2d5",
+"r": 0.88,
 "s": [
 [
 0.0,
 "Entre l'Asie centrale et la plaine du Gange, l'empire kouchan."
 ],
 [
-4.62,
+3.16,
 "Il protège le bouddhisme. Dans l'art du Gandhara, le Bouddha est représenté sous forme humaine."
 ],
 [
-10.97,
+8.63,
 "D'oasis en oasis, moines et marchands portent cette religion vers la Chine."
 ],
 [
-16.27,
+11.83,
 "Au sud de l'Inde, des royaumes commercent avec Rome. En Asie du Sud-Est, le Funan devient un port actif."
 ]
 ]
 },
 "film-asie-04": {
-"d": 26.41,
-"h": "d387cc82b1",
+"d": 20.24,
+"h": "8b9bd4acfe",
+"r": 0.85,
 "s": [
 [
 0.0,
 "En 220, les Han tombent, et la Chine se divise. Au nord, des peuples venus des marges fondent leurs royaumes."
 ],
 [
-8.42,
+5.97,
 "Au sud, des dynasties chinoises règnent depuis Nankin."
 ],
 [
-11.88,
+8.61,
 "En Iran, les Sassanides font du zoroastrisme une religion d'État."
 ],
 [
-16.85,
+12.13,
 "En Inde, c'est l'âge des Gupta : les mathématiques, avec la notation décimale, la littérature en sanskrit, et de grands monastères bouddhistes, comme Nalanda."
 ]
 ]
 },
 "film-asie-05": {
-"d": 20.85,
-"h": "f2dfcf8104",
+"d": 15.04,
+"h": "fa128641ce",
+"r": 0.8,
 "s": [
 [
 0.0,
 "Le bouddhisme poursuit sa route vers l'est."
 ],
 [
-2.96,
+2.34,
 "En Corée, il arrive au Koguryo, dans le nord, en 372, puis au Baekje et au Silla."
 ],
 [
-9.91,
+7.27,
 "Depuis le Baekje, il traverse la mer et atteint le Japon, au VIe siècle."
 ],
 [
-15.37,
+11.34,
 "L'écriture chinoise, le confucianisme et des techniques nouvelles l'accompagnent."
 ]
 ]
 },
 "film-asie-06": {
-"d": 22.51,
-"h": "de536cf9c9",
+"d": 18.72,
+"h": "a7f7be4ba3",
+"r": 0.83,
 "s": [
 [
 0.0,
 "En 552, les Türk dominent les steppes, de la Mandchourie, à l'est, jusqu'à la mer Noire, à l'ouest."
 ],
 [
-7.3,
+6.93,
 "Leurs successeurs laisseront, sur l'Orkhon, des inscriptions qui comptent parmi les plus anciens textes turcs."
 ],
 [
-13.81,
+12.11,
 "En Chine, la dynastie Sui réunifie le pays, en 589."
 ],
 [
-18.62,
+16.02,
 "Elle fait creuser le Grand Canal, entre le Yangzi et le nord."
 ]
 ]
 },
 "film-asie-07": {
-"d": 26.5,
-"h": "da7ac75a21",
+"d": 19.2,
+"h": "e9b00a0b68",
+"r": 0.72,
 "s": [
 [
 0.0,
 "Tout part d'Arabie. Après la mort de Mahomet, en 632, les armées arabes se mettent en marche."
 ],
 [
-6.75,
+5.01,
 "À l'est, elles conquièrent l'Iran, puis une partie de l'Asie centrale, et le Sind, sur l'Indus."
 ],
 [
-13.5,
+9.45,
 "Les Omeyyades règnent depuis Damas. Après eux, les Abbassides fondent Bagdad, en 762."
 ],
 [
-21.23,
+14.44,
 "En 751, à Talas, au cœur de l'Asie, les Arabes battent une armée chinoise."
 ]
 ]
 },
 "film-asie-08": {
-"d": 23.32,
-"h": "72345d38e5",
+"d": 16.72,
+"h": "ec46ade132",
+"r": 0.85,
 "s": [
 [
 0.0,
 "La Chine des Tang. Sa capitale, Chang'an, est sans doute la plus grande ville du monde."
 ],
 [
-6.54,
+4.49,
 "Des lettrés administrent l'empire, et son code de lois est imité dans toute l'Asie orientale."
 ],
 [
-12.63,
+9.11,
 "Un moine, Xuanzang, va jusqu'en Inde, et en rapporte des textes bouddhiques."
 ],
 [
-18.14,
+12.96,
 "En 755, une révolte, celle d'An Lushan, brise cet élan."
 ]
 ]
 },
 "film-asie-09": {
-"d": 24.25,
-"h": "fb28e5af30",
+"d": 16.8,
+"h": "34b7edacf6",
+"r": 0.78,
 "s": [
 [
 0.0,
 "Sur les hauts plateaux, le Tibet. Unifié au VIIe siècle par Songtsen Gampo, il devient une grande puissance."
 ],
 [
-8.2,
+5.47,
 "Il dispute aux Tang le bassin du Tarim, au nord. En 763, il occupe même Chang'an, brièvement."
 ],
 [
-16.56,
+11.23,
 "Le bouddhisme y est adopté. Un traité de paix est gravé à Lhassa."
 ],
 [
-21.75,
+14.8,
 "L'empire s'effondre en 842."
 ]
 ]
 },
 "film-asie-10": {
-"d": 21.97,
-"h": "4a9b00b90d",
+"d": 18.08,
+"h": "098d02a84f",
+"r": 0.87,
 "s": [
 [
 0.0,
 "Entre l'Inde et la Chine, tout passe par la mer."
 ],
 [
-3.04,
+2.36,
 "Sur l'île de Sumatra, Srivijaya contrôle par moments le détroit de Malacca."
 ],
 [
-7.85,
+6.55,
 "Plus à l'est, à Java, on élève l'immense Borobudur."
 ],
 [
-11.7,
+9.95,
 "Sur le continent, le Champa et le Chenla adoptent des écritures et des cultes venus de l'Inde."
 ],
 [
-17.38,
+14.72,
 "En 802, Jayavarman II proclame l'indépendance du pays khmer."
 ]
 ]
 },
 "film-asie-11": {
-"d": 20.18,
-"h": "ab0f09c22b",
+"d": 13.92,
+"h": "c565ca14ac",
+"r": 0.77,
 "s": [
 [
 0.0,
 "En Corée, le Silla unifie la plus grande partie de la péninsule."
 ],
 [
-4.39,
+3.2,
 "Au nord, un autre royaume lui fait face : le Balhae."
 ],
 [
-8.83,
+6.23,
 "De l'autre côté de la mer, le Japon bâtit ses capitales : Nara, puis Heian-kyō, la future Kyoto."
 ],
 [
-15.88,
+10.96,
 "Leur plan reproduit celui de Chang'an, la capitale chinoise."
 ]
 ]
 },
 "film-asie-12": {
-"d": 17.35,
-"h": "6e21f2685f",
+"d": 14.56,
+"h": "16eab06ef6",
+"r": 0.68,
 "s": [
 [
 0.0,
 "Au bord du Tigre, Bagdad attire savants et traducteurs."
 ],
 [
-4.37,
+3.48,
 "Al-Khwarizmi y fonde l'algèbre, et le papier s'y répand."
 ],
 [
-8.18,
+6.67,
 "Plus à l'est, à Boukhara, les Samanides font renaître la langue persane."
 ],
 [
-12.96,
+10.79,
 "Ils emploient des esclaves militaires turcs : ce sont les futurs maîtres de la région."
 ]
 ]
 },
 "film-asie-13": {
-"d": 26.14,
-"h": "3eb6b7b6c6",
+"d": 18.48,
+"h": "c3b0b760f3",
+"r": 0.78,
 "s": [
 [
 0.0,
 "En quelques années, plusieurs puissances tombent : les Ouïghours, dans la steppe, l'empire tibétain, puis, en 907, les Tang."
 ],
 [
-8.95,
+5.71,
 "La Chine se morcelle. Au nord, les Khitans fondent l'empire Liao."
 ],
 [
-14.47,
+9.79,
 "Au sud, le Viêt Nam se libère. En Corée, Goryeo unifie la péninsule."
 ],
 [
-21.0,
+14.6,
 "En 979, une nouvelle dynastie a réunifié la Chine : les Song."
 ]
 ]
 },
 "film-asie-14": {
-"d": 21.07,
-"h": "4b3f50adb4",
+"d": 16.32,
+"h": "818711eca6",
+"r": 0.71,
 "s": [
 [
 0.0,
 "Nous voici en l'an 1000. La Chine des Song est peut-être le pays le plus riche du monde."
 ],
 [
-5.68,
+4.51,
 "Au nord-ouest de l'Inde, Mahmud de Ghazni multiplie les raids."
 ],
 [
-9.87,
+7.69,
 "Tout au sud, les Chola de Thanjavur arment des flottes. En Asie du Sud-Est dominent les Khmers et Srivijaya."
 ],
 [
-17.99,
+13.66,
 "Au Japon, la cour de Heian connaît son âge d'or."
 ]
 ]
 },
 "film-europe-01": {
-"d": 13.78,
-"h": "3c0b6cd05e",
+"d": 10.4,
+"h": "9658a3eb82",
+"r": 0.74,
 "s": [
 [
 0.0,
 "Nous sommes en Bulgarie, dans la grotte de Bacho Kiro. On y a trouvé des restes humains d'Homo sapiens."
 ],
 [
-6.56,
+5.13,
 "Ils ont environ 45 000 ans."
 ],
 [
-9.2,
+6.63,
 "Cette grotte sert de repère : c'est vers cette époque que notre espèce arrive en Europe."
 ]
 ]
 },
 "film-europe-02": {
-"d": 24.2,
-"h": "c3b1c9a446",
+"d": 20.0,
+"h": "961136e31b",
+"r": 0.75,
 "s": [
 [
 0.0,
 "L'agriculture vient de l'est, du Croissant fertile."
 ],
 [
-3.58,
+3.14,
 "Elle passe par l'Anatolie, puis par la mer : Chypre, et les îles de la mer Égée."
 ],
 [
-9.03,
+7.99,
 "Vers 6500 av. J.-C., des paysans vivent à Cnossos, en Crète, et en Thessalie."
 ],
 [
-15.39,
+13.43,
 "De là, l'agriculture gagne tout le continent."
 ],
 [
-18.93,
+15.74,
 "Il lui faut environ 2 500 ans pour atteindre la Grande-Bretagne : à peu près un kilomètre par an."
 ]
 ]
 },
 "film-europe-03": {
-"d": 29.21,
-"h": "ffef84056c",
+"d": 21.44,
+"h": "3cb21d2d72",
+"r": 0.81,
 "s": [
 [
 0.0,
 "Voici l'âge du bronze."
 ],
 [
-2.12,
+1.56,
 "Il commence autour de la mer Égée, vers 3200 av. J.-C., et bien plus tard en Grande-Bretagne et dans le nord."
 ],
 [
-9.56,
+7.43,
 "Dans la steppe, au nord de la mer Noire, vivent les Yamna."
 ],
 [
-13.72,
+10.49,
 "En Grèce, à partir de 1600 av. J.-C. environ, ce sont les Mycéniens."
 ],
 [
-19.84,
+14.63,
 "Vers 1450, ils prennent Cnossos, en Crète. Et vers 1250, des attaques visent Troie, de l'autre côté de la mer."
 ]
 ]
 },
 "film-europe-04": {
-"d": 25.81,
-"h": "c5049b8153",
+"d": 19.68,
+"h": "3e51ae3b98",
+"r": 0.78,
 "s": [
 [
 0.0,
 "Les Grecs prennent la mer."
 ],
 [
-2.17,
+1.58,
 "À partir du milieu du VIIIe siècle av. J.-C., ils fondent des colonies en Italie du Sud et en Sicile, comme Syracuse, puis autour de la mer Noire."
 ],
 [
-11.87,
+8.91,
 "À l'ouest, ils fondent Massalia, notre Marseille. Au sud, Cyrène, en Libye."
 ],
 [
-18.41,
+13.55,
 "Les Phéniciens font de même. À eux Carthage, sur la côte africaine, et Cadix, au-delà du détroit de Gibraltar."
 ]
 ]
 },
 "film-europe-05": {
-"d": 25.44,
-"h": "7c265886f1",
+"d": 18.8,
+"h": "720af5fd0d",
+"r": 0.83,
 "s": [
 [
 0.0,
 "Rome contre Carthage : trois guerres, entre 264 et 146 av. J.-C."
 ],
 [
-6.63,
+4.26,
 "Pendant la deuxième, les Romains gagnent en Espagne, à Ilipa."
 ],
 [
-10.73,
+7.71,
 "Gadès, le dernier comptoir de Carthage dans la péninsule, change de camp."
 ],
 [
-15.83,
+11.45,
 "Carthage est vaincue à Zama, en Afrique, en 202. Le traité lui enlève ses territoires d'outre-mer."
 ],
 [
-22.66,
+16.74,
 "En 146, Rome prend la ville."
 ]
 ]
 },
 "film-europe-06": {
-"d": 21.95,
-"h": "c78231effc",
+"d": 17.44,
+"h": "da179cc40b",
+"r": 0.75,
 "s": [
 [
 0.0,
 "En 27 av. J.-C., Octave, le futur Auguste, reçoit du Sénat un pouvoir étendu."
 ],
 [
-6.46,
+5.61,
 "Il est reconnu comme le premier empereur."
 ],
 [
-9.22,
+7.73,
 "Sous Trajan, l'Empire atteint sa plus grande étendue : environ 5 millions de km²."
 ],
 [
-15.09,
+12.47,
 "Théodose, mort en 395, est présenté comme le dernier à régner à la fois sur l'Est et sur l'Ouest."
 ]
 ]
 },
 "film-europe-07": {
-"d": 25.33,
-"h": "11aca68d73",
+"d": 21.44,
+"h": "9a6cc7c243",
+"r": 0.78,
 "s": [
 [
 0.0,
 "En 376, sur le Danube, des Goths poussés par les Huns demandent à entrer dans l'Empire."
 ],
 [
-6.21,
+5.31,
 "Maltraités, ils se révoltent."
 ],
 [
-8.67,
+7.29,
 "En 378, près d'Andrinople, ils battent l'armée romaine, et l'empereur Valens est tué."
 ],
 [
-15.05,
+12.77,
 "En 410, les Wisigoths prennent Rome."
 ],
 [
-18.22,
+15.17,
 "En 476, Romulus Augustule est déposé : c'est la date souvent retenue pour la fin de l'Empire d'Occident."
 ]
 ]
 },
 "film-europe-08": {
-"d": 23.93,
-"h": "68a51741cf",
+"d": 17.28,
+"h": "8b139abc1a",
+"r": 0.82,
 "s": [
 [
 0.0,
 "À l'est, l'Empire romain continue. Sa capitale est Constantinople."
 ],
 [
-6.04,
+4.02,
 "Au VIe siècle, l'empereur Justinien veut reprendre l'Occident."
 ],
 [
-10.69,
+7.09,
 "Il soumet le royaume des Vandales, en Afrique du Nord, puis celui des Ostrogoths, en Italie."
 ],
 [
-17.04,
+11.75,
 "Ces reconquêtes seront brèves. Constantinople, elle, restera capitale jusqu'en 1453."
 ]
 ]
 },
 "film-europe-09": {
-"d": 24.47,
-"h": "7308a3eb33",
+"d": 18.8,
+"h": "2ce6abb7ae",
+"r": 0.79,
 "s": [
 [
 0.0,
 "En 711, Tariq ibn Ziyad franchit le détroit de Gibraltar."
 ],
 [
-5.01,
+3.64,
 "La même année, au Guadalete, il met en déroute l'armée du roi wisigoth."
 ],
 [
-9.94,
+7.21,
 "La conquête remonte jusqu'à Narbonne. En 756, Cordoue devient la capitale d'un émirat : c'est al-Andalus."
 ],
 [
-18.03,
+13.73,
 "La domination musulmane durera, au sud, jusqu'à la chute de Grenade, en 1492."
 ]
 ]
 },
 "film-europe-10": {
-"d": 23.66,
-"h": "952d4c4f62",
+"d": 19.36,
+"h": "9e7e309a40",
+"r": 0.77,
 "s": [
 [
 0.0,
 "Au nord des Pyrénées, les Francs. À partir de 751, une nouvelle dynastie les gouverne : les Carolingiens."
 ],
 [
-7.63,
+6.15,
 "Le 25 décembre 800, le pape couronne Charlemagne empereur. Son empire couvre plus d'un million de km²."
 ],
 [
-16.15,
+12.75,
 "Sa résidence principale est Aix-la-Chapelle. En 843, le traité de Verdun partage l'ensemble en trois royaumes."
 ]
 ]
 },
 "film-europe-11": {
-"d": 23.56,
-"h": "6d453a5408",
+"d": 17.76,
+"h": "ae30176a27",
+"r": 0.71,
 "s": [
 [
 0.0,
 "Du nord viennent les Vikings. En 793, ils pillent Lindisfarne, sur la côte anglaise."
 ],
 [
-7.46,
+5.31,
 "Vers 870, ils commencent à s'installer en Islande. En 911, ils conquièrent la future Normandie."
 ],
 [
-15.52,
+10.97,
 "À l'est, ils suivent les fleuves : Rurik règne à Novgorod, et Oleg prend Kiev, en 882 selon la chronique."
 ]
 ]
 },
 "film-europe-12": {
-"d": 19.17,
-"h": "f6f913c98e",
+"d": 14.32,
+"h": "fb592ab00c",
+"r": 0.86,
 "s": [
 [
 0.0,
 "En 895, conduits par Árpád, les Hongrois franchissent les Carpates."
 ],
 [
-5.7,
+4.99,
 "Ils s'installent peu à peu dans la grande plaine, au centre de la carte."
 ],
 [
-10.04,
+7.93,
 "En 900, ils occupent la Pannonie, à l'ouest du Danube. Entre 902 et 906, ils détruisent la Grande-Moravie."
 ]
 ]
 },
 "film-europe-13": {
-"d": 17.86,
-"h": "aba61df226",
+"d": 14.8,
+"h": "016067e9b8",
+"r": 0.84,
 "s": [
 [
 0.0,
 "Kiev est le centre d'un vaste ensemble : la Rus'."
 ],
 [
-3.97,
+2.62,
 "En 988, selon la chronique, le prince Vladimir fait baptiser sa population."
 ],
 [
-9.71,
+6.83,
 "Plus à l'ouest, à Noël de l'an 1000 ou au premier jour de 1001, Étienne Ier est couronné roi de Hongrie, avec une couronne envoyée par le pape."
 ]
 ]
 },
 "film-oceanie-01": {
-"d": 26.28,
-"h": "4d85667ba2",
+"d": 20.08,
+"h": "a627ee0556",
+"r": 0.74,
 "s": [
 [
 0.0,
 "La mer est alors plus basse, de plus de 100 mètres."
 ],
 [
-4.11,
+2.66,
 "L'Australie, la Nouvelle-Guinée et la Tasmanie ne forment qu'un seul continent : le Sahul."
 ],
 [
-9.76,
+7.29,
 "Des humains y arrivent il y a environ 50 000 ans, et peut-être plus tôt."
 ],
 [
-14.21,
+11.09,
 "Au lac Mungo, dans le sud-est, on a trouvé les plus anciens restes humains de la région."
 ],
 [
-20.33,
+15.32,
 "Par où sont-ils venus ? D'île en île, par Timor, ou plus au nord, par Sulawesi."
 ]
 ]
 },
 "film-oceanie-02": {
-"d": 22.94,
-"h": "c0b76944ad",
+"d": 18.48,
+"h": "77b29b117c",
+"r": 0.7,
 "s": [
 [
 0.0,
 "Il y a environ 40 000 ans, on rejoint la Tasmanie à pied. Puis la mer monte."
 ],
 [
-6.16,
+4.48,
 "Au sud, elle ouvre le détroit de Bass : les habitants de l'île sont isolés, jusqu'à l'arrivée des Européens."
 ],
 [
-12.49,
+10.07,
 "Au nord, entre l'Australie et la Nouvelle-Guinée, elle ouvre le détroit de Torres, il y a environ 8 000 ans."
 ],
 [
-18.99,
+15.14,
 "Des milliers d'îles apparaissent, et un peuple de marins y vit."
 ]
 ]
 },
 "film-oceanie-03": {
-"d": 19.21,
-"h": "2c91d3cf9b",
+"d": 15.68,
+"h": "773d75b42d",
+"r": 0.8,
 "s": [
 [
 0.0,
 "Au cœur de la Nouvelle-Guinée, dans les hautes terres, le marais de Kuk."
 ],
 [
-3.95,
+3.85,
 "Il y a environ 9 000 ans, on y creuse des fossés pour l'assécher."
 ],
 [
-8.31,
+7.17,
 "On y cultive ensuite la banane, la canne à sucre et le taro."
 ],
 [
-12.64,
+10.75,
 "C'est aussi l'île des langues : environ 800 langues dites papoues."
 ],
 [
-16.61,
+13.82,
 "Le mot ne veut pas dire qu'elles sont parentes."
 ]
 ]
 },
 "film-oceanie-04": {
-"d": 25.62,
-"h": "e17e1e434c",
+"d": 18.0,
+"h": "ef7e28f8a6",
+"r": 0.78,
 "s": [
 [
 0.0,
 "De Taïwan, des navigateurs prennent la mer : les Austronésiens."
 ],
 [
-4.53,
+3.1,
 "Vers 2200 av. J.-C., ils sont aux îles Batanes."
 ],
 [
-9.43,
+6.15,
 "Depuis les Philippines, ils gagnent les Mariannes, vers 1500 av. J.-C. : c'est la première fois que des humains atteignent l'Océanie lointaine."
 ],
 [
-18.73,
+12.91,
 "Plus au sud, Palaos et Yap sont peuplées par d'autres voyages, vers 1000 av. J.-C. au plus tard."
 ]
 ]
 },
 "film-oceanie-05": {
-"d": 23.12,
-"h": "706eb798c0",
+"d": 17.04,
+"h": "a3b3f084e8",
+"r": 0.8,
 "s": [
 [
 0.0,
 "Au nord-est de la Nouvelle-Guinée, l'archipel Bismarck."
 ],
 [
-3.93,
+3.0,
 "Vers 1600 av. J.-C., une poterie y apparaît, aux motifs estampés à la dent : celle des Lapita."
 ],
 [
-11.25,
+8.45,
 "Avec leurs bateaux, ils avancent vers le sud-est, gagnent les îles Salomon, puis le Vanuatu."
 ],
 [
-17.33,
+12.61,
 "Là, à Teouma, on a retrouvé leur cimetière. Leur origine exacte est débattue."
 ]
 ]
 },
 "film-oceanie-06": {
-"d": 22.49,
-"h": "e69a4d8365",
+"d": 17.68,
+"h": "09410f49bd",
+"r": 0.83,
 "s": [
 [
 0.0,
 "Vers 1000 av. J.-C., les Lapita atteignent les Fidji, puis Tonga et Samoa."
 ],
 [
-6.11,
+4.75,
 "C'est la Polynésie occidentale. Ensuite, l'expansion vers l'est marque une longue pause."
 ],
 [
-12.31,
+9.59,
 "Personne ne sait pourquoi."
 ],
 [
-14.24,
+11.13,
 "Bien plus tard, selon la tradition orale, une dynastie naît à Tonga : les Tuʻi Tonga."
 ],
 [
-20.04,
+15.62,
 "Son influence s'étendra jusqu'aux Fidji."
 ]
 ]
 },
 "film-oceanie-07": {
-"d": 20.59,
-"h": "af7c67ab05",
+"d": 15.12,
+"h": "2ae430e31b",
+"r": 0.8,
 "s": [
 [
 0.0,
 "Au nord de l'équateur, la Micronésie."
 ],
 [
-2.99,
+2.32,
 "Aux Mariannes, de grands piliers de pierre portent des édifices de bois : ce sont les latte."
 ],
 [
-8.19,
+6.21,
 "On y cultive aussi le riz, ce qui est rare dans le Pacifique."
 ],
 [
-12.05,
+9.09,
 "Plus à l'est, sur l'île de Pohnpei, on construit des îlots artificiels."
 ],
 [
-17.32,
+12.56,
 "Ce sera Nan Madol, une capitale bâtie sur l'eau."
 ]
 ]
 },
 "film-oceanie-08": {
-"d": 26.74,
-"h": "d1ddd79ecf",
+"d": 21.52,
+"h": "249bc1ee32",
+"r": 0.8,
 "s": [
 [
 0.0,
 "Reste la plus grande étendue d'eau du monde. Après des siècles de pause, les Polynésiens repartent vers l'est."
 ],
 [
-7.24,
+5.45,
 "Ils peuplent les îles de la Société, puis Hawaï, tout au nord, Rapa Nui, tout à l'est, et la Nouvelle-Zélande, au sud-ouest."
 ],
 [
-15.08,
+12.11,
 "Quand ? Les études les plus précises disent : entre 1025 et 1290 environ."
 ],
 [
-22.15,
+17.24,
 "À Raiatea, le marae de Taputapuātea témoigne de mille ans de cette civilisation."
 ]
 ]

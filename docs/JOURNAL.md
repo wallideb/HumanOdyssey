@@ -1028,3 +1028,7 @@ Audit par clics réels (`AUDIT_BASE=https://wallideb.github.io/HumanOdyssey/dev/
 - 22 décembre 2026 (suite) : voix Piper remplacée par **Pocket TTS, « estelle »** (choisie sur extrait par l'utilisateur, contre Supertonic 3
   et Kokoro). Scènes dites d'un seul tenant ; nombres en toutes lettres (en chiffres, le modèle les saute) ; chaque scène réécoutée par un
   modèle de phonèmes, redite si une phrase manque ; `prononciation.py` réduit aux noms que cette voix dit mal, mesurés un par un.
+  133 scènes, 33 min 35 s, 14 Mo ; ressemblance de la phrase la plus faible : 0,67 ; contrôle du débit, des silences et des fins de fichier.
+  - Film antique, plan « avec Alexandre » : la source (Cliopatria) réduisait l'empire à la Macédoine de 331 à 324 av. J.-C. (carte vide pendant
+    la conquête). `antiquite/tools/alexandre.mjs` réunit les tracés du même fichier (conquêtes, dernier tracé perse, partage de 323) ; à
+    relancer si `prep.py` l'est. Trajet suivi : l'horloge ne s'attarde plus sur 334, la caméra part avec le récit.

@@ -402,8 +402,8 @@ for(const p of PLANS){
   // années citées dans l'ordre du texte : on garde la plus longue suite qui avance dans le temps (les autres sont des rappels)
   const L=C.map(()=>1), P=C.map(()=>-1); for(let i=0;i<C.length;i++) for(let j=0;j<i;j++) if((C[i][1]-C[j][1])*dir>=0&&C[i][0]>C[j][0]+.3&&L[j]+1>L[i]){ L[i]=L[j]+1; P[i]=j; }
   let k=-1; for(let i=0;i<C.length;i++) if(k<0||L[i]>L[k]) k=i; const keep=[]; while(k>=0){ keep.unshift(C[k]); k=P[k]; }
-  keep.forEach(([tw,y,fin,t0],j)=>{ const last=kf[kf.length-1]; if(tw<=last[0]+.3) return; kf.push([tw,y]); // même année répétée : l'horloge reste dessus pendant la phrase, sans masquer l'année citée suivante
-   if(y===last[1]||t0+.5>=tw-.01){ const tf=Math.min(fin-.3,tw+Math.max(1.5,(fin-t0)*.6),keep[j+1]?keep[j+1][0]-.6:1e9); if(tf>tw+.3) kf.push([tf,y]); } }); }
+  keep.forEach(([tw,y,fin,t0],j)=>{ const last=kf[kf.length-1]; if(tw<=last[0]+.3) return; kf.push([tw,y]); // même année répétée : l'horloge reste dessus pendant la phrase, sans masquer l'année citée suivante ; trajet suivi : arrêt court, la caméra doit partir avec le récit
+   if(y===last[1]||t0+.5>=tw-.01){ const tf=Math.min(fin-.3,tw+(p.kind==="suivi"?1.5:Math.max(1.5,(fin-t0)*.6)),keep[j+1]?keep[j+1][0]-.6:1e9); if(tf>tw+.3) kf.push([tf,y]); } }); }
  if(p.turn&&p.turn[3]&&dir){ const at=p.text.indexOf(p.turn[3]); if(at>=0){ const tw=tt(at/p.text.length)+.3, yt=p.turn[2]; let k=1; while(k<kf.length&&kf[k][0]<tw) k++;
    const pv=kf[k-1], nx=kf[k]; if((yt-pv[1])*dir>0&&(!nx||(nx[1]-yt)*dir>0)) kf.splice(k,0,[tw,yt]); } }
  if(kf[kf.length-1][1]!==p.y1||kf.length===1) kf.push([p.main,p.y1]); else kf[kf.length-1][0]=Math.max(kf[kf.length-1][0],Math.min(p.main,kf[kf.length-1][0]));

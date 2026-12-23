@@ -2,10 +2,13 @@ const ROOT=require('path').resolve(__dirname,'..','..');
 // Tests du film « Le monde antique » : node tools/test_film.js   (≈ 2 min ; sortie : une ligne par vérification, puis le bilan)
 // Garantit notamment qu'aucun carton de tournant ne se réaffiche après une pause, un saut, un retour en arrière, « Continuer » ou une reprise.
 const {chromium}=require('playwright');
-const URL='file://'+ROOT+'/antiquite/build/test.html';
+// servi en http, comme en ligne : en file://, Chromium perd parfois localStorage d'une page à l'autre (17 fois sur 48 ; 0 sur 48 en http)
+const fs=require('fs'), D=ROOT+'/antiquite/build', T={html:'text/html; charset=utf-8',js:'text/javascript',jpg:'image/jpeg',mp3:'audio/mpeg',woff2:'font/woff2'};
+const srv=require('http').createServer((q,s)=>{ const u=decodeURIComponent(q.url.split('?')[0]), f=(u.startsWith('/refonte/')?ROOT:D)+u; fs.readFile(f,(e,d)=>{ s.writeHead(e?404:200,{'content-type':T[f.split('.').pop()]||'application/octet-stream'}); s.end(e?'':d); }); });
+let URL='';
 let ok=0, ko=0; const errs=[];
 const check=(nom,cond,detail)=>{ if(cond){ ok++; console.log('ok   '+nom); } else { ko++; console.log('ÉCHEC '+nom+(detail!==undefined?' → '+JSON.stringify(detail).slice(0,300):'')); } };
-(async()=>{
+(async()=>{ await new Promise(f=>srv.listen(0,'127.0.0.1',f)); URL='http://127.0.0.1:'+srv.address().port+'/test.html';
  const b=await chromium.launch();
  const page=async(w,h,hash='',tactile=false)=>{ const c=await b.newContext({viewport:{width:w,height:h},hasTouch:tactile,isMobile:tactile}); await c.addInitScript(()=>{ try{ if(!localStorage.getItem('atlas-progress')) localStorage.setItem('atlas-progress','{"guide.antiquite":1,"voix":false}'); }catch(e){} }); const p=await c.newPage();   /* guide de première visite déjà vu : il recouvre les boutons cliqués ici */
   p.on('pageerror',e=>errs.push('page: '+e.message)); p.on('console',m=>{ if(m.type()==='error') errs.push('console: '+m.text().slice(0,160)); });
@@ -112,7 +115,7 @@ const check=(nom,cond,detail)=>{ if(cond){ ok++; console.log('ok   '+nom); } els
   const vraie=__film.images[P.turn[0]]; delete __film.images[P.turn[0]]; // le tournant peut avoir une vraie image : retirée le temps du contrôle
   __film.seek(0); __film.seek(t); const sans=q();
   __film.images[P.turn[0]]={src:'../../refonte/terre/apercu.jpg',page:'https://commons.wikimedia.org/wiki/File:X.jpg',credit:'Essai',lic:'domaine public',alt:'essai'}; __film.seek(0); __film.seek(t); await new Promise(r=>setTimeout(r,400)); const avec=q()&&/Essai, domaine public/.test(document.querySelector('#card figcaption').textContent);
-  __film.images[P.turn[0]]={src:'file:///nulle-part/absent.jpg',credit:'x',lic:'y'}; __film.seek(0); __film.seek(t); await new Promise(r=>setTimeout(r,400)); const cassee=q(); delete __film.images[P.turn[0]]; if(vraie) __film.images[P.turn[0]]=vraie; return {sans,avec,cassee}; });
+  __film.images[P.turn[0]]={src:'data:image/jpeg;base64,AAAA',credit:'x',lic:'y'}; __film.seek(0); __film.seek(t); await new Promise(r=>setTimeout(r,400)); const cassee=q(); delete __film.images[P.turn[0]]; if(vraie) __film.images[P.turn[0]]=vraie; return {sans,avec,cassee}; });
  check('carton : pas de bloc image sans donnée, bloc avec crédit quand elle existe, bloc retiré si l\'image ne charge pas',!r.sans&&r.avec&&!r.cassee,r);
  errs.splice(0,errs.length,...errs.filter(e=>!/absent\.jpg|ERR_FILE_NOT_FOUND/.test(e)));
  // fin

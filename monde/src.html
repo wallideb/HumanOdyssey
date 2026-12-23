@@ -928,7 +928,7 @@ function phCam(){ const P=window.ATLAS_PHOTO, c=P&&P.cam; if(!c||!c.ll) return n
 window.atlasPhoto=()=>{ try{ terre.render._k=null; render(); return {src:atlasCliche([...$("#terre").parentNode.querySelectorAll("canvas")]),cam:{ll:VIEW.ll,R:VIEW.Rz,cx:VIEW.cx,cy:VIEW.cy}}; }catch(e){ return null; } };
 function setG(t){ g=clamp(t,0,TOTAL-.01); off={dl:0,dp:0,dz:1}; det=null; bulleCache(true); $("#retour").hidden=true; dirty=true; }
 /* saut : tout l'affichage est recalculé à partir du seul instant g (année, caméra, carton, bandeau, sous-titre, étincelles) */
-function doSeek(t){ TOURP=null; CAR.k="~"; intro=null; if(mode!=="film"){ started=true; setMode("film"); } closeFiche(); setG(t); }
+function doSeek(t){ TOURP=null; CAR.k="~"; if(FIL&&!FIL.L.includes(stateAt(t).p.i)) FIL=null; intro=null; if(mode!=="film"){ started=true; setMode("film"); } closeFiche(); setG(t); }
 function seek(t){ doSeek(t); render(); dirty=false; }
 function play(){ if(mode==="title") return RESUME?voler():begin(); if(mode==="ask"||mode==="vol") return begin(0); if(mode==="end") doSeek(0); if(mode==="libre") repartir(); intro=null; if(!AC) audio(); playing=true; lastT=performance.now(); repos.on(); setPlayUI(); dirty=true; }
 function pause(){ if(intro){ intro=null; } playing=false; repos.off(); setPlayUI(); dirty=true; }
@@ -962,16 +962,16 @@ carEl.addEventListener("focusin",e=>{ if(e.target.matches(":focus-visible")) CAR
 let FIL=null;   // {n nom, L plans, retour plan où reprendre}
 /* aller à un plan en volant depuis la vue actuelle (sans repasser par la caméra du plan qui le précède) */
 function allerPlan(i){ const q=PLANS[i], from={ll:VIEW.ll,z:VIEW.z,cx:W/2,cy:H/2}; doSeek(q.t0+q.move+.001); if(RM) return play(); playing=false; intro={t0:performance.now(),dur:2200,from}; stage.dataset.play="1"; dirty=true; }
-function choix(p){ const o=[], y=p.y1, n=PLANS[p.i+1];
+function choix(p){ const o=[], y=p.y1;
  if(!RESUME){ if(FIL){ const r=PLANS[FIL.retour]; return {t:"Fil : "+FIL.n+", "+(FIL.L.indexOf(p.i)+1)+" sur "+FIL.L.length,o:[{t:"Reprendre le film",d:cap(r.where)+", "+fmtYear(r.y0,1),f:()=>{ FIL=null; allerPlan(r.i); }}]}; }
   for(const [nom,L] of FILM.fils||[]){ const k=L.indexOf(p.i), j=L[k+1]; if(k<0||j==null||j===p.i+1) continue; o.push({t:"Suivre "+nom,d:cap(PLANS[j].where)+", "+fmtYear(PLANS[j].y0,1),f:()=>{ FIL={n:nom,L,retour:p.i+1}; akToast("Fil : "+nom+". Le film saute d'un épisode à l'autre ; « Reprendre le film » vous ramène ici.",5000,"visite"); allerPlan(j); }}); }
   return {t:"Et ensuite ?",o}; }
  const va=(c,k,t,d)=>({t,d,f:()=>{ RELAIS.origine={c:FILM.carte,i:p.i+1}; location.hash="continent="+c+"&plan="+(k+1)+"&lecture"; }}), O=RELAIS.origine;
  if(O&&O.c!==FILM.carte&&RELAIS.couches[O.c]){ const S=RELAIS.couches[O.c].film.scenes[O.i]; if(S) o.push(va(O.c,O.i,"Revenir : "+MAPS[O.c],S.t)); }
- const L=[]; for(const V of VOIS){ if(O&&O.c===V.c) continue; const k=sceneDe(V,y), S=V.sc[k]; if(!S||y<S.y0-100||y>S.y1+100) continue; L.push({V,k,S,vu:((mem.get("vues."+V.c)||{}).v||[]).includes(k),d:d3.geoDistance(CONT[V.c].ll,CONT[FILM.carte].ll)}); }
+ const L=[]; for(const V of VOIS){ if(O&&O.c===V.c) continue; const k=sceneDe(V,y), S=V.sc[k]; if(!S||y<S.y0||y>S.y1) continue; L.push({V,k,S,vu:((mem.get("vues."+V.c)||{}).v||[]).includes(k),d:d3.geoDistance(CONT[V.c].ll,CONT[FILM.carte].ll)}); }
  L.sort((a,b)=>a.vu-b.vu||a.d-b.d); for(const q of L.slice(0,(TEL?2:3)-o.length)) o.push(va(q.V.c,q.k,MAPS[q.V.c],q.S.t));
  return {t:"Au même moment, ailleurs",o}; }
-function carrefour(st){ const p=st.p, k=!st.bare&&p.i<PLANS.length-1&&!st.moving&&!st.card&&!TOURP&&g>p.t0+p.len-7&&st.t>p.move+3?p.i+"|"+VOIS.length+"|"+(FIL?FIL.n:""):"";
+function carrefour(st){ const p=st.p, k=!st.bare&&p.i<PLANS.length-1&&!st.moving&&!st.card&&!TOURP&&g>p.t0+p.len-7*speed&&st.t>p.move+3?p.i+"|"+VOIS.length+"|"+(FIL?FIL.n:""):"";
  if(k===CAR.k) return; const neuf=k.split("|")[0]!==CAR.k.split("|")[0]; CAR.k=k; CAR.box=null; if(!k){ carEl.classList.remove("on"); CAR.tenu=false; return; } if(!neuf&&carEl.classList.contains("on")) return;
  const C=choix(p); if(!C.o.length) return carEl.classList.remove("on"); carEl.textContent=""; carEl.append(el("p",null,C.t));
  C.o.forEach(o=>{ const b=el("button","ak-btn"), q=el("span"); b.type="button"; q.append(el("b",null,o.t),el("small",null,o.d)); b.innerHTML=akIcon(RESUME?"globe":"visite",18); b.append(q); b.onclick=()=>{ carEl.classList.remove("on"); CAR.tenu=false; LOG.push({e:"choix",t:o.t}); o.f(); }; carEl.append(b); });

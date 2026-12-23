@@ -83,6 +83,7 @@ La construction est déterministe : `docs/site.md5` donne l'empreinte attendue d
 
 ## Tester (Playwright et Chromium doivent être installés)
 ```bash
+node tools/test_interactif.js [cas…]           # film interactif : relais entre continents, carrefours, fils, mots dorés, élan, accueil, transitions
 node tools/test_voix.js                        # voix des films (accueil, film, résumés) : son, horloge, saut, coupure
 node tools/test_site.js                        # site assemblé : liens, navigation, erreurs console
 bash refonte/tests/tout.sh rapide              # fonctions des six cartes : 12 lignes [OK] attendues
@@ -90,7 +91,7 @@ node refonte/tests/continuer.js refonte/vivant/<carte>.html --limite=900   # lec
 RAPIDE=1 node refonte/tests/pauses.js          # pauses sur tous les événements majeurs (oracle : x_major.js)
 node tools/test_images.js                      # cartons illustrés, bureau + téléphone (VP=1280x720 pour un portable)
 node tools/test_signal.js                      # drapeau de signalement (carton et fiche), images bloquées
-(cd accueil && node tests/parcours.js)         # accueil : 77 lignes
+(cd accueil && node tests/parcours.js [A,B…])  # accueil : 79 lignes ; parties lançables côte à côte
 (cd antiquite && node tools/test_film.js)      # film : 70 contrôles
 node monde/outils/captures.js <carte> tous     # vue monde : parcours complet bureau + téléphone (11 à 27 min selon le continent), « TOUT PASSE »
 python3 tools/planche.py monde/build/captures/<carte> tel 4 390   # planches de la vue monde (bureau : « bureau 2 900 »)
@@ -139,9 +140,14 @@ Crochet de test dans les cartes : `window.__atlas` (setMode, setYear, start, sto
   coché par défaut sur téléphone tant que le visiteur n'a rien choisi.
   « Une période, plusieurs continents » (bouton globe de la barre d'outils) : étapes `TOURP` de `monde/src.html`, résumés avant 1000
   (`#continent=<k>&tour=…`), exploration libre après.
+- **Film interactif** (23 décembre 2026, `tools/test_interactif.js`) : `RELAIS` de `monde/src.html` rejoue `demarrer()` sur la même page
+  (autre continent, voix) : tout écouteur posé sur `window`/`document` prend `SUR` (retiré au relais), toute réception de données de
+  l'exploration passe par `RECU` (rejouée), ce qui doit survivre va dans `RELAIS`. Carrefours de fin de scène (`choix`, `carrefour`) :
+  résumés → autres continents au même moment ; film antique → fils (`FILS` de `antiquite/film_data.py`) ; exploration → événement majeur
+  d'ailleurs dans le carton ; fin de visite → deux autres visites. Mots dorés du sous-titre : `liens`/`regard`. Élan : `atlasElan` du kit.
 - **Voix des films** (publiée sur dev seulement : clé « voix » de `publication.json`) : lecteur commun `atlasVoix` du kit ; quand le son joue,
   il mène l'horloge (`atlasVoix.pas`), sinon le film avance seul. Moteur des films : `FILM.voix` (injecté par les constructions,
-  `couche()` de `voix/voix.py`) remplace textes, durées et instants des plans ; bouton `#vx` (touche V) = même plan, page rechargée.
+  `couche()` de `voix/voix.py`) remplace textes, durées et instants des plans ; bouton `#vx` (touche V) = même plan, par `RELAIS`.
   Les tests des pages coupent la voix (`voix:false` dans `atlas-progress`). Exploration libre et visites : pas encore de voix.
 - **Guide de première visite** (accueil, globe, film antique) : `ATLAS_GUIDES` et `atlasGuide` du kit (`refonte/ui/atlas-menu.js`,
   styles `.ak-guide` dans `atlas-kit.css`) ; sous-titres par étape (`{id, cible, texte}`, champ `voix` prévu pour un mp3 : la

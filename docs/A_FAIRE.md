@@ -20,7 +20,7 @@
 ## 1 bis. Vue monde (`docs/PLAN-VUE-MONDE.md`, état au 6 décembre 2026)
 - Moteur unique des films fait (`monde/src.html`, couches de données) ; les six résumés « avant l'an 1000 » sont dans une seule page
   (`monde/index.html#continent=<carte>`) : à voir par l'utilisateur ; `main` n'est pas touché (`publication.json`).
-  Changer de continent recharge encore la page (une couche par continent, chargée à la demande).
+  Changer de continent ne recharge plus la page (`RELAIS`, 23 décembre 2026).
 - **Exploration libre = parité avec les cartes, sur le globe (demande de l'utilisateur, 7 décembre 2026)** : faits le 7 décembre —
   événements des cartes en Essentiel / Complet (bouton de la frise et réglages), pause et carton illustré sur chaque événement de la
   zone dégagée, États concernés en doré, thèmes, calque des langues, légende, fiches des cartes au clic (Essentiel : l'essentiel ;

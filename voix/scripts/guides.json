@@ -30,9 +30,9 @@
  {
   "id": "guide-accueil-5",
   "titre": "accueil-5",
-  "texte": "La planète se manipule à tout moment : faites-la glisser, zoomez à la molette ou en pinçant. Bonne exploration !",
-  "voix": "La planète se manipule à tout moment : faites-la glisser, zoomez à la molette ou en pinçant. Bonne exploration !",
-  "s": 8.7
+  "texte": "La planète se manipule à tout moment : faites-la glisser, zoomez à la molette ou en pinçant, le film continue. Un point sur le globe s'ouvre en image. Bonne exploration !",
+  "voix": "La planète se manipule à tout moment : faites-la glisser, zoomez à la molette ou en pinçant, le film continue. Un point sur le globe s'ouvre en image. Bonne exploration !",
+  "s": 13.2
  },
  {
   "id": "guide-monde-1",
@@ -54,6 +54,13 @@
   "texte": "Sur le globe, cliquez un État pour ouvrir sa fiche. Faites glisser pour tourner, zoomez à la molette ou en pinçant : le film continue.",
   "voix": "Sur le globe, cliquez un État pour ouvrir sa fiche. Faites glisser pour tourner, zoomez à la molette ou en pinçant : le film continue.",
   "s": 10.3
+ },
+ {
+  "id": "guide-monde-choix",
+  "titre": "monde-choix",
+  "texte": "Dans les sous-titres, les mots dorés mènent au lieu cité. En fin de scène, à vous de choisir : laisser le récit continuer, ou voir ce qui se passe au même moment sur un autre continent.",
+  "voix": "Dans les sous-titres, les mots dorés mènent au lieu cité. En fin de scène, à vous de choisir : laisser le récit continuer, ou voir ce qui se passe au même moment sur un autre continent.",
+  "s": 13.9
  },
  {
   "id": "guide-monde-4",
@@ -89,6 +96,13 @@
   "texte": "Pendant la lecture, la barre du bas met en pause, change de plan, de vitesse, et affiche ou masque les sous-titres.",
   "voix": "Pendant la lecture, la barre du bas met en pause, change de plan, de vitesse, et affiche ou masque les sous-titres.",
   "s": 8.6
+ },
+ {
+  "id": "guide-antiquite-choix",
+  "titre": "antiquite-choix",
+  "texte": "Dans les sous-titres, les mots dorés mènent au lieu cité. En fin de scène, vous pouvez suivre un fil, la Chine par exemple, puis reprendre le film là où vous l'aviez laissé.",
+  "voix": "Dans les sous-titres, les mots dorés mènent au lieu cité. En fin de scène, vous pouvez suivre un fil, la Chine par exemple, puis reprendre le film là où vous l'aviez laissé.",
+  "s": 13.1
  },
  {
   "id": "guide-antiquite-4",

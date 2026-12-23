@@ -237,17 +237,19 @@ const ATLAS_GUIDES={
    :t==="Depuis le début"?"« Depuis le début » relance le film au début ; « Choisir une exploration », juste en dessous, mène au choix des explorations : le film du monde antique et les six continents sur le globe."
    :"« Passer le film » mène directement au choix des explorations : le film du monde antique et les six continents sur le globe."},
   {id:"accueil-4",cible:".ak-brand",texte:"Le menu, en haut à gauche, mène partout : les films, les continents, les crédits et les mentions légales."},
-  {id:"accueil-5",texte:"La planète se manipule à tout moment : faites-la glisser, zoomez à la molette ou en pinçant. Bonne exploration !"}],
+  {id:"accueil-5",texte:"La planète se manipule à tout moment : faites-la glisser, zoomez à la molette ou en pinçant, le film continue. Un point sur le globe s'ouvre en image. Bonne exploration !"}],
  monde:[
   {id:"monde-1",cible:".f-ask",texte:"Chaque continent se découvre en deux temps : un résumé commenté avant l'an 1000, puis l'exploration libre, de l'an 1000 à nos jours."},
   {id:"monde-2",cible:".f-tools",texte:"La barre d'outils : recherche, réglages, une période sur plusieurs continents, plein écran, aide, crédits et signalement d'une erreur."},
   {id:"monde-3",texte:"Sur le globe, cliquez un État pour ouvrir sa fiche. Faites glisser pour tourner, zoomez à la molette ou en pinçant : le film continue."},
+  {id:"monde-choix",texte:"Dans les sous-titres, les mots dorés mènent au lieu cité. En fin de scène, à vous de choisir : laisser le récit continuer, ou voir ce qui se passe au même moment sur un autre continent."},
   {id:"monde-4",texte:"En bas, la frise déplace dans le temps. En exploration libre, chaque événement s'ouvre en carton ; « Enchaîner » les fait défiler sans s'arrêter."},
   {id:"monde-5",texte:"Les visites guidées suivent un thème, étape par étape. Ce guide se rejoue depuis le menu, en haut à gauche."}],
  antiquite:[
   {id:"antiquite-1",texte:"Ce film parcourt le monde antique, de l'écriture à 476 : une vue d'ensemble, moins détaillée que les continents."},
   {id:"antiquite-2",cible:".f-tools",texte:"La barre d'outils : chapitres, réglages, plein écran, aide, crédits et signalement d'une erreur."},
   {id:"antiquite-3",texte:"Pendant la lecture, la barre du bas met en pause, change de plan, de vitesse, et affiche ou masque les sous-titres."},
+  {id:"antiquite-choix",texte:"Dans les sous-titres, les mots dorés mènent au lieu cité. En fin de scène, vous pouvez suivre un fil, la Chine par exemple, puis reprendre le film là où vous l'aviez laissé."},
   {id:"antiquite-4",texte:"Faites glisser ou zoomez sur le globe sans arrêter le film ; « Revenir au film » recadre la vue. Ce guide se rejoue depuis le menu."}]};
 /* Voix des films (textes et sons : voix/) : un seul lecteur, pour l'accueil et le moteur des films. La page demande à chaque image le pas à
    faire (atlasVoix.pas) : quand le son joue, c'est lui qui mène l'horloge, sinon le film avance seul (son absent, coupé ou refusé).

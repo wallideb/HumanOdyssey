@@ -54,7 +54,7 @@ html,body{margin:0;height:100%;background:#05070d;overflow:hidden;overscroll-beh
 .f-carre:not(.on){opacity:0;visibility:hidden;transform:translateY(8px);position:absolute;bottom:100%;pointer-events:none;transition-delay:0s,0s,.45s}
 .f-carre p{flex:1 0 100%;margin:0;font:500 14px/1.3 var(--ak-f-body);color:var(--ak-ink);text-shadow:0 1px 6px #05070d,0 0 3px #05070d}
 .f-carre .ak-btn{flex:0 1 auto;min-width:0;max-width:290px;min-height:44px;padding:5px 14px;border-radius:12px;background:var(--ak-glass-2);text-align:left}
-.f-carre .ak-btn span{min-width:0;display:grid}.f-carre b,.f-carre small{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.f-carre b{font-weight:600}.f-suite:not(.on){position:absolute}.f-vis-nav .ak-btn--icon{flex:none}.f-carre small{font-size:12.5px;color:var(--ak-muted)}
+.f-carre .ak-btn span{min-width:0;display:grid}.f-carre b,.f-carre small{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.f-carre b{font-weight:600}.f-suite:not(.on){position:absolute}.f-vis-nav .ak-btn--icon{flex:none}.f-vis-nav .ak-btn:not(.ak-btn--icon){padding:0 9px}.f-carre small{font-size:12.5px;color:var(--ak-muted)}
 .f-carre .ak-btn .ak-ic{flex:none;color:var(--ak-gold)}
 .f-subs button{all:unset;color:#ffd98a;text-decoration:underline dotted rgba(255,211,107,.75) 1.5px;text-underline-offset:4px;cursor:pointer;pointer-events:auto}
 .f-subs button:hover{color:#fff1c2;text-decoration-style:solid}.f-subs button:focus-visible{outline:2px solid var(--ak-gold);outline-offset:2px;border-radius:3px}
@@ -88,7 +88,7 @@ html,body{margin:0;height:100%;background:#05070d;overflow:hidden;overscroll-beh
 .film[data-mode="libre"]:has(#fiche.is-open):not(.f-fo) .f-low{left:calc((100% - 424px)/2);width:min(760px,calc(100% - 472px))}
 .film[data-mode="libre"].f-fo:has(#fiche.is-open) .f-low{bottom:calc(var(--sous,0px) + 10px);transform:translate(-50%,0)}
 .f-auto{gap:6px}.f-auto[aria-pressed="true"]{background:#ffd36b;color:#1d1705}.film:not([data-mode="libre"]) #autoBtn{display:none}.film.tel #autoBtn,.film.tel:has(#fiche.is-open) #card{display:none}.film.tel .f-vis-nav .f-auto span{display:none}.film:has(#fiche.is-open .f-vis-nav) #autoBtn{display:none}
-.f-vis-nav{display:flex;gap:8px;padding:10px 20px 16px;border-top:1px solid var(--ak-line)}.f-vis-nav .ak-btn--pri{flex:1;justify-content:center}
+.f-vis-nav{display:flex;gap:6px;padding:10px 18px 16px;border-top:1px solid var(--ak-line)}.f-vis-nav .ak-btn--pri{flex:1;justify-content:center}
 @media (max-width:720px){.film[data-mode="libre"] #fiche{max-height:54%}.film[data-mode="libre"].f-fo .f-clock{opacity:0;visibility:hidden}}   /* exploration sur téléphone : le globe garde le haut de l'écran, la date est dans le panneau */
 /* écrans de titre et de fin */
 .f-screen{position:absolute;inset:0;z-index:7;display:flex;flex-direction:column;overflow-y:auto;overscroll-behavior:contain;opacity:0;visibility:hidden;transition:opacity .5s ease,visibility 0s .5s}

@@ -549,7 +549,8 @@ function tracer(){
  /* trajets passés : points d'origine (d3 suit déjà les grands cercles), un seul tracé par couleur */
  if(!shown.anc){ shown.anc={}; for(const o of shown) if(o.old) (shown.anc[o.r.k]=shown.anc[o.r.k]||[]).push(o.r.p); }
  for(const k in shown.anc){ const d=path({type:"MultiLineString",coordinates:shown.anc[k]}); if(d) h+='<path class="rt '+k+' old" d="'+d+'"/>'; }
- if(hoverR&&mode==="explorer"){ const d=path({type:"LineString",coordinates:hoverR.r.p}), p=proj(hoverR.ll), s=STEPS[hoverR.j]; if(d) h+='<path class="rth" d="'+d+'"/><path class="rt '+hoverR.r.k+'" d="'+d+'"/>';
+ if(hoverR&&mode==="explorer"){ const d=path({type:"LineString",coordinates:hoverR.r.p}), p=proj(hoverR.ll), s=STEPS[hoverR.j], dl=Math.max(s.t.length*5.2,(s.d.length+24)*4.1)+8, xp=document.querySelector(".ac-ex-in").getBoundingClientRect().left; p[0]=clamp(p[0],dl,Math.max(dl,(xp>innerWidth*.3?xp-64:innerWidth)-dl));   // étiquette entière : ni hors écran, ni sous le panneau
+  if(d) h+='<path class="rth" d="'+d+'"/><path class="rt '+hoverR.r.k+'" d="'+d+'"/>';
   hh+='<text class="hov" x="'+p[0].toFixed(1)+'" y="'+(p[1]-32).toFixed(1)+'">'+esc(s.t)+'</text><text class="hov2" x="'+p[0].toFixed(1)+'" y="'+(p[1]-13).toFixed(1)+'">'+esc(s.d.toUpperCase())+' · CLIQUER POUR REVOIR</text>'; }
  for(const o of shown){ if(o.old) continue; const n=Math.max(2,Math.round(o.smp.length*o.t)), seg=n>=o.smp.length?o.smp:o.smp.slice(0,n);
   const d=path({type:"LineString",coordinates:seg}); if(!d) continue;

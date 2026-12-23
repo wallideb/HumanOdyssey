@@ -320,10 +320,10 @@ function akSeg(el,surChangement){
  return{set:v=>set(v,false)};
 }
 /* Interface qui s'efface : après `delai` ms sans geste, pose .ak-idle sur `el` (les .ak-autohide se replient).
-   Renvoie {on(),off()} : n'activer que pendant une lecture. */
+   Renvoie {on(),off()} : n'activer que pendant une lecture. Menu ouvert, ou pointeur sur un élément [data-ak-garde] : rien ne s'efface. */
 function akIdle(el,delai){
  let t=0,actif=false;const ms=delai||3000;
- function reveil(){el.classList.remove("ak-idle");clearTimeout(t);if(actif)t=setTimeout(()=>{if(!el.querySelector(":focus-visible,.ak-menu.is-open"))el.classList.add("ak-idle")},ms)}
+ function reveil(){el.classList.remove("ak-idle");clearTimeout(t);if(actif)t=setTimeout(()=>{if(!el.querySelector(":focus-visible,.ak-menu.is-open,[data-ak-garde]:hover"))el.classList.add("ak-idle")},ms)}
  /* commandes masquées : le toucher qui les fait revenir ne doit pas aussi actionner le bouton qui apparaît sous le doigt */
  let reveilT=-1e9;el.addEventListener("pointerdown",e=>{reveilT=e.pointerType==="touch"&&el.classList.contains("ak-idle")?performance.now():-1e9},true);
  el.addEventListener("click",e=>{if(performance.now()-reveilT<900&&e.target.closest(".ak-autohide")){e.preventDefault();e.stopPropagation()}reveilT=-1e9},true);

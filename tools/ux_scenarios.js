@@ -154,7 +154,7 @@ exports.globe=async({p,etape,clic,existe,sl,tel,B})=>{
  await etape('libre-carton-suivant',[()=>sl(20000)]);
  await etape('libre-pause','#play');
  await etape('libre-fiche',[async()=>{const v=p.viewportSize(),lit=()=>p.evaluate(()=>document.querySelector('#play').getAttribute('aria-label'));   // quelques points du globe, jusqu'à tomber sur un État
-  for(const [x,y] of [[.5,.45],[.53,.53],[.44,.53],[.6,.45],[.47,.6]]){if(tel)await p.touchscreen.tap(v.width*x,v.height*y);else await p.mouse.click(v.width*x,v.height*y);await sl(800);if(await existe('#fiche.is-open'))return true;if(await lit()==='Pause')await clic('#play')}
+  for(const [x,y] of [[.5,.32],[.62,.28],[.5,.45],[.53,.53],[.44,.53],[.6,.45],[.47,.6]]){if(tel)await p.touchscreen.tap(v.width*x,v.height*y);else await p.mouse.click(v.width*x,v.height*y);await sl(800);if(await existe('#fiche.is-open'))return true;if(await lit()==='Pause')await clic('#play')}
   return 'pas de fiche au clic sur le globe'}]);
  await p.keyboard.press('Escape');await sl(400);
  await etape('recherche','#chercheBtn');await p.keyboard.press('Escape');await sl(400);

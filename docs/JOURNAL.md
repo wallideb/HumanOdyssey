@@ -1032,3 +1032,18 @@ Audit par clics réels (`AUDIT_BASE=https://wallideb.github.io/HumanOdyssey/dev/
   - Film antique, plan « avec Alexandre » : la source (Cliopatria) réduisait l'empire à la Macédoine de 331 à 324 av. J.-C. (carte vide pendant
     la conquête). `antiquite/tools/alexandre.mjs` réunit les tracés du même fichier (conquêtes, dernier tracé perse, partage de 323) ; à
     relancer si `prep.py` l'est. Trajet suivi : l'horloge ne s'attarde plus sur 334, la caméra part avec le récit.
+- 23 décembre 2026 : voix Estelle et correction d'Alexandre publiées sur dev (b0b4dad), puis demande de l'utilisateur : tout relire, optimiser, et
+  passer du film au **film interactif** (contenus et visites inchangés). Détail du fonctionnement : CLAUDE.md, « Film interactif ».
+  - Continents enchaînés sur la même page (`RELAIS`) : le globe vole d'un continent à l'autre, musique et voix continuent, bouton Précédent respecté.
+  - Carrefours de fin de scène : autres continents à la même date (61 scènes sur 66 en ont au moins deux), retour au continent quitté ; film
+    antique : six fils (Mésopotamie et Perse, Égypte et Afrique, Inde, Chine, monde grec et romain, Amériques) ; le récit n'est jamais
+    arrêté, il attend si le pointeur est sur un choix. Exploration : événement majeur d'un autre continent à moins de dix ans. Visites : suite.
+  - Mots dorés du sous-titre : la caméra va au lieu cité. Élan du globe et zoom vers le pointeur.
+  - Accueil : glisser n'arrête plus le film, la planète se manipule dès l'écran-titre, un point ouvre son image, un trajet survolé dit son étape.
+  - Bogues corrigés (relecture par un agent, reproduits puis testés) : photo figée 4 s vers l'accueil et les pages annexes ; menu ouvert effacé
+    pendant la lecture ; toucher de réveil qui actionnait un bouton ; reprise et « Déjà visitée » des continents jamais affichées ; Retour du
+    navigateur qui quittait le site ; visites en cercle superposées sur petit téléphone (liste) ; continent perdu dans l'adresse d'un résumé ;
+    recherche d'un État toujours au zoom maximal ; musique d'iPhone sur la voix (non vérifié sur un vrai appareil).
+  - Chargement (processeur ralenti 4 fois) : plus long blocage à l'entrée de l'exploration ≈ 1,4 s → 0,5 s, film antique ≈ 0,97 → 0,78 s ;
+    texture de 4,8 Mo chargée seulement au zoom ; nuages du film antique, jamais affichés, plus fabriqués.
+  - Tests : `tools/test_interactif.js` (nouveau), `accueil/tests/parcours.js` lançable par parties.

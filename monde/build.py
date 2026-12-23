@@ -77,7 +77,7 @@ for e, i in zip(EV, _ids):
     if o: e.append(o)
 X['vis'] = couche('visites', 'explorerVisites(' + json.dumps([{k: v[k] for k in ('id', 'carte', 'title', 'intro')} | {'steps': [[e['y'], e['lon'], e['lat'], e['place'], e['t'], e['x'], e.get('src') or []] for e in v['steps']]} for v in json.load(open(ICI + '/donnees/monde/visites.json', encoding='utf-8'))], ensure_ascii=False, separators=(',', ':')) + ');')   # visites guidées (fusion.mjs)
 X['ev'] = couche('evenements', 'explorerEv(' + json.dumps(EV, ensure_ascii=False, separators=(',', ':')) + ');')
-# le continent est lu dans l'adresse (#continent=asie) ; changer de continent recharge la page
+# le continent est lu dans l'adresse (#continent=asie) ; changer de continent rejoue le moteur sur la même page (RELAIS de src.html)
 charger = ('(function(){ const U=%s, c=(/(?:^|[#&])continent=(\\w+)/.exec(location.hash)||[])[1], s=document.createElement("script"); window.ATLAS_EXPLO=%s; window.ATLAS_RESUMES=U; window.ATLAS_FICHES=%s; window.ATLAS_VISITES=%s;'
            ' s.src=Object.hasOwn(U,c||"")?U[c]:U.europe; s.onerror=()=>console.error("couche introuvable",s.src); document.head.append(s); })();') % (json.dumps(URL), json.dumps(X), json.dumps(F), json.dumps([[v['id'], v['carte'], v['title'], len(v['steps'])] for v in json.load(open(ICI + '/donnees/monde/visites.json', encoding='utf-8'))], ensure_ascii=False))
 # partage du globe entre les six continents : la fonction de monde/outils/coeurs.mjs, telle quelle (une seule règle)

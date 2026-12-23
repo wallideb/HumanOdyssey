@@ -7,6 +7,7 @@ const ok=(nom,cond,detail)=>{ res.push((cond?'  ok    ':'  ÉCHEC ')+nom+(detail
 /* nombre d'étapes du film d'accueil (24 depuis le 3 décembre 2026) et indices des étapes visées par les contrôles */
 const NB=24, I_ASIE=11;
 const suite=n=>Array.from({length:n},(_,i)=>i).join(',');
+const PARTIES=(process.argv[2]||'').split(',').filter(Boolean), veut=k=>!PARTIES.length||PARTIES.includes(k);   // node tests/parcours.js A,D : seulement ces parties (à lancer côte à côte)
 const BRUIT=/Failed to load resource/;   // ligne réseau du navigateur pour un fichier absent (test de la musique manquante)
 
 (async()=>{
@@ -15,7 +16,7 @@ const BRUIT=/Failed to load resource/;   // ligne réseau du navigateur pour un 
  const fermer=async(s,nom,filtre)=>{ const e=s.errs.filter(x=>!(filtre&&filtre.test(x))); if(e.length) toutesErreurs.push(nom+' : '+e.join(' | ')); await s.ctx.close(); };
 
  /* A. « Continuer » à chaque étape, aux trois tailles */
- for(const vue of ['telephone','portable','bureau']){
+ if(veut('A')) for(const vue of ['telephone','portable','bureau']){
   const s=await ouvrir(b,vue), {pg}=s; const N=await pg.evaluate(()=>window.__accueil.STEPS.length);
   await pg.click('#bUn'); const titres=[];
   for(let i=0;i<N;i++){
@@ -37,7 +38,7 @@ const BRUIT=/Failed to load resource/;   // ligne réseau du navigateur pour un 
  }
 
  /* B. lecture automatique accélérée, pause / reprise, blocage du fil principal (onglet masqué ou machine lente) */
- { const s=await ouvrir(b,'portable'), {pg}=s; await pg.click('#bUn'); await pg.waitForTimeout(1500);
+ if(veut('B')) { const s=await ouvrir(b,'portable'), {pg}=s; await pg.click('#bUn'); await pg.waitForTimeout(1500);
   const t1=(await s.etat()).tLect; await pg.keyboard.press('Space'); await pg.waitForTimeout(700); const e2=await s.etat();
   await pg.keyboard.press('Space'); await pg.waitForTimeout(500); const e3=await s.etat();
   ok('B : Espace met en pause puis relance',!e2.playing&&e3.playing);
@@ -59,7 +60,7 @@ const BRUIT=/Failed to load resource/;   // ligne réseau du navigateur pour un 
   await fermer(s,'B-C'); }
 
  /* D. défauts d'avant refonte : extrémités, relance différée */
- { const s=await ouvrir(b,'portable'), {pg}=s; await pg.click('#bUn'); await pg.waitForTimeout(300);
+ if(veut('D')) { const s=await ouvrir(b,'portable'), {pg}=s; await pg.click('#bUn'); await pg.waitForTimeout(300);
   await pg.keyboard.press('ArrowLeft'); await pg.keyboard.press('ArrowLeft'); await pg.click('#bFin'); await pg.waitForTimeout(200); await pg.click('#bFilm'); await pg.waitForTimeout(450);
   await pg.keyboard.press('ArrowRight'); await pg.waitForTimeout(2600);
   const j=await pg.evaluate(()=>window.__accueil.journal.join(',')), e=await s.etat();
@@ -81,18 +82,18 @@ const BRUIT=/Failed to load resource/;   // ligne réseau du navigateur pour un 
   await pg.evaluate(()=>document.activeElement.blur()); const v0=(await s.etat()).son.veut; await pg.keyboard.press('m'); const v1=(await s.etat()).son.veut; await pg.keyboard.press('M');
   ok('E : M coupe puis rétablit la musique',v0===true&&v1===false&&(await s.etat()).son.veut===true);
   await pg.keyboard.press('f'); await pg.waitForTimeout(300); ok('E : F (plein écran) sans erreur',s.errs.length===0,s.errs.join(' | ')); await pg.keyboard.press('f');
-  /* vue libre : glisser met en attente, « Recentrer » ou Espace reprend */
+  /* vue libre : glisser laisse le film continuer ; « Recentrer », ou Espace deux fois, ramène la vue */
   await pg.keyboard.press('Space'); await pg.waitForTimeout(200); const e0=await s.etat();
   await pg.mouse.move(400,360); await pg.mouse.down(); await pg.mouse.move(300,330,{steps:5}); await pg.mouse.up(); await pg.mouse.wheel(0,-300); await pg.waitForTimeout(250); const e1=await s.etat();
-  ok('E : glisser et molette : vue libre, lecture suspendue',e0.playing&&e1.libre&&Math.abs(e1.lon-e0.lon)>3&&e1.z>e0.z,'lon '+e0.lon.toFixed(1)+' → '+e1.lon.toFixed(1)+', zoom '+e1.z.toFixed(2));
-  const tl=e1.tLect; await pg.waitForTimeout(600); ok('E : la minuterie n\'avance pas en vue libre',Math.abs((await s.etat()).tLect-tl)<1);
+  ok('E : glisser et molette : vue libre, le film continue',e0.playing&&e1.playing&&e1.libre&&Math.abs(e1.lon-e0.lon)>3&&e1.z>e0.z,'lon '+e0.lon.toFixed(1)+' → '+e1.lon.toFixed(1)+', zoom '+e1.z.toFixed(2));
+  const tl=e1.tLect; await pg.waitForTimeout(600); ok('E : la minuterie avance en vue libre',(await s.etat()).tLect>tl);
   ok('E : bouton « Recentrer la vue » visible',await pg.isVisible('#bRecentrer'));
-  await pg.keyboard.press('Space'); await pg.waitForTimeout(1300); const e6=await s.etat();
+  await pg.keyboard.press('Space'); await pg.waitForTimeout(150); ok('E : Espace met en pause en vue libre',!(await s.etat()).playing); await pg.keyboard.press('Space'); await pg.waitForTimeout(1300); const e6=await s.etat();
   ok('E : Espace reprend le film et recentre',!e6.libre&&e6.playing&&(await s.etat()).cur===4&&(await pg.evaluate(()=>window.__accueil.journal.slice(-1)[0]))===4);
   await fermer(s,'D-E'); }
 
  /* F. musique */
- { const s=await ouvrir(b,'portable'), {pg}=s; const e0=await s.etat();
+ if(veut('F')) { const s=await ouvrir(b,'portable'), {pg}=s; const e0=await s.etat();
   ok('F : aucune musique avant un geste',e0.son.present&&e0.son.pause&&await pg.isVisible('#bSon'));
   await pg.click('#bUn'); await pg.waitForTimeout(2600); const e1=await s.etat();
   ok('F : musique lancée par « Commencer », volume doux',!e1.son.pause&&e1.son.volume>0.05&&e1.son.volume<=0.31,'volume '+e1.son.volume.toFixed(2));
@@ -110,13 +111,13 @@ const BRUIT=/Failed to load resource/;   // ligne réseau du navigateur pour un 
   await fermer(s2,'F absent',BRUIT); }
 
  /* G. choix des explorations et liens vers les huit pages */
- { const s=await ouvrir(b,'bureau',{hash:'explorer',stock:{vu:{asie:1},'reprise.asie':'annee=1453'}}), {pg}=s; await pg.waitForTimeout(2500); const e=await s.etat();
+ if(veut('G')) { const s=await ouvrir(b,'bureau',{hash:'explorer',stock:{vu:{asie:1},'reprise.monde.asie':'plan=5'}}), {pg}=s; await pg.waitForTimeout(2500); const e=await s.etat();
   ok('G : #explorer ouvre directement le choix des explorations',e.mode==='explorer');
   const liens=await pg.evaluate(()=>{ const o={}; document.querySelectorAll('#explorer a.ac-carte').forEach(a=>{ o[a.dataset.k]=a.getAttribute('href'); }); return o; });
   // adresse attendue : celle du kit (les continents ouvrent le globe de la vue monde quand elle est publiée, atlasHref)
   const attendu=await pg.evaluate(()=>{ const o={}; ATLAS_PAGES.forEach(p=>{ o[p[0]]=atlasHref(p[0]).replace(/[#&]vu=.*$/,''); }); return o; }), globe=await pg.evaluate(()=>atlasPubliee('monde'));
   ok('G : sept cartes illustrées (film + six cartes) avec la bonne adresse',['antiquite','afrique','amnord','amsud','asie','europe','oceanie'].every(k=>liens[k]&&liens[k].indexOf(attendu[k])===0),Object.keys(liens).join(' '));
-  ok('G : carte déjà visitée et reprise (Asie)',/annee=1453/.test(liens.asie)&&await pg.evaluate(()=>{ const a=document.querySelector('a.ac-carte[data-k=asie]'); return !a.querySelector('.ac-carte__etat').hidden&&/Reprendre/.test(a.textContent); }));
+  ok('G : carte déjà visitée et reprise (Asie)',/continent=asie&plan=5&lecture/.test(liens.asie)&&await pg.evaluate(()=>{ const a=document.querySelector('a.ac-carte[data-k=asie]'); return !a.querySelector('.ac-carte__etat').hidden&&/Reprendre/.test(a.textContent); }));
   ok('G : vignettes de la planète peintes',await pg.evaluate(()=>document.querySelectorAll('canvas.is-pret').length)===7);
   if(!globe) await pg.click('#seg button[data-value=complet]'); await pg.waitForTimeout(150);
   ok(globe?'G : modes de lecture masqués (les continents ouvrent le globe)':'G : choix « Complet » transmis aux cartes (mode=complet)',globe?await pg.isHidden('.ac-modes'):/mode=complet/.test(await pg.getAttribute('a.ac-carte[data-k=europe]','href')));
@@ -135,7 +136,7 @@ const BRUIT=/Failed to load resource/;   // ligne réseau du navigateur pour un 
   await fermer(s,'G'); }
 
  /* H. liens profonds, reprise, film déjà vu */
- { const s=await ouvrir(b,'portable',{hash:'etape=5'}); const e=await s.etat();
+ if(veut('H')) { const s=await ouvrir(b,'portable',{hash:'etape=5'}); const e=await s.etat();
   ok('H : #etape=5 ouvre l\'étape 5 sans lecture automatique',e.mode==='film'&&e.cur===4&&!e.playing&&(await s.pg.textContent('#cNum')).indexOf('Étape 5 / '+NB)===0);
   await s.pg.waitForTimeout(1500); ok('H : musique non lancée par un lien profond',(await s.etat()).son.pause); await fermer(s,'H1');
   // servi en http : la page est quittée puis rouverte (voir servir() dans outils.js)
@@ -149,7 +150,7 @@ const BRUIT=/Failed to load resource/;   // ligne réseau du navigateur pour un 
   await fermer(s2,'H2'); }
 
  /* I. mise en page aux trois tailles : pas de défilement horizontal, rien hors écran, pas de chevauchement */
- for(const vue of ['telephone','portable','bureau']){
+ if(veut('I')) for(const vue of ['telephone','portable','bureau']){
   const s=await ouvrir(b,vue,{hash:'etape=1'}), {pg}=s; const pb=[]; let defile=0;
   for(let i=0;i<15;i++){ await pg.evaluate(k=>window.__accueil.aller(k),i); await pg.waitForTimeout(120);
    await pg.waitForFunction(()=>!document.querySelector('#carton').classList.contains('is-attente'),null,{timeout:4000}); await pg.waitForTimeout(350); // téléphone : carton révélé à l'arrivée de la caméra
@@ -176,14 +177,14 @@ const BRUIT=/Failed to load resource/;   // ligne réseau du navigateur pour un 
   await fermer(s,'I titre'); }
 
  /* J. mouvement réduit */
- { const s=await ouvrir(b,'portable',{rm:true}), {pg}=s; await pg.click('#bUn'); await pg.waitForTimeout(400); const e=await s.etat();
+ if(veut('J')) { const s=await ouvrir(b,'portable',{rm:true}), {pg}=s; await pg.click('#bUn'); await pg.waitForTimeout(400); const e=await s.etat();
   ok('J : mouvement réduit : pas d\'avance automatique, tracés posés d\'emblée',e.cur===0&&!e.playing);
   for(let i=0;i<NB-1;i++){ await pg.waitForTimeout(380); await pg.click('#bContinuer'); } await pg.waitForTimeout(200);
   ok('J : « Continuer » jusqu\'au bout',(await pg.evaluate(()=>window.__accueil.journal.join(',')))===suite(NB));
   await fermer(s,'J'); }
 
  /* K. images par seconde (ici : rendu 2D de repli de terre.js, Chromium sans tête et sans processeur graphique) */
- for(const vue of ['bureau','telephone']){
+ if(veut('K')) for(const vue of ['bureau','telephone']){
   const s=await ouvrir(b,vue,{hash:'etape=1'}), {pg}=s; await pg.waitForTimeout(3200);
   const repos=await pg.evaluate(()=>{ window.__accueil.mesure(); return new Promise(r=>setTimeout(()=>r(window.__accueil.mesure()),1500)); });
   await pg.evaluate(()=>{ window.__accueil.mesure(); window.__accueil.aller(9); }); await pg.waitForTimeout(2500); const m=await pg.evaluate(()=>window.__accueil.mesure()), e=await s.etat();
@@ -192,7 +193,7 @@ const BRUIT=/Failed to load resource/;   // ligne réseau du navigateur pour un 
   await fermer(s,'K '+vue); }
 
  /* M. vitesse, compteur d'humains, image agrandie (3 décembre 2026) */
- { const s=await ouvrir(b,'bureau',{hash:'etape=20'}), {pg}=s; const IMG=require('fs').readFileSync(require('path').resolve(__dirname,'../../refonte/globe/terre_4096.jpg'));
+ if(veut('M')) { const s=await ouvrir(b,'bureau',{hash:'etape=20'}), {pg}=s; const IMG=require('fs').readFileSync(require('path').resolve(__dirname,'../../refonte/globe/terre_4096.jpg'));
   await s.ctx.route(/(commons|upload)\.wikimedia\.org/,r=>r.fulfill({status:200,contentType:'image/jpeg',body:IMG})); await pg.reload(); await pg.waitForTimeout(2500);
   const v=[]; for(let i=0;i<4;i++){ await pg.click('#bVitesse'); v.push(await pg.textContent('#bVitesse')); }
   ok('M : vitesse ×1,5 puis ×2 puis ×0,75 puis ×1',v.join(' ')==='×1,5 ×2 ×0,75 ×1',v.join(' '));

@@ -44,6 +44,14 @@ function atlasPleinEcran(btn,cible){
  const basculer=()=>{ if(!ok) return; try{ if(el()) (d.exitFullscreen||d.webkitExitFullscreen).call(d); else { const p=(cible.requestFullscreen||cible.webkitRequestFullscreen).call(cible); if(p&&p.catch) p.catch(()=>{}); } }catch(e){} };
  btn.hidden=!ok; maj(); btn.onclick=basculer; d.addEventListener("fullscreenchange",maj); d.addEventListener("webkitfullscreenchange",maj);
  return basculer; }
+/* élan du globe (accueil et moteur des films) : lâché en plein geste, il continue et ralentit. suit(lon,lat,heure) pendant le geste, lache(heure,zoom)
+   à la fin, pas(secondes,zoom) → [degrés, degrés] à ajouter à chaque image, ou null. */
+function atlasElan(){ let v=null,e=null; const b=(x,m)=>Math.max(-m,Math.min(m,x)); return{
+ stop(){v=e=null}, suit(l,p,t){ if(!v){ v={l:0,p:0,x:l,y:p,t}; return; } const d=t-v.t; if(!(d>0)) return; const u=Math.min(1,d/60),k=1e3/d; v.l+=((l-v.x)*k-v.l)*u; v.p+=((p-v.y)*k-v.p)*u; v.x=l; v.y=p; v.t=t; },
+ lache(t,z){ if(v&&t-v.t<90&&Math.hypot(v.l,v.p)*z>12) e={l:b(v.l,260),p:b(v.p,160)}; v=null; },
+ pas(dt,z){ if(!e) return null; const o=[e.l*dt,e.p*dt],k=Math.exp(-dt*3.6); e.l*=k; e.p*=k; if((Math.abs(e.l)+Math.abs(e.p))*z<.4) e=null; return o; }}; }
+/* reprise d'un continent : la page du globe la note sous « reprise.monde.<continent> », les anciennes cartes sous « reprise.<continent> » */
+function atlasReprise(k){ const r=atlasProgress.get((ATLAS_GLOBE.indexOf(k)>=0&&atlasPubliee("monde")?"reprise.monde.":"reprise.")+k); return typeof r==="string"?r:""; }
 const ATLAS_VITESSES=[1,1.5,2,.75];   // vitesses de lecture des films (bouton qui les fait défiler)
 /* Une seule règle « téléphone » pour toutes les pages (debout : largeur < 900 px ; couché : hauteur ≤ 560 px sur écran tactile) */
 const ATLAS_TEL="(max-width:899px), (max-height:560px) and (pointer:coarse)";
@@ -103,17 +111,18 @@ const ATLAS_GLOBE=["afrique","amnord","amsud","asie","europe","oceanie"];
 function atlasHref(cle,hash){
  let h=hash==null?"":typeof hash==="object"?Object.keys(hash).map(k=>hash[k]===true?k:k+"="+encodeURIComponent(hash[k])).join("&"):String(hash).replace(/^#/,"");
  if(/^carte:/.test(cle))cle=cle.slice(6);
- else if(ATLAS_GLOBE.indexOf(cle)>=0&&atlasPubliee("monde")){const a=(/(?:^|&)annee=(\d+)/.exec(h)||[])[1];h="continent="+cle+(a&&+a>=1000?"&libre&annee="+a:"");cle="monde"}
+ else if(ATLAS_GLOBE.indexOf(cle)>=0&&atlasPubliee("monde")){const a=(/(?:^|&)annee=(\d+)/.exec(h)||[])[1],n=(/(?:^|&)plan=(\d+)/.exec(h)||[])[1];h="continent="+cle+(a&&+a>=1000?"&libre&annee="+a:n?"&plan="+n+"&lecture":"");cle="monde"}
  if(!window.ATLAS_SAME_TAB){const v=Object.keys(atlasProgress.get("vu")).filter(k=>ATLAS_LINKS[k]);if(v.length)h+=(h?"&":"")+"vu="+v.join(".")}
  return(ATLAS_LINKS[cle]||"")+(h?"#"+h:"");
 }
 /* préchargement (5 décembre 2026) : chaque page est un fichier entier ; la télécharger d'avance (cache HTTP, 10 min sur GitHub Pages)
    évite l'écran noir au changement de page. Une fois par page, seulement les pages publiées, jamais en mode économie de données. */
+const atlasMemePage=u=>{const f=x=>new URL(x,location.href).href.split("#")[0].replace(/index\.html$/,"");return f(u)===f(location.href)};   // « / » et « /index.html » sont la même page
 const atlasPrecharges=new Set();
 function atlasPrefetch(cle){
  try{ if(!window.ATLAS_SAME_TAB||!ATLAS_LINKS[String(cle).replace(/^carte:/,"")]||!atlasPubliee(cle)||atlasPrecharges.has(cle))return;
   const c=navigator.connection; if(c&&(c.saveData||/(^|-)2g$/.test(c.effectiveType||"")))return;
-  const u=new URL(atlasHref(cle),location.href); if(u.protocol==="file:"||u.href.split("#")[0]===location.href.split("#")[0])return;
+  const u=new URL(atlasHref(cle),location.href); if(u.protocol==="file:"||atlasMemePage(u))return;
   atlasPrecharges.add(cle); fetch(u.href.split("#")[0],{credentials:"same-origin",priority:"low"}).catch(()=>{});
  }catch(e){} }
 /* Passage d'une page à globe à l'autre sans fondu au noir : la page qui part fournit window.atlasPhoto() → {src: image JPEG
@@ -123,14 +132,14 @@ function atlasCliche(L){ const W=innerWidth,H=innerHeight,k=Math.min(1,1280/W),c
  const x=c.getContext("2d"); x.fillStyle="#05070d"; x.fillRect(0,0,c.width,c.height);   // canvas plein écran à leur place (globe WebGL ou son repli 2D, calques ; pas les vignettes)
  for(const e of new Set(L)){ if(!e||!e.width) continue; const r=e.getBoundingClientRect(); if(r.width>=W*.5&&getComputedStyle(e).visibility!=="hidden") x.drawImage(e,r.left*k,r.top*k,r.width*k,r.height*k); }
  return c.toDataURL("image/jpeg",.82); }
-function atlasPhotoPartir(u){ try{ const f=window.ATLAS_SAME_TAB&&window.atlasPhoto&&window.atlasPhoto(); if(!f||!f.src) return false;
+function atlasPhotoPartir(u){ try{ if(/\/cartes\/|credits|mentions/.test(new URL(u,location.href).pathname)) return false;   /* page sans globe : elle garderait la photo à l'écran */ const f=window.ATLAS_SAME_TAB&&window.atlasPhoto&&window.atlasPhoto(); if(!f||!f.src) return false;
   sessionStorage.setItem("atlas-photo",JSON.stringify({src:f.src,cam:f.cam||null,t:Date.now(),to:new URL(u,location.href).pathname})); return true; }catch(e){ return false; } }
 function atlasGo(cle,hash){
  if(!atlasPubliee(cle)){if(typeof akToast==="function")akToast(((ATLAS_PAGES.find(p=>p[0]===cle)||[])[1]||"Cette page")+" : "+ATLAS_AVENIR.toLowerCase()+".");return}
  const u=atlasHref(cle,hash);
  if(!window.ATLAS_SAME_TAB){window.open(u,"_blank","noopener");return}
- let memePage=false;try{memePage=new URL(u,location.href).href.split("#")[0]===location.href.split("#")[0]}catch(e){}
- if(memePage){location.href=u;return}
+ let memePage=false;try{memePage=atlasMemePage(u)}catch(e){}
+ if(memePage){location.hash=u.split("#")[1]||"";return}
  if(atlasPhotoPartir(u)){location.href=u;return}   /* page avec un globe : pas de voile noir, la page suivante part de sa photo */
  /* une page peut mettre en scène le départ (accueil : plongée vers le continent) ; elle appelle partir() à la fin */
  let v=document.querySelector(".ak-veil");
@@ -174,7 +183,7 @@ function atlasMenu(opt){
   +'<div class="ak-menu__scrim"></div><div class="ak-menu__panel ak-glass ak-glass--strong ak-scroll" role="dialog" aria-modal="true" aria-label="Menu de l\'atlas" tabindex="-1"></div>';
  const btn=el.firstChild,panel=el.lastChild;let ouvert=false;
  function item(p,tuile){
-  const k=p[0],ici=k===page,vu=atlasProgress.seen(k),reprise=!ici&&atlasProgress.get("reprise."+k);
+  const k=p[0],ici=k===page,vu=atlasProgress.seen(k),reprise=!ici&&atlasReprise(k);
   let h="";if(!ici){if(estCarte(k)&&estCarte(page)&&opt.mapHash){try{h=opt.mapHash(k)||""}catch(e){}}else if(typeof reprise==="string")h=reprise}
   const etat=!atlasPubliee(k)?ATLAS_AVENIR:ici?(tuile?"ici":"Vous êtes ici"):reprise&&!tuile?"Reprendre":vu?COCHE+(tuile?'<span class="ak-sr">déjà visitée</span>':"Vu"):"";
   return'<a class="ak-link'+(tuile?" ak-link--tile":"")+(vu&&!ici?" is-seen":"")+'" data-atlas="'+k+'"'+(h?' data-atlas-hash="'+String(h).replace(/"/g,"&quot;")+'"':"")+(ici?' aria-current="page"':"")+'>'
@@ -243,7 +252,7 @@ const ATLAS_GUIDES={
 /* Voix des films (textes et sons : voix/) : un seul lecteur, pour l'accueil et le moteur des films. La page demande à chaque image le pas à
    faire (atlasVoix.pas) : quand le son joue, c'est lui qui mène l'horloge, sinon le film avance seul (son absent, coupé ou refusé).
    Un seul élément audio, débloqué par le premier geste (iOS). Publiée selon publication.json (clé « voix »). */
-const atlasVoix=(()=>{ let a=null,src="",att=0,refus=false,mort="",g=1,fin=-1;
+const atlasVoix=(()=>{ let a=null,src="",att=0,refus=false,mort="",g=1,fin=-1,fixe=null;
  const dispo=()=>atlasPubliee("voix"), on=()=>dispo()&&atlasProgress.get("voix")!==false;
  const init=()=>{ if(!a){ a=new Audio(); a.preload="auto"; a.addEventListener("error",()=>{ mort=src; }); } return a; };
  const stop=()=>{ if(a&&!a.paused) a.pause(); }, joue=()=>!!a&&!a.paused&&!a.ended;
@@ -260,8 +269,10 @@ const atlasVoix=(()=>{ let a=null,src="",att=0,refus=false,mort="",g=1,fin=-1;
   return Math.max(0,Math.abs(e)>.6?e:dt+(e-dt)*.25); }   // sinon le film suit le son, même si l'appareil affiche peu d'images
  return {dispo,on,pas,stop,joue,basculer:()=>{ const v=!on(); atlasProgress.set("voix",v?null:false); if(!v) stop(); return v; },
   prevoir:u=>{ if(u&&u!==src&&/^http/.test(location.protocol)) fetch(u).catch(()=>{}); },
+  /* iPhone et iPad : le volume d'un son ne se règle pas (toujours 1) ; la musique couvrirait la voix : elle se tait tant que la voix est active */
+  seule:()=>{ if(fixe===null){ const t=new Audio(); t.volume=.5; fixe=t.volume!==.5; } return fixe&&on()&&!refus; },
   musique:dt=>g+=((joue()?.35:1)-g)*Math.min(1,dt*3)}; })();   // volume de la musique : baissé pendant la voix (dt en secondes)
-const atlasGuide=(()=>{ let G=null,L=null,i=0,cle="",t0=0,dur=0,pris=0,arret=false,son=null,raf=0;
+const atlasGuide=(()=>{ let G=null,L=null,i=0,cle="",t0=0,dur=0,pris=0,arret=false,son=null,raf=0,avant=null;
  const $g=s=>G.querySelector(s), ic=(n,t)=>typeof akIcon==="function"?akIcon(n,t||18):"";
  function monte(){ G=document.createElement("div"); G.className="ak-guide ak-scene";   /* ak-scene : thème sombre du kit, comme les films */ G.hidden=true;
   G.innerHTML='<div class="ak-guide__spot is-plein"></div><div class="ak-guide__bar ak-glass ak-glass--strong" role="dialog" aria-label="Guide de la page"><p class="ak-guide__n"></p><p class="ak-guide__t" aria-live="polite"></p><div class="ak-guide__prog"><i></i></div><div class="ak-guide__nav"><button type="button" class="ak-btn ak-btn--ghost" data-g="passer">Passer le guide</button><span></span><button type="button" class="ak-btn ak-btn--icon" data-g="prec" aria-label="Étape précédente">'+ic("precedent")+'</button><button type="button" class="ak-btn ak-btn--icon" data-g="pause" aria-label="Pause">'+ic("pause")+'</button><button type="button" class="ak-btn ak-btn--pri" data-g="suiv">Suivant</button></div></div>';
@@ -281,8 +292,8 @@ const atlasGuide=(()=>{ let G=null,L=null,i=0,cle="",t0=0,dur=0,pris=0,arret=fal
   if(E.voix){ son=new Audio(E.voix); son.onended=()=>va(i+1); if(!arret) son.play().catch(()=>{ son=null; }); } }
  function tic(){ raf=requestAnimationFrame(tic); if(!L) return; if(son){ pris=son.duration?son.currentTime/son.duration:0; } else if(!arret){ pris=(performance.now()-t0)/dur; if(pris>=1) return va(i+1); }
   $g(".ak-guide__prog i").style.width=Math.min(100,pris*100)+"%"; }
- function fin(){ if(!L) return; atlasProgress.set("guide."+cle,1); L=null; if(son){ son.pause(); son=null; } cancelAnimationFrame(raf); G.hidden=true; }
- function lance(k,force){ const E=ATLAS_GUIDES[k]; lance.cle=k; if(!E||L||(!force&&atlasProgress.get("guide."+k))) return false; if(!G) monte(); cle=k; L=E; arret=false; G.hidden=false; pauseG(false); va(0); raf=requestAnimationFrame(tic);
+ function fin(){ if(!L) return; atlasProgress.set("guide."+cle,1); L=null; if(son){ son.pause(); son=null; } cancelAnimationFrame(raf); if(G.contains(document.activeElement)&&avant&&avant.isConnected) avant.focus({preventScroll:true}); avant=null; G.hidden=true; }
+ function lance(k,force){ const E=ATLAS_GUIDES[k]; lance.cle=k; if(!E||L||(!force&&atlasProgress.get("guide."+k))) return false; if(!G) monte(); avant=document.activeElement; cle=k; L=E; arret=false; G.hidden=false; pauseG(false); va(0); raf=requestAnimationFrame(tic);
   setTimeout(()=>{ const b=$g('[data-g="suiv"]'); if(b&&L) b.focus({preventScroll:true}); },60); return true; }
  lance.actif=()=>!!L; lance.stop=()=>fin();
  return lance; })();
@@ -310,7 +321,10 @@ function akSeg(el,surChangement){
    Renvoie {on(),off()} : n'activer que pendant une lecture. */
 function akIdle(el,delai){
  let t=0,actif=false;const ms=delai||3000;
- function reveil(){el.classList.remove("ak-idle");clearTimeout(t);if(actif)t=setTimeout(()=>{if(!el.querySelector(":focus-visible"))el.classList.add("ak-idle")},ms)}
+ function reveil(){el.classList.remove("ak-idle");clearTimeout(t);if(actif)t=setTimeout(()=>{if(!el.querySelector(":focus-visible,.ak-menu.is-open"))el.classList.add("ak-idle")},ms)}
+ /* commandes masquées : le toucher qui les fait revenir ne doit pas aussi actionner le bouton qui apparaît sous le doigt */
+ let reveilT=-1e9;el.addEventListener("pointerdown",e=>{reveilT=e.pointerType==="touch"&&el.classList.contains("ak-idle")?performance.now():-1e9},true);
+ el.addEventListener("click",e=>{if(performance.now()-reveilT<900&&e.target.closest(".ak-autohide")){e.preventDefault();e.stopPropagation()}reveilT=-1e9},true);
  ["pointermove","pointerdown","keydown","wheel","touchstart"].forEach(x=>el.addEventListener(x,reveil,{passive:true}));
  return{on(){actif=true;reveil()},off(){actif=false;reveil()}};
 }

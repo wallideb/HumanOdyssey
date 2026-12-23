@@ -150,5 +150,9 @@ PLANS = [
   "Pour la plupart des peuples de la Terre, 476 n'est pas une fin. L'Empire romain d'Orient (dit byzantin), la Perse, l'Inde des Gupta, la Chine, Aksoum, Teotihuacan et les Mayas continuent leur histoire. Et partout, des peuples sans écriture, des Grands Lacs africains aux îles du Pacifique, poursuivent la leur."],
  [8, 476, 476, 10, {'path': P((160, -12), (60, 15), (10, 25)), 'z': 0.85}, 'large', 'dans le monde', None, ""],
 ]
-json.dump({'cult': CULT, 'spark': SPARK, 'acts': ACTS, 'plans': PLANS}, open('build/film.json', 'w'), ensure_ascii=False, separators=(',', ':'))
+# fils : plans (rang dans PLANS) d'un même lieu, que le spectateur peut suivre d'un épisode à l'autre (carrefours de monde/src.html)
+FILS = [['la Mésopotamie et la Perse', [0, 2, 5, 9, 16, 20, 26, 32]], ["l'Égypte et l'Afrique", [1, 9, 17, 30]], ["l'Inde", [4, 8, 23]], ['la Chine', [7, 11, 15, 24, 31]],
+        ['le monde grec et romain', [6, 10, 13, 14, 18, 22, 25, 34, 35]], ['les Amériques', [3, 12, 28, 29]]]
+assert all(L == sorted(set(L)) and L[-1] < len(PLANS) for _, L in FILS)
+json.dump({'fils': FILS, 'cult': CULT, 'spark': SPARK, 'acts': ACTS, 'plans': PLANS}, open('build/film.json', 'w'), ensure_ascii=False, separators=(',', ':'))
 print(len(PLANS), 'plans', sum(p[3] for p in PLANS), 's +', sum(1 for p in PLANS if p[7]) * 5, 's de cartons')

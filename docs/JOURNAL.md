@@ -1072,3 +1072,9 @@ Audit par clics réels (`AUDIT_BASE=https://wallideb.github.io/HumanOdyssey/dev/
     « v. » des procès américains se dit « contre ».
   - Retour de l'utilisateur : « Musique un peu trop forte ». Volume 0,3 → 0,2 sans voix (−3,5 dB), 0,105 → 0,05 sous la voix (−6,4 dB) ;
     fichier `-bas` de l'iPhone, dont le volume n'est pas réglable : −35 → −42 LUFS (tiré du fichier d'origine, `volume=-23dB`). La voix est à −17 LUFS.
+  - Retour de l'utilisateur : « Dmanisi » dit « damanisi », « sapiens » sans son « s », **tous les noms propres à revérifier**. La relecture automatique avait deux
+    angles morts : un son ajouté n'était pas compté, et un nom sans graphie n'était jamais comparé. Nouveau relevé, mot par mot, de ce que la voix dit dans les
+    1 550 sons : environ 240 graphies ajoutées ou refaites, essayées avec la vraie voix (1 468 en tout), 402 sons refaits puis réécoutés.
+    Cause la plus fréquente : les lettres étrangères que la voix ne connaît pas (á, ó, ā, ō, ł…) → table `LETTRES` de `voix/prononciation.py`, appliquée à tous les textes.
+    Reste : léger « e » ajouté dans Tbilissi, Tver, Khmelnytsky, quelle que soit la graphie essayée.
+    `tools/test_interactif.js` : attend la fin du mouvement de caméra avant de toucher un État ; refuse un nom de cas inconnu (il annonçait « TOUT PASSE » sans rien tester).

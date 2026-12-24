@@ -65,7 +65,7 @@ NOMS = {
  'Hongwu': 'Hongue-wou', 'Hopewell': 'Hopouelle', 'Horcones': 'Orconesse', 'Horseshoe': 'Horsechou', 'Hrebeljanović': 'Rébélianovitche',
  'Hryniewiecki': 'Rigniéviètsqui', 'Hu': 'Hou', 'Huaca': 'Ouaca', 'Huallpa': 'Oualpa', 'Huamanga': 'Ouamanga', 'Huancavelica': 'Ouancavélica', 'Huari': 'Ouari',
  'Huayna': 'Ouaïna', 'Hubbard': 'Heubarde', 'Hudson': 'Udsonne', 'Huexotzinco': 'Ouéchotsinnco', 'Hui': 'Houi', 'Huitoto': 'Ouitoto', 'Huizong': 'Ouéïdzongue',
- 'Hul': 'Houl', 'Humayun': 'Houmayoune', 'Hummay': 'Oumaï', 'Huns': 'Hein', 'Hunyadi': 'Ounyadi', 'Hus': 'Husse', 'Husuni': 'Houssouni', 'Hutten': 'Houtène',
+ 'Hokkaidō': 'Hokkaïdo', 'Hul': 'Houl', 'Humayun': 'Houmayoune', 'Hummay': 'Oumaï', 'Huns': 'Hein', 'Hunyadi': 'Ounyadi', 'Hus': 'Husse', 'Husuni': 'Houssouni', 'Hutten': 'Houtène',
  'Huántar': 'Ouantar', 'Huáscar': 'Ouascar', 'Hwéeldi': 'Ouéldi', 'Hülegü': 'Hulégu', 'Hāpua': 'Hapoua', 'Hōkūlea': 'Hokouléa', 'Ibelin': 'Ibeline',
  'Ichupampa': 'Itchoupampa', 'Idle': 'Aïdeule', 'Ieyasu': 'Iéyassou', 'Ifriqiya': 'Ifriquiya', 'Igbo-Ukwu': 'Igbo-Oucouou', 'Ignacy': 'Ignatsi', 'Iguala': 'Igouala',
  'Iguaçu': 'Igouassou', 'Ilhéus': 'Ilhéousse', 'Iltutmish': 'Iltoutmiche', 'Ilustre': 'Iloustré', 'Imjin': 'Imme-djine', 'Inughuit': 'Inougouite', 'Inuit': 'Inouite',

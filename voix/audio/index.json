@@ -625,9 +625,9 @@
 ]
 },
 "evt-1096-massacres-des-communautes-juives-de-rhenanie": {
-"d": 20.16,
-"h": "5eeda50c4c",
-"r": 0.76,
+"d": 20.32,
+"h": "216f676e2e",
+"r": 0.78,
 "s": [
 [
 0.0,
@@ -638,11 +638,11 @@
 "En mai 1096, des bandes de croisés en route vers l'Orient, dont la plus nombreuse est conduite par le comte Emich, attaquent les communautés juives de Spire, de Worms et de Mayence."
 ],
 [
-12.13,
+12.51,
 "À Worms, ils forcent le palais de l'évêque où des juifs s'étaient réfugiés."
 ],
 [
-15.46,
+15.92,
 "Au moins 800 personnes sont tuées à Worms et au moins 1100 à Mayence, selon les estimations."
 ]
 ]
@@ -735,16 +735,16 @@
 ]
 },
 "evt-1122-concordat-de-worms": {
-"d": 11.04,
-"h": "6656385149",
-"r": 0.73,
+"d": 11.44,
+"h": "70587a2d22",
+"r": 0.77,
 "s": [
 [
 0.0,
 "En 1122. Concordat de Worms."
 ],
 [
-2.5,
+2.62,
 "L'empereur Henri cinq et le pape Calixte deux mettent fin à la querelle des Investitures : l'investiture spirituelle des évêques revient à l'Église, l'investiture temporelle au souverain."
 ]
 ]
@@ -792,9 +792,9 @@
 ]
 },
 "evt-1143-traite-de-zamora-royaume-de-portugal": {
-"d": 10.96,
-"h": "78e970007a",
-"r": 0.8,
+"d": 11.36,
+"h": "3c555c94a1",
+"r": 0.83,
 "s": [
 [
 0.0,
@@ -805,7 +805,7 @@
 "Alphonse sept de León reconnaît Alphonse Henriques comme roi de Portugal."
 ],
 [
-7.89,
+8.19,
 "La papauté confirme le titre royal en 1179."
 ]
 ]
@@ -928,23 +928,23 @@
 ]
 },
 "evt-1181-eglises-de-lalibela": {
-"d": 12.56,
-"h": "44f9991ae0",
-"r": 0.86,
+"d": 12.64,
+"h": "580c911358",
+"r": 0.81,
 "s": [
 [
 0.0,
 "Églises de Lalibela."
 ],
 [
-1.4,
+1.6,
 "Le roi zagwé Lalibela, règne vers 1181 à 1221 ou vers 1185 à 1225 selon les sources, fait tailler dans le roc onze églises à Roha, capitale zagwé qui prendra son nom."
 ]
 ]
 },
 "evt-1185-premier-shogunat-au-japon": {
-"d": 15.44,
-"h": "f14c6f748c",
+"d": 15.36,
+"h": "f7e7413d17",
 "r": 0.79,
 "s": [
 [
@@ -956,7 +956,7 @@
 "Entre 1180 et 1192, Minamoto no Yoritomo met en place à Kamakura un gouvernement de guerriers, avec Dan-no-ura, 1185, et le titre de shogun, 1192."
 ],
 [
-13.58,
+13.52,
 "La date de fondation est débattue."
 ]
 ]
@@ -1026,20 +1026,20 @@
 ]
 },
 "evt-1200-expansion-de-la-sphere-tongienne": {
-"d": 20.24,
-"h": "7056fdab6f",
-"r": 0.8,
+"d": 21.04,
+"h": "f527dba1f7",
+"r": 0.81,
 "s": [
 [
 0.0,
 "Expansion de la sphère tongienne."
 ],
 [
-2.1,
+2.02,
 "La dynastie des Tui Tonga, dont le fondateur Ahoeitu est placé vers 950 par la tradition, étend son influence de Samoa et Futuna jusqu'à Niue et au-delà, jusqu'à Tuvalu, Kiribati et la Nouvelle-Calédonie."
 ],
 [
-14.13,
+15.11,
 "L'apogée est situé entre 1200 et 1500 environ, dates approximatives issues en partie de la tradition orale."
 ]
 ]
@@ -1069,7 +1069,7 @@
 },
 "evt-1200-royaume-de-cuzco": {
 "d": 12.8,
-"h": "f6a7077ba7",
+"h": "5646039a0f",
 "r": 0.73,
 "s": [
 [
@@ -1077,7 +1077,7 @@
 "En 1200. Royaume de Cuzco. Selon la tradition, Manco Cápac fonde Cuzco."
 ],
 [
-4.73,
+4.89,
 "La formation de ce petit État est située entre le douzième et le treizième siècle selon les auteurs."
 ],
 [
@@ -1152,19 +1152,19 @@
 },
 "evt-1212-bataille-de-las-navas-de-tolosa": {
 "d": 16.4,
-"h": "b5aabb60ff",
-"r": 0.83,
+"h": "017098d882",
+"r": 0.88,
 "s": [
 [
 0.0,
 "Bataille de Las Navas de Tolosa."
 ],
 [
-2.44,
+2.42,
 "Le 16 juillet 1212, les armées de Castille, d'Aragon et de Navarre, avec un contingent portugais, battent l'armée almohade du calife al-Nasir."
 ],
 [
-11.57,
+11.43,
 "La voie vers l'Andalousie s'ouvre. Le califat almohade n'est pas détruit, mais son déclin s'accélère."
 ]
 ]
@@ -1193,20 +1193,20 @@
 ]
 },
 "evt-1215-grande-charte-magna-carta": {
-"d": 12.96,
-"h": "2f31891dcd",
-"r": 0.86,
+"d": 13.04,
+"h": "76a7424447",
+"r": 0.8,
 "s": [
 [
 0.0,
 "Grande Charte, Magna Carta."
 ],
 [
-1.62,
+1.6,
 "En juin 1215, le roi Jean et les barons rebelles s'accordent à Runnymede, près de Windsor, sur le texte de la Grande Charte."
 ],
 [
-8.27,
+8.05,
 "Le roi la scelle le 15 juin 1215, et des copies officielles sont remises le 19 juin."
 ]
 ]
@@ -1348,9 +1348,9 @@
 ]
 },
 "evt-1237-invasion-mongole-de-la-rus": {
-"d": 11.36,
-"h": "f8c24feaa1",
-"r": 0.88,
+"d": 11.68,
+"h": "3d3c4b19de",
+"r": 0.86,
 "s": [
 [
 0.0,
@@ -1401,8 +1401,8 @@
 ]
 },
 "evt-1241-bataille-de-legnica": {
-"d": 15.84,
-"h": "8363507f80",
+"d": 16.4,
+"h": "1b5aa19747",
 "r": 0.81,
 "s": [
 [
@@ -1414,7 +1414,7 @@
 "Le 9 avril 1241, le duc Henri deux le Pieux de Silésie est tué à Legnickie Pole, près de Legnica, lors d'une bataille contre l'armée mongole de Baïdar, qui appuie l'invasion de Batou et ravage le sud de la Pologne."
 ],
 [
-13.82,
+14.02,
 "Son armée est encerclée et massacrée."
 ]
 ]
@@ -1500,8 +1500,8 @@
 },
 "evt-1260-ain-djalout": {
 "d": 5.84,
-"h": "8f0377a1c2",
-"r": 0.88,
+"h": "2a093a2121",
+"r": 0.95,
 "s": [
 [
 0.0,
@@ -1511,7 +1511,7 @@
 },
 "evt-1260-ain-djalout-afrique": {
 "d": 9.12,
-"h": "9e22c80003",
+"h": "643383c6bf",
 "r": 0.88,
 "s": [
 [
@@ -1526,7 +1526,7 @@
 },
 "evt-1264-statut-de-kalisz": {
 "d": 24.24,
-"h": "a0ed8d25b2",
+"h": "cc8a418b37",
 "r": 0.81,
 "s": [
 [
@@ -1534,7 +1534,7 @@
 "Statut de Kalisz."
 ],
 [
-1.34,
+1.36,
 "En 1264, à Kalisz, le duc de Grande-Pologne Boleslas le Pieux accorde aux juifs une charte de libertés : liberté de circuler dans le pays en ne payant que les péages habituels, litiges internes jugés par leurs anciens, peine de mort pour le chrétien qui tue un juif."
 ],
 [
@@ -1545,7 +1545,7 @@
 },
 "evt-1269-les-merinides-prennent-marrakech": {
 "d": 9.76,
-"h": "3e75306e23",
+"h": "07ce0c0edc",
 "r": 0.83,
 "s": [
 [
@@ -1553,7 +1553,7 @@
 "En 1269. Les Mérinides prennent Marrakech. Fin du califat almohade."
 ],
 [
-4.95,
+4.93,
 "Le Maghreb se partage entre Mérinides, Fès, Zianides, Tlemcen, et Hafsides, Tunis."
 ]
 ]
@@ -1574,9 +1574,9 @@
 ]
 },
 "evt-1271-kubilai-fonde-les-yuan": {
-"d": 11.2,
-"h": "02a5ce2e0e",
-"r": 0.84,
+"d": 11.28,
+"h": "485629e2a5",
+"r": 0.78,
 "s": [
 [
 0.0,
@@ -1685,15 +1685,15 @@
 },
 "evt-1293-fondation-de-majapahit": {
 "d": 7.92,
-"h": "243c89b1f0",
-"r": 0.83,
+"h": "cb9318e047",
+"r": 0.78,
 "s": [
 [
 0.0,
 "En 1293. Fondation de Majapahit."
 ],
 [
-3.19,
+3.23,
 "Raden Wijaya retourne contre eux les Mongols venus punir Java et fonde l'empire de Majapahit."
 ]
 ]
@@ -1767,12 +1767,12 @@
 ]
 },
 "evt-1300-formation-de-l-etat-purepecha": {
-"d": 15.04,
-"h": "3bb8f6e776",
+"d": 14.32,
+"h": "09c7aaaa27",
 "n": [
 "Tzintzuntzan"
 ],
-"r": 0.74,
+"r": 0.7,
 "s": [
 [
 0.0,
@@ -1783,11 +1783,11 @@
 "L'État tarasque, purépecha, se forme autour du lac de Pátzcuaro vers 1300, à la suite des guerres et alliances de Tariácuri."
 ],
 [
-9.21,
+8.91,
 "Tzintzuntzan s'impose au quinzième siècle et en devient la dernière capitale."
 ],
 [
-13.1,
+12.52,
 "Il résiste aux attaques mexicas."
 ]
 ]
@@ -1817,8 +1817,8 @@
 },
 "evt-1313-ozbeg-khan-de-la-horde-d-or-et-l-islam": {
 "d": 22.08,
-"h": "940684257d",
-"r": 0.8,
+"h": "1500fcfa11",
+"r": 0.84,
 "s": [
 [
 0.0,
@@ -1945,9 +1945,9 @@
 ]
 },
 "evt-1331-ibn-battuta-a-kilwa": {
-"d": 6.64,
-"h": "f5156b0ac5",
-"r": 0.82,
+"d": 6.96,
+"h": "84724542f0",
+"r": 0.76,
 "s": [
 [
 0.0,
@@ -2047,16 +2047,16 @@
 ]
 },
 "evt-1350-abandon-du-groenland-norrois-occidental": {
-"d": 14.08,
-"h": "7b2e57f794",
-"r": 0.76,
+"d": 13.68,
+"h": "f90fa66feb",
+"r": 0.78,
 "s": [
 [
 0.0,
 "Abandon du Groenland norrois occidental. La Colonie occidentale est abandonnée entre 1350 et 1400."
 ],
 [
-6.61,
+6.63,
 "En 1350, Ívar Bárðarson n'y trouve plus personne. Les établissements norrois disparaissent entre 1350 et 1500."
 ]
 ]
@@ -2078,15 +2078,15 @@
 },
 "evt-1352-ibn-battuta-au-mali": {
 "d": 9.6,
-"h": "06ae8bca2f",
-"r": 0.75,
+"h": "e6dac89460",
+"r": 0.81,
 "s": [
 [
 0.0,
 "En 1352. Ibn Battuta au Mali."
 ],
 [
-3.05,
+3.27,
 "Il séjourne huit mois au Mali, notamment à la cour du mansa Souleymane, et décrit la sécurité des routes et la cérémonie royale."
 ]
 ]
@@ -2216,9 +2216,9 @@
 ]
 },
 "evt-1380-bataille-de-koulikovo": {
-"d": 15.68,
-"h": "8be89aa0af",
-"r": 0.82,
+"d": 15.52,
+"h": "d2c57386e6",
+"r": 0.85,
 "s": [
 [
 0.0,
@@ -2236,8 +2236,8 @@
 },
 "evt-1380-bataille-de-koulikovo-asie": {
 "d": 12.0,
-"h": "09766f13f1",
-"r": 0.81,
+"h": "1ff658f27e",
+"r": 0.8,
 "s": [
 [
 0.0,
@@ -2330,8 +2330,8 @@
 ]
 },
 "evt-1390-fondation-du-kongo": {
-"d": 8.56,
-"h": "fa18eb6323",
+"d": 8.72,
+"h": "b0f45a3fca",
 "r": 0.87,
 "s": [
 [
@@ -2339,7 +2339,7 @@
 "Fondation du Kongo. Vers 1390, selon la tradition, Lukeni lua Nimi fonde le royaume du Kongo."
 ],
 [
-6.68,
+6.74,
 "Mbanza Kongo en devient le centre."
 ]
 ]
@@ -2440,15 +2440,15 @@
 },
 "evt-1405-expeditions-de-zheng-he": {
 "d": 9.84,
-"h": "367fcb891e",
-"r": 0.75,
+"h": "3f30f786f6",
+"r": 0.86,
 "s": [
 [
 0.0,
 "En 1405. Expéditions de Zheng He."
 ],
 [
-3.43,
+3.47,
 "Sept grandes flottes Ming visitent l'Asie du Sud-Est, l'Inde, l'Arabie et l'Afrique de l'Est jusqu'en 1433."
 ]
 ]
@@ -2469,11 +2469,8 @@
 ]
 },
 "evt-1410-bataille-de-grunwald": {
-"d": 20.64,
-"h": "f0303fdfb7",
-"n": [
-"Jagiełło"
-],
+"d": 20.56,
+"h": "234b7a07af",
 "r": 0.74,
 "s": [
 [
@@ -2529,20 +2526,23 @@
 ]
 },
 "evt-1415-jan-hus-brule-a-constance": {
-"d": 12.56,
-"h": "9ed522404d",
-"r": 0.8,
+"d": 13.2,
+"h": "3f662478c1",
+"n": [
+"Jan"
+],
+"r": 0.85,
 "s": [
 [
 0.0,
 "Jan Hus brûlé à Constance."
 ],
 [
-2.08,
+1.94,
 "Condamné pour hérésie par le concile de Constance, le réformateur tchèque Jan Hus est brûlé le 6 juillet 1415."
 ],
 [
-8.19,
+7.63,
 "Ses partisans se soulèvent en Bohême, guerres hussites, 1419 à 1434."
 ]
 ]
@@ -2654,8 +2654,8 @@
 ]
 },
 "evt-1440-l-oba-ewuare": {
-"d": 12.56,
-"h": "088952d535",
+"d": 12.72,
+"h": "9ed20900c3",
 "r": 0.75,
 "s": [
 [
@@ -2741,8 +2741,8 @@
 ]
 },
 "evt-1446-l-alphabet-hangeul": {
-"d": 6.64,
-"h": "5861987c8e",
+"d": 6.56,
+"h": "282af6a78b",
 "r": 0.85,
 "s": [
 [
@@ -2772,8 +2772,8 @@
 },
 "evt-1450-le-qhapaq-nan-reseau-routier-inca": {
 "d": 19.76,
-"h": "0da69f3079",
-"r": 0.8,
+"h": "4c8fd393ee",
+"r": 0.77,
 "s": [
 [
 0.0,
@@ -2784,7 +2784,7 @@
 "Les Incas aménagent surtout au quinzième siècle un réseau routier de plus de 30000 kilomètres, jusqu'à 40000 kilomètres selon certaines estimations, en reprenant des tronçons wari et tiwanaku."
 ],
 [
-13.35,
+13.43,
 "Il relie Cuzco à Quito, au Chili et au nord-ouest argentin. L'UNESCO l'inscrit en 2014 pour six pays."
 ]
 ]
@@ -2874,8 +2874,8 @@
 },
 "evt-1455-bible-de-gutenberg": {
 "d": 16.64,
-"h": "65925b6bd0",
-"r": 0.81,
+"h": "30bee98138",
+"r": 0.75,
 "s": [
 [
 0.0,
@@ -2912,8 +2912,8 @@
 },
 "evt-1466-second-traite-de-torun-thorn": {
 "d": 20.16,
-"h": "48782039d4",
-"r": 0.78,
+"h": "e20ffb60df",
+"r": 0.8,
 "s": [
 [
 0.0,
@@ -2924,7 +2924,7 @@
 "Le 19 octobre 1466, à Toruń, Thorn, le roi Casimir quatre Jagellon et l'ordre Teutonique signent le traité qui met fin à la guerre de Treize Ans."
 ],
 [
-11.63,
+11.39,
 "La Pologne reçoit Gdańsk, Chełmno, Elbląg, Malbork et la Varmie."
 ],
 [
@@ -2935,8 +2935,8 @@
 },
 "evt-1467-guerre-d-onin": {
 "d": 12.72,
-"h": "9c89f3ca3e",
-"r": 0.76,
+"h": "c262dd383b",
+"r": 0.72,
 "s": [
 [
 0.0,
@@ -3033,8 +3033,8 @@
 },
 "evt-1478-novgorod-capitule-devant-moscou": {
 "d": 16.16,
-"h": "b92f4f5525",
-"r": 0.81,
+"h": "5f504d46a5",
+"r": 0.8,
 "s": [
 [
 0.0,
@@ -3098,7 +3098,7 @@
 },
 "evt-1482-fort-d-elmina": {
 "d": 6.4,
-"h": "fa1e2be614",
+"h": "dd59e80d6d",
 "r": 0.76,
 "s": [
 [
@@ -3145,9 +3145,9 @@
 ]
 },
 "evt-1488-cap-de-bonne-esperance": {
-"d": 5.52,
-"h": "8db5a3a211",
-"r": 0.78,
+"d": 5.6,
+"h": "b350d57a1d",
+"r": 0.85,
 "s": [
 [
 0.0,
@@ -3244,19 +3244,19 @@
 },
 "evt-1493-regne-de-huayna-capac": {
 "d": 13.2,
-"h": "fcbf0cc029",
-"r": 0.77,
+"h": "68695f2f37",
+"r": 0.85,
 "s": [
 [
 0.0,
 "Règne de Huayna Cápac."
 ],
 [
-2.14,
+2.02,
 "Huayna Cápac règne de 1493 à vers 1525 à 1527 selon les chronologies et étend l'empire vers l'Équateur actuel et le sud de la Colombie."
 ],
 [
-11.08,
+11.22,
 "Il fait de Quito une seconde capitale."
 ]
 ]
@@ -3282,38 +3282,38 @@
 },
 "evt-1494-traite-de-tordesillas": {
 "d": 14.16,
-"h": "d0243f1858",
-"r": 0.72,
+"h": "df8257608d",
+"r": 0.87,
 "s": [
 [
 0.0,
 "Traité de Tordesillas."
 ],
 [
-1.2,
+1.52,
 "Par le traité de Tordesillas, 7 juin 1494, la Castille et le Portugal se partagent les terres hors d'Europe, déjà habitées par d'autres peuples, de part et d'autre d'un méridien situé à 370 lieues à l'ouest du Cap-Vert."
 ]
 ]
 },
 "evt-1494-traite-de-tordesillas-amsud": {
-"d": 17.2,
-"h": "7db66581dd",
-"r": 0.72,
+"d": 18.08,
+"h": "b6bad08f79",
+"r": 0.82,
 "s": [
 [
 0.0,
 "Traité de Tordesillas."
 ],
 [
-1.02,
+1.64,
 "Signé le 7 juin 1494 par l'Espagne et le Portugal, il place la ligne de partage à 370 lieues à l'ouest des îles du Cap-Vert."
 ],
 [
-9.37,
+9.67,
 "Il attribue au Portugal la partie orientale de l'actuel Brésil., Repère placé sur la ligne de partage."
 ],
 [
-14.68,
+15.2,
 "Le traité est signé à Tordesillas, en Espagne.,"
 ]
 ]
@@ -3342,9 +3342,9 @@
 ]
 },
 "evt-1497-jean-cabot-atteint-terre-neuve": {
-"d": 13.76,
-"h": "fa9f07c1af",
-"r": 0.79,
+"d": 13.68,
+"h": "e72c689edb",
+"r": 0.86,
 "s": [
 [
 0.0,
@@ -3355,7 +3355,7 @@
 "Jean Cabot atteint la côte nord-américaine, Terre-Neuve ou Labrador, lieu débattu: le Matthew quitte Bristol début mai 1497."
 ],
 [
-9.75,
+9.47,
 "L'atterrissage est daté du 24 juin, la tradition le plaçant au cap Bonavista."
 ]
 ]
@@ -3391,9 +3391,9 @@
 ]
 },
 "evt-1500-cabral-aborde-le-bresil": {
-"d": 12.96,
-"h": "e1ae66de36",
-"r": 0.81,
+"d": 13.12,
+"h": "976c522232",
+"r": 0.82,
 "s": [
 [
 0.0,
@@ -3445,15 +3445,15 @@
 },
 "evt-1503-massacre-de-jaragua-et-execution-d-anacaona": {
 "d": 18.08,
-"h": "b46a3b0405",
-"r": 0.81,
+"h": "fd3d0a34ff",
+"r": 0.83,
 "s": [
 [
 0.0,
 "Massacre de Jaragua et exécution d'Anacaona."
 ],
 [
-3.18,
+3.16,
 "En juillet 1503, le gouverneur espagnol Nicolás de Ovando, venu avec environ 300 hommes, fait saisir les caciques taïnos du Jaragua, à Hispaniola, réunis pour une fête : quatre-vingts d'entre eux auraient été brûlés vifs."
 ],
 [
@@ -3463,16 +3463,16 @@
 ]
 },
 "evt-1504-sultanat-funj": {
-"d": 9.2,
-"h": "c50802990c",
-"r": 0.81,
+"d": 9.44,
+"h": "d865ed9960",
+"r": 0.83,
 "s": [
 [
 0.0,
 "Sultanat Funj. Les Abdallab, puis le sultanat funj, 1504, achèvent la ruine de l'Alodie chrétienne."
 ],
 [
-6.59,
+6.89,
 "Soba n'était plus capitale depuis le douzième siècle."
 ]
 ]
@@ -3553,9 +3553,9 @@
 ]
 },
 "evt-1511-soulevement-taino-de-boriken": {
-"d": 20.48,
-"h": "37ccca8883",
-"r": 0.84,
+"d": 20.16,
+"h": "9742b1f7fb",
+"r": 0.78,
 "s": [
 [
 0.0,
@@ -3566,11 +3566,11 @@
 "À Porto Rico, Borikén, le cacique Agüeybaná deux fait noyer l'Espagnol Diego Salcedo pour vérifier que les Espagnols sont mortels, puis mène le soulèvement de 1511."
 ],
 [
-11.73,
+11.69,
 "Les offensives de Juan Ponce de León s'achèvent à la bataille de Yagüecas, où Agüeybaná deux aurait été tué."
 ],
 [
-17.42,
+17.24,
 "Les survivants mènent une guérilla jusqu'en 1519."
 ]
 ]
@@ -3595,9 +3595,9 @@
 ]
 },
 "evt-1513-balboa-et-la-mer-du-sud": {
-"d": 11.2,
-"h": "ad885b3006",
-"r": 0.88,
+"d": 10.72,
+"h": "e6d3cd4976",
+"r": 0.84,
 "s": [
 [
 0.0,
@@ -3611,23 +3611,23 @@
 },
 "evt-1513-ponce-de-leon-nomme-la-floride": {
 "d": 24.8,
-"h": "3cd7e39e84",
-"r": 0.78,
+"h": "be35020ee4",
+"r": 0.83,
 "s": [
 [
 0.0,
 "Ponce de León nomme la Floride."
 ],
 [
-1.96,
+1.94,
 "Le 2 avril 1513, la flotte de Juan Ponce de León aperçoit une terre qu'il nomme La Florida, Pâques fleuries."
 ],
 [
-7.75,
+7.65,
 "L'équipage débarque le lendemain."
 ],
 [
-9.71,
+9.69,
 "Le site exact est débattu : le littoral entre Ponte Vedra et Saint-Augustin est souvent cité."
 ],
 [
@@ -3635,7 +3635,7 @@
 "Sur la côte sud-ouest, les canots des Calusas affrontent sa flotte."
 ],
 [
-18.21,
+18.19,
 "Revenu en 1521 pour fonder une colonie, il est blessé par une flèche lors d'une attaque calusa et meurt peu après à Cuba."
 ]
 ]
@@ -3732,9 +3732,9 @@
 ]
 },
 "evt-1519-cortes-debarque-au-mexique": {
-"d": 17.76,
-"h": "b6c816717b",
-"r": 0.84,
+"d": 17.36,
+"h": "4a2b904819",
+"r": 0.83,
 "s": [
 [
 0.0,
@@ -3745,11 +3745,11 @@
 "Le 21 ou 22 avril 1519, Vendredi saint, l'expédition de Hernán Cortés atterrit près de San Juan de Ulúa."
 ],
 [
-9.89,
+9.69,
 "Villa Rica de la Vera Cruz est fondée début juin."
 ],
 [
-12.77,
+12.55,
 "Les Totonaques s'allient aux Espagnols après la fondation de la colonie, puis les Tlaxcaltèques après des combats."
 ]
 ]
@@ -3770,20 +3770,20 @@
 ]
 },
 "evt-1519-fondation-de-panama": {
-"d": 11.76,
-"h": "af3888a021",
-"r": 0.73,
+"d": 12.24,
+"h": "e32019ba34",
+"r": 0.78,
 "s": [
 [
 0.0,
 "Fondation de Panama. Pedrarias Dávila fonde Panamá le 15 août 1519."
 ],
 [
-4.57,
+5.11,
 "La ville sert de point de départ à la conquête de l'empire inca et de transit pour l'or et l'argent."
 ],
 [
-9.06,
+9.54,
 "Henry Morgan la détruit en 1671."
 ]
 ]
@@ -3832,7 +3832,7 @@
 },
 "evt-1520-magellan-dans-le-detroit": {
 "d": 16.08,
-"h": "6886e72212",
+"h": "3ded565d06",
 "r": 0.83,
 "s": [
 [
@@ -3884,20 +3884,20 @@
 ]
 },
 "evt-1522-soumission-du-michoacan": {
-"d": 13.36,
-"h": "051aab5449",
-"r": 0.81,
+"d": 13.2,
+"h": "c8ac838e00",
+"r": 0.82,
 "s": [
 [
 0.0,
 "Soumission du Michoacán."
 ],
 [
-1.94,
+1.6,
 "En 1522, une troupe de Cristóbal de Olid atteint Tzintzuntzan et le roi Tangáxuan deux se soumet."
 ],
 [
-7.99,
+7.45,
 "Il est exécuté le 14 février 1530, d'autres sources parlent d'un supplice par traînage puis bûcher."
 ]
 ]
@@ -3987,8 +3987,8 @@
 ]
 },
 "evt-1526-panipat-naissance-de-l-empire-moghol": {
-"d": 8.4,
-"h": "ad9e42efec",
+"d": 8.64,
+"h": "f45c9a7251",
 "r": 0.75,
 "s": [
 [
@@ -4003,19 +4003,19 @@
 },
 "evt-1527-mort-de-huayna-capac": {
 "d": 14.4,
-"h": "d7403c63ac",
-"r": 0.81,
+"h": "18554dcc24",
+"r": 0.79,
 "s": [
 [
 0.0,
 "Mort de Huayna Cápac."
 ],
 [
-1.62,
+1.56,
 "Huayna Cápac meurt entre 1525 et 1527 selon les chronologies, lors d'une épidémie, peut-être de maladie européenne, rougeole ou variole."
 ],
 [
-9.91,
+9.85,
 "Cette cause est contestée. Les sources divergent aussi sur le lieu, Tumipampa ou Quito."
 ]
 ]
@@ -4078,16 +4078,16 @@
 ]
 },
 "evt-1529-guerre-civile-inca": {
-"d": 15.6,
-"h": "eceb55ca59",
-"r": 0.82,
+"d": 15.76,
+"h": "6a82196568",
+"r": 0.81,
 "s": [
 [
 0.0,
 "Guerre civile inca. Huáscar et Atahualpa, fils de Huayna Cápac, se disputent l'empire de 1529 à 1532."
 ],
 [
-7.49,
+7.71,
 "Atahualpa l'emporte, notamment à Quipaipán près de Cuzco, entre janvier et avril 1532 selon les sources, peu avant l'arrivée des Espagnols."
 ]
 ]
@@ -4151,7 +4151,7 @@
 },
 "evt-1533-fondation-de-carthagene": {
 "d": 8.96,
-"h": "4b3700f4ec",
+"h": "2682fd4ae6",
 "r": 0.7,
 "s": [
 [
@@ -4159,7 +4159,7 @@
 "Fondation de Carthagène. Pedro de Heredia fonde Carthagène des Indes le premier juin 1533."
 ],
 [
-5.09,
+5.11,
 "Le port exporte l'argent de Potosí et accueille un marché d'esclaves africains."
 ]
 ]
@@ -4290,9 +4290,9 @@
 ]
 },
 "evt-1537-conquete-du-territoire-muisca": {
-"d": 24.96,
-"h": "05f875462a",
-"r": 0.81,
+"d": 25.52,
+"h": "cc252105da",
+"r": 0.79,
 "s": [
 [
 0.0,
@@ -4303,34 +4303,34 @@
 "Entrée en territoire muisca en mars 1537, l'expédition de Jiménez de Quesada affronte le zipa Tisquesusa, qui meurt de ses blessures, et capture le zaque Quemuenchatocha en août 1537."
 ],
 [
-13.61,
+13.51,
 "Le chef Tundama résiste jusqu'à sa mort fin 1539."
 ],
 [
-17.07,
+17.19,
 "Le dernier zaque, Aquiminzaque, est décapité au début de 1540."
 ],
 [
-21.1,
+21.42,
 "Les estimations de la population muisca vont de 300000 à 2 millions de personnes."
 ]
 ]
 },
 "evt-1537-fondation-d-asuncion": {
-"d": 14.72,
-"h": "ae98775da3",
-"r": 0.78,
+"d": 14.64,
+"h": "1091ff9df1",
+"r": 0.72,
 "s": [
 [
 0.0,
 "Fondation d'Asunción. Juan de Salazar établit le fort d'Asunción sur le fleuve Paraguay le 15 août 1537."
 ],
 [
-7.25,
+6.67,
 "La ville devient la base de la colonisation du Río de la Plata."
 ],
 [
-10.45,
+10.23,
 "Les colons de Buenos Aires s'y réfugient de 1541 à 1542."
 ]
 ]
@@ -4356,8 +4356,8 @@
 },
 "evt-1538-fondation-de-bogota": {
 "d": 16.64,
-"h": "e6c3449183",
-"r": 0.84,
+"h": "d09b974457",
+"r": 0.71,
 "s": [
 [
 0.0,
@@ -4368,7 +4368,7 @@
 "Gonzalo Jiménez de Quesada fonde Bogotá, selon la tradition le 6 août 1538, aucun acte de fondation n'a été retrouvé, après l'expédition contre les Muisca."
 ],
 [
-11.23,
+10.89,
 "Une fondation formelle avec nomination du premier cabildo est située en avril 1539 selon certains auteurs."
 ]
 ]
@@ -4492,9 +4492,9 @@
 ]
 },
 "evt-1543-de-revolutionibus-orbium-coelestium": {
-"d": 15.44,
-"h": "9168970da8",
-"r": 0.76,
+"d": 15.6,
+"h": "c1c7cdfef7",
+"r": 0.74,
 "s": [
 [
 0.0,
@@ -4505,7 +4505,7 @@
 "En 1543, Nicolas Copernic fait paraître à Nuremberg, chez l'imprimeur Johannes Petreius, le De revolutionibus orbium coelestium."
 ],
 [
-10.59,
+10.91,
 "L'ouvrage présente un modèle héliocentrique, alternatif au système géocentrique de Ptolémée."
 ]
 ]
@@ -4531,15 +4531,15 @@
 },
 "evt-1543-mort-de-gragn": {
 "d": 8.88,
-"h": "a4bb55a772",
-"r": 0.87,
+"h": "4df6c1157a",
+"r": 0.86,
 "s": [
 [
 0.0,
 "Mort de Gragn."
 ],
 [
-0.92,
+0.9,
 "En février 1543, à Wayna Daga, l'armée de Galawdewos, appuyée par un contingent portugais, bat Ahmad Gragn, tué au combat."
 ]
 ]
@@ -4568,24 +4568,24 @@
 ]
 },
 "evt-1545-potosi-et-l-argent-du-cerro-rico": {
-"d": 14.56,
-"h": "3957c9819c",
-"r": 0.81,
+"d": 14.8,
+"h": "8a251e9c28",
+"r": 0.82,
 "s": [
 [
 0.0,
 "Potosí et l'argent du Cerro Rico."
 ],
 [
-2.22,
+2.46,
 "L'argent du Cerro Rico est découvert entre 1542 et 1545, traditionnellement par Diego Huallpa."
 ],
 [
-8.19,
+8.65,
 "La mita envoie chaque année environ 13000 hommes dans les mines."
 ],
 [
-11.4,
+11.64,
 "La ville dépasse 200000 habitants selon certaines estimations."
 ]
 ]
@@ -4689,8 +4689,8 @@
 ]
 },
 "evt-1554-confederation-des-tamoios": {
-"d": 22.96,
-"h": "cab000ef7e",
+"d": 22.72,
+"h": "d1b31c28ac",
 "r": 0.76,
 "s": [
 [
@@ -4706,7 +4706,7 @@
 "Les jésuites Nóbrega et Anchieta négocient un armistice à Iperoig en 1563."
 ],
 [
-19.3,
+19.2,
 "En 1567, Mem de Sá bat les Français et les Tamoios."
 ]
 ]
@@ -4751,23 +4751,23 @@
 },
 "evt-1560-guerres-calchaquies": {
 "d": 20.88,
-"h": "1fd588c0f0",
-"r": 0.81,
+"h": "24dbca7c01",
+"r": 0.84,
 "s": [
 [
 0.0,
 "Guerres calchaquíes."
 ],
 [
-1.5,
+0.86,
 "De 1560 à 1667, la confédération diaguita, Calchaquís, Quilmes, Omaguacas, affronte les Espagnols dans le nord-ouest de l'actuelle Argentine."
 ],
 [
-10.31,
+10.33,
 "Juan Calchaquí, curaca de Tolombón, se soulève contre le système de l'encomienda et chasse les Espagnols de trois villes."
 ],
 [
-16.22,
+16.54,
 "Les Omaguacas détruisent Nieva. Les guerres s'achèvent par une victoire espagnole."
 ]
 ]
@@ -4792,8 +4792,8 @@
 ]
 },
 "evt-1564-taki-onqoy-le-rejet-du-dieu-chretien": {
-"d": 19.84,
-"h": "e0ed02a510",
+"d": 20.32,
+"h": "b9811776fe",
 "r": 0.78,
 "s": [
 [
@@ -4805,7 +4805,7 @@
 "Dans les années 1560, un mouvement millénariste né à Huamanga, Ayacucho, se répand dans les Andes péruviennes : le Taki Onqoy rejette le dieu chrétien et appelle à revenir au culte des huacas."
 ],
 [
-14.86,
+14.85,
 "Le visiteur Cristóbal de Albornoz le réprime. Le mouvement s'éteint vers 1572."
 ]
 ]
@@ -4827,8 +4827,8 @@
 },
 "evt-1565-fondation-de-rio-de-janeiro": {
 "d": 16.96,
-"h": "f524bae078",
-"r": 0.74,
+"h": "4258920688",
+"r": 0.81,
 "s": [
 [
 0.0,
@@ -4865,23 +4865,23 @@
 },
 "evt-1567-fondation-de-caracas": {
 "d": 12.96,
-"h": "1a5e29dda4",
-"r": 0.76,
+"h": "67ec0d370c",
+"r": 0.81,
 "s": [
 [
 0.0,
 "Fondation de Caracas."
 ],
 [
-1.28,
+1.32,
 "Diego de Losada fonde Santiago de León de Caracas le 25 juillet 1567, après l'échec de plusieurs tentatives, 1560 à 1562, face aux peuples de Terepaima et de Guaicaipuro."
 ]
 ]
 },
 "evt-1568-invasion-jaga-au-kongo": {
 "d": 9.2,
-"h": "457ff76c3b",
-"r": 0.85,
+"h": "ac803aa6bb",
+"r": 0.84,
 "s": [
 [
 0.0,
@@ -4993,9 +4993,9 @@
 ]
 },
 "evt-1571-manille-espagnole": {
-"d": 12.16,
-"h": "add4c82554",
-"r": 0.84,
+"d": 12.0,
+"h": "3aaec5f270",
+"r": 0.83,
 "s": [
 [
 0.0,
@@ -5006,7 +5006,7 @@
 "En 1571, Miguel López de Legazpi établit le centre colonial espagnol de Manille, conquise sur la cité tagalogue de Maynila."
 ],
 [
-9.08,
+8.92,
 "Le galion Manille-Acapulco relie ensuite l'Asie à l'Amérique."
 ]
 ]
@@ -5066,8 +5066,8 @@
 },
 "evt-1576-fondation-de-luanda": {
 "d": 9.44,
-"h": "eee94e08d6",
-"r": 0.74,
+"h": "5fb4bee3dd",
+"r": 0.79,
 "s": [
 [
 0.0,
@@ -5080,8 +5080,8 @@
 ]
 },
 "evt-1576-premier-voyage-de-frobisher": {
-"d": 7.84,
-"h": "aaac0e0429",
+"d": 7.92,
+"h": "1be024e7a3",
 "r": 0.83,
 "s": [
 [
@@ -5095,8 +5095,8 @@
 ]
 },
 "evt-1577-des-inuits-emmenes-en-angleterre": {
-"d": 9.52,
-"h": "41fba4a074",
+"d": 9.28,
+"h": "8fe9bb9db9",
 "r": 0.8,
 "s": [
 [
@@ -5108,14 +5108,14 @@
 "Lors du voyage de 1577, Frobisher ramène en Angleterre trois Inuits pris de force à l'île de Baffin."
 ],
 [
-7.7,
+7.44,
 "Tous meurent peu après leur arrivée."
 ]
 ]
 },
 "evt-1578-bataille-des-trois-rois": {
-"d": 9.36,
-"h": "325d87d221",
+"d": 8.72,
+"h": "ae1dc09542",
 "r": 0.84,
 "s": [
 [
@@ -5123,14 +5123,14 @@
 "Bataille des Trois Rois. À Ksar el-Kébir, 4 août 1578, les Saadiens battent l'armée portugaise."
 ],
 [
-6.94,
+6.35,
 "Le roi Sébastien disparaît, présumé tué."
 ]
 ]
 },
 "evt-1580-seconde-fondation-de-buenos-aires": {
 "d": 13.76,
-"h": "db548ee483",
+"h": "f5fcc23276",
 "r": 0.75,
 "s": [
 [
@@ -5138,7 +5138,7 @@
 "Seconde fondation de Buenos Aires. Juan de Garay fonde la ville le 11 juin 1580, depuis Asunción."
 ],
 [
-6.19,
+5.83,
 "Une première fondation, 1536, par Pedro de Mendoza avait été abandonnée, en 1541 ou 1542 selon les sources."
 ]
 ]
@@ -5281,8 +5281,8 @@
 },
 "evt-1598-bataille-de-curalaba": {
 "d": 15.84,
-"h": "fe08361516",
-"r": 0.8,
+"h": "2f9db6457e",
+"r": 0.82,
 "s": [
 [
 0.0,
@@ -5293,7 +5293,7 @@
 "Le 23 décembre 1598, 21 décembre selon d'autres sources, les Mapuche de Pelantaru tuent le gouverneur Martín García Óñez de Loyola."
 ],
 [
-10.51,
+10.27,
 "Elle provoque un soulèvement général et la destruction de sept villes espagnoles."
 ],
 [
@@ -5326,9 +5326,9 @@
 ]
 },
 "evt-1598-mort-de-feodor-ier-et-debut-du-temps-des-troubles": {
-"d": 19.68,
-"h": "0ca915de4f",
-"r": 0.83,
+"d": 19.36,
+"h": "bf5dec595e",
+"r": 0.84,
 "s": [
 [
 0.0,
@@ -5346,7 +5346,7 @@
 },
 "evt-1599-massacre-d-acoma": {
 "d": 24.08,
-"h": "e510395d71",
+"h": "9c0a55bdfa",
 "r": 0.76,
 "s": [
 [
@@ -5354,7 +5354,7 @@
 "Massacre d'Acoma."
 ],
 [
-1.44,
+1.42,
 "Après la mort de 12 Espagnols dont Juan de Zaldívar le 4 décembre 1598, Vicente de Zaldívar attaque Acoma du 22 au 24 janvier 1599 : de 800 à 1000 morts selon les sources, environ 20 pour cent de la population estimée, et environ 500 prisonniers."
 ],
 [
@@ -5368,31 +5368,31 @@
 ]
 },
 "evt-1602-compagnie-neerlandaise-des-indes-orientales": {
-"d": 20.24,
-"h": "b0a4ede61c",
-"r": 0.86,
+"d": 19.44,
+"h": "10f28e69fa",
+"r": 0.83,
 "s": [
 [
 0.0,
 "Compagnie néerlandaise des Indes orientales."
 ],
 [
-2.36,
+1.82,
 "Créée le 20 mars 1602 par les États généraux des Provinces-Unies, la VOC est une société anonyme dont le capital est coté en Bourse, administrée par six chambres dont celle d'Amsterdam."
 ],
 [
-12.49,
+11.29,
 "En 1619, elle rase une cité et fonde Batavia, sa capitale en Asie, aujourd'hui Jakarta."
 ],
 [
-17.96,
+17.18,
 "Elle est dissoute en 1799."
 ]
 ]
 },
 "evt-1603-le-shogunat-tokugawa": {
 "d": 9.12,
-"h": "37db2975fe",
+"h": "f3744c6db4",
 "r": 0.78,
 "s": [
 [
@@ -5400,30 +5400,30 @@
 "En 1603. Le shogunat Tokugawa."
 ],
 [
-3.23,
+3.21,
 "Tokugawa Ieyasu, vainqueur à Sekigahara, 1600, devient shogun : deux siècles et demi de paix."
 ]
 ]
 },
 "evt-1606-janszoon-au-cap-york": {
-"d": 17.36,
-"h": "a85b249e76",
-"r": 0.81,
+"d": 17.6,
+"h": "1da5d740ea",
+"r": 0.86,
 "s": [
 [
 0.0,
 "Janszoon au cap York."
 ],
 [
-1.58,
+1.22,
 "Fin février ou début mars 1606, Willem Janszoon, Duyfken, longe la côte ouest du cap York : premier contact européen enregistré avec le continent australien."
 ],
 [
-10.11,
+10.49,
 "Une tentative d'enlèvement d'hommes wik par l'équipage provoque un affrontement."
 ],
 [
-13.94,
+14.16,
 "Environ neuf marins meurent et le navire fait demi-tour au cap Keerweer."
 ]
 ]
@@ -5448,20 +5448,20 @@
 ]
 },
 "evt-1606-torres-franchit-le-detroit-de-torres": {
-"d": 11.52,
-"h": "d7d67c47ea",
-"r": 0.9,
+"d": 12.0,
+"h": "b51884115a",
+"r": 0.85,
 "s": [
 [
 0.0,
 "En 1606. Torres franchit le détroit de Torres."
 ],
 [
-3.35,
+3.41,
 "Luis Váez de Torres passe entre la Nouvelle-Guinée et l'Australie en gagnant Manille, où il arrive en mai 1607."
 ],
 [
-9.1,
+9.44,
 "L'article ne donne pas la date exacte du passage."
 ]
 ]
@@ -5584,8 +5584,8 @@
 ]
 },
 "evt-1609-premieres-reductions-jesuites": {
-"d": 20.8,
-"h": "1de9a371ce",
+"d": 20.88,
+"h": "32512740b5",
 "r": 0.75,
 "s": [
 [
@@ -5721,11 +5721,8 @@
 ]
 },
 "evt-1618-defenestration-de-prague": {
-"d": 20.4,
-"h": "1eac7f99cb",
-"n": [
-"Thurn"
-],
+"d": 19.68,
+"h": "0b61371738",
 "r": 0.85,
 "s": [
 [
@@ -5737,7 +5734,7 @@
 "Le 23 mai 1618 selon la tradition, à la chancellerie du château de Prague, des nobles protestants menés par le comte Thurn jettent par la fenêtre deux régents catholiques et leur secrétaire, qui survivent à la chute."
 ],
 [
-12.45,
+12.31,
 "Cette défenestration, souvent appelée la seconde défenestration de Prague, la numérotation varie selon les auteurs, contribue au déclenchement de la guerre de Trente Ans."
 ]
 ]
@@ -5762,16 +5759,16 @@
 ]
 },
 "evt-1619-batavia": {
-"d": 8.08,
-"h": "a1ad75d457",
-"r": 0.84,
+"d": 7.6,
+"h": "a070395acd",
+"r": 0.87,
 "s": [
 [
 0.0,
 "En 1619. Batavia."
 ],
 [
-2.29,
+2.27,
 "La VOC fonde Batavia sur les ruines de Jayakarta et en fait la capitale de son réseau asiatique."
 ]
 ]
@@ -5846,15 +5843,15 @@
 },
 "evt-1625-fondation-de-nouvelle-amsterdam": {
 "d": 14.4,
-"h": "72803d66ea",
-"r": 0.82,
+"h": "88dd16747b",
+"r": 0.75,
 "s": [
 [
 0.0,
 "Fondation de Nouvelle-Amsterdam."
 ],
 [
-2.22,
+2.2,
 "La colonie néerlandaise commence en 1624, avec les premiers colons sur Governors Island. 1625 est la date de fondation commémorée par le sceau de la ville."
 ],
 [
@@ -5951,20 +5948,20 @@
 ]
 },
 "evt-1631-bataille-de-breitenfeld": {
-"d": 14.88,
-"h": "7b380b3f21",
-"r": 0.85,
+"d": 14.48,
+"h": "fb451ea4c7",
+"r": 0.87,
 "s": [
 [
 0.0,
 "Bataille de Breitenfeld."
 ],
 [
-1.64,
+1.68,
 "Le 17 septembre 1631, à Breitenfeld, près de Leipzig, les forces suédoises et saxonnes de Gustave deux Adolphe battent l'armée impériale de Tilly et la Ligue catholique."
 ],
 [
-11.78,
+11.5,
 "La victoire ouvre à la Suède une campagne vers le sud de l'Allemagne."
 ]
 ]
@@ -5993,20 +5990,20 @@
 ]
 },
 "evt-1633-expulsion-des-jesuites-d-ethiopie": {
-"d": 16.32,
-"h": "2bd16f4087",
-"r": 0.71,
+"d": 16.48,
+"h": "e148a8d989",
+"r": 0.68,
 "s": [
 [
 0.0,
 "Expulsion des jésuites d'Éthiopie."
 ],
 [
-2.02,
+2.2,
 "Dès son avènement, 1632, l'empereur Fasilidas rétablit l'Église orthodoxe et éloigne les jésuites de sa cour, à Frémone."
 ],
 [
-9.65,
+9.89,
 "Le patriarche Afonso Mendes est exilé entre 1633 et 1634 et Gondar est fondée en 1636."
 ]
 ]
@@ -6065,28 +6062,28 @@
 ]
 },
 "evt-1638-fondation-de-la-nouvelle-suede": {
-"d": 15.12,
-"h": "6883c27a44",
-"r": 0.76,
+"d": 15.04,
+"h": "de214d7d86",
+"r": 0.77,
 "s": [
 [
 0.0,
 "Fondation de la Nouvelle-Suède."
 ],
 [
-2.1,
+2.12,
 "L'expédition de Peter Minuit mouille le 29 mars 1638 et construit Fort Christina sur le site actuel de Wilmington, première implantation européenne permanente de la vallée de la Delaware."
 ],
 [
-12.14,
+11.88,
 "Stuyvesant la prend le 15 septembre 1655."
 ]
 ]
 },
 "evt-1639-le-shogunat-restreint-le-commerce-exterieur-1639": {
-"d": 13.92,
-"h": "bbacf3c8eb",
-"r": 0.9,
+"d": 14.4,
+"h": "f7e2dfcb49",
+"r": 0.87,
 "s": [
 [
 0.0,
@@ -6097,15 +6094,15 @@
 "En 1639, après la révolte de Shimabara, 1637, le shogunat expulse les Portugais."
 ],
 [
-9.33,
+10.03,
 "Seuls Néerlandais et Chinois commercent à Nagasaki, et le Japon n'est pas totalement fermé."
 ]
 ]
 },
 "evt-1641-parlement-de-quilin": {
 "d": 23.2,
-"h": "4c5439aa5f",
-"r": 0.86,
+"h": "440621d895",
+"r": 0.82,
 "s": [
 [
 0.0,
@@ -6160,31 +6157,31 @@
 ]
 },
 "evt-1642-tasman-atteint-la-tasmanie": {
-"d": 17.44,
-"h": "3b9375a604",
-"r": 0.72,
+"d": 17.6,
+"h": "3c683b921f",
+"r": 0.74,
 "s": [
 [
 0.0,
 "Tasman atteint la Tasmanie. Le 24 novembre 1642, Abel Tasman aperçoit la côte occidentale de la Tasmanie."
 ],
 [
-6.91,
+6.89,
 "Il nomme la terre Van Diemen's Land, Anthony van Diemen, gouverneur général des Indes néerlandaises."
 ],
 [
-12.07,
+12.11,
 "Il ne fait qu'un bref débarquement sur la côte sud-est le 23 décembre."
 ],
 [
-15.56,
+15.68,
 "Les coordonnées sont approximatives."
 ]
 ]
 },
 "evt-1642-tasman-en-nouvelle-zelande": {
-"d": 17.04,
-"h": "9f68de3405",
+"d": 16.32,
+"h": "ada10ab535",
 "r": 0.8,
 "s": [
 [
@@ -6196,7 +6193,7 @@
 "Le 13 décembre 1642, Tasman devient le premier Européen connu à apercevoir la Nouvelle-Zélande."
 ],
 [
-7.59,
+7.61,
 "Les 18 à 19 décembre, à Mohua, baie Golden, une pirogue māori, probablement de Ngāti Tūmatakōkiri, éperonne un canot et quatre marins sont tués."
 ]
 ]
@@ -6281,9 +6278,9 @@
 ]
 },
 "evt-1648-soulevement-cosaque-de-khmelnytsky": {
-"d": 18.08,
-"h": "8f54d404f6",
-"r": 0.74,
+"d": 18.4,
+"h": "e12dc506b3",
+"r": 0.84,
 "s": [
 [
 0.0,
@@ -6294,7 +6291,7 @@
 "En 1648, Bohdan Khmelnytsky prend la tête des Cosaques de la Sich zaporogue, avec l'appui des Tatars de Crimée, et soulève une grande partie de l'Ukraine contre la noblesse polonaise de la Pologne-Lituanie."
 ],
 [
-13.46,
+13.43,
 "La première phase du conflit se conclut par le traité de Zboriv, signé en août 1649."
 ]
 ]
@@ -6342,16 +6339,19 @@
 ]
 },
 "evt-1652-fondation-du-cap": {
-"d": 6.88,
-"h": "df28097b1d",
-"r": 0.82,
+"d": 6.72,
+"h": "c0464389fc",
+"n": [
+"Jan"
+],
+"r": 0.86,
 "s": [
 [
 0.0,
 "En 1652. Fondation du Cap."
 ],
 [
-2.75,
+2.63,
 "Jan van Riebeeck crée une station de ravitaillement de la Compagnie des Indes orientales."
 ]
 ]
@@ -6478,9 +6478,9 @@
 ]
 },
 "evt-1665-bataille-de-mbwila": {
-"d": 6.64,
-"h": "60edb357e1",
-"r": 0.84,
+"d": 6.88,
+"h": "c125232ed7",
+"r": 0.87,
 "s": [
 [
 0.0,
@@ -6494,8 +6494,8 @@
 },
 "evt-1666-les-alaouites-au-maroc": {
 "d": 8.8,
-"h": "2835f8046f",
-"r": 0.86,
+"h": "43fea8f9ce",
+"r": 0.85,
 "s": [
 [
 0.0,
@@ -6523,7 +6523,7 @@
 },
 "evt-1668-mission-de-san-vitores-a-guam": {
 "d": 10.8,
-"h": "6267f05db5",
+"h": "dbe8a1fb22",
 "r": 0.84,
 "s": [
 [
@@ -6531,7 +6531,7 @@
 "Mission de San Vitores à Guam."
 ],
 [
-2.56,
+2.0,
 "Le 15 juin 1668, Diego Luis de San Vitores arrive à Guam et y fonde la première mission permanente, début de la colonisation espagnole des Mariannes."
 ]
 ]
@@ -6555,24 +6555,24 @@
 ]
 },
 "evt-1670-guerres-hispano-chamorro": {
-"d": 24.56,
-"h": "a4856585bc",
-"r": 0.83,
+"d": 24.32,
+"h": "e0f9d3829f",
+"r": 0.76,
 "s": [
 [
 0.0,
 "Guerres hispano-chamorro."
 ],
 [
-1.78,
+1.58,
 "Les guerres hispano-chamorro, de 1670 à 1699 environ, durent près de vingt-cinq ans après la mort du père San Vitores, 1672."
 ],
 [
-11.31,
+11.35,
 "La révolte de Yura, 1683 ou 1684, manque d'effacer la mission."
 ],
 [
-16.69,
+16.35,
 "Épidémies, guerre et déplacements font tomber la population, estimée avant contact entre 20000 et 100000 habitants, à 3672 en 1710."
 ]
 ]
@@ -6631,20 +6631,23 @@
 ]
 },
 "evt-1680-revolte-des-pueblos": {
-"d": 18.72,
-"h": "9ede9e5b30",
-"r": 0.85,
+"d": 20.0,
+"h": "0782b96e4a",
+"n": [
+"Popé"
+],
+"r": 0.84,
 "s": [
 [
 0.0,
 "Révolte des Pueblos."
 ],
 [
-1.54,
+1.44,
 "Conduits par Popé, Po'pay, de San Juan, Ohkay Owingeh, les Pueblos se soulèvent le 10 août 1680 : environ 400 personnes sont tuées, dont 21 des 33 prêtres franciscains, et les quelque 2000 colons restants fuient vers El Paso del Norte."
 ],
 [
-14.88,
+15.88,
 "Diego de Vargas reprend Santa Fe en septembre 1692."
 ]
 ]
@@ -6740,8 +6743,8 @@
 ]
 },
 "evt-1688-guerre-de-la-ligue-d-augsbourg": {
-"d": 27.2,
-"h": "c7b5d8efe7",
+"d": 27.12,
+"h": "7f59567432",
 "r": 0.85,
 "s": [
 [
@@ -6757,7 +6760,7 @@
 "Les troupes françaises ravagent le Palatinat de 1688 à 1689, en incendiant Heidelberg et en rasant Mannheim."
 ],
 [
-21.1,
+21.38,
 "Le traité de Ryswick, 1697, laisse à la France l'Alsace, dont Strasbourg."
 ]
 ]
@@ -6801,9 +6804,9 @@
 ]
 },
 "evt-1691-san-basilio-de-palenque": {
-"d": 27.44,
-"h": "c49fb662bd",
-"r": 0.76,
+"d": 28.08,
+"h": "5234ebdbfd",
+"r": 0.73,
 "s": [
 [
 0.0,
@@ -6822,18 +6825,18 @@
 "Par un décret de 1691, la Couronne garantit la liberté des habitants du palenque s'ils cessent d'accueillir de nouveaux fugitifs."
 ],
 [
-17.93,
+17.97,
 "Un accord de 1713 leur reconnaît leurs terres."
 ],
 [
-20.94,
+20.91,
 "Le village, où se parle le créole palenquero, est proclamé chef-d'œuvre du patrimoine oral et immatériel de l'humanité en 2005."
 ]
 ]
 },
 "evt-1694-destruction-de-palmares": {
-"d": 25.12,
-"h": "d257489d7e",
+"d": 25.44,
+"h": "86abefe78a",
 "r": 0.82,
 "s": [
 [
@@ -6845,38 +6848,38 @@
 "En février 1694, dans la nuit du 5 février, après un siège de 42 jours, les troupes de Domingos Jorge Velho prennent la Cerca do Macaco, capitale du quilombo de Palmares, actif depuis 1605 environ."
 ],
 [
-13.93,
+14.03,
 "Zumbi, capturé vivant après la chute de Macaco, est décapité le 20 novembre 1695."
 ],
 [
-20.0,
+20.26,
 "Les estimations de population, de 11000 jusqu'à 30000 habitants selon les auteurs, sont discutées."
 ]
 ]
 },
 "evt-1695-or-du-minas-gerais": {
-"d": 14.32,
-"h": "7b81c2a842",
-"r": 0.77,
+"d": 14.56,
+"h": "e4fed798e6",
+"r": 0.73,
 "s": [
 [
 0.0,
 "Or du Minas Gerais. Manuel Borba Gato trouve de l'or au Rio das Velhas en 1695 : c'est le début de la ruée."
 ],
 [
-7.29,
+7.51,
 "Vila Rica est établie en 1698."
 ],
 [
-10.43,
+10.53,
 "Environ 800 tonnes d'or sont officiellement envoyées au Portugal au dix-huitième siècle."
 ]
 ]
 },
 "evt-1697-chute-de-nojpeten": {
-"d": 14.64,
-"h": "9e6fb3bf89",
-"r": 0.78,
+"d": 13.92,
+"h": "7fbd85861d",
+"r": 0.8,
 "s": [
 [
 0.0,
@@ -6887,11 +6890,11 @@
 "En mars 1697, assaut lancé le 10, Martín de Ursúa prend la capitale des Itzás, sur une île du lac Petén Itzá."
 ],
 [
-9.29,
+9.07,
 "C'est l'un des derniers royaumes mayas à tomber aux mains des conquérants."
 ],
 [
-12.24,
+11.64,
 "Nojpetén devient la ville actuelle de Flores."
 ]
 ]
@@ -6927,16 +6930,16 @@
 ]
 },
 "evt-1699-fort-maurepas-debut-de-la-louisiane-francaise": {
-"d": 13.12,
-"h": "6702025485",
-"r": 0.82,
+"d": 12.8,
+"h": "1495ca50a5",
+"r": 0.81,
 "s": [
 [
 0.0,
 "Fort Maurepas, début de la Louisiane française."
 ],
 [
-2.58,
+2.62,
 "En 1699, Iberville fonde Fort Maurepas, à l'actuelle Ocean Springs, Mississippi, sur la baie de Biloxi : il sert de point de départ à la colonisation française de la Louisiane."
 ]
 ]
@@ -7196,23 +7199,23 @@
 ]
 },
 "evt-1720-le-tibet-sous-protectorat-qing": {
-"d": 15.68,
-"h": "5844610fd4",
+"d": 16.48,
+"h": "57c385c038",
 "n": [
 "Qing"
 ],
-"r": 0.77,
+"r": 0.72,
 "s": [
 [
 0.0,
 "Le Tibet sous protectorat Qing."
 ],
 [
-2.16,
+2.2,
 "En 1720, une armée qing et tibétaine chasse du Tibet les Dzoungars, qui l'avaient envahi en 1717."
 ],
 [
-7.75,
+8.03,
 "Les Qing y exercent ensuite un protectorat, terme débattu, avec deux résidents impériaux, amban, à Lhassa dès 1727 à 1728."
 ]
 ]
@@ -7249,8 +7252,8 @@
 ]
 },
 "evt-1721-hans-egede-au-groenland": {
-"d": 17.84,
-"h": "200a1aa32b",
+"d": 16.72,
+"h": "ce4c742ba1",
 "r": 0.78,
 "s": [
 [
@@ -7258,38 +7261,38 @@
 "Hans Egede au Groenland."
 ],
 [
-1.96,
+2.08,
 "Le missionnaire Hans Egede quitte Bergen le 2 mai 1721 et fonde la colonie de l'Espoir sur l'île de Kangeq le 3 juillet."
 ],
 [
-9.03,
+8.45,
 "Une expédition royale déplace la colonie en 1728 sur la terre ferme, à Godt-Haab, future Nuuk."
 ],
 [
-14.76,
+13.52,
 "Cette date marque le début de la colonisation danoise du Groenland."
 ]
 ]
 },
 "evt-1721-revolte-des-comuneros-du-paraguay": {
-"d": 24.72,
-"h": "e2dce1c3f5",
-"r": 0.77,
+"d": 25.92,
+"h": "f273bafa60",
+"r": 0.78,
 "s": [
 [
 0.0,
 "Révolte des comuneros du Paraguay."
 ],
 [
-1.9,
+2.3,
 "Le juge José de Antequera prend la tête du gouvernement d'Asunción en août 1721, il se proclame gouverneur en 1722 selon certains récits."
 ],
 [
-10.23,
+10.87,
 "La révolte, 1721 à 1725, puis 1730 à 1735, vise surtout les jésuites."
 ],
 [
-16.53,
+17.27,
 "Antequera est condamné à Lima : sur l'ordre du vice-roi, des soldats tirent sur lui le 5 juillet 1731 alors qu'il va à l'échafaud, puis son corps est décapité."
 ]
 ]
@@ -7394,8 +7397,8 @@
 },
 "evt-1729-revolte-des-natchez": {
 "d": 23.04,
-"h": "2902a1316f",
-"r": 0.8,
+"h": "233782abbb",
+"r": 0.76,
 "s": [
 [
 0.0,
@@ -7410,22 +7413,22 @@
 "De 1739 à 1740, la nation, réduite à des réfugiés dispersés, cesse d'exister comme entité politique distincte."
 ],
 [
-18.18,
+18.16,
 "Les Natchez se réinstallent chez les Creeks dès 1741 et subsistent au sein de la nation muscogee."
 ]
 ]
 },
 "evt-1733-fondation-de-savannah": {
-"d": 10.56,
-"h": "b24dff811c",
-"r": 0.76,
+"d": 10.8,
+"h": "daf5248d5c",
+"r": 0.8,
 "s": [
 [
 0.0,
 "Fondation de Savannah."
 ],
 [
-1.44,
+1.56,
 "Au début de février 1733, entre le premier et le 12 février, James Oglethorpe et les premiers colons s'installent à Yamacraw Bluff, où ils rencontrent le chef Tomochichi."
 ]
 ]
@@ -7492,9 +7495,9 @@
 ]
 },
 "evt-1739-vice-royaute-de-nouvelle-grenade": {
-"d": 13.68,
-"h": "f7410db60c",
-"r": 0.81,
+"d": 13.52,
+"h": "0810475795",
+"r": 0.79,
 "s": [
 [
 0.0,
@@ -7505,7 +7508,7 @@
 "Créée le 7 mai 1717, supprimée en 1723, elle est rétablie le 20 août 1739 avec Bogotá pour capitale."
 ],
 [
-9.93,
+9.67,
 "Elle englobe alors la Colombie, l'Équateur, le Panama et le Venezuela actuels."
 ]
 ]
@@ -7554,15 +7557,15 @@
 },
 "evt-1742-rebellion-de-juan-santos-atahualpa": {
 "d": 24.8,
-"h": "cd396a56de",
-"r": 0.8,
+"h": "a40c989492",
+"r": 0.81,
 "s": [
 [
 0.0,
 "Rébellion de Juan Santos Atahualpa."
 ],
 [
-1.66,
+1.96,
 "En 1742, Juan Santos Atahualpa soulève les Asháninka du Gran Pajonal et leurs voisins, Yanesha, Shipibo, Piro…, rejoints par d'anciens esclaves africains des missions, et chasse missionnaires et Espagnols de la forêt centrale du Pérou."
 ],
 [
@@ -7574,7 +7577,7 @@
 "La région reste fermée à la colonisation pendant plus d'un siècle."
 ],
 [
-22.4,
+22.36,
 "La date de la mort de Juan Santos est inconnue."
 ]
 ]
@@ -7618,8 +7621,8 @@
 ]
 },
 "evt-1752-les-qing-aneantissent-les-dzoungars": {
-"d": 15.28,
-"h": "c7da3951aa",
+"d": 14.96,
+"h": "2ab7e096a6",
 "r": 0.73,
 "s": [
 [
@@ -7627,7 +7630,7 @@
 "Les Qing anéantissent les Dzoungars."
 ],
 [
-2.1,
+2.08,
 "Conquête qing du khanat dzoungar dans les années 1750, campagne finale de 1752 à 1758: la Dzoungarie, dépeuplée par les massacres, la variole et les fuites, est incorporée avec le bassin du Tarim dans le Xinjiang."
 ]
 ]
@@ -7751,20 +7754,20 @@
 ]
 },
 "evt-1759-bataille-des-plaines-d-abraham": {
-"d": 12.72,
-"h": "d9b0f957b6",
-"r": 0.8,
+"d": 12.8,
+"h": "6d8801cf8f",
+"r": 0.77,
 "s": [
 [
 0.0,
 "Bataille des plaines d'Abraham. Le 13 septembre 1759, James Wolfe bat Montcalm devant Québec."
 ],
 [
-6.13,
+6.43,
 "Wolfe meurt, Montcalm le lendemain. Québec capitule le 18 septembre."
 ],
 [
-9.86,
+10.1,
 "Montréal se rend le 8 septembre 1760."
 ]
 ]
@@ -7854,9 +7857,9 @@
 ]
 },
 "evt-1763-proclamation-royale": {
-"d": 22.16,
-"h": "388edbbd83",
-"r": 0.84,
+"d": 22.4,
+"h": "61ffe9167f",
+"r": 0.85,
 "s": [
 [
 0.0,
@@ -7871,7 +7874,7 @@
 "Le texte, parfois comparé à une Magna Carta des droits autochtones, est un fondement juridique des droits fonciers autochtones au Canada."
 ],
 [
-18.4,
+18.56,
 "On débat de savoir s'il crée ces droits ou reconnaît des droits préexistants."
 ]
 ]
@@ -7957,9 +7960,9 @@
 ]
 },
 "evt-1767-expulsion-des-jesuites": {
-"d": 14.32,
-"h": "b27d544aaa",
-"r": 0.8,
+"d": 14.24,
+"h": "eebae7da1c",
+"r": 0.84,
 "s": [
 [
 0.0,
@@ -7977,7 +7980,7 @@
 },
 "evt-1767-wallis-a-tahiti": {
 "d": 12.32,
-"h": "08dd6aeb03",
+"h": "8940fc10ab",
 "r": 0.83,
 "s": [
 [
@@ -7995,9 +7998,9 @@
 ]
 },
 "evt-1768-bougainville-aux-nouvelles-hebrides": {
-"d": 16.48,
-"h": "74d71da10c",
-"r": 0.83,
+"d": 16.24,
+"h": "f4dcf19f51",
+"r": 0.84,
 "s": [
 [
 0.0,
@@ -8010,8 +8013,8 @@
 ]
 },
 "evt-1768-traite-de-fort-stanwix": {
-"d": 9.68,
-"h": "ff5b53b008",
+"d": 10.0,
+"h": "f27d80cad6",
 "r": 0.8,
 "s": [
 [
@@ -8056,8 +8059,8 @@
 },
 "evt-1769-fondation-de-la-mission-de-san-diego": {
 "d": 12.16,
-"h": "bd8297e0db",
-"r": 0.74,
+"h": "83e4043193",
+"r": 0.85,
 "s": [
 [
 0.0,
@@ -8136,8 +8139,8 @@
 },
 "evt-1774-acte-de-quebec": {
 "d": 12.16,
-"h": "3f42a3b5d0",
-"r": 0.84,
+"h": "42a5b6048d",
+"r": 0.86,
 "s": [
 [
 0.0,
@@ -8166,8 +8169,8 @@
 },
 "evt-1774-traite-de-kucuk-kaynarca": {
 "d": 35.6,
-"h": "325ad4df43",
-"r": 0.78,
+"h": "8e219dfa5f",
+"r": 0.81,
 "s": [
 [
 0.0,
@@ -8211,8 +8214,8 @@
 ]
 },
 "evt-1776-declaration-d-independance-des-etats-unis": {
-"d": 16.56,
-"h": "0e9075dc29",
+"d": 16.64,
+"h": "e5cb0ae3bb",
 "r": 0.81,
 "s": [
 [
@@ -8230,8 +8233,8 @@
 ]
 },
 "evt-1776-presidio-de-san-francisco": {
-"d": 8.72,
-"h": "14eac0c323",
+"d": 8.0,
+"h": "973b0a0021",
 "r": 0.84,
 "s": [
 [
@@ -8239,7 +8242,7 @@
 "Présidio de San Francisco."
 ],
 [
-2.11,
+1.62,
 "Le présidio de San Francisco est établi en 1776 par la Nouvelle-Espagne, en lien avec la mission Dolores voisine."
 ]
 ]
@@ -8316,24 +8319,24 @@
 ]
 },
 "evt-1778-cook-a-nootka-et-la-crise-de-1789": {
-"d": 20.24,
-"h": "31103da7a9",
-"r": 0.68,
+"d": 20.48,
+"h": "25be40af99",
+"r": 0.72,
 "s": [
 [
 0.0,
 "Cook à Nootka et la crise de 1789. James Cook visite Nootka Sound en 1778."
 ],
 [
-6.09,
+6.11,
 "En 1789, l'Espagnol Martínez saisit des navires britanniques et fonde Fort San Miguel à Yuquot."
 ],
 [
-12.27,
+11.81,
 "La convention de Nootka du 28 octobre 1790 ouvre la côte aux deux puissances."
 ],
 [
-16.9,
+17.02,
 "Les Nuu-chah-nulth de Maquinna en sont les acteurs mais non signataires."
 ]
 ]
@@ -8396,9 +8399,9 @@
 ]
 },
 "evt-1780-revolte-de-tupac-amaru-ii": {
-"d": 22.08,
-"h": "23d0765d1e",
-"r": 0.76,
+"d": 22.32,
+"h": "785d55d1da",
+"r": 0.79,
 "s": [
 [
 0.0,
@@ -8419,20 +8422,20 @@
 ]
 },
 "evt-1781-revolte-des-comuneros-de-nouvelle-grenade": {
-"d": 14.48,
-"h": "9cfd1a3e49",
-"r": 0.75,
+"d": 14.4,
+"h": "f928c7afcc",
+"r": 0.78,
 "s": [
 [
 0.0,
 "Révolte des comuneros de Nouvelle-Grenade."
 ],
 [
-2.52,
+2.56,
 "Elle commence le 16 mars 1781 à Socorro, contre les hausses d'impôts."
 ],
 [
-6.63,
+6.83,
 "Juan Francisco Berbeo mène plus de 20000 insurgés, dont environ la moitié d'autochtones, vers Bogotá, jusqu'à l'accord de Zipaquirá du 5 juin."
 ]
 ]
@@ -8564,9 +8567,9 @@
 ]
 },
 "evt-1786-paix-entre-les-comanches-et-le-nouveau-mexique": {
-"d": 27.04,
-"h": "4557d57472",
-"r": 0.82,
+"d": 27.12,
+"h": "3ed718ea5e",
+"r": 0.81,
 "s": [
 [
 0.0,
@@ -8577,15 +8580,15 @@
 "Le 25 février 1786, le chef comanche Ecueracapa entre à Santa Fe pour négocier avec le gouverneur Juan Bautista de Anza."
 ],
 [
-10.27,
+10.85,
 "La paix, scellée à Pecos, ouvre aux Comanches le commerce à Santa Fe, Pecos et Taos et prévoit une action commune contre les Apaches."
 ],
 [
-17.45,
+18.03,
 "Un accord comparable avait été conclu au Texas en 1785."
 ],
 [
-21.36,
+21.94,
 "Selon certains historiens, le Nouveau-Mexique devient jusqu'en 1821 une sorte de protectorat comanche."
 ]
 ]
@@ -8648,15 +8651,15 @@
 },
 "evt-1789-conjuration-du-minas-gerais": {
 "d": 13.76,
-"h": "f8ebd08f7f",
-"r": 0.83,
+"h": "00249c3bf2",
+"r": 0.85,
 "s": [
 [
 0.0,
 "Conjuration du Minas Gerais."
 ],
 [
-1.6,
+1.62,
 "Des notables de Vila Rica préparent un soulèvement contre la derrama, impôt de rattrapage sur l'or, mais le complot est dénoncé en 1789."
 ],
 [
@@ -8809,16 +8812,16 @@
 ]
 },
 "evt-1792-fondation-de-freetown": {
-"d": 10.0,
-"h": "fbc2330c3c",
-"r": 0.83,
+"d": 10.08,
+"h": "a1a2d931ba",
+"r": 0.85,
 "s": [
 [
 0.0,
 "En 1792. Fondation de Freetown."
 ],
 [
-3.03,
+3.05,
 "Des Loyalistes noirs, anciens esclaves libérés venus de Nouvelle-Écosse, fondent Freetown sur des terres temné, sous patronage britannique."
 ]
 ]
@@ -8942,7 +8945,7 @@
 },
 "evt-1794-fallen-timbers": {
 "d": 15.76,
-"h": "77125d6883",
+"h": "0dba7acdd4",
 "n": [
 "Blue"
 ],
@@ -8982,8 +8985,8 @@
 ]
 },
 "evt-1795-kamehameha-unifie-le-royaume-d-hawai": {
-"d": 13.2,
-"h": "81cf5c1ee8",
+"d": 13.44,
+"h": "d88fa1d01c",
 "r": 0.75,
 "s": [
 [
@@ -8991,22 +8994,22 @@
 "Kamehameha unifie le royaume d'Hawaï. En 1795, Kamehameha premier conquiert Maui, Lānai et Molokai, puis Oahu."
 ],
 [
-8.17,
+8.03,
 "La suprématie que lui reconnaît le chef de Kauai en 1810 achève l'unification du royaume d'Hawaï."
 ]
 ]
 },
 "evt-1795-traite-de-greenville": {
-"d": 11.84,
-"h": "5fe7d04111",
-"r": 0.88,
+"d": 12.16,
+"h": "d59040d2fa",
+"r": 0.85,
 "s": [
 [
 0.0,
 "Traité de Greenville."
 ],
 [
-1.48,
+1.42,
 "Signé le 3 août 1795 à Greenville, Ohio, entre la Confédération de l'Ouest et les États-Unis, les nations cèdent de vastes parties de l'Ohio actuel et n'en gardent qu'une petite portion au nord-ouest."
 ]
 ]
@@ -9032,7 +9035,7 @@
 },
 "evt-1797-deportation-des-garifunas": {
 "d": 25.68,
-"h": "d828d593b6",
+"h": "27d39c8d00",
 "r": 0.8,
 "s": [
 [
@@ -9137,9 +9140,9 @@
 ]
 },
 "evt-1802-arrivee-de-l-expedition-leclerc-a-saint-domingue": {
-"d": 13.28,
-"h": "329f02d85b",
-"r": 0.84,
+"d": 13.2,
+"h": "d12f561b3a",
+"r": 0.87,
 "s": [
 [
 0.0,
@@ -9150,7 +9153,7 @@
 "En janvier 1802, la flotte de l'expédition Leclerc atteint la baie de Samaná le 29 janvier, puis Cap-Haïtien le 3 février."
 ],
 [
-9.96,
+9.84,
 "Toussaint Louverture est arrêté et déporté en juin 1802."
 ]
 ]
@@ -9201,9 +9204,9 @@
 ]
 },
 "evt-1804-bataille-de-sitka": {
-"d": 14.16,
-"h": "ddcdc75a72",
-"r": 0.83,
+"d": 14.48,
+"h": "67ff18b0c4",
+"r": 0.84,
 "s": [
 [
 0.0,
@@ -9214,7 +9217,7 @@
 "Du premier au 4 octobre 1804, les Kiks.ádi de Sheetʼká, Sitka, affrontent les agents de la Compagnie russe d'Amérique, appuyés par la marine impériale, sloop Neva."
 ],
 [
-10.72,
+10.88,
 "Les Russes l'emportent et bâtissent ensuite la forteresse de Novoarkhangelsk."
 ]
 ]
@@ -9304,15 +9307,15 @@
 },
 "evt-1804-risdon-cove": {
 "d": 9.04,
-"h": "e60c72ed1f",
-"r": 0.81,
+"h": "9cd837df1a",
+"r": 0.82,
 "s": [
 [
 0.0,
 "Risdon Cove. Le 3 mai 1804, soldats, colons et forçats tirent sur un groupe de chasse de 100 à 300 Aborigènes."
 ],
 [
-6.13,
+6.19,
 "Selon les témoins, de 3 à 50 personnes sont tuées."
 ]
 ]
@@ -9474,9 +9477,9 @@
 ]
 },
 "evt-1809-destruction-du-boyd": {
-"d": 14.48,
-"h": "c6f804ccaa",
-"r": 0.78,
+"d": 13.04,
+"h": "d37950213c",
+"r": 0.82,
 "s": [
 [
 0.0,
@@ -9487,7 +9490,7 @@
 "En décembre 1809, à Whangaroa, des Ngāti Pou tuent entre 66 et 70 Européens du Boyd après le fouet infligé à Te Ara, fils de chef."
 ],
 [
-10.63,
+10.0,
 "Des baleiniers attaquent ensuite en 1810 le pā de Te Pahi."
 ]
 ]
@@ -9516,9 +9519,9 @@
 ]
 },
 "evt-1810-grito-de-dolores": {
-"d": 15.36,
-"h": "959f67461f",
-"r": 0.79,
+"d": 15.28,
+"h": "28ece6e7ef",
+"r": 0.85,
 "s": [
 [
 0.0,
@@ -9529,15 +9532,15 @@
 "Il est capturé puis exécuté en juillet 1811."
 ],
 [
-9.65,
+9.63,
 "José María Morelos déclare l'indépendance à Chilpancingo en 1813 et est exécuté en 1815."
 ]
 ]
 },
 "evt-1810-junte-de-bogota-20-juillet": {
-"d": 16.4,
-"h": "8fd65e689b",
-"r": 0.85,
+"d": 16.56,
+"h": "76d796b527",
+"r": 0.8,
 "s": [
 [
 0.0,
@@ -9548,14 +9551,14 @@
 "L'incident du vase de Llorente déclenche le 20 juillet 1810 une insurrection à Bogotá : une junte se forme le 20 juillet et, le lendemain, ordonne la destitution du vice-roi Amar y Borbón."
 ],
 [
-13.2,
+13.42,
 "Le 26 juillet, elle rompt avec le conseil de régence espagnol."
 ]
 ]
 },
 "evt-1810-junte-supreme-de-caracas": {
 "d": 12.64,
-"h": "25d6163cb8",
+"h": "43e6366b5a",
 "r": 0.86,
 "s": [
 [
@@ -9563,7 +9566,7 @@
 "Junte suprême de Caracas."
 ],
 [
-2.22,
+2.18,
 "Le 19 avril 1810, une junte suprême se forme à Caracas, dans le contexte de la crise de la monarchie espagnole."
 ],
 [
@@ -9798,8 +9801,8 @@
 },
 "evt-1817-l-armee-des-andes-franchit-la-cordillere": {
 "d": 17.6,
-"h": "75ce8b72e9",
-"r": 0.84,
+"h": "d9965719ac",
+"r": 0.86,
 "s": [
 [
 0.0,
@@ -9831,9 +9834,9 @@
 ]
 },
 "evt-1818-independance-du-chili": {
-"d": 18.32,
-"h": "b69c384d47",
-"r": 0.81,
+"d": 17.76,
+"h": "bd94ebda44",
+"r": 0.78,
 "s": [
 [
 0.0,
@@ -9844,11 +9847,11 @@
 "Le Chili proclame officiellement son indépendance le 12 février 1818, un an après Chacabuco."
 ],
 [
-7.09,
+7.07,
 "La victoire de San Martín à Maipú, le 5 avril 1818, la consolide."
 ],
 [
-12.99,
+12.13,
 "Les derniers bastions royalistes tombent en 1826, Chiloé, et 1827, Araucanie."
 ]
 ]
@@ -9916,30 +9919,30 @@
 },
 "evt-1819-boyaca-la-route-de-bogota-s-ouvre": {
 "d": 18.72,
-"h": "27a69a80a8",
-"r": 0.8,
+"h": "d7e5801047",
+"r": 0.77,
 "s": [
 [
 0.0,
 "Boyacá, la route de Bogotá s'ouvre."
 ],
 [
-2.56,
+2.42,
 "Le 7 août 1819, Bolívar et Santander battent l'armée royaliste au pont de Boyacá, à environ 150 kilomètres de Bogotá."
 ],
 [
-9.93,
+10.09,
 "Environ 1600 prisonniers sont faits et le vice-roi s'enfuit."
 ],
 [
-13.37,
+13.31,
 "Le colonel Barreiro et 38 officiers sont exécutés à Bogotá le 11 octobre sur ordre de Santander."
 ]
 ]
 },
 "evt-1819-fondation-de-singapour": {
 "d": 17.2,
-"h": "fbf363acf9",
+"h": "0a31b3400c",
 "r": 0.81,
 "s": [
 [
@@ -9947,7 +9950,7 @@
 "Fondation de Singapour. Le 28 janvier 1819, Stamford Raffles arrive à Singapour."
 ],
 [
-5.69,
+5.73,
 "Le traité du 6 février avec le sultan Hussein et le Temenggong lui permet d'y établir un comptoir britannique."
 ],
 [
@@ -9976,19 +9979,19 @@
 },
 "evt-1821-carabobo": {
 "d": 14.24,
-"h": "b13ca21a4b",
-"r": 0.9,
+"h": "7583cfa6f1",
+"r": 0.86,
 "s": [
 [
 0.0,
 "Carabobo."
 ],
 [
-0.9,
+0.92,
 "Le 24 juin 1821, Bolívar et Páez battent l'armée de Miguel de la Torre à Carabobo, ce qui assure l'indépendance du Venezuela."
 ],
 [
-8.41,
+8.55,
 "Puerto Cabello, dernière place royaliste, tombe entre le 8 et le 10 novembre 1823."
 ]
 ]
@@ -10036,9 +10039,9 @@
 ]
 },
 "evt-1821-independance-du-mexique": {
-"d": 18.0,
-"h": "fd6759870c",
-"r": 0.82,
+"d": 18.24,
+"h": "2c6e64d562",
+"r": 0.84,
 "s": [
 [
 0.0,
@@ -10059,8 +10062,8 @@
 ]
 },
 "evt-1821-san-martin-proclame-l-independance-du-perou": {
-"d": 16.88,
-"h": "a0a3c6fe43",
+"d": 15.84,
+"h": "a87eb8928e",
 "r": 0.81,
 "s": [
 [
@@ -10068,11 +10071,11 @@
 "San Martín proclame l'indépendance du Pérou."
 ],
 [
-2.62,
+2.46,
 "Partie de Valparaíso le 20 août 1820 avec environ 4118 soldats, l'expédition libératrice atteint Paracas, près de Pisco, le 8 septembre 1820."
 ],
 [
-12.62,
+11.63,
 "Le 28 juillet 1821, San Martín proclame l'indépendance à Lima."
 ]
 ]
@@ -10127,24 +10130,24 @@
 ]
 },
 "evt-1822-entrevue-de-guayaquil": {
-"d": 18.88,
-"h": "baa7c3e9bb",
-"r": 0.8,
+"d": 19.36,
+"h": "db9bdf5e39",
+"r": 0.82,
 "s": [
 [
 0.0,
 "Entrevue de Guayaquil. Les 26 et 27 juillet 1822, San Martín et Bolívar se rencontrent à Guayaquil."
 ],
 [
-7.35,
+7.13,
 "Bolívar annexe le port, dont l'avenir était disputé, à la Colombie."
 ],
 [
-11.07,
+10.91,
 "San Martín remet ensuite ses pouvoirs au Congrès péruvien."
 ],
 [
-13.97,
+13.95,
 "Les deux hommes divergeaient sur le régime à donner aux pays libérés, république ou monarchies constitutionnelles."
 ]
 ]
@@ -10174,8 +10177,8 @@
 },
 "evt-1822-pichincha": {
 "d": 16.16,
-"h": "2d2fc0f625",
-"r": 0.81,
+"h": "ddb016b3b9",
+"r": 0.83,
 "s": [
 [
 0.0,
@@ -10196,9 +10199,9 @@
 ]
 },
 "evt-1823-doctrine-monroe": {
-"d": 16.48,
-"h": "063f4cc8de",
-"r": 0.75,
+"d": 16.32,
+"h": "14e3dc1fee",
+"r": 0.81,
 "s": [
 [
 0.0,
@@ -10209,7 +10212,7 @@
 "Dans son message annuel du 2 décembre 1823, le président James Monroe affirme que les Amériques ne doivent plus être ouvertes à une nouvelle colonisation européenne."
 ],
 [
-10.07,
+10.15,
 "Toute tentative d'étendre le contrôle européen sur les États indépendants de la région est considérée comme une menace pour la sécurité des États-Unis."
 ]
 ]
@@ -10234,9 +10237,9 @@
 ]
 },
 "evt-1824-ayacucho": {
-"d": 19.68,
-"h": "6aec6c6617",
-"r": 0.8,
+"d": 19.92,
+"h": "021a09af7b",
+"r": 0.7,
 "s": [
 [
 0.0,
@@ -10319,7 +10322,7 @@
 },
 "evt-1825-guerre-de-java": {
 "d": 12.96,
-"h": "ccd8e0987e",
+"h": "ffb85aa797",
 "r": 0.86,
 "s": [
 [
@@ -10333,8 +10336,8 @@
 ]
 },
 "evt-1825-naissance-de-la-bolivie": {
-"d": 17.76,
-"h": "f24045eb84",
+"d": 17.36,
+"h": "30e252fb62",
 "r": 0.79,
 "s": [
 [
@@ -10350,14 +10353,14 @@
 "Le 6 août 1825, des délégués réunis à Chuquisaca signent la déclaration d'indépendance."
 ],
 [
-14.08,
+14.06,
 "Bolívar voulait rattacher la région au Pérou, et le pays reçoit son nom."
 ]
 ]
 },
 "evt-1825-parlement-de-tapihue": {
-"d": 17.28,
-"h": "9059bf58b6",
+"d": 17.36,
+"h": "6d87958a85",
 "r": 0.76,
 "s": [
 [
@@ -10365,11 +10368,11 @@
 "Parlement de Tapihue."
 ],
 [
-1.58,
+1.6,
 "En 1825, le parlement de Tapihue réunit quatorze groupes mapuches, représentés par le lonko Juan Mariluán, et la jeune république du Chili, représentée par le colonel Pedro Barnachea, pour mettre fin à la guerre à mort et fixer leurs relations."
 ],
 [
-14.66,
+14.86,
 "Mariluán reprend les armes en 1826."
 ]
 ]
@@ -10394,9 +10397,9 @@
 ]
 },
 "evt-1826-congres-de-panama": {
-"d": 18.48,
-"h": "1849a45a78",
-"r": 0.86,
+"d": 18.16,
+"h": "35046e8f88",
+"r": 0.88,
 "s": [
 [
 0.0,
@@ -10407,11 +10410,11 @@
 "Du 22 juin au 15 juillet 1826, Bolívar réunit à Panama la Grande-Colombie, le Pérou, l'Amérique centrale et le Mexique pour un projet de ligue, défense mutuelle, assemblée commune."
 ],
 [
-12.57,
+12.63,
 "Chili et Provinces-Unies déclinent, le Brésil n'envoie personne."
 ],
 [
-16.02,
+15.68,
 "Seule la Grande-Colombie ratifie le traité d'Union."
 ]
 ]
@@ -10613,7 +10616,7 @@
 },
 "evt-1831-baptist-war-jamaique": {
 "d": 16.4,
-"h": "7d1a38ca55",
+"h": "533068db7c",
 "r": 0.81,
 "s": [
 [
@@ -10724,8 +10727,8 @@
 },
 "evt-1833-retour-britannique-aux-iles-malouines-falkland": {
 "d": 29.04,
-"h": "225acde13f",
-"r": 0.81,
+"h": "7a6c60d8a6",
+"r": 0.79,
 "s": [
 [
 0.0,
@@ -10766,8 +10769,8 @@
 },
 "evt-1834-union-douaniere-allemande-zollverein": {
 "d": 8.72,
-"h": "2bd43cdd6c",
-"r": 0.83,
+"h": "5c823f6ecf",
+"r": 0.82,
 "s": [
 [
 0.0,
@@ -10781,8 +10784,8 @@
 },
 "evt-1835-declaration-d-independance-de-la-nouvelle-zelande": {
 "d": 13.52,
-"h": "d34413800b",
-"r": 0.85,
+"h": "bcc176ea9d",
+"r": 0.86,
 "s": [
 [
 0.0,
@@ -10814,8 +10817,8 @@
 ]
 },
 "evt-1835-invasion-des-chatham": {
-"d": 17.84,
-"h": "8bcd8ba353",
+"d": 16.48,
+"h": "b55480053e",
 "r": 0.8,
 "s": [
 [
@@ -10823,11 +10826,11 @@
 "Invasion des Chatham."
 ],
 [
-1.88,
+1.06,
 "Le 19 novembre 1835, environ 500 Māori ngāti mutunga et ngāti tama arrivent aux Chatham sur le Lord Rodney, bientôt suivis d'environ 400 autres le 5 décembre."
 ],
 [
-12.85,
+11.27,
 "De 160 à 300 Moriori sont tués selon les estimations, et les survivants sont asservis."
 ]
 ]
@@ -10857,7 +10860,7 @@
 },
 "evt-1835-revolte-des-males-a-salvador": {
 "d": 19.04,
-"h": "0e93186a85",
+"h": "5c5c0e7a9c",
 "r": 0.83,
 "s": [
 [
@@ -10902,15 +10905,15 @@
 },
 "evt-1836-confederation-peruvio-bolivienne": {
 "d": 20.72,
-"h": "d8ef7a8aa6",
-"r": 0.82,
+"h": "ea5bf16c7a",
+"r": 0.79,
 "s": [
 [
 0.0,
 "Confédération péruvio-bolivienne."
 ],
 [
-2.42,
+2.34,
 "Le maréchal Andrés de Santa Cruz, président de la Bolivie, entre à Lima le 15 août 1836 et décrète la Confédération le 28 octobre 1836."
 ],
 [
@@ -10973,8 +10976,8 @@
 ]
 },
 "evt-1837-rebellions-de-1837-1838-au-canada": {
-"d": 15.12,
-"h": "25849c6235",
+"d": 15.6,
+"h": "6a5e4268b5",
 "r": 0.87,
 "s": [
 [
@@ -11011,9 +11014,9 @@
 ]
 },
 "evt-1838-grand-trek": {
-"d": 10.24,
-"h": "bc85132184",
-"r": 0.87,
+"d": 10.32,
+"h": "42b1802517",
+"r": 0.85,
 "s": [
 [
 0.0,
@@ -11067,8 +11070,8 @@
 ]
 },
 "evt-1839-premiere-guerre-de-l-opium": {
-"d": 10.48,
-"h": "d3d1d367f7",
+"d": 11.12,
+"h": "784a858f92",
 "r": 0.8,
 "s": [
 [
@@ -11086,8 +11089,8 @@
 ]
 },
 "evt-1839-yungay-et-fin-de-la-confederation": {
-"d": 18.08,
-"h": "dd5108c4f7",
+"d": 19.2,
+"h": "6ef93a75dc",
 "r": 0.69,
 "s": [
 [
@@ -11095,30 +11098,30 @@
 "Yungay et fin de la Confédération."
 ],
 [
-2.18,
+2.26,
 "Le 20 janvier 1839, l'Armée unie restauratrice, Chili et Pérou, avec Bulnes et Gamarra, bat Santa Cruz à Yungay."
 ],
 [
-9.49,
+10.53,
 "Gamarra annonce la dissolution de la Confédération le 25 août 1839."
 ],
 [
-13.88,
+15.1,
 "José Miguel de Velasco la déclare dissoute le 26 octobre 1839."
 ]
 ]
 },
 "evt-1840-traite-de-waitangi": {
-"d": 19.92,
-"h": "630340d2bb",
-"r": 0.81,
+"d": 19.76,
+"h": "cdc86d500b",
+"r": 0.8,
 "s": [
 [
 0.0,
 "Traité de Waitangi."
 ],
 [
-1.8,
+1.94,
 "Le 6 février 1840, le traité est signé pour la première fois à Waitangi, une quarantaine de chefs ce jour-là."
 ],
 [
@@ -11126,22 +11129,22 @@
 "Environ 540 rangatira le signent en tout jusqu'en septembre 1840, dont 39 seulement sur la feuille anglaise."
 ],
 [
-14.59,
+14.61,
 "Les textes diffèrent, kāwanatanga contre souveraineté, et leur interprétation est encore discutée."
 ]
 ]
 },
 "evt-1840-zanzibar-capitale-d-oman": {
-"d": 10.64,
-"h": "8816ba03bf",
-"r": 0.86,
+"d": 10.56,
+"h": "8fc2da9610",
+"r": 0.87,
 "s": [
 [
 0.0,
 "Zanzibar, capitale d'Oman."
 ],
 [
-2.48,
+2.5,
 "Le sultan Saïd transfère progressivement sa cour de Mascate à Zanzibar, années 1830 à 1840, cœur du commerce d'esclaves et d'ivoire est-africain."
 ]
 ]
@@ -11166,11 +11169,8 @@
 ]
 },
 "evt-1843-affaire-de-wairau": {
-"d": 14.88,
-"h": "06cb10be51",
-"n": [
-"New"
-],
+"d": 14.32,
+"h": "f8f558bdc9",
 "r": 0.72,
 "s": [
 [
@@ -11182,14 +11182,14 @@
 "Le 17 juin 1843, à Tuamarina, l'affrontement de Wairau oppose des colons de Nelson et des Ngāti Toa pour des terres de la vallée de Wairau revendiquées par la New Zealand Company."
 ],
 [
-11.76,
+12.04,
 "Quatre Māori et 22 Européens sont tués."
 ]
 ]
 },
 "evt-1843-reconnaissance-internationale-du-royaume-d-hawai": {
-"d": 31.36,
-"h": "1e6991d371",
+"d": 30.64,
+"h": "86e2a6a013",
 "r": 0.75,
 "s": [
 [
@@ -11205,7 +11205,7 @@
 "Les États-Unis, qui avaient donné une assurance d'indépendance en décembre 1842, ne s'y associent pas."
 ],
 [
-26.14,
+26.12,
 "Le 28 novembre est commémoré sous le nom de Lā Kūokoa, jour de l'Indépendance."
 ]
 ]
@@ -11298,9 +11298,9 @@
 ]
 },
 "evt-1847-soulevement-maya-du-yucatan-guerre-des-castes": {
-"d": 17.68,
-"h": "5a468e13fc",
-"r": 0.82,
+"d": 18.08,
+"h": "44eb988d8d",
+"r": 0.85,
 "s": [
 [
 0.0,
@@ -11311,11 +11311,11 @@
 "Les Mayas se soulèvent en 1847 contre les propriétaires et le gouvernement du Yucatán, dans un soulèvement que les élites yucatèques ont appelé guerre des castes."
 ],
 [
-10.91,
+11.23,
 "Les Cruzob tiennent Chan Santa Cruz."
 ],
 [
-13.18,
+13.33,
 "L'armée mexicaine l'occupe en 1901, et les derniers combats datent de 1933."
 ]
 ]
@@ -11440,24 +11440,24 @@
 ]
 },
 "evt-1848-ruee-vers-l-or-de-californie": {
-"d": 17.2,
-"h": "fea37f8204",
-"r": 0.74,
+"d": 17.68,
+"h": "5b097be6d7",
+"r": 0.76,
 "s": [
 [
 0.0,
 "Ruée vers l'or de Californie."
 ],
 [
-2.14,
+2.12,
 "L'or est découvert le 24 janvier 1848 à Sutter's Mill, près de Coloma, par James W. Marshall."
 ],
 [
-8.03,
+8.05,
 "Environ 300000 personnes gagnent la Californie pendant la ruée, estimation, qui dure jusqu'en 1855."
 ],
 [
-14.02,
+14.38,
 "Elle dépossède et décime les peuples autochtones de Californie."
 ]
 ]
@@ -11482,9 +11482,9 @@
 ]
 },
 "evt-1850-revolte-des-taiping": {
-"d": 12.32,
-"h": "a5ef13d9fb",
-"r": 0.79,
+"d": 12.24,
+"h": "39c6368778",
+"r": 0.81,
 "s": [
 [
 0.0,
@@ -11495,7 +11495,7 @@
 "Un mouvement millénariste dirigé par Hong Xiuquan fonde un Royaume céleste dont Nankin devient le siège en 1853."
 ],
 [
-9.48,
+9.2,
 "La guerre fait environ 20 millions de morts selon les estimations."
 ]
 ]
@@ -11523,9 +11523,9 @@
 ]
 },
 "evt-1851-ruee-vers-l-or-en-australie": {
-"d": 27.2,
-"h": "303e814467",
-"r": 0.79,
+"d": 27.36,
+"h": "212bce66ce",
+"r": 0.78,
 "s": [
 [
 0.0,
@@ -11536,11 +11536,11 @@
 "Les premières découvertes d'or en Nouvelle-Galles du Sud, Ophir, février 1851, ruée proclamée le 14 mai 1851, sont suivies de la ruée sur le territoire de Victoria dès juillet 1851, Clunes, premier juillet."
 ],
 [
-14.67,
+14.93,
 "La population australienne passe d'environ 430000 habitants en 1851 à environ 1,7 million en 1871."
 ],
 [
-21.62,
+21.78,
 "Entre 1852 et 1860, environ 290000 migrants britanniques s'installent en Victoria."
 ]
 ]
@@ -11771,16 +11771,16 @@
 ]
 },
 "evt-1858-mouvement-du-roi-maori": {
-"d": 9.04,
-"h": "a13f7e96de",
-"r": 0.79,
+"d": 8.88,
+"h": "aec734926b",
+"r": 0.85,
 "s": [
 [
 0.0,
 "Mouvement du roi māori. En 1858, Pōtatau Te Wherowhero est couronné à Ngāruawāhia."
 ],
 [
-5.89,
+5.69,
 "Le Kīngitanga vise à garder les terres entre les mains des Māori."
 ]
 ]
@@ -11942,8 +11942,8 @@
 ]
 },
 "evt-1861-occupation-de-l-araucanie": {
-"d": 32.24,
-"h": "b7ebfbb719",
+"d": 32.16,
+"h": "bef234dd17",
 "r": 0.8,
 "s": [
 [
@@ -11967,7 +11967,7 @@
 "Pacification de l'Araucanie est l'expression employée par les autorités chiliennes."
 ],
 [
-26.96,
+26.8,
 "Le soulèvement de 1881 n'est pas unanime, des chefs et communautés mapuche se rangeant du côté du Chili."
 ]
 ]
@@ -12091,9 +12091,9 @@
 ]
 },
 "evt-1863-invasion-du-waikato": {
-"d": 19.68,
-"h": "faa87bd63d",
-"r": 0.79,
+"d": 19.36,
+"h": "c3d950d9ab",
+"r": 0.72,
 "s": [
 [
 0.0,
@@ -12111,8 +12111,8 @@
 },
 "evt-1863-le-recrutement-au-queensland": {
 "d": 15.12,
-"h": "9d84495ab4",
-"r": 0.81,
+"h": "87ddc42988",
+"r": 0.82,
 "s": [
 [
 0.0,
@@ -12198,9 +12198,9 @@
 ]
 },
 "evt-1864-guerre-de-la-triple-alliance": {
-"d": 25.44,
-"h": "796cf659b9",
-"r": 0.82,
+"d": 25.76,
+"h": "b50bff4100",
+"r": 0.8,
 "s": [
 [
 0.0,
@@ -12215,11 +12215,11 @@
 "Les pertes sont très disputées : les estimations avancent 175000 à 300000 morts militaires et civils, et varient fortement pour le seul Paraguay."
 ],
 [
-17.65,
+17.63,
 "Le premier mars 1870, le président López est tué à Cerro Corá, ce qui met fin à la guerre."
 ],
 [
-23.06,
+23.16,
 "Le Paraguay doit céder des territoires disputés."
 ]
 ]
@@ -12325,7 +12325,7 @@
 },
 "evt-1865-rebellion-de-morant-bay": {
 "d": 15.84,
-"h": "ed31c41825",
+"h": "f36770161f",
 "r": 0.77,
 "s": [
 [
@@ -12419,8 +12419,8 @@
 ]
 },
 "evt-1868-debut-de-la-guerre-des-dix-ans-a-cuba": {
-"d": 18.08,
-"h": "c728f4d146",
+"d": 17.76,
+"h": "bb1a8b2b83",
 "r": 0.82,
 "s": [
 [
@@ -12428,11 +12428,11 @@
 "Début de la guerre des Dix Ans à Cuba."
 ],
 [
-2.32,
+2.34,
 "Le 10 octobre 1868, Carlos Manuel de Céspedes proclame l'indépendance à La Demajagua."
 ],
 [
-8.01,
+7.71,
 "La guerre dure jusqu'en 1878 : le pacte de Zanjón est signé le 10 février, et la guerre prend fin le 28 mai 1878 avec la reddition de Maceo, après la protestation de Baraguá."
 ]
 ]
@@ -12457,47 +12457,47 @@
 ]
 },
 "evt-1868-grito-de-lares": {
-"d": 15.92,
-"h": "abcf4529ee",
-"r": 0.82,
+"d": 15.76,
+"h": "899b1b9bac",
+"r": 0.84,
 "s": [
 [
 0.0,
 "Grito de Lares. Le 23 septembre 1868, des insurgés proclament la république de Porto Rico à Lares."
 ],
 [
-7.39,
+7.23,
 "La révolte est vite écrasée par les autorités espagnoles."
 ],
 [
-10.39,
+10.23,
 "L'esclavage est aboli par la loi Moret le 22 mars 1873, avec une période de transition."
 ]
 ]
 },
 "evt-1868-guerres-de-titokowaru-et-de-te-kooti": {
-"d": 17.2,
-"h": "cf9f48b1ab",
-"r": 0.85,
+"d": 16.8,
+"h": "c5f8871860",
+"r": 0.8,
 "s": [
 [
 0.0,
 "Guerres de Tītokowaru et de Te Kooti."
 ],
 [
-2.62,
+2.48,
 "La guerre de Tītokowaru, juin 1868 à 1869, en Taranaki puis celle de Te Kooti, 1868 à 1872."
 ],
 [
-11.53,
+11.33,
 "Les guerres sont généralement tenues pour terminées en 1872, quand le roi māori accorde refuge à Te Kooti."
 ]
 ]
 },
 "evt-1868-restauration-de-meiji": {
 "d": 9.76,
-"h": "cf0d3e12b9",
-"r": 0.7,
+"h": "dbab83375f",
+"r": 0.75,
 "s": [
 [
 0.0,
@@ -12529,28 +12529,28 @@
 ]
 },
 "evt-1869-ezo-devient-hokkaido": {
-"d": 32.48,
-"h": "142b23c722",
-"r": 0.8,
+"d": 31.2,
+"h": "49db634f6f",
+"r": 0.82,
 "s": [
 [
 0.0,
 "Ezo devient Hokkaidō."
 ],
 [
-2.4,
+1.58,
 "En 1869, le gouvernement de Meiji intègre officiellement Ezo au Japon sous le nom de Hokkaidō et crée une commission de développement."
 ],
 [
-10.19,
+9.17,
 "Les terres ancestrales des Aïnous et leurs territoires de chasse et de pêche sont attribués à des colons et à des soldats-paysans, tondenhei."
 ],
 [
-16.47,
+15.21,
 "En 1899, une loi désigne les Aïnous comme anciens aborigènes et vise leur assimilation, lots agricoles, école en japonais."
 ],
 [
-24.03,
+22.53,
 "Abrogée en 1997, elle est suivie en 2019 d'une loi qui reconnaît les Aïnous comme peuple autochtone du Japon, sans prévoir de droits fonciers ou de pêche."
 ]
 ]
@@ -12568,8 +12568,8 @@
 },
 "evt-1869-premier-chemin-de-fer-transcontinental": {
 "d": 13.04,
-"h": "0ebc8eae6a",
-"r": 0.82,
+"h": "273cece4da",
+"r": 0.83,
 "s": [
 [
 0.0,
@@ -12651,20 +12651,20 @@
 ]
 },
 "evt-1871-l-arrivee-de-la-lumiere-dans-le-detroit-de-torres": {
-"d": 10.56,
-"h": "e3c796412b",
-"r": 0.72,
+"d": 10.88,
+"h": "ff91e5ccc0",
+"r": 0.84,
 "s": [
 [
 0.0,
 "L'arrivée de la Lumière dans le détroit de Torres."
 ],
 [
-2.59,
+2.61,
 "Le premier juillet 1871, la London Missionary Society débarque à Erub, île Darnley."
 ],
 [
-7.75,
+8.24,
 "Les insulaires célèbrent l'anniversaire de cet événement."
 ]
 ]
@@ -12954,24 +12954,24 @@
 ]
 },
 "evt-1878-campagne-militaire-contre-les-peuples-autochtones-de-pampa-e": {
-"d": 25.28,
-"h": "391cb6843a",
-"r": 0.83,
+"d": 25.36,
+"h": "62ff259d1b",
+"r": 0.79,
 "s": [
 [
 0.0,
 "Campagne militaire contre les peuples autochtones de Pampa et de Patagonie, Conquête du désert."
 ],
 [
-4.56,
+4.3,
 "Dirigée par Julio Roca, la campagne contre les peuples autochtones de Pampa et de Patagonie culmine de 1878 à 1884, dernier combat le 18 octobre 1884."
 ],
 [
-15.07,
+14.75,
 "Campagnes jusqu'en janvier 1885 selon d'autres sources."
 ],
 [
-18.41,
+18.05,
 "Des estimations avancent plus de 1000 Mapuche tués et plus de 15000 déplacés."
 ],
 [
@@ -13023,27 +13023,28 @@
 ]
 },
 "evt-1879-annexion-du-royaume-de-ryukyu": {
-"d": 24.8,
-"h": "22d4e1e997",
+"d": 24.48,
+"h": "9013e3f08a",
 "n": [
-"Qing"
+"Qing",
+"ryukyuans"
 ],
-"r": 0.76,
+"r": 0.73,
 "s": [
 [
 0.0,
 "Annexion du royaume de Ryūkyū."
 ],
 [
-2.18,
+1.98,
 "Tributaire de la Chine depuis 1372 et envahi par le clan Satsuma en 1609, le royaume de Ryūkyū devient un domaine japonais en 1872, puis est annexé en 1879 et transformé en préfecture d'Okinawa."
 ],
 [
-15.63,
+15.01,
 "Le roi Shō Tai est installé à Tokyo."
 ],
 [
-17.81,
+17.07,
 "Des dignitaires ryukyuans adressent des pétitions au gouvernement japonais pour revenir à l'ancienne double allégeance, et la Chine des Qing proteste."
 ]
 ]
@@ -13073,8 +13074,8 @@
 },
 "evt-1879-guerre-du-pacifique": {
 "d": 24.96,
-"h": "39b67546a7",
-"r": 0.82,
+"h": "61c5a8eb71",
+"r": 0.83,
 "s": [
 [
 0.0,
@@ -13138,8 +13139,8 @@
 },
 "evt-1879-resistance-passive-de-parihaka": {
 "d": 30.64,
-"h": "18bc6cb1f1",
-"r": 0.79,
+"h": "e1e4ef1de1",
+"r": 0.83,
 "s": [
 [
 0.0,
@@ -13150,7 +13151,7 @@
 "À Parihaka, Taranaki, village fondé vers 1866 sur des terres confisquées, Te Whiti o Rongomai et Tohu Kākahi mènent une résistance passive : à partir de mai 1879, leurs partisans labourent les terres occupées par les colons, puis reconstruisent les clôtures arrachées."
 ],
 [
-16.79,
+16.87,
 "Environ 400 laboureurs et poseurs de clôtures sont emprisonnés, beaucoup sans procès."
 ],
 [
@@ -13183,20 +13184,23 @@
 ]
 },
 "evt-1880-genocide-des-selk-nam": {
-"d": 25.12,
-"h": "406a88654f",
-"r": 0.78,
+"d": 24.8,
+"h": "07178212d7",
+"n": [
+"Dawson"
+],
+"r": 0.8,
 "s": [
 [
 0.0,
 "Génocide des Selk'nam."
 ],
 [
-1.6,
+1.68,
 "Des années 1880 au début du vingtième siècle, l'arrivée de chercheurs d'or puis de grandes estancias ovines en Terre de Feu s'accompagne de l'extermination des Selk'nam : des compagnies d'élevage paient des chasseurs, comme Julius Popper, pour les tuer ou les capturer, et les gouvernements chilien et argentin soutiennent les éleveurs."
 ],
 [
-17.81,
+18.01,
 "Les survivants sont regroupés dans des missions salésiennes, dont celle de l'île Dawson. 279 Selk'nam sont recensés en 1919."
 ]
 ]
@@ -13435,12 +13439,9 @@
 ]
 },
 "evt-1885-resistance-du-nord-ouest": {
-"d": 25.84,
-"h": "b4e93bcf5b",
-"n": [
-"Poundmaker"
-],
-"r": 0.8,
+"d": 26.64,
+"h": "10ec760d47",
+"r": 0.76,
 "s": [
 [
 0.0,
@@ -13455,11 +13456,11 @@
 "Poundmaker bat une colonne canadienne près de Battleford. Du 9 au 12 mai, l'armée de Middleton prend Batoche."
 ],
 [
-14.15,
+14.97,
 "Riel est pendu à Regina le 16 novembre 1885, et huit guerriers autochtones à Battleford le même mois, la plus grande pendaison collective de l'histoire du Canada."
 ],
 [
-22.78,
+23.38,
 "Poundmaker et Gros-Ours, Big Bear, sont condamnés à la prison."
 ]
 ]
@@ -13541,8 +13542,8 @@
 ]
 },
 "evt-1887-union-indochinoise": {
-"d": 12.88,
-"h": "668497e257",
+"d": 12.56,
+"h": "28d2660682",
 "r": 0.8,
 "s": [
 [
@@ -13754,7 +13755,7 @@
 },
 "evt-1896-premiere-chimurenga": {
 "d": 21.92,
-"h": "729cad5796",
+"h": "df47878991",
 "r": 0.74,
 "s": [
 [
@@ -13762,15 +13763,15 @@
 "Première Chimurenga. En 1896, les Ndébélé puis les Shona se soulèvent contre la British South Africa Company."
 ],
 [
-7.09,
+7.27,
 "Des chefs religieux, dont la médium Nehanda, inspirent et coordonnent la révolte."
 ],
 [
-11.53,
+11.51,
 "Elle est réprimée en 1897. Nehanda et Kaguvi sont pendus en 1898."
 ],
 [
-17.22,
+17.08,
 "Au Zimbabwe, ce soulèvement est appelé la première chimurenga, ou première guerre d'indépendance."
 ]
 ]
@@ -13791,8 +13792,8 @@
 ]
 },
 "evt-1897-petitions-ku-e-contre-l-annexion": {
-"d": 26.08,
-"h": "6a2e2c9443",
+"d": 26.64,
+"h": "8ee170f8df",
 "n": [
 "Kūē",
 "Newlands"
@@ -13804,23 +13805,23 @@
 "Pétitions Kūē contre l'annexion."
 ],
 [
-1.86,
+1.48,
 "En 1897, en une seule semaine, la Hui Aloha Āina, Ligue patriotique hawaïenne, et sa branche féminine réunissent 21269 signatures, plus de la moitié de la population autochtone adulte d'alors, contre l'annexion d'Hawaï aux États-Unis sous quelque forme que ce soit."
 ],
 [
-17.49,
+18.25,
 "En 1898, le traité d'annexion n'obtient pas au Sénat américain la majorité requise des deux tiers."
 ],
 [
-23.4,
+24.06,
 "L'annexion passe ensuite par la résolution Newlands."
 ]
 ]
 },
 "evt-1897-pillage-de-benin-city": {
 "d": 8.96,
-"h": "54600eb78a",
-"r": 0.76,
+"h": "287e5b03f5",
+"r": 0.83,
 "s": [
 [
 0.0,
@@ -13849,7 +13850,7 @@
 },
 "evt-1898-capture-de-samori-fachoda-omdurman": {
 "d": 11.52,
-"h": "e5dd1e482b",
+"h": "a2802e47c2",
 "r": 0.77,
 "s": [
 [
@@ -13916,8 +13917,8 @@
 ]
 },
 "evt-1899-guerre-des-boers": {
-"d": 15.2,
-"h": "65ef6227b9",
+"d": 15.04,
+"h": "bc4329020b",
 "r": 0.82,
 "s": [
 [
@@ -13925,7 +13926,7 @@
 "En 1899. Guerre des Boers."
 ],
 [
-2.84,
+2.82,
 "Les Britanniques affrontent les républiques boers du Transvaal et de l'État libre d'Orange."
 ],
 [
@@ -13940,7 +13941,7 @@
 },
 "evt-1899-guerre-des-mille-jours": {
 "d": 25.92,
-"h": "a56a6e1b67",
+"h": "57c2115a05",
 "r": 0.71,
 "s": [
 [
@@ -14031,15 +14032,15 @@
 },
 "evt-1901-expulsion-des-insulaires-du-pacifique-d-australie": {
 "d": 22.4,
-"h": "581b391c30",
-"r": 0.77,
+"h": "ebecfec5d7",
+"r": 0.79,
 "s": [
 [
 0.0,
 "Expulsion des insulaires du Pacifique d'Australie."
 ],
 [
-2.74,
+2.7,
 "La loi sur les travailleurs insulaires du Pacifique, Pacific Island Labourers Act, sanctionnée en décembre 1901, interdit leur entrée après mars 1904 et met fin à tous les contrats fin 1906."
 ],
 [
@@ -14160,35 +14161,35 @@
 ]
 },
 "evt-1903-secession-du-panama": {
-"d": 17.92,
-"h": "108f805166",
-"r": 0.78,
+"d": 17.12,
+"h": "f320ddfebb",
+"r": 0.83,
 "s": [
 [
 0.0,
 "Sécession du Panama. Le Congrès colombien rejette le traité Hay-Herrán le 12 août 1903."
 ],
 [
-6.17,
+6.35,
 "Le 3 novembre, le Panama proclame son indépendance, avec l'appui tacite des États-Unis, le USS Nashville est à Colón le 2."
 ],
 [
-14.2,
+13.64,
 "Le traité Hay-Bunau-Varilla du 18 novembre crée la zone du canal."
 ]
 ]
 },
 "evt-1903-traite-de-petropolis-l-acre-au-bresil": {
-"d": 18.32,
-"h": "4a79fdeb37",
-"r": 0.87,
+"d": 18.08,
+"h": "dd1c99c363",
+"r": 0.85,
 "s": [
 [
 0.0,
 "Traité de Petrópolis : l'Acre au Brésil."
 ],
 [
-2.88,
+2.56,
 "Le 17 novembre 1903, après la guerre de l'Acre, 1899 à 1903, la Bolivie cède au Brésil environ 191000 kilomètres carrés, surtout l'actuel Acre, contre des terres du Mato Grosso, 2 millions de livres et la promesse d'un chemin de fer Madeira-Mamoré."
 ]
 ]
@@ -14391,20 +14392,20 @@
 ]
 },
 "evt-1910-debut-de-la-revolution-mexicaine": {
-"d": 14.48,
-"h": "a26eb32bef",
-"r": 0.85,
+"d": 13.04,
+"h": "cc535dcfdd",
+"r": 0.89,
 "s": [
 [
 0.0,
 "Début de la Révolution mexicaine."
 ],
 [
-2.18,
+1.66,
 "Le 20 novembre 1910, date de révolte fixée par le Plan de San Luis, 5 octobre 1910, Francisco Madero lance le soulèvement contre Porfirio Díaz."
 ],
 [
-11.8,
+10.5,
 "La révolution entraîne plus d'une décennie de guerres."
 ]
 ]
@@ -14460,15 +14461,15 @@
 },
 "evt-1912-fondation-du-congres-national-africain": {
 "d": 15.76,
-"h": "2a0c93a982",
-"r": 0.75,
+"h": "13dbe50fab",
+"r": 0.8,
 "s": [
 [
 0.0,
 "Fondation du Congrès national africain."
 ],
 [
-2.22,
+2.24,
 "Le South African Native National Congress, SANNC, est fondé en 1912 à Bloemfontein."
 ],
 [
@@ -14520,7 +14521,7 @@
 },
 "evt-1912-protectorat-sur-le-maroc": {
 "d": 12.56,
-"h": "e3f569938d",
+"h": "bc817153ef",
 "r": 0.71,
 "s": [
 [
@@ -14528,7 +14529,7 @@
 "Protectorat sur le Maroc. Traité de Fès : protectorat français sur le Maroc."
 ],
 [
-4.39,
+4.41,
 "Traité d'Ouchy : l'Italie obtient un contrôle encore nominal de la Libye, 1912."
 ],
 [
@@ -14539,8 +14540,8 @@
 },
 "evt-1914-assassinat-de-l-archiduc-francois-ferdinand": {
 "d": 18.0,
-"h": "e1d2c2a45a",
-"r": 0.89,
+"h": "3eda911756",
+"r": 0.83,
 "s": [
 [
 0.0,
@@ -14551,15 +14552,15 @@
 "Le 28 juin 1914 à Sarajevo, l'archiduc François-Ferdinand, héritier du trône austro-hongrois, est assassiné par Gavrilo Princip."
 ],
 [
-10.61,
+10.37,
 "Le 28 juillet suivant, l'Autriche-Hongrie déclare la guerre à la Serbie, et l'engrenage des alliances entraîne les grandes puissances européennes dans la guerre."
 ]
 ]
 },
 "evt-1914-campagne-d-afrique-de-l-est": {
-"d": 16.56,
-"h": "d3b0263a08",
-"r": 0.79,
+"d": 16.96,
+"h": "8e64f717ab",
+"r": 0.81,
 "s": [
 [
 0.0,
@@ -14570,7 +14571,7 @@
 "Les forces coloniales allemandes du lieutenant-colonel Paul von Lettow-Vorbeck combattent en Afrique orientale allemande pendant toute la guerre et ne se rendent que le 25 novembre 1918, quatorze jours après l'armistice."
 ],
 [
-12.48,
+12.8,
 "Le général sud-africain Jan Smuts commande les forces alliées à partir de 1916."
 ]
 ]
@@ -14660,9 +14661,9 @@
 ]
 },
 "evt-1915-debarquement-de-gallipoli-anzac": {
-"d": 28.16,
-"h": "dc4fde1dcf",
-"r": 0.73,
+"d": 28.4,
+"h": "56a406c067",
+"r": 0.78,
 "s": [
 [
 0.0,
@@ -14673,15 +14674,15 @@
 "Le 25 avril 1915, les troupes australiennes et néo-zélandaises débarquent à Anzac Cove, dans la péninsule de Gallipoli, tandis que les Britanniques attaquent à Cape Helles."
 ],
 [
-11.63,
+11.97,
 "Le débarquement, prévu le 23 avril, a été reporté pour cause de mauvais temps."
 ],
 [
-16.01,
+16.05,
 "Les pertes totales sont estimées entre 252000 et 300000 pour les Alliés, et entre 255000 et 289000 pour l'Empire ottoman."
 ],
 [
-24.2,
+24.22,
 "Les évacuations ont lieu entre décembre 1915 et janvier 1916."
 ]
 ]
@@ -14794,8 +14795,8 @@
 ]
 },
 "evt-1916-revolte-arabe": {
-"d": 6.72,
-"h": "0319b46a8a",
+"d": 6.56,
+"h": "a20a3144df",
 "r": 0.79,
 "s": [
 [
@@ -14803,7 +14804,7 @@
 "En 1916. Révolte arabe."
 ],
 [
-2.83,
+2.61,
 "Le chérif Hussein de La Mecque se soulève contre les Ottomans avec l'appui britannique."
 ]
 ]
@@ -15011,9 +15012,9 @@
 ]
 },
 "evt-1918-armistice-de-rethondes": {
-"d": 13.92,
-"h": "db644fa946",
-"r": 0.83,
+"d": 13.76,
+"h": "6a1f9c85f2",
+"r": 0.8,
 "s": [
 [
 0.0,
@@ -15024,14 +15025,14 @@
 "L'armistice est signé le 11 novembre 1918 au petit matin, vers 5 h 15, dans le wagon-salon du maréchal Foch, en forêt de Compiègne."
 ],
 [
-10.27,
+10.15,
 "Il entre en vigueur à 11 h et met fin aux combats sur le front occidental."
 ]
 ]
 },
 "evt-1918-grippe-de-1918-aux-samoa": {
-"d": 11.28,
-"h": "7c58176002",
+"d": 11.76,
+"h": "1d220538eb",
 "r": 0.75,
 "s": [
 [
@@ -15326,43 +15327,43 @@
 ]
 },
 "evt-1924-massacre-de-napalpi": {
-"d": 21.12,
-"h": "1def535b1d",
-"r": 0.81,
+"d": 19.68,
+"h": "549dbf36a4",
+"r": 0.79,
 "s": [
 [
 0.0,
 "Massacre de Napalpí."
 ],
 [
-1.64,
+1.62,
 "Le 19 juillet 1924, dans la réduction de Napalpí, Chaco argentin, policiers, gendarmes et civils armés tirent sur des Qom et des Moqoit en grève contre leurs conditions de travail : 400 à 500 morts selon le jugement de 2022."
 ],
 [
-14.49,
+13.89,
 "Ce procès pour la vérité qualifie le massacre de crime contre l'humanité et en attribue la responsabilité à l'État argentin."
 ]
 ]
 },
 "evt-1925-revolution-guna-revolution-dule": {
-"d": 26.32,
-"h": "11f5daac39",
-"r": 0.73,
+"d": 25.2,
+"h": "382ffd3fdb",
+"r": 0.71,
 "s": [
 [
 0.0,
 "Révolution guna, révolution dule."
 ],
 [
-2.7,
+2.18,
 "Le 22 février 1925, les Guna de l'archipel de San Blas, menés par Nele Kantule et Simral Colman, se soulèvent contre la politique d'assimilation forcée du Panama, qui interdit notamment les molas et les parures traditionnelles, et proclament une république de Tule."
 ],
 [
-16.87,
+16.17,
 "L'accord du 4 mars 1925, obtenu par une médiation américaine, garantit le respect de leurs coutumes."
 ],
 [
-22.9,
+21.76,
 "Un accord de 1938 reconnaît Guna Yala comme réserve."
 ]
 ]
@@ -15388,15 +15389,15 @@
 },
 "evt-1928-massacre-de-coniston": {
 "d": 16.24,
-"h": "b8be6f182e",
-"r": 0.81,
+"h": "3fdd374ae4",
+"r": 0.79,
 "s": [
 [
 0.0,
 "Massacre de Coniston."
 ],
 [
-1.58,
+1.6,
 "En 1928, une série de tueries par la police et des colons à Coniston et alentour, Territoire du Nord, fait plus de 60 morts aborigènes."
 ],
 [
@@ -15429,16 +15430,16 @@
 ]
 },
 "evt-1929-krach-de-wall-street": {
-"d": 12.72,
-"h": "c4201eaaa3",
-"r": 0.76,
+"d": 12.48,
+"h": "6d28a00d73",
+"r": 0.81,
 "s": [
 [
 0.0,
 "Krach de Wall Street."
 ],
 [
-1.54,
+1.56,
 "Le 24 octobre 1929, jeudi noir, puis le 29 octobre, mardi noir, les cours s'effondrent à Wall Street."
 ],
 [
@@ -15517,8 +15518,8 @@
 ]
 },
 "evt-1930-revolution-de-1930-et-arrivee-de-getulio-vargas": {
-"d": 26.4,
-"h": "e4ff8bdccf",
+"d": 25.92,
+"h": "c1fb83549f",
 "r": 0.8,
 "s": [
 [
@@ -15530,11 +15531,11 @@
 "Du 3 au 24 octobre 1930, une insurrection militaire, partie du Rio Grande do Sul, renverse le président Washington Luís après la victoire contestée de Júlio Prestes à l'élection de mars 1930."
 ],
 [
-14.61,
+14.39,
 "Une junte remet le pouvoir à Getúlio Vargas le 3 novembre 1930."
 ],
 [
-18.91,
+18.45,
 "Vargas reste au pouvoir jusqu'à son éviction en 1945, et exerce un pouvoir dictatorial de 1937 à 1945."
 ]
 ]
@@ -15555,8 +15556,8 @@
 ]
 },
 "evt-1932-guerre-de-leticia": {
-"d": 33.28,
-"h": "590a989378",
+"d": 33.76,
+"h": "729d49a268",
 "r": 0.81,
 "s": [
 [
@@ -15564,23 +15565,23 @@
 "Guerre de Leticia."
 ],
 [
-1.44,
+1.48,
 "Du premier septembre 1932 à la mi-1933, le Pérou et la Colombie s'affrontent autour de Leticia, attribuée à la Colombie par le traité Salomón-Lozano, 1922."
 ],
 [
-11.41,
+11.25,
 "Les combats s'arrêtent au printemps 1933, après l'assassinat du président péruvien Sánchez Cerro en avril."
 ],
 [
-17.09,
+17.31,
 "Le 25 juin 1933, Leticia est remise à une commission de la Société des Nations, qui l'administre jusqu'à sa restitution à la Colombie le 19 juin 1934."
 ],
 [
-26.38,
+26.66,
 "Le protocole de Rio de 1934 réaffirme le traité de 1922."
 ],
 [
-30.44,
+30.58,
 "Victoire militaire péruvienne, mais statu quo territorial."
 ]
 ]
@@ -15730,24 +15731,24 @@
 ]
 },
 "evt-1936-greve-maritime-du-detroit-de-torres": {
-"d": 29.6,
-"h": "a44f305010",
-"r": 0.81,
+"d": 28.4,
+"h": "7ddc41c3a5",
+"r": 0.8,
 "s": [
 [
 0.0,
 "Grève maritime du détroit de Torres."
 ],
 [
-2.26,
+2.08,
 "En janvier 1936, les marins insulaires du détroit de Torres employés sur les bateaux dits de compagnie cessent le travail : ils contestent le contrôle du Protecteur du Queensland sur ces bateaux et sur leurs gains, versés en crédit au magasin, ainsi que le couvre-feu du soir."
 ],
 [
-16.49,
+15.41,
 "La grève dure plusieurs mois."
 ],
 [
-18.05,
+17.13,
 "Elle aboutit à la fin du couvre-feu, à des salaires en argent et, fin 1936, au transfert de nombreux pouvoirs à des conseils insulaires, ouvrant la voie à une législation propre au détroit en 1939."
 ]
 ]
@@ -15772,9 +15773,9 @@
 ]
 },
 "evt-1937-bombardement-de-guernica": {
-"d": 24.32,
-"h": "3131129f91",
-"r": 0.87,
+"d": 24.4,
+"h": "2459b1c349",
+"r": 0.85,
 "s": [
 [
 0.0,
@@ -15785,11 +15786,11 @@
 "Le 26 avril 1937, pendant la guerre civile espagnole, des avions de la Légion Condor allemande et de l'aviation légionnaire italienne, agissant pour le camp nationaliste, bombardent Guernica, Gernika, lieu symbole des libertés traditionnelles basques."
 ],
 [
-15.15,
+15.33,
 "Le bilan est débattu : le gouvernement basque annonce alors 1654 morts, tandis que les historiens retiennent aujourd'hui moins de 300 morts."
 ],
 [
-22.32,
+22.46,
 "Picasso en tire son tableau Guernica."
 ]
 ]
@@ -15807,8 +15808,8 @@
 },
 "evt-1937-massacre-du-persil": {
 "d": 16.56,
-"h": "325c45d678",
-"r": 0.87,
+"h": "d245e8ac58",
+"r": 0.84,
 "s": [
 [
 0.0,
@@ -15841,8 +15842,8 @@
 },
 "evt-1938-jour-de-deuil-aborigene": {
 "d": 27.44,
-"h": "5757096265",
-"r": 0.78,
+"h": "b05583339a",
+"r": 0.76,
 "s": [
 [
 0.0,
@@ -15853,7 +15854,7 @@
 "Le 26 janvier 1938, 150e anniversaire de l'arrivée de la Première Flotte, l'Aborigines Progressive Association de Jack Patten et William Ferguson, soutenue par l'Australian Aborigines' League de William Cooper, tient à l'Australian Hall de Sydney un Jour de deuil, Day of Mourning."
 ],
 [
-17.15,
+17.03,
 "Les participants réclament la pleine citoyenneté et l'égalité, une prise en charge fédérale des affaires autochtones, la suppression du Bureau de protection des Aborigènes de Nouvelle-Galles du Sud et des droits fonciers."
 ]
 ]
@@ -15969,9 +15970,9 @@
 ]
 },
 "evt-1941-attaque-de-pearl-harbor": {
-"d": 12.88,
-"h": "aaeaeee34b",
-"r": 0.84,
+"d": 13.12,
+"h": "0edd1da55a",
+"r": 0.83,
 "s": [
 [
 0.0,
@@ -15982,7 +15983,7 @@
 "Le 7 décembre 1941, un raid aérien japonais frappe la base navale de Pearl Harbor, sur l'île d'Oahu, Hawaï."
 ],
 [
-8.35,
+8.45,
 "Le 8 décembre, les États-Unis déclarent la guerre au Japon et entrent dans la Seconde Guerre mondiale."
 ]
 ]
@@ -16185,9 +16186,9 @@
 ]
 },
 "evt-1942-les-code-talkers-navajos": {
-"d": 20.08,
-"h": "0aef9a60e1",
-"r": 0.81,
+"d": 20.0,
+"h": "69c60f1ade",
+"r": 0.76,
 "s": [
 [
 0.0,
@@ -16198,7 +16199,7 @@
 "Environ 300 Navajos sont ensuite qualifiés comme code talkers et transmettent pendant la guerre du Pacifique des messages dans leur langue, notamment à Iwo Jima."
 ],
 [
-14.67,
+14.69,
 "Le programme reste secret jusqu'en 1968. Des médailles du Congrès leur sont remises en juillet 2001."
 ]
 ]
@@ -16486,16 +16487,16 @@
 ]
 },
 "evt-1945-hiroshima-nagasaki-capitulation": {
-"d": 13.92,
-"h": "62c830c8fa",
-"r": 0.81,
+"d": 14.4,
+"h": "69b3b4ac3c",
+"r": 0.84,
 "s": [
 [
 0.0,
 "Hiroshima, Nagasaki, capitulation. Bombes atomiques sur Hiroshima, 6 août, et Nagasaki, 9 août 1945."
 ],
 [
-8.01,
+7.99,
 "Capitulation annoncée par l'empereur le 15 août. Reddition signée le 2 septembre à bord de l'USS Missouri."
 ]
 ]
@@ -16516,28 +16517,28 @@
 ]
 },
 "evt-1945-peron-en-argentine": {
-"d": 23.92,
-"h": "1e810cd370",
-"r": 0.73,
+"d": 24.24,
+"h": "3b3a0c3e68",
+"r": 0.82,
 "s": [
 [
 0.0,
 "Perón en Argentine."
 ],
 [
-1.56,
+1.28,
 "Colonel participant au coup de 1943, Juan Perón est libéré le 17 octobre 1945 après des manifestations ouvrières, élu en 1946 et réélu en 1951."
 ],
 [
-12.01,
+12.31,
 "Son gouvernement nationalise des secteurs clés et accorde le vote aux femmes."
 ],
 [
-15.57,
+16.15,
 "Un coup militaire de septembre 1955 le renverse, fin de son mandat entre le 19 et le 21 septembre."
 ],
 [
-21.34,
+21.66,
 "Partisans et détracteurs divergent sur son bilan."
 ]
 ]
@@ -16727,8 +16728,8 @@
 },
 "evt-1948-bogotazo": {
 "d": 18.8,
-"h": "87bcdd56e5",
-"r": 0.89,
+"h": "2743d390a9",
+"r": 0.8,
 "s": [
 [
 0.0,
@@ -16791,19 +16792,19 @@
 },
 "evt-1950-annexion-du-tibet-par-la-chine": {
 "d": 21.52,
-"h": "99ec367b37",
-"r": 0.87,
+"h": "cd5065fef3",
+"r": 0.86,
 "s": [
 [
 0.0,
 "Annexion du Tibet par la Chine."
 ],
 [
-2.14,
+2.12,
 "L'Armée populaire de libération entre dans l'est du Tibet en 1950 et atteint Chamdo, qui tombe d'ici le 19 octobre."
 ],
 [
-8.61,
+8.53,
 "Le 23 mai 1951, des représentants tibétains signent à Pékin l'accord en 17 points, ratifié par le Dalaï-lama le 24 octobre 1951."
 ],
 [
@@ -16859,7 +16860,7 @@
 },
 "evt-1952-revolution-nationale-bolivienne": {
 "d": 18.72,
-"h": "91e294a200",
+"h": "2944b2fcbb",
 "r": 0.74,
 "s": [
 [
@@ -16901,7 +16902,7 @@
 },
 "evt-1953-resolution-de-terminaison-108": {
 "d": 22.96,
-"h": "c719938b2d",
+"h": "36ebe9ef89",
 "r": 0.78,
 "s": [
 [
@@ -16924,22 +16925,22 @@
 },
 "evt-1954-brown-v-board-of-education": {
 "d": 14.4,
-"h": "e4d3b5841d",
-"r": 0.73,
+"h": "16919f9e2f",
+"r": 0.82,
 "s": [
 [
 0.0,
 "Brown v. Board of Education."
 ],
 [
-2.18,
+2.14,
 "Le 17 mai 1954, la Cour suprême des États-Unis juge que la ségrégation raciale dans les écoles publiques viole la clause d'égale protection du quatorzième amendement : Les établissements d'enseignement séparés sont intrinsèquement inégaux."
 ]
 ]
 },
 "evt-1954-castle-bravo": {
-"d": 12.96,
-"h": "37cb6a049b",
+"d": 12.8,
+"h": "3736423da4",
 "r": 0.88,
 "s": [
 [
@@ -16954,8 +16955,8 @@
 },
 "evt-1954-coup-d-etat-au-guatemala": {
 "d": 10.0,
-"h": "e77689cca1",
-"r": 0.78,
+"h": "17478ae364",
+"r": 0.76,
 "s": [
 [
 0.0,
@@ -16972,16 +16973,16 @@
 ]
 },
 "evt-1954-dien-bien-phu": {
-"d": 7.6,
-"h": "b1fa9155a7",
-"r": 0.75,
+"d": 7.52,
+"h": "2480813fbe",
+"r": 0.8,
 "s": [
 [
 0.0,
 "En 1954. Diên Biên Phu. Défaite française."
 ],
 [
-4.27,
+4.19,
 "Les accords de Genève partagent le Viêt Nam au dix-septième parallèle."
 ]
 ]
@@ -17040,16 +17041,16 @@
 ]
 },
 "evt-1955-conference-de-bandung": {
-"d": 7.92,
-"h": "f996252100",
-"r": 0.79,
+"d": 7.12,
+"h": "2e92351c53",
+"r": 0.77,
 "s": [
 [
 0.0,
 "En 1955. Conférence de Bandung."
 ],
 [
-3.13,
+2.81,
 "Vingt-neuf pays d'Asie et d'Afrique affirment le non-alignement et condamnent le colonialisme."
 ]
 ]
@@ -17177,7 +17178,7 @@
 },
 "evt-1957-traites-de-rome": {
 "d": 12.32,
-"h": "aef4b7614a",
+"h": "1b5b17cd10",
 "r": 0.82,
 "s": [
 [
@@ -17317,9 +17318,9 @@
 ]
 },
 "evt-1960-independance-du-congo-belge": {
-"d": 21.52,
-"h": "e4e9e66e42",
-"r": 0.84,
+"d": 20.88,
+"h": "cde5d6da7b",
+"r": 0.82,
 "s": [
 [
 0.0,
@@ -17330,7 +17331,7 @@
 "En juin 1960, le Congo devient indépendant de la Belgique, avec Joseph Kasa-Vubu comme président et Patrice Lumumba comme Premier ministre."
 ],
 [
-9.43,
+9.47,
 "Le territoire avait d'abord été la possession personnelle de Léopold deux, État indépendant du Congo, reconnu en 1885, marquée par les violences de ses agents contre les Congolais, avant d'être repris par la Belgique en 1908."
 ]
 ]
@@ -17370,16 +17371,16 @@
 ]
 },
 "evt-1961-assassinat-de-patrice-lumumba": {
-"d": 11.04,
-"h": "78a2c9fc5b",
-"r": 0.81,
+"d": 10.88,
+"h": "1540316f27",
+"r": 0.84,
 "s": [
 [
 0.0,
 "Assassinat de Patrice Lumumba."
 ],
 [
-2.1,
+2.24,
 "Patrice Lumumba, destitué puis livré aux sécessionnistes katangais, est assassiné le 17 janvier 1961."
 ],
 [
@@ -17409,15 +17410,15 @@
 },
 "evt-1961-creation-du-parc-indigene-du-xingu": {
 "d": 16.64,
-"h": "f2af272d74",
-"r": 0.84,
+"h": "a440c5a966",
+"r": 0.82,
 "s": [
 [
 0.0,
 "Création du parc indigène du Xingu."
 ],
 [
-2.46,
+2.42,
 "Le 14 avril 1961, après une campagne des frères Villas-Bôas, un décret du président Jânio Quadros crée le parc indigène du Xingu, dans le nord-est du Mato Grosso : 26420 kilomètres carrés, où vivent seize peuples parlant quatorze langues."
 ]
 ]
@@ -17479,9 +17480,9 @@
 ]
 },
 "evt-1963-assassinat-de-john-f-kennedy": {
-"d": 16.24,
-"h": "c435b144fd",
-"r": 0.86,
+"d": 15.84,
+"h": "f259973018",
+"r": 0.83,
 "s": [
 [
 0.0,
@@ -17492,7 +17493,7 @@
 "Le 22 novembre 1963, le président John F. Kennedy est assassiné à Dallas, Texas, à Dealey Plaza, lors d'un défilé présidentiel en cortège."
 ],
 [
-11.71,
+11.41,
 "Lee Harvey Oswald, accusé, est tué deux jours plus tard, avant tout procès."
 ]
 ]
@@ -17509,9 +17510,9 @@
 ]
 },
 "evt-1963-petitions-sur-ecorce-de-yirrkala": {
-"d": 26.24,
-"h": "98ffdea518",
-"r": 0.8,
+"d": 26.64,
+"h": "17653d1a38",
+"r": 0.83,
 "s": [
 [
 0.0,
@@ -17522,11 +17523,11 @@
 "En août 1963, des Yolngu de Yirrkala, Terre d'Arnhem, font déposer au Parlement fédéral des pétitions sur écorce, rédigées en anglais et en yolngu matha, contre l'extraction de bauxite décidée sans les consulter sur plus de 300 kilomètres carrés retirés de la réserve."
 ],
 [
-15.73,
+15.79,
 "Une commission parlementaire recommande la protection des sites sacrés et des compensations, mais la mine se fait."
 ],
 [
-21.1,
+20.74,
 "En 1971, le jugement Milirrpum c. Nabalco refuse de reconnaître un titre autochtone."
 ]
 ]
@@ -17726,9 +17727,9 @@
 ]
 },
 "evt-1968-assassinat-de-martin-luther-king": {
-"d": 15.68,
-"h": "ac24715072",
-"r": 0.78,
+"d": 15.04,
+"h": "b5b411a8a4",
+"r": 0.77,
 "s": [
 [
 0.0,
@@ -17739,11 +17740,11 @@
 "Est tué d'un coup de feu au Lorraine Motel de Memphis, Tennessee."
 ],
 [
-8.75,
+8.81,
 "James Earl Ray, qui plaide coupable en 1969, est accusé du meurtre."
 ],
 [
-13.56,
+12.96,
 "Sa culpabilité reste contestée."
 ]
 ]
@@ -17860,7 +17861,7 @@
 },
 "evt-1969-pacte-andin-et-communaute-andine": {
 "d": 20.08,
-"h": "b398e59e68",
+"h": "ff5675c012",
 "r": 0.77,
 "s": [
 [
@@ -17972,16 +17973,16 @@
 ]
 },
 "evt-1973-coup-d-etat-de-pinochet-au-chili": {
-"d": 21.04,
-"h": "cf3de368d1",
-"r": 0.86,
+"d": 20.88,
+"h": "a253a247f1",
+"r": 0.83,
 "s": [
 [
 0.0,
 "Coup d'État de Pinochet au Chili."
 ],
 [
-2.16,
+2.14,
 "Le 11 septembre 1973, les forces armées dirigées par Augusto Pinochet renversent le président Salvador Allende, retrouvé mort à La Moneda, suicide selon l'autopsie de 2011, circonstances discutées."
 ],
 [
@@ -17989,7 +17990,7 @@
 "La junte dissout le Congrès."
 ],
 [
-16.14,
+15.96,
 "Le régime dure jusqu'en 1990 et s'accompagne de torture, de meurtres et de disparitions."
 ]
 ]
@@ -18063,9 +18064,9 @@
 ]
 },
 "evt-1975-acte-final-d-helsinki": {
-"d": 12.4,
-"h": "c1a70a2052",
-"r": 0.79,
+"d": 12.24,
+"h": "e668634868",
+"r": 0.81,
 "s": [
 [
 0.0,
@@ -18101,16 +18102,16 @@
 ]
 },
 "evt-1975-fin-de-la-guerre-du-viet-nam": {
-"d": 7.6,
-"h": "4082e6de81",
-"r": 0.75,
+"d": 6.8,
+"h": "b8ed6df709",
+"r": 0.65,
 "s": [
 [
 0.0,
 "En 1975. Fin de la guerre du Viêt Nam. Chute de Saïgon."
 ],
 [
-4.77,
+4.29,
 "Les Khmers rouges prennent Phnom Penh et vident les villes."
 ]
 ]
@@ -18180,24 +18181,24 @@
 ]
 },
 "evt-1975-marche-pour-la-terre-maori": {
-"d": 25.04,
-"h": "3eb450fb04",
-"r": 0.74,
+"d": 23.28,
+"h": "9a0e6e144e",
+"r": 0.79,
 "s": [
 [
 0.0,
 "Marche pour la terre māori."
 ],
 [
-2.32,
+1.54,
 "Partie le 14 septembre 1975 de Te Hāpua, à l'extrême nord, une marche d'une cinquantaine de personnes conduite par Whina Cooper et le groupe Te Rōpū o te Matakite parcourt environ 1000 kilomètres jusqu'au Parlement de Wellington, atteint le 13 octobre par environ 5000 marcheurs."
 ],
 [
-17.55,
+16.47,
 "Une pétition de 60000 signatures est remise au Premier ministre Bill Rowling."
 ],
 [
-21.7,
+20.58,
 "Son mot d'ordre : Pas un acre de plus de terre māori."
 ]
 ]
@@ -18226,8 +18227,8 @@
 ]
 },
 "evt-1975-regime-des-khmers-rouges": {
-"d": 16.0,
-"h": "aebd8c175c",
+"d": 15.44,
+"h": "2d670d13a3",
 "r": 0.75,
 "s": [
 [
@@ -18235,45 +18236,45 @@
 "Régime des Khmers rouges. Entre 1975 et 1979, les Khmers rouges dirigent le Cambodge."
 ],
 [
-6.53,
+6.35,
 "Les estimations de morts varient entre 740000 et 2,2 millions sur une population d'environ 7,9 millions."
 ],
 [
-13.02,
+12.58,
 "Le programme de Yale retient environ 1,7 million."
 ]
 ]
 },
 "evt-1975-tribunal-de-waitangi": {
-"d": 8.96,
-"h": "74b2f53a65",
-"r": 0.75,
+"d": 9.12,
+"h": "5d21dabcf9",
+"r": 0.79,
 "s": [
 [
 0.0,
 "Tribunal de Waitangi. La loi de 1975 crée le tribunal de Waitangi, permanent."
 ],
 [
-5.35,
+5.45,
 "Ses compétences sont étendues à 1840 en 1985."
 ]
 ]
 },
 "evt-1976-dictature-militaire-en-argentine": {
-"d": 25.04,
-"h": "f921566716",
-"r": 0.77,
+"d": 24.72,
+"h": "99e64900d6",
+"r": 0.72,
 "s": [
 [
 0.0,
 "Dictature militaire en Argentine. Le 24 mars 1976, les forces armées renversent Isabel Perón."
 ],
 [
-7.17,
+7.19,
 "La junte de Videla mène une répression par disparitions forcées, 8961 à 8963 cas documentés par la CONADEP. 15000 à 30000 selon les organisations de défense des droits humains."
 ],
 [
-18.41,
+18.21,
 "Raúl Alfonsín entre en fonction le 10 décembre 1983. Les chefs de la junte sont jugés en 1985."
 ]
 ]
@@ -18348,9 +18349,12 @@
 ]
 },
 "evt-1976-voyage-du-hokule-a": {
-"d": 11.52,
-"h": "1290abb918",
-"r": 0.81,
+"d": 11.6,
+"h": "2388a776a4",
+"n": [
+"Piailug"
+],
+"r": 0.82,
 "s": [
 [
 0.0,
@@ -18363,9 +18367,9 @@
 ]
 },
 "evt-1977-conflit-du-beagle": {
-"d": 25.44,
-"h": "1f947b5efc",
-"r": 0.76,
+"d": 24.72,
+"h": "04e63d647e",
+"r": 0.8,
 "s": [
 [
 0.0,
@@ -18376,22 +18380,22 @@
 "L'Argentine le rejette, 25 janvier 1978, et lance l'opération Soberanía le 22 décembre 1978, avortée en quelques heures."
 ],
 [
-15.77,
+15.73,
 "Après la médiation papale, le traité de paix et d'amitié de novembre 1984, entre le 19 et le 29, donne les îles au Chili et des droits maritimes à l'Argentine."
 ]
 ]
 },
 "evt-1978-independance-des-salomon-et-de-tuvalu": {
 "d": 8.4,
-"h": "466406e4be",
-"r": 0.77,
+"h": "3ac4b6612e",
+"r": 0.78,
 "s": [
 [
 0.0,
 "Indépendance des Salomon et de Tuvalu."
 ],
 [
-2.47,
+2.49,
 "Les Salomon deviennent indépendantes le 7 juillet 1978 et Tuvalu le premier octobre 1978."
 ]
 ]
@@ -18461,9 +18465,9 @@
 ]
 },
 "evt-1979-autonomie-interne-du-groenland": {
-"d": 11.36,
-"h": "d93a8d457b",
-"r": 0.79,
+"d": 11.6,
+"h": "06a87c5e7d",
+"r": 0.82,
 "s": [
 [
 0.0,
@@ -18506,9 +18510,9 @@
 ]
 },
 "evt-1979-revolution-islamique-en-iran": {
-"d": 7.28,
-"h": "abe1b66b0e",
-"r": 0.78,
+"d": 7.68,
+"h": "4142b4a57e",
+"r": 0.7,
 "s": [
 [
 0.0,
@@ -18517,31 +18521,31 @@
 ]
 },
 "evt-1979-revolution-sandiniste": {
-"d": 13.76,
-"h": "55865f8963",
-"r": 0.83,
+"d": 13.52,
+"h": "586d51ab9f",
+"r": 0.82,
 "s": [
 [
 0.0,
 "Révolution sandiniste. Les sandinistes entrent à Managua le 19 juillet 1979 après le départ de Somoza."
 ],
 [
-7.01,
+6.99,
 "La guerre des Contras dure de 1981 à 1990, et la population miskito subit des déplacements forcés."
 ]
 ]
 },
 "evt-1980-accords-de-gdansk-et-solidarnosc": {
 "d": 15.28,
-"h": "ad4c292156",
-"r": 0.85,
+"h": "88a8bda301",
+"r": 0.83,
 "s": [
 [
 0.0,
 "Accords de Gdańsk et Solidarność."
 ],
 [
-2.42,
+2.5,
 "Les accords de Gdańsk, signés le 31 août 1980, closent la grève commencée le 14 août au chantier naval Lénine."
 ],
 [
@@ -18562,9 +18566,9 @@
 ]
 },
 "evt-1980-independance-du-vanuatu": {
-"d": 10.0,
-"h": "342c894a5e",
-"r": 0.84,
+"d": 10.32,
+"h": "a2837d9383",
+"r": 0.89,
 "s": [
 [
 0.0,
@@ -18638,9 +18642,9 @@
 ]
 },
 "evt-1981-el-mozote": {
-"d": 21.76,
-"h": "e423902e9a",
-"r": 0.86,
+"d": 22.08,
+"h": "56c7e15a06",
+"r": 0.88,
 "s": [
 [
 0.0,
@@ -18764,20 +18768,20 @@
 ]
 },
 "evt-1985-rainbow-warrior": {
-"d": 13.52,
-"h": "d722983c54",
-"r": 0.85,
+"d": 13.76,
+"h": "5a3e19e001",
+"r": 0.81,
 "s": [
 [
 0.0,
 "Rainbow Warrior. Le 10 juillet 1985, la DGSE coule le Rainbow Warrior à Auckland."
 ],
 [
-6.07,
+6.43,
 "Le photographe Fernando Pereira est tué lors de la seconde explosion."
 ],
 [
-9.73,
+10.03,
 "La France reconnaît sa responsabilité en septembre 1985."
 ]
 ]
@@ -18802,28 +18806,28 @@
 ]
 },
 "evt-1985-retour-des-civils-au-bresil": {
-"d": 21.12,
-"h": "78832c4cc0",
-"r": 0.76,
+"d": 21.36,
+"h": "abebb4c518",
+"r": 0.77,
 "s": [
 [
 0.0,
 "Retour des civils au Brésil."
 ],
 [
-1.62,
+1.98,
 "Après le mouvement des Diretas Já, 1984, Tancredo Neves est élu au suffrage indirect le 15 janvier 1985."
 ],
 [
-8.89,
+9.45,
 "José Sarney prend ses fonctions en mars."
 ],
 [
-11.45,
+11.69,
 "Une nouvelle constitution suit en 1988 et la première présidentielle directe en 1989."
 ],
 [
-16.8,
+17.08,
 "La loi d'amnistie de 1979 a protégé les agents du régime de poursuites."
 ]
 ]
@@ -18890,9 +18894,9 @@
 ]
 },
 "evt-1987-le-maori-langue-officielle": {
-"d": 20.8,
-"h": "03166252f6",
-"r": 0.77,
+"d": 20.24,
+"h": "632e6c0168",
+"r": 0.82,
 "s": [
 [
 0.0,
@@ -18903,7 +18907,7 @@
 "La loi sur la langue māori, sanctionnée en juillet 1987, déclare le māori, te reo, langue officielle de la Nouvelle-Zélande, sans lui donner le même statut juridique que l'anglais, et crée une commission de la langue māori, aujourd'hui Te Taura Whiri i te Reo Māori."
 ],
 [
-16.06,
+15.32,
 "Elle répond en partie à un avis du tribunal de Waitangi qui qualifiait la langue de taonga, trésor."
 ]
 ]
@@ -19281,15 +19285,15 @@
 },
 "evt-1992-accords-de-chapultepec": {
 "d": 12.56,
-"h": "d1438f88f8",
-"r": 0.84,
+"h": "f2376078a3",
+"r": 0.86,
 "s": [
 [
 0.0,
 "Accords de Chapultepec."
 ],
 [
-1.62,
+1.6,
 "Le 16 janvier 1992, le gouvernement du Salvador et le FMLN signent la paix au château de Chapultepec, à Mexico."
 ],
 [
@@ -19314,28 +19318,28 @@
 ]
 },
 "evt-1992-independance-de-la-bosnie-herzegovine-et-siege-de-sarajevo": {
-"d": 14.08,
-"h": "db56cadf5b",
-"r": 0.76,
+"d": 14.24,
+"h": "ff217eba2b",
+"r": 0.82,
 "s": [
 [
 0.0,
 "Indépendance de la Bosnie-Herzégovine et siège de Sarajevo."
 ],
 [
-3.47,
+3.42,
 "Après un référendum les 29 février et premier mars 1992, la Bosnie-Herzégovine déclare son indépendance le 3 mars."
 ],
 [
-10.62,
+10.8,
 "Le siège de Sarajevo commence le 6 avril 1992."
 ]
 ]
 },
 "evt-1992-terre-indigene-yanomami": {
-"d": 10.8,
-"h": "7254ea5311",
-"r": 0.83,
+"d": 10.88,
+"h": "30d4403190",
+"r": 0.84,
 "s": [
 [
 0.0,
@@ -19348,20 +19352,20 @@
 ]
 },
 "evt-1992-traite-de-maastricht": {
-"d": 11.6,
-"h": "5c77aaa699",
-"r": 0.71,
+"d": 11.84,
+"h": "eb93be4da7",
+"r": 0.78,
 "s": [
 [
 0.0,
 "Traité de Maastricht. Le 7 février 1992, le traité de Maastricht est signé."
 ],
 [
-5.35,
+5.45,
 "Il fonde l'Union européenne sur les Communautés européennes existantes."
 ],
 [
-8.6,
+8.88,
 "Il entre en vigueur le premier novembre 1993."
 ]
 ]
@@ -19398,7 +19402,7 @@
 },
 "evt-1994-genocide-au-rwanda-fin-de-l-apartheid": {
 "d": 11.28,
-"h": "cd0810153b",
+"h": "d32b3fed2b",
 "r": 0.71,
 "s": [
 [
@@ -19545,8 +19549,8 @@
 ]
 },
 "evt-1997-retrocession-de-hong-kong-et-crise-financiere": {
-"d": 10.48,
-"h": "a41ba50213",
+"d": 11.6,
+"h": "37201d142c",
 "r": 0.77,
 "s": [
 [
@@ -19554,7 +19558,7 @@
 "Rétrocession de Hong Kong et crise financière. Hong Kong revient à la Chine, premier juillet 1997."
 ],
 [
-5.47,
+6.35,
 "La crise financière partie de Thaïlande frappe ensuite l'Indonésie, la Corée du Sud et la Malaisie."
 ]
 ]
@@ -19571,9 +19575,9 @@
 ]
 },
 "evt-1998-chavez-et-la-maree-rose": {
-"d": 28.4,
-"h": "325c414ee4",
-"r": 0.82,
+"d": 27.68,
+"h": "8e25532b54",
+"r": 0.83,
 "s": [
 [
 0.0,
@@ -19588,11 +19592,11 @@
 "La constitution de 1999 rebaptise le pays République bolivarienne du Venezuela."
 ],
 [
-13.29,
+13.31,
 "Des gouvernements de gauche arrivent ensuite au Brésil, Lula, en Argentine, les Kirchner, en Bolivie, Evo Morales, 2005, en Équateur, Rafael Correa, 2006."
 ],
 [
-24.22,
+23.5,
 "Le reflux s'amorce vers 2015, Macri en Argentine, destitution de Dilma Rousseff."
 ]
 ]
@@ -19651,9 +19655,9 @@
 ]
 },
 "evt-1999-retrocession-du-canal-de-panama": {
-"d": 13.12,
-"h": "a20041ab83",
-"r": 0.84,
+"d": 13.04,
+"h": "2d98b90c0d",
+"r": 0.87,
 "s": [
 [
 0.0,
@@ -19807,15 +19811,15 @@
 },
 "evt-2003-invasion-de-l-irak": {
 "d": 8.16,
-"h": "1811c7e811",
-"r": 0.75,
+"h": "f3ffa1630c",
+"r": 0.79,
 "s": [
 [
 0.0,
 "En 2003. Invasion de l'Irak. Une coalition menée par les États-Unis renverse Saddam Hussein."
 ],
 [
-6.26,
+6.22,
 "Guerre civile et insurrections suivent."
 ]
 ]
@@ -19878,20 +19882,20 @@
 ]
 },
 "evt-2006-evo-morales-president-de-la-bolivie": {
-"d": 13.2,
-"h": "5b88448c7d",
-"r": 0.84,
+"d": 13.36,
+"h": "26013bc5c0",
+"r": 0.82,
 "s": [
 [
 0.0,
 "Evo Morales, président de la Bolivie."
 ],
 [
-2.26,
+2.34,
 "Élu en décembre 2005 avec 53,7 pour cent des voix, l'Aymara Evo Morales est investi le 22 janvier 2006."
 ],
 [
-9.53,
+9.75,
 "Il est généralement considéré comme le premier président autochtone de la Bolivie."
 ]
 ]
@@ -20000,7 +20004,7 @@
 },
 "evt-2008-naissance-de-l-unasur": {
 "d": 24.56,
-"h": "b6032ee258",
+"h": "9ba6f531d8",
 "r": 0.81,
 "s": [
 [
@@ -20008,7 +20012,7 @@
 "Naissance de l'UNASUR."
 ],
 [
-2.14,
+2.12,
 "Le traité constitutif est signé à Brasília le 23 mai 2008 et entre en vigueur le 11 mars 2011."
 ],
 [
@@ -20098,9 +20102,9 @@
 ]
 },
 "evt-2011-catastrophe-nucleaire-de-fukushima": {
-"d": 22.16,
-"h": "f54abccc8b",
-"r": 0.79,
+"d": 21.84,
+"h": "9541c6b7fc",
+"r": 0.82,
 "s": [
 [
 0.0,
@@ -20111,7 +20115,7 @@
 "Le séisme de magnitude 9,0 à 9,1 du 11 mars 2011 est suivi, environ une demi-heure plus tard, d'un tsunami qui frappe la côte orientale du Japon."
 ],
 [
-11.37,
+11.39,
 "Il fait environ 18400 morts et disparus, plus de 19700 avec les décès liés aux suites de la catastrophe, surtout par noyade, et conduit à la catastrophe de la centrale de Fukushima Daiichi."
 ]
 ]
@@ -20181,16 +20185,16 @@
 ]
 },
 "evt-2012-idle-no-more": {
-"d": 10.8,
-"h": "c215d24647",
-"r": 0.81,
+"d": 11.68,
+"h": "8c6fb04d86",
+"r": 0.85,
 "s": [
 [
 0.0,
 "Idle No More. Le mouvement naît en novembre 2012 à Saskatoon contre le projet de loi C-45."
 ],
 [
-6.01,
+6.11,
 "Il est fondé par Jessica Gordon, Sylvia McAdam, Sheelah McLean et Nina Wilson."
 ]
 ]
@@ -20211,16 +20215,16 @@
 ]
 },
 "evt-2013-condamnation-de-rios-montt": {
-"d": 13.36,
-"h": "99a8862234",
-"r": 0.81,
+"d": 12.56,
+"h": "96a55df324",
+"r": 0.8,
 "s": [
 [
 0.0,
 "Condamnation de Ríos Montt. Efraín Ríos Montt est condamné pour génocide contre les Mayas ixils."
 ],
 [
-6.21,
+5.27,
 "Le verdict est annulé le 20 mai 2013. Un nouveau procès, commencé en 2015, n'aboutit pas, et il meurt en 2018."
 ]
 ]
@@ -20394,15 +20398,15 @@
 },
 "evt-2016-accord-de-paix-entre-la-colombie-et-les-farc": {
 "d": 24.0,
-"h": "6f587609d0",
-"r": 0.77,
+"h": "c376757dac",
+"r": 0.78,
 "s": [
 [
 0.0,
 "Accord de paix entre la Colombie et les FARC."
 ],
 [
-2.8,
+2.78,
 "Signé à Cartagena le 26 septembre 2016 par Juan Manuel Santos et Rodrigo Londoño, Timochenko, l'accord est rejeté de peu au référendum du 2 octobre, 50,2 pour cent de Non, participation de 37,4 pour cent."
 ],
 [
@@ -20660,7 +20664,7 @@
 },
 "evt-2021-elisa-loncon-preside-la-convention-constitutionnelle": {
 "d": 17.28,
-"h": "af9a9bb34f",
+"h": "1085180ff4",
 "r": 0.79,
 "s": [
 [
@@ -20679,8 +20683,8 @@
 },
 "evt-2021-reglement-des-revendications-moriori": {
 "d": 24.4,
-"h": "51c89712ec",
-"r": 0.81,
+"h": "6ab5b821e9",
+"r": 0.83,
 "s": [
 [
 0.0,
@@ -20691,7 +20695,7 @@
 "En novembre 2021, le Parlement néo-zélandais adopte la loi de règlement des revendications des Moriori au titre du traité de Waitangi, qui comprend des excuses de la Couronne."
 ],
 [
-11.47,
+11.63,
 "Les Moriori, représentés depuis 2001 par le Hokotehi Moriori Trust, ont renouvelé en 2005 leur pacte de paix au nouveau marae de Kōpinga, à Rēkohu."
 ],
 [
@@ -20792,8 +20796,8 @@
 ]
 },
 "evt-2023-referendum-sur-la-voix": {
-"d": 9.76,
-"h": "e668a46f5a",
+"d": 9.92,
+"h": "d34a2ef7b2",
 "r": 0.79,
 "s": [
 [
@@ -20808,15 +20812,15 @@
 },
 "evt-2023-union-falepili-australie-tuvalu": {
 "d": 16.24,
-"h": "3480bdd024",
-"r": 0.81,
+"h": "fc0e2e0087",
+"r": 0.83,
 "s": [
 [
 0.0,
 "Union Falepili Australie-Tuvalu."
 ],
 [
-2.12,
+2.1,
 "Signée le 9 novembre 2023, elle traite du climat et de la sécurité et prévoit une voie de migration, plafonnée à 280 places de visa pour le premier tirage au sort."
 ],
 [
@@ -20879,54 +20883,54 @@
 ]
 },
 "evt-2025-avis-de-la-cour-internationale-de-justice-sur-le-climat": {
-"d": 29.04,
-"h": "bc927862f9",
+"d": 29.36,
+"h": "4cc34ef7c4",
 "n": [
 "Islands"
 ],
-"r": 0.71,
+"r": 0.79,
 "s": [
 [
 0.0,
 "Avis de la Cour internationale de justice sur le climat."
 ],
 [
-2.92,
+3.24,
 "Le projet naît en 2019 d'un groupe de 27 étudiants de l'université du Pacifique Sud à Port-Vila, Pacific Islands Students Fighting Climate Change."
 ],
 [
-11.47,
+11.87,
 "Le gouvernement du Vanuatu le porte, et l'Assemblée générale de l'ONU demande l'avis par consensus en mars 2023."
 ],
 [
-17.73,
+18.27,
 "Le 23 juillet 2025, la Cour conclut que les États ont l'obligation juridique de lutter contre le changement climatique et qu'y manquer peut constituer un fait illicite ouvrant droit à réparation."
 ],
 [
-27.34,
+27.66,
 "L'avis n'est pas contraignant."
 ]
 ]
 },
 "evt-2026-operation-americaine-a-caracas": {
-"d": 23.12,
-"h": "4f00a19e18",
-"r": 0.86,
+"d": 22.64,
+"h": "7ceaf47e4f",
+"r": 0.84,
 "s": [
 [
 0.0,
 "Opération américaine à Caracas."
 ],
 [
-2.42,
+2.26,
 "Le 3 janvier 2026, les États-Unis mènent une opération militaire à Caracas : Nicolás Maduro et son épouse Cilia Flores sont capturés et emmenés aux États-Unis, où ils sont inculpés, notamment de narcoterrorisme."
 ],
 [
-14.63,
+14.23,
 "Donald Trump annonce que les États-Unis dirigeront le pays le temps d'une transition."
 ],
 [
-18.76,
+18.02,
 "La base légale est débattue et Delcy Rodríguez exerce ensuite la présidence par intérim."
 ]
 ]
@@ -20985,20 +20989,20 @@
 ]
 },
 "film-accueil-03": {
-"d": 8.88,
-"h": "dd81d97d46",
-"r": 0.7,
+"d": 9.68,
+"h": "ff1537b9fa",
+"r": 0.73,
 "s": [
 [
 0.0,
 "Bien avant notre espèce, d'autres humains quittent l'Afrique."
 ],
 [
-3.03,
+2.93,
 "On retrouve leurs os et leurs outils dans le Caucase, à Dmanisi, en Géorgie."
 ],
 [
-6.8,
+7.42,
 "Ils ont environ 1,8 million d'années."
 ]
 ]
@@ -21027,27 +21031,27 @@
 ]
 },
 "film-accueil-05": {
-"d": 13.2,
-"h": "390326cd49",
-"r": 0.77,
+"d": 13.84,
+"h": "48459c2d7c",
+"r": 0.79,
 "s": [
 [
 0.0,
 "Homo sapiens, notre espèce, apparaît à l'échelle de tout le continent africain."
 ],
 [
-3.95,
+4.05,
 "Les plus anciens fossiles viennent du nord-ouest, à Jebel Irhoud, au Maroc : environ 315 000 ans."
 ],
 [
-8.91,
+9.75,
 "Et de l'est, à Omo Kibish, en Éthiopie : au moins 233 000 ans."
 ]
 ]
 },
 "film-accueil-06": {
 "d": 10.08,
-"h": "795e9f92fb",
+"h": "cb352fd284",
 "r": 0.85,
 "s": [
 [
@@ -21055,7 +21059,7 @@
 "Très tôt, des Homo sapiens passent d'Afrique au Levant."
 ],
 [
-2.85,
+2.99,
 "Leurs fossiles, retrouvés en Israël, ont environ 100 000 ans, et parfois davantage."
 ],
 [
@@ -21107,8 +21111,8 @@
 ]
 },
 "film-accueil-09": {
-"d": 16.8,
-"h": "77c4556053",
+"d": 16.96,
+"h": "fc30a3701b",
 "r": 0.82,
 "s": [
 [
@@ -21116,11 +21120,11 @@
 "Hors d'Afrique, Homo sapiens n'est pas seul."
 ],
 [
-2.5,
+2.52,
 "Il rencontre les Néandertaliens et les Dénisoviens, du nom d'une grotte de l'Altaï, et a des enfants avec eux."
 ],
 [
-8.05,
+8.21,
 "Nous en gardons la trace : un à quatre pour cent d'ADN néandertalien chez les populations non africaines, et, en Océanie, quatre à six pour cent venus des Dénisoviens."
 ]
 ]
@@ -21141,9 +21145,9 @@
 ]
 },
 "film-accueil-11": {
-"d": 9.92,
-"h": "a02c191b72",
-"r": 0.77,
+"d": 10.08,
+"h": "30f9630ace",
+"r": 0.84,
 "s": [
 [
 0.0,
@@ -21154,7 +21158,7 @@
 "La grotte de Bacho Kiro, en Bulgarie, garde des restes d'Homo sapiens vieux d'environ 45 000 ans."
 ],
 [
-7.05,
+7.27,
 "À cette époque, les Néandertaliens vivent encore en Europe."
 ]
 ]
@@ -21395,9 +21399,9 @@
 ]
 },
 "film-afrique-01": {
-"d": 19.6,
-"h": "2f29f25690",
-"r": 0.79,
+"d": 19.28,
+"h": "0a87c4e104",
+"r": 0.76,
 "s": [
 [
 0.0,
@@ -21408,11 +21412,11 @@
 "Au nord-ouest, au Maroc, à Jebel Irhoud, les plus anciens fossiles d'Homo sapiens ont environ 315 000 ans."
 ],
 [
-12.47,
+12.13,
 "Pendant des centaines de millénaires, on y maîtrise le feu, on y crée des parures et des pigments."
 ],
 [
-16.9,
+16.42,
 "Puis des groupes quittent l'Afrique, et peuplent le reste du monde."
 ]
 ]
@@ -21577,7 +21581,7 @@
 },
 "film-afrique-08": {
 "d": 21.6,
-"h": "93d63e4a65",
+"h": "907731fcfd",
 "r": 0.86,
 "s": [
 [
@@ -21589,7 +21593,7 @@
 "L'Afrique du Nord nourrit l'Empire, et se couvre de villes : Leptis Magna, Timgad, Volubilis."
 ],
 [
-8.91,
+9.11,
 "Un Africain, Septime Sévère, devient empereur. Le christianisme se répand tôt, avec Augustin, à Hippone."
 ],
 [
@@ -21646,7 +21650,7 @@
 },
 "film-afrique-11": {
 "d": 20.8,
-"h": "cfb2aad2ca",
+"h": "b317360788",
 "r": 0.77,
 "s": [
 [
@@ -21880,7 +21884,7 @@
 },
 "film-amnord-08": {
 "d": 16.0,
-"h": "520daaf5c1",
+"h": "bde1709745",
 "r": 0.83,
 "s": [
 [
@@ -21902,24 +21906,24 @@
 ]
 },
 "film-amnord-09": {
-"d": 17.68,
-"h": "ef3b2bf2e2",
-"r": 0.75,
+"d": 19.52,
+"h": "8a8caeceaa",
+"r": 0.79,
 "s": [
 [
 0.0,
 "Toujours dans l'Ohio, la tradition Hopewell prend la suite. Son réseau d'échanges est immense."
 ],
 [
-4.39,
+5.49,
 "Au nord, il touche le lac Ontario. Au sud, il descend jusqu'à Crystal River, en Floride."
 ],
 [
-9.07,
+10.39,
 "L'obsidienne, cette pierre noire, vient même de Yellowstone, à environ 3 200 km de marche."
 ],
 [
-13.6,
+15.32,
 "À Newark, de vastes ouvrages de terre. Vers l'an 500, ces échanges cessent."
 ]
 ]
@@ -21980,8 +21984,8 @@
 },
 "film-amnord-12": {
 "d": 19.44,
-"h": "5b4ddd5826",
-"r": 0.85,
+"h": "13820060ab",
+"r": 0.84,
 "s": [
 [
 0.0,
@@ -21992,7 +21996,7 @@
 "Elle vit au Groenland, dans l'archipel canadien, jusqu'à Terre-Neuve."
 ],
 [
-6.57,
+6.55,
 "On l'a reconnue à Cape Dorset, d'où son nom. Vers l'an 1000, d'autres arrivent."
 ],
 [
@@ -22188,7 +22192,7 @@
 },
 "film-amsud-07": {
 "d": 19.76,
-"h": "2c690aa191",
+"h": "32bed05cd7",
 "r": 0.76,
 "s": [
 [
@@ -22287,8 +22291,8 @@
 ]
 },
 "film-amsud-11": {
-"d": 18.4,
-"h": "304b80a371",
+"d": 18.64,
+"h": "49faf349b1",
 "r": 0.79,
 "s": [
 [
@@ -23144,8 +23148,8 @@
 ]
 },
 "film-asie-06": {
-"d": 18.72,
-"h": "905564e2d6",
+"d": 18.8,
+"h": "84873ab83a",
 "r": 0.83,
 "s": [
 [
@@ -23236,9 +23240,9 @@
 ]
 },
 "film-asie-10": {
-"d": 18.4,
-"h": "46ea9fb10c",
-"r": 0.9,
+"d": 18.24,
+"h": "004e0424c3",
+"r": 0.88,
 "s": [
 [
 0.0,
@@ -23333,8 +23337,8 @@
 },
 "film-asie-14": {
 "d": 16.32,
-"h": "7f1a04e59a",
-"r": 0.8,
+"h": "4c09cc324c",
+"r": 0.78,
 "s": [
 [
 0.0,
@@ -23356,27 +23360,27 @@
 },
 "film-europe-01": {
 "d": 10.4,
-"h": "7c6d0052d8",
-"r": 0.7,
+"h": "aa7f89db94",
+"r": 0.65,
 "s": [
 [
 0.0,
 "Nous sommes en Bulgarie, dans la grotte de Bacho Kiro. On y a trouvé des restes humains d'Homo sapiens."
 ],
 [
-5.05,
+5.17,
 "Ils ont environ 45 000 ans."
 ],
 [
-6.61,
+6.69,
 "Cette grotte sert de repère : c'est vers cette époque que notre espèce arrive en Europe."
 ]
 ]
 },
 "film-europe-02": {
 "d": 20.0,
-"h": "6a458cb0b0",
-"r": 0.75,
+"h": "d2881e4390",
+"r": 0.76,
 "s": [
 [
 0.0,
@@ -23387,7 +23391,7 @@
 "Elle passe par l'Anatolie, puis par la mer : Chypre, et les îles de la mer Égée."
 ],
 [
-7.47,
+7.45,
 "Vers 6500 av. J.-C., des paysans vivent à Cnossos, en Crète, et en Thessalie."
 ],
 [
@@ -23401,9 +23405,9 @@
 ]
 },
 "film-europe-03": {
-"d": 21.44,
-"h": "3cb21d2d72",
-"r": 0.81,
+"d": 20.64,
+"h": "380f45a311",
+"r": 0.86,
 "s": [
 [
 0.0,
@@ -23613,7 +23617,7 @@
 },
 "film-europe-12": {
 "d": 14.32,
-"h": "fb592ab00c",
+"h": "5aca8cfa8d",
 "r": 0.86,
 "s": [
 [
@@ -23621,11 +23625,11 @@
 "En 895, conduits par Árpád, les Hongrois franchissent les Carpates."
 ],
 [
-4.99,
+4.57,
 "Ils s'installent peu à peu dans la grande plaine, au centre de la carte."
 ],
 [
-7.93,
+7.87,
 "En 900, ils occupent la Pannonie, à l'ouest du Danube. Entre 902 et 906, ils détruisent la Grande-Moravie."
 ]
 ]
@@ -23678,7 +23682,7 @@
 },
 "film-oceanie-02": {
 "d": 18.48,
-"h": "77b29b117c",
+"h": "7e371b0802",
 "r": 0.7,
 "s": [
 [
@@ -23750,16 +23754,16 @@
 ]
 },
 "film-oceanie-05": {
-"d": 17.2,
-"h": "6cf26bacd9",
-"r": 0.87,
+"d": 17.36,
+"h": "63647022cc",
+"r": 0.77,
 "s": [
 [
 0.0,
 "Au nord-est de la Nouvelle-Guinée, l'archipel Bismarck."
 ],
 [
-2.88,
+2.9,
 "Vers 1600 av. J.-C., une poterie y apparaît, aux motifs estampés à la dent : celle des Lapita."
 ],
 [
@@ -23767,7 +23771,7 @@
 "Avec leurs bateaux, ils avancent vers le sud-est, gagnent les îles Salomon, puis le Vanuatu."
 ],
 [
-12.86,
+12.96,
 "Là, à Teouma, on a retrouvé leur cimetière. Leur origine exacte est débattue."
 ]
 ]
@@ -23827,8 +23831,8 @@
 ]
 },
 "film-oceanie-08": {
-"d": 21.28,
-"h": "f0f7be156b",
+"d": 21.52,
+"h": "7cf9ea7c1a",
 "r": 0.85,
 "s": [
 [
@@ -23844,7 +23848,7 @@
 "Quand ? Les études les plus précises disent : entre 1025 et 1290 environ."
 ],
 [
-17.24,
+17.22,
 "À Raiatea, le marae de Taputapuātea témoigne de mille ans de cette civilisation."
 ]
 ]
@@ -24352,9 +24356,9 @@
 ]
 },
 "visite-afrique-islam-05": {
-"d": 21.52,
-"h": "6dee811501",
-"r": 0.7,
+"d": 21.12,
+"h": "e457144c61",
+"r": 0.85,
 "s": [
 [
 0.0,
@@ -24365,15 +24369,15 @@
 "Mansa Moussa du Mali fait le hajj de 1324 à 1325, jusqu'en 1326 selon certaines sources."
 ],
 [
-8.77,
+8.35,
 "Sa caravane atteint Le Caire en juillet 1324."
 ],
 [
-11.73,
+11.33,
 "L'islam est présent chez les Mandés depuis le dixième siècle au moins et les souverains maliens mêlent pratiques musulmanes et traditionnelles."
 ],
 [
-17.86,
+17.56,
 "Ibn Khaldun nomme Barmandana comme premier roi musulman, sans date."
 ]
 ]
@@ -24559,16 +24563,16 @@
 ]
 },
 "visite-afrique-or-05": {
-"d": 12.24,
-"h": "80a5907f13",
-"r": 0.81,
+"d": 12.4,
+"h": "dbb7bb35c7",
+"r": 0.78,
 "s": [
 [
 0.0,
 "Taghaza, le sel du Sahara. En 1352, Ibn Battuta visite Taghaza après 25 jours de route depuis Sijilmasa."
 ],
 [
-7.33,
+7.61,
 "Il juge l'eau saumâtre et écrit que, malgré la misère du lieu, on y échange des quintaux de poudre d'or."
 ]
 ]
@@ -24593,9 +24597,9 @@
 ]
 },
 "visite-afrique-or-07": {
-"d": 12.48,
-"h": "687713b456",
-"r": 0.87,
+"d": 12.24,
+"h": "880db7e690",
+"r": 0.85,
 "s": [
 [
 0.0,
@@ -24606,7 +24610,7 @@
 "Le 12 ou le 13 mars 1591, l'armée saadienne du Maroc commandée par Judar Pacha bat à Tondibi les Songhaï de l'askia Ishaq deux."
 ],
 [
-9.74,
+9.5,
 "Cette défaite précipite l'effondrement de l'empire songhaï."
 ]
 ]
@@ -24670,7 +24674,7 @@
 },
 "visite-afrique-resister-03": {
 "d": 20.96,
-"h": "654d688123",
+"h": "67f0894533",
 "r": 0.75,
 "s": [
 [
@@ -24716,15 +24720,15 @@
 },
 "visite-afrique-resister-05": {
 "d": 21.76,
-"h": "22ad3b546b",
-"r": 0.74,
+"h": "8872769f88",
+"r": 0.73,
 "s": [
 [
 0.0,
 "La première chimurenga."
 ],
 [
-1.76,
+1.96,
 "En 1896, les Ndébélé puis les Shona se soulèvent contre la British South Africa Company."
 ],
 [
@@ -24736,14 +24740,14 @@
 "Réprimée en 1897, elle est appelée au Zimbabwe la première chimurenga, ou première guerre d'indépendance."
 ],
 [
-16.22,
+16.15,
 "Nehanda est pendue en 1898. Une statue lui est dédiée à Harare en 2021."
 ]
 ]
 },
 "visite-afrique-resister-06": {
 "d": 18.64,
-"h": "2b1ca085ed",
+"h": "586161ce91",
 "r": 0.76,
 "s": [
 [
@@ -24751,7 +24755,7 @@
 "Le soulèvement de John Chilembwe."
 ],
 [
-1.68,
+1.64,
 "Le 23 janvier 1915, au Nyassaland, John Chilembwe lance depuis sa mission un soulèvement contre le travail exigé des métayers, thangata, et le recrutement massif de porteurs pour la guerre."
 ],
 [
@@ -24830,8 +24834,8 @@
 ]
 },
 "visite-afrique-swahili-01": {
-"d": 11.6,
-"h": "ba70eb18aa",
+"d": 11.52,
+"h": "f2e0e55a7e",
 "r": 0.84,
 "s": [
 [
@@ -24843,15 +24847,15 @@
 "Dans les années 1180, le sultan Suleiman Hassan de Kilwa s'en empare."
 ],
 [
-8.39,
+8.41,
 "Des marchands swahilis acheminent l'or par les rivières Buzi et Save."
 ]
 ]
 },
 "visite-afrique-swahili-02": {
 "d": 17.44,
-"h": "b6aa2a9b8e",
-"r": 0.85,
+"h": "ad317a5c82",
+"r": 0.86,
 "s": [
 [
 0.0,
@@ -24862,33 +24866,33 @@
 "La mosquée Arba'a Rukun est datée de 667 de l'hégire, vers 1268 à 1269, par l'inscription de son mihrab, qui cite son fondateur Khusra ibn Mubarak al-Shirazi."
 ],
 [
-12.65,
+12.67,
 "En 1331, Ibn Battuta décrit la ville comme très grande et riche en marchands."
 ]
 ]
 },
 "visite-afrique-swahili-03": {
-"d": 16.0,
-"h": "6f77cf2ba0",
-"r": 0.71,
+"d": 16.16,
+"h": "e57a6c635e",
+"r": 0.86,
 "s": [
 [
 0.0,
 "Ibn Battuta à Kilwa."
 ],
 [
-2.08,
+2.2,
 "En 1331, Ibn Battuta visite Kilwa et la décrit comme l'une des plus belles villes du monde."
 ],
 [
-7.73,
+7.25,
 "Au début du quatorzième siècle, le sultan al-Hasan ibn Sulaiman a agrandi la Grande Mosquée et construit le palais de Husuni Kubwa, qui n'a jamais été achevé."
 ]
 ]
 },
 "visite-afrique-swahili-04": {
-"d": 15.92,
-"h": "06aa485ee5",
+"d": 15.12,
+"h": "99baf906ae",
 "r": 0.82,
 "s": [
 [
@@ -24904,7 +24908,7 @@
 "La flotte de Zheng He visite Malindi cette année-là et le souverain de la ville envoie un émissaire avec la girafe sur cette flotte."
 ],
 [
-13.44,
+12.64,
 "D'autres récits font passer l'animal par le Bengale."
 ]
 ]
@@ -24967,20 +24971,20 @@
 ]
 },
 "visite-afrique-swahili-08": {
-"d": 11.84,
-"h": "ba3766b51e",
-"r": 0.84,
+"d": 12.0,
+"h": "8016c66e46",
+"r": 0.68,
 "s": [
 [
 0.0,
 "La cour omanaise s'installe à Zanzibar."
 ],
 [
-2.24,
+2.44,
 "Said bin Sultan déplace sa cour de Mascate à Stone Town en 1832 ou 1840 selon les sources."
 ],
 [
-8.19,
+8.27,
 "Il encourage la culture du clou de girofle, qui repose sur le travail d'esclaves."
 ]
 ]
@@ -25006,8 +25010,8 @@
 },
 "visite-afrique-traite-01": {
 "d": 16.88,
-"h": "11e9b37a6f",
-"r": 0.88,
+"h": "7e813d45fc",
+"r": 0.86,
 "s": [
 [
 0.0,
@@ -25018,7 +25022,7 @@
 "Le 19 janvier 1482, les Portugais menés par Diogo de Azambuja arrivent à Elmina et commencent la construction du fort, le Castelo de São Jorge da Mina."
 ],
 [
-11.65,
+11.63,
 "Il devient une escale majeure de la traite atlantique. Les Néerlandais le prennent en 1637."
 ]
 ]
@@ -25044,15 +25048,15 @@
 },
 "visite-afrique-traite-03": {
 "d": 18.0,
-"h": "eb3ce7446a",
-"r": 0.72,
+"h": "361b375d1c",
+"r": 0.7,
 "s": [
 [
 0.0,
 "Fondation de Luanda. De 1575 à 1576, Paulo Dias de Novais fonde São Paulo da Assunção de Loanda."
 ],
 [
-8.03,
+8.01,
 "La ville est un centre de la traite d'esclaves vers le Brésil jusqu'en 1836 ou 1850."
 ],
 [
@@ -25085,9 +25089,9 @@
 ]
 },
 "visite-afrique-traite-05": {
-"d": 18.4,
-"h": "7dfb4faeff",
-"r": 0.73,
+"d": 18.08,
+"h": "44e7f23abf",
+"r": 0.72,
 "s": [
 [
 0.0,
@@ -25098,7 +25102,7 @@
 "Le 11 mars 1792, Freetown est fondée officiellement par des colons venus de Nouvelle-Écosse."
 ],
 [
-7.39,
+7.41,
 "John Clarkson en est le premier gouverneur."
 ],
 [
@@ -25106,14 +25110,14 @@
 "Elle fait suite à Granville Town, 1787, fondée par environ 400 anciens esclaves de Londres."
 ],
 [
-15.34,
+15.22,
 "La colonie devient colonie de la Couronne en 1808."
 ]
 ]
 },
 "visite-afrique-traite-06": {
-"d": 23.28,
-"h": "410ea33550",
+"d": 23.44,
+"h": "7436a7914a",
 "r": 0.85,
 "s": [
 [
@@ -25129,7 +25133,7 @@
 "Elle interdit la traite dans l'Empire britannique mais ne libère pas les personnes déjà esclaves."
 ],
 [
-12.67,
+12.65,
 "L'escadre d'Afrique de l'Ouest de la Royal Navy, créée en 1808, saisit environ 1600 navires négriers jusqu'en 1860."
 ],
 [
@@ -25197,8 +25201,8 @@
 },
 "visite-amnord-caraibes-01": {
 "d": 48.72,
-"h": "b524d07011",
-"r": 0.78,
+"h": "8f4189d498",
+"r": 0.8,
 "s": [
 [
 0.0,
@@ -25217,7 +25221,7 @@
 "La société compte quatre classes, caciques, nitaínos, bohíques, naborias, et vit en villages, yucayeques."
 ],
 [
-18.61,
+18.37,
 "La population de contact est très discutée : de 10000 à 1000000 pour Hispaniola selon les estimations, Las Casas étant jugé exagéré par de nombreux chercheurs."
 ],
 [
@@ -25236,7 +25240,7 @@
 },
 "visite-amnord-caraibes-02": {
 "d": 38.0,
-"h": "625e18f6fb",
+"h": "6109440b29",
 "r": 0.82,
 "s": [
 [
@@ -25270,8 +25274,8 @@
 ]
 },
 "visite-amnord-caraibes-03": {
-"d": 31.6,
-"h": "d5b009f2d0",
+"d": 32.16,
+"h": "3e260f0edb",
 "r": 0.71,
 "s": [
 [
@@ -25279,19 +25283,19 @@
 "Le sermon de Montesinos et les lois de Burgos."
 ],
 [
-2.72,
+2.8,
 "Le 21 décembre 1511, le dominicain Antonio de Montesinos condamne à Santo Domingo l'encomienda et le traitement des Taïnos, déclarant les colons en état de péché grave."
 ],
 [
-12.51,
+12.75,
 "Le sermon irrite les colons et le gouverneur Diego Colomb."
 ],
 [
-15.51,
+15.61,
 "À la suite de cette controverse, les lois de Burgos sont promulguées le 27 décembre 1512 : elles déclarent les autochtones libres, interdisent leur mise en esclavage, mais légalisent l'encomienda, 40 à 150 personnes par encomienda, en réglementant le travail et le logement."
 ],
 [
-30.06,
+30.6,
 "Leur application est limitée."
 ]
 ]
@@ -25371,28 +25375,28 @@
 ]
 },
 "visite-amnord-caraibes-06": {
-"d": 36.32,
-"h": "239c26d5fd",
-"r": 0.75,
+"d": 35.6,
+"h": "7d6071cea4",
+"r": 0.77,
 "s": [
 [
 0.0,
 "La traite transatlantique à son apogée."
 ],
 [
-2.34,
+2.24,
 "Entre 10 et 12 millions d'Africains réduits en esclavage ont été transportés vers les Amériques, environ 12,75 millions d'embarqués selon d'autres estimations, dont jusqu'à 2 millions morts pendant la traversée, Manning retient environ 1,5 million de morts à bord."
 ],
 [
-16.43,
+16.23,
 "Près des trois cinquièmes du volume total de la traite ont lieu au dix-huitième siècle, avec un apogée dans les dernières décennies."
 ],
 [
-22.31,
+21.53,
 "Madden estime à 3,8 millions le nombre de personnes conduites dans les îles caribéennes pendant la période coloniale, soit à peu près autant qu'au Brésil de 1500 à 1870."
 ],
 [
-31.72,
+31.04,
 "Saint-Domingue détient au milieu du dix-huitième siècle la plus grande population asservie des Caraïbes."
 ]
 ]
@@ -25622,9 +25626,9 @@
 ]
 },
 "visite-amnord-mexique-01": {
-"d": 36.8,
-"h": "7e0b8d658e",
-"r": 0.79,
+"d": 36.88,
+"h": "a0e199dc45",
+"r": 0.8,
 "s": [
 [
 0.0,
@@ -25639,15 +25643,15 @@
 "Selon la légende, les Mexicas devaient bâtir là où ils verraient un aigle posé sur un cactus, un serpent dans le bec."
 ],
 [
-20.23,
+20.27,
 "L'image figure aujourd'hui sur les armes et le drapeau du Mexique."
 ],
 [
-23.65,
+23.63,
 "La ville est construite sur une petite île marécageuse du lac de Texcoco, agrandie par des chinampas."
 ],
 [
-28.52,
+28.96,
 "Avant 1521, sa population est estimée à 200000 à 400000 habitants selon le texte, la plupart des estimations universitaires dépassent 200000."
 ]
 ]
@@ -25684,9 +25688,9 @@
 ]
 },
 "visite-amnord-mexique-03": {
-"d": 33.28,
-"h": "97936deee9",
-"r": 0.82,
+"d": 33.12,
+"h": "60e443581a",
+"r": 0.81,
 "s": [
 [
 0.0,
@@ -25697,18 +25701,18 @@
 "Cortés quitte Cuba le 10 février 1519 malgré l'annulation de l'expédition par le gouverneur Velázquez et fonde Villa Rica de la Vera Cruz début juin, après un débarquement le Vendredi saint, 22 avril 1519."
 ],
 [
-13.87,
+13.59,
 "Après de violents combats, les Tlaxcaltèques font la paix et s'allient aux Espagnols, arrivée à Tlaxcala le 23 septembre 1519."
 ],
 [
-21.27,
+21.09,
 "Ils fourniront l'essentiel des forces auxiliaires : plus de 10000 guerriers accompagnent Cortés lors de la campagne de Texcoco, fin décembre 1520, et la force tlaxcaltèque totale est estimée à au moins 100000 guerriers pendant le siège."
 ]
 ]
 },
 "visite-amnord-mexique-04": {
-"d": 32.72,
-"h": "0349fca24c",
+"d": 32.4,
+"h": "e4a513ed10",
 "r": 0.82,
 "s": [
 [
@@ -25732,7 +25736,7 @@
 "Les bilans varient : environ 3000 morts selon Cortés, 6000 selon López de Gómara, jusqu'à 30000 selon Vázquez de Tapia, jugé peu probable."
 ],
 [
-29.7,
+29.36,
 "Sahagún indique que seuls des civils non armés ont été tués."
 ]
 ]
@@ -25762,7 +25766,7 @@
 },
 "visite-amnord-mexique-06": {
 "d": 43.36,
-"h": "d0ae50d058",
+"h": "da46adf4d0",
 "r": 0.71,
 "s": [
 [
@@ -25774,7 +25778,7 @@
 "Celui-ci fait massacrer des nobles et des prêtres lors d'une fête au grand temple."
 ],
 [
-9.88,
+9.9,
 "Les Mexicas assiègent les Espagnols et élisent Cuitláhuac."
 ],
 [
@@ -25858,8 +25862,8 @@
 ]
 },
 "visite-amnord-mexique-09": {
-"d": 32.56,
-"h": "85d076c790",
+"d": 33.04,
+"h": "06ddc79674",
 "r": 0.77,
 "s": [
 [
@@ -25871,80 +25875,80 @@
 "Antonio de Mendoza en est le premier vice-roi, 1535 à 1550. Une Audiencia existait dès 1527 ou 1528."
 ],
 [
-12.95,
+13.37,
 "Sa capitale est Mexico, bâtie sur Tenochtitlan."
 ],
 [
-15.89,
+16.73,
 "La Couronne revendique la majeure partie de l'Amérique du Nord au sud du Canada, l'Amérique centrale, les Caraïbes et des possessions du Pacifique, sans contrôler effectivement une grande partie de cet espace."
 ],
 [
-25.68,
+26.36,
 "Les découvertes d'argent de Zacatecas dans les années 1540 puis de Guanajuato font de l'exploitation minière un pilier de l'économie."
 ]
 ]
 },
 "visite-amnord-mexique-10": {
-"d": 32.48,
-"h": "11b8d89431",
-"r": 0.67,
+"d": 32.72,
+"h": "6f729acfe1",
+"r": 0.78,
 "s": [
 [
 0.0,
 "La guerre du Mixtón."
 ],
 [
-1.46,
+1.28,
 "De 1540 à 1541, des peuples du nord-ouest, au premier rang desquels les Caxcanes, chef Tenamaztle, se soulèvent contre les abus des encomenderos."
 ],
 [
-9.95,
+10.75,
 "La guerre ouverte dure de 1541 à 1542. Pedro de Alvarado, repoussé au Mixtón en juin 1541, meurt le 4 juillet."
 ],
 [
-19.41,
+19.47,
 "Le vice-roi Mendoza conduit quelques centaines d'Espagnols et des milliers à des dizaines de milliers d'alliés autochtones."
 ],
 [
-24.62,
+24.86,
 "Le Mixtón tombe début 1542. Des milliers de captifs auraient été envoyés aux mines."
 ],
 [
-29.28,
+29.88,
 "Tenamaztle mène une guérilla jusqu'en 1550."
 ]
 ]
 },
 "visite-amnord-mexique-11": {
-"d": 38.88,
-"h": "93481248ab",
-"r": 0.78,
+"d": 39.44,
+"h": "b88b619d78",
+"r": 0.75,
 "s": [
 [
 0.0,
 "L'épidémie de cocoliztli."
 ],
 [
-2.04,
+1.96,
 "L'épidémie de 1545 à 1548 est suivie d'une autre vers 1576 à 1580, jusqu'en 1581 selon certains auteurs."
 ],
 [
-11.39,
+11.23,
 "Les estimations de morts vont de 5 à 15 millions pour 1545 à 1548 dans l'ensemble de la Nouvelle-Espagne, dont environ 800000 dans la vallée de Mexico, et environ 2 millions pour 1576."
 ],
 [
-21.85,
+22.51,
 "La cause est débattue : une étude de 2018 sur des dents d'Oaxaca a trouvé Salmonella enterica Paratyphi C, mais d'autres auteurs proposent une fièvre hémorragique virale locale, et les causes ont pu différer d'une épidémie à l'autre."
 ],
 [
-34.12,
+34.94,
 "Le missionnaire Motolinía estimait la baisse de la population totale à 60 à 90 pour cent."
 ]
 ]
 },
 "visite-amnord-mexique-12": {
 "d": 30.56,
-"h": "514a915fe0",
+"h": "9ac7e0c825",
 "r": 0.79,
 "s": [
 [
@@ -25964,7 +25968,7 @@
 "Les galions apportent soie, porcelaine, épices et laques d'Asie."
 ],
 [
-22.11,
+22.13,
 "L'argent de Nouvelle-Espagne et du Potosí, mieux payé en Asie, repart en échange."
 ],
 [
@@ -25993,16 +25997,16 @@
 ]
 },
 "visite-amnord-ouest-01": {
-"d": 33.04,
-"h": "4f00c76a57",
-"r": 0.78,
+"d": 32.96,
+"h": "3a7d319453",
+"r": 0.81,
 "s": [
 [
 0.0,
 "La proclamation royale encadre l'achat des terres autochtones."
 ],
 [
-3.12,
+3.16,
 "Le 7 octobre 1763, le roi George trois interdit, au moins temporairement, toute nouvelle colonisation à l'ouest d'une ligne suivant la ligne de partage des eaux des Appalaches, désignée comme réserve indienne."
 ],
 [
@@ -26010,7 +26014,7 @@
 "Les achats privés de terres autochtones sont proscrits : les achats futurs doivent être faits par des représentants de la Couronne lors d'une assemblée publique."
 ],
 [
-21.45,
+21.43,
 "La ligne était conçue comme provisoire."
 ],
 [
@@ -26018,7 +26022,7 @@
 "Elle est déplacée vers l'ouest par les traités de Fort Stanwix et de Hard Labour, 1768."
 ],
 [
-28.98,
+28.54,
 "La proclamation est reconnue dans la Loi constitutionnelle de 1982 au Canada."
 ]
 ]
@@ -26116,8 +26120,8 @@
 ]
 },
 "visite-amnord-ouest-05": {
-"d": 37.68,
-"h": "b0cb7075c7",
+"d": 38.16,
+"h": "051bef699b",
 "r": 0.77,
 "s": [
 [
@@ -26129,19 +26133,19 @@
 "En janvier 1864, le colonel Kit Carson, sous les ordres du général James Carleton, mène une campagne de terre brûlée, hogans incendiés, bétail tué, champs détruits, contre les Diné, Navajos."
 ],
 [
-13.59,
+13.79,
 "Les Diné qui se rendent sont conduits à Fort Canby puis, en une cinquantaine de marches forcées entre août 1864 et fin 1866, à Bosque Redondo, Hwéeldi."
 ],
 [
-22.77,
+22.67,
 "Le site, prévu pour environ 5000 personnes, en a compté jusqu'à 9022 au printemps 1865."
 ],
 [
-28.66,
+28.96,
 "Jusqu'à 3500 personnes seraient mortes de faim, de maladie ou d'exécutions en quatre ans."
 ],
 [
-33.14,
+33.58,
 "Le traité du premier juin 1868 autorise le retour sur les terres ancestrales."
 ]
 ]
@@ -26240,8 +26244,8 @@
 ]
 },
 "visite-amnord-ouest-09": {
-"d": 32.24,
-"h": "e453ca1c6f",
+"d": 30.88,
+"h": "20b8ed80c2",
 "r": 0.77,
 "s": [
 [
@@ -26249,15 +26253,15 @@
 "Le traité no 1 et les traités numérotés."
 ],
 [
-2.6,
+2.58,
 "Le traité no 1 est signé le 3 août 1871 à Lower Fort Garry et à Fort Alexander : réserves limitées, compensations financières, outils agricoles et éducation."
 ],
 [
-12.41,
+12.03,
 "Onze traités numérotés sont conclus entre 1871 et 1921."
 ],
 [
-16.89,
+16.39,
 "Les sept premiers, 1871 à 1877, ouvrent les Prairies au peuplement européen et accompagnent la construction du chemin de fer Canadien Pacifique, les suivants, 1899 à 1921, répondent surtout à l'exploitation des ressources."
 ]
 ]
@@ -26295,7 +26299,7 @@
 },
 "visite-amnord-ouest-11": {
 "d": 24.72,
-"h": "3b96e06bd3",
+"h": "d13a9e4a83",
 "r": 0.79,
 "s": [
 [
@@ -26352,9 +26356,9 @@
 ]
 },
 "visite-amnord-ouest-13": {
-"d": 34.16,
-"h": "6552ec9f06",
-"r": 0.79,
+"d": 35.04,
+"h": "5fde97f2f8",
+"r": 0.76,
 "s": [
 [
 0.0,
@@ -26365,27 +26369,27 @@
 "Le 29 décembre 1890, près de Wounded Knee Creek, réserve de Pine Ridge, le septième de cavalerie du colonel James Forsyth, venu désarmer la bande du chef miniconjou Spotted Elk, Big Foot, tue de nombreux Lakotas, parmi lesquels des femmes et des enfants."
 ],
 [
-15.97,
+16.79,
 "L'armée avait peu avant été alertée par la Danse des esprits et la mort de Sitting Bull, tué par la police indienne le 15 décembre."
 ],
 [
-22.21,
+23.07,
 "Les estimations de morts lakotas vont d'environ 90 à 250 à 300 selon les sources."
 ],
 [
-27.26,
+28.16,
 "L'armée compte 25 tués et 39 blessés."
 ],
 [
-30.1,
+30.9,
 "Dix-neuf médailles d'honneur ont été décernées pour cet épisode et restent controversées."
 ]
 ]
 },
 "visite-amsud-argent-00": {
 "d": 15.84,
-"h": "5d8baaf664",
-"r": 0.84,
+"h": "5f9a13b7e4",
+"r": 0.82,
 "s": [
 [
 0.0,
@@ -26402,43 +26406,43 @@
 ]
 },
 "visite-amsud-argent-01": {
-"d": 24.8,
-"h": "446f9921a2",
-"r": 0.78,
+"d": 25.92,
+"h": "c0f1f51230",
+"r": 0.75,
 "s": [
 [
 0.0,
 "Potosí et le Cerro Rico."
 ],
 [
-1.6,
+2.08,
 "Potosí naît en 1545, après la découverte du Cerro Rico, que la tradition attribue à Diego Huallpa, prospecteur autochtone."
 ],
 [
-8.87,
+9.89,
 "Le premier avril 1545 est souvent retenu comme date de fondation, sans acte de fondation connu."
 ],
 [
-13.89,
+15.15,
 "Le Cerro Rico aurait fourni environ 60 pour cent de l'argent extrait dans le monde dans la seconde moitié du seizième siècle, estimation."
 ],
 [
-19.96,
+21.16,
 "La ville dépasse 200000 habitants à son apogée et abrite l'atelier monétaire des pièces de huit."
 ]
 ]
 },
 "visite-amsud-argent-02": {
-"d": 25.92,
-"h": "c8cfdc8e3f",
-"r": 0.75,
+"d": 26.08,
+"h": "386300c5c4",
+"r": 0.77,
 "s": [
 [
 0.0,
 "Le mercure de Santa Bárbara."
 ],
 [
-2.06,
+1.96,
 "Les gisements de mercure de Huancavelica sont signalés en 1564 ou 1566 par un ouvrier autochtone, Nahuincopa, à son maître Jerónimo Luis de Cabrera."
 ],
 [
@@ -26450,38 +26454,41 @@
 "Le mercure sert à extraire l'argent des minerais du Pérou et de Potosí."
 ],
 [
-20.56,
+20.68,
 "La mine donne plus de 1,4 million de flasques entre 1571 et 1790."
 ]
 ]
 },
 "visite-amsud-argent-03": {
-"d": 18.88,
-"h": "c303ec6b9f",
-"r": 0.73,
+"d": 19.84,
+"h": "230b1b961c",
+"n": [
+"Muy"
+],
+"r": 0.8,
 "s": [
 [
 0.0,
 "Arica, port d'embarquement de l'argent."
 ],
 [
-2.14,
+2.26,
 "Fondée en 1541, Arica reçoit en 1570 le titre de Muy Ilustre y Real Ciudad San Marcos de Arica."
 ],
 [
-9.39,
+9.85,
 "Dès 1545, elle est le principal point d'exportation de l'argent de Potosí."
 ],
 [
-13.41,
+13.91,
 "La richesse de la ville attire Drake et Cavendish. Un séisme et un tsunami la frappent en novembre 1604."
 ]
 ]
 },
 "visite-amsud-argent-04": {
-"d": 20.24,
-"h": "a4529b5ce7",
-"r": 0.79,
+"d": 20.72,
+"h": "5f068e5b74",
+"r": 0.81,
 "s": [
 [
 0.0,
@@ -26496,7 +26503,7 @@
 "Les premiers mitayos arrivent à Potosí en 1573 : chaque communauté doit fournir un septième de sa main-d'œuvre masculine, sur une zone d'environ 520000 kilomètres carrés."
 ],
 [
-17.72,
+18.0,
 "Sous les Incas, le service minier était rare."
 ]
 ]
@@ -26529,8 +26536,8 @@
 ]
 },
 "visite-amsud-argent-06": {
-"d": 25.76,
-"h": "c7f6bff6f8",
+"d": 24.96,
+"h": "1ee6fefc54",
 "r": 0.79,
 "s": [
 [
@@ -26538,26 +26545,26 @@
 "Carthagène, port de l'argent de Potosí."
 ],
 [
-2.38,
+2.18,
 "Fondée le premier juin 1533 par Pedro de Heredia, Carthagène sert de port d'expédition de l'argent de Potosí vers l'Espagne."
 ],
 [
-9.49,
+9.21,
 "Drake la rançonne en 1586, ce qui conduit à la commission de Bautista Antonelli pour ses défenses."
 ],
 [
-14.95,
+14.45,
 "En 1741, Eslava et Blas de Lezo repoussent la flotte de Vernon pendant la guerre de l'oreille de Jenkins."
 ],
 [
-21.14,
+20.76,
 "Au dix-huitième siècle, la Couronne bourbonienne met fin aux convois de la Carrera de Indias."
 ]
 ]
 },
 "visite-amsud-argent-07": {
 "d": 30.24,
-"h": "3f79744a00",
+"h": "49e0d3fa07",
 "r": 0.79,
 "s": [
 [
@@ -26617,70 +26624,70 @@
 ]
 },
 "visite-amsud-autochtones-02": {
-"d": 20.16,
-"h": "54f010a71e",
-"r": 0.86,
+"d": 20.08,
+"h": "e45793d7ad",
+"r": 0.83,
 "s": [
 [
 0.0,
 "Le parlement de Quilín."
 ],
 [
-1.62,
+1.58,
 "En 1641, le gouverneur marquis de Baides et des chefs mapuche, dont Lientur, Butapichún et Lincopichón, conviennent que les Mapuche restent libres, sans esclavage ni encomienda, et que le Biobío marque la frontière."
 ],
 [
-13.59,
+13.61,
 "Ces accords, surtout verbaux, ne sont connus que par des documents espagnols."
 ],
 [
-17.32,
+17.38,
 "Philippe quatre les ratifie en 1643."
 ]
 ]
 },
 "visite-amsud-autochtones-03": {
-"d": 19.04,
-"h": "e85f2ad35e",
-"r": 0.8,
+"d": 20.48,
+"h": "3a6679b184",
+"r": 0.78,
 "s": [
 [
 0.0,
 "Le palenque de Benkos Biohó."
 ],
 [
-1.7,
+2.18,
 "Vers 1599, des fugitifs de l'esclavage menés par Benkos Biohó gagnent la forêt de la région de Carthagène."
 ],
 [
-8.15,
+8.87,
 "Par un décret de 1691, la Couronne garantit la liberté des habitants du palenque s'ils n'accueillent plus de fugitifs."
 ],
 [
-14.5,
+15.74,
 "Un accord de 1713 leur reconnaît leurs terres. On y parle encore le créole palenquero."
 ]
 ]
 },
 "visite-amsud-autochtones-04": {
-"d": 18.32,
-"h": "a50e8375d1",
-"r": 0.73,
+"d": 18.64,
+"h": "d2c876a2d0",
+"r": 0.78,
 "s": [
 [
 0.0,
 "Juan Santos Atahualpa et les Asháninka."
 ],
 [
-2.36,
+2.34,
 "En 1742, Juan Santos Atahualpa soulève les Asháninka et leurs voisins, Yanesha, Shipibo, Piro…, et chasse missionnaires et Espagnols."
 ],
 [
-11.43,
+11.39,
 "Les expéditions espagnoles de 1746 et 1750 échouent."
 ],
 [
-15.32,
+15.5,
 "La région reste fermée à la colonisation pendant plus d'un siècle."
 ]
 ]
@@ -26705,9 +26712,9 @@
 ]
 },
 "visite-amsud-autochtones-06": {
-"d": 22.4,
-"h": "581f851235",
-"r": 0.74,
+"d": 23.04,
+"h": "8be038479a",
+"r": 0.79,
 "s": [
 [
 0.0,
@@ -26718,26 +26725,26 @@
 "À partir de mars 1781, Túpac Katari et Bartolina Sisa assiègent La Paz avec des dizaines de milliers de combattants aymaras."
 ],
 [
-10.75,
+10.97,
 "Après la capture de Katari, Bartolina Sisa poursuit le siège."
 ],
 [
-13.83,
+14.15,
 "Tous deux sont exécutés, lui en novembre 1781, elle le 5 septembre 1782, date devenue la Journée internationale des femmes autochtones."
 ]
 ]
 },
 "visite-amsud-autochtones-07": {
-"d": 19.2,
-"h": "15021c0449",
-"r": 0.8,
+"d": 19.28,
+"h": "d35b0f7ac4",
+"r": 0.82,
 "s": [
 [
 0.0,
 "La révolution guna."
 ],
 [
-1.54,
+1.48,
 "Le 22 février 1925, les Guna de San Blas, menés par Nele Kantule et Simral Colman, se soulèvent contre l'assimilation forcée imposée par le Panama, qui interdit notamment les molas."
 ],
 [
@@ -26745,7 +26752,7 @@
 "L'accord du 4 mars 1925 garantit le respect de leurs coutumes."
 ],
 [
-15.92,
+15.96,
 "Un accord de 1938 reconnaît Guna Yala comme réserve."
 ]
 ]
@@ -26789,20 +26796,23 @@
 ]
 },
 "visite-amsud-bresil-00": {
-"d": 14.88,
-"h": "fea309ad7c",
-"r": 0.8,
+"d": 15.04,
+"h": "0b75bf978f",
+"n": [
+"Lei"
+],
+"r": 0.85,
 "s": [
 [
 0.0,
 "Sucre, or et traite atlantique au Brésil."
 ],
 [
-2.94,
+2.76,
 "Du sucre du Nord-Est à l'or de Minas Gerais, l'économie coloniale du Brésil repose sur le travail d'Africains réduits en esclavage."
 ],
 [
-9.99,
+9.77,
 "Cette visite va des capitaineries de 1534 à la Lei Áurea de 1888."
 ]
 ]
@@ -26905,7 +26915,7 @@
 },
 "visite-amsud-bresil-05": {
 "d": 29.04,
-"h": "47e6d32bf6",
+"h": "0384bd5eee",
 "r": 0.73,
 "s": [
 [
@@ -26931,9 +26941,9 @@
 ]
 },
 "visite-amsud-bresil-06": {
-"d": 13.68,
-"h": "ba148d54bd",
-"r": 0.8,
+"d": 14.24,
+"h": "f2b4a0ffdc",
+"r": 0.79,
 "s": [
 [
 0.0,
@@ -26944,7 +26954,7 @@
 "Le 27 janvier 1763, l'administration de l'Amérique portugaise passe de Salvador à Rio de Janeiro."
 ],
 [
-7.81,
+7.79,
 "Rio, plus au sud, est un port mieux placé pour exporter l'or et les pierres précieuses de Minas Gerais, ainsi que le sucre."
 ]
 ]
@@ -27053,8 +27063,8 @@
 ]
 },
 "visite-amsud-inca-02": {
-"d": 26.4,
-"h": "bd699ebe34",
+"d": 26.24,
+"h": "943250d1a7",
 "n": [
 "Hatunqulla"
 ],
@@ -27069,19 +27079,19 @@
 "Parmi les premières cibles de Pachacuti figurent les chefferies colla et lupaca autour du lac Titicaca : après une bataille à Ayaviri, les Incas capturent le chef colla et occupent Hatunqulla, puis les Lupaca, Pacasa et Azángaro se soumettent."
 ],
 [
-14.85,
+14.83,
 "L'étape, sans date précise, est placée dans le règne de Pachacuti, 1438 à 1471, chronologie de Rowe."
 ],
 [
-22.56,
+22.34,
 "Rowe situe la limite de l'empire au Desaguadero, Pärssinen jusqu'à Charcas."
 ]
 ]
 },
 "visite-amsud-inca-03": {
-"d": 19.52,
-"h": "5ac0051ddc",
-"r": 0.75,
+"d": 19.76,
+"h": "db89ed982e",
+"r": 0.76,
 "s": [
 [
 0.0,
@@ -27102,9 +27112,9 @@
 ]
 },
 "visite-amsud-inca-04": {
-"d": 28.32,
-"h": "5d864ea3bf",
-"r": 0.76,
+"d": 28.24,
+"h": "1ab21a2977",
+"r": 0.83,
 "s": [
 [
 0.0,
@@ -27126,8 +27136,8 @@
 },
 "visite-amsud-inca-05": {
 "d": 22.72,
-"h": "8fc87b83e9",
-"r": 0.83,
+"h": "6d3f4bb8d1",
+"r": 0.86,
 "s": [
 [
 0.0,
@@ -27144,28 +27154,28 @@
 ]
 },
 "visite-amsud-inca-06": {
-"d": 23.84,
-"h": "81a3d4e55b",
-"r": 0.82,
+"d": 23.36,
+"h": "22dbefc17c",
+"r": 0.8,
 "s": [
 [
 0.0,
 "Mort de Huayna Cápac."
 ],
 [
-1.62,
+1.56,
 "Huayna Cápac, qui a passé une grande partie de son règne dans le nord et fait de Quito une seconde capitale, meurt en 1527 selon certaines sources, 1525 selon d'autres, à Quito ou à Tumipampa selon les récits."
 ],
 [
-13.35,
+12.81,
 "Une maladie européenne, variole, rougeole, est évoquée, mais les historiens en débattent."
 ],
 [
-17.84,
+17.31,
 "Son héritier Ninan Cuyochi meurt probablement dans la même épidémie."
 ],
 [
-21.24,
+20.76,
 "Huáscar et Atahualpa se disputent ensuite l'empire."
 ]
 ]
@@ -27221,9 +27231,9 @@
 ]
 },
 "visite-amsud-libertadores-00": {
-"d": 13.44,
-"h": "9dd6b97948",
-"r": 0.81,
+"d": 12.88,
+"h": "91fa1bcb9d",
+"r": 0.83,
 "s": [
 [
 0.0,
@@ -27234,14 +27244,14 @@
 "De 1810 à 1824, les armées de Bolívar, de Sucre et de San Martín libèrent le nord et l'ouest du continent depuis le Venezuela, le Chili et l'Équateur."
 ],
 [
-10.8,
+10.38,
 "Cette visite suit leurs campagnes jusqu'à Ayacucho."
 ]
 ]
 },
 "visite-amsud-libertadores-01": {
 "d": 21.12,
-"h": "9918fbbdeb",
+"h": "be4200f4f5",
 "r": 0.79,
 "s": [
 [
@@ -27249,11 +27259,11 @@
 "Le cabildo de Caracas dépose le capitaine général."
 ],
 [
-2.82,
+2.86,
 "Le 19 avril 1810, le cabildo de Caracas dépose le capitaine général Vicente Emparán et met en place une junte, qui se réclame encore des droits de Ferdinand sept."
 ],
 [
-12.15,
+12.43,
 "Le Congrès proclame l'indépendance le 5 juillet 1811, avec Miranda et Bolívar parmi les figures du mouvement."
 ],
 [
@@ -27263,8 +27273,8 @@
 ]
 },
 "visite-amsud-libertadores-02": {
-"d": 26.88,
-"h": "9d92ca68ff",
+"d": 27.04,
+"h": "d2909ee022",
 "r": 0.76,
 "s": [
 [
@@ -27272,19 +27282,19 @@
 "La Campagne admirable."
 ],
 [
-1.58,
+1.5,
 "Bolívar prend Ocaña en janvier 1813, le 8 ou le 28 selon les sources, puis Cúcuta, 28 février, et gagne le Venezuela par San Cristóbal, La Grita, Mérida et Trujillo, où il proclame le décret de guerre à mort, 15 juin 1813."
 ],
 [
-15.59,
+15.91,
 "Après Los Horcones, 22 juillet, le gouvernement royaliste capitule le 4 août et Bolívar entre à Caracas le 6 août 1813, rétablissant la république, qui tombe de nouveau en 1814."
 ]
 ]
 },
 "visite-amsud-libertadores-03": {
 "d": 38.72,
-"h": "0a05f469ec",
-"r": 0.77,
+"h": "ae61455f3e",
+"r": 0.78,
 "s": [
 [
 0.0,
@@ -27317,9 +27327,9 @@
 ]
 },
 "visite-amsud-libertadores-04": {
-"d": 25.12,
-"h": "adf5fb11b3",
-"r": 0.77,
+"d": 24.4,
+"h": "e70df50c60",
+"r": 0.79,
 "s": [
 [
 0.0,
@@ -27330,22 +27340,22 @@
 "Après le franchissement du páramo de Pisba début juillet 1819 et la victoire de justesse du Pantano de Vargas, 25 juillet, Bolívar occupe Tunja le 4 août."
 ],
 [
-11.73,
+11.51,
 "Le 7 août, ses quelque 2850 hommes battent en deux heures environ 2670 royalistes près du pont de Boyacá."
 ],
 [
-17.93,
+17.49,
 "Plus de 1600 sont capturés, dont le colonel Barreiro."
 ],
 [
-20.94,
+20.7,
 "Le vice-roi Sámano fuit Bogotá le 9 août et Bolívar y entre le 10."
 ]
 ]
 },
 "visite-amsud-libertadores-05": {
-"d": 30.08,
-"h": "3a10d8a156",
+"d": 29.92,
+"h": "d01bfb9465",
 "r": 0.82,
 "s": [
 [
@@ -27353,11 +27363,11 @@
 "Carabobo."
 ],
 [
-0.96,
+0.9,
 "Le 24 juin 1821, les patriotes de Bolívar et de Páez, environ 6500 hommes, 6500 à 8000 selon les sources, dont des volontaires britanniques et irlandais, de 340 à 350 jusqu'à 1100 à 1200 selon les estimations, battent à Carabobo les 4000 à 5000 royalistes de Miguel de la Torre."
 ],
 [
-18.63,
+18.55,
 "Les pertes royalistes atteignent 2908 hommes."
 ],
 [
@@ -27365,15 +27375,15 @@
 "La victoire assure l'indépendance du Venezuela et mène à la Grande Colombie."
 ],
 [
-25.36,
+25.3,
 "Puerto Cabello, dernier bastion royaliste, tombe en novembre 1823."
 ]
 ]
 },
 "visite-amsud-libertadores-06": {
-"d": 23.76,
-"h": "4ae5d72c56",
-"r": 0.78,
+"d": 23.6,
+"h": "8947b767db",
+"r": 0.79,
 "s": [
 [
 0.0,
@@ -27394,9 +27404,9 @@
 ]
 },
 "visite-amsud-libertadores-07": {
-"d": 20.96,
-"h": "51b37a0a9f",
-"r": 0.82,
+"d": 20.56,
+"h": "2be0372c6a",
+"r": 0.85,
 "s": [
 [
 0.0,
@@ -27407,15 +27417,15 @@
 "Les 26 et 27 juillet 1822, San Martín et Bolívar se rencontrent à Guayaquil pour discuter de l'avenir du Pérou."
 ],
 [
-8.43,
+8.11,
 "Bolívar est favorable aux républiques, San Martín à des monarchies constitutionnelles, avec un prince européen pour le Pérou."
 ],
 [
-14.39,
+14.17,
 "Ils ne s'accordent pas."
 ],
 [
-15.53,
+15.38,
 "San Martín remet ensuite ses pouvoirs au Congrès péruvien et rentre en Argentine avant de s'installer en France."
 ]
 ]
@@ -27509,20 +27519,20 @@
 ]
 },
 "visite-asie-croisades-03": {
-"d": 12.32,
-"h": "395f68ff12",
-"r": 0.79,
+"d": 11.92,
+"h": "a026fad7a5",
+"r": 0.8,
 "s": [
 [
 0.0,
 "Zengi s'empare d'Édesse."
 ],
 [
-1.98,
+1.74,
 "Imad ad-Din Zengi prend Édesse le 24 décembre 1144 après un siège commencé le 28 novembre."
 ],
 [
-7.71,
+7.47,
 "La citadelle se rend le 26 décembre. La nouvelle déclenche la deuxième croisade."
 ]
 ]
@@ -27548,15 +27558,15 @@
 },
 "visite-asie-croisades-05": {
 "d": 18.32,
-"h": "ccd2e50af2",
-"r": 0.86,
+"h": "ee04115114",
+"r": 0.82,
 "s": [
 [
 0.0,
 "Les Mamelouks arrêtent les Mongols."
 ],
 [
-1.62,
+1.64,
 "Le 3 septembre 1260, les Mamelouks de Qutuz et Baybars battent les Mongols de Kitbuqa à Aïn Djalout."
 ],
 [
@@ -27564,7 +27574,7 @@
 "Les Francs d'Acre restent neutres et laissent l'armée mamelouke traverser leur territoire."
 ],
 [
-12.11,
+11.81,
 "Les Mongols sont chassés de Syrie. L'Ilkhanat tentera encore, en vain, de la reconquérir jusqu'en 1313."
 ]
 ]
@@ -27658,16 +27668,16 @@
 ]
 },
 "visite-asie-epices-02": {
-"d": 13.44,
-"h": "8ed19778b1",
-"r": 0.64,
+"d": 12.8,
+"h": "6f4da730fb",
+"r": 0.71,
 "s": [
 [
 0.0,
 "Premier voyage de Zheng He. Zheng He commande sept expéditions entre 1405 et 1433."
 ],
 [
-6.43,
+5.99,
 "La première part le 11 juillet 1405 avec 317 navires et près de 28000 hommes, depuis Suzhou ou Liuhe, Taicang."
 ]
 ]
@@ -27719,9 +27729,9 @@
 ]
 },
 "visite-asie-epices-05": {
-"d": 14.0,
-"h": "36b1d0f625",
-"r": 0.77,
+"d": 13.84,
+"h": "b67eb79f0d",
+"r": 0.78,
 "s": [
 [
 0.0,
@@ -27738,31 +27748,31 @@
 ]
 },
 "visite-asie-epices-06": {
-"d": 18.08,
-"h": "2e25336c5f",
-"r": 0.84,
+"d": 17.12,
+"h": "94fa25f429",
+"r": 0.82,
 "s": [
 [
 0.0,
 "Fondation de Batavia par la VOC."
 ],
 [
-2.18,
+2.22,
 "Jan Pieterszoon Coen revient le 28 mai 1619 et rase Jayakarta deux jours plus tard."
 ],
 [
-7.11,
+6.69,
 "Batavia, bâtie sur ses ruines, devient le centre du réseau commercial asiatique de la VOC jusqu'à la dissolution de la compagnie en 1800."
 ],
 [
-14.68,
+13.64,
 "Le nom Batavia est officialisé le 18 janvier 1621."
 ]
 ]
 },
 "visite-asie-epices-07": {
-"d": 22.48,
-"h": "560535da95",
+"d": 22.64,
+"h": "526111044a",
 "r": 0.8,
 "s": [
 [
@@ -27770,19 +27780,19 @@
 "La VOC conquiert les îles Banda. Les îles Banda sont alors la seule source de muscade et de macis."
 ],
 [
-5.38,
+5.16,
 "En 1621, des soldats de la VOC, sous les ordres du gouverneur général Coen, débarquent à Banda Neira et occupent Lontar."
 ],
 [
-11.79,
+12.33,
 "Une quarantaine de chefs sont exécutés."
 ],
 [
-13.85,
+14.25,
 "La population passe d'environ 13000 à 15000 habitants à environ 1000 survivants selon les estimations."
 ],
 [
-19.08,
+19.32,
 "La VOC garde le monopole de la muscade pendant près de deux siècles."
 ]
 ]
@@ -27872,9 +27882,9 @@
 ]
 },
 "visite-asie-islam-04": {
-"d": 19.76,
-"h": "0bc7f344bb",
-"r": 0.75,
+"d": 19.92,
+"h": "85e9136408",
+"r": 0.84,
 "s": [
 [
 0.0,
@@ -27889,7 +27899,7 @@
 "Les sources sont rares et mêlées de légendes. Une tombe royale est datée de 1297, 696 de l'hégire."
 ],
 [
-17.08,
+17.1,
 "Ibn Battuta y séjourne en 1345."
 ]
 ]
@@ -27937,24 +27947,24 @@
 ]
 },
 "visite-asie-islam-07": {
-"d": 23.6,
-"h": "a9d284d385",
-"r": 0.71,
+"d": 24.24,
+"h": "6390a67b04",
+"r": 0.75,
 "s": [
 [
 0.0,
 "Demak, sultanat de la côte nord de Java."
 ],
 [
-2.88,
+2.72,
 "Situé sur la côte nord de Java, Demak est traditionnellement attribué à Raden Patah, qui aurait fait bâtir la Grande Mosquée."
 ],
 [
-9.09,
+9.19,
 "Les sources divergent : règne de Raden Patah daté de 1475 à 1518, indépendance vis-à-vis de Majapahit en 1478, fondation selon un chronogramme en 1481."
 ],
 [
-20.3,
+20.94,
 "En 1513, Pati Unus attaque la Malacca portugaise."
 ]
 ]
@@ -27976,7 +27986,7 @@
 },
 "visite-asie-resistances-01": {
 "d": 14.72,
-"h": "e835e28337",
+"h": "3d04d6f58b",
 "r": 0.91,
 "s": [
 [
@@ -28200,8 +28210,8 @@
 ]
 },
 "visite-asie-soie-03": {
-"d": 22.56,
-"h": "ef3e8eee07",
+"d": 21.84,
+"h": "dc41df202d",
 "r": 0.83,
 "s": [
 [
@@ -28209,18 +28219,18 @@
 "Marco Polo à la cour de Kubilaï Khan."
 ],
 [
-2.32,
+2.12,
 "Parti de Venise en 1271, Marco Polo atteint Shangdu, résidence d'été de Kubilaï Khan, après environ trois ans et demi de voyage par la route de Hormuz puis l'Asie centrale."
 ],
 [
-11.79,
+11.31,
 "La date d'arrivée n'est pas connue avec précision : les spécialistes retiennent surtout 1275, parfois 1274, et la fourchette 1271 à 1275 reste citée."
 ]
 ]
 },
 "visite-asie-soie-04": {
-"d": 14.64,
-"h": "441b9c638b",
+"d": 15.6,
+"h": "0c21b64065",
 "r": 0.8,
 "s": [
 [
@@ -28228,11 +28238,11 @@
 "Ibn Battuta en Chine."
 ],
 [
-1.34,
+1.6,
 "Parti de Tanger en 1325, le voyageur Ibn Battuta arrive à Quanzhou, port de la côte du Fujian, en 1345 selon le récit de la Rihla."
 ],
 [
-9.65,
+10.75,
 "Certains chercheurs mettent en doute la réalité de son séjour en Chine ou l'originalité de ses descriptions."
 ]
 ]
@@ -28308,8 +28318,8 @@
 },
 "visite-europe-construction-europeenne-00": {
 "d": 13.68,
-"h": "2b22636830",
-"r": 0.74,
+"h": "3b81cdb365",
+"r": 0.76,
 "s": [
 [
 0.0,
@@ -28327,19 +28337,19 @@
 },
 "visite-europe-construction-europeenne-01": {
 "d": 15.6,
-"h": "c282548a29",
-"r": 0.75,
+"h": "0163aad7d9",
+"r": 0.79,
 "s": [
 [
 0.0,
 "Discours de Churchill à Zurich."
 ],
 [
-2.38,
+2.22,
 "Le 19 septembre 1946, à l'université de Zurich, Winston Churchill appelle à une forme d' États-Unis d'Europe."
 ],
 [
-9.47,
+9.53,
 "Il place d'abord le Royaume-Uni parmi les soutiens de l'Europe nouvelle, avant de soutenir ensuite une Europe unie qui l'inclurait."
 ]
 ]
@@ -28364,9 +28374,9 @@
 ]
 },
 "visite-europe-construction-europeenne-03": {
-"d": 13.04,
-"h": "86648b57f3",
-"r": 0.85,
+"d": 13.2,
+"h": "aaf4a67bdb",
+"r": 0.87,
 "s": [
 [
 0.0,
@@ -28418,8 +28428,8 @@
 },
 "visite-europe-construction-europeenne-06": {
 "d": 10.0,
-"h": "baffbd27ba",
-"r": 0.79,
+"h": "32d075cf52",
+"r": 0.78,
 "s": [
 [
 0.0,
@@ -28481,35 +28491,35 @@
 ]
 },
 "visite-europe-guerres-mondiales-00": {
-"d": 10.72,
-"h": "6911bd70f6",
-"r": 0.76,
+"d": 11.44,
+"h": "f3c0e5e720",
+"r": 0.81,
 "s": [
 [
 0.0,
 "Guerres mondiales, 1914 à 1945."
 ],
 [
-3.05,
+3.03,
 "De l'attentat de Sarajevo à la bataille de Berlin, cette visite suit les deux guerres mondiales à travers quelques lieux-clés."
 ],
 [
-8.46,
+9.08,
 "Les bilans débattus sont donnés avec leur source."
 ]
 ]
 },
 "visite-europe-guerres-mondiales-01": {
 "d": 16.8,
-"h": "43d9d6160b",
-"r": 0.8,
+"h": "d1eccc6ec5",
+"r": 0.79,
 "s": [
 [
 0.0,
 "Assassinat de l'archiduc François-Ferdinand."
 ],
 [
-2.14,
+2.18,
 "Le 28 juin 1914, près du pont Latin de Sarajevo, alors dans le condominium de Bosnie-Herzégovine sous administration austro-hongroise, l'archiduc François-Ferdinand et son épouse Sophie sont tués par Gavrilo Princip."
 ],
 [
@@ -28520,7 +28530,7 @@
 },
 "visite-europe-guerres-mondiales-02": {
 "d": 18.64,
-"h": "5e10ed3961",
+"h": "f175d330eb",
 "r": 0.79,
 "s": [
 [
@@ -28532,7 +28542,7 @@
 "De février à décembre 1916, la bataille de Verdun oppose les armées française et allemande sur la rive droite de la Meuse."
 ],
 [
-7.37,
+7.39,
 "Selon Hannes Heer et Klaus Naumann, 2000, les Français subissent 377231 pertes et les Allemands 337000."
 ],
 [
@@ -28768,7 +28778,7 @@
 },
 "visite-europe-mediterranee-medievale-05": {
 "d": 12.8,
-"h": "1b388df3a6",
+"h": "875ed56cb8",
 "r": 0.8,
 "s": [
 [
@@ -28787,7 +28797,7 @@
 },
 "visite-europe-mediterranee-medievale-06": {
 "d": 20.16,
-"h": "3744bb0b6a",
+"h": "9bff1f81d6",
 "r": 0.77,
 "s": [
 [
@@ -28974,15 +28984,15 @@
 },
 "visite-europe-nations-unifications-06": {
 "d": 9.44,
-"h": "6abf2b3af2",
-"r": 0.82,
+"h": "ed46633540",
+"r": 0.85,
 "s": [
 [
 0.0,
 "Bataille de Sadowa, Königgrätz."
 ],
 [
-2.53,
+2.55,
 "Le 3 juillet 1866, près de Sadová, la victoire prussienne sur l'armée autrichienne est décisive dans la guerre austro-prussienne."
 ]
 ]
@@ -29042,8 +29052,8 @@
 },
 "visite-europe-peuples-sans-etat-01": {
 "d": 15.6,
-"h": "7723815263",
-"r": 0.73,
+"h": "372137fa95",
+"r": 0.75,
 "s": [
 [
 0.0,
@@ -29054,14 +29064,14 @@
 "En mai 1096, des bandes de croisés, dont la plus nombreuse est conduite par le comte Emich, attaquent les communautés juives de Spire, de Worms et de Mayence."
 ],
 [
-11.27,
+11.35,
 "Au moins 800 personnes sont tuées à Worms et au moins 1100 à Mayence, selon les estimations."
 ]
 ]
 },
 "visite-europe-peuples-sans-etat-02": {
 "d": 16.08,
-"h": "564922b15d",
+"h": "0efbc0e239",
 "r": 0.85,
 "s": [
 [
@@ -29258,24 +29268,24 @@
 ]
 },
 "visite-europe-reformes-guerres-religion-02": {
-"d": 18.16,
-"h": "43d75f21f3",
-"r": 0.75,
+"d": 17.84,
+"h": "c51d539600",
+"r": 0.81,
 "s": [
 [
 0.0,
 "Diète de Worms et édit de Worms."
 ],
 [
-2.46,
+2.58,
 "La diète impériale de Worms se tient de la fin janvier à la fin mai 1521, ouverture le 27 ou le 28 janvier."
 ],
 [
-9.33,
+9.25,
 "L'édit de Worms, daté du 25 mai 1521, est pris contre Luther."
 ],
 [
-14.24,
+13.86,
 "Il a été publié juste après la dernière session et antidaté d'environ trois semaines."
 ]
 ]
@@ -29558,9 +29568,9 @@
 ]
 },
 "visite-oceanie-premieres-nations-00": {
-"d": 15.52,
-"h": "3f5a41c103",
-"r": 0.83,
+"d": 14.88,
+"h": "54e670bc2e",
+"r": 0.84,
 "s": [
 [
 0.0,
@@ -29630,9 +29640,9 @@
 ]
 },
 "visite-oceanie-premieres-nations-04": {
-"d": 19.52,
-"h": "95923e809f",
-"r": 0.79,
+"d": 20.64,
+"h": "7d8f42793f",
+"r": 0.78,
 "s": [
 [
 0.0,
@@ -29790,8 +29800,8 @@
 },
 "visite-oceanie-souverainetes-02": {
 "d": 13.52,
-"h": "d34413800b",
-"r": 0.85,
+"h": "bcc176ea9d",
+"r": 0.86,
 "s": [
 [
 0.0,
@@ -29804,36 +29814,36 @@
 ]
 },
 "visite-oceanie-souverainetes-03": {
-"d": 30.0,
-"h": "4d4fa004f2",
-"r": 0.77,
+"d": 29.52,
+"h": "fdecefc58f",
+"r": 0.82,
 "s": [
 [
 0.0,
 "Te Tiriti o Waitangi : deux textes. Le 6 février 1840, le traité est signé pour la première fois à Waitangi."
 ],
 [
-6.96,
+7.18,
 "Environ 530 à 540 rangatira signent le texte māori, 39 seulement la version anglaise."
 ],
 [
-13.47,
+13.17,
 "Le texte māori accorde à la Couronne le kāwanatanga, gouvernement, et garantit le tino rangatiratanga, pleine autorité des chefs, quand le texte anglais parle de cession de la souveraineté."
 ],
 [
-23.18,
+22.38,
 "Le 21 mai 1840, William Hobson proclame la souveraineté britannique."
 ],
 [
-27.7,
+26.8,
 "L'interprétation des deux textes reste discutée."
 ]
 ]
 },
 "visite-oceanie-souverainetes-04": {
-"d": 28.0,
-"h": "baaef1f468",
-"r": 0.78,
+"d": 27.28,
+"h": "15d67325ff",
+"r": 0.7,
 "s": [
 [
 0.0,
@@ -29869,28 +29879,28 @@
 ]
 },
 "visite-oceanie-souverainetes-06": {
-"d": 28.56,
-"h": "170ed692ed",
+"d": 27.92,
+"h": "d40f3e5757",
 "n": [
 "Kūē",
 "Newlands"
 ],
-"r": 0.74,
+"r": 0.71,
 "s": [
 [
 0.0,
 "Les pétitions Kūē contre l'annexion."
 ],
 [
-2.34,
+1.88,
 "Après le renversement de la reine Liliuokalani en 1893, la Hui Aloha Āina et sa branche féminine réunissent en 1897, en une seule semaine, 21269 signatures, plus de la moitié de la population autochtone adulte d'alors, contre l'annexion d'Hawaï aux États-Unis sous quelque forme que ce soit."
 ],
 [
-20.93,
+19.53,
 "En 1898, le traité d'annexion n'obtient pas la majorité des deux tiers au Sénat américain."
 ],
 [
-25.96,
+25.36,
 "L'annexion passe ensuite par la résolution Newlands."
 ]
 ]
@@ -29924,7 +29934,7 @@
 },
 "visite-oceanie-souverainetes-08": {
 "d": 12.32,
-"h": "dbfc244660",
+"h": "37318ae9a1",
 "r": 0.78,
 "s": [
 [
@@ -29938,8 +29948,11 @@
 ]
 },
 "visite-oceanie-souverainetes-09": {
-"d": 31.04,
-"h": "d5b75f493e",
+"d": 29.76,
+"h": "0066e4c8cd",
+"n": [
+"Islands"
+],
 "r": 0.81,
 "s": [
 [
@@ -29947,38 +29960,38 @@
 "Des étudiants du Pacifique devant la Cour internationale de justice."
 ],
 [
-3.42,
+3.22,
 "En 2019, 27 étudiants de l'université du Pacifique Sud à Port-Vila fondent Pacific Islands Students Fighting Climate Change."
 ],
 [
-11.03,
+10.51,
 "Le gouvernement du Vanuatu porte leur projet, et l'Assemblée générale de l'ONU demande par consensus, en mars 2023, un avis à la Cour internationale de justice."
 ],
 [
-20.43,
+19.03,
 "Le 23 juillet 2025, la Cour conclut que les États ont l'obligation juridique de lutter contre le changement climatique et qu'y manquer peut constituer un fait illicite ouvrant droit à réparation."
 ],
 [
-29.4,
+28.24,
 "L'avis n'est pas contraignant."
 ]
 ]
 },
 "visite-oceanie-terres-00": {
-"d": 19.68,
-"h": "ef7e6a6999",
-"r": 0.79,
+"d": 18.64,
+"h": "8a7d17825f",
+"r": 0.88,
 "s": [
 [
 0.0,
 "Kanak et Māori : la terre au cœur des luttes."
 ],
 [
-3.44,
+3.16,
 "En Nouvelle-Calédonie, Kanaky, comme en Aotearoa, Nouvelle-Zélande, la colonisation passe par la prise des terres, et les luttes kanak et māori portent d'abord sur elles : insurrections, résistance passive, marches, accords et règlements."
 ],
 [
-17.36,
+16.48,
 "Les positions des différentes parties sont présentées."
 ]
 ]
@@ -30030,9 +30043,9 @@
 ]
 },
 "visite-oceanie-terres-03": {
-"d": 25.28,
-"h": "7a5bfd6e78",
-"r": 0.8,
+"d": 26.56,
+"h": "ab67d87156",
+"r": 0.78,
 "s": [
 [
 0.0,
@@ -30043,15 +30056,15 @@
 "Sur des terres confisquées après les guerres, Te Whiti o Rongomai et Tohu Kākahi mènent une résistance passive : à partir de mai 1879, leurs partisans labourent les terres occupées par les colons et reconstruisent les clôtures arrachées."
 ],
 [
-13.87,
+14.59,
 "Environ 400 d'entre eux sont emprisonnés, beaucoup sans procès."
 ],
 [
-16.91,
+17.81,
 "Le 5 novembre 1881, les troupes entrent dans le village et en expulsent environ 1600 habitants."
 ],
 [
-23.0,
+24.2,
 "La Couronne présente des excuses en 2017."
 ]
 ]
@@ -30077,19 +30090,19 @@
 },
 "visite-oceanie-terres-05": {
 "d": 21.28,
-"h": "91938459c3",
-"r": 0.86,
+"h": "7ee4f369a1",
+"r": 0.85,
 "s": [
 [
 0.0,
 "La marche pour la terre māori."
 ],
 [
-2.32,
+1.52,
 "Partie le 14 septembre 1975 de Te Hāpua, à l'extrême nord, une marche conduite par Whina Cooper parcourt environ 1000 kilomètres jusqu'au Parlement de Wellington, atteint le 13 octobre par environ 5000 marcheurs, avec une pétition de 60000 signatures."
 ],
 [
-16.76,
+16.36,
 "La même année, une loi crée le tribunal de Waitangi, chargé d'examiner les manquements au traité."
 ]
 ]

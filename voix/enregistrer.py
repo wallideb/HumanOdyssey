@@ -10,7 +10,7 @@ index.json : id → {d: durée (s), h: empreinte, r: ressemblance de la phrase l
 import argparse, fcntl, hashlib, io, json, os, re, subprocess, sys, wave
 ICI = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, ICI)
 from voix import parle
-from prononciation import NOMS, cardinal
+from prononciation import LETTRES, NOMS, cardinal
 VOIX, MODELE, ECOUTE = 'estelle', 'french_24l', 'facebook/wav2vec2-lv-60-espeak-cv-ft'
 RE = re.compile('|'.join(r'(?<![\w-])' + re.escape(k) + r"(?![\w-])" for k in sorted(NOMS, key=len, reverse=True)) or r'(?!)')
 
@@ -20,7 +20,7 @@ def nombres(t):
     m = lambda n: num2words(int(n), lang='fr')
     t = re.sub(r'(\d+),(\d+)', lambda x: m(x[1]) + ' virgule ' + m(x[2]), t)
     return re.sub(r'\d+', lambda x: m(x[0]), t).replace('un empreintes', 'une empreintes')
-def dire(t, brut=()): return RE.sub(lambda m: m[0] if m[0] in brut else NOMS[m[0]], nombres(cardinal(parle(t).replace("Tu'i", 'Toui'))))   # brut : noms dits sans leur graphie
+def dire(t, brut=()): return RE.sub(lambda m: m[0] if m[0] in brut else NOMS[m[0]], nombres(cardinal(parle(t).replace("Tu'i", 'Toui')))).translate(LETTRES)   # brut : noms dits sans leur graphie
 def phrases(t):   # même coupure que le moteur des films
     o, a = [], 0
     for m in re.finditer(r'[.!?»]\s+(?=[«A-ZÀ-ÖØ-Þ])', t):
@@ -92,6 +92,7 @@ def essai():
     assert aligner(['abcdefgh', 'ijklmnop'], [(c, i / 10) for i, c in enumerate('abcdefgh')], .8)[0] < .3   # phrase absente
     assert aligner(['abcdefghijklmnop'], [(c, i / 10) for i, c in enumerate('abcdmnop')], .8)[3] == 8   # passage sauté
     d = 'en1878puisonen1879puisdeuxen1880fin'; assert len(apparier(d, d[:9] + d[18:])) == len(d) - 9   # dates qui se ressemblent
+    assert dire('Homo sapiens à Dmanisi. Bolívar et les māori') == 'Homo sapiensse ad-manissi. Bolivar et les maori'
     assert phrases('Selon G. A. Robinson, non. En 146 av. J.-C. Rome gagne.') == ['Selon G. A. Robinson, non.', 'En 146 av. J.-C.', 'Rome gagne.']
 
 if __name__ == '__main__':

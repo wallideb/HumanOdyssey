@@ -1581,6 +1581,21 @@
 ]
 ]
 },
+"evt-1591-bataille-de-tondibi": {
+"d": 7.68,
+"h": "c556fb42bb",
+"r": 0.79,
+"s": [
+[
+0.0,
+"En 1591. Bataille de Tondibi. L'armée marocaine de Djouder, dotée d'armes à feu, défait le Songhaï."
+],
+[
+6.12,
+"Tombouctou devient un pachalik."
+]
+]
+},
 "evt-1598-bataille-de-curalaba": {
 "d": 15.84,
 "h": "fe08361516",
@@ -1770,6 +1785,37 @@
 ]
 ]
 },
+"evt-1691-san-basilio-de-palenque": {
+"d": 27.44,
+"h": "c49fb662bd",
+"r": 0.76,
+"s": [
+[
+0.0,
+"San Basilio de Palenque."
+],
+[
+1.58,
+"Vers 1599, une trentaine de fugitifs de l'esclavage menés par Benkos Biohó gagnent la forêt de la région de Carthagène."
+],
+[
+8.63,
+"Benkos est pendu en 1621."
+],
+[
+10.87,
+"Par un décret de 1691, la Couronne garantit la liberté des habitants du palenque s'ils cessent d'accueillir de nouveaux fugitifs."
+],
+[
+17.93,
+"Un accord de 1713 leur reconnaît leurs terres."
+],
+[
+20.94,
+"Le village, où se parle le créole palenquero, est proclamé chef-d'œuvre du patrimoine oral et immatériel de l'humanité en 2005."
+]
+]
+},
 "evt-1695-or-du-minas-gerais": {
 "d": 14.32,
 "h": "7b81c2a842",
@@ -1786,6 +1832,21 @@
 [
 10.43,
 "Environ 800 tonnes d'or sont officiellement envoyées au Portugal au dix-huitième siècle."
+]
+]
+},
+"evt-1701-naissance-de-l-empire-ashanti": {
+"d": 8.16,
+"h": "582373a832",
+"r": 0.75,
+"s": [
+[
+0.0,
+"En 1701. Naissance de l'empire ashanti."
+],
+[
+3.49,
+"Osei Tutu bat le Denkyira à Feyiase : l'Asante devient la puissance dominante de la Côte de l'Or."
 ]
 ]
 },

@@ -1524,6 +1524,25 @@
 ]
 ]
 },
+"evt-1264-statut-de-kalisz": {
+"d": 24.48,
+"h": "a0ed8d25b2",
+"r": 0.78,
+"s": [
+[
+0.0,
+"Statut de Kalisz."
+],
+[
+1.58,
+"En 1264, à Kalisz, le duc de Grande-Pologne Boleslas le Pieux accorde aux juifs une charte de libertés : liberté de circuler dans le pays en ne payant que les péages habituels, litiges internes jugés par leurs anciens, peine de mort pour le chrétien qui tue un juif."
+],
+[
+15.71,
+"La charte est confirmée par Casimir trois en 1334, puis par Casimir quatre, 1453, et Sigismond premier, 1539."
+]
+]
+},
 "evt-1269-les-merinides-prennent-marrakech": {
 "d": 9.76,
 "h": "3e75306e23",
@@ -1566,6 +1585,21 @@
 [
 3.25,
 "Le petit-fils de Gengis adopte un nom dynastique chinois et installe sa capitale à Zhongdu, rebaptisée Dadu, Pékin, en 1272."
+]
+]
+},
+"evt-1276-les-mamelouks-en-nubie": {
+"d": 10.56,
+"h": "ddb24e666b",
+"r": 0.81,
+"s": [
+[
+0.0,
+"Les mamelouks en Nubie. En 1276, le sultan mamelouk Baybars envahit la Makurie et attaque Dongola."
+],
+[
+6.93,
+"Le roi chrétien Shekanda y est rétabli et devient vassal de l'Égypte."
 ]
 ]
 },
@@ -1623,6 +1657,29 @@
 [
 11.31,
 "Pierre trois d'Aragon, qui revendique la couronne au nom de son épouse Constance, débarque à Trapani le 30 août et est proclamé roi de Sicile à Palerme le 4 septembre 1282."
+]
+]
+},
+"evt-1290-expulsion-des-juifs-d-angleterre": {
+"d": 17.92,
+"h": "7b21ee7a84",
+"r": 0.81,
+"s": [
+[
+0.0,
+"Expulsion des juifs d'Angleterre."
+],
+[
+1.64,
+"En 1290, le roi Édouard premier ordonne à tous les juifs de quitter l'Angleterre avant la Toussaint, premier novembre."
+],
+[
+8.19,
+"La communauté ne compte alors peut-être que 2000 personnes environ, selon des estimations variables."
+],
+[
+12.81,
+"Les juifs ne sont de nouveau admis dans le royaume qu'au milieu des années 1650, sous Oliver Cromwell."
 ]
 ]
 },
@@ -2034,6 +2091,21 @@
 ]
 ]
 },
+"evt-1356-bataille-de-poitiers": {
+"d": 11.52,
+"h": "3b90e44ede",
+"r": 0.87,
+"s": [
+[
+0.0,
+"Bataille de Poitiers."
+],
+[
+1.56,
+"Le 19 septembre 1356, pendant la guerre de Cent Ans, l'armée anglo-gasconne du Prince noir Édouard bat près de Poitiers l'armée française du roi Jean deux, qui est capturé avec son fils Philippe."
+]
+]
+},
 "evt-1361-prise-d-edirne-andrinople": {
 "d": 18.8,
 "h": "f74a680df4",
@@ -2090,6 +2162,25 @@
 ]
 ]
 },
+"evt-1371-bataille-de-la-maritsa": {
+"d": 14.8,
+"h": "f70601d194",
+"r": 0.79,
+"s": [
+[
+0.0,
+"Bataille de la Maritsa."
+],
+[
+1.58,
+"Le 26 septembre 1371, près de la Maritsa, à Chernomen en Thrace, une coalition serbe menée par le roi Vukašin Mrnjavčević et son frère le despote Jovan Uglješa subit une défaite décisive face aux Ottomans."
+],
+[
+13.48,
+"Les deux chefs sont tués."
+]
+]
+},
 "evt-1375-l-atlas-catalan": {
 "d": 9.6,
 "h": "aeac70d765",
@@ -2140,6 +2231,21 @@
 [
 12.74,
 "Dmitri est ensuite connu sous le nom de Dmitri Donskoï."
+]
+]
+},
+"evt-1380-bataille-de-koulikovo-asie": {
+"d": 12.0,
+"h": "09766f13f1",
+"r": 0.81,
+"s": [
+[
+0.0,
+"Bataille de Koulikovo. Le prince de Moscou Dmitri Donskoï bat Mamaï, chef militaire de la Horde d'Or, 1380."
+],
+[
+6.77,
+"Moscou est pourtant saccagée par Tokhtamich en 1382 et la domination mongole se maintient."
 ]
 ]
 },
@@ -2268,6 +2374,29 @@
 ]
 ]
 },
+"evt-1397-union-de-kalmar": {
+"d": 19.68,
+"h": "deb28b9436",
+"r": 0.83,
+"s": [
+[
+0.0,
+"Union de Kalmar."
+],
+[
+1.6,
+"Érik de Poméranie est couronné à Kalmar en juin ou juillet 1397, le 17 juin selon la date la plus souvent retenue."
+],
+[
+8.97,
+"L'union, conçue par la reine Marguerite première de Danemark, réunit les royaumes de Danemark, de Suède et de Norvège."
+],
+[
+14.98,
+"La Suède s'en sépare lors de l'élection de Gustave Vasa, le 6 juin 1523."
+]
+]
+},
 "evt-1398-tamerlan-saccage-delhi": {
 "d": 7.92,
 "h": "6a3989c86c",
@@ -2377,6 +2506,25 @@
 [
 10.97,
 "La victoire relance pour quatorze ans la présence anglaise en France, jusqu'à la défaite anglaise devant Orléans en 1429."
+]
+]
+},
+"evt-1415-defaite-d-ifat": {
+"d": 9.84,
+"h": "aeb55ac39c",
+"r": 0.73,
+"s": [
+[
+0.0,
+"En 1415. Défaite d'Ifat."
+],
+[
+3.23,
+"Les Éthiopiens annexent l'Ifat et brisent la dernière tentative d'indépendance de Sa'ad ad-Din."
+],
+[
+7.8,
+"Ses fils reprennent la lutte depuis l'Adal."
 ]
 ]
 },
@@ -2641,6 +2789,21 @@
 ]
 ]
 },
+"evt-1450-mutapa-et-khami": {
+"d": 10.16,
+"h": "c897cc68fa",
+"r": 0.8,
+"s": [
+[
+0.0,
+"Mutapa et Khami. Vers 1450, le Grand Zimbabwe est abandonné."
+],
+[
+4.49,
+"Le Mutapa se constitue au nord et Khami, capitale du Butua, royaume des Torwa, s'impose au sud-ouest."
+]
+]
+},
 "evt-1450-peuplement-des-iles-chatham": {
 "d": 8.96,
 "h": "dcbf553278",
@@ -2770,6 +2933,21 @@
 ]
 ]
 },
+"evt-1467-guerre-d-onin": {
+"d": 12.72,
+"h": "9c89f3ca3e",
+"r": 0.69,
+"s": [
+[
+0.0,
+"Guerre d'Ōnin."
+],
+[
+0.92,
+"Environ dix ans de guerre, 1467 à 1477, parfois datée de 1465 à 1478, centrée sur Kyoto et ses environs, ouvrent l'époque des provinces en guerre, Sengoku."
+]
+]
+},
 "evt-1468-sonni-ali-prend-tombouctou": {
 "d": 7.76,
 "h": "e30d9975ee",
@@ -2808,6 +2986,29 @@
 [
 2.44,
 "Le mai Ali Gaji fonde, entre 1460 et 1472 selon les sources, une capitale fortifiée qui le restera plus de trois siècles."
+]
+]
+},
+"evt-1478-inquisition-espagnole": {
+"d": 21.04,
+"h": "611f96039c",
+"r": 0.74,
+"s": [
+[
+0.0,
+"Inquisition espagnole."
+],
+[
+1.24,
+"En 1478, le pape Sixte quatre accorde par la bulle Exigit sincerae devotionis affectus la possibilité aux souverains catholiques de désigner des inquisiteurs."
+],
+[
+10.11,
+"La date d'établissement de l'Inquisition est parfois donnée comme le premier novembre 1478."
+],
+[
+14.85,
+"Le premier auto-da-fé, à Séville, a lieu le 6 février 1481, et six personnes y sont brûlées vives."
 ]
 ]
 },
@@ -2876,6 +3077,25 @@
 ]
 ]
 },
+"evt-1480-sur-l-ougra-asie": {
+"d": 10.16,
+"h": "5886de71bd",
+"r": 0.8,
+"s": [
+[
+0.0,
+"Fin de la domination mongole."
+],
+[
+1.94,
+"Face-à-face de l'Ougra : le khan Akhmat se retire entre le 8 et le 11 novembre 1480."
+],
+[
+7.47,
+"La tradition russe y voit la fin de la domination mongole."
+]
+]
+},
 "evt-1482-fort-d-elmina": {
 "d": 6.4,
 "h": "fa1e2be614",
@@ -2921,6 +3141,17 @@
 [
 11.32,
 "Le temple est détruit en 1521."
+]
+]
+},
+"evt-1488-cap-de-bonne-esperance": {
+"d": 5.52,
+"h": "8db5a3a211",
+"r": 0.78,
+"s": [
+[
+0.0,
+"En 1488. Cap de Bonne-Espérance. Bartolomeu Dias double le sud du continent."
 ]
 ]
 },
@@ -3046,6 +3277,21 @@
 [
 7.71,
 "Elles prennent fin avec le traité de Cateau-Cambrésis, signé le 3 avril 1559 : la France est largement chassée d'Italie, et les Habsbourg d'Espagne obtiennent Naples, la Sicile, la Sardaigne et le duché de Milan."
+]
+]
+},
+"evt-1494-traite-de-tordesillas": {
+"d": 14.16,
+"h": "d0243f1858",
+"r": 0.72,
+"s": [
+[
+0.0,
+"Traité de Tordesillas."
+],
+[
+1.2,
+"Par le traité de Tordesillas, 7 juin 1494, la Castille et le Portugal se partagent les terres hors d'Europe, déjà habitées par d'autres peuples, de part et d'autre d'un méridien situé à 370 lieues à l'ouest du Cap-Vert."
 ]
 ]
 },
@@ -3306,6 +3552,29 @@
 ]
 ]
 },
+"evt-1511-soulevement-taino-de-boriken": {
+"d": 20.48,
+"h": "37ccca8883",
+"r": 0.84,
+"s": [
+[
+0.0,
+"Soulèvement taïno de Borikén."
+],
+[
+1.98,
+"À Porto Rico, Borikén, le cacique Agüeybaná deux fait noyer l'Espagnol Diego Salcedo pour vérifier que les Espagnols sont mortels, puis mène le soulèvement de 1511."
+],
+[
+11.73,
+"Les offensives de Juan Ponce de León s'achèvent à la bataille de Yagüecas, où Agüeybaná deux aurait été tué."
+],
+[
+17.42,
+"Les survivants mènent une guérilla jusqu'en 1519."
+]
+]
+},
 "evt-1512-hatuey-brule-vif-a-cuba": {
 "d": 14.16,
 "h": "df48efd309",
@@ -3368,6 +3637,25 @@
 [
 18.21,
 "Revenu en 1521 pour fonder une colonie, il est blessé par une flèche lors d'une attaque calusa et meurt peu après à Cuba."
+]
+]
+},
+"evt-1514-bataille-de-tchaldiran": {
+"d": 15.84,
+"h": "2c88803fc6",
+"r": 0.81,
+"s": [
+[
+0.0,
+"Bataille de Tchaldiran."
+],
+[
+1.58,
+"Le 23 août 1514, l'artillerie ottomane de Selim premier bat les Safavides et prend Tabriz en septembre."
+],
+[
+8.03,
+"La frontière turco-iranienne ne se fixe qu'après des décennies de guerre, paix d'Amasya en 1555, traité de Zuhab en 1639."
 ]
 ]
 },
@@ -3443,6 +3731,44 @@
 ]
 ]
 },
+"evt-1519-cortes-debarque-au-mexique": {
+"d": 17.76,
+"h": "b6c816717b",
+"r": 0.84,
+"s": [
+[
+0.0,
+"Cortés débarque au Mexique."
+],
+[
+1.98,
+"Le 21 ou 22 avril 1519, Vendredi saint, l'expédition de Hernán Cortés atterrit près de San Juan de Ulúa."
+],
+[
+9.89,
+"Villa Rica de la Vera Cruz est fondée début juin."
+],
+[
+12.77,
+"Les Totonaques s'allient aux Espagnols après la fondation de la colonie, puis les Tlaxcaltèques après des combats."
+]
+]
+},
+"evt-1519-cortes-entre-a-tenochtitlan": {
+"d": 12.8,
+"h": "2c5495490e",
+"r": 0.83,
+"s": [
+[
+0.0,
+"Cortés entre à Tenochtitlan. Le 8 novembre 1519, Cortés est reçu par Moctezuma deux."
+],
+[
+6.17,
+"Au printemps 1520, Pedro de Alvarado attaque la noblesse mexica durant la fête de Toxcatl, ce qui déclenche un soulèvement."
+]
+]
+},
 "evt-1519-fondation-de-panama": {
 "d": 11.76,
 "h": "af3888a021",
@@ -3485,6 +3811,44 @@
 ]
 ]
 },
+"evt-1520-la-noche-triste-et-l-epidemie": {
+"d": 11.04,
+"h": "2f765d84e9",
+"r": 0.84,
+"s": [
+[
+0.0,
+"La Noche Triste et l'épidémie."
+],
+[
+2.12,
+"Les Espagnols fuient Tenochtitlan avec de lourdes pertes dans la nuit du 30 juin 1520."
+],
+[
+6.95,
+"Une épidémie de variole frappe ensuite les Mexicas à l'automne et tue Cuitláhuac."
+]
+]
+},
+"evt-1520-magellan-dans-le-detroit": {
+"d": 16.08,
+"h": "6886e72212",
+"r": 0.83,
+"s": [
+[
+0.0,
+"Magellan dans le détroit."
+],
+[
+1.54,
+"Après avoir atteint l'embouchure orientale le 21 octobre 1520, la flotte de Magellan entame la traversée du détroit qui porte son nom le premier novembre, détroit de Tous-les-Saints."
+],
+[
+11.27,
+"L'île au sud est appelée Terre de Feu. Les Kawésqar et les Yagán vivent sur ces rives."
+]
+]
+},
 "evt-1521-chute-de-tenochtitlan": {
 "d": 12.32,
 "h": "d1932e0046",
@@ -3519,6 +3883,51 @@
 ]
 ]
 },
+"evt-1522-soumission-du-michoacan": {
+"d": 13.68,
+"h": "aa27b00859",
+"n": [
+"Tzintzuntzan"
+],
+"r": 0.79,
+"s": [
+[
+0.0,
+"Soumission du Michoacán."
+],
+[
+1.62,
+"En 1522, une troupe de Cristóbal de Olid atteint Tzintzuntzan et le roi Tangáxuan deux se soumet."
+],
+[
+7.71,
+"Il est exécuté le 14 février 1530, d'autres sources parlent d'un supplice par traînage puis bûcher."
+]
+]
+},
+"evt-1523-gustave-vasa-elu-roi-de-suede": {
+"d": 20.72,
+"h": "3fea947cd1",
+"r": 0.81,
+"s": [
+[
+0.0,
+"Gustave Vasa élu roi de Suède."
+],
+[
+2.52,
+"Le 6 juin 1523, à Strängnäs, Gustave Eriksson, dit Gustave Vasa, est élu roi de Suède."
+],
+[
+8.89,
+"Il entre à Stockholm entre le 17 et le 24 juin 1523, ce qui marque la fin de l'union de Kalmar."
+],
+[
+14.11,
+"Le 6 juin devient fête nationale suédoise en 1983, jour du drapeau suédois, puis jour férié en 2005."
+]
+]
+},
 "evt-1524-conquete-des-hautes-terres-du-guatemala": {
 "d": 16.0,
 "h": "98d8ec4789",
@@ -3539,6 +3948,44 @@
 [
 12.66,
 "La résistance kaqchikel prend fin le 9 mai 1530."
+]
+]
+},
+"evt-1525-bataille-de-pavie": {
+"d": 17.2,
+"h": "2a6d278039",
+"r": 0.83,
+"s": [
+[
+0.0,
+"Bataille de Pavie."
+],
+[
+1.54,
+"Le 24 février 1525, au parc de Mirabello, près de Pavie, dans le duché de Milan, les troupes de Charles Quint battent l'armée française et font prisonnier François premier."
+],
+[
+10.93,
+"Libéré en 1526 contre le traité de Madrid, le roi dénonce ce traité, et la guerre reprend jusqu'en 1529."
+]
+]
+},
+"evt-1526-bataille-de-mohacs": {
+"d": 18.08,
+"h": "0d9e11c8d2",
+"r": 0.71,
+"s": [
+[
+0.0,
+"Bataille de Mohács."
+],
+[
+1.5,
+"Le 29 août 1526, près de Mohács, les Ottomans de Soliman le Magnifique battent l'armée de Louis deux de Hongrie, qui meurt en fuyant."
+],
+[
+9.39,
+"Le royaume de Hongrie est ensuite partagé entre la zone ottomane au centre, la zone des Habsbourg au nord et à l'ouest, et la Hongrie orientale, reconnue en 1541."
 ]
 ]
 },
@@ -3576,6 +4023,63 @@
 ]
 ]
 },
+"evt-1527-sac-de-rome": {
+"d": 17.68,
+"h": "10d3c4c0f5",
+"r": 0.79,
+"s": [
+[
+0.0,
+"Sac de Rome."
+],
+[
+0.88,
+"Le 6 mai 1527, pendant la guerre de la Ligue de Cognac, l'armée impériale de Charles Quint, mutinée faute de solde, prend Rome et la pille pendant plusieurs mois."
+],
+[
+9.55,
+"Le pape Clément sept, retenu au château Saint-Ange, n'est libéré que contre une forte rançon."
+],
+[
+14.12,
+"Beaucoup de soldats allemands étaient luthériens, et Charles Quint désavoue l'attaque."
+]
+]
+},
+"evt-1528-les-welser-au-venezuela": {
+"d": 12.24,
+"h": "570e0320b6",
+"r": 0.8,
+"s": [
+[
+0.0,
+"Les Welser au Venezuela."
+],
+[
+1.62,
+"Charles Quint concède en 1528 la côte vénézuélienne aux banquiers Welser, avec Coro pour capitale."
+],
+[
+7.03,
+"Le gouverneur Philipp von Hutten est exécuté en 1546 et la concession est révoquée."
+]
+]
+},
+"evt-1529-alger-ottomane": {
+"d": 8.32,
+"h": "1677844017",
+"r": 0.81,
+"s": [
+[
+0.0,
+"En 1529. Alger ottomane. Khayr ad-Din Barberousse prend le Peñón aux Espagnols."
+],
+[
+5.73,
+"La régence d'Alger devient une base corsaire ottomane."
+]
+]
+},
 "evt-1529-guerre-civile-inca": {
 "d": 15.6,
 "h": "eceb55ca59",
@@ -3603,6 +4107,29 @@
 [
 1.48,
 "Ahmad ibn Ibrahim, imam de l'Adal, bat les Éthiopiens à Shimbra Kure, 1529, et conquiert l'essentiel du plateau jusqu'en 1543."
+]
+]
+},
+"evt-1529-premier-siege-de-vienne": {
+"d": 14.8,
+"h": "e8c37a336d",
+"r": 0.84,
+"s": [
+[
+0.0,
+"Premier siège de Vienne."
+],
+[
+1.82,
+"Du 27 septembre au 15 octobre 1529, Soliman le Magnifique assiège Vienne, défendue par Niklas Salm."
+],
+[
+8.09,
+"La ville tient bon, et le sultan lève le siège."
+],
+[
+10.93,
+"La confrontation entre Habsbourg et Ottomans se prolonge pendant près de 150 ans."
 ]
 ]
 },
@@ -3640,6 +4167,67 @@
 ]
 ]
 },
+"evt-1533-les-espagnols-a-cuzco": {
+"d": 12.64,
+"h": "0108390fad",
+"r": 0.85,
+"s": [
+[
+0.0,
+"Les Espagnols à Cuzco."
+],
+[
+1.74,
+"Pizarro arrive à Cuzco le 15 novembre 1533 et y fait reconnaître par les caciques Manco Inca, qu'il a installé comme Sapa Inca."
+],
+[
+8.95,
+"La ville est refondée comme cité espagnole le 23 mars 1534."
+]
+]
+},
+"evt-1533-rupture-de-henri-viii-avec-rome": {
+"d": 22.96,
+"h": "8c3c75fbf1",
+"r": 0.83,
+"s": [
+[
+0.0,
+"En 1533. Rupture de Henri huit avec Rome. La rupture avec Rome se fait par étapes."
+],
+[
+6.35,
+"Le Parlement de la Réforme, 1529 à 1536, abolit l'autorité du pape en Angleterre et fait de Henri huit le chef de l'Église d'Angleterre."
+],
+[
+15.35,
+"Le Treasons Act de 1534 rend passible de mort le déni de la suprématie royale."
+],
+[
+20.16,
+"La date de la rupture reste discutée selon les sources."
+]
+]
+},
+"evt-1534-cartier-a-gaspe": {
+"d": 13.6,
+"h": "f35f228743",
+"r": 0.85,
+"s": [
+[
+0.0,
+"Cartier à Gaspé."
+],
+[
+1.7,
+"Jacques Cartier plante une croix à Gaspé le 24 juillet 1534 pour revendiquer le pays pour la France et emmène deux fils du chef Donnacona."
+],
+[
+8.69,
+"En 1535, il atteint Stadacona, Québec, puis Hochelaga, Montréal, le 2 octobre."
+]
+]
+},
 "evt-1535-fondation-de-lima": {
 "d": 9.52,
 "h": "c09a2a7c8a",
@@ -3652,6 +4240,40 @@
 [
 6.75,
 "Lima devient la capitale de la vice-royauté du Pérou."
+]
+]
+},
+"evt-1535-vice-royaute-de-nouvelle-espagne": {
+"d": 11.44,
+"h": "42686ea403",
+"r": 0.82,
+"s": [
+[
+0.0,
+"Vice-royauté de Nouvelle-Espagne. Un décret royal érige en 1535 la Nouvelle-Espagne en vice-royauté."
+],
+[
+6.15,
+"Antonio de Mendoza en est le premier vice-roi. Sa juridiction englobe aussi les grandes îles des Caraïbes."
+]
+]
+},
+"evt-1536-premiere-edition-de-l-institution-de-la-religion-chretienne": {
+"d": 12.64,
+"h": "eb7c803b2e",
+"r": 0.71,
+"s": [
+[
+0.0,
+"Première édition de l'Institution de la religion chrétienne."
+],
+[
+2.94,
+"En mars 1536, Jean Calvin fait paraître à Bâle la première édition en latin de son Institution de la religion chrétienne."
+],
+[
+9.15,
+"L'ouvrage devient une référence doctrinale majeure des Églises réformées."
 ]
 ]
 },
@@ -3697,6 +4319,63 @@
 ]
 ]
 },
+"evt-1537-fondation-d-asuncion": {
+"d": 14.72,
+"h": "ae98775da3",
+"r": 0.6,
+"s": [
+[
+0.0,
+"Fondation d'Asunción. Juan de Salazar établit le fort d'Asunción sur le fleuve Paraguay le 15 août 1537."
+],
+[
+7.25,
+"La ville devient la base de la colonisation du Río de la Plata."
+],
+[
+10.45,
+"Les colons de Buenos Aires s'y réfugient de 1541 à 1542."
+]
+]
+},
+"evt-1537-vilcabamba-etat-neo-inca": {
+"d": 14.16,
+"h": "f0c744a3bb",
+"r": 0.79,
+"s": [
+[
+0.0,
+"Vilcabamba, État néo-inca."
+],
+[
+2.34,
+"Manco Inca se retire à Vitcos en 1537, puis fonde la ville de Vilcabamba vers 1539, centre de l'État néo-inca."
+],
+[
+9.97,
+"Il y est assassiné en 1544 par des partisans d'Almagro réfugiés auprès de lui."
+]
+]
+},
+"evt-1538-fondation-de-bogota": {
+"d": 16.64,
+"h": "e6c3449183",
+"r": 0.84,
+"s": [
+[
+0.0,
+"Fondation de Bogotá."
+],
+[
+1.58,
+"Gonzalo Jiménez de Quesada fonde Bogotá, selon la tradition le 6 août 1538, aucun acte de fondation n'a été retrouvé, après l'expédition contre les Muisca."
+],
+[
+11.23,
+"Une fondation formelle avec nomination du premier cabildo est située en avril 1539 selon certains auteurs."
+]
+]
+},
 "evt-1539-expedition-de-soto-dans-le-sud-est": {
 "d": 17.2,
 "h": "88c1a1262c",
@@ -3717,6 +4396,63 @@
 [
 13.64,
 "Il meurt de fièvre le 21 mai 1542 près du Mississippi."
+]
+]
+},
+"evt-1540-guerre-du-mixton": {
+"d": 17.36,
+"h": "6e0388f934",
+"r": 0.81,
+"s": [
+[
+0.0,
+"Guerre du Mixtón."
+],
+[
+1.52,
+"Les Caxcanes, conduits notamment par Tenamaztle, se soulèvent en Nouvelle-Galice de 1540 à 1542."
+],
+[
+7.65,
+"Le vice-roi Mendoza mobilise environ 450 Espagnols et 30000 à 60000 alliés autochtones."
+],
+[
+13.22,
+"Pedro de Alvarado meurt le 4 juillet 1541 après une chute de cheval."
+]
+]
+},
+"evt-1541-fondation-de-santiago-du-chili": {
+"d": 12.32,
+"h": "211e53ef1e",
+"r": 0.85,
+"s": [
+[
+0.0,
+"Fondation de Santiago du Chili. Pedro de Valdivia fonde Santiago le 12 février 1541."
+],
+[
+6.07,
+"Le 11 septembre 1541, des guerriers autochtones conduits par le cacique Michimalonco attaquent et détruisent la ville."
+]
+]
+},
+"evt-1542-les-nouvelles-lois-des-indes": {
+"d": 16.48,
+"h": "8112c8ecb8",
+"r": 0.81,
+"s": [
+[
+0.0,
+"Les Nouvelles Lois des Indes."
+],
+[
+1.52,
+"Promulguées le 20 novembre 1542 par Charles Quint sous l'influence de Las Casas, elles interdisent de réduire en esclavage les Autochtones et visent à éteindre l'encomienda en interdisant sa transmission héréditaire."
+],
+[
+12.62,
+"Elles sont appliquées faiblement : l'héritage est rétabli dès 1545."
 ]
 ]
 },
@@ -3743,6 +4479,59 @@
 ]
 ]
 },
+"evt-1542-vice-royaute-du-perou": {
+"d": 9.92,
+"h": "fe1b992f1c",
+"r": 0.83,
+"s": [
+[
+0.0,
+"Vice-royauté du Pérou. Les Nouvelles Lois de 1542 créent la vice-royauté du Pérou, capitale Lima."
+],
+[
+5.99,
+"Le premier vice-roi, Blasco Núñez Vela, est tué par Gonzalo Pizarro."
+]
+]
+},
+"evt-1543-de-revolutionibus-orbium-coelestium": {
+"d": 15.44,
+"h": "9168970da8",
+"r": 0.76,
+"s": [
+[
+0.0,
+"De revolutionibus orbium coelestium."
+],
+[
+2.52,
+"En 1543, Nicolas Copernic fait paraître à Nuremberg, chez l'imprimeur Johannes Petreius, le De revolutionibus orbium coelestium."
+],
+[
+10.59,
+"L'ouvrage présente un modèle héliocentrique, alternatif au système géocentrique de Ptolémée."
+]
+]
+},
+"evt-1543-les-portugais-au-japon": {
+"d": 13.44,
+"h": "92a2e51b13",
+"r": 0.85,
+"s": [
+[
+0.0,
+"Les Portugais au Japon."
+],
+[
+1.58,
+"Des marchands portugais abordent à Tanegashima en 1543, 1542 selon une légende d'illustration: les armes à feu se diffusent au Japon."
+],
+[
+9.93,
+"Le christianisme suit avec François Xavier en 1549."
+]
+]
+},
 "evt-1543-mort-de-gragn": {
 "d": 8.88,
 "h": "a4bb55a772",
@@ -3755,6 +4544,29 @@
 [
 0.92,
 "En février 1543, à Wayna Daga, l'armée de Galawdewos, appuyée par un contingent portugais, bat Ahmad Gragn, tué au combat."
+]
+]
+},
+"evt-1545-ouverture-du-concile-de-trente": {
+"d": 19.68,
+"h": "1c632a9af8",
+"r": 0.83,
+"s": [
+[
+0.0,
+"Ouverture du concile de Trente."
+],
+[
+2.34,
+"Le concile de Trente s'ouvre le 13 décembre 1545 à Trente, Trento, dans le nord de l'Italie, à l'initiative du pape Paul trois."
+],
+[
+10.17,
+"Ses sessions se terminent le 4 décembre 1563."
+],
+[
+13.47,
+"Le concile clarifie la doctrine catholique face au protestantisme et engage des réformes disciplinaires, qui forment la Contre-Réforme."
 ]
 ]
 },
@@ -3781,6 +4593,25 @@
 ]
 ]
 },
+"evt-1547-ivan-iv-couronne-premier-tsar-de-russie": {
+"d": 15.04,
+"h": "4190d27282",
+"r": 0.71,
+"s": [
+[
+0.0,
+"Ivan quatre couronné premier tsar de Russie."
+],
+[
+2.52,
+"Le 16 janvier 1547, dans la cathédrale de la Dormition du Kremlin de Moscou, Ivan quatre est couronné tsar de toute la Russie, premier souverain russe à recevoir ce titre."
+],
+[
+12.18,
+"Le métropolite lui remet les insignes royaux et le bénit."
+]
+]
+},
 "evt-1549-salvador-de-bahia": {
 "d": 12.48,
 "h": "2feea5651e",
@@ -3793,6 +4624,51 @@
 [
 6.71,
 "La ville reste capitale du Brésil jusqu'en 1763 et devient un grand port d'importation d'esclaves."
+]
+]
+},
+"evt-1551-les-ottomans-a-tripoli": {
+"d": 6.32,
+"h": "9d03914c6c",
+"r": 0.75,
+"s": [
+[
+0.0,
+"En 1551. Les Ottomans à Tripoli. Ils chassent les chevaliers de Malte : naissance de la régence de Tripoli."
+]
+]
+},
+"evt-1552-prise-de-kazan": {
+"d": 14.16,
+"h": "c470ffd8bb",
+"r": 0.84,
+"s": [
+[
+0.0,
+"Prise de Kazan. Le 2 octobre 1552, une brèche est ouverte dans les murailles de Kazan."
+],
+[
+6.19,
+"La ville est occupée par les troupes d'Ivan quatre et sa population civile massacrée le 13 octobre."
+],
+[
+11.24,
+"La prise est suivie de la destruction du khanat de Kazan."
+]
+]
+},
+"evt-1552-prise-de-kazan-asie": {
+"d": 9.84,
+"h": "c44d81c889",
+"r": 0.86,
+"s": [
+[
+0.0,
+"Prise de Kazan."
+],
+[
+1.56,
+"Ivan quatre prend Kazan d'assaut en 1552, puis conquiert le khanat d'Astrakhan en 1556 : la Volga passe largement sous contrôle russe."
 ]
 ]
 },
@@ -3838,6 +4714,44 @@
 ]
 ]
 },
+"evt-1555-paix-d-augsbourg": {
+"d": 21.28,
+"h": "c92edbd3e0",
+"r": 0.86,
+"s": [
+[
+0.0,
+"Paix d'Augsbourg."
+],
+[
+1.58,
+"Le 25 septembre 1555, la diète d'Augsbourg entérine la paix d'Augsbourg, qui suit l'affrontement entre Charles Quint et la Ligue de Smalkalde."
+],
+[
+9.89,
+"Le principe cuius regio, eius religio s'applique : le prince choisit la confession de ses États, luthérienne ou catholique, et ses sujets doivent s'y conformer ou émigrer."
+],
+[
+19.56,
+"Le calvinisme est exclu."
+]
+]
+},
+"evt-1556-akbar": {
+"d": 9.28,
+"h": "4ccd40375f",
+"r": 0.86,
+"s": [
+[
+0.0,
+"Akbar. En 1556, Akbar, petit-fils de Babur, succède à son père Humayun à 13 ans."
+],
+[
+6.19,
+"Guidé par Bayram Khan, il consolide l'État moghol."
+]
+]
+},
 "evt-1560-guerres-calchaquies": {
 "d": 20.88,
 "h": "1fd588c0f0",
@@ -3861,6 +4775,59 @@
 ]
 ]
 },
+"evt-1562-massacre-de-vassy": {
+"d": 16.08,
+"h": "1adb5debfe",
+"r": 0.82,
+"s": [
+[
+0.0,
+"Massacre de Vassy."
+],
+[
+1.54,
+"Le premier mars 1562, à Wassy, Vassy, les troupes du duc de Guise attaquent un culte huguenot et tuent plusieurs dizaines de fidèles."
+],
+[
+8.75,
+"L'événement est le premier grand épisode des guerres de religion en France, suivies de batailles jusqu'à la paix d'Amboise, le 19 mars 1563."
+]
+]
+},
+"evt-1564-taki-onqoy-le-rejet-du-dieu-chretien": {
+"d": 20.24,
+"h": "e0ed02a510",
+"r": 0.6,
+"s": [
+[
+0.0,
+"En 1564. Taki Onqoy, le rejet du dieu chrétien."
+],
+[
+3.84,
+"Dans les années 1560, un mouvement millénariste né à Huamanga, Ayacucho, se répand dans les Andes péruviennes : le Taki Onqoy rejette le dieu chrétien et appelle à revenir au culte des huacas."
+],
+[
+15.2,
+"Le visiteur Cristóbal de Albornoz le réprime. Le mouvement s'éteint vers 1572."
+]
+]
+},
+"evt-1565-bataille-de-talikota": {
+"d": 9.76,
+"h": "e288d18bde",
+"r": 0.88,
+"s": [
+[
+0.0,
+"Bataille de Talikota."
+],
+[
+1.58,
+"La coalition des sultanats du Deccan écrase Vijayanagar en janvier 1565, entre le 23 et le 26, et met sa capitale à sac."
+]
+]
+},
 "evt-1565-fondation-de-rio-de-janeiro": {
 "d": 16.96,
 "h": "f524bae078",
@@ -3877,6 +4844,55 @@
 [
 13.32,
 "Les derniers combats se poursuivent à Cabo Frio jusqu'en 1572."
+]
+]
+},
+"evt-1565-fondation-de-saint-augustin": {
+"d": 12.64,
+"h": "db64d70921",
+"r": 0.83,
+"s": [
+[
+0.0,
+"Fondation de Saint-Augustin."
+],
+[
+1.92,
+"Pedro Menéndez de Avilés fonde San Agustín le 8 septembre 1565 sur l'ancien village timucua de Seloy."
+],
+[
+8.19,
+"C'est la plus ancienne ville d'origine européenne continuellement occupée des États-Unis continentaux."
+]
+]
+},
+"evt-1567-fondation-de-caracas": {
+"d": 12.96,
+"h": "1a5e29dda4",
+"r": 0.76,
+"s": [
+[
+0.0,
+"Fondation de Caracas."
+],
+[
+1.28,
+"Diego de Losada fonde Santiago de León de Caracas le 25 juillet 1567, après l'échec de plusieurs tentatives, 1560 à 1562, face aux peuples de Terepaima et de Guaicaipuro."
+]
+]
+},
+"evt-1568-invasion-jaga-au-kongo": {
+"d": 9.2,
+"h": "457ff76c3b",
+"r": 0.85,
+"s": [
+[
+0.0,
+"Invasion jaga au Kongo. Vers 1568, des guerriers Jaga occupent le Kongo."
+],
+[
+4.89,
+"Le roi Álvaro premier est rétabli avec l'aide des Portugais, installés à Luanda."
 ]
 ]
 },
@@ -3922,6 +4938,48 @@
 ]
 ]
 },
+"evt-1570-conquete-ottomane-de-chypre": {
+"d": 21.76,
+"h": "4cb29943f1",
+"r": 0.8,
+"s": [
+[
+0.0,
+"Conquête ottomane de Chypre. Le 9 septembre 1570, les Ottomans prennent Nicosie après sept semaines de siège."
+],
+[
+6.59,
+"Famagouste capitule le premier août 1571, après environ onze mois de siège."
+],
+[
+11.81,
+"Le traité signé le 7 mars 1573 entre Venise et l'Empire ottoman confirme la prise de l'île, qui devient une province ottomane."
+],
+[
+19.12,
+"Venise verse une indemnité de 300000 ducats."
+]
+]
+},
+"evt-1571-bataille-de-lepante": {
+"d": 19.12,
+"h": "2dddb4b97b",
+"r": 0.82,
+"s": [
+[
+0.0,
+"Bataille de Lépante."
+],
+[
+1.56,
+"Le 7 octobre 1571, dans le golfe de Patras, la Sainte Ligue, coalition menée par l'Espagne et Venise à l'initiative du pape Pie cinq, détruit presque entièrement la flotte ottomane."
+],
+[
+12.21,
+"La victoire met un frein à l'expansion ottomane en Méditerranée, qui se partage désormais entre un Est ottoman et un Ouest espagnol et italien."
+]
+]
+},
 "evt-1571-idriss-alaoma": {
 "d": 9.92,
 "h": "d27804ca0d",
@@ -3934,6 +4992,25 @@
 [
 1.58,
 "Le mai du Bornou Idriss Alaoma, à partir de vers 1571, acquiert des mousquets et des instructeurs turcs et renforce son pouvoir autour du lac Tchad."
+]
+]
+},
+"evt-1571-manille-espagnole": {
+"d": 12.16,
+"h": "add4c82554",
+"r": 0.84,
+"s": [
+[
+0.0,
+"Manille espagnole."
+],
+[
+1.58,
+"En 1571, Miguel López de Legazpi établit le centre colonial espagnol de Manille, conquise sur la cité tagalogue de Maynila."
+],
+[
+9.08,
+"Le galion Manille-Acapulco relie ensuite l'Asie à l'Amérique."
 ]
 ]
 },
@@ -3956,6 +5033,29 @@
 ]
 ]
 },
+"evt-1572-massacre-de-la-saint-barthelemy": {
+"d": 22.4,
+"h": "92f5b62d81",
+"r": 0.8,
+"s": [
+[
+0.0,
+"Massacre de la Saint-Barthélemy."
+],
+[
+1.94,
+"À partir de la nuit du 23 au 24 août 1572, la date varie du 23 au 25 août, à Paris, puis dans une douzaine d'autres villes jusqu'en octobre, des protestants sont massacrés."
+],
+[
+12.51,
+"Les estimations modernes vont de 5000 à 30000 morts."
+],
+[
+15.65,
+"Le massacre affaiblit politiquement les huguenots et précède une quatrième guerre civile, de 1572 à 1573."
+]
+]
+},
 "evt-1574-tunis-ottomane": {
 "d": 5.68,
 "h": "940a73f307",
@@ -3964,6 +5064,55 @@
 [
 0.0,
 "En 1574. Tunis ottomane. Les Ottomans prennent Tunis aux Espagnols et aux derniers Hafsides."
+]
+]
+},
+"evt-1576-fondation-de-luanda": {
+"d": 9.44,
+"h": "eee94e08d6",
+"r": 0.74,
+"s": [
+[
+0.0,
+"Fondation de Luanda. Paulo Dias de Novais arrive en 1575."
+],
+[
+4.49,
+"La ville de São Paulo de Luanda est fondée en 1576 et deviendra un grand port de la traite."
+]
+]
+},
+"evt-1576-premier-voyage-de-frobisher": {
+"d": 7.84,
+"h": "aaac0e0429",
+"r": 0.83,
+"s": [
+[
+0.0,
+"Premier voyage de Frobisher."
+],
+[
+1.52,
+"Parti de Blackwall le 7 juin 1576, Martin Frobisher atteint les côtes de l'île de Baffin, dans l'Arctique canadien."
+]
+]
+},
+"evt-1577-des-inuits-emmenes-en-angleterre": {
+"d": 9.52,
+"h": "41fba4a074",
+"r": 0.8,
+"s": [
+[
+0.0,
+"Des Inuits emmenés en Angleterre."
+],
+[
+1.98,
+"Lors du voyage de 1577, Frobisher ramène en Angleterre trois Inuits pris de force à l'île de Baffin."
+],
+[
+7.7,
+"Tous meurent peu après leur arrivée."
 ]
 ]
 },
@@ -3982,6 +5131,21 @@
 ]
 ]
 },
+"evt-1580-seconde-fondation-de-buenos-aires": {
+"d": 13.76,
+"h": "db548ee483",
+"r": 0.75,
+"s": [
+[
+0.0,
+"Seconde fondation de Buenos Aires. Juan de Garay fonde la ville le 11 juin 1580, depuis Asunción."
+],
+[
+6.19,
+"Une première fondation, 1536, par Pedro de Mendoza avait été abandonnée, en 1541 ou 1542 selon les sources."
+]
+]
+},
 "evt-1582-iermak-attaque-le-khanat-de-sibir": {
 "d": 7.44,
 "h": "143f63ee91",
@@ -3994,6 +5158,29 @@
 [
 3.67,
 "Les Cosaques au service des Stroganov ouvrent la conquête russe de la Sibérie."
+]
+]
+},
+"evt-1587-la-colonie-perdue-de-roanoke": {
+"d": 17.28,
+"h": "dd9725c468",
+"r": 0.78,
+"s": [
+[
+0.0,
+"La Colonie perdue de Roanoke."
+],
+[
+1.6,
+"Après le poste militaire de Ralph Lane, 1585 à 1586, John White établit une colonie en 1587."
+],
+[
+9.11,
+"Sa petite-fille Virginia Dare naît le 18 août."
+],
+[
+11.69,
+"En 1590, il retrouve le site abandonné avec le mot CROATOAN gravé sur la palissade."
 ]
 ]
 },
@@ -4035,6 +5222,32 @@
 ]
 ]
 },
+"evt-1592-le-japon-envahit-la-coree": {
+"d": 10.08,
+"h": "612bbd7ae7",
+"r": 0.78,
+"s": [
+[
+0.0,
+"En 1592. Le Japon envahit la Corée. Toyotomi Hideyoshi lance la guerre d'Imjin."
+],
+[
+5.91,
+"L'amiral Yi Sun-sin et l'intervention Ming l'arrêtent, 1598."
+]
+]
+},
+"evt-1593-fort-jesus": {
+"d": 6.48,
+"h": "8549d07299",
+"r": 0.91,
+"s": [
+[
+0.0,
+"Fort Jésus. Les Portugais bâtissent Fort Jésus à Mombasa, 1593 à 1596, pour garder le vieux port."
+]
+]
+},
 "evt-1594-ahmad-baba-exile-au-maroc": {
 "d": 9.68,
 "h": "550f5eabda",
@@ -4047,6 +5260,25 @@
 [
 7.24,
 "Il écrit sur l'esclavage et la jurisprudence."
+]
+]
+},
+"evt-1595-mendana-aux-marquises": {
+"d": 13.52,
+"h": "e55339062a",
+"r": 0.78,
+"s": [
+[
+0.0,
+"Mendaña aux Marquises."
+],
+[
+1.6,
+"La seconde expédition de Mendaña, partie de Callao le 9 avril 1595, atteint les Marquises en 1595."
+],
+[
+8.91,
+"Les relations se dégradent et des violences éclatent. Les coordonnées sont approximatives."
 ]
 ]
 },
@@ -4073,6 +5305,29 @@
 ]
 ]
 },
+"evt-1598-edit-de-nantes": {
+"d": 19.04,
+"h": "81b6963b34",
+"r": 0.85,
+"s": [
+[
+0.0,
+"Édit de Nantes."
+],
+[
+1.58,
+"En avril 1598, à Nantes, Henri quatre signe l'édit de Nantes, qui accorde aux protestants la liberté de conscience et de culte dans certaines villes, et rétablit leurs droits civils."
+],
+[
+11.77,
+"Le catholicisme reste religion d'État."
+],
+[
+14.22,
+"L'édit est révoqué en octobre 1685 par Louis quatorze, par l'édit de Fontainebleau."
+]
+]
+},
 "evt-1598-mort-de-feodor-ier-et-debut-du-temps-des-troubles": {
 "d": 19.68,
 "h": "0ca915de4f",
@@ -4089,6 +5344,128 @@
 [
 11.41,
 "Le Temps des troubles, marqué par les faux Dmitri et la famine, prend fin en 1613 avec l'élection de Michel Romanov, qui fonde la dynastie des Romanov."
+]
+]
+},
+"evt-1599-massacre-d-acoma": {
+"d": 24.08,
+"h": "e510395d71",
+"r": 0.76,
+"s": [
+[
+0.0,
+"Massacre d'Acoma."
+],
+[
+1.44,
+"Après la mort de 12 Espagnols dont Juan de Zaldívar le 4 décembre 1598, Vicente de Zaldívar attaque Acoma du 22 au 24 janvier 1599 : de 800 à 1000 morts selon les sources, environ 20 pour cent de la population estimée, et environ 500 prisonniers."
+],
+[
+17.25,
+"Les hommes de plus de 25 ans ont le pied droit amputé et sont asservis pour 20 ans."
+],
+[
+21.42,
+"Oñate sera exilé de la province pour cruauté."
+]
+]
+},
+"evt-1602-compagnie-neerlandaise-des-indes-orientales": {
+"d": 20.24,
+"h": "b0a4ede61c",
+"r": 0.86,
+"s": [
+[
+0.0,
+"Compagnie néerlandaise des Indes orientales."
+],
+[
+2.36,
+"Créée le 20 mars 1602 par les États généraux des Provinces-Unies, la VOC est une société anonyme dont le capital est coté en Bourse, administrée par six chambres dont celle d'Amsterdam."
+],
+[
+12.49,
+"En 1619, elle rase une cité et fonde Batavia, sa capitale en Asie, aujourd'hui Jakarta."
+],
+[
+17.96,
+"Elle est dissoute en 1799."
+]
+]
+},
+"evt-1603-le-shogunat-tokugawa": {
+"d": 9.12,
+"h": "37db2975fe",
+"r": 0.78,
+"s": [
+[
+0.0,
+"En 1603. Le shogunat Tokugawa."
+],
+[
+3.23,
+"Tokugawa Ieyasu, vainqueur à Sekigahara, 1600, devient shogun : deux siècles et demi de paix."
+]
+]
+},
+"evt-1606-janszoon-au-cap-york": {
+"d": 17.36,
+"h": "a85b249e76",
+"r": 0.81,
+"s": [
+[
+0.0,
+"Janszoon au cap York."
+],
+[
+1.58,
+"Fin février ou début mars 1606, Willem Janszoon, Duyfken, longe la côte ouest du cap York : premier contact européen enregistré avec le continent australien."
+],
+[
+10.11,
+"Une tentative d'enlèvement d'hommes wik par l'équipage provoque un affrontement."
+],
+[
+13.94,
+"Environ neuf marins meurent et le navire fait demi-tour au cap Keerweer."
+]
+]
+},
+"evt-1606-quiros-a-espiritu-santo": {
+"d": 9.6,
+"h": "c0a87291a2",
+"r": 0.87,
+"s": [
+[
+0.0,
+"Quirós à Espiritu Santo."
+],
+[
+2.08,
+"En mai 1606, Quirós atteint les Nouvelles-Hébrides et nomme la grande île Australia del Espíritu Santo."
+],
+[
+7.26,
+"La colonie de Big Bay est de courte durée."
+]
+]
+},
+"evt-1606-torres-franchit-le-detroit-de-torres": {
+"d": 11.52,
+"h": "d7d67c47ea",
+"r": 0.9,
+"s": [
+[
+0.0,
+"En 1606. Torres franchit le détroit de Torres."
+],
+[
+3.35,
+"Luis Váez de Torres passe entre la Nouvelle-Guinée et l'Australie en gagnant Manille, où il arrive en mai 1607."
+],
+[
+9.1,
+"L'article ne donne pas la date exacte du passage."
 ]
 ]
 },
@@ -4149,6 +5526,225 @@
 ]
 ]
 },
+"evt-1609-guerres-des-castors": {
+"d": 18.08,
+"h": "f6027ea0dd",
+"r": 0.84,
+"s": [
+[
+0.0,
+"Guerres des Castors."
+],
+[
+1.14,
+"Le 29 ou le 30 juillet 1609 selon les sources, Champlain et ses alliés wendat, algonquins et innus affrontent des Kanien'kehá:ka, Mohawks, sur le lac Champlain, près de Ticonderoga."
+],
+[
+11.41,
+"Cet affrontement ouvre près d'un siècle de guerres pour le contrôle du commerce des fourrures, jusqu'à la Grande Paix de Montréal, 1701."
+]
+]
+},
+"evt-1609-hudson-remonte-le-fleuve-qui-porte-son-nom": {
+"d": 8.64,
+"h": "b731b7597e",
+"n": [
+"Hudson"
+],
+"r": 0.75,
+"s": [
+[
+0.0,
+"Hudson remonte le fleuve qui porte son nom."
+],
+[
+2.39,
+"Henry Hudson entre dans la baie de New York le 11 septembre 1609, puis commence à remonter le fleuve qui porte aujourd'hui son nom."
+]
+]
+},
+"evt-1609-plantation-de-l-ulster": {
+"d": 26.16,
+"h": "f7c8836de4",
+"r": 0.83,
+"s": [
+[
+0.0,
+"Plantation de l'Ulster."
+],
+[
+1.56,
+"À partir de 1609, après le départ en exil des principaux seigneurs gaéliques, fuite des comtes, 1607, la Couronne confisque la plus grande partie des terres de l'Ulster et les attribue à des colons protestants anglophones venus surtout des Lowlands d'Écosse et du nord de l'Angleterre."
+],
+[
+15.49,
+"Beaucoup d'Irlandais catholiques perdent leurs terres ou sont relégués sur de moins bonnes terres."
+],
+[
+19.45,
+"En octobre 1641, un soulèvement catholique en Ulster fait environ 4000 morts parmi les colons, selon les estimations."
+]
+]
+},
+"evt-1609-premieres-reductions-jesuites": {
+"d": 22.16,
+"h": "1de9a371ce",
+"r": 0.65,
+"s": [
+[
+0.0,
+"Premières réductions jésuites."
+],
+[
+1.78,
+"Les premières réductions jésuites guaranies sont fondées à partir de 1609 à 1611."
+],
+[
+6.67,
+"Les 30 réductions du Río de la Plata comptent environ 141000 Guaraní en 1732 selon certaines estimations."
+],
+[
+12.93,
+"Les raids d'esclavagistes brésiliens, mamelucos, bandeirantes, commencent en 1628 et la milice guaraní les bat à Mbororé en 1641."
+]
+]
+},
+"evt-1610-assassinat-d-henri-iv": {
+"d": 13.44,
+"h": "4cd8dcaaf6",
+"r": 0.85,
+"s": [
+[
+0.0,
+"Assassinat d'Henri quatre."
+],
+[
+1.72,
+"Le 14 mai 1610, rue de la Ferronnerie, à Paris, Henri quatre est poignardé par François Ravaillac, un catholique zélé."
+],
+[
+8.73,
+"Sa veuve, Marie de Médicis, devient régente pour leur fils Louis treize, jusqu'en 1617."
+]
+]
+},
+"evt-1610-creation-du-tu-i-kanokupolu": {
+"d": 9.68,
+"h": "000789f769",
+"r": 0.79,
+"s": [
+[
+0.0,
+"Création du Tui Kanokupolu."
+],
+[
+1.96,
+"La lignée des Tui Kanokupolu est créée vers 1610, vers 1550 selon une autre datation."
+],
+[
+7.42,
+"Elle deviendra peu à peu dominante à Tonga."
+]
+]
+},
+"evt-1613-election-de-michel-romanov": {
+"d": 18.96,
+"h": "eda3c9811e",
+"r": 0.87,
+"s": [
+[
+0.0,
+"Élection de Michel Romanov."
+],
+[
+1.64,
+"Le 21 février 1613, calendrier julien, les délégués du Zemski Sobor élisent Michel Romanov."
+],
+[
+7.87,
+"Ils ne le retrouvent qu'au monastère d'Ipatiev, près de Kostroma, les 13 et 14 mars, 23 et 24 mars du calendrier grégorien."
+],
+[
+15.32,
+"Son élection marque la fin du Temps des troubles et fonde la dynastie des Romanov."
+]
+]
+},
+"evt-1613-election-de-michel-romanov-asie": {
+"d": 8.08,
+"h": "a78a4aeba5",
+"r": 0.87,
+"s": [
+[
+0.0,
+"En 1613. Les Romanov. Après le temps des troubles, Michel Romanov est élu tsar."
+],
+[
+5.51,
+"Sa dynastie règne jusqu'en 1917."
+]
+]
+},
+"evt-1614-mariage-de-pocahontas-et-de-john-rolfe": {
+"d": 13.84,
+"h": "9edc0f1757",
+"r": 0.84,
+"s": [
+[
+0.0,
+"Mariage de Pocahontas et de John Rolfe. Le 5 avril 1614, Pocahontas épouse John Rolfe."
+],
+[
+6.09,
+"Capturée par des colons en 1613, elle avait pris le nom de Rebecca pendant sa captivité."
+],
+[
+10.94,
+"Elle meurt en mars 1617 à Gravesend, Kent."
+]
+]
+},
+"evt-1616-les-neerlandais-a-l-essequibo": {
+"d": 10.16,
+"h": "1a39b71ae3",
+"r": 0.76,
+"s": [
+[
+0.0,
+"Les Néerlandais à l'Essequibo. Des Zélandais fondent vers 1616 le fort Kyk-over-al."
+],
+[
+4.71,
+"La Compagnie des Indes occidentales en fait une colonie en 1621."
+],
+[
+8.22,
+"Les coordonnées sont approximatives."
+]
+]
+},
+"evt-1618-defenestration-de-prague": {
+"d": 20.4,
+"h": "1eac7f99cb",
+"n": [
+"Thurn"
+],
+"r": 0.85,
+"s": [
+[
+0.0,
+"Défenestration de Prague."
+],
+[
+1.58,
+"Le 23 mai 1618 selon la tradition, à la chancellerie du château de Prague, des nobles protestants menés par le comte Thurn jettent par la fenêtre deux régents catholiques et leur secrétaire, qui survivent à la chute."
+],
+[
+12.45,
+"Cette défenestration, souvent appelée la seconde défenestration de Prague, la numérotation varie selon les auteurs, contribue au déclenchement de la guerre de Trente Ans."
+]
+]
+},
 "evt-1618-guerre-de-trente-ans": {
 "d": 21.68,
 "h": "b48932e88e",
@@ -4168,6 +5764,74 @@
 ]
 ]
 },
+"evt-1619-batavia": {
+"d": 8.08,
+"h": "a1ad75d457",
+"r": 0.84,
+"s": [
+[
+0.0,
+"En 1619. Batavia."
+],
+[
+2.29,
+"La VOC fonde Batavia sur les ruines de Jayakarta et en fait la capitale de son réseau asiatique."
+]
+]
+},
+"evt-1620-bataille-de-la-montagne-blanche": {
+"d": 16.48,
+"h": "1fe5a3c2dd",
+"r": 0.85,
+"s": [
+[
+0.0,
+"Bataille de la Montagne Blanche."
+],
+[
+1.46,
+"Le 8 novembre 1620, près de Prague, l'armée impériale de Ferdinand deux, conduite par Tilly et Bucquoy, bat l'armée bohème de Frédéric cinq, le Roi d'hiver."
+],
+[
+10.41,
+"Frédéric s'enfuit, 27 meneurs sont exécutés à Prague, et la Bohême connaît deux siècles de recatholicisation."
+]
+]
+},
+"evt-1620-fondation-de-la-colonie-de-plymouth": {
+"d": 13.68,
+"h": "e23f2774fd",
+"r": 0.7,
+"s": [
+[
+0.0,
+"Fondation de la colonie de Plymouth."
+],
+[
+2.14,
+"Le Mayflower jette l'ancre dans la baie de Plymouth à la mi-décembre 1620, 16 ou 17 décembre, calendrier julien."
+],
+[
+8.71,
+"Ses passagers y fondent la colonie de Plymouth, sur le site de Patuxet, village autochtone abandonné."
+]
+]
+},
+"evt-1621-traite-de-plymouth-avec-massasoit": {
+"d": 7.6,
+"h": "2e06fdb76c",
+"r": 0.8,
+"s": [
+[
+0.0,
+"Traité de Plymouth avec Massasoit."
+],
+[
+2.35,
+"En mars 1621, les colons de Plymouth concluent un traité avec Massasoit, chef wampanoag."
+]
+]
+},
 "evt-1624-la-reine-nzinga": {
 "d": 7.04,
 "h": "2f36578756",
@@ -4183,6 +5847,67 @@
 ]
 ]
 },
+"evt-1625-fondation-de-nouvelle-amsterdam": {
+"d": 14.4,
+"h": "72803d66ea",
+"r": 0.82,
+"s": [
+[
+0.0,
+"Fondation de Nouvelle-Amsterdam."
+],
+[
+2.22,
+"La colonie néerlandaise commence en 1624, avec les premiers colons sur Governors Island. 1625 est la date de fondation commémorée par le sceau de la ville."
+],
+[
+11.04,
+"Un premier fort, Fort Amsterdam, est achevé vers 1626."
+]
+]
+},
+"evt-1626-achat-de-manhattan": {
+"d": 16.16,
+"h": "739be7d92e",
+"r": 0.81,
+"s": [
+[
+0.0,
+"Achat de Manhattan."
+],
+[
+1.62,
+"En 1626, les Néerlandais déclarent avoir acquis l'île de Manhattan contre des marchandises d'une valeur de 60 florins, seule trace : une lettre de Schaghen."
+],
+[
+10.61,
+"La nature de la transaction pour les Autochtones est inconnue."
+],
+[
+13.82,
+"Le chiffre de 24 dollars est une légende."
+]
+]
+},
+"evt-1626-massacre-des-kalinagos-a-saint-christophe": {
+"d": 20.4,
+"h": "fb6f0c3ec9",
+"r": 0.85,
+"s": [
+[
+0.0,
+"Massacre des Kalinagos à Saint-Christophe."
+],
+[
+2.34,
+"En 1626, les colons anglais et français de Saint-Christophe, menés notamment par Thomas Warner et Pierre Belain d'Esnambuc, attaquent les Kalinagos de l'île : le chef Tegremond est tué dans son village et, le lendemain, à Bloody Point, environ 2000 Kalinagos sont massacrés alors qu'ils tentent de se rendre, selon l'historien Vincent K."
+],
+[
+19.6,
+"Hubbard."
+]
+]
+},
 "evt-1628-isokelekel-renverse-les-saudeleur": {
 "d": 12.88,
 "h": "07506b3858",
@@ -4195,6 +5920,192 @@
 [
 2.4,
 "Vers 1628 selon la tradition, Isokelekel met fin à la dynastie saudeleur de Pohnpei et ouvre l'ère des nahnmwarki, dont les titulaires actuels font remonter leur lignée à ses chefs."
+]
+]
+},
+"evt-1629-le-mutapa-vassal-du-portugal": {
+"d": 8.24,
+"h": "2953a44c94",
+"r": 0.89,
+"s": [
+[
+0.0,
+"Le Mutapa vassal du Portugal."
+],
+[
+2.09,
+"En 1629, les Portugais déposent le Mwene Mutapa et imposent à son successeur Mavura un traité de vassalité."
+]
+]
+},
+"evt-1630-bresil-hollandais": {
+"d": 11.84,
+"h": "c13a9eb46e",
+"r": 0.77,
+"s": [
+[
+0.0,
+"Brésil hollandais."
+],
+[
+1.78,
+"La Compagnie néerlandaise des Indes occidentales prend Olinda le 16 février 1630, puis Recife début mars."
+],
+[
+8.03,
+"Maurice de Nassau gouverne la colonie à partir de janvier 1637."
+]
+]
+},
+"evt-1631-bataille-de-breitenfeld": {
+"d": 14.88,
+"h": "7b380b3f21",
+"r": 0.85,
+"s": [
+[
+0.0,
+"Bataille de Breitenfeld."
+],
+[
+1.64,
+"Le 17 septembre 1631, à Breitenfeld, près de Leipzig, les forces suédoises et saxonnes de Gustave deux Adolphe battent l'armée impériale de Tilly et la Ligue catholique."
+],
+[
+11.78,
+"La victoire ouvre à la Suède une campagne vers le sud de l'Allemagne."
+]
+]
+},
+"evt-1632-bataille-de-lutzen-et-mort-de-gustave-ii-adolphe": {
+"d": 18.48,
+"h": "3ed754b96a",
+"r": 0.86,
+"s": [
+[
+0.0,
+"Bataille de Lützen et mort de Gustave deux Adolphe."
+],
+[
+2.82,
+"Le 16 novembre 1632, 6 novembre du calendrier julien, la bataille de Lützen, en Saxe-Anhalt, se solde par une victoire suédoise."
+],
+[
+11.39,
+"Le roi Gustave deux Adolphe y est tué."
+],
+[
+13.57,
+"La guerre se poursuit ensuite sous Axel Oxenstierna, qui fonde la ligue de Heilbronn en 1633."
+]
+]
+},
+"evt-1633-expulsion-des-jesuites-d-ethiopie": {
+"d": 16.48,
+"h": "2bd16f4087",
+"r": 0.68,
+"s": [
+[
+0.0,
+"Expulsion des jésuites d'Éthiopie."
+],
+[
+2.2,
+"Dès son avènement, 1632, l'empereur Fasilidas rétablit l'Église orthodoxe et éloigne les jésuites de sa cour, à Frémone."
+],
+[
+9.93,
+"Le patriarche Afonso Mendes est exilé entre 1633 et 1634 et Gondar est fondée en 1636."
+]
+]
+},
+"evt-1633-proces-de-galilee": {
+"d": 10.88,
+"h": "591e98d22d",
+"r": 0.85,
+"s": [
+[
+0.0,
+"Procès de Galilée."
+],
+[
+1.56,
+"Le 22 juin 1633, le tribunal romain de l'Inquisition condamne Galilée à un emprisonnement, commué le lendemain en assignation à résidence pour le reste de sa vie."
+]
+]
+},
+"evt-1636-guerre-des-pequots-et-massacre-de-mystic": {
+"d": 25.04,
+"h": "a21611e39f",
+"r": 0.83,
+"s": [
+[
+0.0,
+"Guerre des Pequots et massacre de Mystic. La guerre des Pequots dure de 1636 à 1638."
+],
+[
+6.15,
+"Le 26 mai 1637, des milices anglaises et leurs alliés autochtones incendient le village fortifié pequot de Mystic : plus de 700 Pequots sont tués, surtout des femmes et des enfants."
+],
+[
+16.35,
+"Le traité de Hartford, 21 septembre 1638, met fin à la guerre."
+],
+[
+20.78,
+"Les survivants sont dispersés, vendus comme esclaves ou donnés à des nations alliées."
+]
+]
+},
+"evt-1637-les-neerlandais-a-elmina": {
+"d": 6.4,
+"h": "3b32dfd897",
+"r": 0.8,
+"s": [
+[
+0.0,
+"En 1637. Les Néerlandais à Elmina."
+],
+[
+3.17,
+"La Compagnie des Indes occidentales chasse les Portugais de la Côte de l'Or."
+]
+]
+},
+"evt-1638-fondation-de-la-nouvelle-suede": {
+"d": 15.12,
+"h": "6883c27a44",
+"r": 0.76,
+"s": [
+[
+0.0,
+"Fondation de la Nouvelle-Suède."
+],
+[
+2.1,
+"L'expédition de Peter Minuit mouille le 29 mars 1638 et construit Fort Christina sur le site actuel de Wilmington, première implantation européenne permanente de la vallée de la Delaware."
+],
+[
+12.14,
+"Stuyvesant la prend le 15 septembre 1655."
+]
+]
+},
+"evt-1639-le-shogunat-restreint-le-commerce-exterieur-1639": {
+"d": 13.92,
+"h": "bbacf3c8eb",
+"r": 0.9,
+"s": [
+[
+0.0,
+"Le shogunat restreint le commerce extérieur, 1639."
+],
+[
+3.49,
+"En 1639, après la révolte de Shimabara, 1637, le shogunat expulse les Portugais."
+],
+[
+9.33,
+"Seuls Néerlandais et Chinois commercent à Nagasaki, et le Japon n'est pas totalement fermé."
 ]
 ]
 },
@@ -4221,6 +6132,120 @@
 ]
 ]
 },
+"evt-1642-fondation-de-ville-marie-montreal": {
+"d": 12.16,
+"h": "7becd3d719",
+"r": 0.75,
+"s": [
+[
+0.0,
+"Fondation de Ville-Marie, Montréal."
+],
+[
+2.16,
+"Le 17 mai 1642, Maisonneuve fonde Ville-Marie, dont il devient le premier gouverneur."
+],
+[
+7.59,
+"Cartier avait visité Hochelaga, sur l'île, le 2 octobre 1535."
+]
+]
+},
+"evt-1642-le-dalai-lama-souverain-du-tibet": {
+"d": 10.16,
+"h": "b7187003c3",
+"r": 0.85,
+"s": [
+[
+0.0,
+"Le dalaï-lama souverain du Tibet."
+],
+[
+1.96,
+"Avec l'appui du Mongol Güshi Khan, le cinquième dalaï-lama établit en 1642 le gouvernement du Ganden Phodrang, depuis Lhassa proclamée capitale."
+]
+]
+},
+"evt-1642-tasman-atteint-la-tasmanie": {
+"d": 17.44,
+"h": "3b9375a604",
+"r": 0.72,
+"s": [
+[
+0.0,
+"Tasman atteint la Tasmanie. Le 24 novembre 1642, Abel Tasman aperçoit la côte occidentale de la Tasmanie."
+],
+[
+6.91,
+"Il nomme la terre Van Diemen's Land, Anthony van Diemen, gouverneur général des Indes néerlandaises."
+],
+[
+12.07,
+"Il ne fait qu'un bref débarquement sur la côte sud-est le 23 décembre."
+],
+[
+15.56,
+"Les coordonnées sont approximatives."
+]
+]
+},
+"evt-1642-tasman-en-nouvelle-zelande": {
+"d": 17.04,
+"h": "9f68de3405",
+"r": 0.8,
+"s": [
+[
+0.0,
+"Tasman en Nouvelle-Zélande."
+],
+[
+1.94,
+"Le 13 décembre 1642, Tasman devient le premier Européen connu à apercevoir la Nouvelle-Zélande."
+],
+[
+7.59,
+"Les 18 à 19 décembre, à Mohua, baie Golden, une pirogue māori, probablement de Ngāti Tūmatakōkiri, éperonne un canot et quatre marins sont tués."
+]
+]
+},
+"evt-1643-cayenne-tentatives-francaises": {
+"d": 15.84,
+"h": "b82aff19f5",
+"r": 0.84,
+"s": [
+[
+0.0,
+"Cayenne, tentatives françaises. Les Français fondent Cayenne en 1643, mais le poste est détruit."
+],
+[
+5.03,
+"Une première tentative, en 1604, avait été détruite par les Portugais."
+],
+[
+9.47,
+"L'établissement définitif commence avec la colonisation de 1664 et se stabilise après la reprise de 1676."
+]
+]
+},
+"evt-1643-tasman-apercoit-tonga-et-les-fidji": {
+"d": 9.44,
+"h": "fb5dfc5dd2",
+"r": 0.75,
+"s": [
+[
+0.0,
+"Tasman aperçoit Tonga et les Fidji."
+],
+[
+2.35,
+"En 1643, Tasman visite Tonga et aperçoit les Fidji, premier Européen connu à le faire."
+],
+[
+7.72,
+"Il regagne Batavia en juin."
+]
+]
+},
 "evt-1644-les-mandchous-a-pekin": {
 "d": 7.2,
 "h": "1770cabc0f",
@@ -4236,6 +6261,29 @@
 [
 3.19,
 "Après la prise de la capitale par le rebelle Li Zicheng, les Qing entrent dans Pékin."
+]
+]
+},
+"evt-1648-destruction-de-la-wendake": {
+"d": 21.44,
+"h": "76befa2689",
+"r": 0.83,
+"s": [
+[
+0.0,
+"Destruction de la Wendake. Les Haudenosaunee détruisent de 1648 à 1649 les grands villages wendat."
+],
+[
+6.25,
+"Cinq jésuites y meurent, dont Antoine Daniel, 1648, et Jean de Brébeuf, 1649."
+],
+[
+12.13,
+"Les survivants se dispersent, île Christian, 1649 à 1650."
+],
+[
+17.26,
+"Les Pétuns, les Neutres puis les Érié subissent le même sort jusqu'en 1656."
 ]
 ]
 },
@@ -4258,6 +6306,48 @@
 ]
 ]
 },
+"evt-1648-traites-de-westphalie": {
+"d": 21.36,
+"h": "9e1c6e4e92",
+"r": 0.78,
+"s": [
+[
+0.0,
+"Traités de Westphalie."
+],
+[
+1.56,
+"Les traités de Westphalie, négociés à Münster et Osnabrück depuis 1644, sont signés le 24 octobre 1648 entre l'empereur, les princes allemands, la France et la Suède, et mettent fin à la guerre de Trente Ans."
+],
+[
+13.81,
+"Ils fixent un nouvel équilibre entre l'Empire, la France et la Suède, et reconnaissent les Provinces-Unies et la Confédération suisse comme républiques indépendantes."
+]
+]
+},
+"evt-1649-fin-de-la-guerre-civile-anglaise": {
+"d": 23.36,
+"h": "9ac5755a23",
+"r": 0.84,
+"s": [
+[
+0.0,
+"Fin de la guerre civile anglaise."
+],
+[
+1.8,
+"Charles premier est exécuté à Whitehall le 30 janvier 1649, après sa condamnation pour haute trahison par une cour de commissaires."
+],
+[
+9.55,
+"La république, Commonwealth, est déclarée le 19 mai 1649."
+],
+[
+13.89,
+"La guerre est généralement considérée comme terminée en Angleterre par la bataille de Worcester, 3 septembre 1651, mais la conquête de l'Irlande se poursuit jusqu'en avril 1653."
+]
+]
+},
 "evt-1652-fondation-du-cap": {
 "d": 6.88,
 "h": "df28097b1d",
@@ -4270,6 +6360,204 @@
 [
 2.75,
 "Jan van Riebeeck crée une station de ravitaillement de la Compagnie des Indes orientales."
+]
+]
+},
+"evt-1654-fin-du-bresil-hollandais": {
+"d": 17.04,
+"h": "c80c0e404b",
+"r": 0.82,
+"s": [
+[
+0.0,
+"Fin du Brésil hollandais."
+],
+[
+1.56,
+"Après les batailles de Guararapes, 1648, 1649, les Néerlandais capitulent le 26 janvier 1654 à la Campina do Taborda, près de Recife, exécution le 28."
+],
+[
+12.74,
+"Le traité de paix du 6 août 1661 maintient chaque partie dans ses possessions."
+]
+]
+},
+"evt-1655-conquete-anglaise-de-la-jamaique": {
+"d": 8.8,
+"h": "54bfb970c1",
+"r": 0.86,
+"s": [
+[
+0.0,
+"Conquête anglaise de la Jamaïque. En 1655, les Anglais prennent la Jamaïque à l'Espagne."
+],
+[
+5.09,
+"L'Espagne reconnaît cette possession par le traité de Madrid, 1670."
+]
+]
+},
+"evt-1659-saint-louis-du-senegal": {
+"d": 6.08,
+"h": "17ad869213",
+"r": 0.88,
+"s": [
+[
+0.0,
+"En 1659. Saint-Louis du Sénégal. Les Français fondent un comptoir à l'embouchure du fleuve Sénégal."
+]
+]
+},
+"evt-1660-traite-de-saint-charles": {
+"d": 21.36,
+"h": "8942c99372",
+"r": 0.79,
+"s": [
+[
+0.0,
+"Traité de Saint-Charles."
+],
+[
+1.1,
+"Au dix-septième siècle, les Kalinagos repoussent Espagnols, Anglais et Français en jouant de leurs rivalités."
+],
+[
+6.21,
+"En 1660, le traité de Saint-Charles, signé par la France et l'Angleterre avec les Kalinagos, leur impose de quitter les Petites Antilles, sauf la Dominique et Saint-Vincent, reconnues comme leurs réserves."
+],
+[
+16.14,
+"Les Anglais ne le respectent pas. En 1763, la Grande-Bretagne a annexé les deux îles."
+]
+]
+},
+"evt-1661-regne-personnel-de-louis-xiv": {
+"d": 10.32,
+"h": "be175e5a2d",
+"r": 0.79,
+"s": [
+[
+0.0,
+"En 1661. Règne personnel de Louis quatorze."
+],
+[
+3.41,
+"À la mort de Mazarin, Louis quatorze gouverne sans principal ministre."
+],
+[
+7.09,
+"Versailles devient la résidence de la cour en 1682."
+]
+]
+},
+"evt-1662-koxinga-chasse-les-neerlandais": {
+"d": 13.2,
+"h": "41f3feb6ff",
+"r": 0.82,
+"s": [
+[
+0.0,
+"Koxinga chasse les Néerlandais."
+],
+[
+2.0,
+"En 1662, Zheng Chenggong, Koxinga, fidèle aux Ming, expulse les Néerlandais du fort Zeelandia, bâti en 1624, et fait de Taïwan une base pour lutter contre les Qing."
+]
+]
+},
+"evt-1664-prise-de-nouvelle-amsterdam-par-les-anglais": {
+"d": 10.96,
+"h": "1dd6b6b5c9",
+"r": 0.81,
+"s": [
+[
+0.0,
+"Prise de Nouvelle-Amsterdam par les Anglais."
+],
+[
+2.34,
+"Le 27 août 1664, quatre frégates anglaises exigent la reddition de la ville."
+],
+[
+6.99,
+"Elle est renommée New York et replacée sous droit anglais en juin 1665."
+]
+]
+},
+"evt-1665-bataille-de-mbwila": {
+"d": 6.64,
+"h": "60edb357e1",
+"r": 0.84,
+"s": [
+[
+0.0,
+"En 1665. Bataille de Mbwila."
+],
+[
+2.85,
+"Les Portugais tuent le roi António premier : le Kongo sombre dans les guerres civiles."
+]
+]
+},
+"evt-1666-les-alaouites-au-maroc": {
+"d": 8.8,
+"h": "2835f8046f",
+"r": 0.86,
+"s": [
+[
+0.0,
+"En 1666. Les Alaouites au Maroc. Moulay Rachid prend Fès. Son frère Moulay Ismaïl, 1672 à 1727, bâtit Meknès."
+]
+]
+},
+"evt-1667-le-suriname-neerlandais": {
+"d": 10.08,
+"h": "5237ee7f74",
+"n": [
+"New"
+],
+"r": 0.85,
+"s": [
+[
+0.0,
+"Le Suriname néerlandais."
+],
+[
+1.58,
+"Le traité de Breda, signé le 31 juillet 1667, applique l'uti possidetis : les Pays-Bas conservent le Suriname, tandis que l'Angleterre garde New Netherland."
+]
+]
+},
+"evt-1668-mission-de-san-vitores-a-guam": {
+"d": 10.8,
+"h": "6267f05db5",
+"r": 0.84,
+"s": [
+[
+0.0,
+"Mission de San Vitores à Guam."
+],
+[
+2.56,
+"Le 15 juin 1668, Diego Luis de San Vitores arrive à Guam et y fonde la première mission permanente, début de la colonisation espagnole des Mariannes."
+]
+]
+},
+"evt-1670-charte-de-la-compagnie-de-la-baie-d-hudson": {
+"d": 9.68,
+"h": "a6911ff3c1",
+"n": [
+"Hudson"
+],
+"r": 0.86,
+"s": [
+[
+0.0,
+"Charte de la Compagnie de la baie d'Hudson."
+],
+[
+1.76,
+"La charte, datée du 2 mai 1670, accorde à la compagnie le commerce exclusif de la région, qui prend ensuite le nom de Terre de Rupert."
 ]
 ]
 },
@@ -4296,6 +6584,59 @@
 ]
 ]
 },
+"evt-1673-guerre-des-marabouts": {
+"d": 10.08,
+"h": "459550158e",
+"r": 0.87,
+"s": [
+[
+0.0,
+"Guerre des marabouts."
+],
+[
+1.48,
+"Nasir al-Din mène en 1673 un mouvement dans la vallée du Sénégal dont la nature, religieuse, antitraite, politique, est débattue."
+]
+]
+},
+"evt-1675-guerre-du-roi-philip": {
+"d": 15.52,
+"h": "97ec9bd811",
+"r": 0.86,
+"s": [
+[
+0.0,
+"Guerre du roi Philip."
+],
+[
+1.5,
+"Du 20 juin 1675 au 12 avril 1678, traité de Casco Bay, une coalition de nations autochtones de Nouvelle-Angleterre affronte les colons, sous la direction de Metacom, roi Philip."
+],
+[
+12.78,
+"Metacom est tué le 12 août 1676."
+]
+]
+},
+"evt-1680-colonia-del-sacramento": {
+"d": 14.32,
+"h": "b3f95936cc",
+"r": 0.73,
+"s": [
+[
+0.0,
+"Colonia del Sacramento."
+],
+[
+2.0,
+"Manuel Lobo occupe l'île San Gabriel le 20 janvier 1680 et fonde la colonie entre le 20 et le 28 janvier 1680."
+],
+[
+8.65,
+"Les Espagnols la prennent le 7 août 1680. Elle change plusieurs fois de mains jusqu'en 1777."
+]
+]
+},
 "evt-1680-revolte-des-pueblos": {
 "d": 18.72,
 "h": "9ede9e5b30",
@@ -4312,6 +6653,17 @@
 [
 14.88,
 "Diego de Vargas reprend Santa Fe en septembre 1692."
+]
+]
+},
+"evt-1682-la-salle-baptise-la-louisiane": {
+"d": 5.68,
+"h": "a304b28a8c",
+"r": 0.86,
+"s": [
+[
+0.0,
+"La Salle baptise la Louisiane. Le 9 avril 1682, Cavelier de La Salle baptise la Louisiane."
 ]
 ]
 },
@@ -4335,6 +6687,123 @@
 [
 15.56,
 "Les effectifs et les pertes sont donnés en fourchettes variables selon les sources."
+]
+]
+},
+"evt-1683-taiwan-integree-a-l-empire-qing": {
+"d": 6.64,
+"h": "25e1fee32d",
+"r": 0.78,
+"s": [
+[
+0.0,
+"Taïwan intégrée à l'empire Qing. En 1683, les Qing mettent fin au régime de la famille Zheng à Taïwan."
+]
+]
+},
+"evt-1684-changamire-dombo": {
+"d": 10.4,
+"h": "e1f08cddd2",
+"r": 0.86,
+"s": [
+[
+0.0,
+"Changamire Dombo."
+],
+[
+1.34,
+"Changamire Dombo premier, vers 1684 à 1695, fonde l'empire rozvi et chasse les Portugais du plateau dans les années 1690."
+]
+]
+},
+"evt-1685-promulgation-du-code-noir": {
+"d": 10.88,
+"h": "c3cab478d9",
+"r": 0.91,
+"s": [
+[
+0.0,
+"Promulgation du Code noir."
+],
+[
+1.56,
+"En mars 1685, Louis quatorze promulgue le Code noir, qui s'applique aux îles d'Amérique française, dont la Martinique, la Guadeloupe et Saint-Domingue."
+]
+]
+},
+"evt-1685-revocation-de-l-edit-de-nantes": {
+"d": 10.72,
+"h": "8c729ac248",
+"r": 0.85,
+"s": [
+[
+0.0,
+"En 1685. Révocation de l'édit de Nantes. L'édit de Fontainebleau interdit le protestantisme en France."
+],
+[
+6.51,
+"Une partie des huguenots émigre vers les Provinces-Unies, l'Angleterre, la Prusse et la Suisse."
+]
+]
+},
+"evt-1688-guerre-de-la-ligue-d-augsbourg": {
+"d": 27.2,
+"h": "c7b5d8efe7",
+"r": 0.85,
+"s": [
+[
+0.0,
+"Guerre de la Ligue d'Augsbourg."
+],
+[
+1.6,
+"De 1688 à 1697, Louis quatorze affronte la ligue d'Augsbourg, union défensive de l'empereur, de princes allemands, de l'Espagne et de la Suède, à laquelle se joignent les Provinces-Unies et l'Angleterre de Guillaume trois d'Orange."
+],
+[
+14.03,
+"Les troupes françaises ravagent le Palatinat de 1688 à 1689, en incendiant Heidelberg et en rasant Mannheim."
+],
+[
+21.1,
+"Le traité de Ryswick, 1697, laisse à la France l'Alsace, dont Strasbourg."
+]
+]
+},
+"evt-1688-revolution-glorieuse": {
+"d": 23.2,
+"h": "7deed033ca",
+"r": 0.67,
+"s": [
+[
+0.0,
+"Révolution glorieuse. Guillaume d'Orange débarque en Angleterre le 5 novembre 1688."
+],
+[
+5.28,
+"Jacques deux quitte le pays en décembre 1688."
+],
+[
+8.67,
+"Le 6 février 1689, le Parlement déclare qu'il a abdiqué par son départ."
+],
+[
+13.31,
+"La couronne est offerte à Guillaume et Marie deux le 13 février 1689, et le Bill of Rights, adopté en décembre 1689, établit une monarchie constitutionnelle."
+]
+]
+},
+"evt-1689-traite-de-nertchinsk": {
+"d": 7.68,
+"h": "2948e91211",
+"r": 0.82,
+"s": [
+[
+0.0,
+"En 1689. Traité de Nertchinsk."
+],
+[
+3.13,
+"Premier traité entre la Chine et une puissance européenne : la Russie renonce au bassin de l'Amour."
 ]
 ]
 },
@@ -4411,6 +6880,97 @@
 ]
 ]
 },
+"evt-1697-chute-de-nojpeten": {
+"d": 14.64,
+"h": "9e6fb3bf89",
+"r": 0.78,
+"s": [
+[
+0.0,
+"Chute de Nojpetén."
+],
+[
+1.58,
+"En mars 1697, assaut lancé le 10, Martín de Ursúa prend la capitale des Itzás, sur une île du lac Petén Itzá."
+],
+[
+9.29,
+"C'est l'un des derniers royaumes mayas à tomber aux mains des conquérants."
+],
+[
+12.24,
+"Nojpetén devient la ville actuelle de Flores."
+]
+]
+},
+"evt-1697-traite-de-ryswick": {
+"d": 8.64,
+"h": "d86ce94dde",
+"r": 0.83,
+"s": [
+[
+0.0,
+"Traité de Ryswick."
+],
+[
+1.42,
+"Signé le 20 septembre 1697 avec l'Espagne, le traité reconnaît le contrôle français sur la partie occidentale de Saint-Domingue."
+]
+]
+},
+"evt-1698-les-omanais-prennent-fort-jesus": {
+"d": 7.92,
+"h": "e3e36e6ed0",
+"r": 0.77,
+"s": [
+[
+0.0,
+"En 1698. Les Omanais prennent Fort Jésus."
+],
+[
+3.55,
+"Après un siège de près de trois ans, Oman remplace le Portugal sur la côte swahilie."
+]
+]
+},
+"evt-1699-fort-maurepas-debut-de-la-louisiane-francaise": {
+"d": 13.12,
+"h": "6702025485",
+"r": 0.82,
+"s": [
+[
+0.0,
+"Fort Maurepas, début de la Louisiane française."
+],
+[
+2.58,
+"En 1699, Iberville fonde Fort Maurepas, à l'actuelle Ocean Springs, Mississippi, sur la baie de Biloxi : il sert de point de départ à la colonisation française de la Louisiane."
+]
+]
+},
+"evt-1699-traite-de-karlowitz": {
+"d": 17.52,
+"h": "dd54dc0d76",
+"r": 0.83,
+"s": [
+[
+0.0,
+"Traité de Karlowitz."
+],
+[
+1.44,
+"Signé le 26 janvier 1699 à Karlowitz, le traité met fin à la Grande Guerre turque, 1683 à 1699."
+],
+[
+9.49,
+"Les Ottomans cèdent à l'Autriche la plus grande partie de la Hongrie ottomane et perdent une part importante de leur territoire européen."
+],
+[
+15.34,
+"La Pologne-Lituanie récupère la Podolie."
+]
+]
+},
 "evt-1701-grande-paix-de-montreal": {
 "d": 14.88,
 "h": "2dc77a2226",
@@ -4430,6 +6990,33 @@
 ]
 ]
 },
+"evt-1701-guerre-de-succession-d-espagne": {
+"d": 34.0,
+"h": "abf077da2d",
+"r": 0.79,
+"s": [
+[
+0.0,
+"Guerre de Succession d'Espagne."
+],
+[
+1.78,
+"La guerre de Succession d'Espagne, 1701 à 1714, oppose la France et l'Espagne de Philippe cinq, petit-fils de Louis quatorze, à une coalition de puissances européennes dont l'Autriche et l'Angleterre."
+],
+[
+12.43,
+"La paix d'Utrecht, 1713, reconnaît Philippe cinq comme roi d'Espagne et de ses possessions américaines."
+],
+[
+18.41,
+"La Grande-Bretagne obtient Gibraltar et Minorque, la Savoie la Sicile."
+],
+[
+22.35,
+"Le traité de Rastatt, mars 1714, complété par celui de Baden, septembre 1714, conclut la paix entre la France et l'Autriche, qui reçoit Milan, Naples, la Sardaigne et les Pays-Bas espagnols."
+]
+]
+},
 "evt-1701-naissance-de-l-empire-ashanti": {
 "d": 8.16,
 "h": "582373a832",
@@ -4442,6 +7029,198 @@
 [
 3.49,
 "Osei Tutu bat le Denkyira à Feyiase : l'Asante devient la puissance dominante de la Côte de l'Or."
+]
+]
+},
+"evt-1703-fondation-de-saint-petersbourg": {
+"d": 9.68,
+"h": "e58e32c1e5",
+"r": 0.77,
+"s": [
+[
+0.0,
+"En 1703. Fondation de Saint-Pétersbourg."
+],
+[
+2.77,
+"Pierre le Grand fonde Saint-Pétersbourg sur la Neva, conquise sur la Suède."
+],
+[
+6.65,
+"La ville devient la capitale de la Russie en 1712."
+]
+]
+},
+"evt-1703-fondation-de-saint-petersbourg-asie": {
+"d": 10.88,
+"h": "db70d11fdd",
+"r": 0.84,
+"s": [
+[
+0.0,
+"Saint-Pétersbourg."
+],
+[
+1.4,
+"Pierre le Grand fonde Saint-Pétersbourg sur la Baltique le 16 mai 1703, calendrier julien, capitale dès 1712."
+],
+[
+8.08,
+"L'Empire russe est proclamé en 1721."
+]
+]
+},
+"evt-1704-kimpa-vita-et-le-mouvement-antonien": {
+"d": 14.64,
+"h": "052fd7e639",
+"r": 0.87,
+"s": [
+[
+0.0,
+"Kimpa Vita et le mouvement antonien."
+],
+[
+2.34,
+"À partir de 1704, Kimpa Vita, Dona Beatriz, prêche la réunification du royaume du Kongo, et ses partisans réoccupent la capitale São Salvador."
+],
+[
+11.24,
+"Elle est brûlée le 2 juillet 1706 sur ordre du roi Pierre quatre."
+]
+]
+},
+"evt-1707-mort-d-aurangzeb": {
+"d": 7.04,
+"h": "4c0fc9ed48",
+"r": 0.86,
+"s": [
+[
+0.0,
+"En 1707. Mort d'Aurangzeb."
+],
+[
+2.71,
+"L'Empire moghol, à son extension maximale, entre dans une longue crise de succession."
+]
+]
+},
+"evt-1709-bataille-de-poltava": {
+"d": 9.28,
+"h": "223a2527c6",
+"r": 0.84,
+"s": [
+[
+0.0,
+"En 1709. Bataille de Poltava. L'armée russe de Pierre le Grand bat celle de Charles douze de Suède."
+],
+[
+5.95,
+"Cette victoire fait perdre à la Suède son rang de grande puissance militaire."
+]
+]
+},
+"evt-1712-royaume-bambara-de-segou": {
+"d": 6.08,
+"h": "b85f5e4f50",
+"r": 0.8,
+"s": [
+[
+0.0,
+"Royaume bambara de Ségou. Vers 1712, Biton Coulibaly consolide un État bambara centralisé autour de Ségou."
+]
+]
+},
+"evt-1713-traite-d-utrecht-la-france-cede-l-acadie": {
+"d": 11.28,
+"h": "b2be6a8d3e",
+"r": 0.88,
+"s": [
+[
+0.0,
+"Traité d'Utrecht : la France cède l'Acadie."
+],
+[
+3.33,
+"Le traité est signé le 11 avril 1713 entre la France et la Grande-Bretagne."
+],
+[
+8.03,
+"La France y cède la Nouvelle-Écosse et ses prétentions à Terre-Neuve."
+]
+]
+},
+"evt-1713-traites-d-utrecht": {
+"d": 18.72,
+"h": "25d136c80f",
+"r": 0.84,
+"s": [
+[
+0.0,
+"En 1713. Traités d'Utrecht."
+],
+[
+2.96,
+"Ils mettent fin à la guerre de Succession d'Espagne : Philippe cinq garde l'Espagne et ses possessions américaines en renonçant au trône de France."
+],
+[
+8.89,
+"La Grande-Bretagne obtient Gibraltar et Minorque, la Savoie la Sicile."
+],
+[
+12.79,
+"Les Pays-Bas espagnols, Milan, Naples et la Sardaigne passent à l'Autriche, Rastatt, 1714."
+]
+]
+},
+"evt-1715-guerre-des-yamasees": {
+"d": 17.2,
+"h": "79933cfc07",
+"r": 0.84,
+"s": [
+[
+0.0,
+"Guerre des Yamasees."
+],
+[
+1.6,
+"La guerre éclate à Pocotaligo le 15 avril 1715, Vendredi saint, et dure jusqu'en 1716 à 1718 selon les sources : environ 90 traiteurs et familles sont tués au début, et de nombreux Yamasees fuient vers la Floride."
+],
+[
+14.8,
+"Elle bouleverse les rapports de force dans la région."
+]
+]
+},
+"evt-1718-fondation-de-la-nouvelle-orleans": {
+"d": 4.96,
+"h": "be406e5a65",
+"r": 0.79,
+"s": [
+[
+0.0,
+"Fondation de La Nouvelle-Orléans. La Nouvelle-Orléans est fondée en 1718 sur le Mississippi."
+]
+]
+},
+"evt-1720-le-tibet-sous-protectorat-qing": {
+"d": 15.68,
+"h": "5844610fd4",
+"n": [
+"Qing"
+],
+"r": 0.77,
+"s": [
+[
+0.0,
+"Le Tibet sous protectorat Qing."
+],
+[
+2.16,
+"En 1720, une armée qing et tibétaine chasse du Tibet les Dzoungars, qui l'avaient envahi en 1717."
+],
+[
+7.75,
+"Les Qing y exercent ensuite un protectorat, terme débattu, avec deux résidents impériaux, amban, à Lhassa dès 1727 à 1728."
 ]
 ]
 },
@@ -4476,6 +7255,226 @@
 ]
 ]
 },
+"evt-1721-hans-egede-au-groenland": {
+"d": 17.84,
+"h": "200a1aa32b",
+"r": 0.78,
+"s": [
+[
+0.0,
+"Hans Egede au Groenland."
+],
+[
+1.96,
+"Le missionnaire Hans Egede quitte Bergen le 2 mai 1721 et fonde la colonie de l'Espoir sur l'île de Kangeq le 3 juillet."
+],
+[
+9.03,
+"Une expédition royale déplace la colonie en 1728 sur la terre ferme, à Godt-Haab, future Nuuk."
+],
+[
+14.76,
+"Cette date marque le début de la colonisation danoise du Groenland."
+]
+]
+},
+"evt-1721-revolte-des-comuneros-du-paraguay": {
+"d": 25.6,
+"h": "e2dce1c3f5",
+"r": 0.72,
+"s": [
+[
+0.0,
+"Révolte des comuneros du Paraguay."
+],
+[
+2.2,
+"Le juge José de Antequera prend la tête du gouvernement d'Asunción en août 1721, il se proclame gouverneur en 1722 selon certains récits."
+],
+[
+10.77,
+"La révolte, 1721 à 1725, puis 1730 à 1735, vise surtout les jésuites."
+],
+[
+17.05,
+"Antequera est condamné à Lima : sur l'ordre du vice-roi, des soldats tirent sur lui le 5 juillet 1731 alors qu'il va à l'échafaud, puis son corps est décapité."
+]
+]
+},
+"evt-1721-traite-de-nystad": {
+"d": 17.84,
+"h": "baf1f1f059",
+"r": 0.86,
+"s": [
+[
+0.0,
+"Traité de Nystad."
+],
+[
+1.44,
+"Signé le 30 août 1721, 10 septembre dans le calendrier grégorien, le traité de Nystad met fin à la Grande Guerre du Nord entre la Russie de Pierre premier et la Suède."
+],
+[
+10.49,
+"La Suède cède à la Russie l'Estonie, la Livonie, l'Ingrie et une grande partie de la Carélie, dont Riga, Narva et Vyborg."
+]
+]
+},
+"evt-1722-les-tuscaroras-rejoignent-la-confederation": {
+"d": 12.0,
+"h": "efdbdc41b6",
+"r": 0.79,
+"s": [
+[
+0.0,
+"Les Tuscaroras rejoignent la Confédération."
+],
+[
+2.26,
+"Après la guerre de 1711 à 1713 contre la Caroline du Nord, les Tuscaroras sont admis vers 1720 à 1722 dans la Confédération haudenosaunee comme sixième nation."
+]
+]
+},
+"evt-1722-roggeveen-a-rapa-nui": {
+"d": 14.72,
+"h": "196ce0eaf7",
+"r": 0.79,
+"s": [
+[
+0.0,
+"Roggeveen à Rapa Nui. Le 5 avril 1722, dimanche de Pâques, Jacob Roggeveen aperçoit Rapa Nui."
+],
+[
+6.51,
+"Le 10 avril, 134 hommes débarquent et tirent sur les insulaires, 10 à 12 morts selon son journal."
+],
+[
+12.12,
+"Il estime la population à plusieurs milliers d'habitants."
+]
+]
+},
+"evt-1725-jihad-du-fouta-djalon": {
+"d": 7.76,
+"h": "33d2db85fb",
+"r": 0.79,
+"s": [
+[
+0.0,
+"Jihad du Fouta-Djalon."
+],
+[
+1.95,
+"Vers 1725 à 1727, un jihad de lettrés peuls conduit à la formation d'un État musulman à dominante peule."
+]
+]
+},
+"evt-1726-fondation-de-montevideo": {
+"d": 13.12,
+"h": "b029bc8d3e",
+"r": 0.76,
+"s": [
+[
+0.0,
+"Fondation de Montevideo."
+],
+[
+1.96,
+"Bruno Mauricio de Zabala fonde Montevideo après avoir chassé le fort portugais de 1723 à 1724."
+],
+[
+8.05,
+"Aucun acte officiel n'existe. Le journal de Zabala donne le 24 décembre 1726."
+]
+]
+},
+"evt-1727-le-dahomey-prend-ouidah": {
+"d": 7.28,
+"h": "4eebe48c8e",
+"r": 0.82,
+"s": [
+[
+0.0,
+"En 1727. Le Dahomey prend Ouidah. Après Allada, 1724, Agaja s'empare du grand port négrier de Ouidah."
+]
+]
+},
+"evt-1729-revolte-des-natchez": {
+"d": 23.04,
+"h": "2902a1316f",
+"r": 0.8,
+"s": [
+[
+0.0,
+"Révolte des Natchez. Le 28 novembre 1729, les Natchez attaquent le fort Rosalie."
+],
+[
+5.71,
+"Les expéditions françaises de 1730 et de janvier 1731 les dispersent."
+],
+[
+10.39,
+"De 1739 à 1740, la nation, réduite à des réfugiés dispersés, cesse d'exister comme entité politique distincte."
+],
+[
+18.18,
+"Les Natchez se réinstallent chez les Creeks dès 1741 et subsistent au sein de la nation muscogee."
+]
+]
+},
+"evt-1733-fondation-de-savannah": {
+"d": 10.56,
+"h": "b24dff811c",
+"r": 0.76,
+"s": [
+[
+0.0,
+"Fondation de Savannah."
+],
+[
+1.44,
+"Au début de février 1733, entre le premier et le 12 février, James Oglethorpe et les premiers colons s'installent à Yamacraw Bluff, où ils rencontrent le chef Tomochichi."
+]
+]
+},
+"evt-1739-nader-shah-pille-delhi": {
+"d": 6.8,
+"h": "222f2ea358",
+"r": 0.89,
+"s": [
+[
+0.0,
+"En 1739. Nader Shah pille Delhi. Le conquérant iranien emporte le trône du Paon et le diamant Koh-i-Noor."
+]
+]
+},
+"evt-1739-revolte-de-stono": {
+"d": 21.36,
+"h": "e7ab61f9a5",
+"r": 0.79,
+"s": [
+[
+0.0,
+"Révolte de Stono."
+],
+[
+1.58,
+"Le 9 septembre 1739, des esclaves se soulèvent près de la rivière Stono, Caroline du Sud, à une trentaine de km au sud-ouest de Charleston."
+],
+[
+10.19,
+"Leur groupe atteint une soixantaine de personnes."
+],
+[
+12.65,
+"À la tombée de la nuit, la moitié des insurgés ont été tués, la plupart des autres sont repris et exécutés."
+],
+[
+17.8,
+"Le Negro Act de 1740 durcit le contrôle des esclaves."
+]
+]
+},
 "evt-1739-traites-avec-les-marrons-de-jamaique": {
 "d": 27.76,
 "h": "4bc4de1a74",
@@ -4496,6 +7495,67 @@
 [
 23.98,
 "Quatre villes marronnes, dont Accompong, conservent les terres attribuées par ces traités."
+]
+]
+},
+"evt-1739-vice-royaute-de-nouvelle-grenade": {
+"d": 13.68,
+"h": "f7410db60c",
+"r": 0.81,
+"s": [
+[
+0.0,
+"Vice-royauté de Nouvelle-Grenade."
+],
+[
+1.88,
+"Créée le 7 mai 1717, supprimée en 1723, elle est rétablie le 20 août 1739 avec Bogotá pour capitale."
+],
+[
+9.93,
+"Elle englobe alors la Colombie, l'Équateur, le Panama et le Venezuela actuels."
+]
+]
+},
+"evt-1740-guerre-de-succession-d-autriche": {
+"d": 27.84,
+"h": "4cff7fe861",
+"r": 0.7,
+"s": [
+[
+0.0,
+"En 1740. Guerre de Succession d'Autriche."
+],
+[
+3.36,
+"Après la mort de Charles six, sa fille Marie-Thérèse hérite des États des Habsbourg, mais plusieurs princes contestent cette succession."
+],
+[
+9.19,
+"La Prusse de Frédéric deux s'empare de la Silésie, qui lui est cédée par le traité de Breslau, 1742, confirmé en 1745 puis en 1748, tandis que la France, la Bavière et l'Espagne soutiennent l'électeur de Bavière contre Marie-Thérèse."
+],
+[
+22.32,
+"Le traité d'Aix-la-Chapelle, 1748, met fin au conflit, et la Silésie reste prussienne."
+]
+]
+},
+"evt-1741-bering-apercoit-l-alaska": {
+"d": 13.2,
+"h": "960bac53a3",
+"r": 0.86,
+"s": [
+[
+0.0,
+"Bering aperçoit l'Alaska."
+],
+[
+1.96,
+"Le 16 juillet 1741, l'expédition de Vitus Bering aperçoit la côte américaine, mont Saint Elias."
+],
+[
+8.63,
+"Bering meurt entre le 8 et le 19 décembre 1741 selon le calendrier."
 ]
 ]
 },
@@ -4526,6 +7586,44 @@
 ]
 ]
 },
+"evt-1750-traite-de-madrid": {
+"d": 21.28,
+"h": "6514eac5ce",
+"r": 0.7,
+"s": [
+[
+0.0,
+"Traité de Madrid. Ferdinand six et Jean cinq signent le 13 janvier 1750 un partage fondé sur l'uti possidetis."
+],
+[
+6.75,
+"Le Portugal cède Colonia del Sacramento et doit recevoir les Missions orientales, ce qui provoque la guerre guaranitique, 1752 à 1756."
+],
+[
+15.15,
+"Les sept missions ne passent finalement pas au Portugal et le traité d'El Pardo annule le traité en 1761."
+]
+]
+},
+"evt-1751-premier-volume-de-l-encyclopedie": {
+"d": 13.52,
+"h": "adba1e0791",
+"r": 0.7,
+"s": [
+[
+0.0,
+"Premier volume de l'Encyclopédie."
+],
+[
+2.24,
+"L'Encyclopédie, dirigée par Denis Diderot, avec Jean Le Rond d'Alembert jusqu'en 1758, commence à paraître en 1751 avec son premier volume."
+],
+[
+10.5,
+"La publication se poursuit jusqu'en 1772."
+]
+]
+},
 "evt-1752-les-qing-aneantissent-les-dzoungars": {
 "d": 14.88,
 "h": "c7da3951aa",
@@ -4538,6 +7636,25 @@
 [
 1.94,
 "Conquête qing du khanat dzoungar dans les années 1750, campagne finale de 1752 à 1758: la Dzoungarie, dépeuplée par les massacres, la variole et les fuites, est incorporée avec le bassin du Tarim dans le Xinjiang."
+]
+]
+},
+"evt-1754-escarmouche-de-jumonville-glen": {
+"d": 12.56,
+"h": "a50ed1f6b1",
+"r": 0.75,
+"s": [
+[
+0.0,
+"Escarmouche de Jumonville Glen."
+],
+[
+1.7,
+"Le 28 mai 1754, Washington affronte une troupe française conduite par Joseph Coulon de Villiers de Jumonville, qui est tué."
+],
+[
+8.89,
+"Une douzaine de guerriers mingos, dirigés par Tanacharison, combattent à ses côtés."
 ]
 ]
 },
@@ -4557,6 +7674,29 @@
 [
 12.35,
 "La guerre est datée de 1754 à 1756, ou dès 1752 selon d'autres datations."
+]
+]
+},
+"evt-1755-bataille-de-la-monongahela": {
+"d": 16.0,
+"h": "c65d985d94",
+"r": 0.8,
+"s": [
+[
+0.0,
+"Bataille de la Monongahela."
+],
+[
+1.94,
+"Le 9 juillet 1755, une attaque des forces françaises et de leurs alliés autochtones défait l'armée britannique de Braddock."
+],
+[
+8.59,
+"Braddock meurt le 13 juillet."
+],
+[
+10.45,
+"Des miliciens canadiens et des guerriers ottawas, ojibwés et potawatomis combattent aux côtés des troupes françaises."
 ]
 ]
 },
@@ -4587,6 +7727,21 @@
 ]
 ]
 },
+"evt-1756-guerre-de-sept-ans": {
+"d": 11.36,
+"h": "af9f5d8f99",
+"r": 0.84,
+"s": [
+[
+0.0,
+"En 1756. Guerre de Sept Ans. La Prusse et la Grande-Bretagne affrontent l'Autriche, la France et la Russie."
+],
+[
+6.83,
+"La paix d'Hubertusbourg, 1763, confirme la Silésie à la Prusse."
+]
+]
+},
 "evt-1757-bataille-de-plassey": {
 "d": 9.6,
 "h": "e971c2cff2",
@@ -4599,6 +7754,67 @@
 [
 5.93,
 "En 1765 elle obtient la perception des impôts, diwani."
+]
+]
+},
+"evt-1759-bataille-des-plaines-d-abraham": {
+"d": 12.72,
+"h": "d9b0f957b6",
+"r": 0.8,
+"s": [
+[
+0.0,
+"Bataille des plaines d'Abraham. Le 13 septembre 1759, James Wolfe bat Montcalm devant Québec."
+],
+[
+6.13,
+"Wolfe meurt, Montcalm le lendemain. Québec capitule le 18 septembre."
+],
+[
+9.86,
+"Montréal se rend le 8 septembre 1760."
+]
+]
+},
+"evt-1760-revolution-industrielle-britannique": {
+"d": 31.12,
+"h": "b9c43e9581",
+"r": 0.81,
+"s": [
+[
+0.0,
+"Révolution industrielle britannique."
+],
+[
+2.12,
+"La révolution industrielle commence en Grande-Bretagne vers 1760 et se prolonge jusque vers 1840."
+],
+[
+7.62,
+"La date est débattue, et certains historiens soulignent le caractère graduel des transformations."
+],
+[
+12.51,
+"La filature mécanisée se développe avec la spinning jenny, 1764, le waterframe, 1769, et la mule, 1779, la machine à vapeur gagne en efficacité et entre dans le textile à partir des années 1790, et la fonte au coke, produite à Coalbrookdale dès 1709, se diffuse peu à peu."
+]
+]
+},
+"evt-1762-cession-de-la-louisiane-a-l-espagne": {
+"d": 16.64,
+"h": "29bd661377",
+"r": 0.81,
+"s": [
+[
+0.0,
+"Cession de la Louisiane à l'Espagne."
+],
+[
+1.98,
+"Le traité secret de Fontainebleau, signé le 3 novembre 1762, cède à l'Espagne la Louisiane, avec La Nouvelle-Orléans et son île."
+],
+[
+9.93,
+"Le traité de Paris de 1763 partage ensuite la Louisiane au Mississippi, la partie orientale passant à la Grande-Bretagne."
 ]
 ]
 },
@@ -4667,6 +7883,199 @@
 ]
 ]
 },
+"evt-1763-soulevement-des-esclaves-de-berbice": {
+"d": 22.96,
+"h": "79e4c5ede9",
+"r": 0.73,
+"s": [
+[
+0.0,
+"Soulèvement des esclaves de Berbice."
+],
+[
+2.22,
+"Le 23 février 1763, les esclaves de la colonie néerlandaise de Berbice se soulèvent."
+],
+[
+7.71,
+"Conduits par Cuffy, avec Accara pour chef militaire, environ 3000 insurgés tiennent le sud de la colonie pendant près d'un an."
+],
+[
+13.89,
+"Les forces néerlandaises reprennent la colonie en avril 1764."
+],
+[
+17.48,
+"Environ 1800 insurgés sont morts. Le 23 février est aujourd'hui la fête de la République du Guyana."
+]
+]
+},
+"evt-1763-traite-de-paris": {
+"d": 14.4,
+"h": "407607efec",
+"r": 0.88,
+"s": [
+[
+0.0,
+"Traité de Paris. Signé le 10 février 1763, le traité met fin à la guerre de Sept Ans."
+],
+[
+5.71,
+"La France cède à la Grande-Bretagne la Nouvelle-France, Canada et ses dépendances, dont le Cap-Breton, ainsi que la moitié orientale de la Louisiane, à l'est du Mississippi."
+]
+]
+},
+"evt-1764-port-louis-aux-malouines": {
+"d": 22.72,
+"h": "b3115fa44a",
+"r": 0.78,
+"s": [
+[
+0.0,
+"Port Louis aux Malouines. Bougainville fonde Port Louis en 1764."
+],
+[
+4.06,
+"Byron prend possession de Port Egmont pour les Britanniques en 1765 et MacBride s'y établit durablement en 1766."
+],
+[
+10.87,
+"La France cède sa prétention à l'Espagne en 1766. L'Espagne prend Port Egmont en 1770."
+],
+[
+17.26,
+"Les Britanniques se retirent en mai 1776, décision de 1774."
+]
+]
+},
+"evt-1767-chute-d-ayutthaya": {
+"d": 7.68,
+"h": "14e3556abb",
+"r": 0.69,
+"s": [
+[
+0.0,
+"En 1767. Chute d'Ayutthaya. L'armée birmane détruit la capitale du Siam."
+],
+[
+5.37,
+"Taksin reconstitue le royaume à Thonburi."
+]
+]
+},
+"evt-1767-expulsion-des-jesuites": {
+"d": 14.32,
+"h": "b27d544aaa",
+"r": 0.8,
+"s": [
+[
+0.0,
+"Expulsion des jésuites."
+],
+[
+1.96,
+"Charles trois ordonne l'expulsion des jésuites de l'Amérique espagnole en 1767, ordres ouverts en Espagne le 2 avril."
+],
+[
+8.53,
+"Les 78 jésuites des missions guaraní partent, laissant environ 89000 Guaraní dans 30 missions."
+]
+]
+},
+"evt-1767-wallis-a-tahiti": {
+"d": 12.32,
+"h": "08dd6aeb03",
+"r": 0.83,
+"s": [
+[
+0.0,
+"Wallis à Tahiti."
+],
+[
+1.56,
+"Le 19 juin 1767, le HMS Dolphin de Samuel Wallis aperçoit Tahiti, qu'il nomme île du roi George trois."
+],
+[
+8.25,
+"Le 26 juin, ses canons bombardent une foule tahitienne rassemblée sur une colline."
+]
+]
+},
+"evt-1768-bougainville-aux-nouvelles-hebrides": {
+"d": 16.48,
+"h": "74d71da10c",
+"r": 0.83,
+"s": [
+[
+0.0,
+"Bougainville aux Nouvelles-Hébrides."
+],
+[
+1.66,
+"Lors de son tour du monde, 1766 à 1769, qui passe par Tahiti, avril 1768, qu'il nomme Nouvelle-Cythère, Bougainville visite en 1768 l'archipel appelé plus tard Nouvelles-Hébrides, aujourd'hui Vanuatu, qu'il nomme les Grandes Cyclades."
+]
+]
+},
+"evt-1768-traite-de-fort-stanwix": {
+"d": 9.68,
+"h": "ff5b53b008",
+"r": 0.8,
+"s": [
+[
+0.0,
+"Traité de Fort Stanwix."
+],
+[
+1.46,
+"Signé le 5 novembre 1768, le traité fixe une ligne de propriété qui suit l'Ohio et redéfinit les terres cédées par les nations autochtones."
+]
+]
+},
+"evt-1769-cook-en-nouvelle-zelande": {
+"d": 12.24,
+"h": "96af5ea425",
+"r": 0.82,
+"s": [
+[
+0.0,
+"Cook en Nouvelle-Zélande. Cook arrive en 1769 en Aotearoa, Nouvelle-Zélande, dont il fera le tour et la carte."
+],
+[
+7.27,
+"Tupaia, navigateur de Raiātea, est à bord depuis juillet 1769."
+]
+]
+},
+"evt-1769-ere-des-princes-en-ethiopie": {
+"d": 7.92,
+"h": "27efef2d26",
+"r": 0.6,
+"s": [
+[
+0.0,
+"En 1769. Ère des princes en Éthiopie."
+],
+[
+3.35,
+"Début du Zemene Mesafint : l'empereur n'est plus qu'une figure, les seigneurs régionaux dominent."
+]
+]
+},
+"evt-1769-fondation-de-la-mission-de-san-diego": {
+"d": 12.16,
+"h": "bd8297e0db",
+"r": 0.74,
+"s": [
+[
+0.0,
+"Fondation de la mission de San Diego. Le 16 juillet 1769, la mission San Diego de Alcalá est fondée."
+],
+[
+7.09,
+"L'expédition de 1769 doit aussi établir des présidios à San Diego et à Monterey."
+]
+]
+},
 "evt-1769-tupaia-navigateur-de-ra-iatea": {
 "d": 23.44,
 "h": "f2f02f3488",
@@ -4709,6 +8118,105 @@
 ]
 ]
 },
+"evt-1772-premier-partage-de-la-pologne": {
+"d": 21.44,
+"h": "986f41b19f",
+"r": 0.83,
+"s": [
+[
+0.0,
+"En 1772. Premier partage de la Pologne."
+],
+[
+3.24,
+"Premier des trois partages de la Pologne-Lituanie, réalisé par la Russie, la Prusse et l'Autriche."
+],
+[
+8.35,
+"Ces puissances se partagent environ 30 pour cent du territoire et un tiers de la population, et le Sejm ratifie la cession en 1773."
+],
+[
+15.63,
+"Les partages de 1793 et de 1795 achèvent la disparition de l'État polono-lituanien."
+]
+]
+},
+"evt-1774-acte-de-quebec": {
+"d": 12.16,
+"h": "3f42a3b5d0",
+"r": 0.84,
+"s": [
+[
+0.0,
+"Acte de Québec."
+],
+[
+1.4,
+"Sanctionné le 22 juin 1774, l'Acte de Québec étend la province à des terres de l'Ohio, de l'Illinois et du sud de l'Ontario actuels, et prévoit des droits pour le catholicisme."
+]
+]
+},
+"evt-1774-cook-nomme-la-nouvelle-caledonie": {
+"d": 12.4,
+"h": "992646e62f",
+"r": 0.64,
+"s": [
+[
+0.0,
+"Cook nomme la Nouvelle-Calédonie. Le 4 septembre 1774, Cook aperçoit la Nouvelle-Calédonie et la nomme."
+],
+[
+6.81,
+"Il a visité les Nouvelles-Hébrides au cours du même voyage, 1772 à 1775."
+]
+]
+},
+"evt-1774-traite-de-kucuk-kaynarca": {
+"d": 35.6,
+"h": "325ad4df43",
+"r": 0.78,
+"s": [
+[
+0.0,
+"Traité de Küçük Kaynarca."
+],
+[
+1.84,
+"Signé le 21 juillet 1774, 10 juillet du calendrier julien, à l'issue de la guerre russo-turque de 1768 à 1774, le traité de Küçük Kaynarca constitue une défaite majeure de l'Empire ottoman."
+],
+[
+15.21,
+"La Russie obtient les forteresses de Kertch et d'Azov et repousse sa frontière jusqu'au Boug méridional, avec l'estuaire Dniepr-Boug et Kinburn."
+],
+[
+22.51,
+"Elle reçoit le droit de représenter les orthodoxes de Moldavie, de Valachie et des îles de l'Égée."
+],
+[
+27.84,
+"Le khanat de Crimée devient indépendant, soumis au sultan-calife pour le seul domaine religieux."
+],
+[
+33.18,
+"La Russie l'annexe en 1783."
+]
+]
+},
+"evt-1775-soulevement-autochtone-pres-de-la-mission-de-san-diego": {
+"d": 9.44,
+"h": "4622858bc0",
+"r": 0.81,
+"s": [
+[
+0.0,
+"Soulèvement autochtone près de la mission de San Diego."
+],
+[
+2.95,
+"En 1775, un soulèvement des peuples autochtones locaux éclate près de la mission de San Diego et incendie des bâtiments de la mission."
+]
+]
+},
 "evt-1776-declaration-d-independance-des-etats-unis": {
 "d": 16.56,
 "h": "0e9075dc29",
@@ -4725,6 +8233,145 @@
 [
 10.83,
 "Elle intervient dans la guerre d'indépendance américaine, commencée en avril 1775 à Lexington et Concord."
+]
+]
+},
+"evt-1776-presidio-de-san-francisco": {
+"d": 8.72,
+"h": "14eac0c323",
+"r": 0.84,
+"s": [
+[
+0.0,
+"Présidio de San Francisco."
+],
+[
+2.11,
+"Le présidio de San Francisco est établi en 1776 par la Nouvelle-Espagne, en lien avec la mission Dolores voisine."
+]
+]
+},
+"evt-1776-revolution-torodo": {
+"d": 9.84,
+"h": "ff649aa27c",
+"r": 0.88,
+"s": [
+[
+0.0,
+"Révolution torodo. Vers 1776, un soulèvement mené par Souleymane Baal renverse les Denianké au Fouta-Toro."
+],
+[
+7.03,
+"Les Torodbe instaurent l'almamyat, régime électif."
+]
+]
+},
+"evt-1776-vice-royaute-du-rio-de-la-plata": {
+"d": 23.6,
+"h": "2dcf3b26f4",
+"r": 0.79,
+"s": [
+[
+0.0,
+"Vice-royauté du Río de la Plata."
+],
+[
+2.06,
+"Créée le premier août 1776 par une real cédula de Charles trois, avec Buenos Aires pour capitale et Pedro de Cevallos pour premier vice-roi, elle regroupe l'Argentine, la Bolivie, le Paraguay et l'Uruguay actuels."
+],
+[
+14.57,
+"Le pouvoir vice-royal prend fin en 1810 avec la junte de Buenos Aires, révolution de Mai, 25 mai 1810."
+],
+[
+21.08,
+"Montevideo se rend en 1814."
+]
+]
+},
+"evt-1777-bataille-de-saratoga": {
+"d": 12.32,
+"h": "e6c3274941",
+"n": [
+"Bemis"
+],
+"r": 0.78,
+"s": [
+[
+0.0,
+"Bataille de Saratoga."
+],
+[
+1.58,
+"Les batailles de Freeman's Farm, 19 septembre, et de Bemis Heights, 7 octobre 1777, mènent à la capitulation de Burgoyne, le 17 octobre 1777."
+]
+]
+},
+"evt-1778-cook-a-hawai": {
+"d": 13.84,
+"h": "1aa5a9c05b",
+"r": 0.71,
+"s": [
+[
+0.0,
+"Cook à Hawaï. En janvier 1778, Cook est le premier Européen enregistré à atteindre Hawaï, Kauai."
+],
+[
+6.51,
+"La population autochtone est très débattue : environ 300000 selon l'estimation la plus citée, de 110000 à plus de 800000 selon les auteurs."
+]
+]
+},
+"evt-1778-cook-a-nootka-et-la-crise-de-1789": {
+"d": 20.24,
+"h": "31103da7a9",
+"r": 0.68,
+"s": [
+[
+0.0,
+"Cook à Nootka et la crise de 1789. James Cook visite Nootka Sound en 1778."
+],
+[
+6.09,
+"En 1789, l'Espagnol Martínez saisit des navires britanniques et fonde Fort San Miguel à Yuquot."
+],
+[
+12.27,
+"La convention de Nootka du 28 octobre 1790 ouvre la côte aux deux puissances."
+],
+[
+16.9,
+"Les Nuu-chah-nulth de Maquinna en sont les acteurs mais non signataires."
+]
+]
+},
+"evt-1779-expedition-sullivan": {
+"d": 21.04,
+"h": "acf80e8b1e",
+"r": 0.79,
+"s": [
+[
+0.0,
+"Expédition Sullivan."
+],
+[
+1.94,
+"La campagne américaine de 1779 détruit entre 40 et 60 villages haudenosaunee et pousse plus de 5000 personnes à fuir vers Fort Niagara, tenu par les Britanniques."
+],
+[
+11.39,
+"Le traité de Fort Stanwix, 1784, cède encore des terres, et celui de Canandaigua, 1794, confirme les limites des terres de la Confédération."
+]
+]
+},
+"evt-1779-mort-de-cook": {
+"d": 8.16,
+"h": "a770bc3509",
+"r": 0.81,
+"s": [
+[
+0.0,
+"Mort de Cook. Le 14 février 1779, à Kealakekua, Hawaï, un affrontement éclate et Cook est tué."
 ]
 ]
 },
@@ -4778,6 +8425,25 @@
 ]
 ]
 },
+"evt-1781-revolte-des-comuneros-de-nouvelle-grenade": {
+"d": 14.48,
+"h": "9cfd1a3e49",
+"r": 0.75,
+"s": [
+[
+0.0,
+"Révolte des comuneros de Nouvelle-Grenade."
+],
+[
+2.52,
+"Elle commence le 16 mars 1781 à Socorro, contre les hausses d'impôts."
+],
+[
+6.63,
+"Juan Francisco Berbeo mène plus de 20000 insurgés, dont environ la moitié d'autochtones, vers Bogotá, jusqu'à l'accord de Zipaquirá du 5 juin."
+]
+]
+},
 "evt-1781-tupac-katari-assiege-la-paz": {
 "d": 23.92,
 "h": "3f012ce2fe",
@@ -4802,6 +8468,17 @@
 [
 20.72,
 "Cette date est devenue la Journée internationale des femmes autochtones."
+]
+]
+},
+"evt-1782-bangkok-et-la-dynastie-chakri": {
+"d": 5.84,
+"h": "0c735594f7",
+"r": 0.75,
+"s": [
+[
+0.0,
+"En 1782. Bangkok et la dynastie Chakri. Rama premier fonde la nouvelle capitale du Siam."
 ]
 ]
 },
@@ -4832,6 +8509,67 @@
 ]
 ]
 },
+"evt-1783-traite-de-paris-etats-unis-grande-bretagne": {
+"d": 11.44,
+"h": "5694271cb8",
+"r": 0.79,
+"s": [
+[
+0.0,
+"Traité de Paris, États-Unis, Grande-Bretagne."
+],
+[
+2.08,
+"Signé le 3 septembre 1783 à Paris, le traité est destiné à donner aux États-Unis les terres à l'est du Mississippi."
+],
+[
+8.68,
+"L'article ne mentionne pas les nations autochtones dans ses clauses."
+]
+]
+},
+"evt-1784-les-russes-a-kodiak": {
+"d": 25.52,
+"h": "f0a571674e",
+"r": 0.81,
+"s": [
+[
+0.0,
+"Les Russes à Kodiak."
+],
+[
+1.62,
+"Grigori Chelikhov fonde en 1784 une implantation à Three Saints Bay, Kodiak, après Unalaska, 1774."
+],
+[
+8.91,
+"La même année, ses hommes attaquent les Alutiiq, Sugpiat, réfugiés sur le rocher d'Awa'uq, sur l'île de Sitkalidak : les estimations des morts vont de 500 à plus de 2000."
+],
+[
+17.35,
+"La Compagnie russe d'Amérique reçoit sa charte en 1799."
+],
+[
+21.0,
+"Les Tlingits détruisent Saint-Michel en 1802 et sont vaincus à Sitka en 1804."
+]
+]
+},
+"evt-1785-traite-de-hopewell-avec-les-cherokees": {
+"d": 13.04,
+"h": "8b1051ab79",
+"r": 0.78,
+"s": [
+[
+0.0,
+"Traité de Hopewell avec les Cherokees."
+],
+[
+1.72,
+"Signé le 28 novembre 1785, le traité fixe les limites des terres de chasse cherokees à l'intérieur des États-Unis et leur fait céder une bande de terre au sud de la rivière Cumberland, autour de Nashville."
+]
+]
+},
 "evt-1786-paix-entre-les-comanches-et-le-nouveau-mexique": {
 "d": 27.04,
 "h": "4557d57472",
@@ -4856,6 +8594,24 @@
 [
 21.36,
 "Selon certains historiens, le Nouveau-Mexique devient jusqu'en 1821 une sorte de protectorat comanche."
+]
+]
+},
+"evt-1787-constitution-des-etats-unis": {
+"d": 17.04,
+"h": "05ee1748cb",
+"n": [
+"New"
+],
+"r": 0.86,
+"s": [
+[
+0.0,
+"Constitution des États-Unis."
+],
+[
+1.96,
+"Signée le 17 septembre 1787 à Philadelphie par 39 des 55 délégués de la Convention, la Constitution entre en vigueur le 4 mars 1789, après sa ratification par neuf États, le New Hampshire est le neuvième, le 21 juin 1788."
 ]
 ]
 },
@@ -4897,6 +8653,43 @@
 ]
 ]
 },
+"evt-1789-conjuration-du-minas-gerais": {
+"d": 13.76,
+"h": "f8ebd08f7f",
+"r": 0.83,
+"s": [
+[
+0.0,
+"Conjuration du Minas Gerais."
+],
+[
+1.6,
+"Des notables de Vila Rica préparent un soulèvement contre la derrama, impôt de rattrapage sur l'or, mais le complot est dénoncé en 1789."
+],
+[
+9.29,
+"Tiradentes est pendu à Rio de Janeiro le 21 avril 1792."
+]
+]
+},
+"evt-1789-mutinerie-du-bounty": {
+"d": 14.64,
+"h": "ff2e6f0bf2",
+"n": [
+"Bounty"
+],
+"r": 0.75,
+"s": [
+[
+0.0,
+"Mutinerie du Bounty. Le 28 avril 1789, près des îles des Amis, Tonga, Fletcher Christian se mutine."
+],
+[
+7.69,
+"Bligh et 18 loyalistes dérivent dans une chaloupe, accostent à Tofua puis atteignent Kupang, à Timor, le 14 juin."
+]
+]
+},
 "evt-1789-prise-de-la-bastille": {
 "d": 22.56,
 "h": "7905450e9f",
@@ -4920,6 +8713,66 @@
 ]
 ]
 },
+"evt-1790-les-mutins-du-bounty-a-pitcairn": {
+"d": 14.64,
+"h": "4ba5a79963",
+"n": [
+"Bounty"
+],
+"r": 0.6,
+"s": [
+[
+0.0,
+"Les mutins du Bounty à Pitcairn. Le 15 janvier 1790, le groupe de Christian atteint Pitcairn et s'y installe."
+],
+[
+7.07,
+"Les mutins mettent le Bounty à feu."
+],
+[
+8.99,
+"En 1808, le capitaine américain Mayhew Folger y trouve John Adams, seul homme survivant du groupe d'origine."
+]
+]
+},
+"evt-1791-acte-constitutionnel": {
+"d": 11.36,
+"h": "8ec933a93a",
+"r": 0.89,
+"s": [
+[
+0.0,
+"Acte constitutionnel."
+],
+[
+1.24,
+"Sanctionné le 10 juin 1791, l'Acte constitutionnel divise l'ancienne province de Québec en Haut-Canada et Bas-Canada, chacun doté de sa propre législature."
+]
+]
+},
+"evt-1791-constitution-du-3-mai": {
+"d": 21.52,
+"h": "0a00983b65",
+"r": 0.81,
+"s": [
+[
+0.0,
+"Constitution du 3 mai."
+],
+[
+1.6,
+"Le 3 mai 1791, la Diète, Grand Sejm, de Pologne-Lituanie adopte une constitution qui instaure une monarchie constitutionnelle à couronne héréditaire et supprime le liberum veto."
+],
+[
+11.63,
+"La Russie, hostile à ce texte, soutient la confédération de Targowica et intervient en 1792."
+],
+[
+17.72,
+"La diète de Grodno annule la Constitution en 1793."
+]
+]
+},
 "evt-1791-insurrection-de-saint-domingue": {
 "d": 20.32,
 "h": "37377aad10",
@@ -4936,6 +8789,44 @@
 [
 15.05,
 "L'esclavage est aboli dans toutes les colonies françaises par la Convention le 4 février 1794."
+]
+]
+},
+"evt-1791-zone-de-residence-des-juifs": {
+"d": 20.56,
+"h": "ead8083bc3",
+"r": 0.8,
+"s": [
+[
+0.0,
+"Zone de résidence des juifs."
+],
+[
+1.54,
+"Par un oukase du 23 décembre 1791, Catherine deux fixe la zone de résidence, Pale of Settlement, dans laquelle les juifs de l'Empire russe doivent en principe résider, avec de nombreuses exceptions."
+],
+[
+12.35,
+"Elle couvre une partie de l'actuelle Biélorussie, de l'Ukraine, de la Lituanie et de la Moldavie."
+],
+[
+17.26,
+"Le gouvernement provisoire l'abolit formellement en 1917."
+]
+]
+},
+"evt-1792-fondation-de-freetown": {
+"d": 10.0,
+"h": "fbc2330c3c",
+"r": 0.83,
+"s": [
+[
+0.0,
+"En 1792. Fondation de Freetown."
+],
+[
+3.03,
+"Des Loyalistes noirs, anciens esclaves libérés venus de Nouvelle-Écosse, fondent Freetown sur des terres temné, sous patronage britannique."
 ]
 ]
 },
@@ -4961,6 +8852,142 @@
 ]
 ]
 },
+"evt-1792-victoire-de-valmy-et-proclamation-de-la-republique": {
+"d": 16.72,
+"h": "6e5dfff1c8",
+"r": 0.8,
+"s": [
+[
+0.0,
+"Victoire de Valmy et proclamation de la République."
+],
+[
+2.58,
+"Le 20 septembre 1792, à Valmy, l'armée française du général Kellermann arrête l'avance des Prussiens du duc de Brunswick, qui menaçaient Paris."
+],
+[
+10.53,
+"Le 21 septembre, la Convention abolit la royauté."
+],
+[
+13.52,
+"À partir du 22, les actes sont datés de l'an un de la République."
+]
+]
+},
+"evt-1793-ambassade-macartney": {
+"d": 6.64,
+"h": "b09bed74ae",
+"r": 0.85,
+"s": [
+[
+0.0,
+"En 1793. Ambassade Macartney. L'empereur Qianlong refuse d'ouvrir la Chine au commerce britannique."
+]
+]
+},
+"evt-1793-la-terreur": {
+"d": 21.76,
+"h": "0412a51541",
+"r": 0.78,
+"s": [
+[
+0.0,
+"La Terreur."
+],
+[
+0.88,
+"La Terreur, répression exercée par le Comité de salut public et le Tribunal révolutionnaire, est située en septembre 1793 par la loi des suspects, 17 septembre, date retenue par certains historiens."
+],
+[
+12.19,
+"D'autres la font débuter plus tôt."
+],
+[
+13.81,
+"Elle prend fin avec la chute de Robespierre, les 27 et 28 juillet 1794, et les bilans humains sont donnés en fourchettes variables selon les sources."
+]
+]
+},
+"evt-1793-loi-contre-l-esclavage-au-haut-canada": {
+"d": 22.96,
+"h": "24a707a997",
+"r": 0.85,
+"s": [
+[
+0.0,
+"Loi contre l'esclavage au Haut-Canada."
+],
+[
+2.26,
+"En 1793, le Haut-Canada adopte un acte contre l'esclavage : il interdit l'introduction de nouvelles personnes réduites en esclavage, mais n'en libère aucune immédiatement."
+],
+[
+11.61,
+"Les enfants nés d'une mère asservie doivent être libérés à 25 ans."
+],
+[
+15.11,
+"Le Slavery Abolition Act de 1833 entre en vigueur le premier août 1834 et met fin à l'esclavage en Amérique du Nord britannique."
+]
+]
+},
+"evt-1793-sonthonax-proclame-la-liberte-des-esclaves-du-nord": {
+"d": 11.28,
+"h": "0d02cc2ada",
+"r": 0.88,
+"s": [
+[
+0.0,
+"Sonthonax proclame la liberté des esclaves du Nord."
+],
+[
+3.15,
+"Le 29 août 1793, Sonthonax proclame la liberté des esclaves de la province du Nord de Saint-Domingue, avec des limites sévères."
+]
+]
+},
+"evt-1794-fallen-timbers": {
+"d": 15.76,
+"h": "77125d6883",
+"n": [
+"Blue"
+],
+"r": 0.86,
+"s": [
+[
+0.0,
+"Fallen Timbers."
+],
+[
+1.38,
+"Le 20 août 1794, Anthony Wayne bat la confédération du Nord-Ouest, Blue Jacket, Little Turtle…, près de Maumee."
+],
+[
+9.55,
+"Le traité de Greenville, signé le 3 août 1795, ouvre la majeure partie de l'Ohio actuel aux colons."
+]
+]
+},
+"evt-1794-traite-de-canandaigua": {
+"d": 14.32,
+"h": "e3261715e6",
+"r": 0.85,
+"s": [
+[
+0.0,
+"Traité de Canandaigua."
+],
+[
+1.64,
+"Signé le 11 novembre 1794 à Canandaigua, New York, le traité réaffirme les droits fonciers des Six Nations haudenosaunee et leurs limites de territoire."
+],
+[
+10.96,
+"Les États-Unis s'engagent à ne pas troubler les terres de la Confédération."
+]
+]
+},
 "evt-1795-kamehameha-unifie-le-royaume-d-hawai": {
 "d": 13.2,
 "h": "81cf5c1ee8",
@@ -4973,6 +9000,21 @@
 [
 8.17,
 "La suprématie que lui reconnaît le chef de Kauai en 1810 achève l'unification du royaume d'Hawaï."
+]
+]
+},
+"evt-1795-traite-de-greenville": {
+"d": 11.84,
+"h": "5fe7d04111",
+"r": 0.88,
+"s": [
+[
+0.0,
+"Traité de Greenville."
+],
+[
+1.48,
+"Signé le 3 août 1795 à Greenville, Ohio, entre la Confédération de l'Ouest et les États-Unis, les nations cèdent de vastes parties de l'Ohio actuel et n'en gardent qu'une petite portion au nord-ouest."
 ]
 ]
 },
@@ -4992,6 +9034,89 @@
 [
 11.47,
 "Le traité de partage, signé en 1797, met fin à l'État polono-lituanien indépendant, et le roi Stanislas Auguste est contraint d'abdiquer."
+]
+]
+},
+"evt-1797-deportation-des-garifunas": {
+"d": 25.68,
+"h": "d828d593b6",
+"r": 0.8,
+"s": [
+[
+0.0,
+"Déportation des Garifunas."
+],
+[
+1.56,
+"À l'issue des guerres des Caraïbes de Saint-Vincent, 1769 à 1773, 1795 à 1796, les Britanniques déportent en 1797 vers Roatán, au Honduras, environ 2250 à 2500 Caraïbes noirs, survivants de 4200 à 5000 personnes d'abord internées sur l'îlot de Baliceaux, où plus de la moitié meurent."
+],
+[
+22.36,
+"Les survivants se dispersent ensuite le long de la côte d'Amérique centrale."
+]
+]
+},
+"evt-1798-bonaparte-en-egypte": {
+"d": 11.04,
+"h": "3999e2b7df",
+"r": 0.87,
+"s": [
+[
+0.0,
+"Bonaparte en Égypte."
+],
+[
+1.58,
+"L'expédition française de Bonaparte, 1798 à 1801, occupe une partie de l'Égypte et affaiblit l'ordre mamelouk, avant Méhémet Ali, 1805."
+]
+]
+},
+"evt-1799-chute-de-tipu-sultan": {
+"d": 6.8,
+"h": "864f1db1db",
+"r": 0.75,
+"s": [
+[
+0.0,
+"En 1799. Chute de Tipu Sultan. Prise de Srirangapatna : le Mysore passe sous tutelle britannique."
+]
+]
+},
+"evt-1799-coup-d-etat-du-18-brumaire": {
+"d": 17.84,
+"h": "daba82221d",
+"r": 0.84,
+"s": [
+[
+0.0,
+"Coup d'État du 18 brumaire."
+],
+[
+1.62,
+"Le 9 novembre 1799, 18 brumaire an huit, Bonaparte renverse le Directoire avec l'appui de Sieyès et de Ducos, et trois consuls provisoires sont installés."
+],
+[
+11.25,
+"La Constitution de l'an huit, adoptée en décembre 1799, confie le pouvoir au Premier consul, Bonaparte."
+]
+]
+},
+"evt-1799-visions-de-handsome-lake": {
+"d": 10.08,
+"h": "26b7d83b3c",
+"r": 0.79,
+"s": [
+[
+0.0,
+"Visions de Handsome Lake."
+],
+[
+1.34,
+"En 1799, Handsome Lake, un Haudenosaunee, reçoit des visions et commence à prêcher le Gaiwiio, la bonne parole."
+],
+[
+7.96,
+"Il meurt le 10 août 1815."
 ]
 ]
 },
@@ -5015,6 +9140,104 @@
 [
 17.72,
 "Marchands arabes et berbères, Touaregs, États comme le Kanem-Bornou et de nombreux chefs locaux y prennent part."
+]
+]
+},
+"evt-1802-arrivee-de-l-expedition-leclerc-a-saint-domingue": {
+"d": 13.28,
+"h": "329f02d85b",
+"r": 0.84,
+"s": [
+[
+0.0,
+"Arrivée de l'expédition Leclerc à Saint-Domingue."
+],
+[
+2.56,
+"En janvier 1802, la flotte de l'expédition Leclerc atteint la baie de Samaná le 29 janvier, puis Cap-Haïtien le 3 février."
+],
+[
+9.96,
+"Toussaint Louverture est arrêté et déporté en juin 1802."
+]
+]
+},
+"evt-1802-gia-long-unifie-le-viet-nam": {
+"d": 7.6,
+"h": "701ac8cfce",
+"r": 0.82,
+"s": [
+[
+0.0,
+"En 1802. Gia Long unifie le Viêt Nam. Nguyễn Ánh l'emporte sur les Tây Sơn et fonde la dynastie Nguyễn à Huế."
+]
+]
+},
+"evt-1803-achat-de-la-louisiane": {
+"d": 15.52,
+"h": "861432316f",
+"r": 0.79,
+"s": [
+[
+0.0,
+"Achat de la Louisiane."
+],
+[
+1.8,
+"Le traité signé à Paris le 30 avril 1803 cède aux États-Unis environ 828000 miles carrés pour 15 millions de dollars."
+],
+[
+8.37,
+"Le Sénat ratifie le 20 octobre. La France remet La Nouvelle-Orléans le 20 décembre."
+],
+[
+13.3,
+"Les nations autochtones ne sont pas consultées."
+]
+]
+},
+"evt-1803-colonie-de-la-terre-de-van-diemen": {
+"d": 5.92,
+"h": "7ec67a751e",
+"r": 0.84,
+"s": [
+[
+0.0,
+"Colonie de la Terre de Van Diemen. La colonisation britannique de la Terre de Van Diemen commence en 1803."
+]
+]
+},
+"evt-1804-bataille-de-sitka": {
+"d": 14.16,
+"h": "ddcdc75a72",
+"r": 0.83,
+"s": [
+[
+0.0,
+"Bataille de Sitka."
+],
+[
+1.48,
+"Du premier au 4 octobre 1804, les Kiks.ádi de Sheetʼká, Sitka, affrontent les agents de la Compagnie russe d'Amérique, appuyés par la marine impériale, sloop Neva."
+],
+[
+10.72,
+"Les Russes l'emportent et bâtissent ensuite la forteresse de Novoarkhangelsk."
+]
+]
+},
+"evt-1804-depart-de-lewis-et-clark": {
+"d": 10.4,
+"h": "326de34396",
+"r": 0.85,
+"s": [
+[
+0.0,
+"Départ de Lewis et Clark. Le 14 mai 1804, l'expédition quitte Camp Dubois."
+],
+[
+5.19,
+"Elle voit le Pacifique le 7 novembre 1805 et rentre à Saint-Louis le 23 septembre 1806."
 ]
 ]
 },
@@ -5067,6 +9290,295 @@
 ]
 ]
 },
+"evt-1804-proclamation-de-l-empire-francais": {
+"d": 12.16,
+"h": "c60ae2afda",
+"r": 0.87,
+"s": [
+[
+0.0,
+"Proclamation de l'Empire français."
+],
+[
+1.62,
+"Le Sénat confère à Napoléon le titre d' empereur des Français le 18 mai 1804."
+],
+[
+6.19,
+"Il est sacré le 2 décembre 1804 à Notre-Dame de Paris, en présence du pape Pie sept, ce qui met fin au Consulat."
+]
+]
+},
+"evt-1804-risdon-cove": {
+"d": 9.04,
+"h": "e60c72ed1f",
+"r": 0.81,
+"s": [
+[
+0.0,
+"Risdon Cove. Le 3 mai 1804, soldats, colons et forçats tirent sur un groupe de chasse de 100 à 300 Aborigènes."
+],
+[
+6.13,
+"Selon les témoins, de 3 à 50 personnes sont tuées."
+]
+]
+},
+"evt-1805-bataille-d-austerlitz": {
+"d": 19.84,
+"h": "d0eb1c6439",
+"r": 0.76,
+"s": [
+[
+0.0,
+"Bataille d'Austerlitz."
+],
+[
+1.58,
+"Le 2 décembre 1805, près d'Austerlitz, Slavkov, Moravie, Napoléon bat les armées russe et autrichienne, nominalement sous le commandement de Koutouzov, en présence du tsar Alexandre premier et de l'empereur François premier."
+],
+[
+13.45,
+"La victoire conduit à la paix de Presbourg, qui met fin à la troisième coalition."
+],
+[
+17.28,
+"Les effectifs et les pertes varient selon les sources."
+]
+]
+},
+"evt-1805-guerres-des-mousquets": {
+"d": 19.84,
+"h": "cc471812d4",
+"r": 0.75,
+"s": [
+[
+0.0,
+"En 1805. Guerres des mousquets. Vers 1807, les Ngāpuhi emploient pour la première fois des mousquets."
+],
+[
+7.47,
+"La grande phase des guerres des mousquets, de 1818 au début des années 1830, oppose des iwi dotés d'armes à feu et fait des milliers de morts et de nombreux captifs ou déplacés."
+],
+[
+16.76,
+"L'expédition de Hongi Hika commence en 1821."
+]
+]
+},
+"evt-1806-invasions-britanniques-de-buenos-aires": {
+"d": 18.32,
+"h": "637acee86b",
+"r": 0.78,
+"s": [
+[
+0.0,
+"Invasions britanniques de Buenos Aires. Les Britanniques occupent Buenos Aires le 27 juin 1806."
+],
+[
+5.97,
+"Liniers les chasse en août, 12 août, date de la Reconquista, ou 14 selon d'autres sources."
+],
+[
+11.23,
+"Ils prennent Montevideo le 3 février 1807, puis échouent devant Buenos Aires début juillet."
+],
+[
+16.22,
+"Les milices créoles en sortent renforcées."
+]
+]
+},
+"evt-1806-le-cap-devient-britannique": {
+"d": 10.48,
+"h": "36edf19b1b",
+"r": 0.81,
+"s": [
+[
+0.0,
+"Le Cap devient britannique."
+],
+[
+1.56,
+"Après une première occupation en 1795, la Grande-Bretagne reprend la colonie du Cap en 1806."
+],
+[
+7.37,
+"Les Pays-Bas la lui cèdent formellement en 1814."
+]
+]
+},
+"evt-1807-abolition-britannique-de-la-traite": {
+"d": 8.96,
+"h": "be56d8a883",
+"r": 0.77,
+"s": [
+[
+0.0,
+"En 1807. Abolition britannique de la traite. Le Slave Trade Act interdit la traite aux sujets britanniques."
+],
+[
+6.37,
+"La Royal Navy patrouille au large de l'Afrique de l'Ouest."
+]
+]
+},
+"evt-1807-abolition-de-la-traite-par-le-royaume-uni": {
+"d": 7.12,
+"h": "94054e8661",
+"r": 0.84,
+"s": [
+[
+0.0,
+"Abolition de la traite par le Royaume-Uni."
+],
+[
+2.27,
+"En 1807, le Parlement britannique adopte la loi qui abolit la traite des esclaves."
+]
+]
+},
+"evt-1808-interdiction-de-l-importation-d-esclaves-aux-etats-unis": {
+"d": 10.32,
+"h": "acd6535c72",
+"r": 0.79,
+"s": [
+[
+0.0,
+"Interdiction de l'importation d'esclaves aux États-Unis."
+],
+[
+2.93,
+"L'Act Prohibiting Importation of Slaves prend effet le premier janvier 1808."
+],
+[
+7.31,
+"La traite vers les États-Unis est interdite à partir de cette date."
+]
+]
+},
+"evt-1808-la-cour-portugaise-s-installe-a-rio": {
+"d": 19.12,
+"h": "cb7d516aea",
+"r": 0.84,
+"s": [
+[
+0.0,
+"La cour portugaise s'installe à Rio."
+],
+[
+2.24,
+"Le prince régent Jean ordonne le départ de Lisbonne le 29 novembre 1807, devant l'avance de l'armée de Junot."
+],
+[
+8.43,
+"La cour arrive à Bahia, Salvador, le 22 janvier 1808 puis arrive à Rio de Janeiro le 8 mars 1808."
+],
+[
+15.24,
+"En 1815 naît le Royaume-Uni de Portugal, du Brésil et des Algarves."
+]
+]
+},
+"evt-1809-destruction-du-boyd": {
+"d": 14.48,
+"h": "c6f804ccaa",
+"r": 0.78,
+"s": [
+[
+0.0,
+"Destruction du Boyd."
+],
+[
+1.6,
+"En décembre 1809, à Whangaroa, des Ngāti Pou tuent entre 66 et 70 Européens du Boyd après le fouet infligé à Te Ara, fils de chef."
+],
+[
+10.63,
+"Des baleiniers attaquent ensuite en 1810 le pā de Te Pahi."
+]
+]
+},
+"evt-1809-premieres-juntes-chuquisaca-la-paz-quito": {
+"d": 18.16,
+"h": "96e533712e",
+"r": 0.86,
+"s": [
+[
+0.0,
+"Premières juntes : Chuquisaca, La Paz, Quito."
+],
+[
+3.12,
+"Après l'invasion napoléonienne de l'Espagne, des juntes se forment à Chuquisaca, 25 mai 1809, La Paz, 16 juillet, et Quito, 10 août."
+],
+[
+11.53,
+"Des troupes venues de Lima et de Nouvelle-Grenade les écrasent dans l'année."
+],
+[
+15.16,
+"Le 10 août 1809 est la fête nationale de l'Équateur."
+]
+]
+},
+"evt-1810-grito-de-dolores": {
+"d": 15.36,
+"h": "959f67461f",
+"r": 0.79,
+"s": [
+[
+0.0,
+"Grito de Dolores. Le 16 septembre 1810, le prêtre Miguel Hidalgo lance l'insurrection mexicaine."
+],
+[
+6.59,
+"Il est capturé puis exécuté en juillet 1811."
+],
+[
+9.65,
+"José María Morelos déclare l'indépendance à Chilpancingo en 1813 et est exécuté en 1815."
+]
+]
+},
+"evt-1810-junte-de-bogota-20-juillet": {
+"d": 16.4,
+"h": "8fd65e689b",
+"r": 0.85,
+"s": [
+[
+0.0,
+"Junte de Bogotá, 20 juillet."
+],
+[
+2.78,
+"L'incident du vase de Llorente déclenche le 20 juillet 1810 une insurrection à Bogotá : une junte se forme le 20 juillet et, le lendemain, ordonne la destitution du vice-roi Amar y Borbón."
+],
+[
+13.2,
+"Le 26 juillet, elle rompt avec le conseil de régence espagnol."
+]
+]
+},
+"evt-1810-junte-supreme-de-caracas": {
+"d": 12.64,
+"h": "25d6163cb8",
+"r": 0.86,
+"s": [
+[
+0.0,
+"Junte suprême de Caracas."
+],
+[
+2.22,
+"Le 19 avril 1810, une junte suprême se forme à Caracas, dans le contexte de la crise de la monarchie espagnole."
+],
+[
+8.85,
+"D'autres juntes suivent la même année, Buenos Aires, Bogotá, Santiago."
+]
+]
+},
 "evt-1810-revolution-de-mai-a-buenos-aires": {
 "d": 17.2,
 "h": "001e86b8ce",
@@ -5083,6 +9595,25 @@
 [
 13.54,
 "Elle se déclare encore fidèle à Ferdinand sept, point débattu par les historiens."
+]
+]
+},
+"evt-1811-le-paraguay-renverse-l-administration-espagnole": {
+"d": 15.04,
+"h": "f6395e496e",
+"r": 0.82,
+"s": [
+[
+0.0,
+"Le Paraguay renverse l'administration espagnole."
+],
+[
+2.58,
+"Le 14 mai 1811, le Paraguay renverse l'administration espagnole."
+],
+[
+7.01,
+"José Gaspar Rodríguez de Francia dirige ensuite le pays de 1814 à sa mort en 1840, avec très peu de contacts extérieurs."
 ]
 ]
 },
@@ -5105,6 +9636,139 @@
 ]
 ]
 },
+"evt-1812-campagne-de-russie": {
+"d": 23.12,
+"h": "726cbdd577",
+"r": 0.81,
+"s": [
+[
+0.0,
+"Campagne de Russie."
+],
+[
+1.48,
+"La Grande Armée entre à Moscou le 14 septembre 1812, ville déjà évacuée et en partie incendiée, puis en repart les 18 et 19 octobre."
+],
+[
+10.25,
+"La retraite, marquée par le froid, la faim et les attaques des cosaques et des partisans, fait perdre à l'armée française plus de la moitié de ses effectifs."
+],
+[
+17.8,
+"Les effectifs engagés sont estimés entre environ 510000 et 685000 hommes selon les historiens."
+]
+]
+},
+"evt-1812-guerre-anglo-americaine-de-1812": {
+"d": 9.44,
+"h": "754bdbf7e6",
+"r": 0.87,
+"s": [
+[
+0.0,
+"Guerre anglo-américaine de 1812. Les États-Unis déclarent la guerre au Royaume-Uni le 18 juin 1812."
+],
+[
+6.17,
+"Le traité de Gand est signé en décembre 1814."
+]
+]
+},
+"evt-1813-guerre-des-creeks-fort-mims": {
+"d": 15.04,
+"h": "7d48101ecc",
+"r": 0.85,
+"s": [
+[
+0.0,
+"Guerre des Creeks : fort Mims. La guerre des Creeks débute le 22 juillet 1813 par l'attaque de Tuckabatchee."
+],
+[
+6.51,
+"Le 30 août 1813, des guerriers red sticks attaquent le fort Mims."
+],
+[
+10.33,
+"La bataille de Horseshoe Bend, 27 mars 1814, brise leur résistance."
+]
+]
+},
+"evt-1814-congres-de-vienne": {
+"d": 21.28,
+"h": "e03646bf89",
+"r": 0.82,
+"s": [
+[
+0.0,
+"Congrès de Vienne."
+],
+[
+1.58,
+"Le congrès de Vienne, ouvert en septembre 1814, vise à rétablir l'équilibre européen après les guerres napoléoniennes et conclut ses travaux par un acte final signé le 9 juin 1815."
+],
+[
+11.55,
+"Le royaume de Pologne, dit du Congrès et dont le tsar est roi, est créé en 1815 et reçoit sa constitution, octroyée par Alexandre premier, le 27 novembre 1815."
+]
+]
+},
+"evt-1814-traite-de-fort-jackson": {
+"d": 16.48,
+"h": "04260bfe20",
+"r": 0.85,
+"s": [
+[
+0.0,
+"Traité de Fort Jackson."
+],
+[
+1.56,
+"Le 9 août 1814, des chefs creeks signent le traité de Fort Jackson, qui cède de 22 à 23 millions d'acres, environ 89000 à 93000 kilomètres carrés."
+],
+[
+11.65,
+"Menawa, chef de la résistance haute-creek, ne signe pas et se réfugie en Floride."
+]
+]
+},
+"evt-1815-bataille-de-waterloo": {
+"d": 18.64,
+"h": "1d438a59d2",
+"r": 0.67,
+"s": [
+[
+0.0,
+"Bataille de Waterloo."
+],
+[
+1.56,
+"Le 18 juin 1815, près de Waterloo, actuelle Belgique, Napoléon est vaincu par l'armée anglo-alliée de Wellington et l'armée prussienne de Blücher."
+],
+[
+9.71,
+"Il abdique quatre jours plus tard, pour la seconde et dernière fois, ce qui met fin à l'Empire français."
+],
+[
+13.9,
+"Les pertes françaises sont données entre environ 26000 et 27000 hommes tués, blessés ou prisonniers."
+]
+]
+},
+"evt-1816-affrontement-de-seven-oaks": {
+"d": 11.92,
+"h": "ca63da137c",
+"r": 0.85,
+"s": [
+[
+0.0,
+"Affrontement de Seven Oaks."
+],
+[
+1.96,
+"Le 19 juin 1816, un affrontement entre Métis et colons de la colonie de la rivière Rouge fait 21 morts côté colons, dont le gouverneur Semple, et un seul côté métis."
+]
+]
+},
 "evt-1816-chaka-roi-des-zoulous": {
 "d": 7.84,
 "h": "28ad799779",
@@ -5117,6 +9781,124 @@
 [
 4.67,
 "Le Mfecane, aux causes multiples, bouleverse l'Afrique australe."
+]
+]
+},
+"evt-1816-declaration-d-independance-de-tucuman": {
+"d": 14.88,
+"h": "df1633d0f8",
+"r": 0.82,
+"s": [
+[
+0.0,
+"Déclaration d'indépendance de Tucumán."
+],
+[
+2.5,
+"Le 9 juillet 1816, le Congrès de Tucumán déclare l'indépendance des Provinces-Unies d'Amérique du Sud vis-à-vis de l'Espagne et de toute autre domination étrangère."
+],
+[
+10.93,
+"Les provinces de la Ligue fédérale, alors en guerre avec les Provinces-Unies, n'y sont pas admises."
+]
+]
+},
+"evt-1817-l-armee-des-andes-franchit-la-cordillere": {
+"d": 17.6,
+"h": "75ce8b72e9",
+"r": 0.84,
+"s": [
+[
+0.0,
+"L'armée des Andes franchit la cordillère."
+],
+[
+2.38,
+"L'armée de San Martín quitte El Plumerillo, près de Mendoza, le 19 janvier 1817 et entre à Santiago le 13 février, après environ 21 jours de marche sur quelque 500 kilomètres, cols de Los Patos et d'Uspallata."
+],
+[
+14.68,
+"Les patriotes ont remporté Chacabuco le 12 février."
+]
+]
+},
+"evt-1818-fin-de-la-confederation-marathe": {
+"d": 7.84,
+"h": "c88c740d6b",
+"r": 0.72,
+"s": [
+[
+0.0,
+"En 1818. Fin de la confédération marathe."
+],
+[
+3.09,
+"Victoire britannique dans la troisième guerre anglo-marathe : la Compagnie domine l'Inde."
+]
+]
+},
+"evt-1818-independance-du-chili": {
+"d": 18.32,
+"h": "b69c384d47",
+"r": 0.81,
+"s": [
+[
+0.0,
+"Indépendance du Chili."
+],
+[
+1.56,
+"Le Chili proclame officiellement son indépendance le 12 février 1818, un an après Chacabuco."
+],
+[
+7.09,
+"La victoire de San Martín à Maipú, le 5 avril 1818, la consolide."
+],
+[
+12.99,
+"Les derniers bastions royalistes tombent en 1826, Chiloé, et 1827, Araucanie."
+]
+]
+},
+"evt-1818-premiere-guerre-seminole": {
+"d": 14.56,
+"h": "e3d8b29cf7",
+"r": 0.84,
+"s": [
+[
+0.0,
+"Première guerre séminole. En avril 1818, Andrew Jackson s'empare du fort Saint Marks."
+],
+[
+5.45,
+"Il envahit la Floride-Occidentale espagnole le 24 mai 1818 et occupe Pensacola."
+],
+[
+10.39,
+"Les dates de la guerre varient selon les sources, de 1814 à 1819."
+]
+]
+},
+"evt-1819-abolition-du-kapu-hawaien": {
+"d": 19.68,
+"h": "30ae0b7ae7",
+"r": 0.75,
+"s": [
+[
+0.0,
+"Abolition du kapu hawaïen."
+],
+[
+1.96,
+"En novembre 1819, Kamehameha deux, Liholiho, soutenu par la reine Kaahumanu et sa faction, rompt l'ai kapu en mangeant avec des femmes de sa cour et ordonne la destruction des temples."
+],
+[
+12.13,
+"La révolte de Kekuaokalani est écrasée en décembre 1819."
+],
+[
+16.3,
+"Les premiers missionnaires protestants de Nouvelle-Angleterre arrivent en 1820."
 ]
 ]
 },
@@ -5136,6 +9918,127 @@
 [
 11.63,
 "Le congrès de Cúcuta adopte en 1821 une constitution, en vigueur le 30 août 1821, d'une république unitaire centraliste."
+]
+]
+},
+"evt-1819-boyaca-la-route-de-bogota-s-ouvre": {
+"d": 18.72,
+"h": "27a69a80a8",
+"r": 0.8,
+"s": [
+[
+0.0,
+"Boyacá, la route de Bogotá s'ouvre."
+],
+[
+2.56,
+"Le 7 août 1819, Bolívar et Santander battent l'armée royaliste au pont de Boyacá, à environ 150 kilomètres de Bogotá."
+],
+[
+9.93,
+"Environ 1600 prisonniers sont faits et le vice-roi s'enfuit."
+],
+[
+13.37,
+"Le colonel Barreiro et 38 officiers sont exécutés à Bogotá le 11 octobre sur ordre de Santander."
+]
+]
+},
+"evt-1819-fondation-de-singapour": {
+"d": 17.2,
+"h": "fbf363acf9",
+"r": 0.81,
+"s": [
+[
+0.0,
+"Fondation de Singapour. Le 28 janvier 1819, Stamford Raffles arrive à Singapour."
+],
+[
+5.69,
+"Le traité du 6 février avec le sultan Hussein et le Temenggong lui permet d'y établir un comptoir britannique."
+],
+[
+11.55,
+"L'île, peu peuplée, environ 150 habitants, avait été un centre commercial important au quatorzième siècle."
+]
+]
+},
+"evt-1820-traite-de-doak-s-stand": {
+"d": 10.88,
+"h": "ad12aa99e5",
+"n": [
+"Stand"
+],
+"r": 0.83,
+"s": [
+[
+0.0,
+"Traité de Doak's Stand."
+],
+[
+1.6,
+"Le 18 octobre 1820, les Choctaws signent le traité de Doak's Stand, qui cède environ 5 millions d'acres, soit près d'un tiers de leur territoire oriental restant."
+]
+]
+},
+"evt-1821-carabobo": {
+"d": 14.24,
+"h": "b13ca21a4b",
+"r": 0.9,
+"s": [
+[
+0.0,
+"Carabobo."
+],
+[
+0.9,
+"Le 24 juin 1821, Bolívar et Páez battent l'armée de Miguel de la Torre à Carabobo, ce qui assure l'indépendance du Venezuela."
+],
+[
+8.41,
+"Puerto Cabello, dernière place royaliste, tombe entre le 8 et le 10 novembre 1823."
+]
+]
+},
+"evt-1821-guerre-d-independance-grecque": {
+"d": 25.84,
+"h": "2c4e99f606",
+"r": 0.84,
+"s": [
+[
+0.0,
+"Guerre d'indépendance grecque."
+],
+[
+1.62,
+"La révolte commence en février 1821 dans les principautés danubiennes, puis gagne le Péloponnèse, où l'insurrection est traditionnellement datée du 25 mars 1821."
+],
+[
+10.69,
+"Le protocole de Londres du 3 février 1830 reconnaît la Grèce comme État indépendant, après neuf ans de guerre."
+],
+[
+16.51,
+"La convention de Londres, mai 1832, désigne le prince Othon de Bavière comme roi, et le traité de Constantinople, juillet 1832, fixe ses frontières."
+]
+]
+},
+"evt-1821-independance-du-guatemala": {
+"d": 11.44,
+"h": "9b89733dce",
+"r": 0.81,
+"s": [
+[
+0.0,
+"Indépendance du Guatemala."
+],
+[
+2.14,
+"L'acte d'indépendance est proclamé à Guatemala le 15 septembre 1821 par les notables de la capitainerie générale."
+],
+[
+8.19,
+"Les provinces sont rattachées peu après à l'Empire mexicain d'Iturbide."
 ]
 ]
 },
@@ -5159,6 +10062,25 @@
 [
 11.97,
 "Elle suit le plan d'Iguala, février 1821, et le traité de Córdoba, 24 août 1821."
+]
+]
+},
+"evt-1821-san-martin-proclame-l-independance-du-perou": {
+"d": 16.88,
+"h": "a0a3c6fe43",
+"r": 0.81,
+"s": [
+[
+0.0,
+"San Martín proclame l'indépendance du Pérou."
+],
+[
+2.62,
+"Partie de Valparaíso le 20 août 1820 avec environ 4118 soldats, l'expédition libératrice atteint Paracas, près de Pisco, le 8 septembre 1820."
+],
+[
+12.62,
+"Le 28 juillet 1821, San Martín proclame l'indépendance à Lima."
 ]
 ]
 },
@@ -5192,6 +10114,48 @@
 ]
 ]
 },
+"evt-1822-empire-d-iturbide": {
+"d": 14.32,
+"h": "257b205c24",
+"r": 0.8,
+"s": [
+[
+0.0,
+"Empire d'Iturbide."
+],
+[
+1.32,
+"Agustín de Iturbide est proclamé empereur en mai 1822, manifestations le 18 mai, débat au Congrès le 19 mai, et couronné en juillet."
+],
+[
+9.55,
+"Son empire s'étend jusqu'à l'Amérique centrale. Il abdique en mars 1823."
+]
+]
+},
+"evt-1822-entrevue-de-guayaquil": {
+"d": 18.88,
+"h": "baa7c3e9bb",
+"r": 0.8,
+"s": [
+[
+0.0,
+"Entrevue de Guayaquil. Les 26 et 27 juillet 1822, San Martín et Bolívar se rencontrent à Guayaquil."
+],
+[
+7.35,
+"Bolívar annexe le port, dont l'avenir était disputé, à la Colombie."
+],
+[
+11.07,
+"San Martín remet ensuite ses pouvoirs au Congrès péruvien."
+],
+[
+13.97,
+"Les deux hommes divergeaient sur le régime à donner aux pays libérés, république ou monarchies constitutionnelles."
+]
+]
+},
 "evt-1822-independance-du-bresil": {
 "d": 18.16,
 "h": "c0a9c42622",
@@ -5212,6 +10176,67 @@
 [
 11.47,
 "Les dernières garnisons portugaises se rendent en janvier 1824 et le Portugal reconnaît l'indépendance le 29 août 1825."
+]
+]
+},
+"evt-1822-pichincha": {
+"d": 16.16,
+"h": "2d2fc0f625",
+"r": 0.81,
+"s": [
+[
+0.0,
+"Pichincha."
+],
+[
+1.32,
+"Le 24 mai 1822, Sucre bat les royalistes d'Aymerich sur les pentes du Pichincha en moins de trois heures."
+],
+[
+7.03,
+"La capitulation est signée le 25 mai. Bolívar entre à Quito le 16 juin et rattache la province à la Colombie."
+],
+[
+13.34,
+"Guayaquil est incorporée en juillet 1822."
+]
+]
+},
+"evt-1823-doctrine-monroe": {
+"d": 16.48,
+"h": "063f4cc8de",
+"r": 0.75,
+"s": [
+[
+0.0,
+"Doctrine Monroe."
+],
+[
+1.5,
+"Dans son message annuel du 2 décembre 1823, le président James Monroe affirme que les Amériques ne doivent plus être ouvertes à une nouvelle colonisation européenne."
+],
+[
+10.07,
+"Toute tentative d'étendre le contrôle européen sur les États indépendants de la région est considérée comme une menace pour la sécurité des États-Unis."
+]
+]
+},
+"evt-1823-republique-federale-d-amerique-centrale": {
+"d": 14.16,
+"h": "fa2620ad08",
+"r": 0.86,
+"s": [
+[
+0.0,
+"République fédérale d'Amérique centrale."
+],
+[
+2.24,
+"Le premier juillet 1823, une assemblée proclame l'indépendance des Provinces-Unies d'Amérique centrale."
+],
+[
+7.67,
+"La Constitution fédérale date de 1824. La fédération se disloque entre 1838 et 1841."
 ]
 ]
 },
@@ -5242,6 +10267,63 @@
 ]
 ]
 },
+"evt-1824-constitution-federale-du-mexique": {
+"d": 10.72,
+"h": "cf3ffd6fe8",
+"r": 0.89,
+"s": [
+[
+0.0,
+"Constitution fédérale du Mexique."
+],
+[
+2.22,
+"Le 4 octobre 1824, la Constitution fait du Mexique une république fédérale de dix-neuf États."
+],
+[
+8.18,
+"Guadalupe Victoria en est le premier président."
+]
+]
+},
+"evt-1824-premiere-guerre-anglo-birmane": {
+"d": 9.52,
+"h": "ac25d0ef45",
+"r": 0.82,
+"s": [
+[
+0.0,
+"En 1824. Première guerre anglo-birmane."
+],
+[
+2.87,
+"La Birmanie perd l'Assam, le Manipur, l'Arakan et le Tenasserim, traité de Yandabo, 1826."
+]
+]
+},
+"evt-1825-guerre-cisplatine-et-naissance-de-l-uruguay": {
+"d": 22.96,
+"h": "99b5ab9dc2",
+"r": 0.86,
+"s": [
+[
+0.0,
+"Guerre cisplatine et naissance de l'Uruguay."
+],
+[
+2.42,
+"Le débarquement des Trente-Trois Orientaux, 19 avril 1825, lance la guerre entre l'Empire du Brésil et les Provinces-Unies pour la Cisplatine."
+],
+[
+10.43,
+"Rio déclare la guerre le 10 décembre 1825."
+],
+[
+13.59,
+"La convention préliminaire de paix du 27 août 1828, obtenue par médiation britannique, en fait un État indépendant et garantit la libre navigation du Río de la Plata."
+]
+]
+},
 "evt-1825-guerre-de-java": {
 "d": 12.96,
 "h": "ccd8e0987e",
@@ -5254,6 +10336,224 @@
 [
 6.47,
 "Capturé à Magelang, il perd une guerre très coûteuse, qui précède l'instauration du système des cultures forcées, 1830."
+]
+]
+},
+"evt-1825-naissance-de-la-bolivie": {
+"d": 17.76,
+"h": "f24045eb84",
+"r": 0.79,
+"s": [
+[
+0.0,
+"Naissance de la Bolivie. Après Ayacucho, Sucre marche sur le Haut-Pérou."
+],
+[
+4.67,
+"L'armée d'Olañeta se disloque en avril 1825, mutinerie, Tumusla."
+],
+[
+8.99,
+"Le 6 août 1825, des délégués réunis à Chuquisaca signent la déclaration d'indépendance."
+],
+[
+14.08,
+"Bolívar voulait rattacher la région au Pérou, et le pays reçoit son nom."
+]
+]
+},
+"evt-1825-parlement-de-tapihue": {
+"d": 17.28,
+"h": "9059bf58b6",
+"r": 0.76,
+"s": [
+[
+0.0,
+"Parlement de Tapihue."
+],
+[
+1.58,
+"En 1825, le parlement de Tapihue réunit quatorze groupes mapuches, représentés par le lonko Juan Mariluán, et la jeune république du Chili, représentée par le colonel Pedro Barnachea, pour mettre fin à la guerre à mort et fixer leurs relations."
+],
+[
+14.66,
+"Mariluán reprend les armes en 1826."
+]
+]
+},
+"evt-1825-premiere-ligne-de-chemin-de-fer-a-vapeur-pour-voyageurs": {
+"d": 9.84,
+"h": "f4c5236087",
+"r": 0.78,
+"s": [
+[
+0.0,
+"Première ligne de chemin de fer à vapeur pour voyageurs."
+],
+[
+2.69,
+"La ligne Stockton-Darlington, en Angleterre, ouvre le 27 septembre 1825."
+],
+[
+7.19,
+"Le chemin de fer se diffuse ensuite dans toute l'Europe."
+]
+]
+},
+"evt-1826-congres-de-panama": {
+"d": 18.48,
+"h": "1849a45a78",
+"r": 0.86,
+"s": [
+[
+0.0,
+"Congrès de Panama."
+],
+[
+1.48,
+"Du 22 juin au 15 juillet 1826, Bolívar réunit à Panama la Grande-Colombie, le Pérou, l'Amérique centrale et le Mexique pour un projet de ligue, défense mutuelle, assemblée commune."
+],
+[
+12.57,
+"Chili et Provinces-Unies déclinent, le Brésil n'envoie personne."
+],
+[
+16.02,
+"Seule la Grande-Colombie ratifie le traité d'Union."
+]
+]
+},
+"evt-1828-loi-martiale-en-terre-de-van-diemen": {
+"d": 16.8,
+"h": "b501632512",
+"r": 0.8,
+"s": [
+[
+0.0,
+"Loi martiale en Terre de Van Diemen."
+],
+[
+2.18,
+"Le premier novembre 1828, le gouverneur Arthur déclare les Aborigènes des districts colonisés ennemis ouverts du roi."
+],
+[
+9.17,
+"La loi martiale s'étend à toute l'île le premier octobre 1830."
+],
+[
+12.86,
+"Les affrontements, intensifiés dès 1824, forment la guerre noire."
+]
+]
+},
+"evt-1829-colonie-de-la-riviere-swan": {
+"d": 15.36,
+"h": "89eb89f4a3",
+"r": 0.81,
+"s": [
+[
+0.0,
+"Colonie de la rivière Swan."
+],
+[
+1.64,
+"Le 17 ou le 18 juin 1829, la proclamation de Rous Head marque la fondation de la colonie de la rivière Swan, future Australie-Occidentale, colonie libre fondée autour de Perth."
+],
+[
+11.64,
+"La population atteint 5886 habitants en 1850."
+]
+]
+},
+"evt-1830-dissolution-de-la-grande-colombie": {
+"d": 22.08,
+"h": "285aac9371",
+"r": 0.79,
+"s": [
+[
+0.0,
+"Dissolution de la Grande-Colombie."
+],
+[
+1.94,
+"Après les troubles débutés en 1826, la Cosiata, la Grande-Colombie se scinde en 1830 en trois États : Venezuela, Nouvelle-Grenade et Équateur, sécession de Quito, Guayaquil et Cuenca."
+],
+[
+13.93,
+"Elle est formellement abolie en 1831, le 19 novembre selon certaines sources."
+],
+[
+18.2,
+"Sa superficie était d'environ 3,06 millions de kilomètres carrés."
+]
+]
+},
+"evt-1830-indian-removal-act": {
+"d": 18.96,
+"h": "9e9e87721e",
+"r": 0.8,
+"s": [
+[
+0.0,
+"Indian Removal Act."
+],
+[
+1.7,
+"Andrew Jackson signe le 28 mai 1830 la loi qui autorise l'échange de terres autochtones à l'est du Mississippi contre des terres à l'ouest."
+],
+[
+8.93,
+"Les Choctaws, l'une des nations dites Cinq Tribus civilisées, étiquette coloniale, visées par la loi, signent le premier traité de déplacement, Dancing Rabbit Creek, 27 septembre 1830."
+]
+]
+},
+"evt-1830-insurrection-a-bruxelles": {
+"d": 24.24,
+"h": "71c4f6c469",
+"r": 0.79,
+"s": [
+[
+0.0,
+"Insurrection à Bruxelles."
+],
+[
+1.58,
+"Le 25 août 1830, à la sortie d'une représentation de La Muette de Portici au théâtre de la Monnaie, des émeutes éclatent à Bruxelles et se propagent aux provinces méridionales du royaume-uni des Pays-Bas."
+],
+[
+11.81,
+"Les troupes néerlandaises échouent à reprendre Bruxelles en septembre, et un gouvernement provisoire proclame l'indépendance."
+],
+[
+17.81,
+"La Conférence de Londres reconnaît la Belgique, et les Pays-Bas acceptent son indépendance par le traité de Londres de 1839."
+]
+]
+},
+"evt-1830-insurrection-de-novembre": {
+"d": 23.12,
+"h": "eb47e233e3",
+"r": 0.76,
+"s": [
+[
+0.0,
+"Insurrection de Novembre."
+],
+[
+1.46,
+"L'insurrection de Novembre commence à Varsovie dans la nuit du 29 novembre 1830, lorsque des élèves officiers attaquent le palais du Belvédère, où réside le grand-duc Constantin."
+],
+[
+10.75,
+"Elle s'étend à une partie de l'armée et de la population."
+],
+[
+13.57,
+"La Russie la réprime, et Varsovie tombe en septembre 1831."
+],
+[
+17.82,
+"Le statut organique de 1832 met fin à l'autonomie du royaume de Pologne, rattaché à l'Empire russe."
 ]
 ]
 },
@@ -5295,6 +10595,90 @@
 ]
 ]
 },
+"evt-1830-trois-glorieuses": {
+"d": 27.84,
+"h": "83d85cc6e0",
+"r": 0.8,
+"s": [
+[
+0.0,
+"Trois Glorieuses."
+],
+[
+1.52,
+"Les ordonnances de Saint-Cloud du 25 juillet 1830 suspendent la liberté de la presse et restreignent l'accès aux élections, ce qui provoque une insurrection à Paris."
+],
+[
+9.73,
+"Les Trois Glorieuses, 27 à 29 juillet, aboutissent à l'abdication de Charles dix le 2 août et à son départ pour la Grande-Bretagne."
+],
+[
+17.23,
+"Louis-Philippe, de la branche cadette d'Orléans, est placé sur le trône comme monarque constitutionnel par le gouvernement provisoire, puis devient roi des Français : la monarchie de Juillet commence."
+]
+]
+},
+"evt-1831-baptist-war-jamaique": {
+"d": 16.4,
+"h": "7d1a38ca55",
+"r": 0.81,
+"s": [
+[
+0.0,
+"Baptist War, Jamaïque."
+],
+[
+1.58,
+"Du 25 décembre 1831 au 4 janvier 1832, le diacre Samuel Sharpe mène la plus grande révolte d'esclaves de la Jamaïque, dans la paroisse de St James."
+],
+[
+10.97,
+"Plus de 200 personnes réduites en esclavage sont tuées pendant la révolte et plus de 300 sont exécutées ensuite."
+]
+]
+},
+"evt-1831-worcester-v-georgia": {
+"d": 15.04,
+"h": "0f533052ac",
+"r": 0.65,
+"s": [
+[
+0.0,
+"Worcester v. Georgia."
+],
+[
+2.32,
+"La Cour suprême juge en 1832 que les États n'ont pas autorité sur les affaires autochtones, ce qui s'applique à la Nation cherokee."
+],
+[
+8.61,
+"La décision n'est pas appliquée. Cherokee Nation v. Georgia, 1831, l'avait qualifiée de nation dépendante."
+]
+]
+},
+"evt-1832-guerre-de-black-hawk": {
+"d": 14.4,
+"h": "9bc6c1ae1c",
+"r": 0.74,
+"s": [
+[
+0.0,
+"Guerre de Black Hawk."
+],
+[
+1.54,
+"Les Sauks et Fox menés par Black Hawk, revenus en Illinois, sont battus par l'armée et les milices."
+],
+[
+6.47,
+"La bataille de Bad Axe a lieu les premier et 2 août 1832 et Black Hawk se rend le 27 août 1832."
+],
+[
+12.52,
+"Elle conduit à de nouvelles cessions de terres."
+]
+]
+},
 "evt-1833-abolition-de-l-esclavage-dans-l-empire-britannique": {
 "d": 26.16,
 "h": "afdc71aedb",
@@ -5322,6 +10706,86 @@
 ]
 ]
 },
+"evt-1833-abolition-de-l-esclavage-dans-l-empire-britannique-amnord": {
+"d": 20.24,
+"h": "9c0d0d439c",
+"r": 0.86,
+"s": [
+[
+0.0,
+"Abolition de l'esclavage dans l'Empire britannique."
+],
+[
+2.54,
+"Le premier août 1834, la loi d'abolition adoptée en 1833 entre en vigueur : l'esclavage est aboli en Jamaïque et dans les Antilles britanniques."
+],
+[
+11.25,
+"Les personnes libérées deviennent apprenties."
+],
+[
+13.63,
+"En Jamaïque, l'apprentissage est supprimé par une loi de juin 1838, effective le premier août 1838."
+]
+]
+},
+"evt-1833-retour-britannique-aux-iles-malouines-falkland": {
+"d": 29.04,
+"h": "225acde13f",
+"r": 0.81,
+"s": [
+[
+0.0,
+"Retour britannique aux îles Malouines, Falkland."
+],
+[
+2.52,
+"Après l'établissement de Luis Vernet à Puerto Soledad, 1826, et une garnison argentine mutinée en 1832, les Britanniques reprennent le contrôle des îles le 3 janvier 1833."
+],
+[
+13.65,
+"En 1831, un raid du navire américain USS Lexington met fin à l'entreprise de Vernet, qui affirme que toute la colonie a été détruite."
+],
+[
+21.74,
+"L'Argentine, qui revendique l'archipel, conteste ce retour et le juge illégitime, tandis que le Royaume-Uni invoque son administration continue."
+]
+]
+},
+"evt-1834-chamil-et-l-imamat-du-caucase": {
+"d": 21.36,
+"h": "f6bbfb6c82",
+"r": 0.88,
+"s": [
+[
+0.0,
+"Chamil et l'imamat du Caucase."
+],
+[
+2.14,
+"Né au Daghestan en 1797, Chamil devient en 1834 le troisième imam de l'imamat fondé en 1828 en unissant Avars et Tchétchènes contre la domination russe : un État qui applique la charia et gouverne par des lieutenants, naïbs."
+],
+[
+15.89,
+"Il résiste à l'armée russe jusqu'en 1859, accepte alors de se rendre et est exilé à Kalouga."
+]
+]
+},
+"evt-1834-union-douaniere-allemande-zollverein": {
+"d": 8.72,
+"h": "2bd43cdd6c",
+"r": 0.83,
+"s": [
+[
+0.0,
+"Union douanière allemande, Zollverein."
+],
+[
+2.13,
+"Sous l'impulsion de la Prusse, la plupart des États allemands, sans l'Autriche, forment une union douanière le premier janvier 1834."
+]
+]
+},
 "evt-1835-declaration-d-independance-de-la-nouvelle-zelande": {
 "d": 13.52,
 "h": "d34413800b",
@@ -5334,6 +10798,28 @@
 [
 2.5,
 "Le 28 octobre 1835, 34 chefs du nord proclament à Waitangi les Tribus unies de Nouvelle-Zélande et demandent la protection de Guillaume quatre. 52 chefs l'auront signée en 1839."
+]
+]
+},
+"evt-1835-invasion-des-chatham": {
+"d": 15.2,
+"h": "8bcd8ba353",
+"n": [
+"Chatham"
+],
+"r": 0.6,
+"s": [
+[
+0.0,
+"Invasion des Chatham."
+],
+[
+1.56,
+"Le 19 novembre 1835, environ 500 Māori ngāti mutunga et ngāti tama arrivent aux Chatham sur le Lord Rodney, bientôt suivis d'environ 400 autres le 5 décembre."
+],
+[
+10.15,
+"De 160 à 300 Moriori sont tués selon les estimations, et les survivants sont asservis."
 ]
 ]
 },
@@ -5360,6 +10846,135 @@
 ]
 ]
 },
+"evt-1835-revolte-des-males-a-salvador": {
+"d": 19.04,
+"h": "0e93186a85",
+"r": 0.83,
+"s": [
+[
+0.0,
+"Révolte des Malês à Salvador."
+],
+[
+1.98,
+"En janvier 1835, pendant le ramadan, plus de 600 esclaves et affranchis africains musulmans, en majorité nagôs, yorubas, se soulèvent à Salvador de Bahia."
+],
+[
+11.43,
+"La révolte est écrasée."
+],
+[
+12.95,
+"Quatre insurgés sont condamnés à mort, d'autres à la prison, aux travaux forcés ou au fouet, et deux cents sont déportés vers l'Afrique."
+]
+]
+},
+"evt-1836-confederation-peruvio-bolivienne": {
+"d": 20.72,
+"h": "d8ef7a8aa6",
+"r": 0.82,
+"s": [
+[
+0.0,
+"Confédération péruvio-bolivienne."
+],
+[
+2.42,
+"Le maréchal Andrés de Santa Cruz, président de la Bolivie, entre à Lima le 15 août 1836 et décrète la Confédération le 28 octobre 1836."
+],
+[
+11.29,
+"Le pacte de Tacna, entre le 18 avril et le premier mai 1837, l'institutionnalise."
+],
+[
+16.6,
+"Elle réunit le Nord-Pérou, le Sud-Pérou et la Bolivie sous un Protecteur suprême."
+]
+]
+},
+"evt-1836-effondrement-d-oyo": {
+"d": 5.84,
+"h": "983f3bc661",
+"r": 0.82,
+"s": [
+[
+0.0,
+"En 1836. Effondrement d'Oyo. Oyo-Ile est abandonnée sous la pression d'Ilorin et du jihad peul."
+]
+]
+},
+"evt-1836-independance-du-texas": {
+"d": 12.16,
+"h": "6790fdda76",
+"r": 0.82,
+"s": [
+[
+0.0,
+"Indépendance du Texas. Le Texas déclare son indépendance le 2 mars 1836."
+],
+[
+5.17,
+"L'Alamo tombe le 6 mars et Santa Anna est vaincu à San Jacinto le 21 avril."
+],
+[
+9.48,
+"La république existe jusqu'en 1845."
+]
+]
+},
+"evt-1837-rebellions-de-1837-1838-au-canada": {
+"d": 15.12,
+"h": "25849c6235",
+"r": 0.87,
+"s": [
+[
+0.0,
+"Rébellions de 1837 à 1838 au Canada."
+],
+[
+3.06,
+"Les Patriotes du Bas-Canada et les réformistes du Haut-Canada se soulèvent de 1837 à 1838."
+],
+[
+9.13,
+"Le rapport Durham de 1839 débouche sur l'Acte d'Union de 1840 et la Province du Canada en 1841."
+]
+]
+},
+"evt-1837-traite-de-la-tafna": {
+"d": 25.2,
+"h": "e6d3fbe288",
+"r": 0.84,
+"s": [
+[
+0.0,
+"Traité de la Tafna."
+],
+[
+1.58,
+"En 1837, l'émir Abd el-Kader, qui combat la conquête française, signe avec le général Bugeaud le traité de la Tafna : en échange de sa reconnaissance de la souveraineté française en Afrique, la France lui reconnaît l'administration d'environ deux tiers de l'ancienne régence d'Alger, province d'Oran hors quelques ports, Titteri, partie de la province d'Alger."
+],
+[
+20.18,
+"La guerre reprend fin 1839. Abd el-Kader se rend en 1847."
+]
+]
+},
+"evt-1838-grand-trek": {
+"d": 10.24,
+"h": "bc85132184",
+"r": 0.87,
+"s": [
+[
+0.0,
+"Grand Trek. À partir de 1835, les Voortrekkers quittent la colonie du Cap."
+],
+[
+5.09,
+"Le 16 décembre 1838, ils battent les Zoulous à la rivière Ncome, Blood River."
+]
+]
+},
 "evt-1838-la-piste-des-larmes": {
 "d": 14.4,
 "h": "a6832a91ec",
@@ -5382,6 +10997,25 @@
 ]
 ]
 },
+"evt-1838-massacre-de-myall-creek": {
+"d": 17.12,
+"h": "444ca87dc4",
+"r": 0.87,
+"s": [
+[
+0.0,
+"Massacre de Myall Creek. Le 10 juin 1838, au moins 28 Aborigènes désarmés sont tués."
+],
+[
+6.25,
+"Sept hommes sont pendus le 18 décembre 1838 : un cas rare de poursuites."
+],
+[
+11.01,
+"Le massacre de Waterloo Creek, la même année, fait de 40 à plus de 100 morts selon les estimations et n'est pas poursuivi."
+]
+]
+},
 "evt-1839-premiere-guerre-de-l-opium": {
 "d": 10.48,
 "h": "d3d1d367f7",
@@ -5398,6 +11032,29 @@
 [
 6.15,
 "Le traité de Nankin, 1842, cède Hong Kong et ouvre cinq ports."
+]
+]
+},
+"evt-1839-yungay-et-fin-de-la-confederation": {
+"d": 18.08,
+"h": "dd5108c4f7",
+"r": 0.69,
+"s": [
+[
+0.0,
+"Yungay et fin de la Confédération."
+],
+[
+2.18,
+"Le 20 janvier 1839, l'Armée unie restauratrice, Chili et Pérou, avec Bulnes et Gamarra, bat Santa Cruz à Yungay."
+],
+[
+9.49,
+"Gamarra annonce la dissolution de la Confédération le 25 août 1839."
+],
+[
+13.88,
+"José Miguel de Velasco la déclare dissoute le 26 octobre 1839."
 ]
 ]
 },
@@ -5424,6 +11081,21 @@
 ]
 ]
 },
+"evt-1840-zanzibar-capitale-d-oman": {
+"d": 10.64,
+"h": "8816ba03bf",
+"r": 0.86,
+"s": [
+[
+0.0,
+"Zanzibar, capitale d'Oman."
+],
+[
+2.48,
+"Le sultan Saïd transfère progressivement sa cour de Mascate à Zanzibar, années 1830 à 1840, cœur du commerce d'esclaves et d'ivoire est-africain."
+]
+]
+},
 "evt-1842-protectorat-francais-de-tahiti": {
 "d": 14.96,
 "h": "5c2a3b5deb",
@@ -5440,6 +11112,28 @@
 [
 9.95,
 "Il est ratifié en mars 1843, mais l'annexion de novembre 1843 est désavouée."
+]
+]
+},
+"evt-1843-affaire-de-wairau": {
+"d": 14.88,
+"h": "06cb10be51",
+"n": [
+"New"
+],
+"r": 0.72,
+"s": [
+[
+0.0,
+"Affaire de Wairau."
+],
+[
+1.54,
+"Le 17 juin 1843, à Tuamarina, l'affrontement de Wairau oppose des colons de Nelson et des Ngāti Toa pour des terres de la vallée de Wairau revendiquées par la New Zealand Company."
+],
+[
+11.76,
+"Quatre Māori et 22 Européens sont tués."
 ]
 ]
 },
@@ -5500,6 +11194,40 @@
 ]
 ]
 },
+"evt-1846-abolition-de-l-esclavage-en-tunisie": {
+"d": 17.6,
+"h": "64681abe00",
+"r": 0.87,
+"s": [
+[
+0.0,
+"Abolition de l'esclavage en Tunisie."
+],
+[
+2.32,
+"La régence de Tunis interdit la vente et l'exportation d'esclaves en 1841, déclare libres les enfants nés d'esclaves en décembre 1842, puis abolit l'esclavage par le décret du 23 janvier 1846."
+],
+[
+14.58,
+"Un second décret d'abolition est pris en 1890."
+]
+]
+},
+"evt-1847-independance-du-liberia": {
+"d": 8.4,
+"h": "875f9c7457",
+"r": 0.85,
+"s": [
+[
+0.0,
+"Indépendance du Liberia."
+],
+[
+1.62,
+"La colonie de l'American Colonization Society devient une république, 1847, dominée par les colons afro-américains."
+]
+]
+},
 "evt-1847-soulevement-maya-du-yucatan-guerre-des-castes": {
 "d": 17.68,
 "h": "5a468e13fc",
@@ -5520,6 +11248,98 @@
 [
 13.18,
 "L'armée mexicaine l'occupe en 1901, et les derniers combats datent de 1933."
+]
+]
+},
+"evt-1848-abolition-de-l-esclavage-dans-les-colonies-francaises": {
+"d": 22.8,
+"h": "fbba86206e",
+"r": 0.77,
+"s": [
+[
+0.0,
+"Abolition de l'esclavage dans les colonies françaises."
+],
+[
+2.62,
+"En avril 1848, sous l'impulsion de Victor Schœlcher, la Deuxième République abolit par décret l'esclavage dans les colonies françaises."
+],
+[
+9.75,
+"Près de 250000 personnes sont libérées."
+],
+[
+12.27,
+"Une première abolition, décidée en 1794 à la suite de la révolte des esclaves de Saint-Domingue, avait été annulée en 1802."
+],
+[
+19.8,
+"Une loi de 1849 indemnise les propriétaires."
+]
+]
+},
+"evt-1848-grande-mahele-hawaienne": {
+"d": 14.4,
+"h": "724d579a3a",
+"r": 0.82,
+"s": [
+[
+0.0,
+"Grande Māhele hawaïenne. En 1848, la Grande Māhele engage le partage des terres entre le roi et les chefs."
+],
+[
+6.21,
+"Le Kuleana Act de 1850 permet ensuite aux roturiers de réclamer des titres, qui couvrent moins de 1 pour cent des terres, environ 28000 acres."
+]
+]
+},
+"evt-1848-parlement-de-francfort": {
+"d": 23.12,
+"h": "88f98f3202",
+"r": 0.81,
+"s": [
+[
+0.0,
+"Parlement de Francfort."
+],
+[
+1.56,
+"Le Parlement de Francfort, élu par les hommes adultes indépendants, se réunit le 18 mai 1848 à l'église Saint-Paul pour préparer l'unité allemande."
+],
+[
+9.95,
+"Il élit l'archiduc Jean d'Autriche comme régent d'Empire, et adopte en mars 1849 une constitution proposant une monarchie héréditaire que le roi de Prusse refuse."
+],
+[
+18.52,
+"L'assemblée est dispersée à Stuttgart par les troupes du Wurtemberg le 18 juin 1849."
+]
+]
+},
+"evt-1848-revolution-de-fevrier-a-paris": {
+"d": 26.8,
+"h": "d4a9c094d2",
+"r": 0.75,
+"s": [
+[
+0.0,
+"Révolution de février à Paris."
+],
+[
+1.6,
+"Des manifestations contre l'interdiction des banquets réformateurs éclatent à Paris le 22 février 1848."
+],
+[
+7.19,
+"Le soir du 23, une fusillade devant le ministère des Affaires étrangères, boulevard des Capucines, fait entre une vingtaine et une cinquantaine de morts."
+],
+[
+14.17,
+"Louis-Philippe abdique et quitte le pays le 24 février, et la Deuxième République est proclamée."
+],
+[
+19.09,
+"Le mouvement gagne une grande partie de l'Europe, sans toucher notamment la Russie ni l'Empire ottoman, et il se solde en grande partie par des échecs et une répression."
 ]
 ]
 },
@@ -5561,6 +11381,146 @@
 ]
 ]
 },
+"evt-1851-premier-traite-de-fort-laramie": {
+"d": 26.48,
+"h": "830b3b4a58",
+"n": [
+"Hills"
+],
+"r": 0.83,
+"s": [
+[
+0.0,
+"Premier traité de Fort Laramie."
+],
+[
+1.86,
+"Le 17 septembre 1851, à Horse Creek, huit nations des Plaines, Lakotas, Cheyennes, Arapahos, Crows, Assiniboines, Mandans, Hidatsas, Arikaras, signent avec les États-Unis un traité qui délimite le territoire de chacune, Black Hills comprises pour les Lakotas, et autorise le passage des colons, des routes et des forts contre une rente annuelle, que le Sénat ramène de 50 à 10 ans."
+],
+[
+23.12,
+"Les ruées vers l'or et l'avancée des colons le vident rapidement de sa portée."
+]
+]
+},
+"evt-1852-jihad-d-el-hadj-omar": {
+"d": 6.8,
+"h": "70d130a660",
+"r": 0.76,
+"s": [
+[
+0.0,
+"En 1852. Jihad d'El Hadj Omar. Le cheikh tidjane lance sa guerre sainte : naissance de l'empire toucouleur."
+]
+]
+},
+"evt-1853-annexion-de-la-nouvelle-caledonie": {
+"d": 8.88,
+"h": "fe946e37e7",
+"r": 0.77,
+"s": [
+[
+0.0,
+"Annexion de la Nouvelle-Calédonie."
+],
+[
+2.13,
+"Le 24 septembre 1853, l'amiral Febvrier Despointes prend possession de la Nouvelle-Calédonie au nom de la France."
+]
+]
+},
+"evt-1853-guerre-de-crimee": {
+"d": 21.76,
+"h": "dd78cb5ed9",
+"r": 0.81,
+"s": [
+[
+0.0,
+"Guerre de Crimée."
+],
+[
+1.46,
+"La guerre de Crimée commence à l'automne 1853 par une déclaration de guerre de l'Empire ottoman à la Russie, après l'occupation des principautés danubiennes par les troupes russes."
+],
+[
+9.73,
+"La date exacte de cette déclaration est discutée."
+],
+[
+12.43,
+"La France et le Royaume-Uni entrent en guerre contre la Russie fin mars 1854, et Sébastopol tombe début septembre 1855, après un siège d'environ onze mois."
+]
+]
+},
+"evt-1854-revolte-d-eureka": {
+"d": 23.6,
+"h": "ae4c4f6d35",
+"r": 0.78,
+"s": [
+[
+0.0,
+"Révolte d'Eureka."
+],
+[
+1.56,
+"Le 3 décembre 1854, à Ballarat, les forces coloniales attaquent le retranchement des mineurs révoltés contre la taxe sur les licences d'or, 30 shillings par mois, instaurée en 1851."
+],
+[
+12.51,
+"L'affrontement fait entre 22 et 27 morts selon les comptes, en majorité parmi les insurgés."
+],
+[
+17.6,
+"Environ 120 personnes sont arrêtées et treize sont jugées pour haute trahison, puis acquittées en 1855."
+]
+]
+},
+"evt-1855-revolte-des-santals-hul": {
+"d": 25.04,
+"h": "c6c324f53d",
+"r": 0.72,
+"s": [
+[
+0.0,
+"Révolte des Santals, Hul."
+],
+[
+1.64,
+"Le 30 juin 1855, les frères Sidhu et Kanhu Murmu soulèvent des milliers de Santals, peuple adivasi de l'actuel Jharkhand, contre les zamindars, les prêteurs et la Compagnie des Indes orientales."
+],
+[
+12.11,
+"Réprimée au début de 1856, la révolte aurait fait plus de 15000 morts."
+],
+[
+16.59,
+"Le district des Santal Parganas est ensuite créé, et une loi de 1876 protège les terres santales."
+],
+[
+22.3,
+"Le 30 juin est commémoré au Jharkhand, Hul Diwas."
+]
+]
+},
+"evt-1855-tewodros-ii-empereur-d-ethiopie": {
+"d": 11.92,
+"h": "01024457ba",
+"r": 0.63,
+"s": [
+[
+0.0,
+"Tewodros deux, empereur d'Éthiopie."
+],
+[
+2.1,
+"Couronné en 1855, Tewodros deux met fin au Zemene Mesafint, l' ère des princes, et engage des réformes."
+],
+[
+9.14,
+"Il se suicide à Magdala en 1868."
+]
+]
+},
 "evt-1856-fin-de-l-esclavage-des-roms-en-moldavie-et-en-valachie": {
 "d": 30.24,
 "h": "3c06135ced",
@@ -5581,6 +11541,48 @@
 [
 25.94,
 "Les Roms des deux principautés sont alors estimés à 200000 à 250000 personnes."
+]
+]
+},
+"evt-1856-traite-de-paris": {
+"d": 19.28,
+"h": "d27266dd6a",
+"r": 0.83,
+"s": [
+[
+0.0,
+"Traité de Paris. Signé le 30 mars 1856 au congrès de Paris, le traité met fin à la guerre de Crimée."
+],
+[
+6.27,
+"Il neutralise la mer Noire, rend à la Moldavie le sud de la Bessarabie et maintient les principautés danubiennes sous souveraineté ottomane nominale."
+],
+[
+13.83,
+"La Russie renonce à son influence sur ces principautés et à son droit de protéger les chrétiens de l'Empire ottoman."
+]
+]
+},
+"evt-1857-constitution-de-1857-et-guerre-de-reforme": {
+"d": 24.48,
+"h": "73694545a5",
+"r": 0.83,
+"s": [
+[
+0.0,
+"Constitution de 1857 et guerre de Réforme."
+],
+[
+3.22,
+"La Constitution libérale est jurée par le Congrès constituant le 5 février 1857 et entre en vigueur le 16 septembre 1857."
+],
+[
+10.89,
+"La guerre de Réforme commence en décembre 1857 avec le Plan de Tacubaya et oppose libéraux et conservateurs jusqu'à la victoire libérale de Calpulalpan, le 22 décembre 1860."
+],
+[
+21.28,
+"Les libéraux regagnent la capitale en janvier 1861."
 ]
 ]
 },
@@ -5623,6 +11625,124 @@
 [
 5.89,
 "Le Kīngitanga vise à garder les terres entre les mains des Māori."
+]
+]
+},
+"evt-1859-de-l-origine-des-especes": {
+"d": 12.24,
+"h": "1d2ecd4f06",
+"r": 0.82,
+"s": [
+[
+0.0,
+"De l'origine des espèces."
+],
+[
+1.66,
+"Charles Darwin publie De l'origine des espèces, mis en vente entre le 22 et le 24 novembre 1859 chez John Murray, au Royaume-Uni."
+],
+[
+9.48,
+"Le premier tirage est de 1250 exemplaires."
+]
+]
+},
+"evt-1859-solferino-et-armistice-de-villafranca": {
+"d": 20.88,
+"h": "0d11750e69",
+"r": 0.84,
+"s": [
+[
+0.0,
+"Solferino et armistice de Villafranca."
+],
+[
+2.5,
+"La bataille de Solferino, le 24 juin 1859, voit la victoire franco-piémontaise sur l'armée autrichienne de François-Joseph."
+],
+[
+9.85,
+"L'armistice de Villafranca, signé entre le 11 et le 12 juillet, laisse la Lombardie au Piémont mais non la Vénétie, ce qui conduit Cavour à démissionner."
+],
+[
+17.98,
+"Les pertes sont données en fourchettes variables selon les estimations."
+]
+]
+},
+"evt-1860-expedition-des-mille": {
+"d": 9.36,
+"h": "25ec391b7d",
+"r": 0.88,
+"s": [
+[
+0.0,
+"Expédition des Mille."
+],
+[
+1.58,
+"Garibaldi débarque à Marsala en mai 1860 et conquiert le royaume des Deux-Siciles, rattaché ensuite au royaume de Sardaigne par plébiscite."
+]
+]
+},
+"evt-1860-sac-du-palais-d-ete": {
+"d": 10.88,
+"h": "23aea578c4",
+"r": 0.73,
+"s": [
+[
+0.0,
+"En 1860. Sac du palais d'Été."
+],
+[
+2.95,
+"Deuxième guerre de l'opium : les troupes franco-britanniques incendient le Yuanmingyuan."
+],
+[
+7.47,
+"La Russie obtient la Mandchourie extérieure, dont la région de l'Oussouri."
+]
+]
+},
+"evt-1861-emancipation-des-serfs-en-russie": {
+"d": 21.52,
+"h": "246d3f259d",
+"r": 0.8,
+"s": [
+[
+0.0,
+"Émancipation des serfs en Russie."
+],
+[
+2.14,
+"Le 3 mars 1861, 19 février selon l'ancien calendrier russe, Alexandre deux publie le manifeste d'émancipation des serfs, qui libère plus de 23 millions de personnes."
+],
+[
+11.25,
+"Les paysans doivent racheter leurs lots par des paiements étalés sur 49 ans, l'État avançant l'essentiel de la somme aux propriétaires."
+],
+[
+17.62,
+"Dans de nombreuses localités, les paysans refusent de croire à l'authenticité du texte."
+]
+]
+},
+"evt-1861-emancipation-des-serfs-en-russie-asie": {
+"d": 14.8,
+"h": "477d985ffd",
+"r": 0.85,
+"s": [
+[
+0.0,
+"Abolition du servage en Russie."
+],
+[
+1.94,
+"Alexandre deux libère plus de 23 millions de personnes, serfs privés, serfs de domaine et domestiques, par le manifeste du 3 mars 1861, 19 février, calendrier julien."
+],
+[
+11.94,
+"Les serfs de l'État sont libérés en 1866."
 ]
 ]
 },
@@ -5680,6 +11800,67 @@
 ]
 ]
 },
+"evt-1861-proclamation-du-royaume-d-italie": {
+"d": 17.92,
+"h": "1b37bdca67",
+"r": 0.87,
+"s": [
+[
+0.0,
+"Proclamation du royaume d'Italie."
+],
+[
+2.16,
+"Le 17 mars 1861, le Parlement réuni à Turin proclame Victor-Emmanuel deux roi d'Italie."
+],
+[
+7.73,
+"Le royaume rassemble alors le Piémont-Sardaigne, la Lombardie, l'Italie centrale et le royaume des Deux-Siciles."
+],
+[
+12.65,
+"La Vénétie et Rome restent hors de son territoire, et Rome devient capitale en 1871."
+]
+]
+},
+"evt-1862-bataille-de-puebla": {
+"d": 13.6,
+"h": "e2e89d3b07",
+"r": 0.73,
+"s": [
+[
+0.0,
+"Bataille de Puebla."
+],
+[
+1.58,
+"Le 5 mai 1862, l'armée mexicaine de Zaragoza repousse l'armée française, lors de l'intervention décidée après la suspension du paiement de la dette."
+],
+[
+9.95,
+"La France poursuit l'intervention et prend Puebla en 1863."
+]
+]
+},
+"evt-1862-guerre-des-dakotas-de-1862": {
+"d": 15.2,
+"h": "c002fc2ead",
+"r": 0.84,
+"s": [
+[
+0.0,
+"Guerre des Dakotas de 1862."
+],
+[
+2.38,
+"Du 18 août au 26 septembre 1862, des Dakotas se soulèvent dans le Minnesota après des retards de paiements et la famine."
+],
+[
+9.83,
+"Trente-huit hommes sont pendus à Mankato le 26 décembre. Les Dakotas sont ensuite expulsés du Minnesota."
+]
+]
+},
 "evt-1862-raid-peruvien-a-rapa-nui": {
 "d": 16.24,
 "h": "6a964baf20",
@@ -5696,6 +11877,29 @@
 [
 7.37,
 "La traite péruvienne, 1862 à 1863, concerne environ 3600 Polynésiens, dont la plupart meurent de maladie et de mauvais traitements."
+]
+]
+},
+"evt-1863-abolition-de-l-esclavage-au-suriname-et-aux-antilles-neerlan": {
+"d": 16.96,
+"h": "3b34e43758",
+"r": 0.84,
+"s": [
+[
+0.0,
+"Abolition de l'esclavage au Suriname et aux Antilles néerlandaises."
+],
+[
+3.54,
+"En 1863, les Pays-Bas abolissent l'esclavage au Suriname et dans les Antilles néerlandaises."
+],
+[
+8.39,
+"Au Suriname, les personnes libérées doivent encore travailler dix ans sur les plantations, jusqu'en 1873."
+],
+[
+13.96,
+"La date est commémorée chaque année par la fête de Keti Koti."
 ]
 ]
 },
@@ -5734,6 +11938,44 @@
 [
 12.98,
 "Environ 15000 meurent pendant les contrats."
+]
+]
+},
+"evt-1863-proclamation-d-emancipation-et-gettysburg": {
+"d": 19.12,
+"h": "886cc1e698",
+"r": 0.82,
+"s": [
+[
+0.0,
+"Proclamation d'émancipation et Gettysburg."
+],
+[
+2.5,
+"Le premier janvier 1863, la proclamation d'émancipation de Lincoln déclare libres les personnes asservies dans les territoires confédérés."
+],
+[
+9.89,
+"Du premier au 3 juillet 1863, la bataille de Gettysburg, Pennsylvanie, arrête l'invasion du Nord par Lee."
+],
+[
+16.36,
+"Environ quatre millions de personnes sont libérées par la guerre."
+]
+]
+},
+"evt-1864-bagne-et-nickel-en-nouvelle-caledonie": {
+"d": 15.12,
+"h": "0f5b67c3e8",
+"r": 0.8,
+"s": [
+[
+0.0,
+"Bagne et nickel en Nouvelle-Calédonie."
+],
+[
+1.88,
+"Jules Garnier découvre le nickel en Nouvelle-Calédonie, sur le Diahot, en 1864, 1866 pour la garniérite selon d'autres datations, et la colonie devient un bagne : le premier convoi de forçats arrive le 5 janvier 1864."
 ]
 ]
 },
@@ -5822,6 +12064,124 @@
 ]
 ]
 },
+"evt-1864-sand-creek": {
+"d": 17.76,
+"h": "d87670611e",
+"r": 0.77,
+"s": [
+[
+0.0,
+"Sand Creek."
+],
+[
+0.92,
+"Le 29 novembre 1864, le colonel John Chivington attaque avec environ 675 hommes un campement d'environ 750 Cheyennes et Arapahos sur Big Sandy Creek, près du fort Lyon."
+],
+[
+11.57,
+"Plus de 230 personnes sont tuées, en majorité des femmes, des enfants et des personnes âgées, les estimations varient."
+]
+]
+},
+"evt-1865-fin-de-l-annexion-espagnole-de-saint-domingue": {
+"d": 14.4,
+"h": "d749be1569",
+"r": 0.74,
+"s": [
+[
+0.0,
+"Fin de l'annexion espagnole de Saint-Domingue."
+],
+[
+2.28,
+"Annexée par l'Espagne en 1861, la République dominicaine mène à partir d'août 1863 la guerre de la Restauration."
+],
+[
+9.49,
+"L'Espagne se retire en 1865 et Haïti reconnaît l'indépendance en 1867."
+]
+]
+},
+"evt-1865-fin-de-la-confederation-et-abolition-de-l-esclavage": {
+"d": 21.92,
+"h": "cdfce5ae3b",
+"r": 0.8,
+"s": [
+[
+0.0,
+"Fin de la Confédération et abolition de l'esclavage. Lee se rend à Appomattox le 9 avril 1865."
+],
+[
+6.61,
+"Lincoln, blessé par balle le 14 avril, meurt le lendemain. La Confédération est dissoute le 5 mai 1865."
+],
+[
+13.01,
+"Le treizième amendement, adopté par le Congrès le 31 janvier 1865, est ratifié le 6 décembre 1865 : l'esclavage est aboli dans tout le pays."
+]
+]
+},
+"evt-1865-rebellion-de-morant-bay": {
+"d": 15.84,
+"h": "ed31c41825",
+"r": 0.77,
+"s": [
+[
+0.0,
+"Rébellion de Morant Bay. Le 11 octobre 1865, Paul Bogle conduit une foule au tribunal de Morant Bay."
+],
+[
+6.21,
+"La milice tire, le bâtiment est incendié. La répression sous la loi martiale fait des centaines de morts."
+],
+[
+11.39,
+"George William Gordon est pendu le 23 octobre et Bogle le 24 ou le 25."
+]
+]
+},
+"evt-1866-guerre-de-red-cloud": {
+"d": 14.64,
+"h": "b77562315f",
+"r": 0.88,
+"s": [
+[
+0.0,
+"Guerre de Red Cloud. La guerre de la piste Bozeman commence en 1866."
+],
+[
+4.87,
+"Les forts de la piste sont évacués en août 1868."
+],
+[
+8.43,
+"Red Cloud signe ensuite, en novembre 1868, le traité de Fort Laramie, qui entérine l'abandon de la piste."
+]
+]
+},
+"evt-1867-achat-de-l-alaska": {
+"d": 23.84,
+"h": "19bcd1cf6a",
+"r": 0.8,
+"s": [
+[
+0.0,
+"Achat de l'Alaska."
+],
+[
+1.56,
+"Le traité est signé le 30 mars 1867 : la Russie cède à Washington l'Amérique russe, l'Alaska, pour 7,2 millions de dollars."
+],
+[
+9.09,
+"Le transfert a lieu le 18 octobre 1867."
+],
+[
+12.15,
+"Selon les estimations russes reprises à Washington, l'Alaska compte alors environ 60000 habitants, dont quelque 50000 Autochtones vivant hors de l'autorité de la compagnie russe, qui n'y entretient qu'une vingtaine de postes côtiers."
+]
+]
+},
 "evt-1867-confederation-canadienne": {
 "d": 15.04,
 "h": "8a6ad7681b",
@@ -5856,6 +12216,28 @@
 ]
 ]
 },
+"evt-1868-guerres-de-titokowaru-et-de-te-kooti": {
+"d": 15.2,
+"h": "cf9f48b1ab",
+"n": [
+"Kooti"
+],
+"r": 0.68,
+"s": [
+[
+0.0,
+"Guerres de Tītokowaru et de Te Kooti."
+],
+[
+2.48,
+"La guerre de Tītokowaru, juin 1868 à 1869, en Taranaki puis celle de Te Kooti, 1868 à 1872."
+],
+[
+11.32,
+"Les guerres sont généralement tenues pour terminées en 1872, quand le roi māori accorde refuge à Te Kooti."
+]
+]
+},
 "evt-1868-restauration-de-meiji": {
 "d": 9.76,
 "h": "cf0d3e12b9",
@@ -5868,6 +12250,82 @@
 [
 1.62,
 "Fin du shogunat, restitution du pouvoir à l'empereur en 1867, Serment impérial en 1868: le Japon se modernise rapidement."
+]
+]
+},
+"evt-1868-traite-de-bosque-redondo": {
+"d": 10.8,
+"h": "00029a6d89",
+"r": 0.83,
+"s": [
+[
+0.0,
+"Traité de Bosque Redondo."
+],
+[
+2.14,
+"Le premier juin 1868, les Diné signent à Fort Sumner un traité qui leur permet de rentrer sur une partie de leurs terres."
+],
+[
+8.44,
+"Ils recréent une réserve au cœur de leur territoire."
+]
+]
+},
+"evt-1869-ouverture-du-canal-de-suez": {
+"d": 6.32,
+"h": "edd5aa3639",
+"r": 0.84,
+"s": [
+[
+0.0,
+"En 1869. Ouverture du canal de Suez. Le canal transforme la géopolitique de l'Égypte et de la mer Rouge."
+]
+]
+},
+"evt-1870-guerre-franco-prussienne": {
+"d": 27.2,
+"h": "917bc54fad",
+"r": 0.81,
+"s": [
+[
+0.0,
+"Guerre franco-prussienne. La France déclare la guerre à la Prusse le 19 juillet 1870."
+],
+[
+5.34,
+"Après la bataille de Sedan, premier septembre, Napoléon trois capitule le 2 septembre avec environ 104000 soldats."
+],
+[
+11.55,
+"Le siège de Paris commence le 19 septembre, et la capitale capitule le 28 janvier 1871."
+],
+[
+18.03,
+"Le traité de Francfort, 10 mai 1871, impose à la France une forte indemnité et la cession de la plus grande partie de l'Alsace et d'une partie de la Lorraine."
+]
+]
+},
+"evt-1871-commune-de-paris": {
+"d": 20.96,
+"h": "5a50d887ef",
+"r": 0.85,
+"s": [
+[
+0.0,
+"Commune de Paris. L'insurrection de la Commune de Paris dure du 18 mars au 28 mai 1871."
+],
+[
+6.23,
+"La semaine sanglante, offensive de l'armée versaillaise à partir du 21 mai, mène à la reprise de la ville."
+],
+[
+11.49,
+"Le bilan de la répression varie selon les sources, souvent entre 10000 et 15000 communards tués ou exécutés."
+],
+[
+16.88,
+"La Commune fait elle-même exécuter une centaine d'otages, dont l'archevêque Georges Darboy."
 ]
 ]
 },
@@ -5887,6 +12345,21 @@
 [
 9.37,
 "L'Empire allemand dure jusqu'à la révolution de novembre 1918, qui conduit à l'abdication de Guillaume deux et à la proclamation de la république."
+]
+]
+},
+"evt-1871-traites-numerotes-du-canada": {
+"d": 13.2,
+"h": "34420fbc87",
+"r": 0.81,
+"s": [
+[
+0.0,
+"Traités numérotés du Canada. Le traité no 1 est signé le 3 août 1871."
+],
+[
+5.11,
+"Onze traités sont conclus jusqu'en 1921, no 11 : 27 juin au 22 août 1921, couvrant les Prairies, le Nord de l'Ontario et le Nord-Ouest."
 ]
 ]
 },
@@ -5936,6 +12409,29 @@
 ]
 ]
 },
+"evt-1875-reddition-de-quanah-parker": {
+"d": 23.52,
+"h": "21aeee0d9a",
+"r": 0.79,
+"s": [
+[
+0.0,
+"Reddition de Quanah Parker."
+],
+[
+1.98,
+"La guerre de la rivière Rouge, 1874 à 1875, oppose l'armée américaine aux Comanches, Kiowas, Cheyennes du Sud et Arapahos."
+],
+[
+10.33,
+"À Palo Duro Canyon, en 1874, les troupes capturent environ 1400 chevaux et en abattent la plupart."
+],
+[
+16.83,
+"Fin mai et début juin 1875, Quanah Parker conduit à Fort Sill les Quahadis, dernière grande bande libre des Plaines du Sud."
+]
+]
+},
 "evt-1876-little-bighorn": {
 "d": 19.52,
 "h": "95aac307e3",
@@ -5956,6 +12452,82 @@
 [
 15.34,
 "Les pertes autochtones sont estimées de 32 à environ 50 morts selon les sources."
+]
+]
+},
+"evt-1876-loi-sur-les-indiens": {
+"d": 19.36,
+"h": "c1586671a0",
+"r": 0.67,
+"s": [
+[
+0.0,
+"Loi sur les Indiens."
+],
+[
+1.56,
+"Le Parlement du Canada adopte en 1876 la Loi sur les Indiens, qui regroupe des lois coloniales antérieures et vise l'assimilation : elle définit qui a le statut légal d' Indien, encadre les réserves et organise l' émancipation, la perte du statut."
+],
+[
+14.21,
+"Elle est modifiée notamment en 1884, 1951 et 1985."
+]
+]
+},
+"evt-1876-traite-no-6": {
+"d": 25.68,
+"h": "0328faf97a",
+"r": 0.8,
+"s": [
+[
+0.0,
+"Traité no 6."
+],
+[
+1.42,
+"Signé à Fort Carlton en août 1876, le 23 ou le 28 selon les sources, et à Fort Pitt en septembre, il couvre l'Alberta et la Saskatchewan centrales."
+],
+[
+10.87,
+"Il promet une aide en cas de famine ou d'épidémie et une armoire à pharmacie."
+],
+[
+14.57,
+"Rédigé seulement en anglais, il est lu différemment : le Canada s'en tient au texte écrit, tandis que la tradition orale des signataires y voit un partage des terres et des promesses verbales de même valeur, comme le droit à des soins de santé."
+]
+]
+},
+"evt-1877-guerre-russo-turque-de-1877-1878": {
+"d": 17.76,
+"h": "af0da14e30",
+"r": 0.77,
+"s": [
+[
+0.0,
+"Guerre russo-turque de 1877 à 1878. Le 24 avril 1877, la Russie déclare la guerre à l'Empire ottoman."
+],
+[
+8.61,
+"Le traité de San Stefano, signé le 3 mars 1878, reconnaît l'indépendance de la Roumanie, de la Serbie et du Monténégro et crée une grande Bulgarie autonome."
+]
+]
+},
+"evt-1877-traite-no-7": {
+"d": 17.6,
+"h": "9c0eba78e8",
+"r": 0.81,
+"s": [
+[
+0.0,
+"Traité no 7."
+],
+[
+1.58,
+"Le 22 septembre 1877, à Blackfoot Crossing, les Siksika, Pieds-Noirs, Kainai, Gens-du-Sang, Piikani, Tsuut'ina et Stoney-Nakoda signent le traité no 7."
+],
+[
+12.31,
+"Le Canada y voit la cession du sud de l'Alberta, les nations signataires un accord de paix et de partage des terres."
 ]
 ]
 },
@@ -5986,6 +12558,25 @@
 ]
 ]
 },
+"evt-1878-congres-de-berlin": {
+"d": 17.76,
+"h": "8f0a559814",
+"r": 0.88,
+"s": [
+[
+0.0,
+"Congrès de Berlin."
+],
+[
+1.62,
+"Le congrès de Berlin se tient du 13 juin au 13 juillet 1878 et révise le traité de San Stefano sous la pression des grandes puissances."
+],
+[
+9.47,
+"Le traité du 13 juillet divise la Bulgarie en une principauté, tributaire du sultan, et une Roumélie orientale placée sous un régime d'administration spécial."
+]
+]
+},
 "evt-1878-insurrection-kanak-de-1878": {
 "d": 30.72,
 "h": "4090818972",
@@ -6006,6 +12597,29 @@
 [
 18.43,
 "La guerre fait environ 200 morts européens et, selon les estimations, de 600 à plus d'un millier de morts kanak. 1000 à 1500 Kanak sont déportés, notamment à l'île des Pins et à Bélep, et les terres des insurgés sont confisquées."
+]
+]
+},
+"evt-1879-annexion-du-royaume-de-ryukyu": {
+"d": 24.32,
+"h": "22d4e1e997",
+"r": 0.73,
+"s": [
+[
+0.0,
+"Annexion du royaume de Ryūkyū."
+],
+[
+1.98,
+"Tributaire de la Chine depuis 1372 et envahi par le clan Satsuma en 1609, le royaume de Ryūkyū devient un domaine japonais en 1872, puis est annexé en 1879 et transformé en préfecture d'Okinawa."
+],
+[
+15.01,
+"Le roi Shō Tai est installé à Tokyo."
+],
+[
+17.11,
+"Des dignitaires ryukyuans adressent des pétitions au gouvernement japonais pour revenir à l'ancienne double allégeance, et la Chine des Qing proteste."
 ]
 ]
 },
@@ -6086,6 +12700,25 @@
 ]
 ]
 },
+"evt-1879-travailleurs-indiens-aux-fidji": {
+"d": 11.12,
+"h": "4ce52d6d3c",
+"r": 0.78,
+"s": [
+[
+0.0,
+"Travailleurs indiens aux Fidji."
+],
+[
+2.04,
+"En 1879 arrive le premier convoi de travailleurs indiens sous contrat, 481 personnes."
+],
+[
+7.71,
+"Environ 62000 suivent en 37 ans, jusqu'en 1916."
+]
+]
+},
 "evt-1880-genocide-des-selk-nam": {
 "d": 25.12,
 "h": "406a88654f",
@@ -6102,6 +12735,36 @@
 [
 17.81,
 "Les survivants sont regroupés dans des missions salésiennes, dont celle de l'île Dawson. 279 Selk'nam sont recensés en 1919."
+]
+]
+},
+"evt-1880-pomare-v-cede-tahiti-a-la-france": {
+"d": 8.72,
+"h": "9cd6416abf",
+"r": 0.84,
+"s": [
+[
+0.0,
+"Pōmare cinq cède Tahiti à la France."
+],
+[
+2.59,
+"Le 29 juin 1880, Pōmare cinq cède Tahiti et ses dépendances à la France, ce qui met fin à la monarchie."
+]
+]
+},
+"evt-1881-protectorat-sur-la-tunisie": {
+"d": 9.68,
+"h": "8f0f2b1624",
+"r": 0.89,
+"s": [
+[
+0.0,
+"Protectorat sur la Tunisie. En 1881, le traité du Bardo établit le protectorat français sur la Tunisie."
+],
+[
+6.35,
+"La même année débute au Soudan la révolte mahdiste de Muhammad Ahmad."
 ]
 ]
 },

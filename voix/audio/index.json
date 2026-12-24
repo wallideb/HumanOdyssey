@@ -4348,6 +4348,25 @@
 ]
 ]
 },
+"evt-1939-invasion-de-la-pologne": {
+"d": 15.28,
+"h": "353a184bb4",
+"r": 0.8,
+"s": [
+[
+0.0,
+"Invasion de la Pologne."
+],
+[
+1.8,
+"Le premier septembre 1939, l'Allemagne et la Slovaquie attaquent la Pologne sans déclaration de guerre préalable."
+],
+[
+8.05,
+"Le Royaume-Uni et la France, alliés de la Pologne, déclarent la guerre à l'Allemagne le 3 septembre, et la Seconde Guerre mondiale commence en Europe."
+]
+]
+},
 "evt-1941-attaque-de-pearl-harbor": {
 "d": 12.88,
 "h": "aaeaeee34b",
@@ -4436,6 +4455,21 @@
 ]
 ]
 },
+"evt-1945-hiroshima-nagasaki-capitulation": {
+"d": 13.92,
+"h": "62c830c8fa",
+"r": 0.81,
+"s": [
+[
+0.0,
+"Hiroshima, Nagasaki, capitulation. Bombes atomiques sur Hiroshima, 6 août, et Nagasaki, 9 août 1945."
+],
+[
+8.01,
+"Capitulation annoncée par l'empereur le 15 août. Reddition signée le 2 septembre à bord de l'USS Missouri."
+]
+]
+},
 "evt-1945-independances-proclamees": {
 "d": 8.64,
 "h": "ba3222411f",
@@ -4463,6 +4497,25 @@
 [
 6.17,
 "Le cinquième Congrès panafricain réclame l'indépendance."
+]
+]
+},
+"evt-1946-operation-crossroads-a-bikini": {
+"d": 14.8,
+"h": "746e575457",
+"r": 0.73,
+"s": [
+[
+0.0,
+"Opération Crossroads à Bikini. En mars 1946, 167 Bikiniens sont déplacés vers Rongerik."
+],
+[
+6.33,
+"Les essais Able, premier juillet, et Baker, 25 juillet, suivent."
+],
+[
+10.31,
+"Les États-Unis mèneront 67 essais aux Marshall de 1946 à 1958."
 ]
 ]
 },
@@ -4558,6 +4611,17 @@
 [
 28.3,
 "Environ un million de Français d'Algérie quittent le pays, et de nombreux harkis et leurs familles sont tués après le cessez-le-feu."
+]
+]
+},
+"evt-1954-guerre-d-algerie-afrique": {
+"d": 5.04,
+"h": "dacaf21254",
+"r": 0.78,
+"s": [
+[
+0.0,
+"Guerre d'Algérie. Insurrection du FLN le premier novembre 1954."
 ]
 ]
 },
@@ -4682,6 +4746,17 @@
 ]
 ]
 },
+"evt-1963-creation-de-l-oua": {
+"d": 5.76,
+"h": "0ed3c17857",
+"r": 0.71,
+"s": [
+[
+0.0,
+"En 1963. Création de l'OUA. L'Organisation de l'unité africaine naît à Addis-Abeba."
+]
+]
+},
 "evt-1964-civil-rights-act": {
 "d": 11.6,
 "h": "be2984847f",
@@ -4751,6 +4826,29 @@
 ]
 ]
 },
+"evt-1969-acte-de-libre-choix-en-nouvelle-guinee-occidentale": {
+"d": 28.08,
+"h": "c64d6c03c1",
+"r": 0.83,
+"s": [
+[
+0.0,
+"Acte de libre choix en Nouvelle-Guinée occidentale."
+],
+[
+2.84,
+"Du 14 juillet au 2 août 1969, environ 1025 représentants choisis par l'armée indonésienne, sur une population estimée à 800000 habitants, votent publiquement et à l'unanimité pour le rattachement à l'Indonésie, alors que l'accord de New York prévoyait le vote de tous les adultes."
+],
+[
+18.13,
+"L'Assemblée générale de l'ONU prend acte du résultat, ce que l'Indonésie considère comme une validation."
+],
+[
+23.54,
+"Ses critiques le qualifient d' Acte de non-choix et font état de pressions sur les votants."
+]
+]
+},
 "evt-1969-occupation-d-alcatraz": {
 "d": 10.88,
 "h": "f124727d6e",
@@ -4786,6 +4884,29 @@
 [
 16.14,
 "Le régime dure jusqu'en 1990 et s'accompagne de torture, de meurtres et de disparitions."
+]
+]
+},
+"evt-1975-convention-de-la-baie-james-et-du-nord-quebecois": {
+"d": 32.4,
+"h": "f27caea8e1",
+"r": 0.78,
+"s": [
+[
+0.0,
+"Convention de la Baie-James et du Nord québécois."
+],
+[
+2.4,
+"Signée le 11 novembre 1975 par le Grand Conseil des Cris, l'Association des Inuit du Nord québécois, le Québec, le Canada et Hydro-Québec, après l'opposition des Cris et des Inuit au projet hydroélectrique annoncé en 1971."
+],
+[
+16.03,
+"Elle leur reconnaît des terres et des droits exclusifs de chasse, de pêche et de piégeage, avec une indemnité de 225 à 234 millions de dollars selon les décomptes, en échange de l'extinction de leurs droits ancestraux sur le territoire."
+],
+[
+28.18,
+"C'est le premier traité entre le Canada et des peuples autochtones depuis les années 1920."
 ]
 ]
 },
@@ -4970,6 +5091,25 @@
 ]
 ]
 },
+"evt-1994-genocide-au-rwanda-fin-de-l-apartheid": {
+"d": 11.28,
+"h": "cd0810153b",
+"r": 0.71,
+"s": [
+[
+0.0,
+"En 1994. Génocide au Rwanda, fin de l'apartheid."
+],
+[
+4.27,
+"Génocide des Tutsis au Rwanda, 500000 à plus de 800000 morts selon les estimations."
+],
+[
+8.8,
+"Nelson Mandela élu président d'Afrique du Sud."
+]
+]
+},
 "evt-1994-soulevement-zapatiste": {
 "d": 10.56,
 "h": "b1156bfa7c",
@@ -5065,6 +5205,29 @@
 ]
 ]
 },
+"evt-2008-faillite-de-lehman-brothers-crise-financiere-mondiale": {
+"d": 22.88,
+"h": "4c44a3e297",
+"r": 0.76,
+"s": [
+[
+0.0,
+"Faillite de Lehman Brothers, crise financière mondiale."
+],
+[
+2.84,
+"Le 15 septembre 2008, la banque d'investissement Lehman Brothers, installée à New York, fait faillite."
+],
+[
+8.45,
+"Amorcée en juillet 2007 avec la crise des subprimes, la crise financière s'amplifie : les marchés boursiers chutent, les États doivent sauver de nombreuses banques et une récession touche l'ensemble de la planète."
+],
+[
+18.76,
+"Le produit intérieur brut mondial recule de 2,2 pour cent en 2009."
+]
+]
+},
 "evt-2009-autonomie-elargie-du-groenland": {
 "d": 12.48,
 "h": "86b0f60fa5",
@@ -5084,6 +5247,55 @@
 ]
 ]
 },
+"evt-2009-constitution-de-l-etat-plurinational-de-bolivie": {
+"d": 17.44,
+"h": "a123dd5cff",
+"r": 0.84,
+"s": [
+[
+0.0,
+"Constitution de l'État plurinational de Bolivie."
+],
+[
+2.94,
+"Approuvée par environ 61 pour cent des votants au référendum de janvier 2009 et promulguée en février, la constitution fait de la Bolivie un État plurinational, déclare officielles 36 langues autochtones aux côtés de l'espagnol et intègre les terres communautaires autochtones dans un système d'autonomies."
+]
+]
+},
+"evt-2010-crise-de-la-dette-dans-la-zone-euro": {
+"d": 8.48,
+"h": "1fa4a42b54",
+"r": 0.76,
+"s": [
+[
+0.0,
+"Crise de la dette dans la zone euro."
+],
+[
+1.96,
+"La Grèce reçoit un premier plan d'aide de l'Union européenne et du FMI en mai 2010."
+],
+[
+6.05,
+"L'Irlande, le Portugal puis Chypre suivent."
+]
+]
+},
+"evt-2011-soudan-du-sud-printemps-arabes": {
+"d": 8.64,
+"h": "820c6a479f",
+"r": 0.87,
+"s": [
+[
+0.0,
+"Soudan du Sud, printemps arabes. Le Soudan du Sud proclame son indépendance, 9 juillet 2011."
+],
+[
+6.17,
+"Chute de Ben Ali, Moubarak et Kadhafi."
+]
+]
+},
 "evt-2015-rapport-de-la-commission-de-verite-et-reconciliation": {
 "d": 12.96,
 "h": "8f77956e11",
@@ -5100,6 +5312,29 @@
 [
 10.12,
 "Elle remet son rapport final le 15 décembre 2015."
+]
+]
+},
+"evt-2016-accord-de-paix-entre-la-colombie-et-les-farc": {
+"d": 24.0,
+"h": "6f587609d0",
+"r": 0.77,
+"s": [
+[
+0.0,
+"Accord de paix entre la Colombie et les FARC."
+],
+[
+2.8,
+"Signé à Cartagena le 26 septembre 2016 par Juan Manuel Santos et Rodrigo Londoño, Timochenko, l'accord est rejeté de peu au référendum du 2 octobre, 50,2 pour cent de Non, participation de 37,4 pour cent."
+],
+[
+16.15,
+"Un accord révisé est signé le 24 novembre et ratifié par le Congrès les 29 à 30 novembre."
+],
+[
+21.58,
+"Le conflit a fait plus de 220000 morts."
 ]
 ]
 },
@@ -5130,6 +5365,29 @@
 [
 5.25,
 "La plupart des pays européens suivent."
+]
+]
+},
+"evt-2022-attaque-a-grande-echelle-de-l-ukraine-par-la-russie": {
+"d": 15.84,
+"h": "cec3d9f8a5",
+"r": 0.77,
+"s": [
+[
+0.0,
+"Attaque à grande échelle de l'Ukraine par la Russie."
+],
+[
+2.84,
+"Le 24 février 2022, la Russie lance une attaque militaire à grande échelle contre l'Ukraine."
+],
+[
+8.15,
+"L'Union européenne parle de guerre d'agression."
+],
+[
+10.45,
+"Le ministère français des affaires étrangères replace l'événement dans le contexte de l'annexion de la Crimée en 2014."
 ]
 ]
 },
@@ -8469,6 +8727,2034 @@
 ]
 ]
 },
+"visite-afrique-islam-00": {
+"d": 13.92,
+"h": "4a64e73d57",
+"r": 0.83,
+"s": [
+[
+0.0,
+"L'expansion de l'islam en Afrique après l'an 1000."
+],
+[
+2.36,
+"Après l'an 1000, l'islam gagne le Sahel, la Corne de l'Afrique et la côte orientale par le commerce, les dynasties et les mouvements de réforme."
+],
+[
+9.27,
+"Cette visite en suit quelques jalons, de la conversion d'un roi de Gao aux jihads peuls."
+]
+]
+},
+"visite-afrique-islam-01": {
+"d": 9.84,
+"h": "00303f3935",
+"r": 0.86,
+"s": [
+[
+0.0,
+"Un roi de Gao se convertit."
+],
+[
+1.68,
+"Selon al-Sadi, de 1009 à 1010, Zuwa Kusoy, quinzième souverain de la dynastie Za de Gao, est le premier de sa lignée à se convertir à l'islam."
+]
+]
+},
+"visite-afrique-islam-02": {
+"d": 16.88,
+"h": "dd17cc3e3e",
+"r": 0.74,
+"s": [
+[
+0.0,
+"Les Almoravides fondent Marrakech."
+],
+[
+2.36,
+"Les Almoravides, mouvement né autour d'un ribat, prennent Sijilmasa et Awdaghust en 1054 ou 1055."
+],
+[
+8.21,
+"Les sources donnent des dates de fondation de Marrakech comprises entre 1062 et 1078."
+],
+[
+13.18,
+"Les historiens retiennent le plus souvent 1070, d'après Ibn 'Idhari."
+]
+]
+},
+"visite-afrique-islam-03": {
+"d": 19.12,
+"h": "1717a7d1ad",
+"r": 0.88,
+"s": [
+[
+0.0,
+"Le Kanem adopte l'islam. Vers 1085, l'empire du Kanem se convertit à l'islam sunnite."
+],
+[
+5.47,
+"Le mai Hu, Hawwa, qui a pu être une femme, est considéré comme le premier souverain musulman, et la dynastie des Sayfawa est attribuée à Hummay."
+],
+[
+13.57,
+"La capitale Njimi n'a jamais été localisée avec certitude. Les coordonnées données sont celles de la région."
+]
+]
+},
+"visite-afrique-islam-04": {
+"d": 15.52,
+"h": "8e0764e377",
+"r": 0.85,
+"s": [
+[
+0.0,
+"La mosquée Arba'a Rukun."
+],
+[
+1.64,
+"La mosquée Arba'a Rukun est datée de 667 de l'hégire, vers 1268 à 1269, par l'inscription de son mihrab, qui cite son fondateur Khusra ibn Mubarak al-Shirazi."
+],
+[
+12.7,
+"Elle est l'un des plus anciens lieux de culte musulmans de la ville."
+]
+]
+},
+"visite-afrique-islam-05": {
+"d": 21.52,
+"h": "6dee811501",
+"r": 0.7,
+"s": [
+[
+0.0,
+"Le pèlerinage de Mansa Moussa."
+],
+[
+2.02,
+"Mansa Moussa du Mali fait le hajj de 1324 à 1325, jusqu'en 1326 selon certaines sources."
+],
+[
+8.77,
+"Sa caravane atteint Le Caire en juillet 1324."
+],
+[
+11.73,
+"L'islam est présent chez les Mandés depuis le dixième siècle au moins et les souverains maliens mêlent pratiques musulmanes et traditionnelles."
+],
+[
+17.86,
+"Ibn Khaldun nomme Barmandana comme premier roi musulman, sans date."
+]
+]
+},
+"visite-afrique-islam-06": {
+"d": 16.88,
+"h": "477b8eed70",
+"r": 0.81,
+"s": [
+[
+0.0,
+"Harar, capitale du sultanat d'Adal."
+],
+[
+2.46,
+"En 1520, le sultan Abu Bakr ibn Muhammad déplace la capitale d'Adal à Harar."
+],
+[
+7.21,
+"À partir de 1529, l'imam Ahmad ibn Ibrahim al-Ghazi conduit la conquête de l'empire éthiopien et l'emporte à Shimbra Kure."
+],
+[
+14.6,
+"La guerre dure jusqu'en 1543."
+]
+]
+},
+"visite-afrique-islam-07": {
+"d": 17.68,
+"h": "64ed5476f3",
+"r": 0.81,
+"s": [
+[
+0.0,
+"Le jihad peul du Fouta-Djalon. Le mouvement commence dans les années 1720 sous le clerc Alfa Ba, mort en 1725."
+],
+[
+7.03,
+"Son fils Ibrahim Sambegu, dit Karamokho Alfa, remporte la bataille décisive de Talansan, 1727 selon la tradition, et devient le premier almamy."
+],
+[
+15.72,
+"Timbo est le siège central de l'imamat."
+]
+]
+},
+"visite-afrique-islam-08": {
+"d": 19.2,
+"h": "929695d283",
+"r": 0.76,
+"s": [
+[
+0.0,
+"Le jihad d'Usman dan Fodio. En février 1804, Usman dan Fodio et ses partisans partent pour Gudu."
+],
+[
+5.83,
+"Le 21 février, le sultan Yunfa de Gobir lui déclare la guerre."
+],
+[
+9.57,
+"La guerre, 1804 à 1809, voit la prise d'Alkalawa, capitale de Gobir, et la mort de Yunfa en 1808."
+],
+[
+16.06,
+"Muhammed Bello fait du camp de Sokoto une ville en 1809."
+]
+]
+},
+"visite-afrique-or-00": {
+"d": 16.56,
+"h": "1b78ec2d93",
+"r": 0.86,
+"s": [
+[
+0.0,
+"L'or et le commerce transsaharien."
+],
+[
+1.66,
+"Du onzième au seizième siècle, l'or du Soudan occidental traverse le Sahara en échange du sel et d'autres biens, par des relais comme Awdaghust, Sijilmasa et Tombouctou."
+],
+[
+11.07,
+"Cette visite suit cette route et les pouvoirs qui l'ont contrôlée, jusqu'à la défaite songhaï de 1591."
+]
+]
+},
+"visite-afrique-or-01": {
+"d": 15.84,
+"h": "f038085987",
+"r": 0.84,
+"s": [
+[
+0.0,
+"Un marché d'or et de sel pris par les Almoravides."
+],
+[
+2.54,
+"Awdaghust est une ville berbère située au sud d'une route caravanière transsaharienne."
+],
+[
+6.75,
+"On y échange de l'or et le sel destiné à Ghana."
+],
+[
+9.47,
+"Les Almoravides d'Abd Allah ibn Yasin la prennent en 1054 ou 1055, la date varie selon les sources."
+]
+]
+},
+"visite-afrique-or-02": {
+"d": 19.12,
+"h": "25612ef408",
+"r": 0.86,
+"s": [
+[
+0.0,
+"Sijilmasa, terminus nord de la route de l'or."
+],
+[
+2.4,
+"Sijilmasa est le terminus nord de la route transsaharienne occidentale."
+],
+[
+6.01,
+"Al-Masudi note que l'on y frappe de l'or venu du Soudan."
+],
+[
+8.67,
+"En 1055, Abdallah ibn Yasin y tue le chef maghrawa : c'est la première conquête almoravide, qui y installe son atelier monétaire, seul atelier almoravide de 1058 à 1100."
+]
+]
+},
+"visite-afrique-or-03": {
+"d": 21.36,
+"h": "1f45603c0e",
+"r": 0.78,
+"s": [
+[
+0.0,
+"Al-Bakri décrit la capitale de Ghana. Vers 1068, al-Bakri achève son Livre des routes et des royaumes."
+],
+[
+6.27,
+"Il n'a jamais visité la région et s'appuie sur des informateurs."
+],
+[
+9.81,
+"Il décrit la capitale de Ghana comme deux villes distantes d'environ 10 kilomètres."
+],
+[
+13.61,
+"Koumbi Saleh pourrait avoir été cette capitale, identification aujourd'hui discutée."
+],
+[
+17.6,
+"L'occupation urbaine du site est datée d'environ le onzième au quatorzième siècle."
+]
+]
+},
+"visite-afrique-or-04": {
+"d": 19.76,
+"h": "8cd47c7fa3",
+"r": 0.8,
+"s": [
+[
+0.0,
+"Mansa Moussa au Caire."
+],
+[
+1.5,
+"Dans son pèlerinage à La Mecque, 1324 à 1325, Mansa Moussa du Mali arrive aux abords du Caire en juillet 1324 avec une grande quantité d'or et y reste environ trois mois."
+],
+[
+11.89,
+"Les chroniqueurs arabes affirment que ses dépenses ont fait baisser le cours de l'or en Égypte."
+],
+[
+15.98,
+"Un historien juge cette baisse comprise dans les variations normales de l'époque mamelouke."
+]
+]
+},
+"visite-afrique-or-05": {
+"d": 12.24,
+"h": "80a5907f13",
+"r": 0.81,
+"s": [
+[
+0.0,
+"Taghaza, le sel du Sahara. En 1352, Ibn Battuta visite Taghaza après 25 jours de route depuis Sijilmasa."
+],
+[
+7.33,
+"Il juge l'eau saumâtre et écrit que, malgré la misère du lieu, on y échange des quintaux de poudre d'or."
+]
+]
+},
+"visite-afrique-or-06": {
+"d": 20.0,
+"h": "edf278d9f9",
+"r": 0.84,
+"s": [
+[
+0.0,
+"Tombouctou intégrée à l'empire songhaï. La ville date, selon les traditions, du onzième au treizième siècle."
+],
+[
+5.87,
+"Sa richesse vient du sel, de l'or et du commerce du livre."
+],
+[
+8.89,
+"Elle fait partie du Mali au début du quatorzième siècle, est brièvement contrôlée par les Touareg au quinzième siècle, puis est absorbée par l'empire de Sunni Ali vers 1468, 1469 selon une autre source."
+]
+]
+},
+"visite-afrique-or-07": {
+"d": 12.48,
+"h": "687713b456",
+"r": 0.87,
+"s": [
+[
+0.0,
+"Bataille de Tondibi."
+],
+[
+1.58,
+"Le 12 ou le 13 mars 1591, l'armée saadienne du Maroc commandée par Judar Pacha bat à Tondibi les Songhaï de l'askia Ishaq deux."
+],
+[
+9.74,
+"Cette défaite précipite l'effondrement de l'empire songhaï."
+]
+]
+},
+"visite-afrique-resister-00": {
+"d": 15.28,
+"h": "f15559116e",
+"r": 0.84,
+"s": [
+[
+0.0,
+"Résister, négocier, s'émanciper."
+],
+[
+2.36,
+"Du seizième au vingtième siècle, des souverains, des chefs religieux, des paysannes et des partis africains répondent à la traite et à la conquête par la diplomatie, les traités, la révolte ou le vote."
+],
+[
+12.1,
+"Cette visite suit quelques-uns de ces acteurs, du Kongo à la Guinée."
+]
+]
+},
+"visite-afrique-resister-01": {
+"d": 19.68,
+"h": "c9a50d14cc",
+"r": 0.86,
+"s": [
+[
+0.0,
+"Afonso premier proteste contre la traite."
+],
+[
+2.26,
+"En 1526, le roi du Kongo Afonso premier écrit au roi du Portugal que des marchands enlèvent chaque jour des Kongo et souhaite que son royaume ne soit pas un lieu de traite."
+],
+[
+11.25,
+"Il réaffirme la loi kongo qui interdit d'asservir les hommes libres du royaume et crée un comité de marchands kongo et portugais chargé de vérifier la légalité de chaque mise en esclavage."
+]
+]
+},
+"visite-afrique-resister-03": {
+"d": 20.96,
+"h": "654d688123",
+"r": 0.75,
+"s": [
+[
+0.0,
+"Moshoeshoe sauve le royaume basotho."
+],
+[
+2.36,
+"Depuis la forteresse de Thaba Bosiu, où il s'installe à partir de 1824, Moshoeshoe prend la tête des Basotho et en fait une nation."
+],
+[
+9.75,
+"Après des guerres contre l'État libre d'Orange qui lui enlèvent la plupart de ses terres arables, il en appelle à la Grande-Bretagne : en 1868, son pays devient le Basutoland, sous autorité britannique."
+],
+[
+19.14,
+"Il meurt en 1870."
+]
+]
+},
+"visite-afrique-resister-04": {
+"d": 24.88,
+"h": "afc4806f17",
+"r": 0.79,
+"s": [
+[
+0.0,
+"Ménélik refuse le protectorat italien. En 1889, Ménélik deux signe avec l'Italie le traité de Wuchale."
+],
+[
+6.47,
+"Son article 17 diffère selon la langue : la version amharique permet à l'Éthiopie de passer par l'Italie pour ses relations extérieures, la version italienne l'y oblige."
+],
+[
+15.07,
+"Ménélik dénonce le traité, 1893 ou 1894 selon les sources."
+],
+[
+20.22,
+"La guerre qui suit s'achève par la victoire éthiopienne d'Adoua, qui préserve l'indépendance du pays."
+]
+]
+},
+"visite-afrique-resister-05": {
+"d": 21.76,
+"h": "22ad3b546b",
+"r": 0.74,
+"s": [
+[
+0.0,
+"La première chimurenga."
+],
+[
+1.76,
+"En 1896, les Ndébélé puis les Shona se soulèvent contre la British South Africa Company."
+],
+[
+7.25,
+"La médium Nehanda inspire et coordonne la révolte."
+],
+[
+9.95,
+"Réprimée en 1897, elle est appelée au Zimbabwe la première chimurenga, ou première guerre d'indépendance."
+],
+[
+16.22,
+"Nehanda est pendue en 1898. Une statue lui est dédiée à Harare en 2021."
+]
+]
+},
+"visite-afrique-resister-07": {
+"d": 20.96,
+"h": "ad42062584",
+"r": 0.8,
+"s": [
+[
+0.0,
+"La guerre des femmes."
+],
+[
+0.9,
+"De novembre 1929 à janvier 1930, des milliers de femmes igbo, ibibio et d'autres peuples du sud-est du Nigeria protestent contre l'impôt direct et contre les chefs à mandat nommés par l'administration britannique."
+],
+[
+12.13,
+"Environ 55 femmes sont tuées par les troupes coloniales."
+],
+[
+15.21,
+"En 1930, le système des chefs à mandat est aboli et des femmes siègent pour la première fois dans les tribunaux coutumiers."
+]
+]
+},
+"visite-afrique-resister-08": {
+"d": 15.92,
+"h": "f07857ec89",
+"r": 0.83,
+"s": [
+[
+0.0,
+"Le non de la Guinée."
+],
+[
+1.48,
+"Le 28 septembre 1958, la Guinée vote non à plus de 95 pour cent au référendum constitutionnel français."
+],
+[
+8.37,
+"Sékou Touré avait dit préférer la pauvreté dans la liberté à la richesse dans l'esclavage."
+],
+[
+12.62,
+"L'indépendance est proclamée le 2 octobre 1958."
+]
+]
+},
+"visite-afrique-swahili-00": {
+"d": 13.76,
+"h": "6076e3168a",
+"r": 0.83,
+"s": [
+[
+0.0,
+"La côte swahilie et l'océan Indien."
+],
+[
+2.3,
+"Du douzième au dix-neuvième siècle, les cités de la côte orientale de l'Afrique commercent avec l'Arabie, l'Inde et la Chine."
+],
+[
+8.75,
+"Cette visite suit Sofala, Mogadiscio, Kilwa, Malindi et Mombasa jusqu'aux Omanais à Zanzibar."
+]
+]
+},
+"visite-afrique-swahili-01": {
+"d": 11.6,
+"h": "ba70eb18aa",
+"r": 0.84,
+"s": [
+[
+0.0,
+"Kilwa prend Sofala, port de l'or. Sofala est le port d'où part l'or de l'intérieur."
+],
+[
+4.31,
+"Dans les années 1180, le sultan Suleiman Hassan de Kilwa s'en empare."
+],
+[
+8.39,
+"Des marchands swahilis acheminent l'or par les rivières Buzi et Save."
+]
+]
+},
+"visite-afrique-swahili-02": {
+"d": 17.44,
+"h": "b6aa2a9b8e",
+"r": 0.85,
+"s": [
+[
+0.0,
+"La mosquée Arba'a Rukun."
+],
+[
+1.64,
+"La mosquée Arba'a Rukun est datée de 667 de l'hégire, vers 1268 à 1269, par l'inscription de son mihrab, qui cite son fondateur Khusra ibn Mubarak al-Shirazi."
+],
+[
+12.65,
+"En 1331, Ibn Battuta décrit la ville comme très grande et riche en marchands."
+]
+]
+},
+"visite-afrique-swahili-04": {
+"d": 15.92,
+"h": "06aa485ee5",
+"r": 0.82,
+"s": [
+[
+0.0,
+"Une girafe de Malindi à la cour des Ming."
+],
+[
+2.28,
+"En 1414, des envoyés de Malindi présentent une girafe à l'empereur Yongle."
+],
+[
+6.59,
+"La flotte de Zheng He visite Malindi cette année-là et le souverain de la ville envoie un émissaire avec la girafe sur cette flotte."
+],
+[
+13.44,
+"D'autres récits font passer l'animal par le Bengale."
+]
+]
+},
+"visite-afrique-swahili-05": {
+"d": 15.36,
+"h": "0e97453a4c",
+"r": 0.82,
+"s": [
+[
+0.0,
+"Vasco de Gama à Malindi."
+],
+[
+1.62,
+"En 1498, Vasco de Gama est accueilli avec hostilité à Mombasa mais reçoit un bon accueil à Malindi, où il engage un pilote gujarati qui guide la flotte vers l'Inde."
+],
+[
+11.35,
+"Il atteint Kozhikode entre le 18 et le 20 mai 1498."
+]
+]
+},
+"visite-afrique-swahili-06": {
+"d": 13.28,
+"h": "0b66aac351",
+"r": 0.8,
+"s": [
+[
+0.0,
+"Le sac de Kilwa. En juillet 1505, Francisco de Almeida attaque Kilwa avec environ 500 hommes."
+],
+[
+6.35,
+"Les Portugais pillent la ville, le roi s'enfuit vers le continent et ils bâtissent un fort."
+],
+[
+11.4,
+"Ils l'abandonnent en 1512."
+]
+]
+},
+"visite-afrique-swahili-08": {
+"d": 11.84,
+"h": "ba3766b51e",
+"r": 0.84,
+"s": [
+[
+0.0,
+"La cour omanaise s'installe à Zanzibar."
+],
+[
+2.24,
+"Said bin Sultan déplace sa cour de Mascate à Stone Town en 1832 ou 1840 selon les sources."
+],
+[
+8.19,
+"Il encourage la culture du clou de girofle, qui repose sur le travail d'esclaves."
+]
+]
+},
+"visite-afrique-traite-00": {
+"d": 13.36,
+"h": "f98938f4ef",
+"r": 0.81,
+"s": [
+[
+0.0,
+"La traite atlantique et ses abolitions."
+],
+[
+2.34,
+"À partir de la fin du quinzième siècle, des forts et des comptoirs européens sont installés sur les côtes africaines pour la traite atlantique."
+],
+[
+8.23,
+"Cette visite suit ces sites jusqu'aux abolitions du dix-neuvième siècle et aux colonies créées pour des personnes libérées."
+]
+]
+},
+"visite-afrique-traite-01": {
+"d": 16.88,
+"h": "11e9b37a6f",
+"r": 0.88,
+"s": [
+[
+0.0,
+"Les Portugais construisent Elmina."
+],
+[
+2.14,
+"Le 19 janvier 1482, les Portugais menés par Diogo de Azambuja arrivent à Elmina et commencent la construction du fort, le Castelo de São Jorge da Mina."
+],
+[
+11.65,
+"Il devient une escale majeure de la traite atlantique. Les Néerlandais le prennent en 1637."
+]
+]
+},
+"visite-afrique-traite-02": {
+"d": 19.28,
+"h": "b3f703f496",
+"r": 0.8,
+"s": [
+[
+0.0,
+"São Tomé, sucre et dépôt d'esclaves. Les îles sont atteintes par les Portugais en 1470 ou 1471."
+],
+[
+7.01,
+"La première implantation durable de São Tomé date de 1493."
+],
+[
+11.15,
+"Un moulin à sucre hydraulique en 1515 lance la culture à grande échelle, et les îles servent la même année de dépôts d'esclaves pour le commerce côtier centré sur Elmina."
+]
+]
+},
+"visite-afrique-traite-03": {
+"d": 18.0,
+"h": "eb3ce7446a",
+"r": 0.72,
+"s": [
+[
+0.0,
+"Fondation de Luanda. De 1575 à 1576, Paulo Dias de Novais fonde São Paulo da Assunção de Loanda."
+],
+[
+8.03,
+"La ville est un centre de la traite d'esclaves vers le Brésil jusqu'en 1836 ou 1850."
+],
+[
+13.36,
+"Elle est sous domination néerlandaise de 1640 ou 1641 à 1648."
+]
+]
+},
+"visite-afrique-traite-04": {
+"d": 17.04,
+"h": "e74f1c6370",
+"r": 0.88,
+"s": [
+[
+0.0,
+"Le fort portugais de Ouidah."
+],
+[
+1.62,
+"En 1716, le royaume de Whydah, Ouidah, est devenu le deuxième port négrier du commerce triangulaire."
+],
+[
+7.17,
+"En 1721 commence la construction du fort São João Baptista de Ajudá, sur un terrain donné par le roi Haffon."
+],
+[
+13.62,
+"En 1727, Agaja du Dahomey conquiert le royaume."
+]
+]
+},
+"visite-afrique-traite-05": {
+"d": 18.4,
+"h": "7dfb4faeff",
+"r": 0.73,
+"s": [
+[
+0.0,
+"Fondation de Freetown."
+],
+[
+1.8,
+"Le 11 mars 1792, Freetown est fondée officiellement par des colons venus de Nouvelle-Écosse."
+],
+[
+7.39,
+"John Clarkson en est le premier gouverneur."
+],
+[
+9.77,
+"Elle fait suite à Granville Town, 1787, fondée par environ 400 anciens esclaves de Londres."
+],
+[
+15.34,
+"La colonie devient colonie de la Couronne en 1808."
+]
+]
+},
+"visite-afrique-traite-06": {
+"d": 23.28,
+"h": "410ea33550",
+"r": 0.85,
+"s": [
+[
+0.0,
+"L'abolition britannique de la traite."
+],
+[
+2.16,
+"La loi est votée à Londres : sanction royale le 25 mars 1807, entrée en vigueur le premier mai 1807."
+],
+[
+8.57,
+"Elle interdit la traite dans l'Empire britannique mais ne libère pas les personnes déjà esclaves."
+],
+[
+12.67,
+"L'escadre d'Afrique de l'Ouest de la Royal Navy, créée en 1808, saisit environ 1600 navires négriers jusqu'en 1860."
+],
+[
+20.28,
+"Les personnes libérées par cette escadre sont débarquées à Freetown."
+]
+]
+},
+"visite-afrique-traite-07": {
+"d": 12.64,
+"h": "d31a41f171",
+"r": 0.82,
+"s": [
+[
+0.0,
+"Le Libéria proclame son indépendance."
+],
+[
+2.48,
+"L'American Colonization Society envoie des personnes de couleur libres sur la Côte du Poivre à partir de 1822."
+],
+[
+8.69,
+"Les colons proclament l'indépendance du Libéria le 26 juillet 1847."
+]
+]
+},
+"visite-afrique-traite-08": {
+"d": 17.04,
+"h": "53c590b065",
+"r": 0.79,
+"s": [
+[
+0.0,
+"Le dernier navire négrier vers les États-Unis."
+],
+[
+2.36,
+"En 1860, le Clotilda part de Ouidah avec 110 Africains débarqués clandestinement dans la baie de Mobile, Alabama: c'est le dernier navire négrier connu à avoir touché le sol des États-Unis."
+],
+[
+12.98,
+"Le dernier navire négrier connu arrivé à Cuba date de 1867."
+]
+]
+},
+"visite-amnord-caraibes-01": {
+"d": 48.72,
+"h": "b524d07011",
+"r": 0.78,
+"s": [
+[
+0.0,
+"Les Taïnos et leurs cacicazgos."
+],
+[
+2.22,
+"Les Taïnos occupent l'archipel des Lucayes, Bahamas, les Grandes Antilles et le nord des Petites Antilles jusqu'à la Guadeloupe."
+],
+[
+7.72,
+"Des caciques dirigent des cacicazgos liés par des alliances familiales et cérémonielles."
+],
+[
+12.15,
+"La société compte quatre classes, caciques, nitaínos, bohíques, naborias, et vit en villages, yucayeques."
+],
+[
+18.61,
+"La population de contact est très discutée : de 10000 à 1000000 pour Hispaniola selon les estimations, Las Casas étant jugé exagéré par de nombreux chercheurs."
+],
+[
+26.57,
+"En une trentaine d'années, 80 à 90 pour cent de la population aurait disparu, du fait des épidémies, du travail forcé, des violences et de l'encomienda."
+],
+[
+35.05,
+"L'Hispaniola ne compterait plus qu'environ 60000 personnes vers 1507 à 1508."
+],
+[
+39.82,
+"Les chercheurs débattent aussi de la survie des Taïnos : une ascendance amérindienne, souvent par la lignée maternelle, subsiste dans de nombreuses populations caribéennes actuelles."
+]
+]
+},
+"visite-amnord-caraibes-05": {
+"d": 40.0,
+"h": "4b088580c0",
+"r": 0.75,
+"s": [
+[
+0.0,
+"Le Code noir."
+],
+[
+0.88,
+"Promulgué en mars 1685 par Louis quatorze sous la direction de Colbert, rédigé surtout par le marquis de Seignelay, le Code noir régit l'esclavage dans les colonies françaises des Antilles, puis de Louisiane, 1724, et des Mascareignes."
+],
+[
+14.17,
+"Il impose le baptême, interdit l'exercice public d'autres religions et prévoit l'expulsion des Juifs."
+],
+[
+19.17,
+"Les enfants suivent le statut de la mère."
+],
+[
+21.27,
+"Il prescrit des châtiments sévères, fouet, marquage au fer, mort pour fuites répétées, et permet l'affranchissement sous conditions."
+],
+[
+27.95,
+"Les personnes asservies sont des biens susceptibles d'être vendus et hérités."
+],
+[
+31.8,
+"Le texte n'a pas été formellement abrogé lors de l'abolition de 1848."
+],
+[
+35.76,
+"L'Assemblée nationale en a voté l'abrogation à l'unanimité le 28 mai 2026."
+]
+]
+},
+"visite-amnord-caraibes-09": {
+"d": 36.24,
+"h": "3b5688e31e",
+"r": 0.71,
+"s": [
+[
+0.0,
+"L'indépendance d'Haïti."
+],
+[
+1.94,
+"Une expédition envoyée par Napoléon sous Leclerc arrive au Cap le 2 février 1802 pour rétablir l'esclavage."
+],
+[
+7.68,
+"Toussaint se rend en mai 1802. Il est déporté en France et meurt en prison dans le Jura."
+],
+[
+12.75,
+"Les insurgés commandés par Dessalines remportent la bataille de Vertières le 18 novembre 1803, dernière grande bataille terrestre."
+],
+[
+19.33,
+"Le premier janvier 1804, Dessalines proclame à Gonaïves l'indépendance et rebaptise le pays Haïti."
+],
+[
+25.17,
+"Les pertes sont estimées à environ 200000 morts haïtiens entre 1791 et 1803 et de 57000 à 75000 morts français, maladies comprises, les estimations variant et le rôle des maladies étant débattu."
+]
+]
+},
+"visite-amnord-mexique-02": {
+"d": 34.88,
+"h": "b6103b2871",
+"r": 0.8,
+"s": [
+[
+0.0,
+"La Triple Alliance se forme après la chute d'Azcapotzalco."
+],
+[
+3.04,
+"Tenochtitlan, Texcoco et Tlacopan, avec Huexotzinco, qui se retire ensuite, combattent les Tépanèques d'Azcapotzalco à partir de 1427 et l'emportent en 1428."
+],
+[
+13.15,
+"Les terres tépanèques sont partagées entre les trois cités, qui se répartissent aussi le tribut."
+],
+[
+17.51,
+"Tenochtitlan devient le partenaire dominant, Tlacopan le partenaire junior."
+],
+[
+22.17,
+"La date est discutée : 1428 pour le début de la domination, 1430 pour le traité formel selon certaines lectures."
+],
+[
+28.6,
+"Itzcoatl règne vers 1427 à 1440 et le roi de Texcoco Nezahualcoyotl joue un rôle central."
+]
+]
+},
+"visite-amnord-mexique-06": {
+"d": 43.36,
+"h": "d0ae50d058",
+"r": 0.71,
+"s": [
+[
+0.0,
+"La Noche Triste. En mai 1520, Cortés laisse Pedro de Alvarado à Tenochtitlan."
+],
+[
+5.88,
+"Celui-ci fait massacrer des nobles et des prêtres lors d'une fête au grand temple."
+],
+[
+9.88,
+"Les Mexicas assiègent les Espagnols et élisent Cuitláhuac."
+],
+[
+13.53,
+"La mort de Moctezuma, traditionnellement datée du 29 juin, est débattue : tué par la foule selon les sources espagnoles, par les Espagnols selon les sources autochtones."
+],
+[
+22.85,
+"Les Espagnols fuient de nuit par la chaussée de Tlacopan, nuit du 30 juin au premier juillet 1520."
+],
+[
+27.83,
+"Selon la plupart des sources."
+],
+[
+29.47,
+"Les pertes sont très discutées : 154 Espagnols et plus de 2000 alliés selon Cortés, environ 450 Espagnols selon López de Gómara et 600 selon Bernal Díaz."
+],
+[
+38.96,
+"La bataille d'Otumba, une semaine plus tard, permet aux survivants de gagner Tlaxcala."
+]
+]
+},
+"visite-amnord-mexique-10": {
+"d": 32.48,
+"h": "11b8d89431",
+"r": 0.67,
+"s": [
+[
+0.0,
+"La guerre du Mixtón."
+],
+[
+1.46,
+"De 1540 à 1541, des peuples du nord-ouest, au premier rang desquels les Caxcanes, chef Tenamaztle, se soulèvent contre les abus des encomenderos."
+],
+[
+9.95,
+"La guerre ouverte dure de 1541 à 1542. Pedro de Alvarado, repoussé au Mixtón en juin 1541, meurt le 4 juillet."
+],
+[
+19.41,
+"Le vice-roi Mendoza conduit quelques centaines d'Espagnols et des milliers à des dizaines de milliers d'alliés autochtones."
+],
+[
+24.62,
+"Le Mixtón tombe début 1542. Des milliers de captifs auraient été envoyés aux mines."
+],
+[
+29.28,
+"Tenamaztle mène une guérilla jusqu'en 1550."
+]
+]
+},
+"visite-amnord-ouest-00": {
+"d": 19.44,
+"h": "42fcf0f35b",
+"r": 0.81,
+"s": [
+[
+0.0,
+"La conquête de l'Ouest vue par les nations autochtones."
+],
+[
+3.02,
+"De la proclamation royale de 1763 au Dawes Act de 1887 et à Wounded Knee, l'expansion vers l'Ouest nord-américain est ici suivie du point de vue des nations autochtones : traités, déportations, guerres et résistances, aux États-Unis comme au Canada."
+],
+[
+17.16,
+"Les dates et les bilans débattus sont signalés."
+]
+]
+},
+"visite-amnord-ouest-02": {
+"d": 33.44,
+"h": "98929b5753",
+"r": 0.81,
+"s": [
+[
+0.0,
+"L'Indian Removal Act."
+],
+[
+1.44,
+"Signé le 28 mai 1830 par le président Andrew Jackson, l'Indian Removal Act autorise un échange de terres avec les nations vivant dans les États et territoires, et leur déplacement à l'ouest du Mississippi."
+],
+[
+12.13,
+"Il a été adopté de justesse : 28 voix contre 19 au Sénat, 24 avril, 101 contre 97 à la Chambre, 26 mai."
+],
+[
+19.61,
+"Plus de 60000 Amérindiens d'au moins 18 nations ont été déplacés sous les présidences de Jackson et de Van Buren, avec de nombreux morts en chemin."
+],
+[
+27.16,
+"Les historiens débattent de la qualification de cette politique, nettoyage ethnique, génocide, colonialisme de peuplement selon les auteurs."
+]
+]
+},
+"visite-amnord-ouest-03": {
+"d": 40.56,
+"h": "11897bb12f",
+"n": [
+"New"
+],
+"r": 0.8,
+"s": [
+[
+0.0,
+"La Piste des larmes des Cherokees."
+],
+[
+2.0,
+"Le traité de New Echota, 29 décembre 1835, est signé par une minorité cherokee, le Treaty Party d'Elias Boudinot."
+],
+[
+10.15,
+"Le chef principal John Ross ne le signe pas et la majorité des Cherokees s'y oppose."
+],
+[
+14.45,
+"Les expulsions forcées commencent en mai 1838 sous les ordres du général Winfield Scott."
+],
+[
+19.05,
+"Les Cherokees, rassemblés dans des camps, marchent vers l'Ouest durant l'hiver 1838 à 1839, sur environ 1600 à 1750 kilomètres, jusqu'au Territoire indien, Oklahoma actuel."
+],
+[
+30.46,
+"Le nombre de morts est estimé à environ 4000, avec une fourchette de 4000 à 8000 pour la déportation cherokee."
+],
+[
+36.76,
+"Pour l'ensemble des nations du Sud-Est, on cite 13200 à 16700."
+]
+]
+},
+"visite-amnord-ouest-04": {
+"d": 31.68,
+"h": "9a0b20a81c",
+"r": 0.8,
+"s": [
+[
+0.0,
+"Le traité de Fort Laramie de 1851."
+],
+[
+3.08,
+"Signé le 17 septembre 1851 à Horse Creek, à une cinquantaine de kilomètres en aval de Fort Laramie, par huit nations : Cheyennes, Sioux, Arapahos, Crows, Assiniboines, Mandans, Hidatsas et Arikaras."
+],
+[
+15.49,
+"Il garantit le passage des colons sur la piste de l'Oregon et autorise routes et forts en échange de rentes de 50000 dollars par an."
+],
+[
+21.39,
+"Le Sénat réduit la durée de 50 à 10 ans, article 5 ajouté, ce que toutes les nations acceptent sauf les Crows."
+],
+[
+27.24,
+"Le traité délimite les territoires de chaque nation, dont les Black Hills pour les Lakotas."
+]
+]
+},
+"visite-amnord-ouest-06": {
+"d": 28.72,
+"h": "50fb24ec56",
+"r": 0.74,
+"s": [
+[
+0.0,
+"Le massacre de Sand Creek."
+],
+[
+1.58,
+"Le 29 novembre 1864, environ 675 hommes du troisième régiment de cavalerie du Colorado, sous le colonel John Chivington, attaquent un camp surtout cheyenne du sud, dirigé par le chef Black Kettle, sur Big Sandy Creek."
+],
+[
+14.59,
+"Environ les deux tiers des morts étaient des femmes et des enfants."
+],
+[
+17.39,
+"Les estimations des morts vont de 70 à plus de 600."
+],
+[
+20.59,
+"La plupart des sources retiennent environ 150, Alan Brinkley citant 133."
+],
+[
+25.5,
+"Chivington avait revendiqué 500 à 600 guerriers tués."
+]
+]
+},
+"visite-amnord-ouest-07": {
+"d": 44.0,
+"h": "c61011172a",
+"r": 0.83,
+"s": [
+[
+0.0,
+"Le traité de Fort Laramie de 1868."
+],
+[
+3.14,
+"Après la guerre de Red Cloud, 1866 à 1868, déclenchée par l'envoi de troupes sur la piste Bozeman, le traité est signé à partir du 29 avril 1868, dernières signatures, dont celle de Red Cloud, le 6 novembre, et ratifié le 16 février 1869."
+],
+[
+19.57,
+"Il crée la Grande Réserve sioux à l'ouest du Missouri, Black Hills comprises, et prévoit la fermeture des forts de la piste Bozeman."
+],
+[
+26.21,
+"L'article 12 exige l'accord des trois quarts des hommes adultes pour toute cession : en 1876, environ 10 pour cent seulement signent la cession des Black Hills, que le Congrès entérine en 1877."
+],
+[
+36.56,
+"En 1980, la Cour suprême juge la saisie illégale."
+],
+[
+40.42,
+"Les Lakotas refusent l'indemnité et réclament la restitution des terres."
+]
+]
+},
+"visite-amnord-ouest-08": {
+"d": 40.32,
+"h": "74be2b4a09",
+"r": 0.81,
+"s": [
+[
+0.0,
+"La résistance de la Rivière-Rouge et le Manitoba Act."
+],
+[
+3.12,
+"Les Métis, inquiets pour leurs terres devant l'arrivée d'arpenteurs canadiens, août 1869, et le transfert de la Terre de Rupert au Canada, empêchent le gouverneur désigné William McDougall d'entrer, 2 novembre 1869, et prennent Fort Garry."
+],
+[
+18.23,
+"Un gouvernement provisoire est proclamé le 8 décembre 1869, Louis Riel en devenant le président."
+],
+[
+24.15,
+"L'exécution de Thomas Scott, 4 mars 1870, provoque une vive controverse en Ontario."
+],
+[
+29.71,
+"Le Manitoba Act, 12 mai 1870, crée la province, qui entre dans la Confédération le 15 juillet."
+],
+[
+35.78,
+"Riel s'enfuit aux États-Unis à l'arrivée de l'expédition Wolseley en août 1870."
+]
+]
+},
+"visite-amnord-ouest-11": {
+"d": 24.72,
+"h": "3b96e06bd3",
+"r": 0.79,
+"s": [
+[
+0.0,
+"Batoche et la résistance du Nord-Ouest."
+],
+[
+2.14,
+"Du 9 au 12 mai 1885, les forces canadiennes du major-général Frederick Middleton battent les Métis de Gabriel Dumont et de Louis Riel à Batoche, capitale du gouvernement provisoire de la Saskatchewan, ce qui met fin pour l'essentiel à la résistance du Nord-Ouest."
+],
+[
+16.51,
+"Riel se rend le 15 mai et est pendu pour haute trahison à Regina le 16 novembre 1885."
+],
+[
+21.94,
+"Poundmaker se rend fin mai et Big Bear début juillet."
+]
+]
+},
+"visite-amnord-ouest-12": {
+"d": 34.0,
+"h": "dd77bf9286",
+"r": 0.74,
+"s": [
+[
+0.0,
+"Le Dawes Act et l'allotissement."
+],
+[
+2.08,
+"Signé le 8 février 1887 par Grover Cleveland, le Dawes Act divise les terres de réserve en lots individuels : 160 acres par chef de famille, 80 par adulte célibataire, 40 par mineur."
+],
+[
+13.63,
+"Les surplus sont ouverts aux colons."
+],
+[
+15.41,
+"Les terres détenues par les Amérindiens passent d'environ 138 millions d'acres en 1887 à environ 48 millions en 1934."
+],
+[
+22.25,
+"Selon les sources, 90 à 100 millions d'acres sont perdus."
+],
+[
+25.52,
+"La loi s'applique nation par nation, plusieurs nations en sont d'abord exemptées."
+],
+[
+29.52,
+"L'Indian Reorganization Act du 18 juin 1934 met fin à l'allotissement."
+]
+]
+},
+"visite-asie-croisades-00": {
+"d": 12.08,
+"h": "c512e96c37",
+"r": 0.85,
+"s": [
+[
+0.0,
+"Les croisades au Levant."
+],
+[
+1.78,
+"À partir de 1097, les armées de la première croisade fondent en Syrie et en Palestine des États latins."
+],
+[
+7.45,
+"Ceux-ci sont peu à peu repris par les puissances musulmanes, jusqu'à la chute d'Acre en 1291."
+]
+]
+},
+"visite-asie-croisades-01": {
+"d": 15.76,
+"h": "9a00ba4221",
+"r": 0.67,
+"s": [
+[
+0.0,
+"Prise d'Antioche par les croisés. Les croisés assiègent Antioche d'octobre 1097 à juin 1098."
+],
+[
+5.93,
+"Bohémond de Tarente entre dans la ville les 2 à 3 juin 1098 grâce à la complicité d'un garde arménien, puis les croisés repoussent Kerbogha le 28 juin."
+],
+[
+13.7,
+"Bohémond devient le premier prince d'Antioche."
+]
+]
+},
+"visite-asie-croisades-02": {
+"d": 16.8,
+"h": "76536c2bd0",
+"r": 0.77,
+"s": [
+[
+0.0,
+"Les croisés prennent Jérusalem."
+],
+[
+2.08,
+"Le siège dure du 7 juin au 15 juillet 1099 contre la garnison fatimide d'Iftikhar al-Dawla."
+],
+[
+7.47,
+"Les croisés tuent de nombreux habitants musulmans et juifs."
+],
+[
+10.41,
+"Les estimations modernes vont d'environ 3000 à 10000 morts."
+],
+[
+13.62,
+"Baudouin est couronné premier roi de Jérusalem à Noël 1100."
+]
+]
+},
+"visite-asie-croisades-03": {
+"d": 12.32,
+"h": "395f68ff12",
+"r": 0.79,
+"s": [
+[
+0.0,
+"Zengi s'empare d'Édesse."
+],
+[
+1.98,
+"Imad ad-Din Zengi prend Édesse le 24 décembre 1144 après un siège commencé le 28 novembre."
+],
+[
+7.71,
+"La citadelle se rend le 26 décembre. La nouvelle déclenche la deuxième croisade."
+]
+]
+},
+"visite-asie-croisades-04": {
+"d": 14.4,
+"h": "01ca748222",
+"r": 0.81,
+"s": [
+[
+0.0,
+"Saladin écrase les croisés à Hattin."
+],
+[
+2.36,
+"Les 3 à 4 juillet 1187, l'armée ayyoubide de Saladin capture ou tue l'essentiel de l'armée du roi Gui de Lusignan."
+],
+[
+9.35,
+"Jérusalem capitule le 2 octobre 1187 après négociation avec Balian d'Ibelin."
+]
+]
+},
+"visite-asie-croisades-05": {
+"d": 18.32,
+"h": "ccd2e50af2",
+"r": 0.86,
+"s": [
+[
+0.0,
+"Les Mamelouks arrêtent les Mongols."
+],
+[
+1.62,
+"Le 3 septembre 1260, les Mamelouks de Qutuz et Baybars battent les Mongols de Kitbuqa à Aïn Djalout."
+],
+[
+8.19,
+"Les Francs d'Acre restent neutres et laissent l'armée mamelouke traverser leur territoire."
+],
+[
+12.11,
+"Les Mongols sont chassés de Syrie. L'Ilkhanat tentera encore, en vain, de la reconquérir jusqu'en 1313."
+]
+]
+},
+"visite-asie-croisades-06": {
+"d": 14.0,
+"h": "6a4283371e",
+"r": 0.81,
+"s": [
+[
+0.0,
+"Baybars prend le Krak des Chevaliers."
+],
+[
+2.1,
+"Confié aux Hospitaliers en 1142, le château est assiégé par Baybars à partir du 3 mars 1271."
+],
+[
+8.19,
+"La garnison se rend le 8 avril 1271, à la suite d'une lettre contrefaite qui la convainc de capituler."
+]
+]
+},
+"visite-asie-croisades-07": {
+"d": 18.56,
+"h": "bbaa33a637",
+"r": 0.82,
+"s": [
+[
+0.0,
+"Chute d'Acre."
+],
+[
+1.4,
+"Le siège mené par le sultan mamelouk al-Ashraf Khalil commence entre le 4 et le 7 avril 1291 et s'achève le 18 mai avec la chute de la ville, dernier grand bastion du royaume de Jérusalem."
+],
+[
+11.65,
+"La dernière tour templière se rend le 28 mai. La présence latine sur le continent prend fin."
+],
+[
+16.46,
+"Le royaume ne survit que de nom à Chypre."
+]
+]
+},
+"visite-asie-epices-00": {
+"d": 14.24,
+"h": "91affa9aff",
+"r": 0.82,
+"s": [
+[
+0.0,
+"Le commerce maritime des épices dans l'océan Indien."
+],
+[
+2.76,
+"Du onzième au dix-septième siècle, le contrôle des détroits de Malaisie et des ports de l'Inde passe des royaumes asiatiques aux Portugais puis aux Néerlandais."
+],
+[
+9.97,
+"Les épices, notamment le poivre, la muscade et le macis, structurent ces rivalités."
+]
+]
+},
+"visite-asie-epices-01": {
+"d": 19.04,
+"h": "c260763ea4",
+"r": 0.83,
+"s": [
+[
+0.0,
+"Les Chola attaquent Srivijaya."
+],
+[
+1.64,
+"Le roi chola Rajendra lance en 1025, l'expédition est datée 1025 à 1026, une attaque navale contre Srivijaya."
+],
+[
+8.61,
+"Palembang est pillée et le roi Sangrama Vijayottunggavarman capturé."
+],
+[
+12.35,
+"Les motifs sont discutés, notamment l'entrave au commerce chola avec la Chine."
+],
+[
+16.36,
+"Le monopole maritime de Srivijaya en sort affaibli."
+]
+]
+},
+"visite-asie-epices-02": {
+"d": 12.72,
+"h": "8ed19778b1",
+"n": [
+"Zheng"
+],
+"r": 0.45,
+"s": [
+[
+0.0,
+"Premier voyage de Zheng He. Zheng He commande sept expéditions entre 1405 et 1433."
+],
+[
+5.89,
+"La première part le 11 juillet 1405 avec 317 navires et près de 28000 hommes, depuis Suzhou ou Liuhe, Taicang."
+]
+]
+},
+"visite-asie-epices-03": {
+"d": 16.8,
+"h": "0c6dd203b8",
+"r": 0.83,
+"s": [
+[
+0.0,
+"Vasco de Gama arrive à Calicut."
+],
+[
+2.24,
+"Le 20 mai 1498, Vasco de Gama atteint la côte de Malabar près de Calicut après avoir contourné l'Afrique."
+],
+[
+8.51,
+"Il y est reçu par le Zamorin, mais le contact n'aboutit à aucun accord concret."
+],
+[
+12.64,
+"Il ouvre pourtant la route maritime vers les épices, principalement le poivre et la cannelle."
+]
+]
+},
+"visite-asie-epices-04": {
+"d": 15.44,
+"h": "b3bb49bbbb",
+"r": 0.92,
+"s": [
+[
+0.0,
+"Albuquerque s'empare de Goa."
+],
+[
+2.06,
+"En 1510, Afonso de Albuquerque prend Goa au sultanat de Bijapur avec l'aide du corsaire hindou Timoja."
+],
+[
+8.03,
+"Elle devient le siège du vice-roi gouvernant les possessions portugaises d'Asie."
+],
+[
+11.96,
+"La capitale du vice-royaume y est transférée de Cochin en 1530."
+]
+]
+},
+"visite-asie-epices-05": {
+"d": 14.0,
+"h": "36b1d0f625",
+"r": 0.77,
+"s": [
+[
+0.0,
+"Les Portugais prennent Malacca."
+],
+[
+2.06,
+"Après un premier assaut le 25 juillet 1511, interrompu faute de vivres, Albuquerque capture Malacca en août 1511."
+],
+[
+8.89,
+"Le sultan Mahmud Shah se replie. Son fils Alauddin fondera plus tard le sultanat de Johor."
+]
+]
+},
+"visite-asie-epices-06": {
+"d": 18.08,
+"h": "2e25336c5f",
+"r": 0.84,
+"s": [
+[
+0.0,
+"Fondation de Batavia par la VOC."
+],
+[
+2.18,
+"Jan Pieterszoon Coen revient le 28 mai 1619 et rase Jayakarta deux jours plus tard."
+],
+[
+7.11,
+"Batavia, bâtie sur ses ruines, devient le centre du réseau commercial asiatique de la VOC jusqu'à la dissolution de la compagnie en 1800."
+],
+[
+14.68,
+"Le nom Batavia est officialisé le 18 janvier 1621."
+]
+]
+},
+"visite-asie-epices-07": {
+"d": 22.48,
+"h": "560535da95",
+"r": 0.8,
+"s": [
+[
+0.0,
+"La VOC conquiert les îles Banda. Les îles Banda sont alors la seule source de muscade et de macis."
+],
+[
+5.38,
+"En 1621, des soldats de la VOC, sous les ordres du gouverneur général Coen, débarquent à Banda Neira et occupent Lontar."
+],
+[
+11.79,
+"Une quarantaine de chefs sont exécutés."
+],
+[
+13.85,
+"La population passe d'environ 13000 à 15000 habitants à environ 1000 survivants selon les estimations."
+],
+[
+19.08,
+"La VOC garde le monopole de la muscade pendant près de deux siècles."
+]
+]
+},
+"visite-asie-islam-00": {
+"d": 14.64,
+"h": "e1623ca393",
+"r": 0.87,
+"s": [
+[
+0.0,
+"L'expansion de l'islam après l'an 1000."
+],
+[
+2.0,
+"Entre le onzième et le quinzième siècle, l'islam progresse par la conquête en Asie du Sud et en Anatolie, puis par la conversion de dynasties mongoles et de cités marchandes en Asie du Sud-Est."
+],
+[
+11.98,
+"Les dates de plusieurs de ces événements restent discutées."
+]
+]
+},
+"visite-asie-islam-01": {
+"d": 18.08,
+"h": "d2b76e05b4",
+"r": 0.76,
+"s": [
+[
+0.0,
+"Mahmud de Ghazni saccage Somnath."
+],
+[
+2.52,
+"Le sultan ghaznévide Mahmud de Ghazni, dont les expéditions en Inde commencent vers l'an 1000, attaque le temple de Somnath au Gujarat."
+],
+[
+9.97,
+"L'article donne tantôt 1025, tantôt 1026. Le tableau récapitulatif date le sac du 8 janvier 1026."
+],
+[
+16.36,
+"Mahmud annexe surtout le Pendjab."
+]
+]
+},
+"visite-asie-islam-02": {
+"d": 18.56,
+"h": "c315a21e24",
+"r": 0.79,
+"s": [
+[
+0.0,
+"Les Seldjoukides battent les Byzantins à Manzikert."
+],
+[
+2.54,
+"Le 26 août 1071, le sultan seldjoukide Alp Arslan bat l'armée de l'empereur byzantin Romain quatre Diogène, qui est capturé."
+],
+[
+9.63,
+"La défaite affaiblit l'autorité byzantine en Anatolie et ouvre la voie à une turquisation progressive de la région, même si les historiens actuels nuancent l'idée d'un effondrement immédiat."
+]
+]
+},
+"visite-asie-islam-03": {
+"d": 16.24,
+"h": "4ea213af6d",
+"r": 0.83,
+"s": [
+[
+0.0,
+"Fondation du sultanat de Delhi."
+],
+[
+1.64,
+"En 1206, après l'assassinat de Muhammad de Ghor, son ancien esclave Qutb ud-Din Aibak devient le premier sultan de Delhi."
+],
+[
+8.41,
+"Lahore est la capitale de 1206 à 1210, avant Badaun puis Delhi."
+],
+[
+12.72,
+"Certains historiens font remonter le sultanat à 1192."
+]
+]
+},
+"visite-asie-islam-04": {
+"d": 19.76,
+"h": "0bc7f344bb",
+"r": 0.75,
+"s": [
+[
+0.0,
+"Samudera Pasai, royaume musulman du nord de Sumatra."
+],
+[
+3.24,
+"Le royaume de Samudera Pasai est traditionnellement daté de 1267, par Merah Silu devenu Malik al-Salih après sa conversion."
+],
+[
+10.69,
+"Les sources sont rares et mêlées de légendes. Une tombe royale est datée de 1297, 696 de l'hégire."
+],
+[
+17.08,
+"Ibn Battuta y séjourne en 1345."
+]
+]
+},
+"visite-asie-islam-05": {
+"d": 17.68,
+"h": "779059d7da",
+"r": 0.79,
+"s": [
+[
+0.0,
+"Ghazan se convertit à l'islam."
+],
+[
+2.5,
+"Le 16 juin 1295, l'ilkhan Ghazan se déclare musulman sur le conseil de l'émir Nawruz, et ses troupes suivent son exemple."
+],
+[
+9.81,
+"Britannica situe la conversion dans les montagnes au nord de Téhéran."
+],
+[
+13.03,
+"Elle marque le passage de l'Ilkhanat à l'islam sunnite. Le lieu exact reste approximatif."
+]
+]
+},
+"visite-asie-islam-06": {
+"d": 22.96,
+"h": "75dc9f3ef7",
+"r": 0.85,
+"s": [
+[
+0.0,
+"L'islam s'affermit à Malacca. Le sultanat de Malacca est fondé vers 1400 par Parameswara."
+],
+[
+5.91,
+"La date de la conversion du souverain est incertaine : les Annales malaises la placent sous Muhammad Shah, 1424 à 1444, et l'islam est jugé solidement établi sous Muzaffar Shah, 1445 à 1459."
+],
+[
+18.56,
+"Depuis Malacca, il se diffuse à Sumatra, dans la péninsule, à Java et aux Philippines."
+]
+]
+},
+"visite-asie-islam-07": {
+"d": 23.6,
+"h": "a9d284d385",
+"r": 0.71,
+"s": [
+[
+0.0,
+"Demak, sultanat de la côte nord de Java."
+],
+[
+2.88,
+"Situé sur la côte nord de Java, Demak est traditionnellement attribué à Raden Patah, qui aurait fait bâtir la Grande Mosquée."
+],
+[
+9.09,
+"Les sources divergent : règne de Raden Patah daté de 1475 à 1518, indépendance vis-à-vis de Majapahit en 1478, fondation selon un chronogramme en 1481."
+],
+[
+20.3,
+"En 1513, Pati Unus attaque la Malacca portugaise."
+]
+]
+},
+"visite-asie-resistances-00": {
+"d": 15.36,
+"h": "53b13a5869",
+"r": 0.86,
+"s": [
+[
+0.0,
+"Les sociétés d'Asie face aux empires coloniaux."
+],
+[
+2.38,
+"Aux dix-neuvième et vingtième siècles, princes, lettrés, paysans et peuples autochtones d'Asie répondent à la domination des empires européens, russe et japonais par la guerre, la désobéissance civile ou la construction de nations nouvelles, jusqu'aux indépendances de 1945."
+]
+]
+},
+"visite-asie-resistances-01": {
+"d": 14.72,
+"h": "e835e28337",
+"r": 0.91,
+"s": [
+[
+0.0,
+"Diponegoro mène la guerre de Java."
+],
+[
+2.4,
+"De 1825 à 1830, le prince javanais Diponegoro mène la résistance contre les Néerlandais."
+],
+[
+8.25,
+"Capturé à Magelang, il perd une guerre très coûteuse, qui précède l'instauration du système des cultures forcées, 1830."
+]
+]
+},
+"visite-asie-resistances-02": {
+"d": 18.48,
+"h": "251035bcd4",
+"r": 0.69,
+"s": [
+[
+0.0,
+"Le Hul des Santals."
+],
+[
+1.56,
+"Le 30 juin 1855, les frères Sidhu et Kanhu Murmu soulèvent des milliers de Santals, peuple adivasi, contre les zamindars, les prêteurs et la Compagnie des Indes orientales."
+],
+[
+11.29,
+"La révolte, réprimée au début de 1856, aurait fait plus de 15000 morts."
+],
+[
+16.06,
+"Le 30 juin est aujourd'hui commémoré au Jharkhand."
+]
+]
+},
+"visite-asie-resistances-03": {
+"d": 21.92,
+"h": "6412bb77a0",
+"r": 0.78,
+"s": [
+[
+0.0,
+"La révolte de 1857. Le 10 mai 1857, des cipayes se mutinent à Meerut."
+],
+[
+6.37,
+"La noblesse, des propriétaires terriens et des paysans les rejoignent, et Bahadur Shah Zafar est proclamé empereur de l'Hindoustan à Delhi."
+],
+[
+13.65,
+"Après la répression, la Couronne britannique prend le contrôle direct de l'Inde, 1858."
+],
+[
+18.94,
+"En Inde, la révolte est aussi appelée première guerre d'indépendance."
+]
+]
+},
+"visite-asie-resistances-04": {
+"d": 20.88,
+"h": "fb50409b7a",
+"n": [
+"Phùng"
+],
+"r": 0.76,
+"s": [
+[
+0.0,
+"L'appel Cần Vương."
+],
+[
+1.36,
+"En juillet 1885, après l'échec d'une attaque contre les troupes françaises à Huế, le régent Tôn Thất Thuyết emmène l'empereur Hàm Nghi dans les montagnes et appelle en son nom à aider le roi."
+],
+[
+11.97,
+"Des lettrés lèvent des bandes armées."
+],
+[
+13.67,
+"Hàm Nghi est capturé en 1888 et exilé en Algérie, Phan Đình Phùng résiste jusqu'en 1896."
+]
+]
+},
+"visite-asie-resistances-05": {
+"d": 18.08,
+"h": "c903a9b5b1",
+"r": 0.75,
+"s": [
+[
+0.0,
+"L'Ürkün."
+],
+[
+0.9,
+"En 1916, la mobilisation des hommes musulmans d'Asie centrale dans des bataillons de travail provoque un soulèvement des Kirghizes et des Kazakhs."
+],
+[
+8.09,
+"La répression tsariste fait, selon les estimations, de quelques dizaines de milliers à plusieurs centaines de milliers de morts, et des centaines de milliers de personnes fuient vers la Chine : l' exode, Ürkün."
+]
+]
+},
+"visite-asie-resistances-06": {
+"d": 14.4,
+"h": "1a6493bd50",
+"r": 0.73,
+"s": [
+[
+0.0,
+"Une nation, une langue : l'Indonésie."
+],
+[
+2.72,
+"Le 28 octobre 1928, le deuxième congrès de la jeunesse réunit des représentants de diverses régions des Indes néerlandaises, qui proclament une patrie, une nation et une langue communes : l'Indonésie et l'indonésien."
+]
+]
+},
+"visite-asie-resistances-07": {
+"d": 11.2,
+"h": "f78098ea86",
+"r": 0.8,
+"s": [
+[
+0.0,
+"La marche du sel."
+],
+[
+1.5,
+"Le 12 mars 1930, Gandhi part de l'ashram de Sabarmati pour défier la loi britannique sur le sel."
+],
+[
+7.09,
+"La campagne de désobéissance civile décidée par le Congrès s'étend ensuite dans le pays."
+]
+]
+},
+"visite-asie-resistances-08": {
+"d": 13.04,
+"h": "4fa7e0da5e",
+"r": 0.84,
+"s": [
+[
+0.0,
+"Les indépendances proclamées."
+],
+[
+1.58,
+"Au lendemain de la capitulation japonaise, Soekarno proclame l'indépendance de l'Indonésie le 17 août 1945 et Hô Chi Minh celle du Viêt Nam le 2 septembre."
+],
+[
+10.14,
+"Suivent des guerres contre le retour des puissances coloniales."
+]
+]
+},
+"visite-asie-soie-00": {
+"d": 17.44,
+"h": "b4aba03cbb",
+"r": 0.88,
+"s": [
+[
+0.0,
+"Les routes de la soie."
+],
+[
+1.56,
+"Du onzième au quinzième siècle, les routes caravanières qui traversent l'Asie centrale passent successivement sous le contrôle de dynasties turques, de l'Empire mongol puis de Tamerlan."
+],
+[
+10.59,
+"L'ouverture de la route maritime vers l'Inde par les Européens, à la fin du quinzième siècle, offre une alternative aux itinéraires terrestres."
+]
+]
+},
 "visite-asie-soie-01": {
 "d": 14.08,
 "h": "2076682e67",
@@ -8485,6 +10771,67 @@
 [
 9.27,
 "Cette oasis de la bordure sud du bassin du Tarim se trouvait sur les routes caravanières d'Asie centrale."
+]
+]
+},
+"visite-asie-soie-02": {
+"d": 18.0,
+"h": "3284c76f82",
+"r": 0.87,
+"s": [
+[
+0.0,
+"Gengis Khan prend Samarcande."
+],
+[
+2.34,
+"Au printemps 1220, il arrive en mars, Gengis Khan assiège Samarcande, ville khorezmienne de Transoxiane."
+],
+[
+7.67,
+"Après cinq jours, la plupart des soldats se rendent. La citadelle résiste un peu plus longtemps."
+],
+[
+12.83,
+"La campagne fait suite à l'affaire d'Otrar, 1218, où des marchands mongols avaient été mis à mort."
+]
+]
+},
+"visite-asie-soie-03": {
+"d": 22.56,
+"h": "ef3e8eee07",
+"r": 0.83,
+"s": [
+[
+0.0,
+"Marco Polo à la cour de Kubilaï Khan."
+],
+[
+2.32,
+"Parti de Venise en 1271, Marco Polo atteint Shangdu, résidence d'été de Kubilaï Khan, après environ trois ans et demi de voyage par la route de Hormuz puis l'Asie centrale."
+],
+[
+11.79,
+"La date d'arrivée n'est pas connue avec précision : les spécialistes retiennent surtout 1275, parfois 1274, et la fourchette 1271 à 1275 reste citée."
+]
+]
+},
+"visite-asie-soie-04": {
+"d": 14.64,
+"h": "441b9c638b",
+"r": 0.8,
+"s": [
+[
+0.0,
+"Ibn Battuta en Chine."
+],
+[
+1.34,
+"Parti de Tanger en 1325, le voyageur Ibn Battuta arrive à Quanzhou, port de la côte du Fujian, en 1345 selon le récit de la Rihla."
+],
+[
+9.65,
+"Certains chercheurs mettent en doute la réalité de son séjour en Chine ou l'originalité de ses descriptions."
 ]
 ]
 },
@@ -8507,6 +10854,75 @@
 ]
 ]
 },
+"visite-asie-soie-06": {
+"d": 18.56,
+"h": "f5caef062c",
+"r": 0.78,
+"s": [
+[
+0.0,
+"Jiayuguan, porte occidentale de la Chine des Ming."
+],
+[
+3.14,
+"Le fort de Jiayuguan est bâti vers 1372, au début de la dynastie Ming, à l'extrémité ouest de la Grande Muraille des Ming."
+],
+[
+10.59,
+"Il commande le passage le plus étroit du corridor du Hexi."
+],
+[
+13.65,
+"Sous les Ming, la plupart des marchands et envoyés d'Asie centrale et occidentale entraient en Chine par cette passe."
+]
+]
+},
+"visite-asie-soie-07": {
+"d": 22.48,
+"h": "53aa009716",
+"r": 0.83,
+"s": [
+[
+0.0,
+"Vasco de Gama atteint l'Inde par la mer."
+],
+[
+2.24,
+"Entre le 18 et le 20 mai 1498, la flotte de Vasco de Gama arrive près de Calicut, sur la côte de Malabar, après avoir contourné l'Afrique."
+],
+[
+11.01,
+"Cette arrivée ouvre une route maritime directe entre l'Europe et l'Asie."
+],
+[
+14.23,
+"Les Portugais déclarent venir chercher des chrétiens et des épices."
+],
+[
+17.3,
+"À partir de 1453, la concurrence ottomane pèse sur le contrôle des routes terrestres."
+]
+]
+},
+"visite-europe-construction-europeenne-00": {
+"d": 13.68,
+"h": "2b22636830",
+"r": 0.74,
+"s": [
+[
+0.0,
+"Construction européenne et après 1989."
+],
+[
+2.7,
+"De Zurich en 1946 à la guerre en Ukraine, cette visite suit les étapes de la construction européenne, de l'élargissement de l'Union et de la chute du rideau de fer."
+],
+[
+11.02,
+"Les lieux sont ceux des signatures et des événements cités."
+]
+]
+},
 "visite-europe-construction-europeenne-01": {
 "d": 15.6,
 "h": "c282548a29",
@@ -8523,6 +10939,59 @@
 [
 9.47,
 "Il place d'abord le Royaume-Uni parmi les soutiens de l'Europe nouvelle, avant de soutenir ensuite une Europe unie qui l'inclurait."
+]
+]
+},
+"visite-europe-construction-europeenne-02": {
+"d": 16.48,
+"h": "d68108c5cc",
+"r": 0.84,
+"s": [
+[
+0.0,
+"Traité de Paris instituant la CECA."
+],
+[
+2.42,
+"Le 18 avril 1951, six États, Belgique, France, Italie, Luxembourg, Pays-Bas et Allemagne de l'Ouest, signent à Paris le traité instituant la Communauté européenne du charbon et de l'acier."
+],
+[
+13.56,
+"Il entre en vigueur le 23 juillet 1952."
+]
+]
+},
+"visite-europe-construction-europeenne-03": {
+"d": 13.04,
+"h": "86648b57f3",
+"r": 0.85,
+"s": [
+[
+0.0,
+"Traités de Rome."
+],
+[
+0.9,
+"Le 25 mars 1957, au palais des Conservateurs, sur le Capitole, sont signés le traité instituant la Communauté économique européenne et le traité Euratom."
+],
+[
+9.96,
+"La CEE entre en vigueur le premier janvier 1958."
+]
+]
+},
+"visite-europe-construction-europeenne-04": {
+"d": 12.64,
+"h": "0056169cc4",
+"r": 0.79,
+"s": [
+[
+0.0,
+"Accord de Schengen."
+],
+[
+1.58,
+"Le 14 juin 1985, cinq États, Belgique, France, Allemagne de l'Ouest, Luxembourg et Pays-Bas, signent l'accord de Schengen à bord du bateau MS Princesse Marie-Astrid, sur la Moselle, près de la ville de Schengen."
 ]
 ]
 },
@@ -8545,6 +11014,51 @@
 ]
 ]
 },
+"visite-europe-construction-europeenne-06": {
+"d": 10.0,
+"h": "baffbd27ba",
+"r": 0.79,
+"s": [
+[
+0.0,
+"Traité de Maastricht. Signé le 7 février 1992 à Maastricht, le traité institue l'Union européenne."
+],
+[
+6.91,
+"Il entre en vigueur le premier novembre 1993."
+]
+]
+},
+"visite-europe-construction-europeenne-07": {
+"d": 16.96,
+"h": "bd4eb52c6f",
+"r": 0.87,
+"s": [
+[
+0.0,
+"Traité d'adhésion de dix États. Le traité d'adhésion est signé à Athènes le 16 avril 2003."
+],
+[
+4.57,
+"Dix États, Chypre, Estonie, Hongrie, Lettonie, Lituanie, Malte, Pologne, Slovaquie, Slovénie et République tchèque, rejoignent l'Union européenne le premier mai 2004."
+]
+]
+},
+"visite-europe-construction-europeenne-08": {
+"d": 8.56,
+"h": "c4f7d0316c",
+"r": 0.85,
+"s": [
+[
+0.0,
+"Traité de Lisbonne."
+],
+[
+1.4,
+"Signé le 13 décembre 2007 au monastère des Hiéronymites, à Lisbonne, le traité entre en vigueur le premier décembre 2009."
+]
+]
+},
 "visite-europe-construction-europeenne-09": {
 "d": 14.72,
 "h": "b912a55d18",
@@ -8561,6 +11075,44 @@
 [
 10.51,
 "Les troupes russes se retirent du front au nord de Kyiv d'ici le 7 avril 2022."
+]
+]
+},
+"visite-europe-guerres-mondiales-00": {
+"d": 10.72,
+"h": "6911bd70f6",
+"r": 0.76,
+"s": [
+[
+0.0,
+"Guerres mondiales, 1914 à 1945."
+],
+[
+3.05,
+"De l'attentat de Sarajevo à la bataille de Berlin, cette visite suit les deux guerres mondiales à travers quelques lieux-clés."
+],
+[
+8.46,
+"Les bilans débattus sont donnés avec leur source."
+]
+]
+},
+"visite-europe-guerres-mondiales-01": {
+"d": 16.8,
+"h": "43d9d6160b",
+"r": 0.8,
+"s": [
+[
+0.0,
+"Assassinat de l'archiduc François-Ferdinand."
+],
+[
+2.14,
+"Le 28 juin 1914, près du pont Latin de Sarajevo, alors dans le condominium de Bosnie-Herzégovine sous administration austro-hongroise, l'archiduc François-Ferdinand et son épouse Sophie sont tués par Gavrilo Princip."
+],
+[
+14.04,
+"L'attentat déclenche la crise de juillet 1914."
 ]
 ]
 },
@@ -8587,6 +11139,63 @@
 ]
 ]
 },
+"visite-europe-guerres-mondiales-03": {
+"d": 10.72,
+"h": "8be949060e",
+"r": 0.78,
+"s": [
+[
+0.0,
+"Armistice du 11 novembre 1918."
+],
+[
+2.93,
+"L'armistice est signé le 11 novembre 1918 dans un wagon de chemin de fer, en forêt de Compiègne."
+],
+[
+8.38,
+"Il entre en vigueur à 11 heures, heure de Paris."
+]
+]
+},
+"visite-europe-guerres-mondiales-04": {
+"d": 11.76,
+"h": "db3abec9b9",
+"r": 0.8,
+"s": [
+[
+0.0,
+"Traité de Versailles."
+],
+[
+1.0,
+"Signé le 28 juin 1919 dans la galerie des Glaces du château de Versailles, le traité entre en vigueur le 10 janvier 1920."
+],
+[
+8.19,
+"Son application et son interprétation restent débattues par les historiens."
+]
+]
+},
+"visite-europe-guerres-mondiales-05": {
+"d": 12.56,
+"h": "0df0825257",
+"r": 0.8,
+"s": [
+[
+0.0,
+"Invasion allemande de la Pologne. Le premier septembre 1939, l'Allemagne envahit la Pologne."
+],
+[
+5.27,
+"Le 17 septembre, l'Armée rouge entre à son tour en Pologne orientale."
+],
+[
+9.72,
+"Le 22 septembre, ses troupes entrent à Lwów, Lviv."
+]
+]
+},
 "visite-europe-guerres-mondiales-06": {
 "d": 15.76,
 "h": "2005c95385",
@@ -8603,6 +11212,63 @@
 [
 12.54,
 "La bataille est souvent citée comme un tournant de la guerre sur le front de l'Est."
+]
+]
+},
+"visite-europe-guerres-mondiales-07": {
+"d": 15.2,
+"h": "8b2213cb1d",
+"r": 0.87,
+"s": [
+[
+0.0,
+"Débarquement allié en Normandie."
+],
+[
+2.18,
+"Le 6 juin 1944, les forces alliées débarquent sur une côte d'environ 80 kilomètres, divisée en cinq secteurs, Utah, Omaha, Gold, Juno, Sword."
+],
+[
+11.3,
+"Le débarquement, prévu le 5 juin, est retardé de vingt-quatre heures par la météo."
+]
+]
+},
+"visite-europe-guerres-mondiales-08": {
+"d": 10.96,
+"h": "664aeeaec4",
+"r": 0.86,
+"s": [
+[
+0.0,
+"Bataille de Berlin."
+],
+[
+1.48,
+"Du 16 avril au 2 mai 1945, l'Armée rouge attaque Berlin après les combats des hauteurs de Seelow, 16 à 19 avril."
+],
+[
+8.76,
+"La garnison de la ville capitule le 2 mai."
+]
+]
+},
+"visite-europe-mediterranee-medievale-00": {
+"d": 18.16,
+"h": "34a10666ec",
+"r": 0.85,
+"s": [
+[
+0.0,
+"Méditerranée médiévale : Byzance, Islam et croisades."
+],
+[
+3.44,
+"De la bataille de Manzikert, 1071, à la prise de Constantinople, 1453, cette visite suit les rapports entre Byzance, les royaumes chrétiens d'Ibérie, les États latins et les puissances musulmanes."
+],
+[
+15.54,
+"Les dates et les interprétations débattues sont signalées."
 ]
 ]
 },
@@ -8648,6 +11314,56 @@
 ]
 ]
 },
+"visite-europe-mediterranee-medievale-03": {
+"d": 20.4,
+"h": "20281d8ba7",
+"r": 0.81,
+"s": [
+[
+0.0,
+"Départ de la première croisade."
+],
+[
+2.12,
+"Les armées des princes quittent l'Europe à partir d'août 1096, la croisade populaire dès le printemps 1096."
+],
+[
+8.67,
+"Les contingents arrivent à Constantinople entre novembre 1096 et avril 1097, puis prennent Antioche en juin 1098."
+],
+[
+16.38,
+"Les motivations de l'expédition et ses conséquences font l'objet de débats historiographiques."
+]
+]
+},
+"visite-europe-mediterranee-medievale-04": {
+"d": 18.64,
+"h": "14ef35b2a1",
+"r": 0.87,
+"s": [
+[
+0.0,
+"Prise de Constantinople par les croisés."
+],
+[
+2.42,
+"Le 13 avril 1204, les croisés prennent Constantinople et la pillent pendant trois jours."
+],
+[
+7.63,
+"La flotte avait quitté Venise au début d'octobre 1202."
+],
+[
+10.77,
+"L'événement marque durablement les relations entre Byzance et l'Occident latin."
+],
+[
+14.44,
+"La responsabilité des dirigeants vénitiens et des chefs croisés est discutée par les historiens."
+]
+]
+},
 "visite-europe-mediterranee-medievale-05": {
 "d": 12.8,
 "h": "1b388df3a6",
@@ -8690,6 +11406,109 @@
 ]
 ]
 },
+"visite-europe-mediterranee-medievale-07": {
+"d": 14.32,
+"h": "32164bb829",
+"r": 0.87,
+"s": [
+[
+0.0,
+"Vêpres siciliennes."
+],
+[
+1.58,
+"Les 30 et 31 mars 1282, autour du lundi de Pâques, un soulèvement éclate à Palerme, près de l'église du Saint-Esprit."
+],
+[
+8.57,
+"L'insurrection se répand dans l'île jusqu'à la fin d'avril."
+],
+[
+11.3,
+"Les historiens discutent des causes et des acteurs du soulèvement."
+]
+]
+},
+"visite-europe-mediterranee-medievale-08": {
+"d": 15.2,
+"h": "95eac48c26",
+"r": 0.84,
+"s": [
+[
+0.0,
+"Prise de Constantinople par les Ottomans. Le siège commence le 6 avril 1453 et la ville tombe le 29 mai."
+],
+[
+6.77,
+"L'armée de Mehmed deux, dont l'artillerie est partie d'Andrinople, Edirne, prend la ville."
+],
+[
+11.3,
+"La chute de la capitale byzantine est fréquemment retenue comme la fin de l'Empire byzantin."
+]
+]
+},
+"visite-europe-nations-unifications-00": {
+"d": 16.64,
+"h": "e250c1c278",
+"r": 0.79,
+"s": [
+[
+0.0,
+"Nations et unifications, 1830 à 1871."
+],
+[
+4.11,
+"De la révolution belge à la proclamation de l'Empire allemand, cette visite suit les révolutions, les guerres et les processus d'unification qui recomposent l'Europe centrale et méridionale au dix-neuvième siècle."
+],
+[
+13.9,
+"Les dates et les interprétations débattues sont signalées."
+]
+]
+},
+"visite-europe-nations-unifications-01": {
+"d": 15.6,
+"h": "12aa53f89f",
+"r": 0.8,
+"s": [
+[
+0.0,
+"Révolution belge. Le 25 août 1830, des émeutes éclatent à Bruxelles."
+],
+[
+4.53,
+"Le 4 octobre, un gouvernement provisoire proclame l'indépendance."
+],
+[
+7.99,
+"Certaines sources datent la déclaration du 27 septembre."
+],
+[
+11.01,
+"Le traité de Londres du 19 avril 1839 reconnaît l'indépendance belge."
+]
+]
+},
+"visite-europe-nations-unifications-02": {
+"d": 15.44,
+"h": "47de7737dd",
+"r": 0.84,
+"s": [
+[
+0.0,
+"Assemblée nationale de Francfort."
+],
+[
+2.22,
+"L'Assemblée nationale allemande se réunit pour la première fois le 18 mai 1848 à l'église Saint-Paul de Francfort."
+],
+[
+8.05,
+"Elle siège jusqu'au 30 mai 1849. Le noyau restant est expulsé le 18 juin 1849 par l'armée du Wurtemberg."
+]
+]
+},
 "visite-europe-nations-unifications-03": {
 "d": 15.44,
 "h": "2d5068fc67",
@@ -8709,6 +11528,63 @@
 ]
 ]
 },
+"visite-europe-nations-unifications-04": {
+"d": 19.44,
+"h": "c281305596",
+"r": 0.8,
+"s": [
+[
+0.0,
+"Proclamation du royaume d'Italie. Le 17 mars 1861, le Parlement proclame Victor-Emmanuel deux roi d'Italie."
+],
+[
+7.09,
+"Le premier Parlement italien siège à Turin."
+],
+[
+9.39,
+"Rome, déclarée capitale en mars 1861 sans appartenir encore au royaume, est prise le 20 septembre 1870."
+],
+[
+16.26,
+"La capitale y est transférée en juillet 1871."
+]
+]
+},
+"visite-europe-nations-unifications-05": {
+"d": 13.12,
+"h": "5212aca9bc",
+"r": 0.84,
+"s": [
+[
+0.0,
+"Bataille de Dybbøl."
+],
+[
+1.58,
+"Le 18 avril 1864, la bataille de Dybbøl, décisive dans la seconde guerre de Schleswig, oppose les forces danoises aux forces prussiennes."
+],
+[
+9.67,
+"Elle se déroule sur la presqu'île qui fait face à Sønderborg, sur l'île d'Als."
+]
+]
+},
+"visite-europe-nations-unifications-06": {
+"d": 9.44,
+"h": "6abf2b3af2",
+"r": 0.82,
+"s": [
+[
+0.0,
+"Bataille de Sadowa, Königgrätz."
+],
+[
+2.53,
+"Le 3 juillet 1866, près de Sadová, la victoire prussienne sur l'armée autrichienne est décisive dans la guerre austro-prussienne."
+]
+]
+},
 "visite-europe-nations-unifications-07": {
 "d": 10.96,
 "h": "c9cd614bef",
@@ -8721,6 +11597,82 @@
 [
 5.63,
 "Napoléon trois est fait prisonnier pendant la bataille. La capitulation de Sedan est signée le 2 septembre."
+]
+]
+},
+"visite-europe-nations-unifications-08": {
+"d": 10.72,
+"h": "dd81f76483",
+"r": 0.82,
+"s": [
+[
+0.0,
+"Proclamation de l'Empire allemand."
+],
+[
+1.64,
+"Le 18 janvier 1871, pendant le siège de Paris, Guillaume premier est proclamé empereur dans la galerie des Glaces du château de Versailles."
+],
+[
+8.92,
+"L'Empire allemand est ainsi fondé."
+]
+]
+},
+"visite-europe-peuples-sans-etat-00": {
+"d": 18.08,
+"h": "d63776e79f",
+"r": 0.81,
+"s": [
+[
+0.0,
+"Peuples sans État et minorités d'Europe."
+],
+[
+2.38,
+"Des communautés juives de Rhénanie aux Sâmes de Karasjok, cette visite suit l'histoire européenne du point de vue de peuples et de minorités qui n'avaient pas d'État ou en ont été privés : persécutions, expulsions et déportations, mais aussi chartes, organisations et reconnaissances."
+],
+[
+15.88,
+"Les chiffres débattus sont donnés en fourchettes."
+]
+]
+},
+"visite-europe-peuples-sans-etat-01": {
+"d": 15.6,
+"h": "7723815263",
+"r": 0.73,
+"s": [
+[
+0.0,
+"Massacres des communautés juives de Rhénanie."
+],
+[
+2.34,
+"En mai 1096, des bandes de croisés, dont la plus nombreuse est conduite par le comte Emich, attaquent les communautés juives de Spire, de Worms et de Mayence."
+],
+[
+11.27,
+"Au moins 800 personnes sont tuées à Worms et au moins 1100 à Mayence, selon les estimations."
+]
+]
+},
+"visite-europe-peuples-sans-etat-02": {
+"d": 16.08,
+"h": "564922b15d",
+"r": 0.85,
+"s": [
+[
+0.0,
+"Statut de Kalisz."
+],
+[
+1.58,
+"En 1264, le duc Boleslas le Pieux accorde aux juifs de Grande-Pologne une charte de libertés : liberté de circuler, litiges internes jugés par leurs anciens, protection pénale."
+],
+[
+12.14,
+"Elle est confirmée par Casimir trois en 1334, puis par d'autres rois."
 ]
 ]
 },
@@ -8747,6 +11699,63 @@
 ]
 ]
 },
+"visite-europe-peuples-sans-etat-04": {
+"d": 14.96,
+"h": "0c81772092",
+"r": 0.83,
+"s": [
+[
+0.0,
+"Fin de l'esclavage des Roms."
+],
+[
+1.64,
+"Tenus en esclavage dans les principautés de Moldavie et de Valachie depuis leur fondation, les Roms détenus par des particuliers sont libérés en décembre 1855 en Moldavie, par une loi préparée par Mihail Kogălniceanu, puis en février 1856 en Valachie."
+]
+]
+},
+"visite-europe-peuples-sans-etat-05": {
+"d": 17.2,
+"h": "49b845a75d",
+"r": 0.76,
+"s": [
+[
+0.0,
+"Expulsion des Circassiens. En mai 1864, l'armée russe vient à bout des dernières résistances circassiennes."
+],
+[
+6.17,
+"Un million à un million et demi de Circassiens sont contraints de partir vers l'Empire ottoman."
+],
+[
+10.09,
+"Les estimations du nombre de morts vont d'environ 400000 à 1,5 million."
+],
+[
+14.04,
+"La Géorgie et l'Ukraine parlent de génocide, ce que la Russie rejette."
+]
+]
+},
+"visite-europe-peuples-sans-etat-06": {
+"d": 10.88,
+"h": "1999ee7127",
+"r": 0.84,
+"s": [
+[
+0.0,
+"Premier congrès sâme."
+],
+[
+1.96,
+"Le 6 février 1917, des Sâmes de Norvège et de Suède se réunissent pour la première fois par-delà les frontières."
+],
+[
+8.03,
+"Le 6 février est devenu la journée nationale des Sâmes."
+]
+]
+},
 "visite-europe-peuples-sans-etat-07": {
 "d": 16.0,
 "h": "2dd0863938",
@@ -8763,6 +11772,67 @@
 [
 10.93,
 "Le bilan, longtemps annoncé à 1654 morts, est aujourd'hui estimé à moins de 300 morts."
+]
+]
+},
+"visite-europe-peuples-sans-etat-08": {
+"d": 16.16,
+"h": "d7cab2ae04",
+"r": 0.75,
+"s": [
+[
+0.0,
+"Déportation des Tatars de Crimée."
+],
+[
+2.38,
+"Du 18 au 20 mai 1944, les Tatars de Crimée sont déportés en masse, surtout vers l'Ouzbékistan."
+],
+[
+7.73,
+"La mortalité des premières années d'exil est estimée entre 18 pour cent et 46 pour cent selon les sources."
+],
+[
+13.34,
+"L'interdiction du retour est levée en 1989."
+]
+]
+},
+"visite-europe-peuples-sans-etat-09": {
+"d": 13.2,
+"h": "4ed879b576",
+"r": 0.82,
+"s": [
+[
+0.0,
+"Parlement sâme de Norvège."
+],
+[
+1.6,
+"En 1989, le Parlement sâme de Norvège ouvre sa première session à Karasjok, après la controverse d'Alta née d'un projet de barrage de 1978."
+],
+[
+10.42,
+"La Suède et la Finlande se dotent aussi de parlements sâmes."
+]
+]
+},
+"visite-europe-reformes-guerres-religion-00": {
+"d": 13.2,
+"h": "440c285b8d",
+"r": 0.77,
+"s": [
+[
+0.0,
+"Réformes et guerres de religion, 1517 à 1648."
+],
+[
+3.97,
+"De l'affichage des 95 thèses à la paix de Westphalie, cette visite suit la rupture religieuse en Europe et les conflits qui en découlent."
+],
+[
+10.78,
+"Les dates débattues et les bilans sont signalés."
 ]
 ]
 },
@@ -8785,6 +11855,59 @@
 ]
 ]
 },
+"visite-europe-reformes-guerres-religion-02": {
+"d": 18.16,
+"h": "43d75f21f3",
+"r": 0.75,
+"s": [
+[
+0.0,
+"Diète de Worms et édit de Worms."
+],
+[
+2.46,
+"La diète impériale de Worms se tient de la fin janvier à la fin mai 1521, ouverture le 27 ou le 28 janvier."
+],
+[
+9.33,
+"L'édit de Worms, daté du 25 mai 1521, est pris contre Luther."
+],
+[
+14.24,
+"Il a été publié juste après la dernière session et antidaté d'environ trois semaines."
+]
+]
+},
+"visite-europe-reformes-guerres-religion-03": {
+"d": 12.8,
+"h": "31f5371ae0",
+"r": 0.82,
+"s": [
+[
+0.0,
+"Paix d'Augsbourg. Signée le 25 septembre 1555 à Augsbourg, la paix reconnaît le luthéranisme dans l'Empire."
+],
+[
+7.01,
+"Le principe cujus regio, ejus religio laisse au prince le choix de la religion de ses sujets, luthérienne ou catholique."
+]
+]
+},
+"visite-europe-reformes-guerres-religion-04": {
+"d": 13.68,
+"h": "b56ca30c6d",
+"r": 0.77,
+"s": [
+[
+0.0,
+"Massacre de Wassy. Le premier mars 1562, un massacre de protestants a lieu à Wassy."
+],
+[
+6.11,
+"Il est considéré comme le premier grand événement des guerres de Religion françaises, qui s'achèvent par la paix d'Amboise du 19 mars 1563."
+]
+]
+},
 "visite-europe-reformes-guerres-religion-05": {
 "d": 15.44,
 "h": "e1b211aaf4",
@@ -8801,6 +11924,67 @@
 [
 9.97,
 "Les estimations modernes du nombre de morts pour l'ensemble de la France varient de 5000 à 30000 selon les historiens."
+]
+]
+},
+"visite-europe-reformes-guerres-religion-06": {
+"d": 12.88,
+"h": "273bb41fff",
+"r": 0.87,
+"s": [
+[
+0.0,
+"Édit de Nantes."
+],
+[
+1.58,
+"L'édit, signé le 13 avril 1598 à Nantes, promulgation probablement le 30 avril, accorde des droits aux protestants."
+],
+[
+8.81,
+"Louis quatorze le révoque en octobre 1685 par l'édit de Fontainebleau."
+]
+]
+},
+"visite-europe-reformes-guerres-religion-07": {
+"d": 15.2,
+"h": "ac608df391",
+"r": 0.78,
+"s": [
+[
+0.0,
+"Défenestration de Prague."
+],
+[
+1.96,
+"Le 23 mai 1618, des états protestants de Bohême jettent par une fenêtre du château de Prague des gouverneurs royaux."
+],
+[
+8.05,
+"L'événement conduit à la guerre de Trente Ans."
+],
+[
+10.61,
+"La bataille de la Montagne-Blanche, 8 novembre 1620, en est la première bataille."
+]
+]
+},
+"visite-europe-reformes-guerres-religion-08": {
+"d": 12.56,
+"h": "8c169a08be",
+"r": 0.78,
+"s": [
+[
+0.0,
+"Traités de Westphalie."
+],
+[
+1.54,
+"Les traités sont signés le 24 octobre 1648 à Münster, paix entre l'empereur et la France, et à Osnabrück, paix entre l'empereur et la Suède."
+],
+[
+10.34,
+"Ils mettent fin à la guerre de Trente Ans dans l'Empire."
 ]
 ]
 },
@@ -8823,6 +12007,63 @@
 ]
 ]
 },
+"visite-europe-revolutions-napoleon-01": {
+"d": 11.36,
+"h": "5b3df133b1",
+"r": 0.81,
+"s": [
+[
+0.0,
+"Prise de la Bastille. Le 14 juillet 1789, la Bastille, prison royale de Paris, est prise."
+],
+[
+6.37,
+"Elle ne contient alors que sept prisonniers."
+],
+[
+8.25,
+"L'événement est retenu comme l'un des temps forts de la Révolution française."
+]
+]
+},
+"visite-europe-revolutions-napoleon-02": {
+"d": 10.48,
+"h": "925b1c3f95",
+"r": 0.79,
+"s": [
+[
+0.0,
+"Fuite de Varennes. Dans la nuit du 20 au 21 juin 1791, la famille royale tente de quitter Paris."
+],
+[
+5.87,
+"Reconnue à Sainte-Menehould, elle est arrêtée à Varennes-en-Argonne et ramenée sous escorte à Paris."
+]
+]
+},
+"visite-europe-revolutions-napoleon-03": {
+"d": 15.12,
+"h": "3434e6f204",
+"r": 0.85,
+"s": [
+[
+0.0,
+"Bataille de Lodi."
+],
+[
+1.58,
+"Le 10 mai 1796, l'armée française conduite par Napoléon Bonaparte bat l'arrière-garde autrichienne à Lodi, en Lombardie."
+],
+[
+8.69,
+"Le gros de l'armée autrichienne se retire, et la bataille n'est pas décisive."
+],
+[
+12.52,
+"Elle figure parmi les épisodes de la campagne d'Italie."
+]
+]
+},
 "visite-europe-revolutions-napoleon-04": {
 "d": 13.84,
 "h": "0c23db43be",
@@ -8835,6 +12076,63 @@
 [
 7.19,
 "Les Conseils sont transférés au château de Saint-Cloud, et un Consulat provisoire est formé avec Napoléon Bonaparte, Sieyès et Ducos."
+]
+]
+},
+"visite-europe-revolutions-napoleon-05": {
+"d": 12.64,
+"h": "e2eed48c4b",
+"r": 0.83,
+"s": [
+[
+0.0,
+"Bataille d'Austerlitz."
+],
+[
+1.9,
+"Le 2 décembre 1805, près d'Austerlitz, en Moravie, l'armée de Napoléon bat les armées austro-russes."
+],
+[
+8.13,
+"La bataille intervient après la capitulation autrichienne d'Ulm, le 20 octobre 1805."
+]
+]
+},
+"visite-europe-revolutions-napoleon-06": {
+"d": 14.56,
+"h": "94c0602741",
+"r": 0.85,
+"s": [
+[
+0.0,
+"Fondation de la Confédération du Rhin. Le 12 juillet 1806, la Confédération du Rhin est fondée à Paris."
+],
+[
+6.35,
+"Les envoyés des États concernés sont convoqués au ministère des Relations extérieures et doivent signer sur-le-champ."
+],
+[
+11.28,
+"La confédération est dissoute le 4 novembre 1813."
+]
+]
+},
+"visite-europe-revolutions-napoleon-07": {
+"d": 18.96,
+"h": "2c734ad350",
+"r": 0.82,
+"s": [
+[
+0.0,
+"Entrée dans Moscou. La Grande Armée franchit le Niémen, Neman, dans la nuit du 23 au 24 juin 1812."
+],
+[
+6.19,
+"Murat entre dans Moscou le 14 septembre, et Napoléon s'y installe ensuite au Kremlin."
+],
+[
+10.71,
+"La retraite de novembre conduit au passage de la Bérézina, fin novembre 1812, du 26 au 28 ou 29, épisode difficile de la campagne."
 ]
 ]
 },

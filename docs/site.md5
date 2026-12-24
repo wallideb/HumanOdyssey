@@ -9,7 +9,7 @@ d29c54e0b76af04883fff87942ada5ec  ./assets/lib/LICENCE-topojson-client.txt
 3dc5f13e8446718f0895a266aa43b037  ./assets/lib/d3-array.min.js
 6d0a6dba005df18d566409d44ad1621d  ./assets/lib/d3-geo.min.js
 7561eb0097a869e4b554fad58a89be35  ./assets/lib/topojson-client.min.js
-dfde6986091302ca30136366b24917c1  ./assets/peuplement-musique-bas.mp3
+cd36bff88544285d1a9394f76443a224  ./assets/peuplement-musique-bas.mp3
 42b69b21f7c52e0da983b853b33581d0  ./assets/peuplement-musique.mp3
 05fb8baeaf52702a1daa024734966d30  ./assets/polices/LICENCE-instrument-sans.txt
 85183f249e4d7a1dc1a19abe9c0e3887  ./assets/polices/LICENCE-jetbrains-mono.txt
@@ -1878,10 +1878,10 @@ e80fe054e74c67fe46cb279d35f69b65  ./cartes/amerique-du-nord.html
 f2c5402a559a86625ac383fdcaa3d02e  ./cartes/asie.html
 bdc8522a6b0a76e81e03bee111463366  ./cartes/europe.html
 88ba45bca97288d3ce08c752b875250c  ./cartes/oceanie.html
-1fc1a1ecea0548c637309f8b8c70cff0  ./credits.html
-731e08c39e46c35f6b7f7d404bc48f39  ./films/antiquite.html
-24cfd21a515a467bd9e18fdaf6db33c4  ./index.html
-3000faa9b97e5e13f5c0ff5f10e90331  ./mentions-legales.html
+97578cd2333b7981bd27f12d5e8374bd  ./credits.html
+c7a813821c7b0b4e7fb748b13188034d  ./films/antiquite.html
+01aa9e0a30d5dd5612851bc89ab31a2e  ./index.html
+d30e9db27214e50ea777c5022e741bdc  ./mentions-legales.html
 cdb888599b9f7ea3660b40243f7e33c7  ./monde/couches/afrique.js
 da9016b63e07bfb45ef10c5a6161729c  ./monde/couches/amnord.js
 981bef411e146f67f88a67b5ec7228d3  ./monde/couches/amsud.js
@@ -1903,4 +1903,4 @@ cd48258b0679c48472d4768910c71536  ./monde/couches/fiches_oceanie.js
 944c5ed005b2a78a76b7646a2f3f62a4  ./monde/couches/langues.js
 cf37fcd2d518ecf1a5d156f7b07833db  ./monde/couches/oceanie.js
 41e84466faf818b9a9c0ddca30f97575  ./monde/couches/visites.js
-968c8123d6a17d20c2b8600fcd44810e  ./monde/index.html
+93e589945b1b064af2d7403d9eba1575  ./monde/index.html

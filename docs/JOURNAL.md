@@ -1070,3 +1070,5 @@ Audit par clics réels (`AUDIT_BASE=https://wallideb.github.io/HumanOdyssey/dev/
     voisines se répètent ; `apparier` de `voix/enregistrer.py` fait un alignement exact, et un passage sauté est redit jusqu'à dix fois.
     Une phrase n'est plus coupée après une initiale (« G. A. Robinson ») : même règle dans `voix/enregistrer.py` et `monde/src.html`.
     « v. » des procès américains se dit « contre ».
+  - Retour de l'utilisateur : « Musique un peu trop forte ». Volume 0,3 → 0,2 sans voix (−3,5 dB), 0,105 → 0,05 sous la voix (−6,4 dB) ;
+    fichier `-bas` de l'iPhone, dont le volume n'est pas réglable : −35 → −42 LUFS (tiré du fichier d'origine, `volume=-23dB`). La voix est à −17 LUFS.

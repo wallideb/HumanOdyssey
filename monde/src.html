@@ -902,9 +902,9 @@ function chime(){ if(!sndOn||!AC) return; const t=AC.currentTime, f0=[880,987.8,
   gn.gain.setValueAtTime(0,t); gn.gain.linearRampToValueAtTime(a,t+.006); gn.gain.exponentialRampToValueAtTime(.0001,t+d); o.connect(gn); gn.connect(out); o.start(t); o.stop(t+d+.05); }
  const e=AC.createOscillator(), eg=AC.createGain(); e.type="sine"; e.frequency.value=f0*1.5; eg.gain.setValueAtTime(0,t+.12); eg.gain.linearRampToValueAtTime(.35,t+.13); eg.gain.exponentialRampToValueAtTime(.0001,t+1.6); e.connect(eg); eg.connect(out); e.start(t+.12); e.stop(t+1.7); }
 /* ---------- musique (demande de l'utilisateur, décembre 2026) : la même que l'accueil, au même niveau (CONFIG.volume de l'accueil :
-   0,3, fichier normalisé à −18 LUFS). Pendant les retours en arrière, la musique s'interrompt et un tic-tac d'horloge marque la remontée
+   0,2, fichier normalisé à −18 LUFS). Pendant les retours en arrière, la musique s'interrompt et un tic-tac d'horloge marque la remontée
    du temps. Coupée avec le bouton son (M), à l'écran de titre et de fin, et quand l'onglet est masqué ; elle continue en pause. ---------- */
-const MUS=RELAIS.mus||(RELAIS.mus={src:"peuplement-musique.mp3",vol:.3,a:null,g:0,mort:false,tic:0,cote:0});
+const MUS=RELAIS.mus||(RELAIS.mus={src:"peuplement-musique.mp3",vol:.2,a:null,g:0,mort:false,tic:0,cote:0});
 function musInit(){ if(MUS.a||MUS.mort) return; try{ const a=atlasAudio(atlasMusique(MUS.src)); a.preload="none"; a.loop=true; a.volume=0; a.addEventListener("error",()=>{ if(a._b) return; MUS.mort=true; MUS.a=null; }); MUS.a=a; }catch(e){ MUS.mort=true; } }
 musInit();   // dès le départ : le premier geste débloque l'élément (téléphone) ; rien n'est chargé avant la lecture
 function tictac(){ if(!AC) return; const t=AC.currentTime, f=MUS.cote++%2?1650:2200; // « tic » aigu, « tac » plus grave : clic bref filtré

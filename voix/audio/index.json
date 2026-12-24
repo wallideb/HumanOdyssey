@@ -41,6 +41,29 @@
 ]
 ]
 },
+"evt-1000-depeuplement-de-wari": {
+"d": 14.72,
+"h": "2171e3675f",
+"r": 0.82,
+"s": [
+[
+0.0,
+"Dépeuplement de Wari."
+],
+[
+1.8,
+"La capitale wari, près d'Ayacucho, est largement abandonnée vers 800, Pikillacta vers 850 à 900."
+],
+[
+7.77,
+"La culture wari décline jusque vers 1000."
+],
+[
+10.11,
+"Les causes restent débattues : surextension et ou ou sécheresse prolongée au neuvième siècle."
+]
+]
+},
 "evt-1000-etienne-ier-couronne-roi-de-hongrie": {
 "d": 19.84,
 "h": "cacda0b85f",
@@ -170,6 +193,25 @@
 ]
 ]
 },
+"evt-1017-russkaia-pravda-premier-code-de-lois-de-la-rus": {
+"d": 18.56,
+"h": "420cfc5daa",
+"r": 0.86,
+"s": [
+[
+0.0,
+"En 1017. Russkaïa Pravda, premier code de lois de la Rus'."
+],
+[
+4.12,
+"La Russkaïa Pravda, premier code de lois de la Rus', est un recueil de droit coutumier, onzième-douzième siècles, dont le noyau, la Pravda de Iaroslav, est daté vers 1016 ou des années 1030."
+],
+[
+15.14,
+"La rédaction étendue est postérieure et sa datation reste discutée."
+]
+]
+},
 "evt-1025-mahmud-de-ghazni-pille-somnath": {
 "d": 12.48,
 "h": "98800f7f90",
@@ -216,6 +258,24 @@
 [
 12.69,
 "Al-Andalus se fragmente en royaumes musulmans indépendants, les taïfas, que les royaumes chrétiens du Nord conquièrent ensuite peu à peu."
+]
+]
+},
+"evt-1038-fondation-des-xia-occidentaux": {
+"d": 8.8,
+"h": "6d2349144c",
+"n": [
+"Xia"
+],
+"r": 0.82,
+"s": [
+[
+0.0,
+"Fondation des Xia occidentaux."
+],
+[
+1.66,
+"Yuanhao, Li Yuanhao, se proclame empereur des Tangoutes en 1038, deux ans après la création officielle de leur écriture."
 ]
 ]
 },
@@ -273,6 +333,25 @@
 [
 12.58,
 "Le site est inscrit à l'UNESCO en 1982."
+]
+]
+},
+"evt-1052-migration-des-banu-hilal": {
+"d": 15.44,
+"h": "3091293ca3",
+"r": 0.79,
+"s": [
+[
+0.0,
+"Migration des Banu Hilal."
+],
+[
+1.64,
+"Établies en Égypte, les Banu Hilal et Banu Sulaym passent en Ifriqiya après 1049 et battent les Zirides à Haydaran, 1052."
+],
+[
+9.49,
+"Kairouan est abandonnée en 1057. Leur migration contribue à l'arabisation, processus de longue durée."
 ]
 ]
 },
@@ -624,6 +703,25 @@
 ]
 ]
 },
+"evt-1143-traite-de-zamora-royaume-de-portugal": {
+"d": 10.96,
+"h": "78e970007a",
+"r": 0.8,
+"s": [
+[
+0.0,
+"En 1143. Traité de Zamora : royaume de Portugal."
+],
+[
+4.33,
+"Alphonse sept de León reconnaît Alphonse Henriques comme roi de Portugal."
+],
+[
+7.89,
+"La papauté confirme le titre royal en 1179."
+]
+]
+},
 "evt-1147-les-almohades-prennent-marrakech": {
 "d": 7.36,
 "h": "281fdde2d1",
@@ -651,6 +749,21 @@
 [
 10.57,
 "Elle devient plus tard la ville dirigeante de la Hanse, réseau de villes marchandes d'Europe du Nord."
+]
+]
+},
+"evt-1168-destruction-de-tula": {
+"d": 10.88,
+"h": "53175b3955",
+"r": 0.78,
+"s": [
+[
+0.0,
+"Destruction de Tula. La capitale toltèque de Tula est détruite entre 1168 et 1179 selon certaines sources."
+],
+[
+7.27,
+"Les récits mexicas ont ensuite fait des Toltèques un modèle de civilisation."
 ]
 ]
 },
@@ -760,6 +873,25 @@
 ]
 ]
 },
+"evt-1189-troisieme-croisade": {
+"d": 15.76,
+"h": "c2d939b946",
+"r": 0.76,
+"s": [
+[
+0.0,
+"En 1189. Troisième croisade."
+],
+[
+2.56,
+"Frédéric Barberousse, Philippe Auguste et Richard Cœur de Lion partent reprendre Jérusalem, conquise par Saladin en 1187."
+],
+[
+9.65,
+"L'empereur se noie en Anatolie en 1190. La croisade s'achève en 1192 sans reprendre la ville."
+]
+]
+},
 "evt-1192-bataille-de-tarain": {
 "d": 9.84,
 "h": "0adee8e765",
@@ -814,6 +946,25 @@
 [
 11.64,
 "L'origine des premiers habitants et la date restent débattues."
+]
+]
+},
+"evt-1200-royaume-de-cuzco": {
+"d": 12.8,
+"h": "f6a7077ba7",
+"r": 0.73,
+"s": [
+[
+0.0,
+"En 1200. Royaume de Cuzco. Selon la tradition, Manco Cápac fonde Cuzco."
+],
+[
+4.73,
+"La formation de ce petit État est située entre le douzième et le treizième siècle selon les auteurs."
+],
+[
+9.43,
+"Ce récit relève de la légende recueillie par les chroniqueurs espagnols."
 ]
 ]
 },
@@ -942,6 +1093,48 @@
 ]
 ]
 },
+"evt-1217-etienne-ier-couronne-roi-des-serbes": {
+"d": 18.88,
+"h": "1769f81c4b",
+"r": 0.84,
+"s": [
+[
+0.0,
+"Étienne premier couronné roi des Serbes."
+],
+[
+2.28,
+"En 1217, Étienne premier, Stefan le Premier-Couronné, est couronné roi des Serbes, selon la tradition par un légat pontifical."
+],
+[
+9.31,
+"Ce récit est contesté, et des recherches de 2018 situent le couronnement en 1219, par son frère Sava."
+],
+[
+15.56,
+"Étienne aide Sava à établir l'Église serbe orthodoxe."
+]
+]
+},
+"evt-1219-les-mongols-detruisent-le-khwarezm": {
+"d": 13.6,
+"h": "1687e7e1a7",
+"r": 0.82,
+"s": [
+[
+0.0,
+"En 1219. Les Mongols détruisent le Khwarezm."
+],
+[
+3.69,
+"Boukhara, Samarcande, Otrar, Urgench, Merv et Nichapour sont prises, souvent avec des massacres."
+],
+[
+9.17,
+"Le sultan Muhammad meurt entre décembre 1220 et janvier 1221."
+]
+]
+},
 "evt-1220-mayapan-capitale-du-yucatan": {
 "d": 13.04,
 "h": "5d0c171e06",
@@ -958,6 +1151,32 @@
 [
 11.46,
 "Les Cocom dominent la ville."
+]
+]
+},
+"evt-1223-bataille-de-la-kalka": {
+"d": 12.96,
+"h": "595b067c1a",
+"r": 0.87,
+"s": [
+[
+0.0,
+"Bataille de la Kalka."
+],
+[
+1.58,
+"En 1223, les armées mongoles de Djebe et Subötaï battent, sur la Kalka dans l'actuel oblast de Donetsk, une coalition de princes russes, dont Kiev et la Galicie, et des Coumans conduits par le khan Köten."
+]
+]
+},
+"evt-1229-royaume-hafside-de-tunis": {
+"d": 6.0,
+"h": "8aa7a79d1e",
+"r": 0.92,
+"s": [
+[
+0.0,
+"En 1229. Royaume hafside de Tunis. Abu Zakariya se proclame indépendant des Almohades."
 ]
 ]
 },
@@ -995,6 +1214,40 @@
 ]
 ]
 },
+"evt-1237-invasion-mongole-de-la-rus": {
+"d": 11.36,
+"h": "f8c24feaa1",
+"r": 0.88,
+"s": [
+[
+0.0,
+"En 1237. Invasion mongole de la Rus'."
+],
+[
+3.11,
+"Batu ravage Riazan, Vladimir, 1238, puis Kiev, 1240: les principautés russes deviennent tributaires de la Horde d'Or pour deux siècles."
+]
+]
+},
+"evt-1238-moscou-brulee-par-batou-khan": {
+"d": 10.4,
+"h": "3a665e0c82",
+"r": 0.87,
+"s": [
+[
+0.0,
+"Moscou brûlée par Batou Khan."
+],
+[
+1.98,
+"L'armée mongole de Batou incendie Moscou et Kolomna avant d'assiéger Vladimir le 4 février 1238."
+],
+[
+7.72,
+"La date exacte de l'incendie de Moscou n'est pas établie."
+]
+]
+},
 "evt-1240-bataille-de-la-neva": {
 "d": 14.24,
 "h": "e144c812f9",
@@ -1011,6 +1264,40 @@
 [
 10.88,
 "La présence de contingents finnois dans la campagne suédoise est mentionnée."
+]
+]
+},
+"evt-1241-bataille-de-mohi": {
+"d": 9.52,
+"h": "06291a7290",
+"r": 0.75,
+"s": [
+[
+0.0,
+"Bataille de Mohi."
+],
+[
+1.5,
+"Le 11 avril 1241, à Muhi, Mohi, près de la rivière Sajó, l'armée mongole de Batou Khan écrase l'armée hongroise du roi Béla quatre."
+]
+]
+},
+"evt-1242-bataille-de-la-glace": {
+"d": 15.52,
+"h": "c96243d142",
+"r": 0.87,
+"s": [
+[
+0.0,
+"Bataille de la Glace."
+],
+[
+1.56,
+"Le 5 avril 1242, sur le lac Peïpous gelé, les forces de Novgorod et de Vladimir-Souzdal, conduites par Alexandre Nevski, battent l'ordre Livonien et l'évêché de Dorpat."
+],
+[
+11.66,
+"Des chevaliers teutoniques participent aussi à la bataille aux côtés des forces adverses."
 ]
 ]
 },
@@ -1085,6 +1372,36 @@
 ]
 ]
 },
+"evt-1269-les-merinides-prennent-marrakech": {
+"d": 9.76,
+"h": "3e75306e23",
+"r": 0.83,
+"s": [
+[
+0.0,
+"En 1269. Les Mérinides prennent Marrakech. Fin du califat almohade."
+],
+[
+4.95,
+"Le Maghreb se partage entre Mérinides, Fès, Zianides, Tlemcen, et Hafsides, Tunis."
+]
+]
+},
+"evt-1270-dynastie-salomonide": {
+"d": 7.44,
+"h": "f5e90f010e",
+"r": 0.79,
+"s": [
+[
+0.0,
+"En 1270. Dynastie salomonide."
+],
+[
+2.97,
+"Yekouno Amlak renverse les Zagwé et se dit descendant de Salomon et de la reine de Saba."
+]
+]
+},
 "evt-1271-kubilai-fonde-les-yuan": {
 "d": 11.2,
 "h": "02a5ce2e0e",
@@ -1097,6 +1414,40 @@
 [
 3.25,
 "Le petit-fils de Gengis adopte un nom dynastique chinois et installe sa capitale à Zhongdu, rebaptisée Dadu, Pékin, en 1272."
+]
+]
+},
+"evt-1279-fin-des-song": {
+"d": 7.36,
+"h": "47eaf938bd",
+"r": 0.78,
+"s": [
+[
+0.0,
+"Fin des Song."
+],
+[
+0.86,
+"Défaite navale de Yamen, 1279: les Yuan, dirigés par les Mongols, annexent toute la Chine proprement dite."
+]
+]
+},
+"evt-1281-le-vent-divin": {
+"d": 12.8,
+"h": "c6482080ae",
+"r": 0.87,
+"s": [
+[
+0.0,
+"Le vent divin."
+],
+[
+0.92,
+"En 1281, la seconde expédition mongole contre le Japon échoue : défenses japonaises, puis typhon sur la flotte au large de Kyūshū, perçu comme un vent divin, kamikaze."
+],
+[
+10.8,
+"Le poids des facteurs reste débattu."
 ]
 ]
 },
@@ -1138,6 +1489,21 @@
 ]
 ]
 },
+"evt-1299-osman-fondateur-ottoman": {
+"d": 8.4,
+"h": "356ca23a5a",
+"r": 0.79,
+"s": [
+[
+0.0,
+"Osman, fondateur ottoman."
+],
+[
+1.62,
+"Vers 1299, date conventionnelle, Osman fonde un petit beylicat turcoman qui s'affirme en Bithynie face à Byzance."
+]
+]
+},
 "evt-1300-abandon-de-mesa-verde": {
 "d": 15.28,
 "h": "0185593c42",
@@ -1169,6 +1535,51 @@
 [
 5.15,
 "Le Grand Zimbabwe devient le centre politique et commercial des hauts plateaux."
+]
+]
+},
+"evt-1300-expansion-du-chimor": {
+"d": 17.84,
+"h": "6f78d8bb21",
+"r": 0.81,
+"s": [
+[
+0.0,
+"En 1300. Expansion du Chimor."
+],
+[
+3.18,
+"Le royaume de Chimor, dont la capitale Chan Chan est construite à partir de 850 environ, étend sa domination sur la côte nord du Pérou au quatorzième siècle selon les estimations, chronologie débattue."
+],
+[
+13.9,
+"La tradition place son fondateur légendaire, Taycanamo, vers 1305."
+]
+]
+},
+"evt-1300-formation-de-l-etat-purepecha": {
+"d": 15.04,
+"h": "66623bcbca",
+"n": [
+"Tzintzuntzan"
+],
+"r": 0.71,
+"s": [
+[
+0.0,
+"Formation de l'État purépecha."
+],
+[
+2.2,
+"L'État tarasque, purépecha, se forme autour du lac de Pátzcuaro vers 1300, à la suite des guerres et alliances de Tariácuri."
+],
+[
+9.21,
+"Tzintzuntzan s'impose au quinzième siècle et en devient la dernière capitale."
+],
+[
+13.1,
+"Il résiste aux attaques mexicas."
 ]
 ]
 },
@@ -1214,6 +1625,44 @@
 ]
 ]
 },
+"evt-1314-bataille-de-bannockburn": {
+"d": 13.68,
+"h": "199de45ef3",
+"r": 0.67,
+"s": [
+[
+0.0,
+"Bataille de Bannockburn."
+],
+[
+1.56,
+"Les 23 et 24 juin 1314, l'armée écossaise de Robert Bruce affronte celle du roi Édouard deux d'Angleterre près de Bannockburn, au sud de Stirling, et remporte la victoire."
+],
+[
+11.66,
+"Le lieu exact du combat reste incertain."
+]
+]
+},
+"evt-1315-grande-famine-du-nord-de-l-europe": {
+"d": 17.04,
+"h": "bd2a88406b",
+"r": 0.78,
+"s": [
+[
+0.0,
+"Grande famine du Nord de l'Europe."
+],
+[
+2.32,
+"La grande famine commence au printemps 1315, avec de mauvaises conditions climatiques, et touche surtout le Nord de l'Europe jusqu'à la moisson de l'été 1317."
+],
+[
+10.85,
+"Les historiens débattent du bilan : une estimation publiée évoque 10 à 25 pour cent de la population de nombreuses villes et localités."
+]
+]
+},
 "evt-1324-pelerinage-de-mansa-moussa": {
 "d": 12.0,
 "h": "32ccfb446c",
@@ -1252,6 +1701,40 @@
 ]
 ]
 },
+"evt-1326-conquete-ottomane-de-bursa": {
+"d": 17.28,
+"h": "abef15f076",
+"r": 0.77,
+"s": [
+[
+0.0,
+"Conquête ottomane de Bursa. Le 6 avril 1326, Bursa, Prusa, assiégée depuis 1317, tombe aux mains des Ottomans."
+],
+[
+8.21,
+"Selon l'historien byzantin Laonikos Chalkokondyles, la prise est l'œuvre d'Osman premier."
+],
+[
+12.59,
+"Son fils Orhan en fait la première capitale officielle de l'État ottoman, jusqu'en 1366."
+]
+]
+},
+"evt-1328-amda-seyon-contre-ifat": {
+"d": 10.4,
+"h": "f0a228bcbb",
+"r": 0.8,
+"s": [
+[
+0.0,
+"En 1328. Amda Seyon contre Ifat."
+],
+[
+3.21,
+"L'empereur éthiopien Amda Seyon, 1314 à 1344, rend tributaires les sultanats musulmans de l'Est."
+]
+]
+},
 "evt-1331-ibn-battuta-a-kilwa": {
 "d": 6.64,
 "h": "f5156b0ac5",
@@ -1275,6 +1758,44 @@
 [
 2.93,
 "Les frères Harihara et Bukka fondent un empire hindou qui dominera le Sud de l'Inde pendant deux siècles."
+]
+]
+},
+"evt-1338-peste-noire-en-asie": {
+"d": 18.48,
+"h": "1063212172",
+"r": 0.81,
+"s": [
+[
+0.0,
+"Peste noire en Asie."
+],
+[
+1.48,
+"Des pierres tombales de cimetières de Kara-Djigach et Burana, près du lac Issyk-Koul, Kirghizistan, datées de 1338 à 1339, mentionnent une pestilence."
+],
+[
+10.63,
+"L'ADN ancien de trois individus de Kara-Djigach a révélé Yersinia pestis, à l'origine de la diversification de la deuxième pandémie de peste."
+]
+]
+},
+"evt-1346-bataille-de-crecy": {
+"d": 13.28,
+"h": "46fb519573",
+"r": 0.87,
+"s": [
+[
+0.0,
+"En 1346. Bataille de Crécy."
+],
+[
+2.84,
+"Dans la guerre de Cent Ans, ouverte en 1337 par la rivalité dynastique entre les rois de France et d'Angleterre, l'armée d'Édouard trois bat celle de Philippe six."
+],
+[
+11.24,
+"Calais est prise en 1347."
 ]
 ]
 },
@@ -1316,6 +1837,36 @@
 ]
 ]
 },
+"evt-1350-abandon-du-groenland-norrois-occidental": {
+"d": 14.08,
+"h": "7b2e57f794",
+"r": 0.76,
+"s": [
+[
+0.0,
+"Abandon du Groenland norrois occidental. La Colonie occidentale est abandonnée entre 1350 et 1400."
+],
+[
+6.61,
+"En 1350, Ívar Bárðarson n'y trouve plus personne. Les établissements norrois disparaissent entre 1350 et 1500."
+]
+]
+},
+"evt-1351-fondation-d-ayutthaya": {
+"d": 9.36,
+"h": "f760c2b009",
+"r": 0.76,
+"s": [
+[
+0.0,
+"Fondation d'Ayutthaya."
+],
+[
+1.58,
+"Le roi Uthong fonde Ayutthaya vers 1350, 1351 selon la date conventionnelle, capitale du Siam jusqu'en 1767."
+]
+]
+},
 "evt-1352-ibn-battuta-au-mali": {
 "d": 9.6,
 "h": "06ae8bca2f",
@@ -1328,6 +1879,25 @@
 [
 3.05,
 "Il séjourne huit mois au Mali, notamment à la cour du mansa Souleymane, et décrit la sécurité des routes et la cérémonie royale."
+]
+]
+},
+"evt-1361-prise-d-edirne-andrinople": {
+"d": 18.8,
+"h": "f74a680df4",
+"r": 0.85,
+"s": [
+[
+0.0,
+"Prise d'Edirne, Andrinople."
+],
+[
+2.34,
+"La date de la prise d'Edirne, Andrinople, par les Ottomans est discutée : 1361 pour la datation la plus souvent retenue, d'autres allant jusqu'en 1369 à 1371."
+],
+[
+13.31,
+"La ville devient ensuite un centre majeur du pouvoir ottoman dans les Balkans, capitale jusqu'en 1453."
 ]
 ]
 },
@@ -1368,6 +1938,40 @@
 ]
 ]
 },
+"evt-1375-l-atlas-catalan": {
+"d": 9.6,
+"h": "aeac70d765",
+"r": 0.89,
+"s": [
+[
+0.0,
+"L'Atlas catalan."
+],
+[
+1.58,
+"Vers 1375, l'Atlas catalan représente Mansa Moussa sur son trône tenant une pépite d'or : la renommée de l'or du Mali atteint l'Europe."
+]
+]
+},
+"evt-1378-grand-schisme-d-occident": {
+"d": 10.24,
+"h": "47e440ad2f",
+"r": 0.84,
+"s": [
+[
+0.0,
+"En 1378. Grand Schisme d'Occident."
+],
+[
+2.97,
+"Deux, puis trois papes rivaux se disputent l'Église latine, à Rome et à Avignon."
+],
+[
+6.95,
+"Le schisme prend fin au concile de Constance, 1417."
+]
+]
+},
 "evt-1380-bataille-de-koulikovo": {
 "d": 15.68,
 "h": "8be89aa0af",
@@ -1384,6 +1988,44 @@
 [
 12.74,
 "Dmitri est ensuite connu sous le nom de Dmitri Donskoï."
+]
+]
+},
+"evt-1381-revolte-paysanne-en-angleterre": {
+"d": 17.6,
+"h": "5a1ae123ab",
+"r": 0.82,
+"s": [
+[
+0.0,
+"Révolte paysanne en Angleterre."
+],
+[
+1.42,
+"Au printemps 1381, une révolte paysanne menée par Wat Tyler touche une grande partie de l'Angleterre, surtout le sud-est."
+],
+[
+8.15,
+"Le 15 juin, lors d'une rencontre avec le roi à Smithfield, Wat Tyler est frappé puis exécuté."
+],
+[
+13.88,
+"La révolte s'achève avec le pardon royal de novembre 1381."
+]
+]
+},
+"evt-1382-le-kanem-se-replie-au-bornou": {
+"d": 9.36,
+"h": "792e52add1",
+"r": 0.71,
+"s": [
+[
+0.0,
+"Le Kanem se replie au Bornou."
+],
+[
+1.88,
+"Chassés du Kanem par les Bulala, vers 1382 à 1387, les rois sayfawa s'installent à l'ouest du lac Tchad."
 ]
 ]
 },
@@ -1444,6 +2086,17 @@
 ]
 ]
 },
+"evt-1392-joseon": {
+"d": 6.8,
+"h": "e690809175",
+"r": 0.75,
+"s": [
+[
+0.0,
+"En 1392. Joseon. Le général Yi Seong-gye fonde une dynastie qui régnera plus de cinq siècles sur la Corée."
+]
+]
+},
 "evt-1396-bataille-de-nicopolis": {
 "d": 14.72,
 "h": "f8ca98e5d0",
@@ -1460,6 +2113,32 @@
 [
 8.89,
 "Après la bataille de Kosovo, 1389, les Ottomans avaient étendu leur domination sur la plus grande partie des Balkans."
+]
+]
+},
+"evt-1398-tamerlan-saccage-delhi": {
+"d": 7.92,
+"h": "6a3989c86c",
+"r": 0.81,
+"s": [
+[
+0.0,
+"En 1398. Tamerlan saccage Delhi. Le sultanat de Delhi, durablement affaibli, se maintient jusqu'en 1526."
+]
+]
+},
+"evt-1402-bataille-d-ankara": {
+"d": 13.44,
+"h": "69825bb0d7",
+"r": 0.84,
+"s": [
+[
+0.0,
+"Bataille d'Ankara. Le 28 juillet 1402, près d'Ankara, Tamerlan bat et capture Bayezid premier."
+],
+[
+6.55,
+"Celui-ci meurt en captivité trois mois plus tard, et l'État ottoman plonge dans une guerre civile entre ses fils qui dure jusqu'en 1413."
 ]
 ]
 },
@@ -1490,6 +2169,21 @@
 [
 3.43,
 "Sept grandes flottes Ming visitent l'Asie du Sud-Est, l'Inde, l'Arabie et l'Afrique de l'Est jusqu'en 1433."
+]
+]
+},
+"evt-1407-occupation-ming-du-ai-viet": {
+"d": 9.92,
+"h": "c7e94c5564",
+"r": 0.52,
+"s": [
+[
+0.0,
+"Occupation Ming du Đại Việt."
+],
+[
+4.13,
+"Les Ming occupent le Đại Việt pendant une vingtaine d'années, 1407 à 1427 ou 1428 selon la date de fin retenue."
 ]
 ]
 },
@@ -1531,6 +2225,36 @@
 [
 10.97,
 "La victoire relance pour quatorze ans la présence anglaise en France, jusqu'à la défaite anglaise devant Orléans en 1429."
+]
+]
+},
+"evt-1415-jan-hus-brule-a-constance": {
+"d": 12.56,
+"h": "9ed522404d",
+"r": 0.8,
+"s": [
+[
+0.0,
+"Jan Hus brûlé à Constance."
+],
+[
+2.08,
+"Condamné pour hérésie par le concile de Constance, le réformateur tchèque Jan Hus est brûlé le 6 juillet 1415."
+],
+[
+8.19,
+"Ses partisans se soulèvent en Bohême, guerres hussites, 1419 à 1434."
+]
+]
+},
+"evt-1415-prise-de-ceuta": {
+"d": 7.04,
+"h": "0a56c416a7",
+"r": 0.93,
+"s": [
+[
+0.0,
+"Prise de Ceuta. Le Portugal prend Ceuta, 21 août 1415: début de l'expansion portugaise outre-mer."
 ]
 ]
 },
@@ -1583,6 +2307,25 @@
 ]
 ]
 },
+"evt-1429-jeanne-d-arc-et-la-levee-du-siege-d-orleans": {
+"d": 9.28,
+"h": "429c56f7c8",
+"r": 0.8,
+"s": [
+[
+0.0,
+"Jeanne d'Arc et la levée du siège d'Orléans."
+],
+[
+2.41,
+"L'armée française, avec Jeanne d'Arc, fait lever le siège d'Orléans."
+],
+[
+6.15,
+"Charles sept est sacré à Reims en juillet 1429."
+]
+]
+},
 "evt-1438-pachacutec-et-l-expansion-inca": {
 "d": 18.16,
 "h": "d37f447ffb",
@@ -1622,6 +2365,25 @@
 [
 1.56,
 "Ewuare le Grand, règne vers 1440-vers 1473, d'après la tradition orale, reconstruit et agrandit Benin City, entourée de murs et de fossés, et étend le royaume."
+]
+]
+},
+"evt-1444-bataille-de-varna": {
+"d": 17.84,
+"h": "2dbec146b9",
+"r": 0.79,
+"s": [
+[
+0.0,
+"Bataille de Varna."
+],
+[
+1.58,
+"Le 10 novembre 1444, près de Varna, dans l'est de l'actuelle Bulgarie, l'armée ottomane de Mourad deux bat la coalition chrétienne menée par Ladislas trois, Władysław trois, de Pologne et Jean Hunyadi."
+],
+[
+14.28,
+"L'échec de cette croisade laisse les Balkans ouverts à l'expansion ottomane."
 ]
 ]
 },
@@ -1712,6 +2474,29 @@
 ]
 ]
 },
+"evt-1453-bataille-de-castillon": {
+"d": 19.04,
+"h": "91bc0f7e00",
+"r": 0.82,
+"s": [
+[
+0.0,
+"Bataille de Castillon."
+],
+[
+1.58,
+"Le 17 juillet 1453, à Castillon-sur-Dordogne, en Gascogne, l'armée de Charles sept bat les Anglais de John Talbot, qui est tué pendant le combat."
+],
+[
+9.97,
+"Cette bataille est considérée comme la bataille décisive qui marque la fin de la guerre de Cent Ans, plutôt que comme son dernier combat."
+],
+[
+15.64,
+"Les Anglais perdent presque toutes leurs possessions continentales, hormis Calais."
+]
+]
+},
 "evt-1453-prise-de-constantinople-par-mehmed-ii": {
 "d": 17.2,
 "h": "cdf1be7cbc",
@@ -1742,6 +2527,48 @@
 ]
 ]
 },
+"evt-1456-siege-de-belgrade": {
+"d": 17.2,
+"h": "d26548a34e",
+"r": 0.85,
+"s": [
+[
+0.0,
+"Siège de Belgrade."
+],
+[
+1.44,
+"Du 4 au 22 juillet 1456, les forces de Jean Hunyadi défendent Belgrade, Nándorfehérvár, royaume de Hongrie, contre le siège mené par Mehmed deux, qui est blessé pendant les combats et lève le siège."
+],
+[
+12.71,
+"La victoire hongroise arrête pendant plusieurs décennies l'avancée ottomane vers l'Europe centrale."
+]
+]
+},
+"evt-1466-second-traite-de-torun-thorn": {
+"d": 20.16,
+"h": "48782039d4",
+"r": 0.78,
+"s": [
+[
+0.0,
+"Second traité de Toruń, Thorn."
+],
+[
+2.42,
+"Le 19 octobre 1466, à Toruń, Thorn, le roi Casimir quatre Jagellon et l'ordre Teutonique signent le traité qui met fin à la guerre de Treize Ans."
+],
+[
+11.63,
+"La Pologne reçoit Gdańsk, Chełmno, Elbląg, Malbork et la Varmie."
+],
+[
+15.8,
+"La partie orientale du territoire de l'ordre reste à celui-ci, comme fief de la Couronne polonaise."
+]
+]
+},
 "evt-1468-sonni-ali-prend-tombouctou": {
 "d": 7.76,
 "h": "e30d9975ee",
@@ -1768,6 +2595,21 @@
 ]
 ]
 },
+"evt-1472-ngazargamu-capitale-du-bornou": {
+"d": 10.4,
+"h": "21c51a7dda",
+"r": 0.82,
+"s": [
+[
+0.0,
+"Ngazargamu, capitale du Bornou."
+],
+[
+2.44,
+"Le mai Ali Gaji fonde, entre 1460 et 1472 selon les sources, une capitale fortifiée qui le restera plus de trois siècles."
+]
+]
+},
 "evt-1478-les-purepechas-repoussent-les-mexicas": {
 "d": 18.0,
 "h": "54556e30bc",
@@ -1784,6 +2626,74 @@
 [
 12.95,
 "La date de cette défaite varie selon les sources, entre 1476 et 1479."
+]
+]
+},
+"evt-1478-novgorod-capitule-devant-moscou": {
+"d": 16.16,
+"h": "b92f4f5525",
+"r": 0.81,
+"s": [
+[
+0.0,
+"Novgorod capitule devant Moscou."
+],
+[
+2.22,
+"En 1478, la république de Novgorod passe sous l'autorité directe d'Ivan trois, grand-prince de Moscou, qui envoie son armée prendre le contrôle de la ville."
+],
+[
+11.07,
+"Le veche est aboli, un gouverneur est imposé, et la cloche du veche est envoyée à Moscou."
+]
+]
+},
+"evt-1480-sur-l-ougra": {
+"d": 21.52,
+"h": "e132048084",
+"r": 0.6,
+"s": [
+[
+0.0,
+"Sur l'Ougra."
+],
+[
+0.9,
+"En 1480, l'armée d'Akhmat Khan, de la Grande Horde, et celle d'Ivan trois de Moscou se font face pendant environ un mois sur la rivière Ougra, sans combat décisif."
+],
+[
+10.25,
+"Les deux armées se retirent."
+],
+[
+12.13,
+"L'historiographie russe y voit traditionnellement la fin de la domination mongole."
+],
+[
+15.81,
+"D'autres historiens jugent l'épisode embelli et soulignent que les relations avec la Horde se poursuivent encore une vingtaine d'années."
+]
+]
+},
+"evt-1487-inauguration-du-templo-mayor": {
+"d": 13.68,
+"h": "657aecc7f2",
+"n": [
+"Ahuízotl"
+],
+"r": 0.79,
+"s": [
+[
+0.0,
+"Inauguration du Templo Mayor."
+],
+[
+2.18,
+"Une pierre gravée datée du 19 décembre 1487 commémore l'inauguration de la sixième phase du Templo Mayor, le grand temple de Tenochtitlan, sous Ahuízotl."
+],
+[
+11.32,
+"Le temple est détruit en 1521."
 ]
 ]
 },
@@ -1844,6 +2754,25 @@
 ]
 ]
 },
+"evt-1494-invasion-de-l-italie-par-charles-viii": {
+"d": 19.12,
+"h": "a0ce3fe7d7",
+"r": 0.86,
+"s": [
+[
+0.0,
+"Invasion de l'Italie par Charles huit."
+],
+[
+2.2,
+"En septembre 1494, Charles huit de France envahit la péninsule italienne, ce qui ouvre les guerres d'Italie."
+],
+[
+7.71,
+"Elles prennent fin avec le traité de Cateau-Cambrésis, signé le 3 avril 1559 : la France est largement chassée d'Italie, et les Habsbourg d'Espagne obtiennent Naples, la Sicile, la Sardaigne et le duché de Milan."
+]
+]
+},
 "evt-1494-traite-de-tordesillas-amsud": {
 "d": 17.2,
 "h": "7db66581dd",
@@ -1864,6 +2793,25 @@
 [
 14.68,
 "Le traité est signé à Tordesillas, en Espagne.,"
+]
+]
+},
+"evt-1497-jean-cabot-atteint-terre-neuve": {
+"d": 13.76,
+"h": "fa9f07c1af",
+"r": 0.79,
+"s": [
+[
+0.0,
+"Jean Cabot atteint Terre-Neuve."
+],
+[
+1.62,
+"Jean Cabot atteint la côte nord-américaine, Terre-Neuve ou Labrador, lieu débattu: le Matthew quitte Bristol début mai 1497."
+],
+[
+9.75,
+"L'atterrissage est daté du 24 juin, la tradition le plaçant au cap Bonavista."
 ]
 ]
 },
@@ -1894,6 +2842,25 @@
 [
 1.62,
 "La flotte de treize navires de Pedro Álvares Cabral, en route vers l'Inde, aperçoit le Monte Pascoal le 22 avril 1500 puis mouille quelques jours plus tard près de l'actuel Porto Seguro, où les habitants autochtones viennent à sa rencontre."
+]
+]
+},
+"evt-1500-corte-real-atteint-le-labrador": {
+"d": 18.08,
+"h": "7d802963a0",
+"r": 0.75,
+"s": [
+[
+0.0,
+"Corte-Real atteint le Labrador. En 1500, Gaspar Corte-Real atteint le Groenland sans pouvoir y accoster."
+],
+[
+6.05,
+"Lors d'une seconde expédition, vers 1501, il atteint probablement le Labrador ou Terre-Neuve, renvoie deux navires au Portugal puis disparaît lui-même."
+],
+[
+14.28,
+"Son frère Miguel, parti à sa recherche, disparaît à son tour en 1502."
 ]
 ]
 },
@@ -1946,6 +2913,48 @@
 ]
 ]
 },
+"evt-1511-les-portugais-prennent-malacca": {
+"d": 6.16,
+"h": "290c83390a",
+"r": 0.83,
+"s": [
+[
+0.0,
+"En 1511. Les Portugais prennent Malacca. Afonso de Albuquerque s'empare du grand port du détroit."
+]
+]
+},
+"evt-1513-ponce-de-leon-nomme-la-floride": {
+"d": 24.8,
+"h": "3cd7e39e84",
+"r": 0.78,
+"s": [
+[
+0.0,
+"Ponce de León nomme la Floride."
+],
+[
+1.96,
+"Le 2 avril 1513, la flotte de Juan Ponce de León aperçoit une terre qu'il nomme La Florida, Pâques fleuries."
+],
+[
+7.75,
+"L'équipage débarque le lendemain."
+],
+[
+9.71,
+"Le site exact est débattu : le littoral entre Ponte Vedra et Saint-Augustin est souvent cité."
+],
+[
+14.85,
+"Sur la côte sud-ouest, les canots des Calusas affrontent sa flotte."
+],
+[
+18.21,
+"Revenu en 1521 pour fonder une colonie, il est blessé par une flèche lors d'une attaque calusa et meurt peu après à Cuba."
+]
+]
+},
 "evt-1517-les-95-theses-de-luther": {
 "d": 19.92,
 "h": "383372ae9f",
@@ -1973,6 +2982,21 @@
 ]
 ]
 },
+"evt-1517-les-ottomans-conquierent-les-mamelouks": {
+"d": 12.48,
+"h": "07f0a85d1b",
+"r": 0.82,
+"s": [
+[
+0.0,
+"Les Ottomans conquièrent les Mamelouks. 1516 à 1517 : les Ottomans conquièrent la Syrie, puis l'Égypte."
+],
+[
+7.01,
+"Le Hedjaz et les villes saintes passent sous leur protection, soumission du chérif de La Mecque vers 1524."
+]
+]
+},
 "evt-1517-les-ottomans-conquierent-les-mamelouks-afrique": {
 "d": 6.0,
 "h": "c2da0cf2bc",
@@ -1981,6 +3005,25 @@
 [
 0.0,
 "En 1517. Les Ottomans conquièrent l'Égypte. Selim premier bat les mamelouks et prend Le Caire."
+]
+]
+},
+"evt-1519-fondation-de-panama": {
+"d": 11.76,
+"h": "af3888a021",
+"r": 0.73,
+"s": [
+[
+0.0,
+"Fondation de Panama. Pedrarias Dávila fonde Panamá le 15 août 1519."
+],
+[
+4.57,
+"La ville sert de point de départ à la conquête de l'empire inca et de transit pour l'or et l'argent."
+],
+[
+9.06,
+"Henry Morgan la détruit en 1671."
 ]
 ]
 },
@@ -2079,6 +3122,25 @@
 ]
 ]
 },
+"evt-1527-mort-de-huayna-capac": {
+"d": 14.4,
+"h": "d7403c63ac",
+"r": 0.81,
+"s": [
+[
+0.0,
+"Mort de Huayna Cápac."
+],
+[
+1.62,
+"Huayna Cápac meurt entre 1525 et 1527 selon les chronologies, lors d'une épidémie, peut-être de maladie européenne, rougeole ou variole."
+],
+[
+9.91,
+"Cette cause est contestée. Les sources divergent aussi sur le lieu, Tumipampa ou Quito."
+]
+]
+},
 "evt-1529-guerre-civile-inca": {
 "d": 15.6,
 "h": "eceb55ca59",
@@ -2128,6 +3190,36 @@
 ]
 ]
 },
+"evt-1533-fondation-de-carthagene": {
+"d": 8.88,
+"h": "4b3700f4ec",
+"r": 0.68,
+"s": [
+[
+0.0,
+"Fondation de Carthagène. Pedro de Heredia fonde Carthagène des Indes le premier juin 1533."
+],
+[
+5.17,
+"Le port exporte l'argent de Potosí et accueille un marché d'esclaves africains."
+]
+]
+},
+"evt-1535-fondation-de-lima": {
+"d": 9.52,
+"h": "c09a2a7c8a",
+"r": 0.87,
+"s": [
+[
+0.0,
+"Fondation de Lima. Pizarro fonde la Ville des Rois en janvier 1535, le 6 ou le 18 janvier selon les sources."
+],
+[
+6.75,
+"Lima devient la capitale de la vice-royauté du Pérou."
+]
+]
+},
 "evt-1536-siege-de-cuzco": {
 "d": 9.04,
 "h": "2ff70864fd",
@@ -2170,6 +3262,67 @@
 ]
 ]
 },
+"evt-1539-expedition-de-soto-dans-le-sud-est": {
+"d": 17.2,
+"h": "88c1a1262c",
+"r": 0.9,
+"s": [
+[
+0.0,
+"Expédition de Soto dans le Sud-Est."
+],
+[
+2.38,
+"Hernando de Soto débarque en mai 1539 en Floride avec plus de 620 hommes et environ 220 chevaux."
+],
+[
+8.69,
+"À Mabila, Alabama, on estime à environ 2000 les morts autochtones, contre plus de 200 Espagnols."
+],
+[
+13.64,
+"Il meurt de fièvre le 21 mai 1542 près du Mississippi."
+]
+]
+},
+"evt-1542-orellana-descend-l-amazone": {
+"d": 16.88,
+"h": "733f8b1f84",
+"r": 0.83,
+"s": [
+[
+0.0,
+"Orellana descend l'Amazone."
+],
+[
+2.22,
+"Le 26 décembre 1541, au confluent du Napo, Francisco de Orellana est élu chef de l'expédition."
+],
+[
+8.27,
+"Il atteint l'Atlantique fin août 1542, 24 ou 26 août selon les sources."
+],
+[
+13.32,
+"C'est la première navigation européenne connue du fleuve sur toute sa longueur."
+]
+]
+},
+"evt-1543-mort-de-gragn": {
+"d": 8.88,
+"h": "a4bb55a772",
+"r": 0.87,
+"s": [
+[
+0.0,
+"Mort de Gragn."
+],
+[
+0.92,
+"En février 1543, à Wayna Daga, l'armée de Galawdewos, appuyée par un contingent portugais, bat Ahmad Gragn, tué au combat."
+]
+]
+},
 "evt-1545-potosi-et-l-argent-du-cerro-rico": {
 "d": 14.56,
 "h": "3957c9819c",
@@ -2190,6 +3343,21 @@
 [
 11.4,
 "La ville dépasse 200000 habitants selon certaines estimations."
+]
+]
+},
+"evt-1549-salvador-de-bahia": {
+"d": 12.48,
+"h": "2feea5651e",
+"r": 0.86,
+"s": [
+[
+0.0,
+"Salvador de Bahia. Tomé de Sousa, premier gouverneur général, fonde Salvador le 29 mars 1549."
+],
+[
+6.71,
+"La ville reste capitale du Brésil jusqu'en 1763 et devient un grand port d'importation d'esclaves."
 ]
 ]
 },
@@ -11905,6 +13073,25 @@
 ]
 ]
 },
+"visite-amsud-autochtones-05": {
+"d": 17.44,
+"h": "37fcaa2115",
+"r": 0.83,
+"s": [
+[
+0.0,
+"Le traité des Saramaka."
+],
+[
+1.62,
+"En 1762, un siècle avant l'abolition générale de l'esclavage au Suriname, les Saramaka, marrons descendants de fugitifs, obtiennent des Néerlandais un traité qui reconnaît leur liberté et leurs droits territoriaux."
+],
+[
+12.77,
+"En 2007, la Cour interaméricaine des droits de l'homme leur reconnaît des droits collectifs sur ces terres."
+]
+]
+},
 "visite-amsud-autochtones-06": {
 "d": 22.4,
 "h": "581f851235",
@@ -11971,6 +13158,21 @@
 [
 11.7,
 "Les autres portent sur la terre, l'éducation bilingue et la réforme agraire."
+]
+]
+},
+"visite-amsud-autochtones-09": {
+"d": 11.76,
+"h": "797293de6d",
+"r": 0.82,
+"s": [
+[
+0.0,
+"L'État plurinational de Bolivie."
+],
+[
+1.94,
+"Approuvée par environ 61 pour cent des votants en janvier 2009, la nouvelle constitution fait de la Bolivie un État plurinational et déclare officielles 36 langues autochtones aux côtés de l'espagnol."
 ]
 ]
 },
@@ -14760,6 +15962,29 @@
 ]
 ]
 },
+"visite-oceanie-premieres-nations-01": {
+"d": 18.72,
+"h": "7a2b800ab3",
+"r": 0.84,
+"s": [
+[
+0.0,
+"Les Yolngu et les pêcheurs de trépang makassars."
+],
+[
+2.38,
+"Au plus tard vers 1720, peut-être plus tôt selon d'autres estimations, des flottes venues de Makassar, Sulawesi, viennent chaque saison pêcher le trépang sur les côtes du nord de l'Australie."
+],
+[
+11.89,
+"Les Yolngu adoptent leurs pirogues et le travail du fer, et des mots makassars restent dans leurs langues."
+],
+[
+16.52,
+"La dernière flotte repart en 1907."
+]
+]
+},
 "visite-oceanie-premieres-nations-02": {
 "d": 13.52,
 "h": "a665fddd8a",
@@ -14806,6 +16031,36 @@
 [
 0.94,
 "Le 26 janvier 1938, 150e anniversaire de l'arrivée de la Première Flotte, l'Aborigines Progressive Association de Jack Patten et William Ferguson, soutenue par l'Australian Aborigines' League de William Cooper, tient un Jour de deuil : les participants réclament la pleine citoyenneté et l'égalité, une prise en charge fédérale des affaires autochtones et des droits fonciers."
+]
+]
+},
+"visite-oceanie-premieres-nations-05": {
+"d": 22.08,
+"h": "b406a74aa8",
+"n": [
+"Gough"
+],
+"r": 0.76,
+"s": [
+[
+0.0,
+"La grève des Gurindji."
+],
+[
+1.62,
+"Le 23 août 1966, environ 200 éleveurs et employées de maison gurindji, avec leurs familles, conduits par Vincent Lingiari, quittent la station de Wave Hill."
+],
+[
+10.13,
+"Ils s'installent en 1967 à Daguragu."
+],
+[
+12.75,
+"En août 1975, Gough Whitlam leur remet symboliquement une partie de leurs terres."
+],
+[
+17.2,
+"Le mouvement est l'une des origines de la loi sur les droits fonciers aborigènes de 1976."
 ]
 ]
 },
@@ -14859,6 +16114,25 @@
 [
 9.73,
 "Le 13 février 2008, le Premier ministre Kevin Rudd présente au Parlement des excuses nationales aux générations volées."
+]
+]
+},
+"visite-oceanie-premieres-nations-09": {
+"d": 20.56,
+"h": "2944b5c19b",
+"r": 0.84,
+"s": [
+[
+0.0,
+"La Déclaration d'Uluru."
+],
+[
+1.56,
+"En mai 2017, plus de 250 délégués de la convention constitutionnelle nationale des Premières Nations adoptent par consensus la Déclaration d'Uluru : une Voix des Premières Nations inscrite dans la Constitution, puis une commission Makarrata pour les accords et la vérité historique."
+],
+[
+15.4,
+"Le 14 octobre 2023, la Voix est rejetée par référendum, environ 60 pour cent de non."
 ]
 ]
 },
@@ -14916,6 +16190,33 @@
 [
 2.5,
 "Le 28 octobre 1835, 34 chefs du nord proclament à Waitangi les Tribus unies de Nouvelle-Zélande et demandent la protection de Guillaume quatre. 52 chefs l'auront signée en 1839."
+]
+]
+},
+"visite-oceanie-souverainetes-03": {
+"d": 30.0,
+"h": "4d4fa004f2",
+"r": 0.77,
+"s": [
+[
+0.0,
+"Te Tiriti o Waitangi : deux textes. Le 6 février 1840, le traité est signé pour la première fois à Waitangi."
+],
+[
+6.96,
+"Environ 530 à 540 rangatira signent le texte māori, 39 seulement la version anglaise."
+],
+[
+13.47,
+"Le texte māori accorde à la Couronne le kāwanatanga, gouvernement, et garantit le tino rangatiratanga, pleine autorité des chefs, quand le texte anglais parle de cession de la souveraineté."
+],
+[
+23.18,
+"Le 21 mai 1840, William Hobson proclame la souveraineté britannique."
+],
+[
+27.7,
+"L'interprétation des deux textes reste discutée."
 ]
 ]
 },
@@ -14981,6 +16282,33 @@
 [
 25.96,
 "L'annexion passe ensuite par la résolution Newlands."
+]
+]
+},
+"visite-oceanie-souverainetes-07": {
+"d": 29.12,
+"h": "08dcab4974",
+"r": 0.77,
+"s": [
+[
+0.0,
+"Le Mau et le Samedi noir."
+],
+[
+1.62,
+"Le Mau, mouvement samoan pour l'autonomie qui pratique la non-coopération avec l'administration néo-zélandaise, organise des processions à Apia."
+],
+[
+8.41,
+"Le 28 décembre 1929, le 29 selon certains récits, la police militaire néo-zélandaise tire sur l'une d'elles : jusqu'à onze Samoans sont tués, dont le chef du Mau Tupua Tamasese Lealofi trois, qui demande avant de mourir que la paix soit maintenue."
+],
+[
+22.22,
+"Un policier néo-zélandais est tué. Les femmes du Mau prennent le relais."
+],
+[
+26.2,
+"Le mouvement contribue à l'indépendance de 1962."
 ]
 ]
 },
@@ -15091,6 +16419,33 @@
 ]
 ]
 },
+"visite-oceanie-terres-03": {
+"d": 25.28,
+"h": "7a5bfd6e78",
+"r": 0.8,
+"s": [
+[
+0.0,
+"La résistance passive de Parihaka."
+],
+[
+1.92,
+"Sur des terres confisquées après les guerres, Te Whiti o Rongomai et Tohu Kākahi mènent une résistance passive : à partir de mai 1879, leurs partisans labourent les terres occupées par les colons et reconstruisent les clôtures arrachées."
+],
+[
+13.87,
+"Environ 400 d'entre eux sont emprisonnés, beaucoup sans procès."
+],
+[
+16.91,
+"Le 5 novembre 1881, les troupes entrent dans le village et en expulsent environ 1600 habitants."
+],
+[
+23.0,
+"La Couronne présente des excuses en 2017."
+]
+]
+},
 "visite-oceanie-terres-04": {
 "d": 19.6,
 "h": "09a7f23892",
@@ -15145,6 +16500,25 @@
 [
 19.21,
 "Le 4 mai 1989, Tjibaou et Yeiwéné Yeiwéné sont tués à Ouvéa par Djubelly Wéa, militant indépendantiste opposé aux accords."
+]
+]
+},
+"visite-oceanie-terres-07": {
+"d": 20.56,
+"h": "1053bde507",
+"r": 0.82,
+"s": [
+[
+0.0,
+"Te Awa Tupua, un fleuve personne juridique."
+],
+[
+3.16,
+"En mars 2017, la loi de règlement des revendications sur le fleuve Whanganui reconnaît Te Awa Tupua comme personne juridique, représentée par deux personnes chargées d'être le visage humain du fleuve."
+],
+[
+13.53,
+"Elle clôt quelque 140 ans de démarches des iwi du Whanganui, qui avaient adressé leurs premières pétitions au Parlement dans les années 1870."
 ]
 ]
 },

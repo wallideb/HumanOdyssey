@@ -1,7 +1,7 @@
 {
 "film-accueil-01": {
 "d": 11.6,
-"h": "9046bc648e",
+"h": "1b78606013",
 "r": 0.72,
 "s": [
 [
@@ -34,8 +34,8 @@
 ]
 },
 "film-accueil-03": {
-"d": 8.8,
-"h": "30c12238f2",
+"d": 8.88,
+"h": "dd81d97d46",
 "r": 0.7,
 "s": [
 [
@@ -47,14 +47,14 @@
 "On retrouve leurs os et leurs outils dans le Caucase, à Dmanisi, en Géorgie."
 ],
 [
-6.78,
+6.8,
 "Ils ont environ 1,8 million d'années."
 ]
 ]
 },
 "film-accueil-04": {
-"d": 14.72,
-"h": "42ea1914f1",
+"d": 14.96,
+"h": "26772380e3",
 "r": 0.76,
 "s": [
 [
@@ -62,34 +62,34 @@
 "Tout au sud de l'Afrique, dans la grotte de Wonderwerk, des traces de feu ont au moins un million d'années."
 ],
 [
-5.13,
+5.09,
 "Les indices deviennent nombreux il y a 400 000 à 300 000 ans."
 ],
 [
-7.95,
+7.89,
 "Le feu sert à cuire."
 ],
 [
-9.49,
+9.47,
 "Au Proche-Orient, sur le Golan, on a retrouvé des dents de poisson chauffées il y a environ 780 000 ans."
 ]
 ]
 },
 "film-accueil-05": {
 "d": 13.2,
-"h": "b496276036",
-"r": 0.78,
+"h": "390326cd49",
+"r": 0.77,
 "s": [
 [
 0.0,
 "Homo sapiens, notre espèce, apparaît à l'échelle de tout le continent africain."
 ],
 [
-3.91,
+3.95,
 "Les plus anciens fossiles viennent du nord-ouest, à Jebel Irhoud, au Maroc : environ 315 000 ans."
 ],
 [
-9.07,
+8.91,
 "Et de l'est, à Omo Kibish, en Éthiopie : au moins 233 000 ans."
 ]
 ]
@@ -115,7 +115,7 @@
 },
 "film-accueil-07": {
 "d": 13.12,
-"h": "553a882449",
+"h": "4dd0490c55",
 "r": 0.75,
 "s": [
 [
@@ -123,7 +123,7 @@
 "À la pointe sud de l'Afrique, la grotte de Blombos."
 ],
 [
-2.52,
+2.78,
 "Il y a environ 73 000 ans, quelqu'un y trace des lignes au crayon d'ocre."
 ],
 [
@@ -131,7 +131,7 @@
 "On y a aussi trouvé plus de 70 perles de coquillage."
 ],
 [
-9.65,
+9.69,
 "Le langage ne laisse pas de traces, mais ces objets montrent une pensée symbolique."
 ]
 ]
@@ -157,8 +157,8 @@
 },
 "film-accueil-09": {
 "d": 16.8,
-"h": "b6e4213aaa",
-"r": 0.85,
+"h": "77c4556053",
+"r": 0.82,
 "s": [
 [
 0.0,
@@ -169,15 +169,15 @@
 "Il rencontre les Néandertaliens et les Dénisoviens, du nom d'une grotte de l'Altaï, et a des enfants avec eux."
 ],
 [
-8.03,
+8.05,
 "Nous en gardons la trace : un à quatre pour cent d'ADN néandertalien chez les populations non africaines, et, en Océanie, quatre à six pour cent venus des Dénisoviens."
 ]
 ]
 },
 "film-accueil-10": {
 "d": 9.28,
-"h": "5ceb7e9672",
-"r": 0.74,
+"h": "530f2858b9",
+"r": 0.76,
 "s": [
 [
 0.0,
@@ -191,8 +191,8 @@
 },
 "film-accueil-11": {
 "d": 9.92,
-"h": "89c90d41d7",
-"r": 0.82,
+"h": "a02c191b72",
+"r": 0.77,
 "s": [
 [
 0.0,
@@ -240,7 +240,7 @@
 },
 "film-accueil-14": {
 "d": 13.04,
-"h": "45ad23a000",
+"h": "669b26cbaa",
 "r": 0.84,
 "s": [
 [
@@ -262,8 +262,8 @@
 ]
 },
 "film-accueil-15": {
-"d": 12.48,
-"h": "87c730c769",
+"d": 12.16,
+"h": "b42039ce5c",
 "r": 0.84,
 "s": [
 [
@@ -271,26 +271,26 @@
 "Entre la Sibérie et l'Alaska, la mer est basse, et une terre relie les deux continents : la Béringie."
 ],
 [
-5.85,
+5.49,
 "Des humains gagnent l'Amérique."
 ],
 [
-7.45,
+7.25,
 "Au Nouveau-Mexique, à White Sands, leurs empreintes de pas sont datées de 21 000 à 23 000 ans."
 ]
 ]
 },
 "film-accueil-16": {
-"d": 11.2,
-"h": "159f5da0a7",
-"r": 0.84,
+"d": 11.44,
+"h": "8923eb4401",
+"r": 0.81,
 "s": [
 [
 0.0,
 "Ils descendent jusqu'au sud. Au Chili, le site de Monte Verde a longtemps été daté d'environ 14 500 ans."
 ],
 [
-5.71,
+5.89,
 "Cette datation est contestée depuis 2026, mais d'autres sites, comme White Sands, montrent une présence ancienne."
 ]
 ]
@@ -319,9 +319,9 @@
 ]
 },
 "film-accueil-18": {
-"d": 11.76,
-"h": "6424b41b39",
-"r": 0.79,
+"d": 11.84,
+"h": "a116d2bf6a",
+"r": 0.77,
 "s": [
 [
 0.0,
@@ -1409,24 +1409,24 @@
 ]
 },
 "film-antiquite-03": {
-"d": 5.12,
-"h": "6607ef6df5",
-"r": 0.85,
+"d": 5.52,
+"h": "420db66437",
+"r": 0.9,
 "s": [
 [
 0.0,
 "À l'est de la Mésopotamie, en Élam, une autre écriture apparaît."
 ],
 [
-3.65,
+3.95,
 "Elle n'est toujours pas déchiffrée."
 ]
 ]
 },
 "film-antiquite-04": {
 "d": 11.6,
-"h": "dedcb51dc5",
-"r": 0.82,
+"h": "f36f5e38a4",
+"r": 0.84,
 "s": [
 [
 0.0,
@@ -1497,15 +1497,15 @@
 },
 "film-antiquite-08": {
 "d": 9.04,
-"h": "1ee31ce924",
-"r": 0.83,
+"h": "c8dfa7e7f4",
+"r": 0.86,
 "s": [
 [
 0.0,
 "Très loin à l'est, dans le nord de la Chine, le site d'Erlitou : des palais, des bronzes, peut-être une capitale."
 ],
 [
-5.71,
+5.55,
 "Certains y voient la dynastie Xia. Le débat reste ouvert."
 ]
 ]
@@ -1530,8 +1530,8 @@
 ]
 },
 "film-antiquite-10": {
-"d": 17.52,
-"h": "86bbf04614",
+"d": 17.6,
+"h": "5d375561de",
 "r": 0.78,
 "s": [
 [
@@ -1554,7 +1554,7 @@
 },
 "film-antiquite-11": {
 "d": 16.32,
-"h": "cdca56569b",
+"h": "53c5cfc5df",
 "r": 0.76,
 "s": [
 [
@@ -1573,8 +1573,8 @@
 },
 "film-antiquite-12": {
 "d": 9.28,
-"h": "c370c62f67",
-"r": 0.76,
+"h": "b789075228",
+"r": 0.79,
 "s": [
 [
 0.0,
@@ -1653,7 +1653,7 @@
 },
 "film-antiquite-16": {
 "d": 8.08,
-"h": "a39ccf9ebe",
+"h": "2cdd884ce8",
 "r": 0.75,
 "s": [
 [
@@ -1698,7 +1698,7 @@
 },
 "film-antiquite-19": {
 "d": 15.44,
-"h": "484cfd352b",
+"h": "6bfd04cc37",
 "r": 0.84,
 "s": [
 [
@@ -1714,7 +1714,7 @@
 "Rome, fondée selon la tradition en 753, n'est encore qu'une ville."
 ],
 [
-9.65,
+9.63,
 "Bien plus à l'est, dans la plaine du Gange, seize États se disputent le pouvoir : des royaumes, et des républiques."
 ]
 ]
@@ -1739,9 +1739,9 @@
 ]
 },
 "film-antiquite-21": {
-"d": 12.4,
-"h": "a4feb012ef",
-"r": 0.86,
+"d": 13.12,
+"h": "09c4c477b6",
+"r": 0.88,
 "s": [
 [
 0.0,
@@ -1752,7 +1752,7 @@
 "Il s'étend de l'Égypte, à l'ouest, jusqu'à l'Indus, à l'est."
 ],
 [
-8.87,
+9.47,
 "Ils le gouvernent par provinces, et tolèrent souvent les cultes locaux."
 ]
 ]
@@ -1800,20 +1800,20 @@
 ]
 },
 "film-antiquite-24": {
-"d": 11.2,
-"h": "c0b1390aa5",
-"r": 0.77,
+"d": 11.52,
+"h": "58550317c6",
+"r": 0.82,
 "s": [
 [
 0.0,
 "En Inde, Chandragupta fonde l'empire maurya."
 ],
 [
-2.6,
+2.62,
 "Son petit-fils, Ashoka, mène une guerre sanglante contre le Kalinga, sur la côte est."
 ],
 [
-6.65,
+6.83,
 "Puis il fait graver, sur des rochers et des piliers, une éthique de compassion et de non-violence : le dhamma."
 ]
 ]
@@ -1903,9 +1903,9 @@
 ]
 },
 "film-antiquite-29": {
-"d": 14.16,
-"h": "270483f466",
-"r": 0.78,
+"d": 14.08,
+"h": "14f2436295",
+"r": 0.84,
 "s": [
 [
 0.0,
@@ -1920,15 +1920,15 @@
 "Plus à l'est, les cités mayas de cette époque déclinent, avant un nouvel essor."
 ],
 [
-10.52,
+10.68,
 "Au sud, sur la côte du Pérou, la culture moche apparaît vers l'an 100."
 ]
 ]
 },
 "film-antiquite-30": {
-"d": 11.76,
-"h": "2ffc362c9a",
-"r": 0.83,
+"d": 11.6,
+"h": "47cf8062d1",
+"r": 0.85,
 "s": [
 [
 0.0,
@@ -1942,15 +1942,15 @@
 },
 "film-antiquite-31": {
 "d": 14.0,
-"h": "fabbbcf2f6",
-"r": 0.88,
+"h": "027babdadd",
+"r": 0.85,
 "s": [
 [
 0.0,
 "En Afrique, sur le Nil, Méroé fond le fer. Plus à l'est, Aksoum commerce par la mer Rouge."
 ],
 [
-5.15,
+4.89,
 "À l'ouest, sur le Niger, Djenné-Djenno grandit."
 ],
 [
@@ -1961,7 +1961,7 @@
 },
 "film-antiquite-32": {
 "d": 13.28,
-"h": "4c72a65209",
+"h": "bbaeaab742",
 "r": 0.86,
 "s": [
 [
@@ -2018,7 +2018,7 @@
 },
 "film-antiquite-35": {
 "d": 13.52,
-"h": "eb998fd844",
+"h": "09e0febbdb",
 "r": 0.88,
 "s": [
 [
@@ -2026,7 +2026,7 @@
 "Venus des steppes, les Huns poussent les Goths vers le Danube."
 ],
 [
-3.18,
+3.16,
 "En 395, à la mort de Théodose, l'Empire romain est partagé entre ses deux fils : Arcadius à l'est, Honorius à l'ouest."
 ],
 [
@@ -2036,9 +2036,9 @@
 ]
 },
 "film-antiquite-36": {
-"d": 12.64,
-"h": "2087b82f02",
-"r": 0.81,
+"d": 12.56,
+"h": "b6049c7684",
+"r": 0.85,
 "s": [
 [
 0.0,
@@ -2074,9 +2074,9 @@
 ]
 },
 "film-asie-01": {
-"d": 20.16,
-"h": "27bb1329de",
-"r": 0.79,
+"d": 21.44,
+"h": "0d5fd2d5c4",
+"r": 0.83,
 "s": [
 [
 0.0,
@@ -2087,45 +2087,45 @@
 "À l'est, la Chine des Shang, qui écrit déjà."
 ],
 [
-8.45,
+8.69,
 "À l'ouest, l'Empire perse, qui s'étend jusqu'à l'Indus avant d'être conquis par Alexandre."
 ],
 [
-12.67,
+13.37,
 "En Inde, l'empereur Ashoka diffuse le bouddhisme."
 ],
 [
-15.66,
+16.42,
 "Et en 221 av. J.-C., le premier empereur, Qin, unifie la Chine."
 ]
 ]
 },
 "film-asie-02": {
-"d": 14.4,
-"h": "f608f2babe",
-"r": 0.82,
+"d": 16.0,
+"h": "8b23695622",
+"r": 0.86,
 "s": [
 [
 0.0,
 "Vers l'an 1. À l'est, la Chine des Han."
 ],
 [
-2.54,
+3.24,
 "Elle repousse les nomades xiongnu et avance vers l'ouest, jusqu'au bassin du Tarim."
 ],
 [
-6.23,
+7.25,
 "De là, la soie traverse l'empire des Parthes, en Iran, et gagne le monde romain."
 ],
 [
-10.57,
+12.22,
 "Une autre route passe par la mer : la mousson porte les navires entre la mer Rouge et l'Inde."
 ]
 ]
 },
 "film-asie-03": {
 "d": 17.2,
-"h": "37f39ad2d5",
+"h": "34223883c1",
 "r": 0.88,
 "s": [
 [
@@ -2171,23 +2171,23 @@
 },
 "film-asie-05": {
 "d": 15.04,
-"h": "fa128641ce",
-"r": 0.8,
+"h": "4ff892b50b",
+"r": 0.74,
 "s": [
 [
 0.0,
 "Le bouddhisme poursuit sa route vers l'est."
 ],
 [
-2.34,
+2.4,
 "En Corée, il arrive au Koguryo, dans le nord, en 372, puis au Baekje et au Silla."
 ],
 [
-7.27,
+7.13,
 "Depuis le Baekje, il traverse la mer et atteint le Japon, au VIe siècle."
 ],
 [
-11.34,
+11.24,
 "L'écriture chinoise, le confucianisme et des techniques nouvelles l'accompagnent."
 ]
 ]
@@ -2217,8 +2217,8 @@
 },
 "film-asie-07": {
 "d": 19.2,
-"h": "e9b00a0b68",
-"r": 0.72,
+"h": "e8164f39e4",
+"r": 0.75,
 "s": [
 [
 0.0,
@@ -2229,11 +2229,11 @@
 "À l'est, elles conquièrent l'Iran, puis une partie de l'Asie centrale, et le Sind, sur l'Indus."
 ],
 [
-9.45,
+9.49,
 "Les Omeyyades règnent depuis Damas. Après eux, les Abbassides fondent Bagdad, en 762."
 ],
 [
-14.44,
+14.38,
 "En 751, à Talas, au cœur de l'Asie, les Arabes battent une armée chinoise."
 ]
 ]
@@ -2336,8 +2336,8 @@
 },
 "film-asie-12": {
 "d": 14.56,
-"h": "16eab06ef6",
-"r": 0.68,
+"h": "2962d2e126",
+"r": 0.7,
 "s": [
 [
 0.0,
@@ -2405,26 +2405,26 @@
 },
 "film-europe-01": {
 "d": 10.4,
-"h": "9658a3eb82",
-"r": 0.74,
+"h": "7c6d0052d8",
+"r": 0.7,
 "s": [
 [
 0.0,
 "Nous sommes en Bulgarie, dans la grotte de Bacho Kiro. On y a trouvé des restes humains d'Homo sapiens."
 ],
 [
-5.13,
+5.05,
 "Ils ont environ 45 000 ans."
 ],
 [
-6.63,
+6.61,
 "Cette grotte sert de repère : c'est vers cette époque que notre espèce arrive en Europe."
 ]
 ]
 },
 "film-europe-02": {
 "d": 20.0,
-"h": "961136e31b",
+"h": "6a458cb0b0",
 "r": 0.75,
 "s": [
 [
@@ -2432,11 +2432,11 @@
 "L'agriculture vient de l'est, du Croissant fertile."
 ],
 [
-3.14,
+3.0,
 "Elle passe par l'Anatolie, puis par la mer : Chypre, et les îles de la mer Égée."
 ],
 [
-7.99,
+7.47,
 "Vers 6500 av. J.-C., des paysans vivent à Cnossos, en Crète, et en Thessalie."
 ],
 [
@@ -2527,8 +2527,8 @@
 ]
 },
 "film-europe-06": {
-"d": 17.44,
-"h": "da179cc40b",
+"d": 17.68,
+"h": "10690c85d6",
 "r": 0.75,
 "s": [
 [
@@ -2550,36 +2550,36 @@
 ]
 },
 "film-europe-07": {
-"d": 21.44,
-"h": "9a6cc7c243",
-"r": 0.78,
+"d": 20.56,
+"h": "4fa55fcb69",
+"r": 0.79,
 "s": [
 [
 0.0,
 "En 376, sur le Danube, des Goths poussés par les Huns demandent à entrer dans l'Empire."
 ],
 [
-5.31,
+5.13,
 "Maltraités, ils se révoltent."
 ],
 [
-7.29,
+7.19,
 "En 378, près d'Andrinople, ils battent l'armée romaine, et l'empereur Valens est tué."
 ],
 [
-12.77,
+12.57,
 "En 410, les Wisigoths prennent Rome."
 ],
 [
-15.17,
+14.61,
 "En 476, Romulus Augustule est déposé : c'est la date souvent retenue pour la fin de l'Empire d'Occident."
 ]
 ]
 },
 "film-europe-08": {
 "d": 17.28,
-"h": "8b139abc1a",
-"r": 0.82,
+"h": "76498fc5a5",
+"r": 0.8,
 "s": [
 [
 0.0,
@@ -2601,7 +2601,7 @@
 },
 "film-europe-09": {
 "d": 18.8,
-"h": "2ce6abb7ae",
+"h": "08a078f8d9",
 "r": 0.79,
 "s": [
 [
@@ -2642,20 +2642,20 @@
 ]
 },
 "film-europe-11": {
-"d": 17.76,
-"h": "ae30176a27",
-"r": 0.71,
+"d": 16.72,
+"h": "71dbca5ffd",
+"r": 0.78,
 "s": [
 [
 0.0,
 "Du nord viennent les Vikings. En 793, ils pillent Lindisfarne, sur la côte anglaise."
 ],
 [
-5.31,
+5.29,
 "Vers 870, ils commencent à s'installer en Islande. En 911, ils conquièrent la future Normandie."
 ],
 [
-10.97,
+10.73,
 "À l'est, ils suivent les fleuves : Rurik règne à Novgorod, et Oleg prend Kiev, en 882 selon la chronique."
 ]
 ]
@@ -2681,15 +2681,15 @@
 },
 "film-europe-13": {
 "d": 14.8,
-"h": "016067e9b8",
-"r": 0.84,
+"h": "30b4df6459",
+"r": 0.77,
 "s": [
 [
 0.0,
 "Kiev est le centre d'un vaste ensemble : la Rus'."
 ],
 [
-2.62,
+2.64,
 "En 988, selon la chronique, le prince Vladimir fait baptiser sa population."
 ],
 [
@@ -2895,6 +2895,413 @@
 [
 17.24,
 "À Raiatea, le marae de Taputapuātea témoigne de mille ans de cette civilisation."
+]
+]
+},
+"trans-alors-afrique": {
+"d": 2.24,
+"h": "e7206b1305",
+"r": 0.79,
+"s": [
+[
+0.0,
+"Que se passe-t-il à la même époque en Afrique ?"
+]
+]
+},
+"trans-alors-amnord": {
+"d": 2.56,
+"h": "5dfefc4b70",
+"r": 0.89,
+"s": [
+[
+0.0,
+"Que se passe-t-il à la même époque en Amérique du Nord ?"
+]
+]
+},
+"trans-alors-amsud": {
+"d": 2.56,
+"h": "fdcc4ee303",
+"r": 0.8,
+"s": [
+[
+0.0,
+"Que se passe-t-il à la même époque en Amérique du Sud ?"
+]
+]
+},
+"trans-alors-asie": {
+"d": 2.16,
+"h": "bbc056e76a",
+"r": 0.85,
+"s": [
+[
+0.0,
+"Que se passe-t-il à la même époque en Asie ?"
+]
+]
+},
+"trans-alors-europe": {
+"d": 2.16,
+"h": "fc4e0daf98",
+"r": 0.79,
+"s": [
+[
+0.0,
+"Que se passe-t-il à la même époque en Europe ?"
+]
+]
+},
+"trans-alors-oceanie": {
+"d": 2.4,
+"h": "b9744162ea",
+"r": 0.77,
+"s": [
+[
+0.0,
+"Que se passe-t-il à la même époque en Océanie ?"
+]
+]
+},
+"trans-apres-afrique": {
+"d": 3.12,
+"h": "2cce16db1c",
+"r": 0.95,
+"s": [
+[
+0.0,
+"L'an mille est passé. Voyons la suite, en Afrique."
+]
+]
+},
+"trans-apres-amnord": {
+"d": 3.44,
+"h": "95f3f3ccac",
+"r": 0.92,
+"s": [
+[
+0.0,
+"L'an mille est passé. Voyons la suite, en Amérique du Nord."
+]
+]
+},
+"trans-apres-amsud": {
+"d": 3.44,
+"h": "0ad8e4ac79",
+"r": 0.92,
+"s": [
+[
+0.0,
+"L'an mille est passé. Voyons la suite, en Amérique du Sud."
+]
+]
+},
+"trans-apres-asie": {
+"d": 3.12,
+"h": "de4f53596f",
+"r": 0.94,
+"s": [
+[
+0.0,
+"L'an mille est passé. Voyons la suite, en Asie."
+]
+]
+},
+"trans-apres-europe": {
+"d": 3.12,
+"h": "4de88bccf8",
+"r": 0.84,
+"s": [
+[
+0.0,
+"L'an mille est passé. Voyons la suite, en Europe."
+]
+]
+},
+"trans-apres-oceanie": {
+"d": 3.28,
+"h": "148537183c",
+"r": 0.86,
+"s": [
+[
+0.0,
+"L'an mille est passé. Voyons la suite, en Océanie."
+]
+]
+},
+"trans-bilan": {
+"d": 3.68,
+"h": "b5618069b8",
+"r": 0.76,
+"s": [
+[
+0.0,
+"Le parcours est terminé : vous avez suivi la même période sur chaque continent choisi."
+]
+]
+},
+"trans-debut-afrique": {
+"d": 1.6,
+"h": "6fdeea0fbc",
+"r": 0.94,
+"s": [
+[
+0.0,
+"Commençons par l'Afrique."
+]
+]
+},
+"trans-debut-amnord": {
+"d": 1.84,
+"h": "a1ba7ac5d4",
+"r": 0.87,
+"s": [
+[
+0.0,
+"Commençons par l'Amérique du Nord."
+]
+]
+},
+"trans-debut-amsud": {
+"d": 1.76,
+"h": "4189b1729c",
+"r": 0.83,
+"s": [
+[
+0.0,
+"Commençons par l'Amérique du Sud."
+]
+]
+},
+"trans-debut-asie": {
+"d": 1.6,
+"h": "89ebee0b6a",
+"r": 1.0,
+"s": [
+[
+0.0,
+"Commençons par l'Asie."
+]
+]
+},
+"trans-debut-europe": {
+"d": 1.68,
+"h": "e27c8abf71",
+"r": 0.88,
+"s": [
+[
+0.0,
+"Commençons par l'Europe."
+]
+]
+},
+"trans-debut-oceanie": {
+"d": 1.76,
+"h": "c930617397",
+"r": 0.83,
+"s": [
+[
+0.0,
+"Commençons par l'Océanie."
+]
+]
+},
+"trans-fin-afrique": {
+"d": 2.24,
+"h": "1a58ed98b5",
+"r": 0.9,
+"s": [
+[
+0.0,
+"Et pour finir, la même période en Afrique."
+]
+]
+},
+"trans-fin-amnord": {
+"d": 2.56,
+"h": "0d9012a128",
+"r": 0.86,
+"s": [
+[
+0.0,
+"Et pour finir, la même période en Amérique du Nord."
+]
+]
+},
+"trans-fin-amsud": {
+"d": 2.56,
+"h": "08cec5a5f0",
+"r": 0.8,
+"s": [
+[
+0.0,
+"Et pour finir, la même période en Amérique du Sud."
+]
+]
+},
+"trans-fin-asie": {
+"d": 2.24,
+"h": "22baf4cc18",
+"r": 0.85,
+"s": [
+[
+0.0,
+"Et pour finir, la même période en Asie."
+]
+]
+},
+"trans-fin-europe": {
+"d": 2.16,
+"h": "01e5e433a4",
+"r": 0.82,
+"s": [
+[
+0.0,
+"Et pour finir, la même période en Europe."
+]
+]
+},
+"trans-fin-oceanie": {
+"d": 2.4,
+"h": "d7c202e5d6",
+"r": 0.77,
+"s": [
+[
+0.0,
+"Et pour finir, la même période en Océanie."
+]
+]
+},
+"trans-retour-afrique": {
+"d": 2.4,
+"h": "9e25b8605e",
+"r": 0.7,
+"s": [
+[
+0.0,
+"Revenons au début de la période, cette fois en Afrique."
+]
+]
+},
+"trans-retour-amnord": {
+"d": 2.8,
+"h": "4a1c7d1f63",
+"r": 0.74,
+"s": [
+[
+0.0,
+"Revenons au début de la période, cette fois en Amérique du Nord."
+]
+]
+},
+"trans-retour-amsud": {
+"d": 2.72,
+"h": "9202686064",
+"r": 0.7,
+"s": [
+[
+0.0,
+"Revenons au début de la période, cette fois en Amérique du Sud."
+]
+]
+},
+"trans-retour-asie": {
+"d": 2.4,
+"h": "4a362558db",
+"r": 0.71,
+"s": [
+[
+0.0,
+"Revenons au début de la période, cette fois en Asie."
+]
+]
+},
+"trans-retour-europe": {
+"d": 2.4,
+"h": "fe56988dc7",
+"r": 0.69,
+"s": [
+[
+0.0,
+"Revenons au début de la période, cette fois en Europe."
+]
+]
+},
+"trans-retour-oceanie": {
+"d": 2.64,
+"h": "4026d0e002",
+"r": 0.71,
+"s": [
+[
+0.0,
+"Revenons au début de la période, cette fois en Océanie."
+]
+]
+},
+"trans-revenir-afrique": {
+"d": 1.6,
+"h": "eb5ca07fea",
+"r": 0.67,
+"s": [
+[
+0.0,
+"Revenons en Afrique."
+]
+]
+},
+"trans-revenir-amnord": {
+"d": 1.68,
+"h": "c08b70fcf3",
+"r": 0.81,
+"s": [
+[
+0.0,
+"Revenons en Amérique du Nord."
+]
+]
+},
+"trans-revenir-amsud": {
+"d": 1.76,
+"h": "6791454db7",
+"r": 0.76,
+"s": [
+[
+0.0,
+"Revenons en Amérique du Sud."
+]
+]
+},
+"trans-revenir-asie": {
+"d": 1.52,
+"h": "bcc192a5f0",
+"r": 0.62,
+"s": [
+[
+0.0,
+"Revenons en Asie."
+]
+]
+},
+"trans-revenir-europe": {
+"d": 1.6,
+"h": "42f15da9c3",
+"r": 0.5,
+"s": [
+[
+0.0,
+"Revenons en Europe."
+]
+]
+},
+"trans-revenir-oceanie": {
+"d": 1.76,
+"h": "e04d56dbe0",
+"r": 0.69,
+"s": [
+[
+0.0,
+"Revenons en Océanie."
 ]
 ]
 }

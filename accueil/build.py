@@ -64,7 +64,7 @@ print('Atlas-des-histoires-humaines.html : %d Ko ; test.html : %d Ko ; polices l
 # fichiers voisins attendus par la page (textures fines, musique) : recopiés quand ils manquent ou diffèrent de leur source
 import filecmp, shutil
 for _src, _dst in (('refonte/globe/terre_4096.jpg', 'terre_4096.jpg'), ('refonte/globe/terre_8192.jpg', 'terre_8192.jpg'),
-                   ('antiquite/musique/Peuplement-musique-4min.mp3', 'peuplement-musique.mp3')):
+                   ('antiquite/musique/Peuplement-musique-4min.mp3', 'peuplement-musique.mp3'), ('antiquite/musique/Peuplement-musique-4min-bas.mp3', 'peuplement-musique-bas.mp3')):
     _a, _b = os.path.join(RACINE, _src), os.path.join(ICI, _dst)
     if os.path.exists(_a) and (not os.path.exists(_b) or not filecmp.cmp(_a, _b, shallow=False)):
         shutil.copyfile(_a, _b)

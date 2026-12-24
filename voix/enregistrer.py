@@ -2,14 +2,15 @@
 """Voix de l'atlas : enregistre voix/scripts/<lot>.json avec Pocket TTS (Kyutai, voix « estelle » ; synthèse hors ligne, sur processeur)
 → voix/audio/<id>.mp3 et voix/audio/index.json.
   pip install pocket-tts "tokenizers<1" num2words transformers phonemizer espeakng-loader scipy     (ffmpeg nécessaire)
-  python3 voix/enregistrer.py films [--filtre film-europe] [--part 0/2]   seuls les textes changés sont refaits ; --part : partage entre processus
+  python3 voix/enregistrer.py films [--filtre film-europe] [--majeurs] [--part 0/4]   (films, transitions, evenements, visites) seuls les textes changés sont refaits ; --part : partage entre processus
 Chaque scène est dite d'un seul tenant (phrase par phrase, la voix est saccadée), puis réécoutée : un modèle transcrit les phonèmes, comparés à
-ceux du texte (espeak-ng). Une scène où une phrase manque est redite, trois fois au plus. L'instant de chaque phrase vient de cette comparaison.
-index.json : id → {d: durée (s), h: empreinte, r: ressemblance de la phrase la moins bien reconnue, s: [[instant, sous-titre], …]}."""
+ceux du texte (espeak-ng). Une scène où une phrase manque, ou un nom propre passe mal, est redite (trois fois au plus,
+deux hors des films) ; le nom fautif est alors dit sans sa graphie, et la meilleure version est gardée. L'instant de chaque phrase vient de cette comparaison.
+index.json : id → {d: durée (s), h: empreinte, r: ressemblance de la phrase la moins bien reconnue, n: noms mal passés, s: [[instant, sous-titre], …]}."""
 import argparse, bisect, difflib, fcntl, hashlib, io, json, os, re, subprocess, sys, wave
 ICI = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, ICI)
 from voix import parle
-from prononciation import NOMS
+from prononciation import NOMS, cardinal
 VOIX, MODELE, ECOUTE = 'estelle', 'french_24l', 'facebook/wav2vec2-lv-60-espeak-cv-ft'
 RE = re.compile('|'.join(r'(?<![\w-])' + re.escape(k) + r"(?![\w-])" for k in sorted(NOMS, key=len, reverse=True)) or r'(?!)')
 
@@ -19,7 +20,7 @@ def nombres(t):
     m = lambda n: num2words(int(n), lang='fr')
     t = re.sub(r'(\d+),(\d+)', lambda x: m(x[1]) + ' virgule ' + m(x[2]), t)
     return re.sub(r'\d+', lambda x: m(x[0]), t).replace('un empreintes', 'une empreintes')
-def dire(t): return RE.sub(lambda m: NOMS[m[0]], nombres(parle(t).replace("Tu'i", 'Toui')))
+def dire(t, brut=()): return RE.sub(lambda m: m[0] if m[0] in brut else NOMS[m[0]], nombres(cardinal(parle(t).replace("Tu'i", 'Toui'))))   # brut : noms dits sans leur graphie
 def phrases(t):   # même coupure que le moteur des films
     o, a = [], 0
     for m in re.finditer(r'[.!?»]\s+(?=[«A-ZÀ-ÖØ-Þ])', t):
@@ -63,39 +64,50 @@ def aligner(P, H, duree):   # P : phonèmes attendus de chaque phrase ; H : ente
         T.append(max(0.0, H[lien[z[0]]][1] - .12 - .06 * (z[0] - a)) if z else None); a += len(p)
     T[0] = 0.0
     for j in range(1, len(T)): T[j] = max(T[j - 1] + .2, T[j] if T[j] is not None else T[j - 1] + duree / len(T))
-    return round(r, 2), T
+    return round(r, 2), T, lien
+def notes_noms(o, P, PH, lien):   # P : phrases écrites ; PH : leurs phonèmes attendus → {nom: part de ses phonèmes entendus}
+    N, a = {}, 0
+    for p, ph in zip(P, PH):
+        for m in RE.finditer(parle(p)):
+            q = o.attendu(NOMS[m[0]]); k = ph.find(q)
+            if k >= 0 and len(q) > 2: N[m[0]] = min(N.get(m[0], 1), sum(i in lien for i in range(a + k, a + k + len(q))) / len(q))
+        a += len(ph)
+    return N
 def essai():
     assert nombres('Vers 2334, 1,8 million, 45000 ans') == 'Vers deux mille trois cent trente-quatre, un virgule huit million, quarante-cinq mille ans'
-    r, T = aligner(['abcdefgh', 'ijklmnop'], [(c, i / 10) for i, c in enumerate('abcdefghijklmnop')], 1.6); assert r == 1 and T[0] == 0 and abs(T[1] - .68) < .01
+    r, T, _ = aligner(['abcdefgh', 'ijklmnop'], [(c, i / 10) for i, c in enumerate('abcdefghijklmnop')], 1.6); assert r == 1 and T[0] == 0 and abs(T[1] - .68) < .01
     assert aligner(['abcdefgh', 'ijklmnop'], [(c, i / 10) for i, c in enumerate('abcdefgh')], .8)[0] < .3   # phrase absente
 
 if __name__ == '__main__':
-    ap = argparse.ArgumentParser(); ap.add_argument('lot', nargs='?', default='films'); ap.add_argument('--filtre', default=''); ap.add_argument('--part', default='0/1'); ap.add_argument('--sortie', default=ICI + '/audio')
+    ap = argparse.ArgumentParser(); ap.add_argument('lot', nargs='?', default='films'); ap.add_argument('--filtre', default=''); ap.add_argument('--majeurs', action='store_true'); ap.add_argument('--part', default='0/1'); ap.add_argument('--sortie', default=ICI + '/audio')
     o = ap.parse_args(); essai(); k, n = map(int, o.part.split('/')); os.makedirs(o.sortie, exist_ok=True); idx = o.sortie + '/index.json'
     lire = lambda: json.load(open(idx, encoding='utf-8')) if os.path.exists(idx) else {}
     lot = json.load(open(ICI + '/scripts/%s.json' % o.lot, encoding='utf-8')); I = lire(); F = []
     for x in lot:
-        P = phrases(x['texte']); D = [dire(p) for p in P]; h = hashlib.md5(json.dumps([VOIX, MODELE, P, D]).encode()).hexdigest()[:10]
+        if o.majeurs and not x.get('majeur'): continue
+        P = phrases(x['texte'] if o.lot == 'films' else x['voix']); D = [dire(p) for p in P]; h = hashlib.md5(json.dumps([VOIX, MODELE, P, D]).encode()).hexdigest()[:10]
         if x['id'].startswith(o.filtre) and not (I.get(x['id'], {}).get('h') == h and os.path.exists(o.sortie + '/' + x['id'] + '.mp3')): F.append((x['id'], P, D, h))
     F = F[k::n]
     if F:
-        import torch
+        import torch; torch.set_num_threads(1)   # un fil par processus : lancer autant de parts que de cœurs
         from pocket_tts import TTSModel
         m = TTSModel.load_model(language=MODELE); voix = m.get_state_for_audio_prompt(VOIX); ore = Oreille(); hz = m.sample_rate
     for id_, P, D, h in F:
-        PH = [ore.attendu(d) for d in D]; best = None
-        for graine in range(3):
-            torch.manual_seed(graine); a = m.generate_audio(voix, ' '.join(D)).reshape(-1).numpy(); r, T = aligner(PH, ore.entendu(a, hz), len(a) / hz)
-            if best is None or r > best[0]: best = r, T, a
-            if r >= .7: break
-        r, T, a = best; S = []
+        PH = [ore.attendu(d) for d in D]; best = None; brut = set()
+        for graine in range(3 if o.lot == 'films' else 2):
+            torch.manual_seed(graine); a = m.generate_audio(voix, ' '.join(dire(p, brut) for p in P)).reshape(-1).numpy(); r, T, lien = aligner(PH, ore.entendu(a, hz), len(a) / hz)
+            N = notes_noms(ore, P, PH, lien); mal = {n for n, v in N.items() if v < .5}; note = r + (sum(N.values()) / len(N) if N else 1) - .3 * len(mal)
+            if best is None or note > best[0]: best = note, r, T, a, mal
+            if r >= .7 and not mal: break
+            brut ^= mal
+        _, r, T, a, mal = best; S = []
         for t, p in zip(T, P):
             if S and len(S[-1][1]) + len(p) < 110 and len(S[-1][1]) < 60: S[-1][1] += ' ' + p   # phrases courtes : un seul sous-titre
             else: S.append([round(t, 2), p])
         w = io.BytesIO()
         with wave.open(w, 'wb') as q: q.setnchannels(1); q.setsampwidth(2); q.setframerate(hz); q.writeframes((a.clip(-1, 1) * 32767).astype('<i2').tobytes())
-        subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', '-', '-af', 'loudnorm=I=-17:TP=-2:LRA=9', '-ar', '24000', '-ac', '1', '-b:a', '56k', '-map_metadata', '-1', o.sortie + '/' + id_ + '.mp3'], input=w.getvalue(), check=True)
+        subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', '-', '-af', 'loudnorm=I=-17:TP=-2:LRA=9', '-ar', '24000', '-ac', '1', '-b:a', '56k' if o.lot == 'films' else '40k', '-map_metadata', '-1', o.sortie + '/' + id_ + '.mp3'], input=w.getvalue(), check=True)
         with open('/tmp/voix.verrou', 'w') as v:   # plusieurs processus écrivent le même index
-            fcntl.flock(v, fcntl.LOCK_EX); I = lire(); I[id_] = {'d': round(len(a) / hz, 2), 'h': h, 'r': r, 's': S}; json.dump(I, open(idx, 'w', encoding='utf-8'), ensure_ascii=False, indent=0, sort_keys=True)
-        print(id_, r, 'À ÉCOUTER' if r < .6 else '', flush=True)
+            fcntl.flock(v, fcntl.LOCK_EX); I = lire(); I[id_] = {'d': round(len(a) / hz, 2), 'h': h, 'r': r, 's': S, **({'n': sorted(mal)} if mal else {})}; json.dump(I, open(idx, 'w', encoding='utf-8'), ensure_ascii=False, indent=0, sort_keys=True)
+        print(id_, r, 'À ÉCOUTER' if r < .6 else '', 'noms à revoir : ' + ', '.join(sorted(mal)) if mal else '', flush=True)
     I = lire(); L = [I[x['id']] for x in lot if x['id'] in I]; print(len(F), 'enregistré(s),', len(L), 'sur', len(lot), ';', round(sum(x['d'] for x in L) / 60, 1), 'min ; phrase la plus faible :', min((x.get('r', 0) for x in L), default=0))

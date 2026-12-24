@@ -89,6 +89,13 @@ def visites():
         for i, (t, x) in enumerate([(V['title'], V['intro'])] + [(s['t'], s['x']) for s in V['steps']]):
             v = parle(t + '. ' + x); L.append({'id': 'visite-%s-%02d' % (V['id'], i), 'titre': t, 'texte': x, 'voix': v, 's': duree(v)})
     return L
+CONTINENTS = {'europe': ("l'Europe", 'en Europe'), 'asie': ("l'Asie", 'en Asie'), 'afrique': ("l'Afrique", 'en Afrique'), 'amnord': ("l'Amérique du Nord", 'en Amérique du Nord'),
+              'amsud': ("l'Amérique du Sud", 'en Amérique du Sud'), 'oceanie': ("l'Océanie", 'en Océanie')}
+def transitions():   # liaisons entre continents : parcours « une période, plusieurs continents » et choix en fin de scène
+    M = {'debut': "Commençons par {0}.", 'alors': "Que se passe-t-il à la même époque {1} ?", 'retour': "Revenons au début de la période, cette fois {1}.", 'fin': "Et pour finir, la même période {1}.",
+         'apres': "L'an mille est passé. Voyons la suite, {1}.", 'revenir': "Revenons {1}."}
+    L = [('%s-%s' % (k, c), m.format(*n)) for k, m in M.items() for c, n in CONTINENTS.items()] + [('bilan', 'Le parcours est terminé : vous avez suivi la même période sur chaque continent choisi.')]
+    return [{'id': 'trans-' + k, 'titre': k, 'texte': t, 'voix': parle(t), 's': duree(parle(t))} for k, t in L]
 def guides():
     s = open(RAC + '/refonte/ui/atlas-menu.js', encoding='utf-8').read()
     return [{'id': 'guide-' + m[1], 'titre': m[1], 'texte': m[2], 'voix': parle(m[2]), 's': duree(parle(m[2]))} for m in re.finditer(r'\{id:"([\w-]+)",[^{}]*?(?:texte|\n   ):"([^"]*)"\}', s)]   # texte variable selon l'état de la page : la dernière variante, celle de la première visite
@@ -97,6 +104,10 @@ def couche(film):   # pour les constructions : [durée, [[instant, phrase], …]
     f = ICI + '/audio/index.json'; X = json.load(open(f, encoding='utf-8')) if os.path.exists(f) else {}
     S = sections(ICI + '/films/%s.md' % film); L = [X.get('film-%s-%02d' % (film, i)) for i in range(1, len(S) + 1)]
     return [x and [x['d'], x['s'], 'film-%s-%02d.mp3?v=%s' % (film, i, x['h'])] or 0 for i, x in enumerate(L, 1)] if any(L) else []
+def son(id_):   # [durée, fichier] d'un son enregistré, sinon None
+    x = _SONS.setdefault('i', json.load(open(ICI + '/audio/index.json', encoding='utf-8')) if os.path.exists(ICI + '/audio/index.json') else {}).get(id_)
+    return [x['d'], id_ + '.mp3?v=' + x['h']] if x else None
+_SONS = {}
 def voisins(d):   # sons à côté d'une page d'essai (lien : jamais versionné)
     if os.path.isdir(d) and not os.path.lexists(d + '/voix'): os.symlink(ICI + '/audio', d + '/voix')
 def essai():
@@ -106,7 +117,7 @@ def essai():
         assert parle(a) == b, (a, parle(a), b)
 
 if __name__ == '__main__':
-    essai(); err = []; F = films(err); lots = {'films': [x for L in F.values() for x in L], 'evenements': evenements(), 'visites': visites(), 'guides': guides()}
+    essai(); err = []; F = films(err); lots = {'films': [x for L in F.values() for x in L], 'evenements': evenements(), 'visites': visites(), 'guides': guides(), 'transitions': transitions()}
     ids = [x['id'] for L in lots.values() for x in L]
     if len(ids) != len(set(ids)): err.append('identifiants en double')
     for L in lots.values():

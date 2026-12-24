@@ -37,7 +37,7 @@ print(len(s) // 1024, 'Ko')
 
 # fichiers voisins attendus par la page (textures fines, musique) : recopiés quand ils manquent ou diffèrent de leur source
 import shutil
-for _a, _n in ((R + 'globe/terre_4096.jpg', 'terre_4096.jpg'), (R + 'globe/terre_8192.jpg', 'terre_8192.jpg'), ('musique/Peuplement-musique-4min.mp3', 'peuplement-musique.mp3')):
+for _a, _n in ((R + 'globe/terre_4096.jpg', 'terre_4096.jpg'), (R + 'globe/terre_8192.jpg', 'terre_8192.jpg'), ('musique/Peuplement-musique-4min.mp3', 'peuplement-musique.mp3'), ('musique/Peuplement-musique-4min-bas.mp3', 'peuplement-musique-bas.mp3')):
     for _d in ('.', 'build'):
         _b = os.path.join(_d, _n)
         if os.path.exists(_a) and (not os.path.exists(_b) or not filecmp.cmp(_a, _b, shallow=False)): shutil.copyfile(_a, _b)

@@ -18,7 +18,7 @@ monde/src.html est le moteur unique des films : le film antique (antiquite/build
 couches de données ; les textes d'écran communs (monde/textes.html) portent des marques {{le}}, {{de}}… remplies par la couche."""
 import json, os, re, sys, glob, shutil, hashlib
 ICI = os.path.dirname(os.path.abspath(__file__)); RAC = os.path.dirname(ICI); R = RAC + '/refonte/'
-sys.path.insert(0, RAC + '/voix'); from voix import couche as couche_voix, voisins as voix_voisins
+sys.path.insert(0, RAC + '/voix'); from voix import couche as couche_voix, voisins as voix_voisins, son, transitions
 rd = lambda f: open(f, encoding='utf-8').read()
 def textes(s, f):   # textes d'écran de l'exploration (blocs <!--T:nom-->) dans le moteur unique monde/src.html
     for n, v in re.findall(r'<!--T:(\w+)-->\n(.*?)\n(?=<!--T:\w+-->\n|\Z)', open(f, encoding='utf-8').read(), re.S):
@@ -74,12 +74,13 @@ for e, i in zip(EV, _ids):
     o = {}
     if i in GU: o['g'] = [[b['cles'], int(b['de'][:4]), int((b.get('a') or GU[i]['fin'])[:4])] for b in GU[i]['belligerants']]   # le globe compte en années
     if i in TO: o['m'] = 1
+    if son('evt-' + i): o['a'] = son('evt-' + i)   # voix du premier récit, celui du carton
     if o: e.append(o)
-X['vis'] = couche('visites', 'explorerVisites(' + json.dumps([{k: v[k] for k in ('id', 'carte', 'title', 'intro')} | {'steps': [[e['y'], e['lon'], e['lat'], e['place'], e['t'], e['x'], e.get('src') or []] for e in v['steps']]} for v in json.load(open(ICI + '/donnees/monde/visites.json', encoding='utf-8'))], ensure_ascii=False, separators=(',', ':')) + ');')   # visites guidées (fusion.mjs)
+X['vis'] = couche('visites', 'explorerVisites(' + json.dumps([{k: v[k] for k in ('id', 'carte', 'title', 'intro')} | {'a': son('visite-%s-00' % v['id']), 'steps': [[e['y'], e['lon'], e['lat'], e['place'], e['t'], e['x'], e.get('src') or [], son('visite-%s-%02d' % (v['id'], k))] for k, e in enumerate(v['steps'], 1)]} for v in json.load(open(ICI + '/donnees/monde/visites.json', encoding='utf-8'))], ensure_ascii=False, separators=(',', ':')) + ');')   # visites guidées (fusion.mjs)
 X['ev'] = couche('evenements', 'explorerEv(' + json.dumps(EV, ensure_ascii=False, separators=(',', ':')) + ');')
 # le continent est lu dans l'adresse (#continent=asie) ; changer de continent rejoue le moteur sur la même page (RELAIS de src.html)
-charger = ('(function(){ const U=%s, c=(/(?:^|[#&])continent=(\\w+)/.exec(location.hash)||[])[1], s=document.createElement("script"); window.ATLAS_EXPLO=%s; window.ATLAS_RESUMES=U; window.ATLAS_FICHES=%s; window.ATLAS_VISITES=%s;'
-           ' s.src=Object.hasOwn(U,c||"")?U[c]:U.europe; s.onerror=()=>console.error("couche introuvable",s.src); document.head.append(s); })();') % (json.dumps(URL), json.dumps(X), json.dumps(F), json.dumps([[v['id'], v['carte'], v['title'], len(v['steps'])] for v in json.load(open(ICI + '/donnees/monde/visites.json', encoding='utf-8'))], ensure_ascii=False))
+charger = ('(function(){ const U=%s, c=(/(?:^|[#&])continent=(\\w+)/.exec(location.hash)||[])[1], s=document.createElement("script"); window.ATLAS_EXPLO=%s; window.ATLAS_RESUMES=U; window.ATLAS_FICHES=%s; window.ATLAS_VISITES=%s; window.ATLAS_TRANS=%s;'
+           ' s.src=Object.hasOwn(U,c||"")?U[c]:U.europe; s.onerror=()=>console.error("couche introuvable",s.src); document.head.append(s); })();') % (json.dumps(URL), json.dumps(X), json.dumps(F), json.dumps([[v['id'], v['carte'], v['title'], len(v['steps'])] for v in json.load(open(ICI + '/donnees/monde/visites.json', encoding='utf-8'))], ensure_ascii=False), json.dumps({x['id'][6:]: (son(x['id']) or [0, '']) + [x['texte']] for x in transitions()}, ensure_ascii=False))
 # partage du globe entre les six continents : la fonction de monde/outils/coeurs.mjs, telle quelle (une seule règle)
 COEUR = re.search(r'const nordAfrique=.*?\n}\n', rd(ICI + '/outils/coeurs.mjs'), re.S).group(0).replace('export function', 'function')
 for k, v in [('/*AKCSS*/', rd(R + 'ui/atlas-kit.css')), ('/*AKICONS*/', rd(R + 'ui/atlas-icons.js')), ('/*AKMENU*/', rd(R + 'ui/atlas-menu.js')),
@@ -99,7 +100,7 @@ for fam, pq, w in [('Young Serif', 'young-serif', 400), ('Instrument Sans', 'ins
         os.makedirs(ICI + '/build/polices', exist_ok=True); shutil.copyfile(g[0], ICI + '/build/polices/' + os.path.basename(g[0]))
         ff += '@font-face{font-family:"%s";font-weight:%d;src:url("polices/%s") format("woff2")}' % (fam, w, os.path.basename(g[0]))
 open(ICI + '/build/monde-test.html', 'w', encoding='utf-8').write('<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><style>' + ff + '</style></head><body>' + t + '</body></html>')
-for n, src in (('terre_4096.jpg', R + 'globe/terre_4096.jpg'), ('terre_8192.jpg', R + 'globe/terre_8192.jpg'), ('peuplement-musique.mp3', RAC + '/antiquite/musique/Peuplement-musique-4min.mp3')):
+for n, src in (('terre_4096.jpg', R + 'globe/terre_4096.jpg'), ('terre_8192.jpg', R + 'globe/terre_8192.jpg'), ('peuplement-musique.mp3', RAC + '/antiquite/musique/Peuplement-musique-4min.mp3'), ('peuplement-musique-bas.mp3', RAC + '/antiquite/musique/Peuplement-musique-4min-bas.mp3')):
     for d in (ICI, ICI + '/build'):
         if os.path.exists(src) and not os.path.exists(os.path.join(d, n)): shutil.copyfile(src, os.path.join(d, n))
 for d in (ICI, ICI + '/build'):   # tuiles de détail du globe (option detail de terre.js)

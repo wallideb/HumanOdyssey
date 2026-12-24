@@ -243,7 +243,7 @@ const ATLAS_GUIDES={
   {id:"monde-2",cible:".f-tools",texte:"La barre d'outils : recherche, réglages, une période sur plusieurs continents, plein écran, aide, crédits et signalement d'une erreur."},
   {id:"monde-3",texte:"Sur le globe, cliquez un État pour ouvrir sa fiche. Faites glisser pour tourner, zoomez à la molette ou en pinçant : le film continue."},
   {id:"monde-choix",texte:"Dans les sous-titres, les mots dorés mènent au lieu cité. En fin de scène, à vous de choisir : laisser le récit continuer, ou voir ce qui se passe au même moment sur un autre continent."},
-  {id:"monde-4",texte:"En bas, la frise déplace dans le temps. En exploration libre, chaque événement s'ouvre en carton ; « Enchaîner » les fait défiler sans s'arrêter."},
+  {id:"monde-4",texte:"En bas, la frise déplace dans le temps. En exploration libre, chaque événement s'ouvre en carton, et la voix le raconte ; « Enchaîner » les fait défiler sans s'arrêter."},
   {id:"monde-5",texte:"Les visites guidées suivent un thème, étape par étape. Ce guide se rejoue depuis le menu, en haut à gauche."}],
  antiquite:[
   {id:"antiquite-1",texte:"Ce film parcourt le monde antique, de l'écriture à 476 : une vue d'ensemble, moins détaillée que les continents."},
@@ -254,26 +254,36 @@ const ATLAS_GUIDES={
 /* Voix des films (textes et sons : voix/) : un seul lecteur, pour l'accueil et le moteur des films. La page demande à chaque image le pas à
    faire (atlasVoix.pas) : quand le son joue, c'est lui qui mène l'horloge, sinon le film avance seul (son absent, coupé ou refusé).
    Un seul élément audio, débloqué par le premier geste (iOS). Publiée selon publication.json (clé « voix »). */
-const atlasVoix=(()=>{ let a=null,src="",att=0,refus=false,mort="",g=1,fin=-1,fixe=null;
+/* Sons sur téléphone : un navigateur mobile ne laisse jouer un élément audio que si play() a été appelé une première fois pendant un vrai geste,
+   élément par élément (le doigt qui se lève, pas celui qui se pose). atlasAudio(adresse) crée un élément et le débloque au premier geste avec un
+   silence ; tant que ce n'est pas fait, chaque geste réessaie. a._b : déblocage en cours (quelques millisecondes), ne pas y toucher. */
+const atlasAudio=(()=>{ const L=new Set(); let sil=""; const silence=()=>{ if(sil) return sil; const n=800,b=new Uint8Array(44+n),t=(i,s)=>{ for(let k=0;k<s.length;k++) b[i+k]=s.charCodeAt(k); },d=new DataView(b.buffer);
+  t(0,"RIFF"); d.setUint32(4,36+n,true); t(8,"WAVEfmt "); d.setUint32(16,16,true); d.setUint16(20,1,true); d.setUint16(22,1,true); d.setUint32(24,8000,true); d.setUint32(28,8000,true); d.setUint16(32,1,true); d.setUint16(34,8,true); t(36,"data"); d.setUint32(40,n,true); b.fill(128,44);
+  return sil=URL.createObjectURL(new Blob([b],{type:"audio/wav"})); };
+ const geste=()=>{ for(const a of L) if(!a._ok&&!a._b&&a.paused){ a._b=1; a.src=silence(); const fin=ok=>{ a._ok=ok; a.pause(); if(a._u) a.src=a._u; else a.removeAttribute("src"); a._b=0; }; let p; try{ p=a.play(); }catch(e){} p&&p.then?p.then(()=>fin(true),()=>fin(false)):fin(true); } };
+ for(const e of ["pointerdown","pointerup","touchend","click","keydown"]) document.addEventListener(e,geste,true);
+ return u=>{ const a=new Audio(); a._u=u||""; if(u) a.src=u; L.add(a); return a; }; })();
+/* iPhone et iPad : le volume d'un son ne se règle pas par programme ; on y joue une musique déjà baissée (fichier « -bas ») */
+const atlasVolumeFixe=(()=>{ try{ const a=new Audio(); a.volume=.5; return a.volume!==.5; }catch(e){ return false; } })();
+const atlasMusique=u=>atlasVolumeFixe?u.replace(/\.mp3$/,"-bas.mp3"):u;
+const atlasVoix=(()=>{ let a=null,src="",att=0,refus=false,mort="",g=1,fin=-1,averti=false;
  const dispo=()=>atlasPubliee("voix"), on=()=>dispo()&&atlasProgress.get("voix")!==false;
- const init=()=>{ if(!a){ a=new Audio(); a.preload="auto"; a.addEventListener("error",()=>{ mort=src; }); } return a; };
- const stop=()=>{ if(a&&!a.paused) a.pause(); }, joue=()=>!!a&&!a.paused&&!a.ended;
- const geste=()=>{ refus=false; if(!a&&on()){ const p=init().play(); if(p&&p.catch) p.catch(()=>{}); a.pause(); } };
- for(const e of ["pointerdown","keydown"]) document.addEventListener(e,geste,true);
+ const init=()=>{ if(!a){ a=atlasAudio(); a.preload="auto"; a.addEventListener("error",()=>{ if(src&&a.getAttribute("src")===src) mort=src; }); } return a; };
+ const stop=()=>{ if(a&&!a.paused&&!a._b) a.pause(); }, joue=()=>!!a&&!a.paused&&!a.ended&&!a._b;
+ if(dispo()) init();   // créé d'emblée : le premier geste, quel qu'il soit, le débloque
+ for(const e of ["pointerup","touchend","click","keydown"]) document.addEventListener(e,()=>{ refus=false; },true);
  document.addEventListener("visibilitychange",()=>{ if(document.hidden) stop(); });
  /* url : son de la scène ; r : instant voulu dans ce son (s) ; d : sa durée ; dt : pas prévu (s, vitesse v comprise) → pas à faire */
  function pas(url,r,d,dt,v){ const p=pas0(url,r,d,dt,v); fin=r+p; return p; }
  function pas0(url,r,d,dt,v){ if(r<0||r>=d||refus||mort===url){ if(r<0||r>=d) stop(); return dt; }
-  init(); if(src!==url){ src=url; att=0; a.src=url; } if(a.playbackRate!==v) a.playbackRate=v;
-  if(a.paused&&!a.ended){ if(Math.abs(a.currentTime-r)>.2) a.currentTime=r; const p=a.play(); if(p&&p.catch) p.catch(e=>{ if(e&&e.name==="NotAllowedError") refus=true; }); }
+  if(init()._b) return 0; if(src!==url||a.getAttribute("src")!==url){ src=url; att=0; a.src=url; } if(a.playbackRate!==v) a.playbackRate=v;
+  if(a.paused&&(!a.ended||r<d-.5)){ if(Math.abs(a.currentTime-r)>.2) a.currentTime=r; const p=a.play(); if(p&&p.catch) p.catch(e=>{ if(e&&e.name==="NotAllowedError"&&!a._b){ refus=true; if(!averti){ averti=true; akToast("Touchez l'écran pour entendre la voix.",5000,"son"); } } }); }
   if(a.readyState<3){ att+=dt/v; return att<4?0:dt; }   // son en chargement : le film attend, quatre secondes au plus
   const e=a.currentTime-r; if(a.ended) return dt; if(Math.abs(r-fin)>.05&&Math.abs(e)>.2){ a.currentTime=r; return 0; }   // le visiteur a sauté : le son le suit
   return Math.max(0,Math.abs(e)>.6?e:dt+(e-dt)*.25); }   // sinon le film suit le son, même si l'appareil affiche peu d'images
  return {dispo,on,pas,stop,joue,basculer:()=>{ const v=!on(); atlasProgress.set("voix",v?null:false); if(!v) stop(); return v; },
   prevoir:u=>{ if(u&&u!==src&&/^http/.test(location.protocol)) fetch(u).catch(()=>{}); },
-  /* iPhone et iPad : le volume d'un son ne se règle pas (toujours 1) ; la musique couvrirait la voix : elle se tait tant que la voix est active */
-  seule:()=>{ if(fixe===null){ const t=new Audio(); t.volume=.5; fixe=t.volume!==.5; } return fixe&&on()&&!refus; },
-  musique:dt=>g+=((joue()?.35:1)-g)*Math.min(1,dt*3)}; })();   // volume de la musique : baissé pendant la voix (dt en secondes)
+musique:dt=>g+=((joue()?.35:1)-g)*Math.min(1,dt*3)}; })();   // volume de la musique : baissé pendant la voix (dt en secondes)
 const atlasGuide=(()=>{ let G=null,L=null,i=0,cle="",t0=0,dur=0,pris=0,arret=false,son=null,raf=0,avant=null;
  const $g=s=>G.querySelector(s), ic=(n,t)=>typeof akIcon==="function"?akIcon(n,t||18):"";
  function monte(){ G=document.createElement("div"); G.className="ak-guide ak-scene";   /* ak-scene : thème sombre du kit, comme les films */ G.hidden=true;

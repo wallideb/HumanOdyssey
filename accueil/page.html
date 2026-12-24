@@ -876,16 +876,16 @@ const bSon=$("#bSon"), son={a:null,veut:P.get("son")!==false,actif:false,g:0,rep
 function sonMaj(){ bSon.setAttribute("aria-pressed",son.veut?"true":"false"); bSon.innerHTML=akIcon(son.veut?"son":"son-coupe");
  bSon.setAttribute("aria-label",son.veut?"Couper la musique":"Activer la musique"); bSon.setAttribute("data-ak-tip",(son.veut?"Couper la musique":"Activer la musique")+" (M)"); majInfo(); }
 function sonMort(){ const a=son.a; son.a=null; son.actif=false; if(a){ try{ a.pause(); a.removeAttribute("src"); }catch(e){} } bSon.hidden=true; majInfo(); }
-function sonInit(){ if(!CONFIG.musique){ sonMort(); return; } try{ const a=new Audio(); a.preload="metadata"; a.loop=true; a.volume=0; a.addEventListener("error",sonMort); a.src=CONFIG.musique; son.a=a; }catch(e){ sonMort(); } }
-function sonJouer(){ const a=son.a; if(!a||!son.veut||document.hidden) return; son.actif=true; if(!a.paused) return; let p; try{ p=a.play(); }catch(e){ son.actif=false; return; }
+function sonInit(){ if(!CONFIG.musique){ sonMort(); return; } try{ const a=atlasAudio(atlasMusique(CONFIG.musique)); a.preload="metadata"; a.loop=true; a.volume=0; a.addEventListener("error",()=>{ if(!a._b) sonMort(); }); son.a=a; }catch(e){ sonMort(); } }
+function sonJouer(){ const a=son.a; if(!a||!son.veut||document.hidden) return; son.actif=true; if(!a.paused&&!a._b) return; if(a._b) return void setTimeout(sonJouer,60); let p; try{ p=a.play(); }catch(e){ son.actif=false; return; }
  if(p&&p.catch) p.catch(e=>{ son.actif=false; if(e&&e.name==="NotSupportedError") sonMort(); }); }
 function sonBascule(){ if(!son.a) return; son.veut=!son.veut; P.set("son",son.veut?null:false); if(son.veut) sonJouer(); sonMaj(); }
 /* voix de l'étape : commence une seconde après le départ de la caméra ; le son mène l'horloge (atlasVoix, kit) */
 function pasVoix(v){ const x=VOIX_ETAPES[cur]; if(!x||!atlasVoix.on()) return v; if(tLect===0&&VOIX_ETAPES[cur+1]&&cur+1<FIN) atlasVoix.prevoir("voix/"+VOIX_ETAPES[cur+1][2]);
  return atlasVoix.pas("voix/"+x[2],tLect/1000-1,x[0],v/1000,vitesse)*1000; }
 const bVoix=$("#bVoix"); function voixMaj(){ const v=atlasVoix.on(); bVoix.hidden=!atlasVoix.dispo()||!VOIX_ETAPES.length; bVoix.setAttribute("aria-pressed",String(v)); bVoix.setAttribute("aria-label",v?"Couper la voix":"Activer la voix"); bVoix.setAttribute("data-ak-tip",(v?"Couper la voix":"Activer la voix")+" (V)"); }
-bVoix.addEventListener("click",()=>{ const k=cur>=0?tLect/DUR[cur]:0; atlasVoix.basculer(); voixMaj(); if(!atlasVoix.on()&&cur>=0) sonJouer(); majDurees(); if(cur>=0) tLect=k*DUR[cur]; majInfo(); }); voixMaj();
-function sonTick(dt){ const a=son.a; if(!a||(!son.actif&&a.paused)) return; const cibleG=son.veut&&son.actif&&!(mode==="film"&&atlasVoix.seule())?1:0;
+bVoix.addEventListener("click",()=>{ const k=cur>=0?tLect/DUR[cur]:0; atlasVoix.basculer(); voixMaj(); majDurees(); if(cur>=0) tLect=k*DUR[cur]; majInfo(); }); voixMaj();
+function sonTick(dt){ const a=son.a; if(!a||a._b||(!son.actif&&a.paused)) return; const cibleG=son.veut&&son.actif?1:0;
  son.g=clamp(son.g+(cibleG>son.g?dt/1800:-dt/450),0,1);
  const d=a.duration, t=a.currentTime, env=d>8?clamp(Math.min(t,d-t)/2.5,0,1):1, v=clamp(CONFIG.volume*son.g*env*atlasVoix.musique(dt/1000),0,1);
  if(Math.abs(a.volume-v)>.004) a.volume=v;

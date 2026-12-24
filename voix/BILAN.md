@@ -17,4 +17,4 @@ Durées estimées à 14 signes par seconde.
 | Autres événements | 839 | 209 064 | 265 min 14 |
 | Visites guidées | 265 | 93 945 | 118 min 07 |
 | Guides de première visite | 16 | 2 081 | 2 min 38 |
-| **Total** | 1529 | 422 213 | 534 min 40 |
+| **Total** | 1566 | 423 811 | 536 min 49 |

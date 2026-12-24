@@ -1,0 +1,261 @@
+[
+ {
+  "id": "trans-debut-europe",
+  "titre": "debut-europe",
+  "texte": "Commençons par l'Europe.",
+  "voix": "Commençons par l'Europe.",
+  "s": 2.1
+ },
+ {
+  "id": "trans-debut-asie",
+  "titre": "debut-asie",
+  "texte": "Commençons par l'Asie.",
+  "voix": "Commençons par l'Asie.",
+  "s": 1.9
+ },
+ {
+  "id": "trans-debut-afrique",
+  "titre": "debut-afrique",
+  "texte": "Commençons par l'Afrique.",
+  "voix": "Commençons par l'Afrique.",
+  "s": 2.1
+ },
+ {
+  "id": "trans-debut-amnord",
+  "titre": "debut-amnord",
+  "texte": "Commençons par l'Amérique du Nord.",
+  "voix": "Commençons par l'Amérique du Nord.",
+  "s": 2.8
+ },
+ {
+  "id": "trans-debut-amsud",
+  "titre": "debut-amsud",
+  "texte": "Commençons par l'Amérique du Sud.",
+  "voix": "Commençons par l'Amérique du Sud.",
+  "s": 2.7
+ },
+ {
+  "id": "trans-debut-oceanie",
+  "titre": "debut-oceanie",
+  "texte": "Commençons par l'Océanie.",
+  "voix": "Commençons par l'Océanie.",
+  "s": 2.1
+ },
+ {
+  "id": "trans-alors-europe",
+  "titre": "alors-europe",
+  "texte": "Que se passe-t-il à la même époque en Europe ?",
+  "voix": "Que se passe-t-il à la même époque en Europe ?",
+  "s": 3.6
+ },
+ {
+  "id": "trans-alors-asie",
+  "titre": "alors-asie",
+  "texte": "Que se passe-t-il à la même époque en Asie ?",
+  "voix": "Que se passe-t-il à la même époque en Asie ?",
+  "s": 3.5
+ },
+ {
+  "id": "trans-alors-afrique",
+  "titre": "alors-afrique",
+  "texte": "Que se passe-t-il à la même époque en Afrique ?",
+  "voix": "Que se passe-t-il à la même époque en Afrique ?",
+  "s": 3.7
+ },
+ {
+  "id": "trans-alors-amnord",
+  "titre": "alors-amnord",
+  "texte": "Que se passe-t-il à la même époque en Amérique du Nord ?",
+  "voix": "Que se passe-t-il à la même époque en Amérique du Nord ?",
+  "s": 4.3
+ },
+ {
+  "id": "trans-alors-amsud",
+  "titre": "alors-amsud",
+  "texte": "Que se passe-t-il à la même époque en Amérique du Sud ?",
+  "voix": "Que se passe-t-il à la même époque en Amérique du Sud ?",
+  "s": 4.3
+ },
+ {
+  "id": "trans-alors-oceanie",
+  "titre": "alors-oceanie",
+  "texte": "Que se passe-t-il à la même époque en Océanie ?",
+  "voix": "Que se passe-t-il à la même époque en Océanie ?",
+  "s": 3.7
+ },
+ {
+  "id": "trans-retour-europe",
+  "titre": "retour-europe",
+  "texte": "Revenons au début de la période, cette fois en Europe.",
+  "voix": "Revenons au début de la période, cette fois en Europe.",
+  "s": 4.2
+ },
+ {
+  "id": "trans-retour-asie",
+  "titre": "retour-asie",
+  "texte": "Revenons au début de la période, cette fois en Asie.",
+  "voix": "Revenons au début de la période, cette fois en Asie.",
+  "s": 4.1
+ },
+ {
+  "id": "trans-retour-afrique",
+  "titre": "retour-afrique",
+  "texte": "Revenons au début de la période, cette fois en Afrique.",
+  "voix": "Revenons au début de la période, cette fois en Afrique.",
+  "s": 4.3
+ },
+ {
+  "id": "trans-retour-amnord",
+  "titre": "retour-amnord",
+  "texte": "Revenons au début de la période, cette fois en Amérique du Nord.",
+  "voix": "Revenons au début de la période, cette fois en Amérique du Nord.",
+  "s": 4.9
+ },
+ {
+  "id": "trans-retour-amsud",
+  "titre": "retour-amsud",
+  "texte": "Revenons au début de la période, cette fois en Amérique du Sud.",
+  "voix": "Revenons au début de la période, cette fois en Amérique du Sud.",
+  "s": 4.8
+ },
+ {
+  "id": "trans-retour-oceanie",
+  "titre": "retour-oceanie",
+  "texte": "Revenons au début de la période, cette fois en Océanie.",
+  "voix": "Revenons au début de la période, cette fois en Océanie.",
+  "s": 4.3
+ },
+ {
+  "id": "trans-fin-europe",
+  "titre": "fin-europe",
+  "texte": "Et pour finir, la même période en Europe.",
+  "voix": "Et pour finir, la même période en Europe.",
+  "s": 3.3
+ },
+ {
+  "id": "trans-fin-asie",
+  "titre": "fin-asie",
+  "texte": "Et pour finir, la même période en Asie.",
+  "voix": "Et pour finir, la même période en Asie.",
+  "s": 3.1
+ },
+ {
+  "id": "trans-fin-afrique",
+  "titre": "fin-afrique",
+  "texte": "Et pour finir, la même période en Afrique.",
+  "voix": "Et pour finir, la même période en Afrique.",
+  "s": 3.4
+ },
+ {
+  "id": "trans-fin-amnord",
+  "titre": "fin-amnord",
+  "texte": "Et pour finir, la même période en Amérique du Nord.",
+  "voix": "Et pour finir, la même période en Amérique du Nord.",
+  "s": 4.0
+ },
+ {
+  "id": "trans-fin-amsud",
+  "titre": "fin-amsud",
+  "texte": "Et pour finir, la même période en Amérique du Sud.",
+  "voix": "Et pour finir, la même période en Amérique du Sud.",
+  "s": 3.9
+ },
+ {
+  "id": "trans-fin-oceanie",
+  "titre": "fin-oceanie",
+  "texte": "Et pour finir, la même période en Océanie.",
+  "voix": "Et pour finir, la même période en Océanie.",
+  "s": 3.4
+ },
+ {
+  "id": "trans-apres-europe",
+  "titre": "apres-europe",
+  "texte": "L'an mille est passé. Voyons la suite, en Europe.",
+  "voix": "L'an mille est passé. Voyons la suite, en Europe.",
+  "s": 4.2
+ },
+ {
+  "id": "trans-apres-asie",
+  "titre": "apres-asie",
+  "texte": "L'an mille est passé. Voyons la suite, en Asie.",
+  "voix": "L'an mille est passé. Voyons la suite, en Asie.",
+  "s": 4.1
+ },
+ {
+  "id": "trans-apres-afrique",
+  "titre": "apres-afrique",
+  "texte": "L'an mille est passé. Voyons la suite, en Afrique.",
+  "voix": "L'an mille est passé. Voyons la suite, en Afrique.",
+  "s": 4.3
+ },
+ {
+  "id": "trans-apres-amnord",
+  "titre": "apres-amnord",
+  "texte": "L'an mille est passé. Voyons la suite, en Amérique du Nord.",
+  "voix": "L'an mille est passé. Voyons la suite, en Amérique du Nord.",
+  "s": 4.9
+ },
+ {
+  "id": "trans-apres-amsud",
+  "titre": "apres-amsud",
+  "texte": "L'an mille est passé. Voyons la suite, en Amérique du Sud.",
+  "voix": "L'an mille est passé. Voyons la suite, en Amérique du Sud.",
+  "s": 4.8
+ },
+ {
+  "id": "trans-apres-oceanie",
+  "titre": "apres-oceanie",
+  "texte": "L'an mille est passé. Voyons la suite, en Océanie.",
+  "voix": "L'an mille est passé. Voyons la suite, en Océanie.",
+  "s": 4.3
+ },
+ {
+  "id": "trans-revenir-europe",
+  "titre": "revenir-europe",
+  "texte": "Revenons en Europe.",
+  "voix": "Revenons en Europe.",
+  "s": 1.7
+ },
+ {
+  "id": "trans-revenir-asie",
+  "titre": "revenir-asie",
+  "texte": "Revenons en Asie.",
+  "voix": "Revenons en Asie.",
+  "s": 1.6
+ },
+ {
+  "id": "trans-revenir-afrique",
+  "titre": "revenir-afrique",
+  "texte": "Revenons en Afrique.",
+  "voix": "Revenons en Afrique.",
+  "s": 1.8
+ },
+ {
+  "id": "trans-revenir-amnord",
+  "titre": "revenir-amnord",
+  "texte": "Revenons en Amérique du Nord.",
+  "voix": "Revenons en Amérique du Nord.",
+  "s": 2.4
+ },
+ {
+  "id": "trans-revenir-amsud",
+  "titre": "revenir-amsud",
+  "texte": "Revenons en Amérique du Sud.",
+  "voix": "Revenons en Amérique du Sud.",
+  "s": 2.4
+ },
+ {
+  "id": "trans-revenir-oceanie",
+  "titre": "revenir-oceanie",
+  "texte": "Revenons en Océanie.",
+  "voix": "Revenons en Océanie.",
+  "s": 1.8
+ },
+ {
+  "id": "trans-bilan",
+  "titre": "bilan",
+  "texte": "Le parcours est terminé : vous avez suivi la même période sur chaque continent choisi.",
+  "voix": "Le parcours est terminé : vous avez suivi la même période sur chaque continent choisi.",
+  "s": 6.5
+ }
+]

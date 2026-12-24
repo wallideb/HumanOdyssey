@@ -73,7 +73,7 @@ node monde/outils/coeurs.mjs                  # exploration libre et résumés (
 node monde/outils/fiches.js                   # exploration libre : fiches, chronologies par pays, langues, images des cartes → donnees/<carte>/fiches.json
 python3 monde/outils/images_resumes.py        # images des scènes des résumés (Commons, requêtes de donnees/images_requetes.json) → donnees/<carte>/images.json, à relire
 python3 voix/voix.py                          # textes à dire : contrôle (nombres et mots de caméra présents dans la scène) et voix/scripts/*.json ; à relancer si un texte change
-python3 voix/enregistrer.py films             # sons des films (paquets : en tête du fichier) : seuls les textes changés sont refaits ; puis reconstruire accueil, film, monde
+python3 voix/enregistrer.py films             # sons (lots : films, transitions, evenements [--majeurs], visites ; --part k/n : un processus par cœur) : seuls les textes changés sont refaits ; puis reconstruire accueil, film, monde
 python3 tools/build_site.py                   # site/ + site.zip ; s'arrête en erreur s'il reste une URL d'artefact ou une ressource externe
 ATLAS_CIBLE=main python3 tools/build_site.py # version publiée sur main : pages de publication.json seulement
 ```
@@ -84,6 +84,7 @@ La construction est déterministe : `docs/site.md5` donne l'empreinte attendue d
 ## Tester (Playwright et Chromium doivent être installés)
 ```bash
 node tools/test_interactif.js [cas…]           # film interactif : relais entre continents, carrefours, fils, mots dorés, élan, accueil, transitions
+node tools/test_son_mobile.js                  # son sous les règles d'un téléphone (iPhone, Android) simulées
 node tools/test_voix.js                        # voix des films (accueil, film, résumés) : son, horloge, saut, coupure
 node tools/test_site.js                        # site assemblé : liens, navigation, erreurs console
 bash refonte/tests/tout.sh rapide              # fonctions des six cartes : 12 lignes [OK] attendues
@@ -148,7 +149,10 @@ Crochet de test dans les cartes : `window.__atlas` (setMode, setYear, start, sto
 - **Voix des films** (publiée sur dev seulement : clé « voix » de `publication.json`) : lecteur commun `atlasVoix` du kit ; quand le son joue,
   il mène l'horloge (`atlasVoix.pas`), sinon le film avance seul. Moteur des films : `FILM.voix` (injecté par les constructions,
   `couche()` de `voix/voix.py`) remplace textes, durées et instants des plans ; bouton `#vx` (touche V) = même plan, par `RELAIS`.
-  Les tests des pages coupent la voix (`voix:false` dans `atlas-progress`). Exploration libre et visites : pas encore de voix.
+  Les tests des pages coupent la voix (`voix:false` dans `atlas-progress`). **Événements, visites, transitions** (24 décembre 2026) : `voixLibre` de `monde/src.html`,
+  sons posés par `monde/build.py` (`son()` de `voix/voix.py`) : `E.a` (carton, `evt-<id>`), 8e valeur d'une étape et `v.a` (visite), `ATLAS_TRANS`
+  (liaisons de « une période, plusieurs continents » et des choix de fin de scène) ; sans son enregistré, le temps de lecture d'avant.
+  Téléphone : un élément audio se crée par `atlasAudio` du kit (débloqué au premier geste), jamais par `new Audio()` ; test : `tools/test_son_mobile.js`.
 - **Guide de première visite** (accueil, globe, film antique) : `ATLAS_GUIDES` et `atlasGuide` du kit (`refonte/ui/atlas-menu.js`,
   styles `.ak-guide` dans `atlas-kit.css`) ; sous-titres par étape (`{id, cible, texte}`, champ `voix` prévu pour un mp3 : la
   lecture avance à la fin du son) ; lancé une fois par page (`guide.<page>` dans `atlasProgress`), « Revoir le guide » au pied du

@@ -1064,3 +1064,9 @@ Audit par clics réels (`AUDIT_BASE=https://wallideb.github.io/HumanOdyssey/dev/
     Bouton voix du panneau des visites : téléphone seulement (il poussait « Enchaîner » hors du cadre sur ordinateur). Tests : voix, téléphone simulé, film
     interactif, site, film (70), accueil (83), cartes (12), signalement (28), audit par clics des trois pages publiées. 852 sons ; les
     événements du mode Complet suivent.
+  - Suite du 24 décembre : **événements du mode Complet enregistrés** (1 115 événements, 1 550 sons, 6 h 48 min, 126 Mo). Réécoute des 1 550 sons un par un :
+    six passages réellement sautés (Chatham 1835, Te Kooti 1868, Hokkaidō 1869, Kalisz 1264, Potosí étape 1, Libertadores étape 5), sons refaits,
+    ainsi que les 49 où une phrase était mal reconnue. Une première comparaison (`difflib`) en annonçait une trentaine : elle se perdait quand des dates
+    voisines se répètent ; `apparier` de `voix/enregistrer.py` fait un alignement exact, et un passage sauté est redit jusqu'à dix fois.
+    Une phrase n'est plus coupée après une initiale (« G. A. Robinson ») : même règle dans `voix/enregistrer.py` et `monde/src.html`.
+    « v. » des procès américains se dit « contre ».

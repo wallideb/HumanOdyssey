@@ -945,14 +945,14 @@
 "evt-1185-premier-shogunat-au-japon": {
 "d": 15.44,
 "h": "f14c6f748c",
-"r": 0.78,
+"r": 0.79,
 "s": [
 [
 0.0,
 "Premier shogunat au Japon."
 ],
 [
-1.6,
+1.58,
 "Entre 1180 et 1192, Minamoto no Yoritomo met en place à Kamakura un gouvernement de guerriers, avec Dan-no-ura, 1185, et le titre de shogun, 1192."
 ],
 [
@@ -1525,20 +1525,20 @@
 ]
 },
 "evt-1264-statut-de-kalisz": {
-"d": 24.48,
+"d": 24.24,
 "h": "a0ed8d25b2",
-"r": 0.78,
+"r": 0.81,
 "s": [
 [
 0.0,
 "Statut de Kalisz."
 ],
 [
-1.58,
+1.34,
 "En 1264, à Kalisz, le duc de Grande-Pologne Boleslas le Pieux accorde aux juifs une charte de libertés : liberté de circuler dans le pays en ne payant que les péages habituels, litiges internes jugés par leurs anciens, peine de mort pour le chrétien qui tue un juif."
 ],
 [
-15.71,
+15.97,
 "La charte est confirmée par Casimir trois en 1334, puis par Casimir quatre, 1453, et Sigismond premier, 1539."
 ]
 ]
@@ -1768,11 +1768,11 @@
 },
 "evt-1300-formation-de-l-etat-purepecha": {
 "d": 15.04,
-"h": "66623bcbca",
+"h": "3bb8f6e776",
 "n": [
 "Tzintzuntzan"
 ],
-"r": 0.71,
+"r": 0.74,
 "s": [
 [
 0.0,
@@ -1835,20 +1835,20 @@
 ]
 },
 "evt-1314-bataille-de-bannockburn": {
-"d": 13.68,
+"d": 14.16,
 "h": "199de45ef3",
-"r": 0.67,
+"r": 0.72,
 "s": [
 [
 0.0,
 "Bataille de Bannockburn."
 ],
 [
-1.56,
+1.54,
 "Les 23 et 24 juin 1314, l'armée écossaise de Robert Bruce affronte celle du roi Édouard deux d'Angleterre près de Bannockburn, au sud de Stirling, et remporte la victoire."
 ],
 [
-11.66,
+11.98,
 "Le lieu exact du combat reste incertain."
 ]
 ]
@@ -2469,23 +2469,23 @@
 ]
 },
 "evt-1410-bataille-de-grunwald": {
-"d": 20.24,
+"d": 20.64,
 "h": "f0303fdfb7",
 "n": [
 "Jagiełło"
 ],
-"r": 0.68,
+"r": 0.74,
 "s": [
 [
 0.0,
 "Bataille de Grunwald."
 ],
 [
-1.62,
+1.86,
 "Le 15 juillet 1410, près de Grunwald, Tannenberg, les armées du royaume de Pologne et du grand-duché de Lituanie battent l'ordre Teutonique."
 ],
 [
-9.87,
+10.29,
 "Le traité de Toruń, en 1411, impose à l'ordre la cession de la terre de Dobrzyń, le renoncement à la Samogitie tant que régnent Jagiełło et Vytautas, et une lourde indemnité."
 ]
 ]
@@ -2936,7 +2936,7 @@
 "evt-1467-guerre-d-onin": {
 "d": 12.72,
 "h": "9c89f3ca3e",
-"r": 0.69,
+"r": 0.76,
 "s": [
 [
 0.0,
@@ -3013,20 +3013,20 @@
 ]
 },
 "evt-1478-les-purepechas-repoussent-les-mexicas": {
-"d": 18.0,
+"d": 18.96,
 "h": "54556e30bc",
-"r": 0.67,
+"r": 0.71,
 "s": [
 [
 0.0,
 "En 1478. Les Purépechas repoussent les Mexicas."
 ],
 [
-3.52,
+4.81,
 "Les forces d'Axayácatl, qui règne de 1469 à 1481, subissent face aux Purépechas l'une des défaites les plus douloureuses de l'empire aztèque."
 ],
 [
-12.95,
+13.65,
 "La date de cette défaite varie selon les sources, entre 1476 et 1479."
 ]
 ]
@@ -3051,28 +3051,28 @@
 ]
 },
 "evt-1480-sur-l-ougra": {
-"d": 21.52,
+"d": 21.12,
 "h": "e132048084",
-"r": 0.6,
+"r": 0.7,
 "s": [
 [
 0.0,
 "Sur l'Ougra."
 ],
 [
-0.9,
+0.92,
 "En 1480, l'armée d'Akhmat Khan, de la Grande Horde, et celle d'Ivan trois de Moscou se font face pendant environ un mois sur la rivière Ougra, sans combat décisif."
 ],
 [
-10.25,
+9.91,
 "Les deux armées se retirent."
 ],
 [
-12.13,
+11.79,
 "L'historiographie russe y voit traditionnellement la fin de la domination mongole."
 ],
 [
-15.81,
+15.53,
 "D'autres historiens jugent l'épisode embelli et soulignent que les relations avec la Horde se poursuivent encore une vingtaine d'années."
 ]
 ]
@@ -3230,14 +3230,14 @@
 "evt-1493-l-askia-mohammed": {
 "d": 10.56,
 "h": "57a63365c8",
-"r": 0.56,
+"r": 0.75,
 "s": [
 [
 0.0,
 "En 1493. L'askia Mohammed."
 ],
 [
-3.43,
+3.17,
 "Il prend le pouvoir au Songhaï, fait le pèlerinage, 1496 à 1497, et organise un vaste empire."
 ]
 ]
@@ -3493,16 +3493,16 @@
 ]
 },
 "evt-1506-afonso-ier-du-kongo": {
-"d": 12.64,
+"d": 11.84,
 "h": "2716c21ee8",
-"r": 0.77,
+"r": 0.82,
 "s": [
 [
 0.0,
 "Afonso premier du Kongo."
 ],
 [
-1.62,
+1.58,
 "Roi catholique, vers 1506 ou 1509 à 1542 ou 1543, il noue des liens avec le Portugal et cherche en 1526 à encadrer la traite et à en réprimer les abus."
 ]
 ]
@@ -3884,23 +3884,20 @@
 ]
 },
 "evt-1522-soumission-du-michoacan": {
-"d": 13.68,
-"h": "aa27b00859",
-"n": [
-"Tzintzuntzan"
-],
-"r": 0.79,
+"d": 13.36,
+"h": "051aab5449",
+"r": 0.81,
 "s": [
 [
 0.0,
 "Soumission du Michoacán."
 ],
 [
-1.62,
+1.94,
 "En 1522, une troupe de Cristóbal de Olid atteint Tzintzuntzan et le roi Tangáxuan deux se soumet."
 ],
 [
-7.71,
+7.99,
 "Il est exécuté le 14 février 1530, d'autres sources parlent d'un supplice par traînage puis bûcher."
 ]
 ]
@@ -4153,16 +4150,16 @@
 ]
 },
 "evt-1533-fondation-de-carthagene": {
-"d": 8.88,
+"d": 8.96,
 "h": "4b3700f4ec",
-"r": 0.68,
+"r": 0.7,
 "s": [
 [
 0.0,
 "Fondation de Carthagène. Pedro de Heredia fonde Carthagène des Indes le premier juin 1533."
 ],
 [
-5.17,
+5.09,
 "Le port exporte l'argent de Potosí et accueille un marché d'esclaves africains."
 ]
 ]
@@ -4322,7 +4319,7 @@
 "evt-1537-fondation-d-asuncion": {
 "d": 14.72,
 "h": "ae98775da3",
-"r": 0.6,
+"r": 0.78,
 "s": [
 [
 0.0,
@@ -4795,20 +4792,20 @@
 ]
 },
 "evt-1564-taki-onqoy-le-rejet-du-dieu-chretien": {
-"d": 20.24,
+"d": 19.84,
 "h": "e0ed02a510",
-"r": 0.6,
+"r": 0.78,
 "s": [
 [
 0.0,
 "En 1564. Taki Onqoy, le rejet du dieu chrétien."
 ],
 [
-3.84,
+3.6,
 "Dans les années 1560, un mouvement millénariste né à Huamanga, Ayacucho, se répand dans les Andes péruviennes : le Taki Onqoy rejette le dieu chrétien et appelle à revenir au culte des huacas."
 ],
 [
-15.2,
+14.86,
 "Le visiteur Cristóbal de Albornoz le réprime. Le mouvement s'éteint vers 1572."
 ]
 ]
@@ -5587,24 +5584,24 @@
 ]
 },
 "evt-1609-premieres-reductions-jesuites": {
-"d": 22.16,
+"d": 20.8,
 "h": "1de9a371ce",
-"r": 0.65,
+"r": 0.75,
 "s": [
 [
 0.0,
 "Premières réductions jésuites."
 ],
 [
-1.78,
+1.62,
 "Les premières réductions jésuites guaranies sont fondées à partir de 1609 à 1611."
 ],
 [
-6.67,
+6.21,
 "Les 30 réductions du Río de la Plata comptent environ 141000 Guaraní en 1732 selon certaines estimations."
 ],
 [
-12.93,
+12.53,
 "Les raids d'esclavagistes brésiliens, mamelucos, bandeirantes, commencent en 1628 et la milice guaraní les bat à Mbororé en 1641."
 ]
 ]
@@ -5891,7 +5888,7 @@
 },
 "evt-1626-massacre-des-kalinagos-a-saint-christophe": {
 "d": 20.4,
-"h": "fb6f0c3ec9",
+"h": "b7c428691d",
 "r": 0.85,
 "s": [
 [
@@ -5900,11 +5897,7 @@
 ],
 [
 2.34,
-"En 1626, les colons anglais et français de Saint-Christophe, menés notamment par Thomas Warner et Pierre Belain d'Esnambuc, attaquent les Kalinagos de l'île : le chef Tegremond est tué dans son village et, le lendemain, à Bloody Point, environ 2000 Kalinagos sont massacrés alors qu'ils tentent de se rendre, selon l'historien Vincent K."
-],
-[
-19.6,
-"Hubbard."
+"En 1626, les colons anglais et français de Saint-Christophe, menés notamment par Thomas Warner et Pierre Belain d'Esnambuc, attaquent les Kalinagos de l'île : le chef Tegremond est tué dans son village et, le lendemain, à Bloody Point, environ 2000 Kalinagos sont massacrés alors qu'ils tentent de se rendre, selon l'historien Vincent K. Hubbard."
 ]
 ]
 },
@@ -6000,20 +5993,20 @@
 ]
 },
 "evt-1633-expulsion-des-jesuites-d-ethiopie": {
-"d": 16.48,
+"d": 16.32,
 "h": "2bd16f4087",
-"r": 0.68,
+"r": 0.71,
 "s": [
 [
 0.0,
 "Expulsion des jésuites d'Éthiopie."
 ],
 [
-2.2,
+2.02,
 "Dès son avènement, 1632, l'empereur Fasilidas rétablit l'Église orthodoxe et éloigne les jésuites de sa cour, à Frémone."
 ],
 [
-9.93,
+9.65,
 "Le patriarche Afonso Mendes est exilé entre 1633 et 1634 et Gondar est fondée en 1636."
 ]
 ]
@@ -6247,19 +6240,19 @@
 ]
 },
 "evt-1644-les-mandchous-a-pekin": {
-"d": 7.2,
+"d": 7.36,
 "h": "1770cabc0f",
 "n": [
-"Qing"
+"Zicheng"
 ],
-"r": 0.6,
+"r": 0.73,
 "s": [
 [
 0.0,
 "En 1644. Les Mandchous à Pékin."
 ],
 [
-3.19,
+3.05,
 "Après la prise de la capitale par le rebelle Li Zicheng, les Qing entrent dans Pékin."
 ]
 ]
@@ -6770,24 +6763,24 @@
 ]
 },
 "evt-1688-revolution-glorieuse": {
-"d": 23.2,
+"d": 23.36,
 "h": "7deed033ca",
-"r": 0.67,
+"r": 0.82,
 "s": [
 [
 0.0,
 "Révolution glorieuse. Guillaume d'Orange débarque en Angleterre le 5 novembre 1688."
 ],
 [
-5.28,
+5.24,
 "Jacques deux quitte le pays en décembre 1688."
 ],
 [
-8.67,
+8.55,
 "Le 6 février 1689, le Parlement déclare qu'il a abdiqué par son départ."
 ],
 [
-13.31,
+13.07,
 "La couronne est offerte à Guillaume et Marie deux le 13 février 1689, et le Bill of Rights, adopté en décembre 1689, établit une monarchie constitutionnelle."
 ]
 ]
@@ -7279,24 +7272,24 @@
 ]
 },
 "evt-1721-revolte-des-comuneros-du-paraguay": {
-"d": 25.6,
+"d": 24.72,
 "h": "e2dce1c3f5",
-"r": 0.72,
+"r": 0.77,
 "s": [
 [
 0.0,
 "Révolte des comuneros du Paraguay."
 ],
 [
-2.2,
+1.9,
 "Le juge José de Antequera prend la tête du gouvernement d'Asunción en août 1721, il se proclame gouverneur en 1722 selon certains récits."
 ],
 [
-10.77,
+10.23,
 "La révolte, 1721 à 1725, puis 1730 à 1735, vise surtout les jésuites."
 ],
 [
-17.05,
+16.53,
 "Antequera est condamné à Lima : sur l'ordre du vice-roi, des soldats tirent sur lui le 5 juillet 1731 alors qu'il va à l'échafaud, puis son corps est décapité."
 ]
 ]
@@ -7518,24 +7511,24 @@
 ]
 },
 "evt-1740-guerre-de-succession-d-autriche": {
-"d": 27.84,
+"d": 28.64,
 "h": "4cff7fe861",
-"r": 0.7,
+"r": 0.84,
 "s": [
 [
 0.0,
 "En 1740. Guerre de Succession d'Autriche."
 ],
 [
-3.36,
+3.52,
 "Après la mort de Charles six, sa fille Marie-Thérèse hérite des États des Habsbourg, mais plusieurs princes contestent cette succession."
 ],
 [
-9.19,
+9.59,
 "La Prusse de Frédéric deux s'empare de la Silésie, qui lui est cédée par le traité de Breslau, 1742, confirmé en 1745 puis en 1748, tandis que la France, la Bavière et l'Espagne soutiennent l'électeur de Bavière contre Marie-Thérèse."
 ],
 [
-22.32,
+23.22,
 "Le traité d'Aix-la-Chapelle, 1748, met fin au conflit, et la Silésie reste prussienne."
 ]
 ]
@@ -7587,20 +7580,20 @@
 ]
 },
 "evt-1750-traite-de-madrid": {
-"d": 21.28,
+"d": 21.44,
 "h": "6514eac5ce",
-"r": 0.7,
+"r": 0.86,
 "s": [
 [
 0.0,
 "Traité de Madrid. Ferdinand six et Jean cinq signent le 13 janvier 1750 un partage fondé sur l'uti possidetis."
 ],
 [
-6.75,
+6.59,
 "Le Portugal cède Colonia del Sacramento et doit recevoir les Missions orientales, ce qui provoque la guerre guaranitique, 1752 à 1756."
 ],
 [
-15.15,
+15.39,
 "Les sept missions ne passent finalement pas au Portugal et le traité d'El Pardo annule le traité en 1761."
 ]
 ]
@@ -7625,16 +7618,16 @@
 ]
 },
 "evt-1752-les-qing-aneantissent-les-dzoungars": {
-"d": 14.88,
+"d": 15.28,
 "h": "c7da3951aa",
-"r": 0.69,
+"r": 0.73,
 "s": [
 [
 0.0,
 "Les Qing anéantissent les Dzoungars."
 ],
 [
-1.94,
+2.1,
 "Conquête qing du khanat dzoungar dans les années 1750, campagne finale de 1752 à 1758: la Dzoungarie, dépeuplée par les massacres, la variole et les fuites, est incorporée avec le bassin du Tarim dans le Xinjiang."
 ]
 ]
@@ -7949,7 +7942,7 @@
 ]
 },
 "evt-1767-chute-d-ayutthaya": {
-"d": 7.68,
+"d": 7.36,
 "h": "14e3556abb",
 "r": 0.69,
 "s": [
@@ -7958,7 +7951,7 @@
 "En 1767. Chute d'Ayutthaya. L'armée birmane détruit la capitale du Siam."
 ],
 [
-5.37,
+5.03,
 "Taksin reconstitue le royaume à Thonburi."
 ]
 ]
@@ -8049,7 +8042,7 @@
 "evt-1769-ere-des-princes-en-ethiopie": {
 "d": 7.92,
 "h": "27efef2d26",
-"r": 0.6,
+"r": 0.65,
 "s": [
 [
 0.0,
@@ -8157,16 +8150,16 @@
 ]
 },
 "evt-1774-cook-nomme-la-nouvelle-caledonie": {
-"d": 12.4,
+"d": 11.76,
 "h": "992646e62f",
-"r": 0.64,
+"r": 0.73,
 "s": [
 [
 0.0,
 "Cook nomme la Nouvelle-Calédonie. Le 4 septembre 1774, Cook aperçoit la Nouvelle-Calédonie et la nomme."
 ],
 [
-6.81,
+6.97,
 "Il a visité les Nouvelles-Hébrides au cours du même voyage, 1772 à 1775."
 ]
 ]
@@ -8719,18 +8712,18 @@
 "n": [
 "Bounty"
 ],
-"r": 0.6,
+"r": 0.72,
 "s": [
 [
 0.0,
 "Les mutins du Bounty à Pitcairn. Le 15 janvier 1790, le groupe de Christian atteint Pitcairn et s'y installe."
 ],
 [
-7.07,
+6.85,
 "Les mutins mettent le Bounty à feu."
 ],
 [
-8.99,
+8.77,
 "En 1808, le capitaine américain Mayhew Folger y trouve John Adams, seul homme survivant du groupe d'origine."
 ]
 ]
@@ -9734,7 +9727,7 @@
 "evt-1815-bataille-de-waterloo": {
 "d": 18.64,
 "h": "1d438a59d2",
-"r": 0.67,
+"r": 0.73,
 "s": [
 [
 0.0,
@@ -10085,31 +10078,31 @@
 ]
 },
 "evt-1821-syllabaire-cherokee-de-sequoyah": {
-"d": 25.12,
+"d": 23.6,
 "h": "707d5dad55",
 "n": [
 "New"
 ],
-"r": 0.77,
+"r": 0.72,
 "s": [
 [
 0.0,
 "En 1821. Syllabaire cherokee de Sequoyah."
 ],
 [
-3.48,
+3.28,
 "Au début des années 1820, Sequoyah achève un syllabaire de 86 signes pour écrire la langue cherokee."
 ],
 [
-9.63,
+9.15,
 "Adopté très vite, il permet à la majorité des Cherokees de lire et d'écrire leur langue vers 1825."
 ],
 [
-14.79,
+14.45,
 "En 1827, la Nation cherokee se dote d'une constitution écrite avec des pouvoirs législatif, exécutif et judiciaire."
 ],
 [
-21.82,
+20.94,
 "New Echota est sa capitale depuis 1825."
 ]
 ]
@@ -10531,36 +10524,36 @@
 ]
 },
 "evt-1830-insurrection-de-novembre": {
-"d": 23.12,
+"d": 24.4,
 "h": "eb47e233e3",
-"r": 0.76,
+"r": 0.79,
 "s": [
 [
 0.0,
 "Insurrection de Novembre."
 ],
 [
-1.46,
+1.78,
 "L'insurrection de Novembre commence à Varsovie dans la nuit du 29 novembre 1830, lorsque des élèves officiers attaquent le palais du Belvédère, où réside le grand-duc Constantin."
 ],
 [
-10.75,
+11.51,
 "Elle s'étend à une partie de l'armée et de la population."
 ],
 [
-13.57,
+14.59,
 "La Russie la réprime, et Varsovie tombe en septembre 1831."
 ],
 [
-17.82,
+18.9,
 "Le statut organique de 1832 met fin à l'autonomie du royaume de Pologne, rattaché à l'Empire russe."
 ]
 ]
 },
 "evt-1830-la-ligne-noire": {
 "d": 16.08,
-"h": "de47d6a3e8",
-"r": 0.67,
+"h": "cab95bdcf1",
+"r": 0.81,
 "s": [
 [
 0.0,
@@ -10572,11 +10565,11 @@
 ],
 [
 8.59,
-"L'opération, mal préparée, est dissoute le 26 novembre. Les négociations de G."
+"L'opération, mal préparée, est dissoute le 26 novembre."
 ],
 [
-14.31,
-"A. Robinson aboutissent à la reddition de décembre 1831."
+11.63,
+"Les négociations de G. A. Robinson aboutissent à la reddition de décembre 1831."
 ]
 ]
 },
@@ -10638,20 +10631,20 @@
 ]
 },
 "evt-1831-worcester-v-georgia": {
-"d": 15.04,
-"h": "0f533052ac",
-"r": 0.65,
+"d": 14.72,
+"h": "da7db882b1",
+"r": 0.76,
 "s": [
 [
 0.0,
 "Worcester v. Georgia."
 ],
 [
-2.32,
+1.62,
 "La Cour suprême juge en 1832 que les États n'ont pas autorité sur les affaires autochtones, ce qui s'applique à la Nation cherokee."
 ],
 [
-8.61,
+8.21,
 "La décision n'est pas appliquée. Cherokee Nation v. Georgia, 1831, l'avait qualifiée de nation dépendante."
 ]
 ]
@@ -10821,23 +10814,20 @@
 ]
 },
 "evt-1835-invasion-des-chatham": {
-"d": 15.2,
+"d": 17.84,
 "h": "8bcd8ba353",
-"n": [
-"Chatham"
-],
-"r": 0.6,
+"r": 0.8,
 "s": [
 [
 0.0,
 "Invasion des Chatham."
 ],
 [
-1.56,
+1.88,
 "Le 19 novembre 1835, environ 500 Māori ngāti mutunga et ngāti tama arrivent aux Chatham sur le Lord Rodney, bientôt suivis d'environ 400 autres le 5 décembre."
 ],
 [
-10.15,
+12.85,
 "De 160 à 300 Moriori sont tués selon les estimations, et les survivants sont asservis."
 ]
 ]
@@ -11451,8 +11441,8 @@
 },
 "evt-1848-ruee-vers-l-or-de-californie": {
 "d": 17.2,
-"h": "5e9ddcb256",
-"r": 0.73,
+"h": "fea37f8204",
+"r": 0.74,
 "s": [
 [
 0.0,
@@ -11460,11 +11450,11 @@
 ],
 [
 2.14,
-"L'or est découvert le 24 janvier 1848 à Sutter's Mill, près de Coloma, par James W."
+"L'or est découvert le 24 janvier 1848 à Sutter's Mill, près de Coloma, par James W. Marshall."
 ],
 [
-6.91,
-"Marshall. Environ 300000 personnes gagnent la Californie pendant la ruée, estimation, qui dure jusqu'en 1855."
+8.03,
+"Environ 300000 personnes gagnent la Californie pendant la ruée, estimation, qui dure jusqu'en 1855."
 ],
 [
 14.02,
@@ -12177,32 +12167,32 @@
 ]
 },
 "evt-1864-defaite-et-expulsion-des-circassiens": {
-"d": 33.84,
+"d": 30.8,
 "h": "f283fa3af9",
-"r": 0.69,
+"r": 0.7,
 "s": [
 [
 0.0,
 "Défaite et expulsion des Circassiens."
 ],
 [
-2.26,
+1.72,
 "En mai 1864, l'armée russe vient à bout des dernières résistances circassiennes et abkhazes du nord-ouest du Caucase, au terme de la guerre russo-circassienne."
 ],
 [
-11.09,
+10.39,
 "Un million à un million et demi de Circassiens sont contraints de partir vers les ports de la mer Noire et l'Empire ottoman, beaucoup mourant de maladie, de faim ou de naufrage."
 ],
 [
-18.95,
+17.71,
 "Les estimations du nombre de morts vont d'environ 400000 à 1,5 million selon les historiens."
 ],
 [
-24.01,
+22.29,
 "La Géorgie, 2011, et l'Ukraine, 2025, qualifient ces événements de génocide, ce que la Russie rejette."
 ],
 [
-31.14,
+28.04,
 "Le 21 mai est un jour de deuil pour les Circassiens."
 ]
 ]
@@ -12486,23 +12476,20 @@
 ]
 },
 "evt-1868-guerres-de-titokowaru-et-de-te-kooti": {
-"d": 15.2,
+"d": 17.2,
 "h": "cf9f48b1ab",
-"n": [
-"Kooti"
-],
-"r": 0.68,
+"r": 0.85,
 "s": [
 [
 0.0,
 "Guerres de Tītokowaru et de Te Kooti."
 ],
 [
-2.48,
+2.62,
 "La guerre de Tītokowaru, juin 1868 à 1869, en Taranaki puis celle de Te Kooti, 1868 à 1872."
 ],
 [
-11.32,
+11.53,
 "Les guerres sont généralement tenues pour terminées en 1872, quand le roi māori accorde refuge à Te Kooti."
 ]
 ]
@@ -12542,28 +12529,28 @@
 ]
 },
 "evt-1869-ezo-devient-hokkaido": {
-"d": 30.64,
+"d": 32.48,
 "h": "142b23c722",
-"r": 0.7,
+"r": 0.8,
 "s": [
 [
 0.0,
 "Ezo devient Hokkaidō."
 ],
 [
-1.32,
+2.4,
 "En 1869, le gouvernement de Meiji intègre officiellement Ezo au Japon sous le nom de Hokkaidō et crée une commission de développement."
 ],
 [
-8.37,
+10.19,
 "Les terres ancestrales des Aïnous et leurs territoires de chasse et de pêche sont attribués à des colons et à des soldats-paysans, tondenhei."
 ],
 [
-14.65,
+16.47,
 "En 1899, une loi désigne les Aïnous comme anciens aborigènes et vise leur assimilation, lots agricoles, école en japonais."
 ],
 [
-22.01,
+24.03,
 "Abrogée en 1997, elle est suivie en 2019 d'une loi qui reconnaît les Aïnous comme peuple autochtone du Japon, sans prévoir de droits fonciers ou de pêche."
 ]
 ]
@@ -12835,9 +12822,9 @@
 ]
 },
 "evt-1876-loi-sur-les-indiens": {
-"d": 19.36,
+"d": 20.08,
 "h": "c1586671a0",
-"r": 0.67,
+"r": 0.76,
 "s": [
 [
 0.0,
@@ -12848,7 +12835,7 @@
 "Le Parlement du Canada adopte en 1876 la Loi sur les Indiens, qui regroupe des lois coloniales antérieures et vise l'assimilation : elle définit qui a le statut légal d' Indien, encadre les réserves et organise l' émancipation, la perte du statut."
 ],
 [
-14.21,
+14.96,
 "Elle est modifiée notamment en 1884, 1951 et 1985."
 ]
 ]
@@ -13036,24 +13023,27 @@
 ]
 },
 "evt-1879-annexion-du-royaume-de-ryukyu": {
-"d": 24.32,
+"d": 24.8,
 "h": "22d4e1e997",
-"r": 0.73,
+"n": [
+"Qing"
+],
+"r": 0.76,
 "s": [
 [
 0.0,
 "Annexion du royaume de Ryūkyū."
 ],
 [
-1.98,
+2.18,
 "Tributaire de la Chine depuis 1372 et envahi par le clan Satsuma en 1609, le royaume de Ryūkyū devient un domaine japonais en 1872, puis est annexé en 1879 et transformé en préfecture d'Okinawa."
 ],
 [
-15.01,
+15.63,
 "Le roi Shō Tai est installé à Tokyo."
 ],
 [
-17.11,
+17.81,
 "Des dignitaires ryukyuans adressent des pétitions au gouvernement japonais pour revenir à l'ancienne double allégeance, et la Chine des Qing proteste."
 ]
 ]
@@ -13801,28 +13791,28 @@
 ]
 },
 "evt-1897-petitions-ku-e-contre-l-annexion": {
-"d": 26.96,
+"d": 26.08,
 "h": "6a2e2c9443",
 "n": [
 "Kūē",
 "Newlands"
 ],
-"r": 0.66,
+"r": 0.72,
 "s": [
 [
 0.0,
 "Pétitions Kūē contre l'annexion."
 ],
 [
-1.64,
+1.86,
 "En 1897, en une seule semaine, la Hui Aloha Āina, Ligue patriotique hawaïenne, et sa branche féminine réunissent 21269 signatures, plus de la moitié de la population autochtone adulte d'alors, contre l'annexion d'Hawaï aux États-Unis sous quelque forme que ce soit."
 ],
 [
-18.19,
+17.49,
 "En 1898, le traité d'annexion n'obtient pas au Sénat américain la majorité requise des deux tiers."
 ],
 [
-24.38,
+23.4,
 "L'annexion passe ensuite par la résolution Newlands."
 ]
 ]
@@ -13920,7 +13910,7 @@
 "Loi Curtis."
 ],
 [
-0.68,
+1.4,
 "Cette loi de 1898 étend l'allotissement aux nations dites Cinq Tribus civilisées, Cherokees, Chickasaws, Choctaws, Muscogees, Séminoles, et prévoit la suppression de leurs gouvernements et tribunaux, effective en 1906."
 ]
 ]
@@ -14983,39 +14973,39 @@
 ]
 },
 "evt-1917-revolution-de-fevrier-en-russie": {
-"d": 13.68,
+"d": 13.44,
 "h": "7cb0e4c4d6",
-"r": 0.67,
+"r": 0.71,
 "s": [
 [
 0.0,
 "Révolution de février en Russie."
 ],
 [
-1.62,
+1.66,
 "Le 23 février 1917, 8 mars selon le calendrier grégorien, des manifestations contre la pénurie de pain éclatent à Petrograd."
 ],
 [
-9.03,
+8.91,
 "Nicolas deux abdique le 2 mars, 15 mars, et un gouvernement provisoire est formé."
 ]
 ]
 },
 "evt-1917-revolutions-russes": {
-"d": 12.72,
+"d": 13.84,
 "h": "7338dd6c34",
-"r": 0.64,
+"r": 0.71,
 "s": [
 [
 0.0,
 "Révolutions russes. Le tsar abdique, mars."
 ],
 [
-2.64,
+2.68,
 "Les bolcheviks de Lénine prennent le pouvoir, octobre, calendrier julien."
 ],
 [
-6.21,
+6.79,
 "Novembre en calendrier grégorien. La guerre civile s'étend jusqu'en Sibérie et en Asie centrale, 1917 à 1922."
 ]
 ]
@@ -16146,35 +16136,35 @@
 ]
 },
 "evt-1942-bombardement-de-darwin": {
-"d": 15.52,
+"d": 14.64,
 "h": "461bc60887",
-"r": 0.66,
+"r": 0.79,
 "s": [
 [
 0.0,
 "Bombardement de Darwin."
 ],
 [
-1.7,
+1.46,
 "Le 19 février 1942, 242 avions japonais frappent Darwin : de 236 à environ 250 morts et 300 à 400 blessés."
 ],
 [
-10.33,
+9.69,
 "Premier et plus important des plus de 100 raids aériens sur l'Australie de 1942 à 1943."
 ]
 ]
 },
 "evt-1942-campagne-de-guadalcanal": {
-"d": 11.36,
+"d": 11.2,
 "h": "3a47efb3d7",
-"r": 0.72,
+"r": 0.84,
 "s": [
 [
 0.0,
 "Campagne de Guadalcanal."
 ],
 [
-1.58,
+1.56,
 "Du 7 août 1942 au 9 février 1943, les Américains puis leurs alliés combattent à Guadalcanal : environ 7100 Alliés et 19200 Japonais y meurent."
 ]
 ]
@@ -16933,16 +16923,16 @@
 ]
 },
 "evt-1954-brown-v-board-of-education": {
-"d": 14.48,
-"h": "8128280e7a",
-"r": 0.89,
+"d": 14.4,
+"h": "e4d3b5841d",
+"r": 0.73,
 "s": [
 [
 0.0,
 "Brown v. Board of Education."
 ],
 [
-2.4,
+2.18,
 "Le 17 mai 1954, la Cour suprême des États-Unis juge que la ségrégation raciale dans les écoles publiques viole la clause d'égale protection du quatorzième amendement : Les établissements d'enseignement séparés sont intrinsèquement inégaux."
 ]
 ]
@@ -16982,16 +16972,16 @@
 ]
 },
 "evt-1954-dien-bien-phu": {
-"d": 7.52,
+"d": 7.6,
 "h": "b1fa9155a7",
-"r": 0.67,
+"r": 0.75,
 "s": [
 [
 0.0,
 "En 1954. Diên Biên Phu. Défaite française."
 ],
 [
-4.19,
+4.27,
 "Les accords de Genève partagent le Viêt Nam au dix-septième parallèle."
 ]
 ]
@@ -17490,16 +17480,16 @@
 },
 "evt-1963-assassinat-de-john-f-kennedy": {
 "d": 16.24,
-"h": "08bd49f4ba",
-"r": 0.83,
+"h": "c435b144fd",
+"r": 0.86,
 "s": [
 [
 0.0,
-"Assassinat de John F. Kennedy. Le 22 novembre 1963, le président John F."
+"Assassinat de John F. Kennedy."
 ],
 [
-5.83,
-"Kennedy est assassiné à Dallas, Texas, à Dealey Plaza, lors d'un défilé présidentiel en cortège."
+2.14,
+"Le 22 novembre 1963, le président John F. Kennedy est assassiné à Dallas, Texas, à Dealey Plaza, lors d'un défilé présidentiel en cortège."
 ],
 [
 11.71,
@@ -17508,9 +17498,9 @@
 ]
 },
 "evt-1963-creation-de-l-oua": {
-"d": 5.76,
-"h": "0ed3c17857",
-"r": 0.71,
+"d": 5.68,
+"h": "416934f90a",
+"r": 0.85,
 "s": [
 [
 0.0,
@@ -17543,16 +17533,16 @@
 },
 "evt-1964-civil-rights-act": {
 "d": 11.6,
-"h": "be2984847f",
-"r": 0.76,
+"h": "d763afac3a",
+"r": 0.79,
 "s": [
 [
 0.0,
-"Civil Rights Act. Signée le 2 juillet 1964 par le président Lyndon B."
+"Civil Rights Act."
 ],
 [
-5.01,
-"Johnson, la loi interdit les discriminations fondées sur la race, la couleur, la religion, le sexe ou l'origine nationale."
+1.64,
+"Signée le 2 juillet 1964 par le président Lyndon B. Johnson, la loi interdit les discriminations fondées sur la race, la couleur, la religion, le sexe ou l'origine nationale."
 ]
 ]
 },
@@ -17627,22 +17617,22 @@
 },
 "evt-1965-voting-rights-act": {
 "d": 16.64,
-"h": "f42f3822c9",
-"r": 0.8,
+"h": "16f01fb5d6",
+"r": 0.81,
 "s": [
 [
 0.0,
-"Voting Rights Act. Signée le 6 août 1965 par le président Lyndon B."
+"Voting Rights Act."
 ],
 [
-4.91,
-"Johnson, la loi interdit la discrimination raciale dans l'exercice du droit de vote, notamment les tests d'alphabétisme et procédés similaires, utilisés pour écarter les minorités raciales des urnes, en particulier dans le Sud."
+1.74,
+"Signée le 6 août 1965 par le président Lyndon B. Johnson, la loi interdit la discrimination raciale dans l'exercice du droit de vote, notamment les tests d'alphabétisme et procédés similaires, utilisés pour écarter les minorités raciales des urnes, en particulier dans le Sud."
 ]
 ]
 },
 "evt-1966-greve-de-wave-hill-gurindji": {
-"d": 28.0,
-"h": "ab50f9d1aa",
+"d": 27.44,
+"h": "4675decad6",
 "r": 0.73,
 "s": [
 [
@@ -17658,11 +17648,11 @@
 "Ils s'installent en 1967 à Daguragu, Wattie Creek."
 ],
 [
-17.55,
+17.59,
 "En août 1975, le Premier ministre Gough Whitlam leur remet symboliquement une partie de leurs terres."
 ],
 [
-23.28,
+22.88,
 "Le mouvement est l'une des origines de la loi sur les droits fonciers aborigènes de 1976."
 ]
 ]
@@ -18434,23 +18424,20 @@
 ]
 },
 "evt-1978-loi-sur-la-protection-de-l-enfance-indienne": {
-"d": 12.4,
-"h": "b4ea2fce94",
-"n": [
-"Brackeen"
-],
-"r": 0.5,
+"d": 12.88,
+"h": "05f9dfc8d9",
+"r": 0.8,
 "s": [
 [
 0.0,
 "Loi sur la protection de l'enfance indienne."
 ],
 [
-2.38,
+2.36,
 "L'Indian Child Welfare Act du 8 novembre 1978 limite le placement des enfants autochtones hors de leur famille et de leur nation."
 ],
 [
-9.15,
+9.47,
 "La Cour suprême le confirme en 2023 dans Haaland v. Brackeen."
 ]
 ]
@@ -18519,9 +18506,9 @@
 ]
 },
 "evt-1979-revolution-islamique-en-iran": {
-"d": 7.6,
+"d": 7.28,
 "h": "abe1b66b0e",
-"r": 0.65,
+"r": 0.78,
 "s": [
 [
 0.0,
@@ -18601,20 +18588,20 @@
 ]
 },
 "evt-1980-referendum-quebecois-de-1980": {
-"d": 13.36,
+"d": 13.68,
 "h": "e148da4117",
-"r": 0.75,
+"r": 0.79,
 "s": [
 [
 0.0,
 "Référendum québécois de 1980."
 ],
 [
-2.97,
+2.8,
 "Le 20 mai 1980, les Québécois se prononcent sur un projet de souveraineté-association proposé par le gouvernement du Parti québécois."
 ],
 [
-9.96,
+10.05,
 "Le non l'emporte avec environ 59,6 pour cent des voix."
 ]
 ]
@@ -18666,7 +18653,7 @@
 ]
 },
 "evt-1982-crise-de-la-dette-latino-americaine": {
-"d": 23.68,
+"d": 23.2,
 "h": "f053dc6eaa",
 "r": 0.77,
 "s": [
@@ -18675,15 +18662,15 @@
 "Crise de la dette latino-américaine."
 ],
 [
-1.94,
+1.86,
 "Après le choc pétrolier de 1973, la dette de la région passe de 75 milliards de dollars, 1975, à plus de 315 milliards, 1983."
 ],
 [
-12.05,
+11.79,
 "En août 1982, le Mexique annonce ne plus pouvoir payer."
 ],
 [
-14.97,
+15.21,
 "Pour la décennie perdue, la région croît de 2,3 pour cent entre 1980 et 1985 et la production par habitant recule d'environ 9 pour cent."
 ]
 ]
@@ -18739,20 +18726,20 @@
 ]
 },
 "evt-1983-famine-en-ethiopie-1983-1985": {
-"d": 15.12,
+"d": 14.96,
 "h": "6c998897ed",
-"r": 0.67,
+"r": 0.73,
 "s": [
 [
 0.0,
 "Famine en Éthiopie, 1983 à 1985."
 ],
 [
-3.99,
+3.81,
 "Une famine frappe surtout le Tigré et le nord du Wollo, l'Érythrée et le Begemder sont aussi touchés, sous le régime militaire du Derg de Mengistu Haile Mariam."
 ],
 [
-11.9,
+11.8,
 "Les estimations de morts vont de 300000 à 1,2 million."
 ]
 ]
@@ -19789,12 +19776,9 @@
 ]
 },
 "evt-2002-union-africaine": {
-"d": 3.68,
-"h": "a183e2999f",
-"n": [
-"OUA"
-],
-"r": 0.8,
+"d": 4.16,
+"h": "76b3a7f3b9",
+"r": 0.85,
 "s": [
 [
 0.0,
@@ -20797,9 +20781,9 @@
 ]
 },
 "evt-2023-haaland-c-brackeen": {
-"d": 6.96,
-"h": "9bc940c7d9",
-"r": 0.86,
+"d": 6.8,
+"h": "415b9132d6",
+"r": 0.88,
 "s": [
 [
 0.0,
@@ -21398,7 +21382,7 @@
 "film-accueil-24": {
 "d": 8.0,
 "h": "fa728eb9b8",
-"r": 0.69,
+"r": 0.72,
 "s": [
 [
 0.0,
@@ -24185,9 +24169,9 @@
 ]
 },
 "trans-retour-europe": {
-"d": 2.4,
+"d": 2.56,
 "h": "fe56988dc7",
-"r": 0.69,
+"r": 0.75,
 "s": [
 [
 0.0,
@@ -24207,9 +24191,9 @@
 ]
 },
 "trans-revenir-afrique": {
-"d": 1.76,
+"d": 1.84,
 "h": "7310fdef90",
-"r": 0.62,
+"r": 0.71,
 "s": [
 [
 0.0,
@@ -24218,9 +24202,9 @@
 ]
 },
 "trans-revenir-amnord": {
-"d": 2.08,
+"d": 2.16,
 "h": "e6835df2fe",
-"r": 0.63,
+"r": 0.81,
 "s": [
 [
 0.0,
@@ -24251,9 +24235,9 @@
 ]
 },
 "trans-revenir-europe": {
-"d": 1.76,
+"d": 2.0,
 "h": "627e0ce3f9",
-"r": 0.6,
+"r": 0.7,
 "s": [
 [
 0.0,
@@ -24964,20 +24948,20 @@
 ]
 },
 "visite-afrique-swahili-07": {
-"d": 17.84,
+"d": 17.6,
 "h": "497fe19889",
-"r": 0.62,
+"r": 0.83,
 "s": [
 [
 0.0,
 "Les Portugais bâtissent Fort Jesus."
 ],
 [
-2.32,
+2.12,
 "Fort Jesus est construit à partir de 1593 sur ordre de Philippe deux d'Espagne, Philippe premier de Portugal, d'après l'architecte milanais Giovanni Battista Cairati."
 ],
 [
-11.27,
+10.77,
 "Les Omanais de Saif bin Sultan l'assiègent de 1696 à 1698 et le prennent en 1698."
 ]
 ]
@@ -25932,28 +25916,28 @@
 ]
 },
 "visite-amnord-mexique-11": {
-"d": 40.16,
+"d": 38.88,
 "h": "93481248ab",
-"r": 0.73,
+"r": 0.78,
 "s": [
 [
 0.0,
 "L'épidémie de cocoliztli."
 ],
 [
-1.96,
+2.04,
 "L'épidémie de 1545 à 1548 est suivie d'une autre vers 1576 à 1580, jusqu'en 1581 selon certains auteurs."
 ],
 [
-11.23,
+11.39,
 "Les estimations de morts vont de 5 à 15 millions pour 1545 à 1548 dans l'ensemble de la Nouvelle-Espagne, dont environ 800000 dans la vallée de Mexico, et environ 2 millions pour 1576."
 ],
 [
-22.51,
+21.85,
 "La cause est débattue : une étude de 2018 sur des dents d'Oaxaca a trouvé Salmonella enterica Paratyphi C, mais d'autres auteurs proposent une fièvre hémorragique virale locale, et les causes ont pu différer d'une épidémie à l'autre."
 ],
 [
-34.94,
+34.12,
 "Le missionnaire Motolinía estimait la baisse de la population totale à 60 à 90 pour cent."
 ]
 ]
@@ -26418,28 +26402,28 @@
 ]
 },
 "visite-amsud-argent-01": {
-"d": 24.64,
+"d": 24.8,
 "h": "446f9921a2",
-"r": 0.72,
+"r": 0.78,
 "s": [
 [
 0.0,
 "Potosí et le Cerro Rico."
 ],
 [
-1.94,
+1.6,
 "Potosí naît en 1545, après la découverte du Cerro Rico, que la tradition attribue à Diego Huallpa, prospecteur autochtone."
 ],
 [
-9.49,
+8.87,
 "Le premier avril 1545 est souvent retenu comme date de fondation, sans acte de fondation connu."
 ],
 [
-14.45,
+13.89,
 "Le Cerro Rico aurait fourni environ 60 pour cent de l'argent extrait dans le monde dans la seconde moitié du seizième siècle, estimation."
 ],
 [
-20.04,
+19.96,
 "La ville dépasse 200000 habitants à son apogée et abrite l'atelier monétaire des pièces de huit."
 ]
 ]
@@ -27360,20 +27344,20 @@
 ]
 },
 "visite-amsud-libertadores-05": {
-"d": 29.92,
+"d": 30.08,
 "h": "3a10d8a156",
-"r": 0.8,
+"r": 0.82,
 "s": [
 [
 0.0,
 "Carabobo."
 ],
 [
-0.88,
+0.96,
 "Le 24 juin 1821, les patriotes de Bolívar et de Páez, environ 6500 hommes, 6500 à 8000 selon les sources, dont des volontaires britanniques et irlandais, de 340 à 350 jusqu'à 1100 à 1200 selon les estimations, battent à Carabobo les 4000 à 5000 royalistes de Miguel de la Torre."
 ],
 [
-18.57,
+18.63,
 "Les pertes royalistes atteignent 2908 hommes."
 ],
 [
@@ -27381,7 +27365,7 @@
 "La victoire assure l'indépendance du Venezuela et mène à la Grande Colombie."
 ],
 [
-25.3,
+25.36,
 "Puerto Cabello, dernier bastion royaliste, tombe en novembre 1823."
 ]
 ]
@@ -27674,19 +27658,16 @@
 ]
 },
 "visite-asie-epices-02": {
-"d": 12.72,
+"d": 13.44,
 "h": "8ed19778b1",
-"n": [
-"Zheng"
-],
-"r": 0.45,
+"r": 0.64,
 "s": [
 [
 0.0,
 "Premier voyage de Zheng He. Zheng He commande sept expéditions entre 1405 et 1433."
 ],
 [
-5.89,
+6.43,
 "La première part le 11 juillet 1405 avec 317 navires et près de 28000 hommes, depuis Suzhou ou Liuhe, Taicang."
 ]
 ]
@@ -29560,7 +29541,7 @@
 "visite-europe-revolutions-napoleon-08": {
 "d": 12.64,
 "h": "70c22b401d",
-"r": 0.67,
+"r": 0.73,
 "s": [
 [
 0.0,
@@ -29665,7 +29646,7 @@
 },
 "visite-oceanie-premieres-nations-05": {
 "d": 22.08,
-"h": "b406a74aa8",
+"h": "373249e095",
 "n": [
 "Gough"
 ],

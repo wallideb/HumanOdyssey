@@ -4,8 +4,8 @@
   pip install pocket-tts "tokenizers<1" num2words transformers phonemizer espeakng-loader scipy     (ffmpeg nécessaire)
   python3 voix/enregistrer.py films [--filtre film-europe] [--majeurs] [--part 0/4]   (films, transitions, evenements, visites) seuls les textes changés sont refaits ; --part : partage entre processus
 Chaque scène est dite d'un seul tenant (phrase par phrase, la voix est saccadée), puis réécoutée : un modèle transcrit les phonèmes, comparés à
-ceux du texte (espeak-ng). Une scène où une phrase manque, ou un nom propre passe mal, est redite (trois fois au plus,
-deux hors des films) ; le nom fautif est alors dit sans sa graphie, et la meilleure version est gardée. L'instant de chaque phrase vient de cette comparaison.
+ceux du texte (espeak-ng). Une scène où une phrase ou un passage manque, ou un nom propre passe mal, est redite (trois fois au plus,
+deux hors des films, six si un passage manque encore) ; le nom fautif est alors dit sans sa graphie, et la meilleure version est gardée. L'instant de chaque phrase vient de cette comparaison.
 index.json : id → {d: durée (s), h: empreinte, r: ressemblance de la phrase la moins bien reconnue, n: noms mal passés, s: [[instant, sous-titre], …]}."""
 import argparse, bisect, difflib, fcntl, hashlib, io, json, os, re, subprocess, sys, wave
 ICI = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, ICI)
@@ -24,7 +24,7 @@ def dire(t, brut=()): return RE.sub(lambda m: m[0] if m[0] in brut else NOMS[m[0
 def phrases(t):   # même coupure que le moteur des films
     o, a = [], 0
     for m in re.finditer(r'[.!?»]\s+(?=[«A-ZÀ-ÖØ-Þ])', t):
-        if not re.search(r'\b(av|apr|env|cf|St|S)\.$', t[a:m.start() + 1]): o.append(t[a:m.start() + 1].strip()); a = m.end()
+        if not re.search(r'(\b(av|apr|env|cf|St)|\s[A-HJ-UWYZ])\.$', t[a:m.start() + 1]): o.append(t[a:m.start() + 1].strip()); a = m.end()
     return [x for x in o + [t[a:].strip()] if x]
 
 # ---------- oreille : phonèmes attendus et entendus, dans un alphabet réduit (un signe par son) ----------
@@ -54,17 +54,19 @@ class Oreille:
             if c != q and not self.v[c].startswith('<'): o += [(z, i * k) for z in reduit(self.v[c])]
             q = c
         return o
-def aligner(P, H, duree):   # P : phonèmes attendus de chaque phrase ; H : entendus → (ressemblance de la phrase la plus faible, instant de chaque phrase)
+def aligner(P, H, duree):   # P : phonèmes attendus de chaque phrase ; H : entendus → (ressemblance de la phrase la plus faible, instant de chaque phrase, correspondance, plus long passage sauté)
     A = ''.join(P); B = ''.join(h for h, _ in H); lien = {}
+    trou = i0 = j0 = 0
     for i, j, n in difflib.SequenceMatcher(None, A, B, autojunk=False).get_matching_blocks():
         for k in range(n): lien[i + k] = j + k
+        if n > 2 or not n: trou = max(trou, i - i0 - (j - j0)); i0, j0 = i + n, j + n   # suites de moins de trois sons : hasard
     r, T, a = 1.0, [], 0
     for p in P:
         z = [i for i in range(a, a + len(p)) if i in lien]; r = min(r, (len(z) + 2) / (len(p) + 2))
         T.append(max(0.0, H[lien[z[0]]][1] - .12 - .06 * (z[0] - a)) if z else None); a += len(p)
     T[0] = 0.0
     for j in range(1, len(T)): T[j] = max(T[j - 1] + .2, T[j] if T[j] is not None else T[j - 1] + duree / len(T))
-    return round(r, 2), T, lien
+    return round(r, 2), T, lien, trou
 def notes_noms(o, P, PH, lien):   # P : phrases écrites ; PH : leurs phonèmes attendus → {nom: part de ses phonèmes entendus}
     N, a = {}, 0
     for p, ph in zip(P, PH):
@@ -75,8 +77,10 @@ def notes_noms(o, P, PH, lien):   # P : phrases écrites ; PH : leurs phonèmes 
     return N
 def essai():
     assert nombres('Vers 2334, 1,8 million, 45000 ans') == 'Vers deux mille trois cent trente-quatre, un virgule huit million, quarante-cinq mille ans'
-    r, T, _ = aligner(['abcdefgh', 'ijklmnop'], [(c, i / 10) for i, c in enumerate('abcdefghijklmnop')], 1.6); assert r == 1 and T[0] == 0 and abs(T[1] - .68) < .01
+    r, T, _, trou = aligner(['abcdefgh', 'ijklmnop'], [(c, i / 10) for i, c in enumerate('abcdefghijklmnop')], 1.6); assert r == 1 and trou == 0 and T[0] == 0 and abs(T[1] - .68) < .01
     assert aligner(['abcdefgh', 'ijklmnop'], [(c, i / 10) for i, c in enumerate('abcdefgh')], .8)[0] < .3   # phrase absente
+    assert aligner(['abcdefghijklmnop'], [(c, i / 10) for i, c in enumerate('abcdmnop')], .8)[3] == 8   # passage sauté
+    assert phrases('Selon G. A. Robinson, non. En 146 av. J.-C. Rome gagne.') == ['Selon G. A. Robinson, non.', 'En 146 av. J.-C.', 'Rome gagne.']
 
 if __name__ == '__main__':
     ap = argparse.ArgumentParser(); ap.add_argument('lot', nargs='?', default='films'); ap.add_argument('--filtre', default=''); ap.add_argument('--majeurs', action='store_true'); ap.add_argument('--part', default='0/1'); ap.add_argument('--sortie', default=ICI + '/audio')
@@ -95,13 +99,13 @@ if __name__ == '__main__':
     for id_, P, D, h in F:
         PH = [ore.attendu(d) for d in D]; best = None; brut = set()
         for graine in range(6):
-            if graine >= (3 if o.lot == 'films' else 2) and best[1] >= .6: break   # au-delà : une phrase n'est toujours pas passée
-            torch.manual_seed(graine); a = m.generate_audio(voix, ' '.join(dire(p, brut) for p in P)).reshape(-1).numpy(); r, T, lien = aligner(PH, ore.entendu(a, hz), len(a) / hz)
-            N = notes_noms(ore, P, PH, lien); mal = {n for n, v in N.items() if v < .5}; note = r + (sum(N.values()) / len(N) if N else 1) - .3 * len(mal)
-            if best is None or note > best[0]: best = note, r, T, a, mal
-            if r >= .7 and not mal: break
+            if graine >= (3 if o.lot == 'films' else 2) and best[1] >= .6 and not best[5]: break   # au-delà : une phrase n'est toujours pas passée
+            torch.manual_seed(graine); a = m.generate_audio(voix, ' '.join(dire(p, brut) for p in P)).reshape(-1).numpy(); r, T, lien, trou = aligner(PH, ore.entendu(a, hz), len(a) / hz)
+            N = notes_noms(ore, P, PH, lien); mal = {n for n, v in N.items() if v < .5}; note = r + (sum(N.values()) / len(N) if N else 1) - .3 * len(mal) - .5 * (trou >= 12)
+            if best is None or note > best[0]: best = note, r, T, a, mal, trou >= 12
+            if r >= .7 and not mal and trou < 12: break
             brut ^= mal
-        _, r, T, a, mal = best; S = []
+        _, r, T, a, mal, trou = best; S = []
         for t, p in zip(T, P):
             if S and len(S[-1][1]) + len(p) < 110 and len(S[-1][1]) < 60: S[-1][1] += ' ' + p   # phrases courtes : un seul sous-titre
             else: S.append([round(t, 2), p])
@@ -110,5 +114,5 @@ if __name__ == '__main__':
         subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', '-', '-af', 'loudnorm=I=-17:TP=-2:LRA=9', '-ar', '24000', '-ac', '1', '-b:a', '56k' if o.lot == 'films' else '40k', '-map_metadata', '-1', o.sortie + '/' + id_ + '.mp3'], input=w.getvalue(), check=True)
         with open('/tmp/voix.verrou', 'w') as v:   # plusieurs processus écrivent le même index
             fcntl.flock(v, fcntl.LOCK_EX); I = lire(); I[id_] = {'d': round(len(a) / hz, 2), 'h': h, 'r': r, 's': S, **({'n': sorted(mal)} if mal else {})}; json.dump(I, open(idx, 'w', encoding='utf-8'), ensure_ascii=False, indent=0, sort_keys=True)
-        print(id_, r, 'À ÉCOUTER' if r < .6 else '', 'noms à revoir : ' + ', '.join(sorted(mal)) if mal else '', flush=True)
+        print(id_, r, 'À ÉCOUTER' if r < .6 or trou else '', 'noms à revoir : ' + ', '.join(sorted(mal)) if mal else '', flush=True)
     I = lire(); L = [I[x['id']] for x in lot if x['id'] in I]; print(len(F), 'enregistré(s),', len(L), 'sur', len(lot), ';', round(sum(x['d'] for x in L) / 60, 1), 'min ; phrase la plus faible :', min((x.get('r', 0) for x in L), default=0))

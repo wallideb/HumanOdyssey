@@ -880,6 +880,21 @@
 ]
 ]
 },
+"evt-1440-l-oba-ewuare": {
+"d": 12.56,
+"h": "088952d535",
+"r": 0.75,
+"s": [
+[
+0.0,
+"L'oba Ewuare."
+],
+[
+1.56,
+"Ewuare le Grand, règne vers 1440-vers 1473, d'après la tradition orale, reconstruit et agrandit Benin City, entourée de murs et de fossés, et étend le royaume."
+]
+]
+},
 "evt-1444-captifs-africains-vendus-a-lagos": {
 "d": 18.16,
 "h": "ac95cb33c7",
@@ -900,6 +915,21 @@
 [
 12.57,
 "Ces expéditions marquent les débuts de la traite atlantique, à laquelle le Portugal participe pendant plus de trois siècles."
+]
+]
+},
+"evt-1444-debut-de-la-traite-portugaise": {
+"d": 11.2,
+"h": "28192b2ca9",
+"r": 0.87,
+"s": [
+[
+0.0,
+"En 1444. Début de la traite portugaise."
+],
+[
+3.41,
+"Des captifs razziés sur la côte saharienne, près d'Arguin, sont vendus à Lagos, en Algarve : c'est le début de la traite européenne d'Africains par la mer."
 ]
 ]
 },
@@ -949,6 +979,36 @@
 [
 13.35,
 "Il relie Cuzco à Quito, au Chili et au nord-ouest argentin. L'UNESCO l'inscrit en 2014 pour six pays."
+]
+]
+},
+"evt-1453-prise-de-constantinople-par-mehmed-ii": {
+"d": 17.2,
+"h": "cdf1be7cbc",
+"r": 0.79,
+"s": [
+[
+0.0,
+"Prise de Constantinople par Mehmed deux."
+],
+[
+2.54,
+"Le 29 mai 1453, après un siège commencé le 6 ou 7 avril, les Ottomans de Mehmed deux prennent Constantinople, capitale de l'Empire byzantin."
+],
+[
+11.25,
+"Le sort de Constantin onze reste incertain selon les récits, et la chute de la ville est associée à la fin de l'Empire byzantin."
+]
+]
+},
+"evt-1453-prise-de-constantinople-par-mehmed-ii-asie": {
+"d": 6.64,
+"h": "8837a6c9ec",
+"r": 0.89,
+"s": [
+[
+0.0,
+"En 1453. Prise de Constantinople. Mehmed deux s'empare de la capitale byzantine, qui devient Istanbul."
 ]
 ]
 },
@@ -1016,6 +1076,82 @@
 ]
 ]
 },
+"evt-1492-premier-voyage-de-christophe-colomb": {
+"d": 13.12,
+"h": "aa0a8a99aa",
+"r": 0.85,
+"s": [
+[
+0.0,
+"Premier voyage de Christophe Colomb."
+],
+[
+1.66,
+"Financé par les Rois catholiques, Colomb part de Palos le 3 août 1492 et atteint le 12 octobre une île des Bahamas, habitée par les Lucayens, Taïnos."
+],
+[
+10.74,
+"Débute la colonisation européenne des Amériques."
+]
+]
+},
+"evt-1492-reddition-de-grenade": {
+"d": 18.56,
+"h": "c0e0558a6b",
+"r": 0.84,
+"s": [
+[
+0.0,
+"Reddition de Grenade."
+],
+[
+1.56,
+"Le 2 janvier 1492, Boabdil, Muhammad onze, dernier émir de Grenade, remet la ville et l'Alhambra aux forces de Ferdinand deux d'Aragon et d'Isabelle première de Castille."
+],
+[
+12.29,
+"Avec cette capitulation, l'émirat nasride prend fin, et la péninsule Ibérique ne compte plus de pouvoir musulman indépendant."
+]
+]
+},
+"evt-1494-traite-de-tordesillas-amsud": {
+"d": 17.2,
+"h": "7db66581dd",
+"r": 0.72,
+"s": [
+[
+0.0,
+"Traité de Tordesillas."
+],
+[
+1.02,
+"Signé le 7 juin 1494 par l'Espagne et le Portugal, il place la ligne de partage à 370 lieues à l'ouest des îles du Cap-Vert."
+],
+[
+9.37,
+"Il attribue au Portugal la partie orientale de l'actuel Brésil., Repère placé sur la ligne de partage."
+],
+[
+14.68,
+"Le traité est signé à Tordesillas, en Espagne.,"
+]
+]
+},
+"evt-1498-vasco-de-gama-a-calicut": {
+"d": 7.36,
+"h": "f6875f9734",
+"r": 0.75,
+"s": [
+[
+0.0,
+"En 1498. Vasco de Gama à Calicut."
+],
+[
+3.71,
+"La route maritime européenne vers l'Inde est ouverte par le cap de Bonne-Espérance."
+]
+]
+},
 "evt-1500-cabral-aborde-le-bresil": {
 "d": 12.96,
 "h": "e1ae66de36",
@@ -1028,6 +1164,55 @@
 [
 1.62,
 "La flotte de treize navires de Pedro Álvares Cabral, en route vers l'Inde, aperçoit le Monte Pascoal le 22 avril 1500 puis mouille quelques jours plus tard près de l'actuel Porto Seguro, où les habitants autochtones viennent à sa rencontre."
+]
+]
+},
+"evt-1501-ismail-ier-et-les-safavides": {
+"d": 14.32,
+"h": "588c854033",
+"r": 0.84,
+"s": [
+[
+0.0,
+"Ismaïl premier et les Safavides."
+],
+[
+2.52,
+"Le jeune chef de l'ordre safavide, à peine âgé de 15 ans, prend Tabriz en 1501, s'y proclame shah et décrète le chiisme religion officielle."
+],
+[
+10.49,
+"La doctrine de l'ordre est alors éloignée du chiisme duodécimain orthodoxe."
+]
+]
+},
+"evt-1505-sac-de-kilwa-et-mombasa": {
+"d": 7.84,
+"h": "53e617db46",
+"r": 0.79,
+"s": [
+[
+0.0,
+"Sac de Kilwa et Mombasa. En 1505, Almeida prend et saccage Kilwa puis Mombasa."
+],
+[
+5.29,
+"Kilwa payait déjà tribut depuis 1502."
+]
+]
+},
+"evt-1506-afonso-ier-du-kongo": {
+"d": 12.64,
+"h": "2716c21ee8",
+"r": 0.77,
+"s": [
+[
+0.0,
+"Afonso premier du Kongo."
+],
+[
+1.62,
+"Roi catholique, vers 1506 ou 1509 à 1542 ou 1543, il noue des liens avec le Portugal et cherche en 1526 à encadrer la traite et à en réprimer les abus."
 ]
 ]
 },
@@ -1058,6 +1243,97 @@
 ]
 ]
 },
+"evt-1517-les-ottomans-conquierent-les-mamelouks-afrique": {
+"d": 6.0,
+"h": "c2da0cf2bc",
+"r": 0.8,
+"s": [
+[
+0.0,
+"En 1517. Les Ottomans conquièrent l'Égypte. Selim premier bat les mamelouks et prend Le Caire."
+]
+]
+},
+"evt-1519-revolte-d-enriquillo": {
+"d": 18.88,
+"h": "fb2e804763",
+"r": 0.83,
+"s": [
+[
+0.0,
+"Révolte d'Enriquillo."
+],
+[
+1.6,
+"Le cacique taïno Enriquillo mène depuis la sierra de Bahoruco, à Hispaniola, une révolte de 1519 à 1533."
+],
+[
+8.91,
+"Un envoyé de Charles Quint, Francisco de Barrionuevo, négocie une paix qui reconnaît aux Taïnos la liberté et la possession de terres."
+],
+[
+15.54,
+"Elle reste peu appliquée, la population taïno déclinant rapidement."
+]
+]
+},
+"evt-1521-chute-de-tenochtitlan": {
+"d": 12.32,
+"h": "d1932e0046",
+"r": 0.78,
+"s": [
+[
+0.0,
+"Chute de Tenochtitlan."
+],
+[
+1.56,
+"Après un siège du 22 mai au 13 août 1521, mené avec des alliés autochtones et des brigantins sur le lac de Texcoco, Cuauhtémoc est capturé le 13 août."
+],
+[
+10.46,
+"Mexico est bâtie sur les ruines."
+]
+]
+},
+"evt-1521-magellan-a-guam": {
+"d": 10.16,
+"h": "a2c3732cab",
+"r": 0.81,
+"s": [
+[
+0.0,
+"Magellan à Guam. Le 6 mars 1521, la flotte de Magellan atteint Guam."
+],
+[
+5.59,
+"Un différend sur une petite embarcation dégénère en violence avec les Chamorros jusqu'au 9 mars."
+]
+]
+},
+"evt-1524-conquete-des-hautes-terres-du-guatemala": {
+"d": 16.0,
+"h": "98d8ec4789",
+"r": 0.85,
+"s": [
+[
+0.0,
+"Conquête des Hautes-Terres du Guatemala."
+],
+[
+2.2,
+"Pedro de Alvarado bat les K'iche' en février 1524 et brûle Q'umarkaj en mars."
+],
+[
+7.25,
+"Le 25 juillet 1524, il proclame Iximché capitale, Santiago de los Caballeros."
+],
+[
+12.66,
+"La résistance kaqchikel prend fin le 9 mai 1530."
+]
+]
+},
 "evt-1526-panipat-naissance-de-l-empire-moghol": {
 "d": 8.4,
 "h": "ad9e42efec",
@@ -1070,6 +1346,36 @@
 [
 3.65,
 "Babur, prince timouride venu de Kaboul, bat le sultan Ibrahim Lodi grâce à son artillerie."
+]
+]
+},
+"evt-1529-guerre-civile-inca": {
+"d": 15.6,
+"h": "eceb55ca59",
+"r": 0.82,
+"s": [
+[
+0.0,
+"Guerre civile inca. Huáscar et Atahualpa, fils de Huayna Cápac, se disputent l'empire de 1529 à 1532."
+],
+[
+7.49,
+"Atahualpa l'emporte, notamment à Quipaipán près de Cuzco, entre janvier et avril 1532 selon les sources, peu avant l'arrivée des Espagnols."
+]
+]
+},
+"evt-1529-le-jihad-de-gragn": {
+"d": 10.08,
+"h": "981d6c159f",
+"r": 0.79,
+"s": [
+[
+0.0,
+"Le jihad de Gragn."
+],
+[
+1.48,
+"Ahmad ibn Ibrahim, imam de l'Adal, bat les Éthiopiens à Shimbra Kure, 1529, et conquiert l'essentiel du plateau jusqu'en 1543."
 ]
 ]
 },
@@ -1089,6 +1395,401 @@
 [
 10.35,
 "Atahualpa est exécuté en 1533, le 26 juillet selon la plupart des historiens récents, le 29 août selon d'autres, après le versement d'une rançon en or et en argent."
+]
+]
+},
+"evt-1536-siege-de-cuzco": {
+"d": 9.04,
+"h": "2ff70864fd",
+"r": 0.82,
+"s": [
+[
+0.0,
+"Siège de Cuzco."
+],
+[
+1.22,
+"Manco Inca assiège les Espagnols à Cuzco pendant une dizaine de mois, de mai 1536 à mars-avril 1537, puis résiste à Ollantaytambo."
+]
+]
+},
+"evt-1537-conquete-du-territoire-muisca": {
+"d": 24.96,
+"h": "05f875462a",
+"r": 0.81,
+"s": [
+[
+0.0,
+"Conquête du territoire muisca."
+],
+[
+1.62,
+"Entrée en territoire muisca en mars 1537, l'expédition de Jiménez de Quesada affronte le zipa Tisquesusa, qui meurt de ses blessures, et capture le zaque Quemuenchatocha en août 1537."
+],
+[
+13.61,
+"Le chef Tundama résiste jusqu'à sa mort fin 1539."
+],
+[
+17.07,
+"Le dernier zaque, Aquiminzaque, est décapité au début de 1540."
+],
+[
+21.1,
+"Les estimations de la population muisca vont de 300000 à 2 millions de personnes."
+]
+]
+},
+"evt-1545-potosi-et-l-argent-du-cerro-rico": {
+"d": 14.56,
+"h": "3957c9819c",
+"r": 0.81,
+"s": [
+[
+0.0,
+"Potosí et l'argent du Cerro Rico."
+],
+[
+2.22,
+"L'argent du Cerro Rico est découvert entre 1542 et 1545, traditionnellement par Diego Huallpa."
+],
+[
+8.19,
+"La mita envoie chaque année environ 13000 hommes dans les mines."
+],
+[
+11.4,
+"La ville dépasse 200000 habitants selon certaines estimations."
+]
+]
+},
+"evt-1553-bataille-de-tucapel": {
+"d": 14.48,
+"h": "6cdc2faec8",
+"r": 0.86,
+"s": [
+[
+0.0,
+"Bataille de Tucapel. Le 25 décembre 1553, les Mapuche de Lautaro détruisent le fort de Tucapel."
+],
+[
+7.01,
+"Pedro de Valdivia, venu avec une cinquantaine de cavaliers, est capturé, torturé puis tué."
+],
+[
+12.68,
+"Les récits de sa mort divergent."
+]
+]
+},
+"evt-1554-confederation-des-tamoios": {
+"d": 22.96,
+"h": "cab000ef7e",
+"r": 0.76,
+"s": [
+[
+0.0,
+"Confédération des Tamoios."
+],
+[
+1.62,
+"Vers 1554, des Tupinambá s'unissent contre les Portugais dans la confédération des Tamoios, menée par Cunhambebe, mort en 1555, puis par Aimberê, avec des armes fournies par les Français installés dans la baie de Guanabara."
+],
+[
+14.11,
+"Les jésuites Nóbrega et Anchieta négocient un armistice à Iperoig en 1563."
+],
+[
+19.3,
+"En 1567, Mem de Sá bat les Français et les Tamoios."
+]
+]
+},
+"evt-1571-idriss-alaoma": {
+"d": 9.92,
+"h": "d27804ca0d",
+"r": 0.85,
+"s": [
+[
+0.0,
+"Idriss Alaoma."
+],
+[
+1.58,
+"Le mai du Bornou Idriss Alaoma, à partir de vers 1571, acquiert des mousquets et des instructeurs turcs et renforce son pouvoir autour du lac Tchad."
+]
+]
+},
+"evt-1572-chute-de-vilcabamba": {
+"d": 14.24,
+"h": "084c310ec3",
+"r": 0.85,
+"s": [
+[
+0.0,
+"Chute de Vilcabamba. Le vice-roi Toledo déclare la guerre le 14 avril 1572."
+],
+[
+5.69,
+"Les Espagnols entrent à Vilcabamba le 24 juin et la trouvent déserte."
+],
+[
+9.65,
+"L'État néo-inca prend fin et Túpac Amaru premier est capturé puis exécuté la même année."
+]
+]
+},
+"evt-1582-iermak-attaque-le-khanat-de-sibir": {
+"d": 7.44,
+"h": "143f63ee91",
+"r": 0.79,
+"s": [
+[
+0.0,
+"En 1582. Iermak attaque le khanat de Sibir."
+],
+[
+3.67,
+"Les Cosaques au service des Stroganov ouvrent la conquête russe de la Sibérie."
+]
+]
+},
+"evt-1598-bataille-de-curalaba": {
+"d": 15.84,
+"h": "fe08361516",
+"r": 0.8,
+"s": [
+[
+0.0,
+"Bataille de Curalaba."
+],
+[
+1.58,
+"Le 23 décembre 1598, 21 décembre selon d'autres sources, les Mapuche de Pelantaru tuent le gouverneur Martín García Óñez de Loyola."
+],
+[
+10.51,
+"Elle provoque un soulèvement général et la destruction de sept villes espagnoles."
+],
+[
+14.1,
+"La frontière se fixe au Biobío."
+]
+]
+},
+"evt-1607-fondation-de-jamestown": {
+"d": 16.64,
+"h": "0bbee1c78a",
+"r": 0.81,
+"s": [
+[
+0.0,
+"Fondation de Jamestown."
+],
+[
+1.7,
+"Les Anglais choisissent le site le 13 mai et débarquent le 14 mai 1607, calendrier julien, soit le 24 mai grégorien, dans le territoire de la confédération Powhatan, dirigée par Wahunsenacawh."
+],
+[
+12.62,
+"Les premiers Africains documentés arrivent en août 1619 sur le White Lion."
+]
+]
+},
+"evt-1608-champlain-fonde-quebec": {
+"d": 11.52,
+"h": "e43d43795d",
+"r": 0.78,
+"s": [
+[
+0.0,
+"Champlain fonde Québec. Samuel de Champlain fonde Québec le 3 juillet 1608, après Port-Royal en Acadie, 1605."
+],
+[
+7.47,
+"Il s'allie aux Innus, aux Algonquins et aux Wendat contre les Haudenosaunee."
+]
+]
+},
+"evt-1624-la-reine-nzinga": {
+"d": 7.04,
+"h": "2f36578756",
+"r": 0.75,
+"s": [
+[
+0.0,
+"En 1624. La reine Nzinga."
+],
+[
+2.93,
+"Reine du Ndongo puis du Matamba, elle combat les Portugais pendant une trentaine d'années."
+]
+]
+},
+"evt-1628-isokelekel-renverse-les-saudeleur": {
+"d": 12.88,
+"h": "07506b3858",
+"r": 0.87,
+"s": [
+[
+0.0,
+"Isokelekel renverse les Saudeleur."
+],
+[
+2.4,
+"Vers 1628 selon la tradition, Isokelekel met fin à la dynastie saudeleur de Pohnpei et ouvre l'ère des nahnmwarki, dont les titulaires actuels font remonter leur lignée à ses chefs."
+]
+]
+},
+"evt-1644-les-mandchous-a-pekin": {
+"d": 7.2,
+"h": "1770cabc0f",
+"n": [
+"Qing"
+],
+"r": 0.6,
+"s": [
+[
+0.0,
+"En 1644. Les Mandchous à Pékin."
+],
+[
+3.19,
+"Après la prise de la capitale par le rebelle Li Zicheng, les Qing entrent dans Pékin."
+]
+]
+},
+"evt-1648-soulevement-cosaque-de-khmelnytsky": {
+"d": 18.08,
+"h": "8f54d404f6",
+"r": 0.74,
+"s": [
+[
+0.0,
+"Soulèvement cosaque de Khmelnytsky."
+],
+[
+2.26,
+"En 1648, Bohdan Khmelnytsky prend la tête des Cosaques de la Sich zaporogue, avec l'appui des Tatars de Crimée, et soulève une grande partie de l'Ukraine contre la noblesse polonaise de la Pologne-Lituanie."
+],
+[
+13.46,
+"La première phase du conflit se conclut par le traité de Zboriv, signé en août 1649."
+]
+]
+},
+"evt-1670-guerres-hispano-chamorro": {
+"d": 24.56,
+"h": "a4856585bc",
+"r": 0.83,
+"s": [
+[
+0.0,
+"Guerres hispano-chamorro."
+],
+[
+1.78,
+"Les guerres hispano-chamorro, de 1670 à 1699 environ, durent près de vingt-cinq ans après la mort du père San Vitores, 1672."
+],
+[
+11.31,
+"La révolte de Yura, 1683 ou 1684, manque d'effacer la mission."
+],
+[
+16.69,
+"Épidémies, guerre et déplacements font tomber la population, estimée avant contact entre 20000 et 100000 habitants, à 3672 en 1710."
+]
+]
+},
+"evt-1739-traites-avec-les-marrons-de-jamaique": {
+"d": 27.76,
+"h": "4bc4de1a74",
+"r": 0.83,
+"s": [
+[
+0.0,
+"Traités avec les Marrons de Jamaïque."
+],
+[
+1.98,
+"Après la première guerre des Marrons, vers 1728 à 1740, le gouvernement colonial signe en 1739 un traité avec Cudjoe, chef des Marrons de l'ouest, puis vers 1740 avec ceux de l'est, menés par Quao et Nanny : liberté, autonomie et terres, contre une aide militaire et la remise des esclaves en fuite."
+],
+[
+20.27,
+"Nanny est la seule femme parmi les héros nationaux de la Jamaïque."
+],
+[
+23.98,
+"Quatre villes marronnes, dont Accompong, conservent les terres attribuées par ces traités."
+]
+]
+},
+"evt-1742-rebellion-de-juan-santos-atahualpa": {
+"d": 24.8,
+"h": "cd396a56de",
+"r": 0.8,
+"s": [
+[
+0.0,
+"Rébellion de Juan Santos Atahualpa."
+],
+[
+1.66,
+"En 1742, Juan Santos Atahualpa soulève les Asháninka du Gran Pajonal et leurs voisins, Yanesha, Shipibo, Piro…, rejoints par d'anciens esclaves africains des missions, et chasse missionnaires et Espagnols de la forêt centrale du Pérou."
+],
+[
+15.17,
+"Les expéditions espagnoles de 1746 et 1750 échouent."
+],
+[
+19.14,
+"La région reste fermée à la colonisation pendant plus d'un siècle."
+],
+[
+22.4,
+"La date de la mort de Juan Santos est inconnue."
+]
+]
+},
+"evt-1770-cook-a-botany-bay": {
+"d": 17.76,
+"h": "a900d2c7aa",
+"r": 0.77,
+"s": [
+[
+0.0,
+"Cook à Botany Bay."
+],
+[
+1.58,
+"Le 29 avril 1770, au cours de sa première expédition dans le Pacifique, 1768 à 1771, l'Endeavour de Cook mouille à Kamay, Botany Bay, où deux hommes gweagal, nation dharawal, tentent de repousser le débarquement."
+],
+[
+15.5,
+"Cook tire et blesse l'un d'eux avant de débarquer."
+]
+]
+},
+"evt-1780-revolte-de-tupac-amaru-ii": {
+"d": 22.08,
+"h": "23d0765d1e",
+"r": 0.76,
+"s": [
+[
+0.0,
+"Révolte de Túpac Amaru deux."
+],
+[
+1.68,
+"Antonio de Arriaga est capturé le 4 novembre 1780 puis exécuté à Tinta le 10 novembre."
+],
+[
+7.41,
+"Les rebelles tuent 578 soldats espagnols à Sangarará le 18 novembre, mais échouent devant Cuzco."
+],
+[
+13.03,
+"Túpac Amaru deux est exécuté à Cuzco le 18 mai 1781, avec Micaela Bastidas, son épouse, qui organisait le ravitaillement et l'arrière-garde de l'insurrection."
 ]
 ]
 },

@@ -1047,3 +1047,15 @@ Audit par clics réels (`AUDIT_BASE=https://wallideb.github.io/HumanOdyssey/dev/
   - Chargement (processeur ralenti 4 fois) : plus long blocage à l'entrée de l'exploration ≈ 1,4 s → 0,5 s, film antique ≈ 0,97 → 0,78 s ;
     texture de 4,8 Mo chargée seulement au zoom ; nuages du film antique, jamais affichés, plus fabriqués.
   - Tests : `tools/test_interactif.js` (nouveau), `accueil/tests/parcours.js` lançable par parties.
+- 24 décembre 2026, retours de l'utilisateur après écoute sur téléphone :
+  - **Son sur téléphone** : la voix ne partait qu'après avoir touché aux boutons. Cause : l'élément audio était débloqué quand le doigt se pose, or un
+    navigateur mobile ne l'autorise que quand il se lève. `atlasAudio` du kit débloque voix et musique au premier geste, quel qu'il soit ; arrivée sans geste :
+    « Touchez l'écran pour entendre la voix ». iPhone (volume non réglable) : musique déjà baissée (`Peuplement-musique-4min-bas.mp3`). Défaut reproduit
+    puis corrigé sous des règles simulées (`tools/test_son_mobile.js`) ; pas d'essai sur un vrai téléphone.
+  - **Prononciation** : 1 221 graphies (`voix/prononciation.py`), « est » point cardinal distingué du verbe, Huns, Irhoud, Wonderwerk ; un nom qui passe mal est
+    redit autrement. Relecture mot par mot par un modèle de phonèmes : elle a retrouvé les erreurs signalées.
+  - **Exploration** : événements sur la frise du téléphone (une règle les cachait, même case cochée ; barres par tranche) ; points d'événements écartés, épées
+    de guerre à côté des points et des noms ; musique pendant l'exploration ; bulle au survol d'un point (elle provoquait une erreur).
+  - **Voix des événements** quel que soit le contexte (carton, point touché, visite, « Suivre un pays » en Complet), des visites, et **liaisons entre
+    continents** dans « une période, plusieurs continents » et après un choix de fin de scène. La voix finie, « Enchaîner » reprend.
+  - Enregistrement : événements et visites en mode quantifié (1,8 fois plus rapide, même hauteur, timbre à 0,7 dB près), 40 kbit/s.

@@ -164,16 +164,16 @@
 ]
 },
 "evt-1010-thang-long-capitale-du-ai-viet": {
-"d": 11.04,
-"h": "2418a4876a",
-"r": 0.63,
+"d": 9.04,
+"h": "0c4d11f027",
+"r": 0.88,
 "s": [
 [
 0.0,
 "Thăng Long, capitale du Đại Việt."
 ],
 [
-4.15,
+2.27,
 "En 1010, Lý Thái Tổ, fondateur de la dynastie Lý, 1009, installe sa capitale à Thăng Long, l'actuelle Hanoï."
 ]
 ]
@@ -480,6 +480,29 @@
 ]
 ]
 },
+"evt-1071-bataille-de-manzikert": {
+"d": 18.72,
+"h": "6dac703482",
+"r": 0.71,
+"s": [
+[
+0.0,
+"Bataille de Manzikert."
+],
+[
+1.74,
+"Le 26 août 1071, l'armée byzantine est défaite près de Malazgirt par les Seldjoukides, et l'empereur Romain quatre Diogène est capturé."
+],
+[
+9.67,
+"Après environ une semaine de captivité, il rentre dans son empire, où la famille Doukas le vainc."
+],
+[
+14.48,
+"Il est déposé et aveuglé, puis meurt peu après, tué ou mort en exil selon les sources."
+]
+]
+},
 "evt-1071-bataille-de-manzikert-asie": {
 "d": 8.08,
 "h": "b442bb9034",
@@ -533,6 +556,25 @@
 ]
 ]
 },
+"evt-1085-prise-de-tolede-par-alphonse-vi": {
+"d": 16.4,
+"h": "a942ea8675",
+"r": 0.85,
+"s": [
+[
+0.0,
+"En 1085. Prise de Tolède par Alphonse six."
+],
+[
+3.14,
+"Le roi de Castille et León Alphonse six s'empare de Tolède, ancienne capitale wisigothique et grande ville de la taïfa de Tolède."
+],
+[
+9.91,
+"C'est une étape majeure de l'avancée des royaumes chrétiens vers le sud de la péninsule, que l'historiographie espagnole appelle Reconquista."
+]
+]
+},
 "evt-1086-les-almoravides-en-espagne": {
 "d": 10.88,
 "h": "e91c1b6796",
@@ -579,6 +621,29 @@
 [
 10.52,
 "Jérusalem est prise en 1099."
+]
+]
+},
+"evt-1096-massacres-des-communautes-juives-de-rhenanie": {
+"d": 20.16,
+"h": "5eeda50c4c",
+"r": 0.76,
+"s": [
+[
+0.0,
+"Massacres des communautés juives de Rhénanie."
+],
+[
+2.36,
+"En mai 1096, des bandes de croisés en route vers l'Orient, dont la plus nombreuse est conduite par le comte Emich, attaquent les communautés juives de Spire, de Worms et de Mayence."
+],
+[
+12.13,
+"À Worms, ils forcent le palais de l'évêque où des juifs s'étaient réfugiés."
+],
+[
+15.46,
+"Au moins 800 personnes sont tuées à Worms et au moins 1100 à Mayence, selon les estimations."
 ]
 ]
 },
@@ -703,6 +768,29 @@
 ]
 ]
 },
+"evt-1135-l-anarchie-guerre-civile-anglaise": {
+"d": 21.84,
+"h": "6a68c88c0c",
+"r": 0.85,
+"s": [
+[
+0.0,
+"L'Anarchie, guerre civile anglaise."
+],
+[
+2.12,
+"Après la mort d'Henri premier en 1135, la couronne d'Angleterre est prise par Étienne de Blois, que conteste la fille du roi défunt, Mathilde."
+],
+[
+9.49,
+"La guerre civile, dite l'Anarchie, est datée de 1138 à 1153 selon les sources."
+],
+[
+14.95,
+"Elle prend fin par le traité de Winchester, novembre 1153, qui reconnaît Henri Plantagenêt comme héritier d'Étienne."
+]
+]
+},
 "evt-1143-traite-de-zamora-royaume-de-portugal": {
 "d": 10.96,
 "h": "78e970007a",
@@ -749,6 +837,21 @@
 [
 10.57,
 "Elle devient plus tard la ville dirigeante de la Hanse, réseau de villes marchandes d'Europe du Nord."
+]
+]
+},
+"evt-1160-le-maghreb-unifie": {
+"d": 8.88,
+"h": "4471e893df",
+"r": 0.92,
+"s": [
+[
+0.0,
+"Le Maghreb unifié. En 1160, les Almohades d'Abd al-Mumin prennent Mahdia aux Normands."
+],
+[
+5.71,
+"L'Afrique septentrionale passe en grande partie sous leur autorité."
 ]
 ]
 },
@@ -870,6 +973,21 @@
 [
 1.64,
 "En 1185 ou 1186, les frères Asen et Pierre mènent une révolte des Bulgares et des Valaques des Balkans contre Byzance et fondent le Second Empire bulgare, dit aussi royaume des Bulgares et des Valaques."
+]
+]
+},
+"evt-1187-saladin-reprend-jerusalem": {
+"d": 8.56,
+"h": "7d829fcd95",
+"r": 0.8,
+"s": [
+[
+0.0,
+"Saladin reprend Jérusalem."
+],
+[
+1.62,
+"Victoire de Saladin sur les croisés à Hattin, 3 à 4 juillet 1187, suivie de la reddition de Jérusalem le 2 octobre."
 ]
 ]
 },
@@ -1154,6 +1272,21 @@
 ]
 ]
 },
+"evt-1222-bulle-d-or-de-hongrie": {
+"d": 16.56,
+"h": "b65af50a28",
+"r": 0.79,
+"s": [
+[
+0.0,
+"Bulle d'or de Hongrie. La Bulle d'or est promulguée en 1222 lors de la diète de Fehérvár, Székesfehérvár."
+],
+[
+6.57,
+"Elle confirme les privilèges de la noblesse, dont l'exemption de la plupart des impôts, et reconnaît aux nobles un droit de résistance face au roi qui agit contre la loi, sans que cela soit considéré comme une trahison."
+]
+]
+},
 "evt-1223-bataille-de-la-kalka": {
 "d": 12.96,
 "h": "595b067c1a",
@@ -1264,6 +1397,25 @@
 [
 10.88,
 "La présence de contingents finnois dans la campagne suédoise est mentionnée."
+]
+]
+},
+"evt-1241-bataille-de-legnica": {
+"d": 15.84,
+"h": "8363507f80",
+"r": 0.81,
+"s": [
+[
+0.0,
+"Bataille de Legnica."
+],
+[
+1.58,
+"Le 9 avril 1241, le duc Henri deux le Pieux de Silésie est tué à Legnickie Pole, près de Legnica, lors d'une bataille contre l'armée mongole de Baïdar, qui appuie l'invasion de Batou et ravage le sud de la Pologne."
+],
+[
+13.82,
+"Son armée est encerclée et massacrée."
 ]
 ]
 },
@@ -2173,16 +2325,16 @@
 ]
 },
 "evt-1407-occupation-ming-du-ai-viet": {
-"d": 9.92,
-"h": "c7e94c5564",
-"r": 0.52,
+"d": 8.72,
+"h": "e33455534c",
+"r": 0.77,
 "s": [
 [
 0.0,
 "Occupation Ming du Đại Việt."
 ],
 [
-4.13,
+1.62,
 "Les Ming occupent le Đại Việt pendant une vingtaine d'années, 1407 à 1427 ou 1428 selon la date de fin retenue."
 ]
 ]
@@ -2368,6 +2520,21 @@
 ]
 ]
 },
+"evt-1441-chute-de-mayapan": {
+"d": 11.04,
+"h": "38df865ec7",
+"r": 0.8,
+"s": [
+[
+0.0,
+"Chute de Mayapán."
+],
+[
+1.32,
+"Mayapán est abandonnée vers le milieu du quinzième siècle, 1441 selon les chroniques, vers 1450 à 1461 selon d'autres sources, après le renversement des Cocom."
+]
+]
+},
 "evt-1444-bataille-de-varna": {
 "d": 17.84,
 "h": "2dbec146b9",
@@ -2474,6 +2641,21 @@
 ]
 ]
 },
+"evt-1450-peuplement-des-iles-chatham": {
+"d": 8.96,
+"h": "dcbf553278",
+"r": 0.82,
+"s": [
+[
+0.0,
+"Peuplement des îles Chatham."
+],
+[
+1.6,
+"Des Polynésiens, probablement venus de Nouvelle-Zélande, atteignent les Chatham au quinzième siècle, vers 1450: ce sont les ancêtres des Moriori."
+]
+]
+},
 "evt-1453-bataille-de-castillon": {
 "d": 19.04,
 "h": "91bc0f7e00",
@@ -2524,6 +2706,25 @@
 [
 0.0,
 "En 1453. Prise de Constantinople. Mehmed deux s'empare de la capitale byzantine, qui devient Istanbul."
+]
+]
+},
+"evt-1455-bible-de-gutenberg": {
+"d": 16.64,
+"h": "65925b6bd0",
+"r": 0.81,
+"s": [
+[
+0.0,
+"Bible de Gutenberg."
+],
+[
+1.56,
+"À Mayence, Johannes Gutenberg imprime vers 1454 à 1455 la Bible à 42 lignes, avec des caractères mobiles métalliques."
+],
+[
+10.33,
+"La première impression datable de Gutenberg est une indulgence, attestée au plus tard le 22 octobre 1454."
 ]
 ]
 },
@@ -2675,6 +2876,32 @@
 ]
 ]
 },
+"evt-1482-fort-d-elmina": {
+"d": 6.4,
+"h": "fa1e2be614",
+"r": 0.76,
+"s": [
+[
+0.0,
+"En 1482. Fort d'Elmina. Les Portugais bâtissent São Jorge da Mina pour acheter l'or de la Côte de l'Or."
+]
+]
+},
+"evt-1483-les-portugais-au-kongo": {
+"d": 10.4,
+"h": "31e6819cbe",
+"r": 0.72,
+"s": [
+[
+0.0,
+"Les Portugais au Kongo. Vers 1482 à 1483, Diogo Cão atteint l'embouchure du Congo."
+],
+[
+6.71,
+"Le roi Nzinga a Nkuwu est baptisé en 1491."
+]
+]
+},
 "evt-1487-inauguration-du-templo-mayor": {
 "d": 13.68,
 "h": "657aecc7f2",
@@ -2716,6 +2943,21 @@
 ]
 ]
 },
+"evt-1492-edit-de-l-alhambra": {
+"d": 15.36,
+"h": "8e5a5595da",
+"r": 0.87,
+"s": [
+[
+0.0,
+"Édit de l'Alhambra."
+],
+[
+1.58,
+"Le 31 mars 1492, les Rois Catholiques signent l'édit de l'Alhambra, qui ordonne aux juifs non convertis de quitter les royaumes de Castille et d'Aragon avant le 31 juillet 1492, sous peine de mort et de confiscation de leurs biens."
+]
+]
+},
 "evt-1492-premier-voyage-de-christophe-colomb": {
 "d": 13.12,
 "h": "aa0a8a99aa",
@@ -2751,6 +2993,40 @@
 [
 12.29,
 "Avec cette capitulation, l'émirat nasride prend fin, et la péninsule Ibérique ne compte plus de pouvoir musulman indépendant."
+]
+]
+},
+"evt-1493-l-askia-mohammed": {
+"d": 10.56,
+"h": "57a63365c8",
+"r": 0.56,
+"s": [
+[
+0.0,
+"En 1493. L'askia Mohammed."
+],
+[
+3.43,
+"Il prend le pouvoir au Songhaï, fait le pèlerinage, 1496 à 1497, et organise un vaste empire."
+]
+]
+},
+"evt-1493-regne-de-huayna-capac": {
+"d": 13.2,
+"h": "fcbf0cc029",
+"r": 0.77,
+"s": [
+[
+0.0,
+"Règne de Huayna Cápac."
+],
+[
+2.14,
+"Huayna Cápac règne de 1493 à vers 1525 à 1527 selon les chronologies et étend l'empire vers l'Équateur actuel et le sud de la Colombie."
+],
+[
+11.08,
+"Il fait de Quito une seconde capitale."
 ]
 ]
 },
@@ -2796,6 +3072,29 @@
 ]
 ]
 },
+"evt-1496-fondation-de-santo-domingo": {
+"d": 14.32,
+"h": "c342725d17",
+"r": 0.8,
+"s": [
+[
+0.0,
+"Fondation de Santo Domingo."
+],
+[
+1.58,
+"Barthélemy Colomb fonde la ville sur l'Ozama en 1496, 1498 selon certaines sources."
+],
+[
+7.89,
+"La ville est reconstruite sur l'autre rive en 1502 après un ouragan."
+],
+[
+11.54,
+"Sa cathédrale est présentée comme la première des Amériques."
+]
+]
+},
 "evt-1497-jean-cabot-atteint-terre-neuve": {
 "d": 13.76,
 "h": "fa9f07c1af",
@@ -2827,6 +3126,21 @@
 [
 3.71,
 "La route maritime européenne vers l'Inde est ouverte par le cap de Bonne-Espérance."
+]
+]
+},
+"evt-1498-vasco-de-gama-a-malindi": {
+"d": 8.48,
+"h": "ccb79cefa3",
+"r": 0.79,
+"s": [
+[
+0.0,
+"Vasco de Gama à Malindi."
+],
+[
+1.56,
+"Après un accueil hostile à Mombasa, Vasco de Gama engage à Malindi un pilote pour la traversée vers l'Inde, avril 1498."
 ]
 ]
 },
@@ -2883,6 +3197,40 @@
 ]
 ]
 },
+"evt-1503-massacre-de-jaragua-et-execution-d-anacaona": {
+"d": 18.08,
+"h": "b46a3b0405",
+"r": 0.81,
+"s": [
+[
+0.0,
+"Massacre de Jaragua et exécution d'Anacaona."
+],
+[
+3.18,
+"En juillet 1503, le gouverneur espagnol Nicolás de Ovando, venu avec environ 300 hommes, fait saisir les caciques taïnos du Jaragua, à Hispaniola, réunis pour une fête : quatre-vingts d'entre eux auraient été brûlés vifs."
+],
+[
+15.56,
+"La cacique Anacaona est arrêtée, puis pendue."
+]
+]
+},
+"evt-1504-sultanat-funj": {
+"d": 9.2,
+"h": "c50802990c",
+"r": 0.81,
+"s": [
+[
+0.0,
+"Sultanat Funj. Les Abdallab, puis le sultanat funj, 1504, achèvent la ruine de l'Alodie chrétienne."
+],
+[
+6.59,
+"Soba n'était plus capitale depuis le douzième siècle."
+]
+]
+},
 "evt-1505-sac-de-kilwa-et-mombasa": {
 "d": 7.84,
 "h": "53e617db46",
@@ -2913,6 +3261,40 @@
 ]
 ]
 },
+"evt-1508-plafond-de-la-chapelle-sixtine": {
+"d": 13.44,
+"h": "9414c6443e",
+"r": 0.85,
+"s": [
+[
+0.0,
+"Plafond de la chapelle Sixtine."
+],
+[
+1.98,
+"Michel-Ange peint en fresque le plafond de la chapelle Sixtine entre 1508 et 1512, à la commande du pape Jules deux."
+],
+[
+8.09,
+"L'œuvre est achevée fin octobre 1512 et inaugurée par la messe que le pape y célèbre le premier novembre."
+]
+]
+},
+"evt-1511-conquete-de-cuba": {
+"d": 14.56,
+"h": "3b3e5b95dc",
+"r": 0.77,
+"s": [
+[
+0.0,
+"Conquête de Cuba. En 1511, Diego Velázquez quitte Hispaniola pour conquérir l'est de Cuba."
+],
+[
+6.45,
+"Le cacique taïno Hatuey, venu d'Hispaniola avec environ 400 partisans, est brûlé vif par les Espagnols le 2 février 1512, lieu discuté."
+]
+]
+},
 "evt-1511-les-portugais-prennent-malacca": {
 "d": 6.16,
 "h": "290c83390a",
@@ -2921,6 +3303,40 @@
 [
 0.0,
 "En 1511. Les Portugais prennent Malacca. Afonso de Albuquerque s'empare du grand port du détroit."
+]
+]
+},
+"evt-1512-hatuey-brule-vif-a-cuba": {
+"d": 14.16,
+"h": "df48efd309",
+"r": 0.83,
+"s": [
+[
+0.0,
+"Hatuey brûlé vif à Cuba."
+],
+[
+1.74,
+"Cacique taïno d'Hispaniola, Hatuey passe à Cuba pour prévenir ses habitants de l'arrivée des Espagnols, puis leur résiste par la guérilla."
+],
+[
+8.25,
+"Capturé, il est brûlé vif à Yara le 2 février 1512. Cuba le célèbre comme son premier héros national."
+]
+]
+},
+"evt-1513-balboa-et-la-mer-du-sud": {
+"d": 11.2,
+"h": "ad885b3006",
+"r": 0.88,
+"s": [
+[
+0.0,
+"Balboa et la mer du Sud."
+],
+[
+1.82,
+"Vasco Núñez de Balboa aperçoit le Pacifique depuis la chaîne du Chucunaque le 25 septembre 1513 et atteint la côte entre le 27 et le 29 septembre 1513."
 ]
 ]
 },
@@ -2952,6 +3368,25 @@
 [
 18.21,
 "Revenu en 1521 pour fonder une colonie, il est blessé par une flèche lors d'une attaque calusa et meurt peu après à Cuba."
+]
+]
+},
+"evt-1515-bataille-de-marignano": {
+"d": 20.08,
+"h": "fb2a5f6ca1",
+"r": 0.83,
+"s": [
+[
+0.0,
+"Bataille de Marignano."
+],
+[
+1.58,
+"Les 13 et 14 septembre 1515, près de Marignano, Melegnano, à seize kilomètres au sud-est de Milan, l'armée française de François premier bat la Confédération suisse, qui soutenait Maximilien Sforza."
+],
+[
+13.41,
+"La France reprend Milan, et le traité de Fribourg, en 1516, met fin aux ambitions suisses en Italie."
 ]
 ]
 },
@@ -3403,6 +3838,63 @@
 ]
 ]
 },
+"evt-1560-guerres-calchaquies": {
+"d": 20.88,
+"h": "1fd588c0f0",
+"r": 0.81,
+"s": [
+[
+0.0,
+"Guerres calchaquíes."
+],
+[
+1.5,
+"De 1560 à 1667, la confédération diaguita, Calchaquís, Quilmes, Omaguacas, affronte les Espagnols dans le nord-ouest de l'actuelle Argentine."
+],
+[
+10.31,
+"Juan Calchaquí, curaca de Tolombón, se soulève contre le système de l'encomienda et chasse les Espagnols de trois villes."
+],
+[
+16.22,
+"Les Omaguacas détruisent Nieva. Les guerres s'achèvent par une victoire espagnole."
+]
+]
+},
+"evt-1565-fondation-de-rio-de-janeiro": {
+"d": 16.96,
+"h": "f524bae078",
+"r": 0.74,
+"s": [
+[
+0.0,
+"Fondation de Rio de Janeiro. Estácio de Sá fonde Rio le premier mars 1565."
+],
+[
+4.91,
+"Les Français de la France antarctique, installés en 1555 par Villegagnon, sont chassés de la baie de Guanabara en 1567, 20 janvier."
+],
+[
+13.32,
+"Les derniers combats se poursuivent à Cabo Frio jusqu'en 1572."
+]
+]
+},
+"evt-1568-mendana-aux-iles-salomon": {
+"d": 8.96,
+"h": "4b2d79c1e4",
+"r": 0.79,
+"s": [
+[
+0.0,
+"Mendaña aux îles Salomon. Parti de Callao, Mendaña atteint les îles Salomon en février 1568."
+],
+[
+6.49,
+"Les relations se dégradent vite à propos des vivres."
+]
+]
+},
 "evt-1569-union-de-lublin": {
 "d": 18.72,
 "h": "c3adaac990",
@@ -3464,6 +3956,32 @@
 ]
 ]
 },
+"evt-1574-tunis-ottomane": {
+"d": 5.68,
+"h": "940a73f307",
+"r": 0.73,
+"s": [
+[
+0.0,
+"En 1574. Tunis ottomane. Les Ottomans prennent Tunis aux Espagnols et aux derniers Hafsides."
+]
+]
+},
+"evt-1578-bataille-des-trois-rois": {
+"d": 9.36,
+"h": "325d87d221",
+"r": 0.84,
+"s": [
+[
+0.0,
+"Bataille des Trois Rois. À Ksar el-Kébir, 4 août 1578, les Saadiens battent l'armée portugaise."
+],
+[
+6.94,
+"Le roi Sébastien disparaît, présumé tué."
+]
+]
+},
 "evt-1582-iermak-attaque-le-khanat-de-sibir": {
 "d": 7.44,
 "h": "143f63ee91",
@@ -3479,6 +3997,29 @@
 ]
 ]
 },
+"evt-1588-defaite-de-l-invincible-armada": {
+"d": 20.56,
+"h": "e519d2cb7d",
+"r": 0.84,
+"s": [
+[
+0.0,
+"Défaite de l'Invincible Armada."
+],
+[
+1.64,
+"Le 8 août 1588, au large de Gravelines, près de Calais, la flotte anglaise, avec l'appui des Provinces-Unies, bat l'Invincible Armada espagnole après une attaque de brûlots dans la nuit précédente."
+],
+[
+12.61,
+"Dispersée, l'Armada ne peut rejoindre l'armée du duc de Parme."
+],
+[
+16.1,
+"L'invasion de l'Angleterre échoue, et de nombreux navires font naufrage en rentrant par l'Écosse et l'Irlande."
+]
+]
+},
 "evt-1591-bataille-de-tondibi": {
 "d": 7.68,
 "h": "c556fb42bb",
@@ -3491,6 +4032,21 @@
 [
 6.12,
 "Tombouctou devient un pachalik."
+]
+]
+},
+"evt-1594-ahmad-baba-exile-au-maroc": {
+"d": 9.68,
+"h": "550f5eabda",
+"r": 0.84,
+"s": [
+[
+0.0,
+"Ahmad Baba exilé au Maroc. Le grand savant de Tombouctou est déporté au Maroc, 1594 à 1608."
+],
+[
+7.24,
+"Il écrit sur l'esclavage et la jurisprudence."
 ]
 ]
 },
@@ -3514,6 +4070,25 @@
 [
 14.1,
 "La frontière se fixe au Biobío."
+]
+]
+},
+"evt-1598-mort-de-feodor-ier-et-debut-du-temps-des-troubles": {
+"d": 19.68,
+"h": "0ca915de4f",
+"r": 0.83,
+"s": [
+[
+0.0,
+"Mort de Féodor premier et début du Temps des troubles."
+],
+[
+2.86,
+"En janvier 1598, la mort de Féodor premier, dernier représentant de la dynastie des Riourikides, ouvre une crise de succession."
+],
+[
+11.41,
+"Le Temps des troubles, marqué par les faux Dmitri et la famine, prend fin en 1613 avec l'élection de Michel Romanov, qui fonde la dynastie des Romanov."
 ]
 ]
 },
@@ -4231,31 +4806,28 @@
 ]
 },
 "evt-1783-annexion-du-khanat-de-crimee-par-la-russie": {
-"d": 30.48,
-"h": "9e7db0a2a8",
-"n": [
-"Giray"
-],
-"r": 0.67,
+"d": 29.12,
+"h": "cacde89268",
+"r": 0.8,
 "s": [
 [
 0.0,
 "Annexion du khanat de Crimée par la Russie."
 ],
 [
-2.36,
+2.4,
 "En avril 1783, Catherine deux proclame l'annexion du khanat de Crimée, devenu nominalement indépendant sous influence russe par le traité de Küçük Kaynarca, 1774."
 ],
 [
-13.31,
+12.99,
 "Le dernier khan, Şahin Giray, renonce au trône."
 ],
 [
-17.15,
+15.51,
 "De nombreux Tatars de Crimée émigrent vers l'Empire ottoman, d'autant que des terres tatares sont attribuées à des nobles russes."
 ],
 [
-23.3,
+21.63,
 "Selon une estimation, la population tatare passe d'environ 300000 personnes à 170000 à 180000 après 1792."
 ]
 ]
@@ -4477,9 +5049,9 @@
 ]
 },
 "evt-1804-premier-soulevement-serbe": {
-"d": 24.8,
-"h": "8113137a71",
-"r": 0.78,
+"d": 23.76,
+"h": "32fc5f1579",
+"r": 0.81,
 "s": [
 [
 0.0,
@@ -4490,7 +5062,7 @@
 "En février 1804, à Orašac, des notables serbes choisissent Karađorđe, Đorđe Petrović, marchand de bétail, pour diriger un soulèvement contre les officiers janissaires, dahis, qui gouvernent la région de Belgrade sans tenir compte du pouvoir ottoman."
 ],
 [
-15.89,
+14.27,
 "Les Ottomans reprennent la Serbie en 1813, mais le second soulèvement, mené par Miloš Obrenović à partir de 1815, fait de la Serbie un État semi-autonome."
 ]
 ]
@@ -5588,28 +6160,24 @@
 ]
 },
 "evt-1885-mouvement-can-vuong": {
-"d": 22.64,
-"h": "95152bc496",
-"n": [
-"Phùng",
-"Thuyết"
-],
-"r": 0.48,
+"d": 25.92,
+"h": "8c4fce35df",
+"r": 0.83,
 "s": [
 [
 0.0,
 "Mouvement Cần Vương."
 ],
 [
-1.32,
+1.5,
 "Après l'échec d'une attaque contre les troupes françaises à Huế en juillet 1885, le régent Tôn Thất Thuyết emmène le jeune empereur Hàm Nghi dans les montagnes et lance en son nom un appel à aider le roi, Cần Vương: des lettrés lèvent des bandes armées dans les villages."
 ],
 [
-9.87,
+14.43,
 "Hàm Nghi est capturé en 1888 et exilé en Algérie. Phan Đình Phùng tient le Hà Tĩnh jusqu'en 1896."
 ],
 [
-18.66,
+21.58,
 "Les insurgés tuent aussi de nombreux chrétiens vietnamiens, soupçonnés de soutenir la France."
 ]
 ]
@@ -6524,9 +7092,9 @@
 ]
 },
 "evt-1955-debut-de-la-guerre-du-viet-nam": {
-"d": 29.76,
-"h": "3064cd0d19",
-"r": 0.78,
+"d": 31.2,
+"h": "f2a85aa4fc",
+"r": 0.76,
 "s": [
 [
 0.0,
@@ -6537,15 +7105,15 @@
 "Jamais déclarée, la guerre du Viêt Nam oppose de 1955 à 1975 le Nord Viêt Nam, allié au Việt Cộng et soutenu matériellement par le bloc de l'Est et la Chine, au Sud Viêt Nam, soutenu militairement par les États-Unis et par des alliés du Pacifique, Australie, Corée du Sud, Thaïlande, Philippines."
 ],
 [
-18.09,
+18.83,
 "Son début reste débattu."
 ],
 [
-19.49,
+20.31,
 "Le premier novembre 1955, date de l'envoi du premier groupe de conseillers militaires américains au Sud Viêt Nam, est souvent retenu."
 ],
 [
-26.4,
+27.62,
 "Les États-Unis n'interviennent massivement qu'à partir de 1965."
 ]
 ]
@@ -6809,16 +7377,16 @@
 ]
 },
 "evt-1975-fin-de-la-guerre-du-viet-nam": {
-"d": 6.88,
+"d": 7.6,
 "h": "4082e6de81",
-"r": 0.55,
+"r": 0.75,
 "s": [
 [
 0.0,
 "En 1975. Fin de la guerre du Viêt Nam. Chute de Saïgon."
 ],
 [
-4.21,
+4.77,
 "Les Khmers rouges prennent Phnom Penh et vident les villes."
 ]
 ]
@@ -10579,68 +11147,68 @@
 ]
 },
 "trans-revenir-afrique": {
-"d": 1.6,
-"h": "eb5ca07fea",
-"r": 0.67,
-"s": [
-[
-0.0,
-"Revenons en Afrique."
-]
-]
-},
-"trans-revenir-amnord": {
-"d": 1.68,
-"h": "c08b70fcf3",
-"r": 0.81,
-"s": [
-[
-0.0,
-"Revenons en Amérique du Nord."
-]
-]
-},
-"trans-revenir-amsud": {
 "d": 1.76,
-"h": "6791454db7",
-"r": 0.76,
-"s": [
-[
-0.0,
-"Revenons en Amérique du Sud."
-]
-]
-},
-"trans-revenir-asie": {
-"d": 1.52,
-"h": "bcc192a5f0",
+"h": "7310fdef90",
 "r": 0.62,
 "s": [
 [
 0.0,
-"Revenons en Asie."
+"Et maintenant, revenons en Afrique."
+]
+]
+},
+"trans-revenir-amnord": {
+"d": 2.08,
+"h": "e6835df2fe",
+"r": 0.63,
+"s": [
+[
+0.0,
+"Et maintenant, revenons en Amérique du Nord."
+]
+]
+},
+"trans-revenir-amsud": {
+"d": 2.32,
+"h": "cffc33b3e1",
+"r": 0.7,
+"s": [
+[
+0.0,
+"Et maintenant, revenons en Amérique du Sud."
+]
+]
+},
+"trans-revenir-asie": {
+"d": 2.0,
+"h": "9b479a9850",
+"r": 0.79,
+"s": [
+[
+0.0,
+"Et maintenant, revenons en Asie."
 ]
 ]
 },
 "trans-revenir-europe": {
-"d": 1.6,
-"h": "42f15da9c3",
-"r": 0.5,
+"d": 1.76,
+"h": "627e0ce3f9",
+"r": 0.6,
 "s": [
 [
 0.0,
-"Revenons en Europe."
+"Et maintenant, revenons en Europe."
 ]
 ]
 },
 "trans-revenir-oceanie": {
-"d": 1.76,
-"h": "e04d56dbe0",
-"r": 0.69,
+"d": 2.16,
+"h": "0f3796b68f",
+"r": 0.73,
 "s": [
 [
 0.0,
-"Revenons en Océanie."
+"Et maintenant, revenons en Océanie."
 ]
 ]
 },
@@ -14431,27 +14999,28 @@
 ]
 },
 "visite-asie-resistances-04": {
-"d": 20.88,
-"h": "fb50409b7a",
+"d": 18.88,
+"h": "84e4cb310c",
 "n": [
-"Phùng"
+"Phùng",
+"Thất"
 ],
-"r": 0.76,
+"r": 0.82,
 "s": [
 [
 0.0,
 "L'appel Cần Vương."
 ],
 [
-1.36,
+1.6,
 "En juillet 1885, après l'échec d'une attaque contre les troupes françaises à Huế, le régent Tôn Thất Thuyết emmène l'empereur Hàm Nghi dans les montagnes et appelle en son nom à aider le roi."
 ],
 [
-11.97,
+11.03,
 "Des lettrés lèvent des bandes armées."
 ],
 [
-13.67,
+12.61,
 "Hàm Nghi est capturé en 1888 et exilé en Algérie, Phan Đình Phùng résiste jusqu'en 1896."
 ]
 ]

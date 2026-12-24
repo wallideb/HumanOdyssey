@@ -94,7 +94,8 @@ if __name__ == '__main__':
         voix = m.get_state_for_audio_prompt(VOIX); ore = Oreille(); hz = m.sample_rate
     for id_, P, D, h in F:
         PH = [ore.attendu(d) for d in D]; best = None; brut = set()
-        for graine in range(3 if o.lot == 'films' else 2):
+        for graine in range(6):
+            if graine >= (3 if o.lot == 'films' else 2) and best[1] >= .6: break   # au-delà : une phrase n'est toujours pas passée
             torch.manual_seed(graine); a = m.generate_audio(voix, ' '.join(dire(p, brut) for p in P)).reshape(-1).numpy(); r, T, lien = aligner(PH, ore.entendu(a, hz), len(a) / hz)
             N = notes_noms(ore, P, PH, lien); mal = {n for n, v in N.items() if v < .5}; note = r + (sum(N.values()) / len(N) if N else 1) - .3 * len(mal)
             if best is None or note > best[0]: best = note, r, T, a, mal

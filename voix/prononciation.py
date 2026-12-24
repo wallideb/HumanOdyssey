@@ -4,6 +4,7 @@ enregistrement, un nom qui passe mal est redit sans sa graphie, et la meilleure 
 import re
 # mot exact (majuscules comprises) → graphie lue
 NOMS = {
+ 'Đại': 'Daï', 'Huế': 'Hué', 'Hàm Nghi': 'Hame Ngui', 'Đình': 'Dine', 'Phùng': 'Foung', 'Thuyết': 'Touyette', 'Cộng': 'Congue', 'Đorđe': 'Djordjé', 'Şahin': 'Chahine', 'Enez-Kıyıköy': 'Énèze Quieuï-Queuï', 'Divača': 'Divatcha',   # lettres que la voix ne connaît pas : elle sautait la suite de la phrase
  'Aberdeen': 'Aberdine', 'Abimael': 'Abimaël', 'Aceh': 'Atché', 'Adena': 'Adina', 'ADN': 'A dé enne', 'Agaja': 'Agadja', 'Agustín': 'Agoustine',
  'Agüeybaná': 'Agouéïbana', 'Ahuízotl': 'Aouissotle', 'Aibak': 'Aïbaque', 'Aimberê': 'Aïmbéré', 'Aizong': 'Aïdzongue', 'Ajudá': 'Ajouda', 'Al-Masudi': 'Al-Massoudi',
  'Alauddin': 'Alaouddine', 'Albornoz': 'Albornoze', 'Alfonsín': 'Alfonnsine', 'Aluli': 'Alouli', 'Alutiiq': 'Aloutique', 'Amaru': 'Amarou', 'An Lushan': 'Anne Louchane',
@@ -119,7 +120,7 @@ NOMS = {
  'Palenque': 'Palennqué', 'Palmares': 'Palmarès', 'Paléo-Inuits': 'Paléo-Inouites', 'Panguna': 'Pangouna', 'Panmunjeom': 'Panne-moune-djome', 'Paquisha': 'Paquicha',
  'Paracas': 'Paracasse', 'Parameswara': 'Paraméssouara', 'Parker': 'Parqueur', 'Pasai': 'Passaï', 'Patuxet': 'Patuxète', 'Paw': 'Po', 'Pearl': 'Peurle',
  'Pearse': 'Pirse', 'Pelantaru': 'Pélanntarou', 'Pemulwuy': 'Pémoulouoï', 'Pequots': 'Pécots', 'Petreius': 'Pétréïousse', 'Petrović': 'Pétrovitche', 'Petén': 'Pétène',
- 'Peñón': 'Pégnone', 'Phan': 'Fane', 'Phodrang': 'Podrangue', 'Phùng': 'Foungue', 'Piailug': 'Piaïlougue', 'Pichincha': 'Pitchinntcha', 'Pieterszoon': 'Piteurzone',
+ 'Peñón': 'Pégnone', 'Phan': 'Fane', 'Phodrang': 'Podrangue', 'Piailug': 'Piaïlougue', 'Pichincha': 'Pitchinntcha', 'Pieterszoon': 'Piteurzone',
  'Pikillacta': 'Piquiyacta', 'Pine': 'Païne', 'Pitcairn': 'Pitquerne', 'Piura': 'Pioura', 'Piłsudski': 'Pilsoudsqui', 'Plumerillo': 'Ploumériyo',
  'Pocahontas': 'Pocaontasse', 'Porajmos': 'Poraïmosse', 'Poundmaker': 'Paoundméqueur', 'Poverty': 'Poverti', 'Poverty Point': 'Poverti Poïnnte', 'Powhatan': 'Pohatane',
  'Preto': 'Préto', 'Prieta': 'Priéta', 'Princip': 'Prinntsip', 'Prithviraj': 'Pritviradje', 'Priština': 'Prichtina', 'Prophetstown': 'Profètestaoune',
@@ -154,7 +155,7 @@ NOMS = {
  'Tariácuri': 'Tariacouri', 'Tawantinsuyu': 'Tawanntinnsouyou', 'Taïnos': 'Taïnosse', 'Te': 'Té', 'Tecumseh': 'Técoumsé', 'Temenggong': 'Téménegongue',
  'Temüjin': 'Témudjine', 'Tenamaztle': 'Ténamastlé', 'Tenochtitlan': 'Ténotchtitlane', 'Teotihuacan': 'Téoti-ouakane', 'Teouma': 'Téouma', 'Tepe': 'Tépé',
  'Terepaima': 'Térépaïma', 'Tewodros': 'Téwodrosse', 'Texcoco': 'Tescoco', 'Thaba': 'Taba', 'Thanjavur': 'Tanndjavour', 'Thibaw': 'Tibo', 'Thonburi': 'Tonnbouri',
- 'Three': 'Sri', 'Thurn': 'Tourne', 'Thuyết': 'Tuyète', 'Thái': 'Taï', 'Thăng': 'Tangue', 'Thất': 'Tate', "Tian'anmen": 'Tiane-ane-mène', 'Tianyuan': 'Tiane-Youane',
+ 'Three': 'Sri', 'Thurn': 'Tourne', 'Thái': 'Taï', 'Thăng': 'Tangue', 'Thất': 'Tate', "Tian'anmen": 'Tiane-ane-mène', 'Tianyuan': 'Tiane-Youane',
  'Tiaraju': 'Tiarajou', 'Tichitt': 'Tichite', 'Timbers': 'Timmbeurse', 'Timoja': 'Timodja', 'Timur': 'Timour', 'Tippecanoe': 'Tipicanou', 'Tipu': 'Tipou',
  'Tiradentes': 'Tiradènetesse', 'Tisquesusa': 'Tisquéssoussa', 'Tiwanaku': 'Tiwanakou', 'Tjibaou': 'Djibaou', 'Tlacopan': 'Tlacopane', 'Tlaxcala': 'Tlascala',
  'Tlaxcaltèques': 'Tlascaltèques', 'Tlingits': 'Tlinnguites', 'Toghrul': 'Togroule', 'Tohu': 'Tohou', 'Tolosa': 'Tolossa', 'Tomebamba': 'Tomébamba',

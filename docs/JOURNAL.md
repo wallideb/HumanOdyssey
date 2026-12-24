@@ -1059,3 +1059,8 @@ Audit par clics réels (`AUDIT_BASE=https://wallideb.github.io/HumanOdyssey/dev/
   - **Voix des événements** quel que soit le contexte (carton, point touché, visite, « Suivre un pays » en Complet), des visites, et **liaisons entre
     continents** dans « une période, plusieurs continents » et après un choix de fin de scène. La voix finie, « Enchaîner » reprend.
   - Enregistrement : événements et visites en mode quantifié (1,8 fois plus rapide, même hauteur, timbre à 0,7 dB près), 40 kbit/s.
+  - Relecture avant dev : durée de chaque phrase comparée à la longueur de son texte (2 223 phrases) → deux événements vietnamiens où la voix sautait un
+    morceau (lettres « Đ », « ế » inconnues du modèle) : graphies ajoutées, sons refaits ; l'enregistreur insiste jusqu'à six fois si une phrase ne passe pas.
+    Bouton voix du panneau des visites : téléphone seulement (il poussait « Enchaîner » hors du cadre sur ordinateur). Tests : voix, téléphone simulé, film
+    interactif, site, film (70), accueil (83), cartes (12), signalement (28), audit par clics des trois pages publiées. 852 sons ; les
+    événements du mode Complet suivent.

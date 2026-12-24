@@ -65,9 +65,9 @@
  {
   "id": "guide-monde-4",
   "titre": "monde-4",
-  "texte": "En bas, la frise déplace dans le temps. En exploration libre, chaque événement s'ouvre en carton ; « Enchaîner » les fait défiler sans s'arrêter.",
-  "voix": "En bas, la frise déplace dans le temps. En exploration libre, chaque événement s'ouvre en carton. Enchaîner les fait défiler sans s'arrêter.",
-  "s": 11.1
+  "texte": "En bas, la frise déplace dans le temps. En exploration libre, chaque événement s'ouvre en carton, et la voix le raconte ; « Enchaîner » les fait défiler sans s'arrêter.",
+  "voix": "En bas, la frise déplace dans le temps. En exploration libre, chaque événement s'ouvre en carton, et la voix le raconte. Enchaîner les fait défiler sans s'arrêter.",
+  "s": 12.7
  },
  {
   "id": "guide-monde-5",

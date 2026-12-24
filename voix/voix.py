@@ -93,7 +93,7 @@ CONTINENTS = {'europe': ("l'Europe", 'en Europe'), 'asie': ("l'Asie", 'en Asie')
               'amsud': ("l'Amérique du Sud", 'en Amérique du Sud'), 'oceanie': ("l'Océanie", 'en Océanie')}
 def transitions():   # liaisons entre continents : parcours « une période, plusieurs continents » et choix en fin de scène
     M = {'debut': "Commençons par {0}.", 'alors': "Que se passe-t-il à la même époque {1} ?", 'retour': "Revenons au début de la période, cette fois {1}.", 'fin': "Et pour finir, la même période {1}.",
-         'apres': "L'an mille est passé. Voyons la suite, {1}.", 'revenir': "Revenons {1}."}
+         'apres': "L'an mille est passé. Voyons la suite, {1}.", 'revenir': "Et maintenant, revenons {1}."}
     L = [('%s-%s' % (k, c), m.format(*n)) for k, m in M.items() for c, n in CONTINENTS.items()] + [('bilan', 'Le parcours est terminé : vous avez suivi la même période sur chaque continent choisi.')]
     return [{'id': 'trans-' + k, 'titre': k, 'texte': t, 'voix': parle(t), 's': duree(parle(t))} for k, t in L]
 def guides():

@@ -16,5 +16,5 @@ Durées estimées à 14 signes par seconde.
 | Événements de l’Essentiel | 276 | 78 989 | 99 min 48 |
 | Autres événements | 839 | 209 064 | 265 min 14 |
 | Visites guidées | 265 | 93 945 | 118 min 07 |
-| Guides de première visite | 16 | 2 081 | 2 min 38 |
-| **Total** | 1566 | 423 811 | 536 min 49 |
+| Guides de première visite | 16 | 2 104 | 2 min 40 |
+| **Total** | 1566 | 423 924 | 536 min 57 |

@@ -212,44 +212,44 @@
  {
   "id": "trans-revenir-europe",
   "titre": "revenir-europe",
-  "texte": "Revenons en Europe.",
-  "voix": "Revenons en Europe.",
-  "s": 1.7
+  "texte": "Et maintenant, revenons en Europe.",
+  "voix": "Et maintenant, revenons en Europe.",
+  "s": 2.8
  },
  {
   "id": "trans-revenir-asie",
   "titre": "revenir-asie",
-  "texte": "Revenons en Asie.",
-  "voix": "Revenons en Asie.",
-  "s": 1.6
+  "texte": "Et maintenant, revenons en Asie.",
+  "voix": "Et maintenant, revenons en Asie.",
+  "s": 2.6
  },
  {
   "id": "trans-revenir-afrique",
   "titre": "revenir-afrique",
-  "texte": "Revenons en Afrique.",
-  "voix": "Revenons en Afrique.",
-  "s": 1.8
+  "texte": "Et maintenant, revenons en Afrique.",
+  "voix": "Et maintenant, revenons en Afrique.",
+  "s": 2.9
  },
  {
   "id": "trans-revenir-amnord",
   "titre": "revenir-amnord",
-  "texte": "Revenons en Amérique du Nord.",
-  "voix": "Revenons en Amérique du Nord.",
-  "s": 2.4
+  "texte": "Et maintenant, revenons en Amérique du Nord.",
+  "voix": "Et maintenant, revenons en Amérique du Nord.",
+  "s": 3.5
  },
  {
   "id": "trans-revenir-amsud",
   "titre": "revenir-amsud",
-  "texte": "Revenons en Amérique du Sud.",
-  "voix": "Revenons en Amérique du Sud.",
-  "s": 2.4
+  "texte": "Et maintenant, revenons en Amérique du Sud.",
+  "voix": "Et maintenant, revenons en Amérique du Sud.",
+  "s": 3.4
  },
  {
   "id": "trans-revenir-oceanie",
   "titre": "revenir-oceanie",
-  "texte": "Revenons en Océanie.",
-  "voix": "Revenons en Océanie.",
-  "s": 1.8
+  "texte": "Et maintenant, revenons en Océanie.",
+  "voix": "Et maintenant, revenons en Océanie.",
+  "s": 2.9
  },
  {
   "id": "trans-bilan",

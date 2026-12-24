@@ -5,9 +5,9 @@
   python3 voix/enregistrer.py films [--filtre film-europe] [--majeurs] [--part 0/4]   (films, transitions, evenements, visites) seuls les textes changés sont refaits ; --part : partage entre processus
 Chaque scène est dite d'un seul tenant (phrase par phrase, la voix est saccadée), puis réécoutée : un modèle transcrit les phonèmes, comparés à
 ceux du texte (espeak-ng). Une scène où une phrase ou un passage manque, ou un nom propre passe mal, est redite (trois fois au plus,
-deux hors des films, six si un passage manque encore) ; le nom fautif est alors dit sans sa graphie, et la meilleure version est gardée. L'instant de chaque phrase vient de cette comparaison.
+deux hors des films, dix si un passage manque encore) ; le nom fautif est alors dit sans sa graphie, et la meilleure version est gardée. L'instant de chaque phrase vient de cette comparaison.
 index.json : id → {d: durée (s), h: empreinte, r: ressemblance de la phrase la moins bien reconnue, n: noms mal passés, s: [[instant, sous-titre], …]}."""
-import argparse, bisect, difflib, fcntl, hashlib, io, json, os, re, subprocess, sys, wave
+import argparse, fcntl, hashlib, io, json, os, re, subprocess, sys, wave
 ICI = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, ICI)
 from voix import parle
 from prononciation import NOMS, cardinal
@@ -54,12 +54,23 @@ class Oreille:
             if c != q and not self.v[c].startswith('<'): o += [(z, i * k) for z in reduit(self.v[c])]
             q = c
         return o
+def apparier(A, B):   # alignement global (Needleman-Wunsch) → {position dans A : position dans B} des sons identiques ; difflib se perd quand une date se répète
+    import numpy as np
+    b = np.array(list(B) or [''], dtype='U1')[:len(B)]; J = np.arange(len(B) + 1); S = np.zeros((len(A) + 1, len(B) + 1), int); S[0] = -J; lien = {}
+    for i, a in enumerate(A, 1):
+        S[i, 0] = -i; S[i, 1:] = np.maximum(S[i - 1, :-1] + np.where(b == a, 2, -1), S[i - 1, 1:] - 1); S[i] = np.maximum.accumulate(S[i] + J) - J
+    i, j = len(A), len(B)
+    while i and j:
+        if S[i, j] == S[i - 1, j - 1] + (2 if A[i - 1] == B[j - 1] else -1):
+            i -= 1; j -= 1
+            if A[i] == B[j]: lien[i] = j
+        elif S[i, j] == S[i - 1, j] - 1: i -= 1
+        else: j -= 1
+    return lien
 def aligner(P, H, duree):   # P : phonèmes attendus de chaque phrase ; H : entendus → (ressemblance de la phrase la plus faible, instant de chaque phrase, correspondance, plus long passage sauté)
-    A = ''.join(P); B = ''.join(h for h, _ in H); lien = {}
-    trou = i0 = j0 = 0
-    for i, j, n in difflib.SequenceMatcher(None, A, B, autojunk=False).get_matching_blocks():
-        for k in range(n): lien[i + k] = j + k
-        if n > 2 or not n: trou = max(trou, i - i0 - (j - j0)); i0, j0 = i + n, j + n   # suites de moins de trois sons : hasard
+    A = ''.join(P); lien = apparier(A, ''.join(h for h, _ in H)); trou = i0 = j0 = 0
+    for i in [k for k in sorted(lien) if lien.get(k + 1) == lien[k] + 1 and lien.get(k + 2) == lien[k] + 2] + [len(A)]:   # trois sons de suite : passage reconnu pour sûr
+        j = lien.get(i, len(H)); trou = max(trou, i - i0 - (j - j0)); i0, j0 = i + 3, j + 3
     r, T, a = 1.0, [], 0
     for p in P:
         z = [i for i in range(a, a + len(p)) if i in lien]; r = min(r, (len(z) + 2) / (len(p) + 2))
@@ -80,6 +91,7 @@ def essai():
     r, T, _, trou = aligner(['abcdefgh', 'ijklmnop'], [(c, i / 10) for i, c in enumerate('abcdefghijklmnop')], 1.6); assert r == 1 and trou == 0 and T[0] == 0 and abs(T[1] - .68) < .01
     assert aligner(['abcdefgh', 'ijklmnop'], [(c, i / 10) for i, c in enumerate('abcdefgh')], .8)[0] < .3   # phrase absente
     assert aligner(['abcdefghijklmnop'], [(c, i / 10) for i, c in enumerate('abcdmnop')], .8)[3] == 8   # passage sauté
+    d = 'en1878puisonen1879puisdeuxen1880fin'; assert len(apparier(d, d[:9] + d[18:])) == len(d) - 9   # dates qui se ressemblent
     assert phrases('Selon G. A. Robinson, non. En 146 av. J.-C. Rome gagne.') == ['Selon G. A. Robinson, non.', 'En 146 av. J.-C.', 'Rome gagne.']
 
 if __name__ == '__main__':
@@ -98,12 +110,12 @@ if __name__ == '__main__':
         voix = m.get_state_for_audio_prompt(VOIX); ore = Oreille(); hz = m.sample_rate
     for id_, P, D, h in F:
         PH = [ore.attendu(d) for d in D]; best = None; brut = set()
-        for graine in range(6):
-            if graine >= (3 if o.lot == 'films' else 2) and best[1] >= .6 and not best[5]: break   # au-delà : une phrase n'est toujours pas passée
+        for graine in range(10):
+            if graine >= (3 if o.lot == 'films' else 2) and best[1] >= .7 and not best[5]: break   # au-delà : une phrase n'est toujours pas passée
             torch.manual_seed(graine); a = m.generate_audio(voix, ' '.join(dire(p, brut) for p in P)).reshape(-1).numpy(); r, T, lien, trou = aligner(PH, ore.entendu(a, hz), len(a) / hz)
-            N = notes_noms(ore, P, PH, lien); mal = {n for n, v in N.items() if v < .5}; note = r + (sum(N.values()) / len(N) if N else 1) - .3 * len(mal) - .5 * (trou >= 12)
-            if best is None or note > best[0]: best = note, r, T, a, mal, trou >= 12
-            if r >= .7 and not mal and trou < 12: break
+            N = notes_noms(ore, P, PH, lien); mal = {n for n, v in N.items() if v < .5}; note = r + (sum(N.values()) / len(N) if N else 1) - .3 * len(mal) - .5 * (trou >= 8)
+            if best is None or note > best[0]: best = note, r, T, a, mal, trou >= 8
+            if r >= .7 and not mal and trou < 8: break
             brut ^= mal
         _, r, T, a, mal, trou = best; S = []
         for t, p in zip(T, P):

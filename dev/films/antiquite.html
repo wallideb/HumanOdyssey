@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-2ZgUPpafE8Emx5guesoco9N/XexosxLL2dwUCdRLn4I=' 'sha256-SMVcjHTe81eZ4eZRV+HEiP4kV02sy0/svTdVo9U/cqo=' 'sha256-d/UroYAWmDbROsv7g8+HRbv2Ux/kZoFe5O6uaaKxm7g=' 'sha256-qs+7Dqn+nF8YAEN0Axf6AIE3ZKsLQPNP7RJ4ysVW7Ak='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://*.wikimedia.org; media-src 'self' blob:; font-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-+Q8koHrOMJ+5Bij02TGS3HTShye3zauxcXDxNVSZgbA=' 'sha256-2ZgUPpafE8Emx5guesoco9N/XexosxLL2dwUCdRLn4I=' 'sha256-SMVcjHTe81eZ4eZRV+HEiP4kV02sy0/svTdVo9U/cqo=' 'sha256-d/UroYAWmDbROsv7g8+HRbv2Ux/kZoFe5O6uaaKxm7g='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://*.wikimedia.org; media-src 'self' blob:; font-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex">
 <script>window.ATLAS_SAME_TAB=true;try{var P=JSON.parse(sessionStorage.getItem("atlas-photo")||"null");sessionStorage.removeItem("atlas-photo");if(P&&Date.now()-P.t<15000&&P.to===location.pathname){window.ATLAS_PHOTO=P;var d=document.documentElement;d.classList.add("ak-noveil","ak-photo");d.style.setProperty("--ak-photo","url("+JSON.stringify(P.src)+")");setTimeout(atlasPhotoFin,4000)}}catch(e){}function atlasPhotoFin(){var d=document.documentElement;if(!d.classList.contains("ak-photo")||d.classList.contains("ak-photo-fin"))return;d.classList.add("ak-photo-fin");setTimeout(function(){d.classList.remove("ak-photo","ak-photo-fin");d.style.removeProperty("--ak-photo")},600)}</script>
@@ -904,7 +904,7 @@ const TEL=atlasTel(); // téléphone, debout ou couché (règle du kit)
 let cardVu=-1, cardH=300, cardW=400, bannerBox=null, subBox=null; // téléphone : plan dont le carton a été fermé par la flèche ; hauteur du carton ; boîtes du bandeau et du sous-titre (mesurées quand ils changent)
 /* phrases : coupure après . ! ? suivie d'une majuscule, sauf après une abréviation (« av. J.-C. ») */
 function phrases(t){ const o=[]; let a=0; const re=/[.!?»]\s+(?=[«A-ZÀ-ÖØ-Þ])/g; let m;
- while((m=re.exec(t))){ const avant=t.slice(a,m.index+1); if(/\b(av|apr|env|cf|St|S)\.$/.test(avant)) continue; o.push(avant.trim()); a=m.index+m[0].length; }
+ while((m=re.exec(t))){ const avant=t.slice(a,m.index+1); if(/(\b(av|apr|env|cf|St)|\s[A-HJ-UWYZ])\.$/.test(avant)) continue; o.push(avant.trim()); a=m.index+m[0].length; }
  if(a<t.length) o.push(t.slice(a).trim());
  // phrase de plus de 200 signes : coupée à ses points-virgules et deux-points (sous-titre de six lignes sur téléphone, carte masquée)
  return o.filter(Boolean).flatMap(x=>{ if(x.length<=200) return [x]; const r=[]; let c=""; for(const q of x.split(/(?<=[\s\u00a0][;:])\s+/)){ if(c&&c.length>=60&&q.length>=60){ r.push(c); c=q; } else c=c?c+" "+q:q; } r.push(c); return r; }); }

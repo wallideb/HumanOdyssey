@@ -83,15 +83,15 @@ if __name__ == '__main__':
     o = ap.parse_args(); essai(); k, n = map(int, o.part.split('/')); os.makedirs(o.sortie, exist_ok=True); idx = o.sortie + '/index.json'
     lire = lambda: json.load(open(idx, encoding='utf-8')) if os.path.exists(idx) else {}
     lot = json.load(open(ICI + '/scripts/%s.json' % o.lot, encoding='utf-8')); I = lire(); F = []
-    for x in lot:
-        if o.majeurs and not x.get('majeur'): continue
+    for i, x in enumerate(lot):
+        if i % n != k or o.majeurs and not x.get('majeur'): continue   # partage fixe : deux processus ne prennent jamais le même texte
         P = phrases(x['texte'] if o.lot == 'films' else x['voix']); D = [dire(p) for p in P]; h = hashlib.md5(json.dumps([VOIX, MODELE, P, D]).encode()).hexdigest()[:10]
         if x['id'].startswith(o.filtre) and not (I.get(x['id'], {}).get('h') == h and os.path.exists(o.sortie + '/' + x['id'] + '.mp3')): F.append((x['id'], P, D, h))
-    F = F[k::n]
     if F:
         import torch; torch.set_num_threads(1)   # un fil par processus : lancer autant de parts que de cœurs
         from pocket_tts import TTSModel
-        m = TTSModel.load_model(language=MODELE); voix = m.get_state_for_audio_prompt(VOIX); ore = Oreille(); hz = m.sample_rate
+        m = TTSModel.load_model(language=MODELE, quantize=o.lot != 'films')   # quantifié : 1,8 fois plus rapide, même hauteur, timbre à 0,7 dB près (24 décembre 2026)
+        voix = m.get_state_for_audio_prompt(VOIX); ore = Oreille(); hz = m.sample_rate
     for id_, P, D, h in F:
         PH = [ore.attendu(d) for d in D]; best = None; brut = set()
         for graine in range(3 if o.lot == 'films' else 2):

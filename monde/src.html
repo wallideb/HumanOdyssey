@@ -939,7 +939,7 @@ function setG(t){ g=clamp(t,0,TOTAL-.01); off={dl:0,dp:0,dz:1}; det=null; bulleC
 /* saut : tout l'affichage est recalculé à partir du seul instant g (année, caméra, carton, bandeau, sous-titre, étincelles) */
 function doSeek(t){ TOURP=null; CAR.k="~"; if(FIL&&!FIL.L.includes(stateAt(t).p.i)) FIL=null; intro=null; if(mode!=="film"){ started=true; setMode("film"); } closeFiche(); setG(t); }
 function seek(t){ doSeek(t); render(); dirty=false; }
-function play(){ if(mode==="title") return RESUME?voler():begin(); if(mode==="ask"||mode==="vol") return begin(0); if(mode==="end") doSeek(0); if(mode==="libre"){ if(LIB.muet&&(resteVoix()>.5||TOUR&&TOUR.v)) LIB.muet=false; else repartir(); } intro=null; if(!AC) audio(); playing=true; lastT=performance.now(); repos.on(); setPlayUI(); dirty=true; }
+function play(){ if(mode==="title") return RESUME?voler():begin(); if(mode==="ask"||mode==="vol") return begin(0); if(mode==="end") doSeek(0); if(mode==="libre"){ if((LIB.muet||AUTO)&&(resteVoix()>.5||TOUR&&TOUR.v)) LIB.muet=false; else repartir(); }   /* carton ou étape en cours de lecture : la voix reprend où elle en était */ intro=null; if(!AC) audio(); playing=true; lastT=performance.now(); repos.on(); setPlayUI(); dirty=true; }
 /* auto : arrêt sur un carton ou geste sur le globe ; la voix du carton ou de l'étape continue. Sinon (bouton, Espace) elle s'arrête aussi. */
 function pause(auto){ if(intro){ intro=null; } if(auto!==true&&mode==="libre"&&LIB) LIB.muet=true; TRANS=null; playing=false; repos.off(); setPlayUI(); dirty=true; }
 /* signaler une erreur : drapeau de la barre d'outils (fenêtre commune : atlasSignaler, atlas-menu.js) ; objet = chapitre et année affichés */
@@ -960,7 +960,9 @@ function transition(k){ const a=window.ATLAS_TRANS&&ATLAS_TRANS[k]; if(!a) retur
 /* à chaque image : fait avancer la voix en cours hors des films ; vrai si elle occupe le lecteur */
 function voixLibre(dt){ if(document.hidden||!voixOn()) return false;
  if(TRANS){ TRANS.t+=atlasVoix.pas("voix/"+TRANS.a[1],TRANS.t,TRANS.a[0],dt,1); if(TRANS.t>=TRANS.a[0]+.2) TRANS=null; dirty=true; return true; }
- if(mode!=="libre"||!LIB||LIB.muet) return false;
+ if(mode!=="libre"||!LIB) return false;
+ if(LIB.fev){ const a=LIB.fev.a; if(LIB.ft<a[0]) LIB.ft+=atlasVoix.pas("voix/"+a[1],LIB.ft,a[0],dt*speed,speed); return true; }   // événement ouvert en fiche (point touché sur le globe)
+ if(LIB.muet) return false;
  if(TOUR&&TOUR.v){ const a=sonEtape(); if(!a) return false; if(!LIB.fly||TOUR.lu>0) TOUR.lu+=atlasVoix.pas("voix/"+a[1],TOUR.lu-.2,a[0],dt*speed,speed); return true; }
  const E=LIB.ev; if(!E||!E.a) return false; if(LIB.vt<E.a[0]) LIB.vt+=LIB.fly&&LIB.vt<=0?0:atlasVoix.pas("voix/"+E.a[1],LIB.vt,E.a[0],dt*speed,speed); return true; }
 const sonEtape=()=>{ const s=TOUR.v.steps[TOUR.i], L=[TOUR.i===0&&!TOUR.intro?TOUR.v.a:null,s[7]].filter(Boolean); return voixOn()&&L[0]||null; };   // première étape : l'introduction de la visite d'abord
@@ -1140,7 +1142,7 @@ else { for(const k of Object.keys(CONT)){ const ici=k===FILM.carte, a=el("button
 // source d'une scène : « f:Titre » / « e:Titre » (Wikipédia en français / en anglais) ou [titre, adresse] (autre source)
 const srcLien=x=>typeof x!=="string"?[x[0],x[1]]:[x.slice(2),"https://"+(x[0]==="f"?"fr":"en")+".wikipedia.org/wiki/"+encodeURIComponent(x.slice(2).replace(/ /g,"_"))];
 let FB=null; function mesureFiche(){ const w=fiche.offsetWidth, sheet=w>W*.7; FB=[fiche.offsetLeft/2,(fiche.offsetTop+70)/2,sheet]; stage.classList.toggle("f-fo",sheet); dirty=true; }   // 70 : barre du haut
-function closeFiche(){ stage.classList.remove("f-fo"); fiche.classList.remove("f-court"); if(fiche.classList.contains("is-open")){ fiche.classList.remove("is-open"); dirty=true; } }
+function closeFiche(){ if(LIB) LIB.fev=null; stage.classList.remove("f-fo"); fiche.classList.remove("f-court"); if(fiche.classList.contains("is-open")){ fiche.classList.remove("is-open"); dirty=true; } }
 function openFiche(hit){
  pause(); fiche.textContent=""; fiche.classList.remove("f-court"); let name,dates,lead,col,src,srcLab,pt;
  if(hit.V||hit.R&&hit.R.x) return ficheLibre(hit);
@@ -1254,10 +1256,10 @@ function suivre(c,k){ const X=XF[c], D=X.det[k], cpl=XMODE==="complet"; let ll=L
  // d'ailleurs qui le concernent (GLOBAL, « Dans le monde » : la caméra reste sur l'étape précédente)
  const L=D.ev.filter(e=>e[0]>=XY0).map(e=>({y:e[0],ll:e[5]!=null&&e[6]!=null?[e[5],e[6]]:null,t:e[3],x:e[4],s:e[8]?srcLU(e[8])||[]:[]}));
  if(cpl){ const ids=new Set(["M:"+k,...D.lks]);
-  for(const E of XEV||[]) if(E.y>=XY0&&!L.some(o=>o.y===E.y)){ const v=E.v.find(v=>v[0]===c&&(ids.has(v[6])||(v[7]||[]).some(x=>ids.has(x)))); if(v) L.push({y:E.y,ll:E.ll,t:v[1],x:v[2],s:v[8]?[].concat(Array.isArray(v[8][0])?v[8]:[v[8]]).map(srcLU).filter(Boolean).flat():[]}); }
+  for(const E of XEV||[]) if(E.y>=XY0&&!L.some(o=>o.y===E.y)){ const v=E.v.find(v=>v[0]===c&&(ids.has(v[6])||(v[7]||[]).some(x=>ids.has(x)))); if(v) L.push({y:E.y,ll:E.ll,t:v[1],x:v[2],s:v[8]?[].concat(Array.isArray(v[8][0])?v[8]:[v[8]]).map(srcLU).filter(Boolean).flat():[],a:v===E.v[0]?E.a:null}); }
   for(const i of D.gi||[]){ const g=X.gl[i]; if(g[0]>=XY0) L.push({y:g[0],ll:null,t:g[2],x:g[3],s:[],m:1}); }
   L.sort((a,b)=>a.y-b.y||(a.m||0)-(b.m||0)); }
- const steps=L.map(o=>{ if(o.ll) ll=o.ll; return [o.y,ll[0],ll[1],o.m?"Dans le monde":D.n,o.t,o.x,o.s]; });
+ const steps=L.map(o=>{ if(o.ll) ll=o.ll; return [o.y,ll[0],ll[1],o.m?"Dans le monde":D.n,o.t,o.x,o.s,o.a||null]; });
  if(!steps.length) return; TOUR={id,i:0,v:{id,pays:1,carte:FILM.carte,title:"Suivre : "+D.n,intro:"L'histoire de "+D.n+" étape par étape : la caméra et l'horloge suivent chaque événement"+(cpl?" ; en mode Complet, avec les événements de la carte qui le touchent et ceux d'ailleurs qui le concernent.":"."),steps}}; etape(0); }
 function libre(y,cam){ if(!window.ATLAS_EXPLO) return; if(playing||intro) pause(); closeFiche(); subP.hidden=true; uSub=null; subBox=null; const V=VIEW||{};
  LIB={y:clamp(y||XY0,XY0,XY1),ll:cam?cam.ll:V.ll||[10,30],z:clamp(cam?cam.z:V.z||1,.8,9)}; LIB.zc=LIB.z; off={dl:0,dp:0,dz:1}; det=null;
@@ -1331,7 +1333,7 @@ function drawEv(y,vis,free,boxes){ const avant=new Set(XV.map(v=>v.E)), now=perf
  ctx.globalAlpha=ctxF.globalAlpha=1; ctx.textAlign="center"; }
 function ficheLibre(hit){ const head=el("header","ak-fiche__head"), flag=el("span","ak-fiche__flag"), hd=el("div"), body=el("div","ak-side__body ak-scroll"), acts=el("div","f-fiche-actions"), y=Math.round(LIB.y);
  const lien=(c,yy,t)=>{ if(!atlasPubliee("carte:"+c)) return; const a=el("a","ak-btn"); a.dataset.atlas="carte:"+c; a.dataset.atlasHash="annee="+yy; a.innerHTML=akIcon("carte",16); a.append(t); acts.appendChild(a); };
- if(hit.V){ const E=hit.V; flag.style.setProperty("--c","#ffd36b"); hd.append(el("h2","ak-fiche__name",E.v[0][1]),el("p","ak-fiche__dates",datesEv(E)));
+ if(LIB) LIB.fev=null; if(hit.V){ const E=hit.V; if(E.a){ LIB.fev=E; LIB.ft=-.2; } flag.style.setProperty("--c","#ffd36b"); hd.append(el("h2","ak-fiche__name",E.v[0][1]),el("p","ak-fiche__dates",datesEv(E)));
   if(E.im){ const fig=el("figure","ak-card__img"), img=el("img"); img.alt=E.im[4]||""; img.onerror=()=>fig.remove(); img.src=E.im[0]; fig.append(img,el("figcaption",null,(E.im[2]||"Wikimedia Commons")+(E.im[3]?", "+E.im[3]:""))); body.appendChild(fig); }
   for(const [c,t,x] of E.v){ if(E.v.length>1) body.appendChild(el("p","ak-fiche__dates","Carte "+DE[c]+(t!==E.v[0][1]?" · "+t:""))); body.appendChild(el("p","ak-fiche__lead",x)); }
   const S=E.v.flatMap(v=>v[8]?(Array.isArray(v[8])&&Array.isArray(v[8][0])?v[8]:[v[8]]):[]); if(S.length) body.appendChild(sources(S));
@@ -1515,7 +1517,7 @@ function remplirBulle(hit){ bulle.textContent=""; let nom,dt,tx;
   bulle.append(el("b",null,nom),el("span","f-bulle__d",dt)); if(tx) bulle.append(el("p",null,tx)); }
 cv.addEventListener("pointermove",e=>{ if(bulle.classList.contains("fixe")) return; if(e.pointerType!=="mouse"||playing||intro||mode!=="film"&&mode!=="libre"||pts.size||fiche.classList.contains("is-open")){ bulleCache(); return; }
  const hit=pick(e); if(!hit){ bulleCache(); cv.style.cursor=""; return; } cv.style.cursor="pointer";
- const k=hit.L?"L"+hit.L.n:hit.R?"R"+hit.R.e:"C"+hit.C.n;
+ const k=hit.L?"L"+hit.L.n:hit.V?"V"+hit.V.y+hit.V.v[0][1]:hit.R?"R"+hit.R.e:"C"+hit.C.n;
  if(k!==bulleK){ bulleK=k; remplirBulle(hit); if(hit.R&&!hit.R.x||hit.C) bulle.append(el("p",null,"Cliquez pour la fiche.")); }
  bulle.hidden=false; const r=stage.getBoundingClientRect(), bw=bulle.offsetWidth, bh=bulle.offsetHeight;
  let x=e.clientX-r.left+16, y=e.clientY-r.top+16; if(x+bw>r.width-8) x=e.clientX-r.left-bw-16; if(y+bh>r.height-8) y=e.clientY-r.top-bh-16;
@@ -1570,7 +1572,7 @@ if(RESUME){ $("#retour").lastChild.nodeValue="Revenir au résumé"; $("#segs").s
 if(stage.dataset.mode==="charge") stage.dataset.mode=mode;   /* écran-titre montré une fois rempli (sans décalage de mise en page) */
 render(); dirty=false; requestAnimationFrame(frame);
 if(window.ATLAS_PHOTO&&!ATLAS_PHOTO.relais&&window.atlasPhotoFin){ let n=0; const f=()=>terre.stats.texture||++n>70?requestAnimationFrame(()=>requestAnimationFrame(fin)):setTimeout(f,60), fin=()=>{ atlasPhotoFin(); const t=performance.now()+500; if(vol) vol.t0=t; if(LIB&&LIB.fly) LIB.fly.t0=t; }; f(); }   // photo de la page quittée : effacée quand le globe est dessiné ; le vol part de sa vue à la fin du fondu (sinon deux globes)
-window.__film={libre,ENTS,ROWS,lib:()=>LIB,actLibre,visite,etape,tour:()=>TOUR,XC,PLANS,FILM,voler,TOTAL,ACTSEG,SPARK,LOG,images:FILM_IMAGES,terre,seek,play,pause,begin,toggle,stateAt,timeOfYear,
+window.__film={points:()=>XV,libre,ENTS,ROWS,lib:()=>LIB,actLibre,visite,etape,tour:()=>TOUR,XC,PLANS,FILM,voler,TOTAL,ACTSEG,SPARK,LOG,images:FILM_IMAGES,terre,seek,play,pause,begin,toggle,stateAt,timeOfYear,
  state:()=>stateAt(g), g:()=>g, musique:()=>({charge:!!MUS.a,mort:MUS.mort,joue:!!MUS.a&&!MUS.a.paused,volume:MUS.a?+MUS.a.volume.toFixed(3):0,tics:MUS.cote,cadence:MUS.a?MUS.a.playbackRate:null}), mode:()=>mode, playing:()=>playing, frames:()=>frames,
  locate:n=>{ const V=VIEW, P=projDe(V.tflat,V.rot,V.Rz,V.cx,V.cy); for(const [R] of V.act) if(ENTS[R.e].n.includes(n)) return P(anchor(R)); for(const [C] of V.cul) if(C.n.includes(n)) return P(C.ll); return null; },
  advance:d=>{ if(mode==="film"){ advance(d); render(); dirty=false; } }, speed:()=>speed, view:()=>VIEW};

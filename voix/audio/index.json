@@ -1,4 +1,1097 @@
 {
+"evt-1000-declin-de-tiwanaku": {
+"d": 15.04,
+"h": "1d53f43209",
+"r": 0.82,
+"s": [
+[
+0.0,
+"En 1000. Déclin de Tiwanaku."
+],
+[
+2.34,
+"La société de Tiwanaku, sur le Titicaca, s'effondre vers 1010 à 1050, dates calibrées."
+],
+[
+8.03,
+"Les causes restent débattues : l'effondrement semble précéder la baisse des précipitations, la sécheresse n'en serait donc pas la cause directe."
+]
+]
+},
+"evt-1000-etienne-ier-couronne-roi-de-hongrie": {
+"d": 19.84,
+"h": "cacda0b85f",
+"r": 0.79,
+"s": [
+[
+0.0,
+"Étienne premier couronné roi de Hongrie."
+],
+[
+2.12,
+"Étienne premier est couronné roi de Hongrie le 25 décembre 1000 ou le premier janvier 1001."
+],
+[
+6.61,
+"La date exacte est inconnue, et le lieu est Esztergom ou Székesfehérvár selon les sources."
+],
+[
+11.63,
+"Il reçoit sa couronne du pape Sylvestre deux, ce qui lui confère une légitimité chrétienne reconnue, même si son pouvoir ne repose pas uniquement sur ce couronnement."
+]
+]
+},
+"evt-1000-peuplement-d-hawai": {
+"d": 14.96,
+"h": "3303db820a",
+"r": 0.82,
+"s": [
+[
+0.0,
+"Peuplement d'Hawaï."
+],
+[
+1.56,
+"Une estimation modélisée, combinant données archéologiques et paléoenvironnementales, place l'arrivée des premiers Polynésiens à Hawaï entre 940 et 1130 après Jésus-Christ, plus probablement entre 1000 et 1100."
+],
+[
+13.32,
+"La date reste débattue."
+]
+]
+},
+"evt-1005-traite-de-shanyuan": {
+"d": 10.56,
+"h": "c0756a6018",
+"r": 0.81,
+"s": [
+[
+0.0,
+"En 1005. Traité de Shanyuan."
+],
+[
+2.28,
+"Les Song achètent la paix aux Khitan des Liao par un tribut annuel de 200000 rouleaux de soie et 100000 onces d'argent."
+],
+[
+8.04,
+"La paix relative dure jusqu'en 1125."
+]
+]
+},
+"evt-1025-raid-naval-chola-contre-srivijaya": {
+"d": 8.96,
+"h": "a701b92d30",
+"r": 0.75,
+"s": [
+[
+0.0,
+"En 1025. Raid naval chola contre Srivijaya."
+],
+[
+3.69,
+"Rajendra premier envoie une flotte tamoule piller Kedah et les ports de Srivijaya qui contrôlent le détroit de Malacca."
+]
+]
+},
+"evt-1031-fin-du-califat-de-cordoue": {
+"d": 19.04,
+"h": "5810aebe75",
+"r": 0.86,
+"s": [
+[
+0.0,
+"Fin du califat de Cordoue."
+],
+[
+1.56,
+"Après la guerre civile, fitna, ouverte en 1009, au cours de laquelle Cordoue est mise à sac à plusieurs reprises, le dernier calife omeyyade, Hisham trois, est déposé en 1031 et le califat aboli."
+],
+[
+12.69,
+"Al-Andalus se fragmente en royaumes musulmans indépendants, les taïfas, que les royaumes chrétiens du Nord conquièrent ensuite peu à peu."
+]
+]
+},
+"evt-1050-chaco-canyon-centre-des-puebloans-ancestraux": {
+"d": 16.96,
+"h": "7caec418ef",
+"r": 0.82,
+"s": [
+[
+0.0,
+"En 1050. Chaco Canyon, centre des Puebloans ancestraux."
+],
+[
+3.78,
+"Les grands bâtiments du canyon sont construits surtout à partir de 1030."
+],
+[
+7.23,
+"La majorité des poutres est coupée entre 1033 et 1092."
+],
+[
+11.09,
+"Le système chacoen se délite vers 1140, peut-être sous l'effet d'une sécheresse de 50 ans commencée en 1130."
+]
+]
+},
+"evt-1050-essor-urbain-de-cahokia": {
+"d": 15.36,
+"h": "07701f8a22",
+"r": 0.82,
+"s": [
+[
+0.0,
+"Essor urbain de Cahokia. Vers 1050, une ville planifiée se forme autour de Cahokia, Illinois."
+],
+[
+5.93,
+"Sa population dépasse 10000 habitants entre 1050 et 1150, avec un pic estimé de 10000 à 20000 habitants."
+],
+[
+12.58,
+"Le site est inscrit à l'UNESCO en 1982."
+]
+]
+},
+"evt-1054-prise-d-aoudaghost": {
+"d": 8.4,
+"h": "2fd0c9060d",
+"r": 0.87,
+"s": [
+[
+0.0,
+"Prise d'Aoudaghost."
+],
+[
+1.48,
+"De 1054 à 1055, les Almoravides s'emparent d'Aoudaghost, ville alors tenue par le Ghana et porte saharienne de l'or."
+]
+]
+},
+"evt-1054-schisme-entre-eglises-d-orient-et-d-occident": {
+"d": 22.96,
+"h": "65362200ac",
+"r": 0.83,
+"s": [
+[
+0.0,
+"Schisme entre Églises d'Orient et d'Occident."
+],
+[
+2.24,
+"En 1054, le légat du pape, le cardinal Humbert de Moyenmoutier, dépose sur l'autel de Sainte-Sophie, à Constantinople, une bulle excommuniant le patriarche Michel Cérulaire."
+],
+[
+12.23,
+"Le synode du patriarche répond par une excommunication en retour."
+],
+[
+15.61,
+"Selon certains historiens, la portée réelle de cet épisode est limitée, la rupture effective étant plutôt liée à la quatrième croisade de 1204."
+]
+]
+},
+"evt-1066-bataille-de-hastings-et-conquete-normande-de-l-angleterre": {
+"d": 14.72,
+"h": "e11d3e7819",
+"r": 0.82,
+"s": [
+[
+0.0,
+"Bataille de Hastings et conquête normande de l'Angleterre."
+],
+[
+2.98,
+"Le 14 octobre 1066, l'armée anglaise est battue à Hastings par les Normands de Guillaume, dans une victoire décisive."
+],
+[
+9.99,
+"Guillaume est couronné roi d'Angleterre à l'abbaye de Westminster le 25 décembre 1066."
+]
+]
+},
+"evt-1071-bataille-de-manzikert-asie": {
+"d": 8.08,
+"h": "b442bb9034",
+"r": 0.76,
+"s": [
+[
+0.0,
+"En 1071. Bataille de Manzikert."
+],
+[
+3.19,
+"Le sultan Alp Arslan capture l'empereur byzantin : des groupes turcomans s'installent en Anatolie."
+]
+]
+},
+"evt-1096-depart-de-la-premiere-croisade": {
+"d": 12.72,
+"h": "6115ea9cd3",
+"r": 0.88,
+"s": [
+[
+0.0,
+"Départ de la première croisade."
+],
+[
+1.96,
+"Appelée par le pape Urbain deux au concile de Clermont, novembre 1095, la première croisade part en 1096 vers Constantinople et la Terre sainte."
+],
+[
+10.52,
+"Jérusalem est prise en 1099."
+]
+]
+},
+"evt-1099-les-croises-prennent-jerusalem": {
+"d": 16.0,
+"h": "4f0a0cc662",
+"r": 0.83,
+"s": [
+[
+0.0,
+"Les croisés prennent Jérusalem."
+],
+[
+2.12,
+"La première croisade prend Jérusalem le 15 juillet 1099 et fonde les États latins d'Orient : Édesse et Antioche, 1098, Jérusalem, 1099, Tripoli, 1102 à 1109, jusqu'en 1291."
+]
+]
+},
+"evt-1113-angkor-vat": {
+"d": 11.44,
+"h": "d9b2700c17",
+"r": 0.88,
+"s": [
+[
+0.0,
+"Angkor Vat."
+],
+[
+0.94,
+"Suryavarman deux, roi de 1113 à vers 1150, fait construire, en une trentaine d'années au douzième siècle, Angkor Vat, temple dédié à Vishnou et plus vaste édifice religieux du monde."
+]
+]
+},
+"evt-1121-bataille-de-didgori": {
+"d": 21.36,
+"h": "786b63267c",
+"r": 0.84,
+"s": [
+[
+0.0,
+"Bataille de Didgori."
+],
+[
+1.58,
+"En 1121, à Didgori, à une quarantaine de kilomètres à l'ouest de Tbilissi, le roi de Géorgie David quatre, dit le Bâtisseur, bat une coalition menée par les Seldjoukides et l'émir artoukide Ilghazi."
+],
+[
+13.31,
+"La victoire permet la prise de Tbilissi en 1122, dont David fait sa capitale, et ouvre ce que les historiens appellent l'âge d'or de la Géorgie médiévale."
+]
+]
+},
+"evt-1180-construction-megalithique-de-nan-madol": {
+"d": 15.44,
+"h": "be06b700b1",
+"r": 0.85,
+"s": [
+[
+0.0,
+"Construction mégalithique de Nan Madol."
+],
+[
+2.4,
+"Les constructions mégalithiques de Nan Madol, près de Pohnpei, débutent à partir de 1180 à 1200 environ, radiocarbone."
+],
+[
+9.83,
+"Les îlots eux-mêmes existent dès le huitième ou neuvième siècle."
+],
+[
+13.1,
+"Le site est inscrit à l'UNESCO en 2016."
+]
+]
+},
+"evt-1181-eglises-de-lalibela": {
+"d": 12.56,
+"h": "44f9991ae0",
+"r": 0.86,
+"s": [
+[
+0.0,
+"Églises de Lalibela."
+],
+[
+1.4,
+"Le roi zagwé Lalibela, règne vers 1181 à 1221 ou vers 1185 à 1225 selon les sources, fait tailler dans le roc onze églises à Roha, capitale zagwé qui prendra son nom."
+]
+]
+},
+"evt-1185-premier-shogunat-au-japon": {
+"d": 15.44,
+"h": "f14c6f748c",
+"r": 0.78,
+"s": [
+[
+0.0,
+"Premier shogunat au Japon."
+],
+[
+1.6,
+"Entre 1180 et 1192, Minamoto no Yoritomo met en place à Kamakura un gouvernement de guerriers, avec Dan-no-ura, 1185, et le titre de shogun, 1192."
+],
+[
+13.58,
+"La date de fondation est débattue."
+]
+]
+},
+"evt-1200-expansion-de-la-sphere-tongienne": {
+"d": 20.24,
+"h": "7056fdab6f",
+"r": 0.8,
+"s": [
+[
+0.0,
+"Expansion de la sphère tongienne."
+],
+[
+2.1,
+"La dynastie des Tui Tonga, dont le fondateur Ahoeitu est placé vers 950 par la tradition, étend son influence de Samoa et Futuna jusqu'à Niue et au-delà, jusqu'à Tuvalu, Kiribati et la Nouvelle-Calédonie."
+],
+[
+14.13,
+"L'apogée est situé entre 1200 et 1500 environ, dates approximatives issues en partie de la tradition orale."
+]
+]
+},
+"evt-1200-peuplement-de-rapa-nui-datation-discutee": {
+"d": 14.72,
+"h": "81f2bdabae",
+"r": 0.73,
+"s": [
+[
+0.0,
+"Peuplement de Rapa Nui, datation discutée."
+],
+[
+3.04,
+"Selon l'étude la plus récente, la colonisation de Rapa Nui date d'environ 1200 après Jésus-Christ."
+],
+[
+8.45,
+"Les datations anciennes, de 400 à 800, ne sont plus retenues."
+],
+[
+11.64,
+"L'origine des premiers habitants et la date restent débattues."
+]
+]
+},
+"evt-1204-quatrieme-croisade-et-empire-latin": {
+"d": 12.72,
+"h": "0ca383eeb3",
+"r": 0.8,
+"s": [
+[
+0.0,
+"Quatrième croisade et Empire latin."
+],
+[
+2.42,
+"Le 12 avril 1204, les croisés prennent Constantinople, qui est pillée pendant trois jours."
+],
+[
+7.45,
+"Baudouin premier de Flandre est couronné empereur à Sainte-Sophie, et l'Empire latin de Constantinople est fondé."
+]
+]
+},
+"evt-1206-gengis-khan": {
+"d": 8.48,
+"h": "f57129f1c3",
+"r": 0.88,
+"s": [
+[
+0.0,
+"En 1206. Gengis Khan."
+],
+[
+2.91,
+"Une assemblée des chefs de la steppe confirme à Temüjin le titre de Gengis Khan, selon la tradition sur les bords de l'Onon."
+]
+]
+},
+"evt-1206-naissance-du-sultanat-de-delhi": {
+"d": 20.16,
+"h": "239514bf68",
+"r": 0.85,
+"s": [
+[
+0.0,
+"Naissance du sultanat de Delhi."
+],
+[
+1.94,
+"À la mort de Muhammad de Ghor, assassiné en 1206, son général d'origine servile Qutb ud-Din Aibak se proclame sultan et fonde la dynastie des Esclaves, 1206 à 1290."
+],
+[
+13.59,
+"Il règne de 1206 à 1210, avec Lahore pour capitale. Iltutmish règne de 1211 à 1236."
+]
+]
+},
+"evt-1215-grande-charte-magna-carta": {
+"d": 12.96,
+"h": "2f31891dcd",
+"r": 0.86,
+"s": [
+[
+0.0,
+"Grande Charte, Magna Carta."
+],
+[
+1.62,
+"En juin 1215, le roi Jean et les barons rebelles s'accordent à Runnymede, près de Windsor, sur le texte de la Grande Charte."
+],
+[
+8.27,
+"Le roi la scelle le 15 juin 1215, et des copies officielles sont remises le 19 juin."
+]
+]
+},
+"evt-1235-bataille-de-kirina": {
+"d": 10.56,
+"h": "a34f1df718",
+"r": 0.73,
+"s": [
+[
+0.0,
+"Bataille de Kirina."
+],
+[
+1.74,
+"Vers 1235, selon la tradition, Soundiata Keïta bat Soumaoro à Kirina et fonde l'empire du Mali."
+],
+[
+7.71,
+"La tradition orale lui associe la charte du Manden."
+]
+]
+},
+"evt-1250-les-mamelouks-au-pouvoir": {
+"d": 8.0,
+"h": "10e8e194d7",
+"r": 0.83,
+"s": [
+[
+0.0,
+"Les mamelouks au pouvoir."
+],
+[
+1.76,
+"En 1250, des officiers mamelouks tuent le dernier sultan ayyoubide, Turan Shah, et prennent le pouvoir en Égypte."
+]
+]
+},
+"evt-1250-peuplement-de-la-nouvelle-zelande": {
+"d": 14.56,
+"h": "ca456af2c6",
+"r": 0.84,
+"s": [
+[
+0.0,
+"Peuplement de la Nouvelle-Zélande."
+],
+[
+2.0,
+"Les Polynésiens arrivent en Nouvelle-Zélande vers 1250 à 1300 après Jésus-Christ, venus de Polynésie orientale."
+],
+[
+8.01,
+"Une datation plus ancienne, années 50 à 150, fondée sur des os de rat est jugée aujourd'hui inexacte par la plupart des scientifiques."
+]
+]
+},
+"evt-1258-sac-de-bagdad": {
+"d": 6.64,
+"h": "76063f4b80",
+"r": 0.92,
+"s": [
+[
+0.0,
+"Sac de Bagdad. Hülegü prend Bagdad vers février 1258 et fait exécuter le dernier calife abbasside."
+]
+]
+},
+"evt-1260-ain-djalout": {
+"d": 5.84,
+"h": "8f0377a1c2",
+"r": 0.88,
+"s": [
+[
+0.0,
+"En 1260. Aïn Djalout. Les Mamelouks d'Égypte arrêtent l'avancée mongole en Palestine."
+]
+]
+},
+"evt-1271-kubilai-fonde-les-yuan": {
+"d": 11.2,
+"h": "02a5ce2e0e",
+"r": 0.84,
+"s": [
+[
+0.0,
+"En 1271. Kubilai fonde les Yuan."
+],
+[
+3.25,
+"Le petit-fils de Gengis adopte un nom dynastique chinois et installe sa capitale à Zhongdu, rebaptisée Dadu, Pékin, en 1272."
+]
+]
+},
+"evt-1293-fondation-de-majapahit": {
+"d": 7.92,
+"h": "243c89b1f0",
+"r": 0.83,
+"s": [
+[
+0.0,
+"En 1293. Fondation de Majapahit."
+],
+[
+3.19,
+"Raden Wijaya retourne contre eux les Mongols venus punir Java et fonde l'empire de Majapahit."
+]
+]
+},
+"evt-1300-essor-du-grand-zimbabwe": {
+"d": 8.8,
+"h": "bcbc54189b",
+"r": 0.85,
+"s": [
+[
+0.0,
+"Essor du Grand Zimbabwe. Vers 1300, Mapungubwe décline, changement climatique."
+],
+[
+5.15,
+"Le Grand Zimbabwe devient le centre politique et commercial des hauts plateaux."
+]
+]
+},
+"evt-1300-les-thule-remplacent-les-dorset": {
+"d": 15.28,
+"h": "22c2f8d2c6",
+"r": 0.78,
+"s": [
+[
+0.0,
+"Les Thulé remplacent les Dorset."
+],
+[
+1.98,
+"Partis de l'Alaska vers l'an 1000, les ancêtres des Inuit atteignent le Groenland au treizième siècle."
+],
+[
+6.75,
+"Vers 1300, les populations thulé ont largement remplacé celles de Dorset dans l'Arctique canadien et au Groenland."
+],
+[
+12.74,
+"Les contacts directs restent mal documentés."
+]
+]
+},
+"evt-1313-ozbeg-khan-de-la-horde-d-or-et-l-islam": {
+"d": 22.08,
+"h": "940684257d",
+"r": 0.8,
+"s": [
+[
+0.0,
+"Özbeg, khan de la Horde d'Or, et l'islam."
+],
+[
+2.8,
+"Özbeg, khan de la Horde d'Or de 1313 à 1341, se convertit à l'islam et le diffuse dans la Horde, tout en laissant l'Église orthodoxe russe et les autres minorités religieuses pratiquer librement et en confirmant l'exemption d'impôt du clergé russe."
+],
+[
+16.35,
+"Il soutient les princes de Moscou contre ceux de Tver et fait d'Ivan premier le grand-prince de Vladimir en 1331."
+]
+]
+},
+"evt-1324-pelerinage-de-mansa-moussa": {
+"d": 12.0,
+"h": "32ccfb446c",
+"r": 0.85,
+"s": [
+[
+0.0,
+"Pèlerinage de Mansa Moussa."
+],
+[
+2.1,
+"Le mansa du Mali traverse Le Caire en 1324 en pèlerinage, avec un très grand cortège et beaucoup d'or."
+],
+[
+8.49,
+"Son règne est associé à des travaux à la mosquée Djingareyber de Tombouctou."
+]
+]
+},
+"evt-1325-fondation-de-tenochtitlan": {
+"d": 14.72,
+"h": "f61fecb0eb",
+"r": 0.83,
+"s": [
+[
+0.0,
+"Fondation de Tenochtitlan."
+],
+[
+2.12,
+"La tradition place en 1325 la fondation de la capitale mexica sur un îlot du lac de Texcoco, le 13 mars 1325, date fixée en 1925 pour le sixième centenaire."
+],
+[
+12.54,
+"La date exacte reste incertaine."
+]
+]
+},
+"evt-1331-ibn-battuta-a-kilwa": {
+"d": 6.64,
+"h": "f5156b0ac5",
+"r": 0.82,
+"s": [
+[
+0.0,
+"En 1331. Ibn Battuta à Kilwa. Le voyageur marocain décrit Kilwa comme l'une des plus belles villes du monde."
+]
+]
+},
+"evt-1336-vijayanagar": {
+"d": 8.16,
+"h": "3d25dcf3fe",
+"r": 0.89,
+"s": [
+[
+0.0,
+"En 1336. Vijayanagar."
+],
+[
+2.93,
+"Les frères Harihara et Bukka fondent un empire hindou qui dominera le Sud de l'Inde pendant deux siècles."
+]
+]
+},
+"evt-1347-peste-noire-en-europe": {
+"d": 22.4,
+"h": "ca183c1060",
+"r": 0.83,
+"s": [
+[
+0.0,
+"Peste noire en Europe."
+],
+[
+1.58,
+"La peste atteint l'Europe en 1347, selon la tradition apportée par des galères génoises venues de Caffa, assiégée de 1345 à 1346 par la Horde d'or."
+],
+[
+11.05,
+"Elle arrive en Sicile en octobre 1347, puis touche la France, l'Espagne, le Portugal et l'Angleterre en juin 1348."
+],
+[
+18.42,
+"La mortalité européenne est estimée de 30 à 60 pour cent de la population."
+]
+]
+},
+"evt-1368-les-ming-chassent-les-mongols": {
+"d": 9.12,
+"h": "153de05d03",
+"n": [
+"Zhu"
+],
+"r": 0.76,
+"s": [
+[
+0.0,
+"En 1368. Les Ming chassent les Mongols."
+],
+[
+3.37,
+"Zhu Yuanzhang, ancien moine et chef rebelle, devient l'empereur Hongwu."
+],
+[
+7.3,
+"Les Mongols se replient dans la steppe."
+]
+]
+},
+"evt-1370-tamerlan": {
+"d": 12.16,
+"h": "040ef03cfc",
+"r": 0.9,
+"s": [
+[
+0.0,
+"Tamerlan."
+],
+[
+0.82,
+"Timur, proclamé souverain à Balkh vers 1370, fait de Samarcande sa capitale et lance trente-cinq ans de guerres et de conquêtes, de Delhi, 1398, à Ankara, 1402."
+]
+]
+},
+"evt-1389-bataille-de-kosovo": {
+"d": 12.88,
+"h": "c5e258a687",
+"r": 0.87,
+"s": [
+[
+0.0,
+"Bataille de Kosovo."
+],
+[
+1.58,
+"Le 15 juin 1389, calendrier julien, l'armée serbe du prince Lazar Hrebeljanović affronte l'armée ottomane du sultan Murad premier près de Priština."
+],
+[
+10.38,
+"Les récits serbe et ottoman de la bataille divergent."
+]
+]
+},
+"evt-1390-fondation-du-kongo": {
+"d": 8.56,
+"h": "fa18eb6323",
+"r": 0.87,
+"s": [
+[
+0.0,
+"Fondation du Kongo. Vers 1390, selon la tradition, Lukeni lua Nimi fonde le royaume du Kongo."
+],
+[
+6.68,
+"Mbanza Kongo en devient le centre."
+]
+]
+},
+"evt-1405-expeditions-de-zheng-he": {
+"d": 9.84,
+"h": "367fcb891e",
+"r": 0.75,
+"s": [
+[
+0.0,
+"En 1405. Expéditions de Zheng He."
+],
+[
+3.43,
+"Sept grandes flottes Ming visitent l'Asie du Sud-Est, l'Inde, l'Arabie et l'Afrique de l'Est jusqu'en 1433."
+]
+]
+},
+"evt-1410-bataille-de-grunwald": {
+"d": 20.24,
+"h": "f0303fdfb7",
+"n": [
+"Jagiełło"
+],
+"r": 0.68,
+"s": [
+[
+0.0,
+"Bataille de Grunwald."
+],
+[
+1.62,
+"Le 15 juillet 1410, près de Grunwald, Tannenberg, les armées du royaume de Pologne et du grand-duché de Lituanie battent l'ordre Teutonique."
+],
+[
+9.87,
+"Le traité de Toruń, en 1411, impose à l'ordre la cession de la terre de Dobrzyń, le renoncement à la Samogitie tant que régnent Jagiełło et Vytautas, et une lourde indemnité."
+]
+]
+},
+"evt-1428-formation-de-la-triple-alliance": {
+"d": 20.56,
+"h": "917804fde3",
+"r": 0.77,
+"s": [
+[
+0.0,
+"Formation de la Triple Alliance."
+],
+[
+2.38,
+"Vers 1428, après la défaite du Tépanèque Maxtla d'Azcapotzalco, guerre de 1427 à 1428, Tenochtitlan, Texcoco et Tlacopan forment la Triple Alliance et se partagent les terres tépanèques."
+],
+[
+14.11,
+"Itzcóatl règne de 1427 à 1440, Moctezuma premier de 1440 à 1468."
+]
+]
+},
+"evt-1428-le-loi-libere-le-viet-nam": {
+"d": 6.32,
+"h": "fe2669caac",
+"r": 0.87,
+"s": [
+[
+0.0,
+"En 1428. Lê Lợi libère le Viêt Nam. Victoire contre les Ming et fondation de la dynastie Lê."
+]
+]
+},
+"evt-1438-pachacutec-et-l-expansion-inca": {
+"d": 18.16,
+"h": "d37f447ffb",
+"r": 0.8,
+"s": [
+[
+0.0,
+"Pachacutec et l'expansion inca."
+],
+[
+2.5,
+"Pachacutec devient Sapa Inca et lance l'expansion qui fait de Cuzco le Tawantinsuyu."
+],
+[
+7.47,
+"La date de 1438 vient de la chronologie classique de Rowe."
+],
+[
+11.29,
+"D'autres auteurs et la radiocarbone proposent des débuts plus précoces."
+],
+[
+14.76,
+"La guerre contre les Chanka est aujourd'hui jugée en grande partie légendaire."
+]
+]
+},
+"evt-1444-captifs-africains-vendus-a-lagos": {
+"d": 18.16,
+"h": "ac95cb33c7",
+"r": 0.85,
+"s": [
+[
+0.0,
+"Captifs africains vendus à Lagos."
+],
+[
+2.26,
+"En 1444, des habitants de Lagos, dans le sud du Portugal, arment six caravelles qui ramènent environ 150 Africains capturés."
+],
+[
+9.85,
+"Un marché aux esclaves ouvre à Lagos la même année."
+],
+[
+12.57,
+"Ces expéditions marquent les débuts de la traite atlantique, à laquelle le Portugal participe pendant plus de trois siècles."
+]
+]
+},
+"evt-1446-l-alphabet-hangeul": {
+"d": 6.64,
+"h": "5861987c8e",
+"r": 0.85,
+"s": [
+[
+0.0,
+"En 1446. L'alphabet hangeul. Le roi Sejong promulgue une écriture alphabétique adaptée au coréen."
+]
+]
+},
+"evt-1450-fondation-de-la-confederation-haudenosaunee": {
+"d": 18.72,
+"h": "26be2560a2",
+"r": 0.73,
+"s": [
+[
+0.0,
+"Fondation de la Confédération haudenosaunee."
+],
+[
+2.48,
+"La Grande Loi de la Paix, attribuée au Pacificateur, à Hiawatha et à Jigonhsasee, unit les nations haudenosaunee."
+],
+[
+9.45,
+"Les dates proposées vont de 1142, éclipse du 31 août 1142, à 1450, cette dernière étant la plus souvent retenue par les archéologues."
+]
+]
+},
+"evt-1450-le-qhapaq-nan-reseau-routier-inca": {
+"d": 19.76,
+"h": "0da69f3079",
+"r": 0.8,
+"s": [
+[
+0.0,
+"En 1450. Le Qhapaq Ñan, réseau routier inca."
+],
+[
+3.78,
+"Les Incas aménagent surtout au quinzième siècle un réseau routier de plus de 30000 kilomètres, jusqu'à 40000 kilomètres selon certaines estimations, en reprenant des tronçons wari et tiwanaku."
+],
+[
+13.35,
+"Il relie Cuzco à Quito, au Chili et au nord-ouest argentin. L'UNESCO l'inscrit en 2014 pour six pays."
+]
+]
+},
+"evt-1468-sonni-ali-prend-tombouctou": {
+"d": 7.76,
+"h": "e30d9975ee",
+"r": 0.81,
+"s": [
+[
+0.0,
+"En 1468. Sonni Ali prend Tombouctou. Le Songhaï chasse les Touaregs de Tombouctou puis prend Djenné, 1473."
+]
+]
+},
+"evt-1470-conquete-inca-de-chimor": {
+"d": 10.56,
+"h": "0ef60c8a5c",
+"r": 0.76,
+"s": [
+[
+0.0,
+"Conquête inca de Chimor. Túpac Inca Yupanqui vainc le roi Minchançaman vers 1470."
+],
+[
+5.67,
+"Chan Chan décline ensuite. Les dates exactes de la conquête restent approximatives."
+]
+]
+},
+"evt-1478-les-purepechas-repoussent-les-mexicas": {
+"d": 18.0,
+"h": "54556e30bc",
+"r": 0.67,
+"s": [
+[
+0.0,
+"En 1478. Les Purépechas repoussent les Mexicas."
+],
+[
+3.52,
+"Les forces d'Axayácatl, qui règne de 1469 à 1481, subissent face aux Purépechas l'une des défaites les plus douloureuses de l'empire aztèque."
+],
+[
+12.95,
+"La date de cette défaite varie selon les sources, entre 1476 et 1479."
+]
+]
+},
+"evt-1492-colomb-aborde-les-bahamas": {
+"d": 15.28,
+"h": "9032ad58ce",
+"r": 0.86,
+"s": [
+[
+0.0,
+"Colomb aborde les Bahamas."
+],
+[
+1.96,
+"Christophe Colomb touche le 12 octobre 1492 l'île que les Lucayens nomment Guanahani et qu'il baptise San Salvador."
+],
+[
+8.35,
+"Son identification est débattue : l'île de San Salvador, ex-Watlings, est la plus souvent retenue, Samana Cay étant une autre candidate."
+]
+]
+},
+"evt-1500-cabral-aborde-le-bresil": {
+"d": 12.96,
+"h": "e1ae66de36",
+"r": 0.81,
+"s": [
+[
+0.0,
+"Cabral aborde le Brésil."
+],
+[
+1.62,
+"La flotte de treize navires de Pedro Álvares Cabral, en route vers l'Inde, aperçoit le Monte Pascoal le 22 avril 1500 puis mouille quelques jours plus tard près de l'actuel Porto Seguro, où les habitants autochtones viennent à sa rencontre."
+]
+]
+},
+"evt-1517-les-95-theses-de-luther": {
+"d": 19.92,
+"h": "383372ae9f",
+"r": 0.77,
+"s": [
+[
+0.0,
+"Les 95 thèses de Luther."
+],
+[
+1.66,
+"Le 31 octobre 1517, Luther envoie ses 95 thèses sur les indulgences à l'archevêque Albert de Brandebourg."
+],
+[
+8.35,
+"Cette date est traditionnellement retenue pour leur publication à Wittenberg."
+],
+[
+11.97,
+"L'affichage sur la porte de l'église du château, rapporté par Melanchthon, n'est pas attesté à cette date."
+],
+[
+16.86,
+"La controverse est le point de départ de la Réforme protestante."
+]
+]
+},
+"evt-1526-panipat-naissance-de-l-empire-moghol": {
+"d": 8.4,
+"h": "ad9e42efec",
+"r": 0.75,
+"s": [
+[
+0.0,
+"En 1526. Panipat : naissance de l'Empire moghol."
+],
+[
+3.65,
+"Babur, prince timouride venu de Kaboul, bat le sultan Ibrahim Lodi grâce à son artillerie."
+]
+]
+},
+"evt-1532-cajamarca-capture-d-atahualpa": {
+"d": 19.44,
+"h": "8cc22d47b6",
+"r": 0.85,
+"s": [
+[
+0.0,
+"Cajamarca : capture d'Atahualpa."
+],
+[
+2.42,
+"Le 16 novembre 1532, Francisco Pizarro et environ 170 à 180 Espagnols saisissent Atahualpa sur la place de Cajamarca."
+],
+[
+10.35,
+"Atahualpa est exécuté en 1533, le 26 juillet selon la plupart des historiens récents, le 29 août selon d'autres, après le versement d'une rançon en or et en argent."
+]
+]
+},
 "film-accueil-01": {
 "d": 11.6,
 "h": "1b78606013",
@@ -445,8 +1538,8 @@
 },
 "film-afrique-01": {
 "d": 19.6,
-"h": "0b519146f6",
-"r": 0.81,
+"h": "2f29f25690",
+"r": 0.79,
 "s": [
 [
 0.0,
@@ -457,7 +1550,7 @@
 "Au nord-ouest, au Maroc, à Jebel Irhoud, les plus anciens fossiles d'Homo sapiens ont environ 315 000 ans."
 ],
 [
-12.37,
+12.47,
 "Pendant des centaines de millénaires, on y maîtrise le feu, on y crée des parures et des pigments."
 ],
 [
@@ -568,8 +1661,8 @@
 },
 "film-afrique-06": {
 "d": 21.04,
-"h": "1b8c66e9c6",
-"r": 0.87,
+"h": "63ccdd2519",
+"r": 0.86,
 "s": [
 [
 0.0,
@@ -598,8 +1691,8 @@
 ]
 },
 "film-afrique-07": {
-"d": 21.76,
-"h": "81111a759c",
+"d": 21.36,
+"h": "07faf64c95",
 "r": 0.78,
 "s": [
 [
@@ -611,23 +1704,23 @@
 "Elle affronte Rome, et Hannibal traverse les Alpes. Mais en 146 av. J.-C., Carthage est détruite."
 ],
 [
-11.33,
+11.31,
 "Autour d'elle, des royaumes berbères gouvernent le Maghreb."
 ],
 [
-13.91,
+13.89,
 "À l'est, en Égypte, Alexandrie, la ville d'Alexandre, est la capitale intellectuelle du monde grec."
 ],
 [
-18.9,
+18.36,
 "Jusqu'à la mort de Cléopâtre, en 30 av. J.-C."
 ]
 ]
 },
 "film-afrique-08": {
-"d": 21.44,
-"h": "fba133dcc1",
-"r": 0.81,
+"d": 21.6,
+"h": "93d63e4a65",
+"r": 0.86,
 "s": [
 [
 0.0,
@@ -648,9 +1741,9 @@
 ]
 },
 "film-afrique-09": {
-"d": 16.96,
-"h": "88d6ff3408",
-"r": 0.84,
+"d": 18.0,
+"h": "4a2bbef875",
+"r": 0.8,
 "s": [
 [
 0.0,
@@ -661,19 +1754,19 @@
 "Le grand commerce se prépare. Au sud du désert, au Sahel, les Soninké forment l'empire du Ghana."
 ],
 [
-8.75,
+8.93,
 "Au nord, les Vandales arrivent d'Espagne et prennent Carthage, en 439."
 ],
 [
-12.59,
+12.79,
 "Un siècle plus tard, l'empereur Justinien, depuis Constantinople, reprend la région."
 ]
 ]
 },
 "film-afrique-10": {
-"d": 16.24,
-"h": "bae424603d",
-"r": 0.84,
+"d": 16.16,
+"h": "09958600a4",
+"r": 0.82,
 "s": [
 [
 0.0,
@@ -684,11 +1777,11 @@
 "Aksoum domine encore la mer Rouge. À l'autre bout du continent, des navigateurs atteignent Madagascar."
 ],
 [
-8.87,
+8.83,
 "Ils viennent d'Asie du Sud-Est, et se mêlent à des populations d'Afrique de l'Est."
 ],
 [
-13.16,
+12.94,
 "La langue malgache en garde la trace : c'est une langue austronésienne."
 ]
 ]
@@ -717,9 +1810,9 @@
 ]
 },
 "film-afrique-12": {
-"d": 21.04,
-"h": "a837d4d736",
-"r": 0.83,
+"d": 21.52,
+"h": "bfd5ac1103",
+"r": 0.81,
 "s": [
 [
 0.0,
@@ -738,34 +1831,34 @@
 "Dans la forêt, au sud, les bronzes d'Igbo-Ukwu révèlent une société riche."
 ],
 [
-17.2,
+17.26,
 "Et sur la côte est, Shanga, puis Kilwa, naissent du commerce de l'océan Indien."
 ]
 ]
 },
 "film-afrique-13": {
-"d": 18.8,
-"h": "bf0133a28b",
-"r": 0.67,
+"d": 20.16,
+"h": "1adae2be6c",
+"r": 0.62,
 "s": [
 [
 0.0,
 "L'Afrique, en l'an 1000. Au nord, les Fatimides règnent depuis Le Caire, qu'ils viennent de fonder."
 ],
 [
-4.59,
+4.5,
 "À l'ouest, le Ghana est à son apogée. Au centre, le Kanem s'étend autour du lac Tchad."
 ],
 [
-9.11,
+8.99,
 "Sur le Nil, les royaumes nubiens restent chrétiens. En Éthiopie, Aksoum n'est plus."
 ],
 [
-13.01,
+13.31,
 "Sur la côte est, les cités swahilies prospèrent."
 ],
 [
-15.46,
+16.38,
 "Et tout au sud, dans la vallée du Limpopo, naît le royaume de Mapungubwe."
 ]
 ]
@@ -818,7 +1911,7 @@
 },
 "film-amnord-03": {
 "d": 15.84,
-"h": "5b7447a125",
+"h": "b42fa72a63",
 "r": 0.73,
 "s": [
 [
@@ -826,7 +1919,7 @@
 "Au Nouveau-Mexique, au bord d'un ancien lac, 61 empreintes de pas humains : White Sands."
 ],
 [
-5.01,
+5.03,
 "En 2021, on les a datées de 21 000 à 23 000 ans."
 ],
 [
@@ -844,9 +1937,9 @@
 ]
 },
 "film-amnord-04": {
-"d": 15.76,
-"h": "b748cf1979",
-"r": 0.77,
+"d": 15.68,
+"h": "0076d8e441",
+"r": 0.7,
 "s": [
 [
 0.0,
@@ -886,20 +1979,20 @@
 ]
 },
 "film-amnord-06": {
-"d": 14.56,
-"h": "daffb2876b",
-"r": 0.82,
+"d": 14.08,
+"h": "35aacce8ea",
+"r": 0.85,
 "s": [
 [
 0.0,
 "Dans le sud du bassin du Mississippi, en Louisiane, voici Poverty Point."
 ],
 [
-4.49,
+4.47,
 "Vers 1600 av. J.-C., on y élève six levées de terre, en arcs concentriques, et un grand tertre en forme d'oiseau, haut de plus de vingt mètres."
 ],
 [
-11.76,
+11.3,
 "La pierre vient de très loin, parfois de 1 000 km."
 ]
 ]
@@ -929,7 +2022,7 @@
 },
 "film-amnord-08": {
 "d": 16.0,
-"h": "df3f824c5c",
+"h": "520daaf5c1",
 "r": 0.83,
 "s": [
 [
@@ -937,45 +2030,45 @@
 "Plus au nord, dans la vallée de l'Ohio, la culture Adena."
 ],
 [
-3.5,
+3.46,
 "Ses habitants chassent, cueillent et cultivent des plantes locales, comme la courge et le tournesol."
 ],
 [
-7.71,
+7.69,
 "Pour leurs morts, ils élèvent de grands tertres. Celui de Grave Creek atteint 19 mètres."
 ],
 [
-12.36,
+12.34,
 "Le cuivre leur vient des Grands Lacs, les coquillages, du golfe du Mexique."
 ]
 ]
 },
 "film-amnord-09": {
-"d": 19.44,
-"h": "dddfc5932a",
-"r": 0.77,
+"d": 17.68,
+"h": "ef3b2bf2e2",
+"r": 0.75,
 "s": [
 [
 0.0,
 "Toujours dans l'Ohio, la tradition Hopewell prend la suite. Son réseau d'échanges est immense."
 ],
 [
-5.51,
+4.39,
 "Au nord, il touche le lac Ontario. Au sud, il descend jusqu'à Crystal River, en Floride."
 ],
 [
-10.11,
+9.07,
 "L'obsidienne, cette pierre noire, vient même de Yellowstone, à environ 3 200 km de marche."
 ],
 [
-15.18,
+13.6,
 "À Newark, de vastes ouvrages de terre. Vers l'an 500, ces échanges cessent."
 ]
 ]
 },
 "film-amnord-10": {
-"d": 20.0,
-"h": "b8a479fee8",
+"d": 19.36,
+"h": "7b5eade555",
 "r": 0.82,
 "s": [
 [
@@ -983,27 +2076,27 @@
 "Au Mexique, près de l'actuelle Mexico, une ville géante : Teotihuacan."
 ],
 [
-4.68,
+4.26,
 "À son apogée, elle compte entre 100 000 et 200 000 habitants."
 ],
 [
-7.73,
+7.19,
 "Deux pyramides la dominent : celle du Soleil, et celle de la Lune."
 ],
 [
-10.77,
+10.17,
 "Son influence porte loin, à l'est : en 378, un homme lié à Teotihuacan prend la cité maya de Tikal."
 ],
 [
-17.7,
+17.02,
 "Vers 550, son centre est incendié."
 ]
 ]
 },
 "film-amnord-11": {
 "d": 21.92,
-"h": "cc5316cc2b",
-"r": 0.73,
+"h": "3cfe0bc810",
+"r": 0.77,
 "s": [
 [
 0.0,
@@ -1028,8 +2121,8 @@
 ]
 },
 "film-amnord-12": {
-"d": 19.36,
-"h": "65575e546f",
+"d": 19.44,
+"h": "5b4ddd5826",
 "r": 0.85,
 "s": [
 [
@@ -1055,8 +2148,8 @@
 ]
 },
 "film-amnord-13": {
-"d": 18.08,
-"h": "643d5ad805",
+"d": 17.44,
+"h": "95ea19b016",
 "r": 0.79,
 "s": [
 [
@@ -1064,27 +2157,27 @@
 "Par l'est, d'autres voyageurs."
 ],
 [
-2.32,
+2.16,
 "Vers 982, Erik le Rouge quitte l'Islande et s'installe dans le sud du Groenland."
 ],
 [
-6.61,
+6.67,
 "Des colons le suivent. Plus loin encore, à la pointe nord de Terre-Neuve, voici L'Anse aux Meadows."
 ],
 [
-11.95,
+11.71,
 "Des Norrois y ont abattu des arbres vers 1021."
 ],
 [
-14.9,
+14.48,
 "Des Européens ont donc atteint l'Amérique, bien avant Christophe Colomb."
 ]
 ]
 },
 "film-amsud-01": {
-"d": 19.04,
-"h": "ebb6cd4429",
-"r": 0.73,
+"d": 19.36,
+"h": "2cb4876062",
+"r": 0.84,
 "s": [
 [
 0.0,
@@ -1095,38 +2188,38 @@
 "Dans le sud du Chili, Monte Verde : un camp de tentes en bois, conservé sous la tourbe."
 ],
 [
-8.19,
+8.35,
 "Au Brésil, Pedra Furada. Sur la côte du Pérou, Huaca Prieta."
 ],
 [
-12.61,
+12.65,
 "Et tout au sud, en Patagonie, la grotte Fell : des pointes en queue de poisson, avec des restes de cheval et de paresseux géant."
 ]
 ]
 },
 "film-amsud-02": {
-"d": 18.4,
-"h": "b7a6611c68",
-"r": 0.8,
+"d": 19.04,
+"h": "8a80b8dc37",
+"r": 0.82,
 "s": [
 [
 0.0,
 "Ici, on domestique très tôt. Au nord du Pérou, la courge, l'arachide, puis le coton."
 ],
 [
-4.51,
+4.48,
 "En Bolivie, dans les Llanos de Moxos, on a repéré des traces de manioc et de maïs."
 ],
 [
-9.03,
+9.07,
 "Dans les Andes, le lama, l'alpaga et le cochon d'Inde."
 ],
 [
-11.97,
+12.07,
 "Et sur la côte désertique, plus au sud, les Chinchorro vivent de la mer."
 ],
 [
-15.74,
+16.36,
 "Ils pratiquent l'une des plus anciennes momifications connues."
 ]
 ]
@@ -1159,31 +2252,31 @@
 ]
 },
 "film-amsud-04": {
-"d": 18.08,
-"h": "12098f9eb1",
-"r": 0.78,
+"d": 17.84,
+"h": "9da35ff9a8",
+"r": 0.81,
 "s": [
 [
 0.0,
 "Dans les montagnes du Pérou, à plus de 3 000 mètres, Chavín de Huántar."
 ],
 [
-4.14,
+3.8,
 "Des galeries, une place ronde, et un monolithe de quatre mètres et demi, figurant une divinité à crocs."
 ],
 [
-9.15,
+8.21,
 "Son style se répand dans les Andes, vers le sud jusqu'à Pucará."
 ],
 [
-12.39,
+11.97,
 "En Équateur, la culture Chorrera façonne des vases qui sifflent, et échange des coquillages contre de l'obsidienne."
 ]
 ]
 },
 "film-amsud-05": {
 "d": 16.64,
-"h": "d5b4523b57",
+"h": "8d2f9132c8",
 "r": 0.74,
 "s": [
 [
@@ -1210,7 +2303,7 @@
 },
 "film-amsud-06": {
 "d": 15.36,
-"h": "99ba634ac7",
+"h": "5c052293fc",
 "r": 0.78,
 "s": [
 [
@@ -1218,7 +2311,7 @@
 "Sur la côte nord, les Moche."
 ],
 [
-1.64,
+1.62,
 "Ils irriguent leurs vallées, et bâtissent en briques crues les huacas du Soleil et de la Lune."
 ],
 [
@@ -1236,9 +2329,9 @@
 ]
 },
 "film-amsud-07": {
-"d": 19.92,
-"h": "c2aa783692",
-"r": 0.81,
+"d": 19.76,
+"h": "2c690aa191",
+"r": 0.76,
 "s": [
 [
 0.0,
@@ -1249,11 +2342,11 @@
 "À l'ouest, dans l'Acre, plus de 450 fossés géants dessinent des carrés et des cercles."
 ],
 [
-10.51,
+10.53,
 "Au sud, dans les Llanos de Moxos, au moins 189 tertres sont reliés par des chaussées et des canaux."
 ],
 [
-15.38,
+15.16,
 "Et à l'embouchure du fleuve, sur l'île de Marajó, une société produit une céramique remarquable."
 ]
 ]
@@ -1286,16 +2379,16 @@
 ]
 },
 "film-amsud-09": {
-"d": 19.04,
-"h": "953c7b9858",
-"r": 0.76,
+"d": 19.52,
+"h": "7f9d6ec1bb",
+"r": 0.84,
 "s": [
 [
 0.0,
 "Deux puissances dans les Andes."
 ],
 [
-1.82,
+1.84,
 "Au bord du lac Titicaca, à plus de 3 800 mètres, Tiwanaku : une ville de 10 000 à 20 000 habitants, vers l'an 800."
 ],
 [
@@ -1303,11 +2396,11 @@
 "Plus au nord, les Wari. Leur capitale est Huari, près de l'actuelle Ayacucho."
 ],
 [
-12.99,
+13.43,
 "Un réseau de routes relie leurs centres, comme plus tard celui des Incas."
 ],
 [
-16.08,
+16.36,
 "Entre les deux, des relations étroites, de commerce ou de guerre."
 ]
 ]
@@ -1336,28 +2429,28 @@
 ]
 },
 "film-amsud-11": {
-"d": 18.72,
-"h": "17dab8ebec",
-"r": 0.77,
+"d": 18.4,
+"h": "304b80a371",
+"r": 0.79,
 "s": [
 [
 0.0,
 "Vers l'an 1000, les deux grands pouvoirs des Andes déclinent."
 ],
 [
-2.34,
+2.7,
 "Tiwanaku se vide en quelques décennies. Les Wari suivent."
 ],
 [
-6.13,
+6.07,
 "Sur la côte nord, un nouveau pouvoir naît : Chimor, avec Chan Chan pour capitale."
 ],
 [
-10.77,
+10.93,
 "Les Incas le soumettront dans les années 1470."
 ],
 [
-13.96,
+14.04,
 "À l'est, dans les basses terres, les tertres de Casarabe et les villages de Marajó sont toujours habités."
 ]
 ]
@@ -2194,7 +3287,7 @@
 },
 "film-asie-06": {
 "d": 18.72,
-"h": "a7f7be4ba3",
+"h": "905564e2d6",
 "r": 0.83,
 "s": [
 [
@@ -2285,9 +3378,9 @@
 ]
 },
 "film-asie-10": {
-"d": 18.08,
-"h": "098d02a84f",
-"r": 0.87,
+"d": 18.4,
+"h": "46ea9fb10c",
+"r": 0.9,
 "s": [
 [
 0.0,
@@ -2298,7 +3391,7 @@
 "Sur l'île de Sumatra, Srivijaya contrôle par moments le détroit de Malacca."
 ],
 [
-6.55,
+6.53,
 "Plus à l'est, à Java, on élève l'immense Borobudur."
 ],
 [
@@ -2312,24 +3405,24 @@
 ]
 },
 "film-asie-11": {
-"d": 13.92,
-"h": "c565ca14ac",
-"r": 0.77,
+"d": 15.36,
+"h": "59210f5fc0",
+"r": 0.75,
 "s": [
 [
 0.0,
 "En Corée, le Silla unifie la plus grande partie de la péninsule."
 ],
 [
-3.2,
+3.18,
 "Au nord, un autre royaume lui fait face : le Balhae."
 ],
 [
-6.23,
+5.89,
 "De l'autre côté de la mer, le Japon bâtit ses capitales : Nara, puis Heian-kyō, la future Kyoto."
 ],
 [
-10.96,
+12.32,
 "Leur plan reproduit celui de Chang'an, la capitale chinoise."
 ]
 ]
@@ -2382,8 +3475,8 @@
 },
 "film-asie-14": {
 "d": 16.32,
-"h": "818711eca6",
-"r": 0.71,
+"h": "7f1a04e59a",
+"r": 0.8,
 "s": [
 [
 0.0,
@@ -2700,8 +3793,8 @@
 },
 "film-oceanie-01": {
 "d": 20.08,
-"h": "a627ee0556",
-"r": 0.74,
+"h": "78bf8642f1",
+"r": 0.72,
 "s": [
 [
 0.0,
@@ -2716,7 +3809,7 @@
 "Des humains y arrivent il y a environ 50 000 ans, et peut-être plus tôt."
 ],
 [
-11.09,
+11.07,
 "Au lac Mungo, dans le sud-est, on a trouvé les plus anciens restes humains de la région."
 ],
 [
@@ -2749,8 +3842,8 @@
 ]
 },
 "film-oceanie-03": {
-"d": 15.68,
-"h": "773d75b42d",
+"d": 15.04,
+"h": "1d80bc9363",
 "r": 0.8,
 "s": [
 [
@@ -2758,26 +3851,26 @@
 "Au cœur de la Nouvelle-Guinée, dans les hautes terres, le marais de Kuk."
 ],
 [
-3.85,
+3.49,
 "Il y a environ 9 000 ans, on y creuse des fossés pour l'assécher."
 ],
 [
-7.17,
+6.75,
 "On y cultive ensuite la banane, la canne à sucre et le taro."
 ],
 [
-10.75,
+9.91,
 "C'est aussi l'île des langues : environ 800 langues dites papoues."
 ],
 [
-13.82,
+13.1,
 "Le mot ne veut pas dire qu'elles sont parentes."
 ]
 ]
 },
 "film-oceanie-04": {
 "d": 18.0,
-"h": "ef7e28f8a6",
+"h": "f97df979fc",
 "r": 0.78,
 "s": [
 [
@@ -2799,31 +3892,31 @@
 ]
 },
 "film-oceanie-05": {
-"d": 17.04,
-"h": "a3b3f084e8",
-"r": 0.8,
+"d": 17.2,
+"h": "6cf26bacd9",
+"r": 0.87,
 "s": [
 [
 0.0,
 "Au nord-est de la Nouvelle-Guinée, l'archipel Bismarck."
 ],
 [
-3.0,
+2.88,
 "Vers 1600 av. J.-C., une poterie y apparaît, aux motifs estampés à la dent : celle des Lapita."
 ],
 [
-8.45,
+8.57,
 "Avec leurs bateaux, ils avancent vers le sud-est, gagnent les îles Salomon, puis le Vanuatu."
 ],
 [
-12.61,
+12.86,
 "Là, à Teouma, on a retrouvé leur cimetière. Leur origine exacte est débattue."
 ]
 ]
 },
 "film-oceanie-06": {
 "d": 17.68,
-"h": "09410f49bd",
+"h": "1ff0e93d4f",
 "r": 0.83,
 "s": [
 [
@@ -2849,9 +3942,9 @@
 ]
 },
 "film-oceanie-07": {
-"d": 15.12,
-"h": "2ae430e31b",
-"r": 0.8,
+"d": 16.08,
+"h": "3c6ee34d4e",
+"r": 0.73,
 "s": [
 [
 0.0,
@@ -2870,22 +3963,22 @@
 "Plus à l'est, sur l'île de Pohnpei, on construit des îlots artificiels."
 ],
 [
-12.56,
+13.38,
 "Ce sera Nan Madol, une capitale bâtie sur l'eau."
 ]
 ]
 },
 "film-oceanie-08": {
-"d": 21.52,
-"h": "249bc1ee32",
-"r": 0.8,
+"d": 21.28,
+"h": "f0f7be156b",
+"r": 0.85,
 "s": [
 [
 0.0,
 "Reste la plus grande étendue d'eau du monde. Après des siècles de pause, les Polynésiens repartent vers l'est."
 ],
 [
-5.45,
+5.73,
 "Ils peuplent les îles de la Société, puis Hawaï, tout au nord, Rapa Nui, tout à l'est, et la Nouvelle-Zélande, au sud-ouest."
 ],
 [

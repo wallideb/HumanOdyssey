@@ -1505,6 +1505,33 @@
 ]
 ]
 },
+"evt-1569-union-de-lublin": {
+"d": 18.72,
+"h": "c3adaac990",
+"r": 0.8,
+"s": [
+[
+0.0,
+"Union de Lublin."
+],
+[
+1.68,
+"À Lublin, la Pologne et le grand-duché de Lituanie forment la République des Deux Nations, ou Commonwealth polono-lituanien."
+],
+[
+8.21,
+"Selon les sources, l'union est datée du premier juillet 1569."
+],
+[
+11.65,
+"Le roi signe l'acte le 4 juillet."
+],
+[
+13.89,
+"L'union personnelle devient une union réelle, avec un monarque élu unique et une diète et un sénat communs."
+]
+]
+},
 "evt-1571-idriss-alaoma": {
 "d": 9.92,
 "h": "d27804ca0d",
@@ -1698,6 +1725,67 @@
 [
 16.69,
 "Épidémies, guerre et déplacements font tomber la population, estimée avant contact entre 20000 et 100000 habitants, à 3672 en 1710."
+]
+]
+},
+"evt-1680-revolte-des-pueblos": {
+"d": 18.72,
+"h": "9ede9e5b30",
+"r": 0.85,
+"s": [
+[
+0.0,
+"Révolte des Pueblos."
+],
+[
+1.54,
+"Conduits par Popé, Po'pay, de San Juan, Ohkay Owingeh, les Pueblos se soulèvent le 10 août 1680 : environ 400 personnes sont tuées, dont 21 des 33 prêtres franciscains, et les quelque 2000 colons restants fuient vers El Paso del Norte."
+],
+[
+14.88,
+"Diego de Vargas reprend Santa Fe en septembre 1692."
+]
+]
+},
+"evt-1683-bataille-de-vienne": {
+"d": 19.04,
+"h": "cbca6bf2c7",
+"r": 0.84,
+"s": [
+[
+0.0,
+"Bataille de Vienne."
+],
+[
+1.22,
+"Après un siège de Vienne du 14 juillet au 11 septembre 1683, l'armée de secours commandée par le roi Jean trois Sobieski de Pologne attaque le 12 septembre sur le Kahlenberg et défait l'armée du grand vizir Kara Mustafa."
+],
+[
+13.01,
+"Les Ottomans se retirent et ne menacent plus Vienne."
+],
+[
+15.56,
+"Les effectifs et les pertes sont donnés en fourchettes variables selon les sources."
+]
+]
+},
+"evt-1695-or-du-minas-gerais": {
+"d": 14.32,
+"h": "7b81c2a842",
+"r": 0.77,
+"s": [
+[
+0.0,
+"Or du Minas Gerais. Manuel Borba Gato trouve de l'or au Rio das Velhas en 1695 : c'est le début de la ruée."
+],
+[
+7.29,
+"Vila Rica est établie en 1698."
+],
+[
+10.43,
+"Environ 800 tonnes d'or sont officiellement envoyées au Portugal au dix-huitième siècle."
 ]
 ]
 },

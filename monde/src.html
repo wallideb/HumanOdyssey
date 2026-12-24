@@ -1433,6 +1433,7 @@ function panneau(){ if(!TOUR||!TOUR.v) return; const v=TOUR.v, i=TOUR.i, s=v.ste
  if(i<n-1) bt("suivant","Étape suivante",()=>etape(i+1),true); else bt("coche","Terminer la visite",quitter,true);
  bt("recadrer","Recentrer sur l'étape",()=>voleLibre([s[1],s[2]],2,s[0]));
  { const a=el("button","ak-btn ak-btn--ghost f-auto"); a.type="button"; a.dataset.auto=""; a.setAttribute("aria-pressed",AUTO?"true":"false"); a.innerHTML=akIcon("lecture",16)+"<span>Enchaîner</span>"; a.setAttribute("aria-label","Enchaîner les étapes sans s'arrêter"); a.dataset.akTip="Enchaîner les étapes sans s'arrêter"; a.onclick=()=>setAuto(!AUTO); nav.appendChild(a); }
+ if(atlasVoix.dispo()&&(s[7]||v.a)){ const b=$("#vx").cloneNode(true); b.id=""; b.hidden=false; b.dataset.vx=""; b.setAttribute("aria-pressed",String(atlasVoix.on())); b.onclick=()=>$("#vx").click(); nav.insertBefore(b,nav.lastChild); }   // au téléphone, le panneau couvre la barre du bas et son bouton
  const bar=el("div","ak-card__bar"); bar.appendChild(el("i")); bar.id="visBar"; fiche.append(...[head,body,suivi,bar,nav].filter(Boolean)); fiche.classList.add("is-open"); mesureFiche(); }   /* barre : temps de lecture de l'étape (sans elle, l'horloge immobile semblait figée ; utilisateur, 10 décembre 2026) */
 { const b=$("#libreBtn"); if(b&&window.ATLAS_EXPLO){ b.hidden=false; b.onclick=()=>libre(LIB?LIB.y:XY0); } }   // retour à l'exploration : même année
 
@@ -1454,7 +1455,7 @@ const SPEEDS=ATLAS_VITESSES;
 function setSpeed(v){ speed=RELAIS.vitesse=v; if(MUS.a) MUS.a.playbackRate=1; const t="×"+String(v).replace(".",","); $("#speed").textContent=t; $("#speed").setAttribute("aria-label","Vitesse de lecture : "+t); }
 $("#snd").onclick=()=>setSnd(!sndOn);
 { const b=$("#vx"); b.hidden=!(FILM.voix&&atlasVoix.dispo()); b.setAttribute("aria-pressed",String(VOIX));   /* textes et durées changent avec la voix : la page reprend au même plan */
- b.onclick=()=>{ atlasVoix.basculer(); if(mode==="libre"){ b.setAttribute("aria-pressed",String(atlasVoix.on())); if(LIB.ev&&LIB.vt>0) LIB.vt=0; return; } if(mode==="film") history.replaceState(null,"","#"+(RESUME?"continent="+FILM.carte+"&":"")+"plan="+(stateAt(g).p.i+1)+(playing?"&lecture":"")); RELAIS.passer(COUCHE); }; } $("#cc").onclick=()=>setSubs(!subsOn);
+ b.onclick=()=>{ atlasVoix.basculer(); if(mode==="libre"){ for(const x of [b,...document.querySelectorAll("[data-vx]")]) x.setAttribute("aria-pressed",String(atlasVoix.on())); if(LIB.ev&&LIB.vt>0) LIB.vt=0; return; } if(mode==="film") history.replaceState(null,"","#"+(RESUME?"continent="+FILM.carte+"&":"")+"plan="+(stateAt(g).p.i+1)+(playing?"&lecture":"")); RELAIS.passer(COUCHE); }; } $("#cc").onclick=()=>setSubs(!subsOn);
 $("#speed").onclick=()=>setSpeed(SPEEDS[(SPEEDS.indexOf(speed)+1)%SPEEDS.length]);
 $("#go").onclick=()=>begin(0); $("#again").onclick=()=>{ doSeek(0); play(); };
 if(RESUME){ const retour=()=>{ pause(); vol={t0:performance.now(),dur:RM?10:1800,from:mode==="ask"?askPose():{ll:VIEW.ll,z:VIEW.z,cx:VIEW.cx,cy:VIEW.cy},to:"title"}; setMode("vol"); }; $("#back").onclick=retour; $("#back2").onclick=retour; }

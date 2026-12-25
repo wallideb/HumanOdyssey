@@ -389,6 +389,7 @@
         mix = clamp((now() - fadeT0) / FADE, 0, 1); mix = mix * mix * (3 - 2 * mix);
         if (mix >= 1) { gl.deleteTexture(texA.tex); texA = texB; texB = null; mix = 0; }
       }
+      if (enAttente && finesse()) { var f1 = enAttente; enAttente = null; f1(); }
       var f0 = view.lat * RAD;
       gl.useProgram(prog);
       gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, texA.tex);
@@ -526,6 +527,8 @@
       s.onerror = function () { s.remove(); cb(null); };
       s.src = url; document.head.appendChild(s);
     }
+    var enAttente = null;
+    function finesse() { return view.R * RAD * view.dpr * clamp(view.scale, 0.3, 1) > 4096 / 360 * (o.detail ? 2.3 : 1.15); }   // avec les tuiles de détail, le centre est déjà net
     function suite(id) {   // textures plus fines, l'une après l'autre
       var liste = (o.textures || []).slice().sort(function (a, b) { return a.size - b.size; }), i = 0;
       var conn = root.navigator && (navigator.connection || navigator.mozConnection || navigator.webkitConnection);
@@ -538,6 +541,7 @@
         if (t.size > stats.maxTexture) return;
         if (eco && t.size > 4096) return;
         if (t.size > 4096 && (Math.max(view.W, view.H) < o.large || (root.navigator && navigator.deviceMemory && navigator.deviceMemory < 4))) return;
+        if (t.size > 4096 && !finesse()) { i--; enAttente = etape; return; }   // 4,8 Mo : seulement quand l'écran montre plus de détails que la 4096 (zoom, écran dense)
         var fin = function (img) {
           if (mort || id !== chargeId || !gl || perdu) { if (img && img.close) img.close(); return; }
           var ok = img ? activer(creerTexture(img), true) : false;

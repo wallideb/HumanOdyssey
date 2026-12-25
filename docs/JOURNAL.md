@@ -1078,3 +1078,10 @@ Audit par clics réels (`AUDIT_BASE=https://wallideb.github.io/HumanOdyssey/dev/
     Cause la plus fréquente : les lettres étrangères que la voix ne connaît pas (á, ó, ā, ō, ł…) → table `LETTRES` de `voix/prononciation.py`, appliquée à tous les textes.
     Reste : léger « e » ajouté dans Tbilissi, Tver, Khmelnytsky, quelle que soit la graphie essayée.
     `tools/test_interactif.js` : attend la fin du mouvement de caméra avant de toucher un État ; refuse un nom de cas inconnu (il annonçait « TOUT PASSE » sans rien tester).
+- 25 décembre 2026, demande de l'utilisateur : « Ajoute la voix au guide de première visite, puis pousse sur main ».
+  - **Guide dit par la voix** (accueil, globe, film antique) : 20 textes enregistrés, variantes comprises (film déjà commencé ou déjà vu). Un seul lecteur,
+    `atlasVoix` : pendant le guide il est à lui, le film attend. Navigateur qui refuse le son avant un geste : bouton « Écouter », ou toucher le fond ; sinon le guide
+    parle seul. Bouton haut-parleur dans le guide ; le réglage vaut ensuite pour toute la page (événement `atlas-voix`).
+  - Textes corrigés : le guide citait des boutons absents (réglages dans le film antique, recherche avant l'exploration) ; « le bouton « X » » pour être compris à l'oreille ;
+    espaces insécables (un guillemet restait seul en fin de ligne).
+  - **Voix publiée sur main** : clé « voix » de `publication.json`. Tests : `node tools/test_voix.js guide`, cas « Écouter » dans `tools/test_son_mobile.js`.

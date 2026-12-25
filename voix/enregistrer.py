@@ -2,7 +2,7 @@
 """Voix de l'atlas : enregistre voix/scripts/<lot>.json avec Pocket TTS (Kyutai, voix « estelle » ; synthèse hors ligne, sur processeur)
 → voix/audio/<id>.mp3 et voix/audio/index.json.
   pip install pocket-tts "tokenizers<1" num2words transformers phonemizer espeakng-loader scipy     (ffmpeg nécessaire)
-  python3 voix/enregistrer.py films [--filtre film-europe] [--majeurs] [--part 0/4]   (films, transitions, evenements, visites) seuls les textes changés sont refaits ; --part : partage entre processus
+  python3 voix/enregistrer.py films [--filtre film-europe] [--majeurs] [--part 0/4]   (films, transitions, evenements, visites, guides) seuls les textes changés sont refaits ; --part : partage entre processus
 Chaque scène est dite d'un seul tenant (phrase par phrase, la voix est saccadée), puis réécoutée : un modèle transcrit les phonèmes, comparés à
 ceux du texte (espeak-ng). Une scène où une phrase ou un passage manque, ou un nom propre passe mal, est redite (trois fois au plus,
 deux hors des films, dix si un passage manque encore) ; le nom fautif est alors dit sans sa graphie, et la meilleure version est gardée. L'instant de chaque phrase vient de cette comparaison.

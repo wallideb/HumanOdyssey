@@ -225,32 +225,33 @@ function atlasMenu(opt){
 }
 
 /* ---- Guide de la page : lancé une fois au premier passage (atlasGuide("accueil")), rejoué depuis le menu (atlasGuide(clé,true)).
-   Une étape = {id, cible (sélecteur mis en lumière, facultatif), texte (sous-titre)} ; voix : ajouter plus tard
-   voix:"chemin.mp3" à une étape, la lecture suit alors la voix au lieu du temps de lecture. Textes : ATLAS_GUIDES (une seule liste). */
+   Une étape = {id, cible (sélecteur mis en lumière, facultatif), texte (sous-titre et texte dit), selon (variantes : [motif du libellé de la cible,
+   id, texte])}. Voix : atlasGuide.sons = {id:[durée, fichier]}, posé par la construction de la page (guide() de voix/voix.py) ; elle mène la lecture
+   par atlasVoix, sinon temps de lecture. Textes : ATLAS_GUIDES (une seule liste) ; après un changement, relancer voix/voix.py puis enregistrer.py guides. */
 const ATLAS_GUIDES={
  accueil:[
   {id:"accueil-1",texte:"Bienvenue dans Human Odyssey, un atlas gratuit des histoires humaines, des premiers outils de pierre au monde actuel."},
-  {id:"accueil-2",cible:"#bUn",texte:t=>/^Reprendre/.test(t)?"Le film d'ouverture raconte, en une vingtaine d'étapes, comment notre espèce a peuplé la Terre. « "+t+" » le reprend là où vous l'aviez laissé."
-   :/exploration/.test(t)?"« Choisir une exploration » mène au choix des explorations : le film du monde antique et les six continents sur le globe."
-   :"Le film d'ouverture raconte, en une vingtaine d'étapes, comment notre espèce a peuplé la Terre. « Commencer » le lance."},
-  {id:"accueil-3",cible:"#bDeux",texte:t=>t==="Revoir le film"?"« Revoir le film » relance le film d'ouverture : en une vingtaine d'étapes, comment notre espèce a peuplé la Terre."
-   :t==="Depuis le début"?"« Depuis le début » relance le film au début ; « Choisir une exploration », juste en dessous, mène au choix des explorations : le film du monde antique et les six continents sur le globe."
-   :"« Passer le film » mène directement au choix des explorations : le film du monde antique et les six continents sur le globe."},
+  {id:"accueil-2",cible:"#bUn",texte:"Le film d'ouverture raconte, en une vingtaine d'étapes, comment notre espèce a peuplé la Terre. Le bouton « Commencer » le lance.",selon:[
+   ["^Reprendre","accueil-2-reprise","Le film d'ouverture raconte, en une vingtaine d'étapes, comment notre espèce a peuplé la Terre. Le bouton « Reprendre » le continue là où vous l'aviez laissé."],
+   ["exploration","accueil-2-choix","Le bouton « Choisir une exploration » mène au film du monde antique et aux six continents sur le globe."]]},
+  {id:"accueil-3",cible:"#bDeux",texte:"Le bouton « Passer le film » mène directement au choix des explorations : le film du monde antique et les six continents sur le globe.",selon:[
+   ["^Revoir","accueil-3-revoir","Le bouton « Revoir le film » relance le film d'ouverture : en une vingtaine d'étapes, comment notre espèce a peuplé la Terre."],
+   ["^Depuis","accueil-3-debut","Le bouton « Depuis le début » relance le film au début. Juste en dessous, un autre bouton mène au choix des explorations : le film du monde antique et les six continents sur le globe."]]},
   {id:"accueil-4",cible:".ak-brand",texte:"Le menu, en haut à gauche, mène partout : les films, les continents, les crédits et les mentions légales."},
   {id:"accueil-5",texte:"La planète se manipule à tout moment : faites-la glisser, zoomez à la molette ou en pinçant, le film continue. Un point sur le globe s'ouvre en image. Bonne exploration !"}],
  monde:[
   {id:"monde-1",cible:".f-ask",texte:"Chaque continent se découvre en deux temps : un résumé commenté avant l'an 1000, puis l'exploration libre, de l'an 1000 à nos jours."},
-  {id:"monde-2",cible:".f-tools",texte:"La barre d'outils : recherche, réglages, une période sur plusieurs continents, plein écran, aide, crédits et signalement d'une erreur."},
+  {id:"monde-2",cible:".f-tools",texte:"La barre d'outils : réglages, une période sur plusieurs continents, plein écran, aide, crédits et signalement d'une erreur. Pendant le résumé s'y ajoute la liste des scènes ; en exploration libre, la recherche."},
   {id:"monde-3",texte:"Sur le globe, cliquez un État pour ouvrir sa fiche. Faites glisser pour tourner, zoomez à la molette ou en pinçant : le film continue."},
   {id:"monde-choix",texte:"Dans les sous-titres, les mots dorés mènent au lieu cité. En fin de scène, à vous de choisir : laisser le récit continuer, ou voir ce qui se passe au même moment sur un autre continent."},
-  {id:"monde-4",texte:"En bas, la frise déplace dans le temps. En exploration libre, chaque événement s'ouvre en carton, et la voix le raconte ; « Enchaîner » les fait défiler sans s'arrêter."},
+  {id:"monde-4",texte:"En bas, la frise déplace dans le temps. En exploration libre, chaque événement s'ouvre en carton, et la voix le raconte ; le bouton « Enchaîner » les fait défiler sans s'arrêter."},
   {id:"monde-5",texte:"Les visites guidées suivent un thème, étape par étape. Ce guide se rejoue depuis le menu, en haut à gauche."}],
  antiquite:[
   {id:"antiquite-1",texte:"Ce film parcourt le monde antique, de l'écriture à 476 : une vue d'ensemble, moins détaillée que les continents."},
-  {id:"antiquite-2",cible:".f-tools",texte:"La barre d'outils : chapitres, réglages, plein écran, aide, crédits et signalement d'une erreur."},
-  {id:"antiquite-3",texte:"Pendant la lecture, la barre du bas met en pause, change de plan, de vitesse, et affiche ou masque les sous-titres."},
+  {id:"antiquite-2",cible:".f-tools",texte:"La barre d'outils : plein écran, aide, crédits et signalement d'une erreur. Pendant le film s'y ajoute la liste des chapitres."},
+  {id:"antiquite-3",texte:"Pendant la lecture, la barre du bas met en pause, change de plan ou de vitesse, et active ou coupe la voix, les sous-titres et le son."},
   {id:"antiquite-choix",texte:"Dans les sous-titres, les mots dorés mènent au lieu cité. En fin de scène, vous pouvez suivre un fil, la Chine par exemple, puis reprendre le film là où vous l'aviez laissé."},
-  {id:"antiquite-4",texte:"Faites glisser ou zoomez sur le globe sans arrêter le film ; « Revenir au film » recadre la vue. Ce guide se rejoue depuis le menu."}]};
+  {id:"antiquite-4",texte:"Faites glisser ou zoomez sur le globe sans arrêter le film ; le bouton « Revenir au film » recadre la vue. Ce guide se rejoue depuis le menu."}]};
 /* Voix des films (textes et sons : voix/) : un seul lecteur, pour l'accueil et le moteur des films. La page demande à chaque image le pas à
    faire (atlasVoix.pas) : quand le son joue, c'est lui qui mène l'horloge, sinon le film avance seul (son absent, coupé ou refusé).
    Un seul élément audio, débloqué par le premier geste (iOS). Publiée selon publication.json (clé « voix »). */
@@ -277,35 +278,41 @@ const atlasVoix=(()=>{ let a=null,src="",att=0,refus=false,mort="",g=1,fin=-1,av
  function pas(url,r,d,dt,v){ const p=pas0(url,r,d,dt,v); fin=r+p; return p; }
  function pas0(url,r,d,dt,v){ if(r<0||r>=d||refus||mort===url){ if(r<0||r>=d) stop(); return dt; }
   if(init()._b) return 0; if(src!==url||a.getAttribute("src")!==url){ src=url; att=0; a.src=url; } if(a.playbackRate!==v) a.playbackRate=v;
-  if(a.paused&&(!a.ended||r<d-.5)){ if(Math.abs(a.currentTime-r)>.2) a.currentTime=r; const p=a.play(); if(p&&p.catch) p.catch(e=>{ if(e&&e.name==="NotAllowedError"&&!a._b){ refus=true; if(!averti){ averti=true; akToast("Touchez l'écran pour entendre la voix.",5000,"son"); } } }); }
+  if(a.paused&&(!a.ended||r<d-.5)){ if(Math.abs(a.currentTime-r)>.2) a.currentTime=r; const p=a.play(); if(p&&p.catch) p.catch(e=>{ if(e&&e.name==="NotAllowedError"&&!a._b){ refus=true; if(!averti&&!atlasGuide.actif()){ averti=true; akToast("Touchez l'écran pour entendre la voix.",5000,"son"); } } }); }
   if(a.readyState<3){ att+=dt/v; return att<4?0:dt; }   // son en chargement : le film attend, quatre secondes au plus
   const e=a.currentTime-r; if(a.ended) return dt; if(Math.abs(r-fin)>.05&&Math.abs(e)>.2){ a.currentTime=r; return 0; }   // le visiteur a sauté : le son le suit
   return Math.max(0,Math.abs(e)>.6?e:dt+(e-dt)*.25); }   // sinon le film suit le son, même si l'appareil affiche peu d'images
- return {dispo,on,pas,stop,joue,basculer:()=>{ const v=!on(); atlasProgress.set("voix",v?null:false); if(!v) stop(); return v; },
+ /* pendant le guide de la page, le lecteur est à lui : le film attend (pas nul), et les pages, qui appellent stop() à chaque image en pause, ne le coupent pas */
+ return {dispo,on,joue,pas:(...x)=>atlasGuide.actif()?0:pas(...x),stop:()=>{ if(!atlasGuide.actif()) stop(); },guide:{pas,stop,refus:()=>refus},basculer:()=>{ const v=!on(); atlasProgress.set("voix",v?null:false); if(!v) stop(); return v; },
   prevoir:u=>{ if(u&&u!==src&&/^http/.test(location.protocol)) fetch(u).catch(()=>{}); },
 musique:dt=>g+=((joue()?.25:1)-g)*Math.min(1,dt*3)}; })();   // volume de la musique : baissé pendant la voix (dt en secondes)
-const atlasGuide=(()=>{ let G=null,L=null,i=0,cle="",t0=0,dur=0,pris=0,arret=false,son=null,raf=0,avant=null;
+const atlasGuide=(()=>{ let G=null,L=null,i=0,cle="",t=0,t0=0,dur=0,arret=false,son=null,muet=false,change=false,attend=false,raf=0,avant=null;   // t, dur : secondes ; son : [durée, fichier] de l'étape ; attend : le navigateur exige un geste avant tout son
  const $g=s=>G.querySelector(s), ic=(n,t)=>typeof akIcon==="function"?akIcon(n,t||18):"";
  function monte(){ G=document.createElement("div"); G.className="ak-guide ak-scene";   /* ak-scene : thème sombre du kit, comme les films */ G.hidden=true;
-  G.innerHTML='<div class="ak-guide__spot is-plein"></div><div class="ak-guide__bar ak-glass ak-glass--strong" role="dialog" aria-label="Guide de la page"><p class="ak-guide__n"></p><p class="ak-guide__t" aria-live="polite"></p><div class="ak-guide__prog"><i></i></div><div class="ak-guide__nav"><button type="button" class="ak-btn ak-btn--ghost" data-g="passer">Passer le guide</button><span></span><button type="button" class="ak-btn ak-btn--icon" data-g="prec" aria-label="Étape précédente">'+ic("precedent")+'</button><button type="button" class="ak-btn ak-btn--icon" data-g="pause" aria-label="Pause">'+ic("pause")+'</button><button type="button" class="ak-btn ak-btn--pri" data-g="suiv">Suivant</button></div></div>';
+  G.innerHTML='<div class="ak-guide__spot is-plein"></div><div class="ak-guide__bar ak-glass ak-glass--strong" role="dialog" aria-label="Guide de la page"><div class="ak-guide__tete"><p class="ak-guide__n"></p><button type="button" data-g="voix"></button></div><p class="ak-guide__t" aria-live="polite"></p><div class="ak-guide__prog"><i></i></div><div class="ak-guide__nav"><button type="button" class="ak-btn ak-btn--ghost" data-g="passer">Passer le guide</button><span></span><button type="button" class="ak-btn ak-btn--icon" data-g="prec" aria-label="Étape précédente">'+ic("precedent")+'</button><button type="button" class="ak-btn ak-btn--icon" data-g="pause" aria-label="Pause">'+ic("pause")+'</button><button type="button" class="ak-btn ak-btn--pri" data-g="suiv">Suivant</button></div></div>';
   document.body.appendChild(G);
-  G.addEventListener("click",e=>{ const b=e.target.closest("[data-g]"); if(!b) return; const g=b.dataset.g; if(g==="passer") fin(); else if(g==="prec") va(i-1); else if(g==="suiv") va(i+1); else pauseG(!arret); });
+  G.addEventListener("click",e=>{ const b=e.target.closest("[data-g]"); if(!b) return; const g=b.dataset.g; if(g==="passer") fin(); else if(g==="prec") va(i-1); else if(g==="suiv") va(i+1); else if(g==="voix") voixG(); else pauseG(!arret); });
   G.addEventListener("keydown",e=>{ e.stopPropagation(); if(e.key==="Escape") fin(); else if(e.key==="ArrowRight") va(i+1); else if(e.key==="ArrowLeft") va(i-1); });
   addEventListener("resize",()=>{ if(L) vise(); });
-  document.addEventListener("pointerdown",e=>{ if(L&&!G.contains(e.target)) fin(); },true); }   /* le visiteur agit ailleurs (panneau, lecture) : le guide se retire */
+  document.addEventListener("pointerdown",e=>{ if(L&&!G.contains(e.target)&&!(attend&&!e.target.closest("button,a,input"))) fin(); },true);   /* premier toucher sur le fond quand la voix attend un geste : il la lance */
+  document.addEventListener("pointerup",e=>{ if(L&&attend&&!G.contains(e.target)){ attend=false; t=0; } }); }   /* le visiteur agit ailleurs (panneau, lecture) : le guide se retire */
  function vise(){ const sp=$g(".ak-guide__spot"), c=L[i].cible&&document.querySelector(L[i].cible), r=c&&c.getClientRects().length?c.getBoundingClientRect():null;
   sp.classList.toggle("is-plein",!r||!r.width); if(r&&r.width){ const m=6, x=Math.max(2,r.left-m), y=Math.max(2,r.top-m); Object.assign(sp.style,{left:x+"px",top:y+"px",width:Math.min(innerWidth-2,r.right+m)-x+"px",height:Math.min(innerHeight-2,r.bottom+m)-y+"px"}); /* anneau gardé dans l'écran */ } }
- function pauseG(on){ arret=on; const b=$g('[data-g="pause"]'); b.innerHTML=ic(on?"lecture":"pause"); b.setAttribute("aria-label",on?"Reprendre":"Pause");
-  if(son){ on?son.pause():son.play().catch(()=>{}); } else if(!on) t0=performance.now()-pris*dur; }
- function va(n){ if(n<0) return; if(n>=L.length) return fin(); i=n; const E=L[i], c=E.cible&&document.querySelector(E.cible), T=typeof E.texte==="function"?E.texte(c?c.textContent.trim():""):E.texte; if(son){ son.pause(); son=null; }   /* texte en fonction : il suit le libellé affiché par la cible (boutons de l'accueil selon que le film a été vu) */
-  $g(".ak-guide__n").textContent="Guide · "+(i+1)+" / "+L.length; $g(".ak-guide__t").textContent=T;
+ function pauseG(on){ arret=on; const b=$g('[data-g="pause"]'); b.innerHTML=ic(on?"lecture":"pause"); b.setAttribute("aria-label",on?"Reprendre":"Pause"); if(on) atlasVoix.guide.stop(); }
+ const parle=()=>son&&!muet;
+ function voixG(){ if(attend) attend=false; else { muet=!muet; if(atlasVoix.on()===muet){ atlasVoix.basculer(); change=!change; } if(muet) atlasVoix.guide.stop(); } if(!muet){ t=0; pauseG(false); } majVoix(); }
+ function majVoix(){ const b=$g('[data-g="voix"]'), n=attend?"Écouter le guide":muet?"Activer la voix":"Couper la voix"; b.hidden=!son; if(b.dataset.n===n) return; b.dataset.n=n;
+  b.className="ak-btn "+(attend?"is-attente":"ak-btn--icon ak-btn--ghost"); b.innerHTML=ic(muet?"son-coupe":"son")+(attend?"<span>Écouter</span>":""); b.setAttribute("aria-label",n); }
+ function va(n){ if(n<0) return; if(n>=L.length) return fin(); i=n; const E=L[i], c=E.cible&&document.querySelector(E.cible), S=lance.sons||{}, V=c&&(E.selon||[]).find(v=>new RegExp(v[0]).test(c.textContent.trim())), T=V?V[2]:E.texte;   /* variante : le texte suit le libellé affiché par la cible (boutons de l'accueil selon que le film a été vu) */
+  $g(".ak-guide__n").textContent="Guide · "+(i+1)+" / "+L.length; $g(".ak-guide__t").textContent=T.replace(/« /g,"«\u00a0").replace(/ (?=[»:;!?])/g,"\u00a0");
   $g('[data-g="suiv"]').textContent=i===L.length-1?"Terminer":"Suivant"; $g('[data-g="prec"]').disabled=i===0; vise();
-  pris=0; dur=Math.min(14,Math.max(4.5,2+T.split(/\s+/).length/2.8))*1000; t0=performance.now();   // temps de lecture ; une voix le remplace
-  if(E.voix){ son=new Audio(E.voix); son.onended=()=>va(i+1); if(!arret) son.play().catch(()=>{ son=null; }); } }
- function tic(){ raf=requestAnimationFrame(tic); if(!L) return; if(son){ pris=son.duration?son.currentTime/son.duration:0; } else if(!arret){ pris=(performance.now()-t0)/dur; if(pris>=1) return va(i+1); }
-  $g(".ak-guide__prog i").style.width=Math.min(100,pris*100)+"%"; }
- function fin(){ if(!L) return; atlasProgress.set("guide."+cle,1); L=null; if(son){ son.pause(); son=null; } cancelAnimationFrame(raf); if(G.contains(document.activeElement)&&avant&&avant.isConnected) avant.focus({preventScroll:true}); avant=null; G.hidden=true; }
- function lance(k,force){ const E=ATLAS_GUIDES[k]; lance.cle=k; if(!E||L||(!force&&atlasProgress.get("guide."+k))) return false; if(!G) monte(); avant=document.activeElement; cle=k; L=E; arret=false; G.hidden=false; pauseG(false); va(0); raf=requestAnimationFrame(tic);
+  atlasVoix.guide.stop(); son=atlasVoix.dispo()&&S[V?V[1]:E.id]||null; attend=!!son&&!muet&&atlasVoix.guide.refus(); t=0; dur=Math.min(14,Math.max(4.5,2+T.split(/\s+/).length/2.8)); majVoix();   // temps de lecture ; la voix le remplace
+  if(parle()&&L[i+1]&&S[L[i+1].id]) atlasVoix.prevoir("voix/"+S[L[i+1].id][1]); }
+ function tic(n){ raf=requestAnimationFrame(tic); if(!L) return; const dt=Math.min(.1,Math.max(0,(n-t0)/1000)), d=parle()?son[0]+.9:dur; t0=n;
+  if(!arret){ t+=parle()&&!attend?atlasVoix.guide.pas("voix/"+son[1],t-.3,son[0],dt,1):dt; if(parle()&&!attend&&atlasVoix.guide.refus()) attend=true; if(t>=d) return va(i+1); }
+  majVoix(); $g(".ak-guide__prog i").style.width=Math.min(100,t/d*100)+"%"; }
+ function fin(){ if(!L) return; atlasProgress.set("guide."+cle,1); L=null; atlasVoix.guide.stop(); cancelAnimationFrame(raf); if(G.contains(document.activeElement)&&avant&&avant.isConnected) avant.focus({preventScroll:true}); avant=null; G.hidden=true; if(change){ change=false; document.dispatchEvent(new Event("atlas-voix")); } }   /* voix activée ou coupée pendant le guide : la page se met d'accord */
+ function lance(k,force){ const E=ATLAS_GUIDES[k]; lance.cle=k; if(!E||L||(!force&&atlasProgress.get("guide."+k))) return false; if(!G) monte(); avant=document.activeElement; cle=k; L=E; muet=!atlasVoix.on()||!!(lance.muet&&lance.muet()); G.hidden=false; pauseG(false); va(0); t0=performance.now(); raf=requestAnimationFrame(tic);
   setTimeout(()=>{ const b=$g('[data-g="suiv"]'); if(b&&L) b.focus({preventScroll:true}); },60); return true; }
  lance.actif=()=>!!L; lance.stop=()=>fin();
  return lance; })();

@@ -884,7 +884,8 @@ function sonBascule(){ if(!son.a) return; son.veut=!son.veut; P.set("son",son.ve
 function pasVoix(v){ const x=VOIX_ETAPES[cur]; if(!x||!atlasVoix.on()) return v; if(tLect===0&&VOIX_ETAPES[cur+1]&&cur+1<FIN) atlasVoix.prevoir("voix/"+VOIX_ETAPES[cur+1][2]);
  return atlasVoix.pas("voix/"+x[2],tLect/1000-1,x[0],v/1000,vitesse)*1000; }
 const bVoix=$("#bVoix"); function voixMaj(){ const v=atlasVoix.on(); bVoix.hidden=!atlasVoix.dispo()||!VOIX_ETAPES.length; bVoix.setAttribute("aria-pressed",String(v)); bVoix.setAttribute("aria-label",v?"Couper la voix":"Activer la voix"); bVoix.setAttribute("data-ak-tip",(v?"Couper la voix":"Activer la voix")+" (V)"); }
-bVoix.addEventListener("click",()=>{ const k=cur>=0?tLect/DUR[cur]:0; atlasVoix.basculer(); voixMaj(); majDurees(); if(cur>=0) tLect=k*DUR[cur]; majInfo(); }); voixMaj();
+function voixChange(){ const k=cur>=0?tLect/DUR[cur]:0; voixMaj(); majDurees(); if(cur>=0) tLect=k*DUR[cur]; majInfo(); }
+bVoix.addEventListener("click",()=>{ atlasVoix.basculer(); voixChange(); }); document.addEventListener("atlas-voix",voixChange); voixMaj();   // atlas-voix : bouton du guide (kit)
 function sonTick(dt){ const a=son.a; if(!a||a._b||(!son.actif&&a.paused)) return; const cibleG=son.veut&&son.actif?1:0;
  son.g=clamp(son.g+(cibleG>son.g?dt/1800:-dt/450),0,1);
  const d=a.duration, t=a.currentTime, env=d>8?clamp(Math.min(t,d-t)/2.5,0,1):1, v=clamp(CONFIG.volume*son.g*env*atlasVoix.musique(dt/1000),0,1);
@@ -952,7 +953,7 @@ fit(); if(window.ResizeObserver) new ResizeObserver(fit).observe(scene); else wi
 { const c=window.ATLAS_PHOTO&&ATLAS_PHOTO.cam; if(c&&c.ll&&!RM){ cam.lon=c.ll[0]; cam.lat=c.ll[1]; Object.assign(lay,{cx:c.cx,cy:c.cy,R:c.R}); disposer(mode); } }
 if(window.ATLAS_PHOTO&&window.atlasPhotoFin){ let n=0; const f=()=>terre&&terre.stats.texture||++n>50?requestAnimationFrame(()=>requestAnimationFrame(atlasPhotoFin)):setTimeout(f,60); f(); }
 if(!appliquerAdresse()) adresse();
-atlasGuide.cle="accueil"; setTimeout(()=>{ if(mode==="ouverture") atlasGuide("accueil"); },1500);   // guide de premier passage (kit)
+atlasGuide.cle="accueil"; atlasGuide.sons=/*GUIDE*/; setTimeout(()=>{ if(mode==="ouverture") atlasGuide("accueil"); },1500);   // guide de premier passage (kit)
 requestAnimationFrame(t=>{ prevT=t; tick(t); });
 
 /* accès pour les tests automatiques (aucun effet sur la page) */

@@ -12,10 +12,9 @@
   relu à la main, et quatre corrections douteuses ont été reprises (champ `reprise`).
 - **Arbitrages** (`arbitrages/`) : 32 réponses sur 38, toutes appliquées (`arbitrages/reponses.json`, détail dans `docs/JOURNAL.md`,
   sections du 1er décembre). Restent U12 et G1 à G5 : voir `docs/MIGRATION.md`.
-- **Voix de l'atlas** : Pocket TTS, voix « estelle », débit d'origine (« parfait »), sur dev seulement ; choisie par l'utilisateur le 22 décembre 2026
-  (Piper écarté : saccadé). Films, liaisons entre continents, visites et tous les événements enregistrés (24 décembre). Restent : retours à l'oreille
-  (prononciations : `voix/prononciation.py`, puis relancer l'enregistreur) ; guides de première visite ; « Suivre un pays » en mode Essentiel ; puis main
-  (ajouter « voix » à `publication.json`). Règle : un nouvel outil ou une nouvelle voix se choisit sur un extrait avant tout enregistrement en série.
+- **Voix de l'atlas** : Pocket TTS, voix « estelle », débit d'origine (« parfait »), sur main et dev depuis le 25 décembre 2026 ; choisie par l'utilisateur le 22 décembre 2026
+  (Piper écarté : saccadé). Films, liaisons entre continents, visites, tous les événements (24 décembre) et guides de première visite (25 décembre) enregistrés. Restent : retours à l'oreille
+  (prononciations : `voix/prononciation.py`, puis relancer l'enregistreur) ; « Suivre un pays » en mode Essentiel. Règle : un nouvel outil ou une nouvelle voix se choisit sur un extrait avant tout enregistrement en série.
 
 ## 1 bis. Vue monde (`docs/PLAN-VUE-MONDE.md`, état au 6 décembre 2026)
 - Moteur unique des films fait (`monde/src.html`, couches de données) ; les six résumés « avant l'an 1000 » sont dans une seule page

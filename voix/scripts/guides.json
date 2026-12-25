@@ -9,16 +9,44 @@
  {
   "id": "guide-accueil-2",
   "titre": "accueil-2",
-  "texte": "Le film d'ouverture raconte, en une vingtaine d'étapes, comment notre espèce a peuplé la Terre. « Commencer » le lance.",
-  "voix": "Le film d'ouverture raconte, en une vingtaine d'étapes, comment notre espèce a peuplé la Terre. Commencer le lance.",
-  "s": 8.9
+  "texte": "Le film d'ouverture raconte, en une vingtaine d'étapes, comment notre espèce a peuplé la Terre. Le bouton « Commencer » le lance.",
+  "voix": "Le film d'ouverture raconte, en une vingtaine d'étapes, comment notre espèce a peuplé la Terre. Le bouton Commencer le lance.",
+  "s": 9.6
+ },
+ {
+  "id": "guide-accueil-2-reprise",
+  "titre": "accueil-2-reprise",
+  "texte": "Le film d'ouverture raconte, en une vingtaine d'étapes, comment notre espèce a peuplé la Terre. Le bouton « Reprendre » le continue là où vous l'aviez laissé.",
+  "voix": "Le film d'ouverture raconte, en une vingtaine d'étapes, comment notre espèce a peuplé la Terre. Le bouton Reprendre le continue là où vous l'aviez laissé.",
+  "s": 11.7
+ },
+ {
+  "id": "guide-accueil-2-choix",
+  "titre": "accueil-2-choix",
+  "texte": "Le bouton « Choisir une exploration » mène au film du monde antique et aux six continents sur le globe.",
+  "voix": "Le bouton Choisir une exploration mène au film du monde antique et aux six continents sur le globe.",
+  "s": 7.4
  },
  {
   "id": "guide-accueil-3",
   "titre": "accueil-3",
-  "texte": "« Passer le film » mène directement au choix des explorations : le film du monde antique et les six continents sur le globe.",
-  "voix": "Passer le film mène directement au choix des explorations : le film du monde antique et les six continents sur le globe.",
-  "s": 8.9
+  "texte": "Le bouton « Passer le film » mène directement au choix des explorations : le film du monde antique et les six continents sur le globe.",
+  "voix": "Le bouton Passer le film mène directement au choix des explorations : le film du monde antique et les six continents sur le globe.",
+  "s": 9.6
+ },
+ {
+  "id": "guide-accueil-3-revoir",
+  "titre": "accueil-3-revoir",
+  "texte": "Le bouton « Revoir le film » relance le film d'ouverture : en une vingtaine d'étapes, comment notre espèce a peuplé la Terre.",
+  "voix": "Le bouton Revoir le film relance le film d'ouverture : en une vingtaine d'étapes, comment notre espèce a peuplé la Terre.",
+  "s": 9.0
+ },
+ {
+  "id": "guide-accueil-3-debut",
+  "titre": "accueil-3-debut",
+  "texte": "Le bouton « Depuis le début » relance le film au début. Juste en dessous, un autre bouton mène au choix des explorations : le film du monde antique et les six continents sur le globe.",
+  "voix": "Le bouton Depuis le début relance le film au début. Juste en dessous, un autre bouton mène au choix des explorations : le film du monde antique et les six continents sur le globe.",
+  "s": 13.5
  },
  {
   "id": "guide-accueil-4",
@@ -44,9 +72,9 @@
  {
   "id": "guide-monde-2",
   "titre": "monde-2",
-  "texte": "La barre d'outils : recherche, réglages, une période sur plusieurs continents, plein écran, aide, crédits et signalement d'une erreur.",
-  "voix": "La barre d'outils : recherche, réglages, une période sur plusieurs continents, plein écran, aide, crédits et signalement d'une erreur.",
-  "s": 9.9
+  "texte": "La barre d'outils : réglages, une période sur plusieurs continents, plein écran, aide, crédits et signalement d'une erreur. Pendant le résumé s'y ajoute la liste des scènes ; en exploration libre, la recherche.",
+  "voix": "La barre d'outils : réglages, une période sur plusieurs continents, plein écran, aide, crédits et signalement d'une erreur. Pendant le résumé s'y ajoute la liste des scènes. En exploration libre, la recherche.",
+  "s": 16.0
  },
  {
   "id": "guide-monde-3",
@@ -65,9 +93,9 @@
  {
   "id": "guide-monde-4",
   "titre": "monde-4",
-  "texte": "En bas, la frise déplace dans le temps. En exploration libre, chaque événement s'ouvre en carton, et la voix le raconte ; « Enchaîner » les fait défiler sans s'arrêter.",
-  "voix": "En bas, la frise déplace dans le temps. En exploration libre, chaque événement s'ouvre en carton, et la voix le raconte. Enchaîner les fait défiler sans s'arrêter.",
-  "s": 12.7
+  "texte": "En bas, la frise déplace dans le temps. En exploration libre, chaque événement s'ouvre en carton, et la voix le raconte ; le bouton « Enchaîner » les fait défiler sans s'arrêter.",
+  "voix": "En bas, la frise déplace dans le temps. En exploration libre, chaque événement s'ouvre en carton, et la voix le raconte. Le bouton Enchaîner les fait défiler sans s'arrêter.",
+  "s": 13.4
  },
  {
   "id": "guide-monde-5",
@@ -86,16 +114,16 @@
  {
   "id": "guide-antiquite-2",
   "titre": "antiquite-2",
-  "texte": "La barre d'outils : chapitres, réglages, plein écran, aide, crédits et signalement d'une erreur.",
-  "voix": "La barre d'outils : chapitres, réglages, plein écran, aide, crédits et signalement d'une erreur.",
-  "s": 7.2
+  "texte": "La barre d'outils : plein écran, aide, crédits et signalement d'une erreur. Pendant le film s'y ajoute la liste des chapitres.",
+  "voix": "La barre d'outils : plein écran, aide, crédits et signalement d'une erreur. Pendant le film s'y ajoute la liste des chapitres.",
+  "s": 9.7
  },
  {
   "id": "guide-antiquite-3",
   "titre": "antiquite-3",
-  "texte": "Pendant la lecture, la barre du bas met en pause, change de plan, de vitesse, et affiche ou masque les sous-titres.",
-  "voix": "Pendant la lecture, la barre du bas met en pause, change de plan, de vitesse, et affiche ou masque les sous-titres.",
-  "s": 8.6
+  "texte": "Pendant la lecture, la barre du bas met en pause, change de plan ou de vitesse, et active ou coupe la voix, les sous-titres et le son.",
+  "voix": "Pendant la lecture, la barre du bas met en pause, change de plan ou de vitesse, et active ou coupe la voix, les sous-titres et le son.",
+  "s": 9.9
  },
  {
   "id": "guide-antiquite-choix",
@@ -107,8 +135,8 @@
  {
   "id": "guide-antiquite-4",
   "titre": "antiquite-4",
-  "texte": "Faites glisser ou zoomez sur le globe sans arrêter le film ; « Revenir au film » recadre la vue. Ce guide se rejoue depuis le menu.",
-  "voix": "Faites glisser ou zoomez sur le globe sans arrêter le film. Revenir au film recadre la vue. Ce guide se rejoue depuis le menu.",
-  "s": 10.1
+  "texte": "Faites glisser ou zoomez sur le globe sans arrêter le film ; le bouton « Revenir au film » recadre la vue. Ce guide se rejoue depuis le menu.",
+  "voix": "Faites glisser ou zoomez sur le globe sans arrêter le film. Le bouton Revenir au film recadre la vue. Ce guide se rejoue depuis le menu.",
+  "s": 10.8
  }
 ]

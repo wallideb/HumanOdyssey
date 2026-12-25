@@ -98,7 +98,8 @@ def transitions():   # liaisons entre continents : parcours « une période, plu
     return [{'id': 'trans-' + k, 'titre': k, 'texte': t, 'voix': parle(t), 's': duree(parle(t))} for k, t in L]
 def guides():
     s = open(RAC + '/refonte/ui/atlas-menu.js', encoding='utf-8').read()
-    return [{'id': 'guide-' + m[1], 'titre': m[1], 'texte': m[2], 'voix': parle(m[2]), 's': duree(parle(m[2]))} for m in re.finditer(r'\{id:"([\w-]+)",[^{}]*?(?:texte|\n   ):"([^"]*)"\}', s)]   # texte variable selon l'état de la page : la dernière variante, celle de la première visite
+    s = s[s.index('const ATLAS_GUIDES={'):s.index('/* Voix des films')]; L = re.findall(r'\{id:"([\w-]+)",(?:cible:"[^"]*",)?texte:"([^"]*)"|\["[^"]*","([\w-]+)","([^"]*)"\]', s)
+    return [{'id': 'guide-' + i, 'titre': i, 'texte': t, 'voix': parle(t), 's': duree(parle(t))} for i, t in ((a or c, b or d) for a, b, c, d in L)]   # étapes et leurs variantes (selon)
 
 def couche(film):   # pour les constructions : [durée, [[instant, phrase], …], son] par plan (0 : pas de son), ou [] si le film n'est pas enregistré
     f = ICI + '/audio/index.json'; X = json.load(open(f, encoding='utf-8')) if os.path.exists(f) else {}
@@ -107,6 +108,7 @@ def couche(film):   # pour les constructions : [durée, [[instant, phrase], …]
 def son(id_):   # [durée, fichier] d'un son enregistré, sinon None
     x = _SONS.setdefault('i', json.load(open(ICI + '/audio/index.json', encoding='utf-8')) if os.path.exists(ICI + '/audio/index.json') else {}).get(id_)
     return [x['d'], id_ + '.mp3?v=' + x['h']] if x else None
+def guide(page): return {x['id'][6:]: son(x['id']) for x in guides() if x['id'].startswith('guide-' + page + '-') and son(x['id'])}   # sons du guide de première visite : {étape: [durée, fichier]}
 _SONS = {}
 def voisins(d):   # sons à côté d'une page d'essai (lien : jamais versionné)
     if os.path.isdir(d) and not os.path.lexists(d + '/voix'): os.symlink(ICI + '/audio', d + '/voix')

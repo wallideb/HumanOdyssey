@@ -18,7 +18,7 @@ monde/src.html est le moteur unique des films : le film antique (antiquite/build
 couches de données ; les textes d'écran communs (monde/textes.html) portent des marques {{le}}, {{de}}… remplies par la couche."""
 import json, os, re, sys, glob, shutil, hashlib
 ICI = os.path.dirname(os.path.abspath(__file__)); RAC = os.path.dirname(ICI); R = RAC + '/refonte/'
-sys.path.insert(0, RAC + '/voix'); from voix import couche as couche_voix, voisins as voix_voisins, son, transitions
+sys.path.insert(0, RAC + '/voix'); from voix import couche as couche_voix, voisins as voix_voisins, guide, son, transitions
 rd = lambda f: open(f, encoding='utf-8').read()
 def textes(s, f):   # textes d'écran de l'exploration (blocs <!--T:nom-->) dans le moteur unique monde/src.html
     for n, v in re.findall(r'<!--T:(\w+)-->\n(.*?)\n(?=<!--T:\w+-->\n|\Z)', open(f, encoding='utf-8').read(), re.S):
@@ -85,7 +85,7 @@ charger = ('(function(){ const U=%s, c=(/(?:^|[#&])continent=(\\w+)/.exec(locati
 COEUR = re.search(r'const nordAfrique=.*?\n}\n', rd(ICI + '/outils/coeurs.mjs'), re.S).group(0).replace('export function', 'function')
 for k, v in [('/*AKCSS*/', rd(R + 'ui/atlas-kit.css')), ('/*AKICONS*/', rd(R + 'ui/atlas-icons.js')), ('/*AKMENU*/', rd(R + 'ui/atlas-menu.js')),
              ('/*TERRE*/', rd(R + 'globe/terre.js')), ('/*TERRE2048*/', rd(R + 'globe/terre_2048.js')),
-             ('/*DEMARRER*/', charger), ('/*TOPO*/', 'COUCHE.topo'), ('/*POPULATION*/', ''), ('/*IMAGES*/', '{}'), ('/*LIEUX*/', '{}'), ('/*META*/', 'null'), ('/*ANC*/', '[]'), ('/*FILM*/', 'COUCHE.film'), ('/*COEUR*/', COEUR)]:
+             ('/*DEMARRER*/', charger), ('/*GUIDE*/', json.dumps(guide('monde'))), ('/*TOPO*/', 'COUCHE.topo'), ('/*POPULATION*/', ''), ('/*IMAGES*/', '{}'), ('/*LIEUX*/', '{}'), ('/*META*/', 'null'), ('/*ANC*/', '[]'), ('/*FILM*/', 'COUCHE.film'), ('/*COEUR*/', COEUR)]:
     assert s.count(k) == 1, k
     s = s.replace(k, v)
 open(ICI + '/monde.html', 'w', encoding='utf-8').write(s)

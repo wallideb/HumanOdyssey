@@ -1,9 +1,10 @@
 {
-  "_note": "Pages publiées selon la version (lu par tools/build_site.py, variable ATLAS_CIBLE = main ou dev ; défaut : dev). null = toutes les pages. Une page absente de la liste n'est pas copiée dans site/ ; elle reste dans les menus, grisée, « À venir prochainement ». Décision de l'utilisateur (4 décembre 2026) : main = accueil et film antique ; dev garde tout. Décision du 7 décembre 2026 : main publie aussi la vue monde (globe), sans les six anciennes cartes complètes.",
+  "_note": "Pages publiées selon la version (lu par tools/build_site.py, variable ATLAS_CIBLE = main ou dev ; défaut : dev). null = toutes les pages. Une page absente de la liste n'est pas copiée dans site/ ; elle reste dans les menus, grisée, « À venir prochainement ». Décision de l'utilisateur (4 décembre 2026) : main = accueil et film antique ; dev garde tout. Décision du 7 décembre 2026 : main publie aussi la vue monde (globe), sans les six anciennes cartes complètes. Demande du 25 décembre 2026 : voix de l'atlas (clé « voix ») aussi sur main.",
   "main": [
     "accueil",
     "antiquite",
-    "monde"
+    "monde",
+    "voix"
   ],
   "dev": null
 }

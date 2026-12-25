@@ -23853,6 +23853,274 @@
 ]
 ]
 },
+"guide-accueil-1": {
+"d": 5.44,
+"h": "91e546fcf9",
+"r": 0.82,
+"s": [
+[
+0.0,
+"Bienvenue dans Human Odyssey, un atlas gratuit des histoires humaines, des premiers outils de pierre au monde actuel."
+]
+]
+},
+"guide-accueil-2": {
+"d": 5.92,
+"h": "9eea8d71f2",
+"r": 0.78,
+"s": [
+[
+0.0,
+"Le film d'ouverture raconte, en une vingtaine d'étapes, comment notre espèce a peuplé la Terre."
+],
+[
+4.29,
+"Le bouton Commencer le lance."
+]
+]
+},
+"guide-accueil-2-choix": {
+"d": 4.72,
+"h": "c8f65837b0",
+"r": 0.86,
+"s": [
+[
+0.0,
+"Le bouton Choisir une exploration mène au film du monde antique et aux six continents sur le globe."
+]
+]
+},
+"guide-accueil-2-reprise": {
+"d": 7.04,
+"h": "5f30ceccce",
+"r": 0.84,
+"s": [
+[
+0.0,
+"Le film d'ouverture raconte, en une vingtaine d'étapes, comment notre espèce a peuplé la Terre."
+],
+[
+4.49,
+"Le bouton Reprendre le continue là où vous l'aviez laissé."
+]
+]
+},
+"guide-accueil-3": {
+"d": 5.84,
+"h": "476290da0f",
+"r": 0.82,
+"s": [
+[
+0.0,
+"Le bouton Passer le film mène directement au choix des explorations : le film du monde antique et les six continents sur le globe."
+]
+]
+},
+"guide-accueil-3-debut": {
+"d": 8.4,
+"h": "2b03c675b3",
+"r": 0.74,
+"s": [
+[
+0.0,
+"Le bouton Depuis le début relance le film au début."
+],
+[
+2.71,
+"Juste en dessous, un autre bouton mène au choix des explorations : le film du monde antique et les six continents sur le globe."
+]
+]
+},
+"guide-accueil-3-revoir": {
+"d": 5.28,
+"h": "8f6ea7fc06",
+"r": 0.87,
+"s": [
+[
+0.0,
+"Le bouton Revoir le film relance le film d'ouverture : en une vingtaine d'étapes, comment notre espèce a peuplé la Terre."
+]
+]
+},
+"guide-accueil-4": {
+"d": 5.76,
+"h": "62821302f8",
+"r": 0.9,
+"s": [
+[
+0.0,
+"Le menu, en haut à gauche, mène partout : les films, les continents, les crédits et les mentions légales."
+]
+]
+},
+"guide-accueil-5": {
+"d": 8.08,
+"h": "93d100d856",
+"r": 0.72,
+"s": [
+[
+0.0,
+"La planète se manipule à tout moment : faites-la glisser, zoomez à la molette ou en pinçant, le film continue."
+],
+[
+5.17,
+"Un point sur le globe s'ouvre en image. Bonne exploration !"
+]
+]
+},
+"guide-antiquite-1": {
+"d": 6.96,
+"h": "f10d175320",
+"r": 0.81,
+"s": [
+[
+0.0,
+"Ce film parcourt le monde antique, de l'écriture à 476 : une vue d'ensemble, moins détaillée que les continents."
+]
+]
+},
+"guide-antiquite-2": {
+"d": 6.72,
+"h": "db51b0076b",
+"r": 0.81,
+"s": [
+[
+0.0,
+"La barre d'outils : plein écran, aide, crédits et signalement d'une erreur."
+],
+[
+4.29,
+"Pendant le film s'y ajoute la liste des chapitres."
+]
+]
+},
+"guide-antiquite-3": {
+"d": 7.84,
+"h": "195cf5b256",
+"r": 0.96,
+"s": [
+[
+0.0,
+"Pendant la lecture, la barre du bas met en pause, change de plan ou de vitesse, et active ou coupe la voix, les sous-titres et le son."
+]
+]
+},
+"guide-antiquite-4": {
+"d": 6.96,
+"h": "82968ff7fe",
+"r": 0.79,
+"s": [
+[
+0.0,
+"Faites glisser ou zoomez sur le globe sans arrêter le film. Le bouton Revenir au film recadre la vue."
+],
+[
+5.18,
+"Ce guide se rejoue depuis le menu."
+]
+]
+},
+"guide-antiquite-choix": {
+"d": 7.28,
+"h": "58ee727aa4",
+"r": 0.77,
+"s": [
+[
+0.0,
+"Dans les sous-titres, les mots dorés mènent au lieu cité."
+],
+[
+2.63,
+"En fin de scène, vous pouvez suivre un fil, la Chine par exemple, puis reprendre le film là où vous l'aviez laissé."
+]
+]
+},
+"guide-monde-1": {
+"d": 6.32,
+"h": "d72bc616be",
+"r": 0.88,
+"s": [
+[
+0.0,
+"Chaque continent se découvre en deux temps : un résumé commenté avant l'an 1000, puis l'exploration libre, de l'an 1000 à nos jours."
+]
+]
+},
+"guide-monde-2": {
+"d": 11.28,
+"h": "578affc626",
+"r": 0.74,
+"s": [
+[
+0.0,
+"La barre d'outils : réglages, une période sur plusieurs continents, plein écran, aide, crédits et signalement d'une erreur."
+],
+[
+7.05,
+"Pendant le résumé s'y ajoute la liste des scènes. En exploration libre, la recherche."
+]
+]
+},
+"guide-monde-3": {
+"d": 6.64,
+"h": "55a1949fb0",
+"r": 0.71,
+"s": [
+[
+0.0,
+"Sur le globe, cliquez un État pour ouvrir sa fiche."
+],
+[
+2.77,
+"Faites glisser pour tourner, zoomez à la molette ou en pinçant : le film continue."
+]
+]
+},
+"guide-monde-4": {
+"d": 8.64,
+"h": "06fa9f7f06",
+"r": 0.83,
+"s": [
+[
+0.0,
+"En bas, la frise déplace dans le temps."
+],
+[
+1.98,
+"En exploration libre, chaque événement s'ouvre en carton, et la voix le raconte."
+],
+[
+6.17,
+"Le bouton Enchaîner les fait défiler sans s'arrêter."
+]
+]
+},
+"guide-monde-5": {
+"d": 5.28,
+"h": "005bd55b35",
+"r": 0.87,
+"s": [
+[
+0.0,
+"Les visites guidées suivent un thème, étape par étape. Ce guide se rejoue depuis le menu, en haut à gauche."
+]
+]
+},
+"guide-monde-choix": {
+"d": 7.92,
+"h": "ac0bc85a00",
+"r": 0.81,
+"s": [
+[
+0.0,
+"Dans les sous-titres, les mots dorés mènent au lieu cité."
+],
+[
+2.63,
+"En fin de scène, à vous de choisir : laisser le récit continuer, ou voir ce qui se passe au même moment sur un autre continent."
+]
+]
+},
 "trans-alors-afrique": {
 "d": 2.24,
 "h": "e7206b1305",

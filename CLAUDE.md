@@ -73,7 +73,7 @@ node monde/outils/coeurs.mjs                  # exploration libre et résumés (
 node monde/outils/fiches.js                   # exploration libre : fiches, chronologies par pays, langues, images des cartes → donnees/<carte>/fiches.json
 python3 monde/outils/images_resumes.py        # images des scènes des résumés (Commons, requêtes de donnees/images_requetes.json) → donnees/<carte>/images.json, à relire
 python3 voix/voix.py                          # textes à dire : contrôle (nombres et mots de caméra présents dans la scène) et voix/scripts/*.json ; à relancer si un texte change
-python3 voix/enregistrer.py films             # sons (lots : films, transitions, evenements [--majeurs], visites ; --part k/n : un processus par cœur) : seuls les textes changés sont refaits ; puis reconstruire accueil, film, monde
+python3 voix/enregistrer.py films             # sons (lots : films, transitions, evenements [--majeurs], visites, guides ; --part k/n : un processus par cœur) : seuls les textes changés sont refaits ; puis reconstruire accueil, film, monde
 python3 tools/build_site.py                   # site/ + site.zip ; s'arrête en erreur s'il reste une URL d'artefact ou une ressource externe
 ATLAS_CIBLE=main python3 tools/build_site.py # version publiée sur main : pages de publication.json seulement
 ```
@@ -85,7 +85,7 @@ La construction est déterministe : `docs/site.md5` donne l'empreinte attendue d
 ```bash
 node tools/test_interactif.js [cas…]           # film interactif : relais entre continents, carrefours, fils, mots dorés, élan, accueil, transitions
 node tools/test_son_mobile.js                  # son sous les règles d'un téléphone (iPhone, Android) simulées
-node tools/test_voix.js                        # voix des films (accueil, film, résumés) : son, horloge, saut, coupure
+node tools/test_voix.js [guide]                # voix des films (accueil, film, résumés) : son, horloge, saut, coupure ; guide de première visite
 node tools/test_site.js                        # site assemblé : liens, navigation, erreurs console
 bash refonte/tests/tout.sh rapide              # fonctions des six cartes : 12 lignes [OK] attendues
 node refonte/tests/continuer.js refonte/vivant/<carte>.html --limite=900   # lecture complète avec « Continuer »
@@ -146,7 +146,7 @@ Crochet de test dans les cartes : `window.__atlas` (setMode, setYear, start, sto
   l'exploration passe par `RECU` (rejouée), ce qui doit survivre va dans `RELAIS`. Carrefours de fin de scène (`choix`, `carrefour`) :
   résumés → autres continents au même moment ; film antique → fils (`FILS` de `antiquite/film_data.py`) ; exploration → événement majeur
   d'ailleurs dans le carton ; fin de visite → deux autres visites. Mots dorés du sous-titre : `liens`/`regard`. Élan : `atlasElan` du kit.
-- **Voix des films** (publiée sur dev seulement : clé « voix » de `publication.json`) : lecteur commun `atlasVoix` du kit ; quand le son joue,
+- **Voix des films** (publiée sur main et dev depuis le 25 décembre 2026 : clé « voix » de `publication.json`) : lecteur commun `atlasVoix` du kit ; quand le son joue,
   il mène l'horloge (`atlasVoix.pas`), sinon le film avance seul. Moteur des films : `FILM.voix` (injecté par les constructions,
   `couche()` de `voix/voix.py`) remplace textes, durées et instants des plans ; bouton `#vx` (touche V) = même plan, par `RELAIS`.
   Les tests des pages coupent la voix (`voix:false` dans `atlas-progress`). **Événements, visites, transitions** (24 décembre 2026) : `voixLibre` de `monde/src.html`,
@@ -154,8 +154,8 @@ Crochet de test dans les cartes : `window.__atlas` (setMode, setYear, start, sto
   (liaisons de « une période, plusieurs continents » et des choix de fin de scène) ; sans son enregistré, le temps de lecture d'avant.
   Téléphone : un élément audio se crée par `atlasAudio` du kit (débloqué au premier geste), jamais par `new Audio()` ; test : `tools/test_son_mobile.js`.
 - **Guide de première visite** (accueil, globe, film antique) : `ATLAS_GUIDES` et `atlasGuide` du kit (`refonte/ui/atlas-menu.js`,
-  styles `.ak-guide` dans `atlas-kit.css`) ; sous-titres par étape (`{id, cible, texte}`, champ `voix` prévu pour un mp3 : la
-  lecture avance à la fin du son) ; lancé une fois par page (`guide.<page>` dans `atlasProgress`), « Revoir le guide » au pied du
+  styles `.ak-guide` dans `atlas-kit.css`) ; étapes `{id, cible, texte, selon}` (`selon` : variantes d'après le bouton affiché), dites
+  par la voix (`atlasGuide.sons`, posé par `guide()` de `voix/voix.py` ; un seul lecteur, `atlasVoix` : les pages attendent) ; sans geste, bouton « Écouter » ; lancé une fois par page (`guide.<page>` dans `atlasProgress`), « Revoir le guide » au pied du
   menu ; quitté dès que le visiteur lance la lecture ou clique ailleurs. Échap = passer, ← → = étapes.
 - **Sécurité** : `tools/build_site.py` pose une CSP par empreintes des scripts intégrés et vérifie leur syntaxe (`node --check`) ;
   jamais de commentaire `//` ajouté au milieu d'une ligne de code minifiée (il masque la suite de la ligne).
